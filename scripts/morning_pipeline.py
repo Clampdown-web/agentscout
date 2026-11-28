@@ -1,8 +1,8 @@
 #!/usr/bin/env python3
 """Morning pipeline. The first failing check stops the run.
 
-Steps, in order: recheck, predeploy, the local audit, tests, then the live
-audit. A failing step writes reports/pipeline-failure-<Pacific date>.md, prints
+Steps, in order: the listing quality gate, recheck, predeploy, the local
+audit, tests, then the live audit. A failing step writes reports/pipeline-failure-<Pacific date>.md, prints
 one PIPELINE FAILED line, and returns that step's exit code. Later steps do
 not run, and push is not called.
 
@@ -34,6 +34,7 @@ TEST_SCRIPTS = (
     "scripts/test_refresh_pr_build.py",
     "scripts/test_publish_gate.py",
     "scripts/test_morning_audit.py",
+    "scripts/test_listing_quality_gate.py",
 )
 
 
@@ -51,6 +52,7 @@ class Outcome:
 
 def pipeline_steps() -> list[Step]:
     return [
+        Step("listing_quality"),
         Step("recheck"),
         Step("predeploy"),
         Step("audit"),
@@ -75,6 +77,8 @@ def failure_report_path(root: Path, when: datetime) -> Path:
 def command_for(name: str, root: Path | None = None) -> list[list[str]]:
     base = root or ROOT
     py = sys.executable
+    if name == "listing_quality":
+        return [[py, str(base / "scripts" / "guards" / "listing_quality_gate.py")]]
     if name == "recheck":
         return [[py, str(base / "scripts" / "recheck.py")]]
     if name == "predeploy":

@@ -5,7 +5,42 @@ in America/Los_Angeles. The build lets out at most one batch per calendar
 day, oldest first, and each batch is capped at `cap` slugs (the same daily
 limit as new full tool URLs). Progress is stored on the index state dict
 the caller saves, so a second build the same day does not release another batch.
+
+The same set also keeps a copy_source hold (directory or research without
+copy_reviewed) noindex. Paid Fast-Track enrichment runs here, before
+apply_thin_page_rule promotes any page, so a same-day flip is not judged first.
 """
+
+
+def _quality_gate():
+    import sys
+    from pathlib import Path
+    root = Path(__file__).resolve().parent
+    guards = root / "scripts" / "guards"
+    if str(guards) not in sys.path:
+        sys.path.insert(0, str(guards))
+    import listing_quality_gate
+    return listing_quality_gate, root
+
+
+def prepare_before_index():
+    """Enrich Fast-Track listings, then return copy_source slugs that stay noindex.
+
+    Called from held_slugs, which the build runs before it promotes pages.
+    Does not write catalog files.
+    """
+    import json
+    gate, root = _quality_gate()
+    catalog = root / "tools.json"
+    if not catalog.is_file():
+        return set()
+    tools = json.loads(catalog.read_text(encoding="utf-8"))
+    rich_path = root / "tool_rich.json"
+    rich = json.loads(rich_path.read_text(encoding="utf-8")) if rich_path.is_file() else {}
+    if not isinstance(rich, dict):
+        rich = {}
+    gate.enrich_fast_track_before_flip(tools, rich)
+    return set(gate.held_slugs(tools))
 
 
 def held_slugs(today, hold, state, cap=3):
@@ -48,4 +83,6 @@ def held_slugs(today, hold, state, cap=3):
     for slug in hold.get("slugs") or []:
         if isinstance(slug, str) and slug and slug not in released:
             held.add(slug)
+    # After the dated-batch logic, so a copy hold cannot release or consume a slot.
+    held.update(prepare_before_index())
     return held

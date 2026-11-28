@@ -1,5 +1,7 @@
 # Pipeline
 
+Read [Listing rules](LISTING_RULES.md) before a scheduled run, a build, an enrichment pass, or an ingest. The gate is `scripts/guards/listing_quality_gate.py`.
+
 Times in this note are Pacific (America/Los_Angeles). The refresh workflow has no schedule of its own. It runs when `main` is pushed, when the `auto-rebuild` label is added, or when someone starts it by hand.
 
 ## Refreshing generated files on open pull requests
@@ -21,7 +23,7 @@ For each labeled pull request:
 2. Run `git merge --no-ff --no-commit origin/main`, then create the merge commit. That is a merge commit (two parents). The workflow never rebases, never force-pushes, and never rewrites history.
 3. If every conflict is a generated file, keep main's copy of those files, then run `build_site.py`, `build_lastmod.py`, and `daily_update.py`. The build reapplies the pull request's source and data on top of main. The generated-file list is `is_refresh_generated` in `scripts/guardrails/pages.py`. It includes the guardrail's published HTML and sitemaps (`tools/`, `best/`, `compare/`, and the other public pages), `sitemap*.xml`, `api/*.json`, Pagefind, lastmod and search-index files, catalog snapshots, `cloudflare-mcp-worker/*_snapshot.json`, and `.well-known/*.json`.
 4. If any conflict is in a source or data file, the merge is aborted, the branch is left untouched, and one short comment lists the files.
-5. Run the morning pipeline's local checks (recheck, predeploy, the local audit, `test_morning_audit.py`, and the publish-gate tests). Push only if they pass. The rebuild commit message is `chore: rebuild generated files on main <shortsha>`.
+5. Run the morning pipeline's local checks (the listing quality gate, recheck, predeploy, the local audit, `test_morning_audit.py`, `test_listing_quality_gate.py`, and the publish-gate tests). Push only if they pass. The rebuild commit message is `chore: rebuild generated files on main <shortsha>`.
 6. A push made with `GITHUB_TOKEN` does not start `pull_request` or `push` workflows. After a successful push this workflow dispatches `guardrails.yml`, `security.yml`, `gitleaks.yml`, and `codeql.yml` on the new head (`workflow_dispatch` is allowed for `GITHUB_TOKEN`) and waits for them. Those workflows accept a `head_sha` input so they check the refreshed commit. The dispatch inputs are on `main` only after this workflow is merged, so the re-run starts working once that lands.
 
 Runs are serialized. The workflow concurrency group lets one refresh run at a time, and each pull request has its own group so two runs cannot update the same branch. Inside a run, pull requests are refreshed one at a time (`max-parallel: 1`), so two branches are not pushed at once. The job timeout is 120 minutes. `build_site.py` is about 17 minutes, and the rest of the budget covers checkout, cached pip installs, the local checks, and waiting on CI.
@@ -38,7 +40,7 @@ Runs are serialized. The workflow concurrency group lets one refresh run at a ti
 
 ## Morning pipeline
 
-`python3 scripts/morning_pipeline.py` runs, in order: recheck, predeploy (`daily_deep_audit.py --predeploy`), the local audit (`daily_deep_audit.py`), the tests (`test_morning_pipeline.py`, `test_refresh_pr_build.py`, `test_publish_gate.py`, `test_morning_audit.py`), then the live audit.
+`python3 scripts/morning_pipeline.py` runs, in order: the listing quality gate (`scripts/guards/listing_quality_gate.py`), recheck, predeploy (`daily_deep_audit.py --predeploy`), the local audit (`daily_deep_audit.py`), the tests (`test_morning_pipeline.py`, `test_refresh_pr_build.py`, `test_publish_gate.py`, `test_morning_audit.py`, `test_listing_quality_gate.py`), then the live audit.
 
 The first failing step stops the run with a nonzero exit. One file is written, `reports/pipeline-failure-<YYYY-MM-DD>.md`, using the Pacific date. The last stdout line is:
 

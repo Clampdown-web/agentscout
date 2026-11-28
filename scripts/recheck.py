@@ -1,6 +1,6 @@
 """Standing recheck (Oct 18, 2026): run after every build and before every commit. Exit 1 if any check fails.
 Checks: duplicates (scripts/dedupe_check.py), off-topic share per list page (scripts/check_relevance.py --strict),
-logos (scripts/check_logos.py, when present), no sideways scroll on phones (scripts/check_overflow.py), sponsor page stays noindex and out of the sitemap (PR #171). Stripe links stay."""
+logos (scripts/check_logos.py, when present), no sideways scroll on phones (scripts/check_overflow.py), sponsor page stays noindex and out of the sitemap (PR #171), listing quality (scripts/guards/listing_quality_gate.py, docs/LISTING_RULES.md). Stripe links stay."""
 import subprocess,sys,os,re
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def run(name,cmd):
@@ -28,5 +28,6 @@ if os.path.exists("sponsor.html"):
     if not ok:
         print("RECHECK FAILED: sponsor")
         sys.exit(1)
+run("listing quality",[sys.executable,"scripts/guards/listing_quality_gate.py"])
 print("RECHECK passed")
 sys.exit(0)
