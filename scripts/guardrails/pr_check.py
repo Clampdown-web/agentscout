@@ -10,7 +10,8 @@ are excluded from the free cap.
 It also runs scripts/lint_listing_copy.py on listing fields added or
 changed in the PR (description, pricing_detail, long, features, FAQ answers),
 and scripts/lint_seo_terms.py so a rewrite cannot drop product, client,
-category, protocol, or official MCP/docs terms from a listing title or meta.
+category, or protocol terms from a listing title or meta. URLs, version
+strings, and the abbreviations e.g. and i.e. are not required search terms.
 
 Exit 1 prints every failure. Exit 0 means the pull request passed.
 """
