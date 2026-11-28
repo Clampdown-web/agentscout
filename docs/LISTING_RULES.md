@@ -8,6 +8,21 @@ The numbers live in `data/listing_rules.json`. The script that enforces them is 
 
 Some listings ship with one sentence copied from the tool's own site. That sentence is the summary, the About text, the FAQ answer, and the meta description. The rest of the page is the directory template, and the price says it is not verified. These rules stop a new page, or a page newly opened to search engines, from publishing in that shape.
 
+## New listings
+
+Owner requirement, 28 Nov 2026, 12:03 PM Pacific.
+
+Every new listing must meet this minimum before it can publish. This covers tools added by add_tools, the morning pipeline and daily discovery, and maker submissions.
+
+- The description is at least 120 characters and at least 20 words.
+- The listing has at least 4 product-specific sentences.
+- The listing has a feature or an audience detail.
+- The main copy is natural writing, with no raw URLs and no tech strings.
+- Pricing is verified at the source, and the check date is recorded.
+- No invented details.
+
+A new listing that fails this minimum is blocked. It is held out of publishing and flagged for owner review. A listing that is already live stays report-only.
+
 ## Description length
 
 A description must be at least 120 characters and at least 20 words.
@@ -69,4 +84,4 @@ The daily free indexable page cap is 2. That is the owner rule as of 28 Nov 2026
 
 ## Already on the site
 
-Listings already on main keep their pages. The gate reports them. It blocks only a new listing, or a noindex-to-indexable flip, that breaks the length rule, the one-sentence rule, or the enrichment bar above. A held `copy_source` row is the exception that ships noindex without failing the run. Star counts, link-check dates, and logo paths are not copy changes.
+Listings already on main keep their pages. The gate reports them. It blocks a new listing that misses the new-listing minimum, and it blocks a noindex-to-indexable flip that breaks the length rule, the one-sentence rule, or the enrichment bar above. A held `copy_source` row that already exists ships noindex without failing the run. Star counts, link-check dates, and logo paths are not copy changes.

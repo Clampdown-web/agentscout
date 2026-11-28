@@ -74,6 +74,19 @@ DEFAULT_RULES: dict[str, Any] = {
     "min_description_chars": 120,
     "min_description_words": 20,
     "min_unique_sentences_for_index": 4,
+    "min_product_sentences": 4,
+    "new_listing_minimum": {
+        "min_description_chars": 120,
+        "min_description_words": 20,
+        "min_product_sentences": 4,
+        "require_feature_or_audience": True,
+        "forbid_raw_urls_in_main_copy": True,
+        "forbid_tech_strings_in_main_copy": True,
+        "require_pricing_verified_at_source": True,
+        "require_pricing_check_date": True,
+        "forbid_invented_details": True,
+        "applies_to": ["add_tools", "morning_pipeline", "daily discovery", "maker submissions"],
+    },
     "min_sentence_words": 4,
     "near_duplicate_jaccard": 0.82,
     "review_sources": ["directory", "research"],
@@ -591,6 +604,100 @@ def _join(reasons: list[str]) -> str:
     return "; ".join(reasons)
 
 
+_URL_RE = re.compile(r"https?://|www\.", re.I)
+_VERSION_RE = re.compile(r"\b(?:v|version\s+)?\d+\.\d+\.\d+\b", re.I)
+_SNAKE_RE = re.compile(r"\b[a-z][a-z0-9]*_[a-z0-9_]+\b")
+_IP_RE = re.compile(r"\b\d{1,3}(?:\.\d{1,3}){3}\b")
+_CHECK_DATE_RE = re.compile(
+    r"\b\d{4}-\d{2}-\d{2}\b"
+    r"|\b\d{1,2}\s+(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{4}\b"
+    r"|\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]*\s+\d{1,2},?\s+\d{4}\b",
+    re.I,
+)
+
+
+def _main_copy_chunks(tool: dict, rich: dict) -> list[str]:
+    chunks: list[str] = [str(tool.get("description") or "")]
+    chunks.extend(_as_text(rich.get("long")))
+    chunks.extend(_as_text(rich.get("who")))
+    chunks.extend(_as_text(rich.get("features")))
+    chunks.extend(_as_text(rich.get("pros")))
+    chunks.extend(_as_text(rich.get("cons")))
+    chunks.extend(_faq_answers(rich))
+    chunks.extend(_as_text(tool.get("pricing_detail")))
+    chunks.extend(_as_text(tool.get("pricing_note")))
+    chunks.extend(_as_text(rich.get("pricing")))
+    return [chunk for chunk in chunks if chunk.strip()]
+
+
+def product_sentences(tool: dict, rich: dict, rules: dict) -> list[str]:
+    """Unique product sentences in the main copy. Template lines do not count."""
+    minimum = int(rules["min_sentence_words"])
+    threshold = float(rules["near_duplicate_jaccard"])
+    found: list[str] = []
+    for chunk in _main_copy_chunks(tool, rich or {}):
+        for sentence in split_sentences(chunk):
+            if len(words(sentence)) < minimum:
+                continue
+            if _boilerplate(sentence):
+                continue
+            if any(nearly(sentence, earlier, threshold) for earlier in found):
+                continue
+            found.append(sentence)
+    return found
+
+
+def _new_minimum(rules: dict) -> dict[str, Any]:
+    raw = rules.get("new_listing_minimum")
+    return raw if isinstance(raw, dict) else {}
+
+
+def new_listing_problems(tool: dict, rich: dict, rules: dict) -> list[str]:
+    """Failures of the new-upload minimum. Empty when the listing may publish."""
+    if not is_listing(tool):
+        return []
+    spec = _new_minimum(rules)
+    problems: list[str] = []
+    length = length_problem(tool, rules)
+    if length:
+        problems.append(length)
+    need = int(spec.get("min_product_sentences") or rules.get("min_product_sentences") or 4)
+    count = len(product_sentences(tool, rich or {}, rules))
+    if count < need:
+        noun = "sentence" if count == 1 else "sentences"
+        problems.append(f"it has {count} product-specific {noun}, and a new listing needs at least {need}")
+    if spec.get("require_feature_or_audience", True) and not has_feature_or_audience(tool, rich or {}, rules):
+        problems.append("it has no feature or audience detail")
+    blob = "\n".join(_main_copy_chunks(tool, rich or {}))
+    if spec.get("forbid_raw_urls_in_main_copy", True) and _URL_RE.search(blob):
+        problems.append("the main copy contains a raw URL")
+    tech = []
+    if spec.get("forbid_tech_strings_in_main_copy", True):
+        if _VERSION_RE.search(blob):
+            tech.append("a version string")
+        if _SNAKE_RE.search(blob):
+            tech.append("a snake_case tech string")
+        if _IP_RE.search(blob):
+            tech.append("an IP address")
+    if tech:
+        problems.append("the main copy contains " + " and ".join(tech))
+    unverified = {str(item).strip().lower() for item in rules.get("unverified_pricing") or []}
+    label = str(tool.get("pricing") or "").strip().lower()
+    notes = " ".join(
+        _as_text(tool.get("pricing_detail"))
+        + _as_text(tool.get("pricing_note"))
+        + _as_text(tool.get("pricing_checked"))
+        + _as_text(rich.get("pricing"))
+    )
+    if spec.get("require_pricing_verified_at_source", True) and label in unverified:
+        problems.append("pricing is not verified at the source")
+    if spec.get("require_pricing_check_date", True) and not _CHECK_DATE_RE.search(notes):
+        problems.append("the pricing check date is not recorded")
+    if is_repeated_one_liner(tool, rich or {}, rules):
+        problems.append(ONE_LINER_REASON)
+    return problems
+
+
 def classify_listing(
     tool: dict,
     rich: dict,
@@ -602,6 +709,13 @@ def classify_listing(
     fast_track: bool,
 ) -> tuple[str | None, str]:
     """Return (kind, message). kind is block, hold, report, or None."""
+    if new and is_listing(tool):
+        problems = new_listing_problems(tool, rich, rules)
+        if problems:
+            return "block", (
+                f"Blocked {_label(tool)}: this new listing is held out of publishing and flagged for owner review. "
+                f"{_join(problems)}."
+            )
     if is_held(tool, rules):
         source = copy_source_of(tool, rules)
         message = (
@@ -640,10 +754,10 @@ def classify_listing(
     if not reasons:
         return None, ""
 
-    if fast_track:
+    if fast_track and not new:
         message = (
             f"Report only, {_label(tool)}: {_join(reasons)}. "
-            f"Paid Fast-Track enrichment runs before the index flip, so this listing does not fail the build."
+            f"Paid Fast-Track enrichment runs before the index flip, so this existing listing does not fail the build."
         )
         return "report", message
 

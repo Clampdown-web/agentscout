@@ -105,7 +105,7 @@ def _listing(**overrides: object) -> dict:
         "description": GOOD,
         "source": "Reviewed submission",
         "pricing": "Paid",
-        "pricing_detail": "Plans start at $49 a month for one location on the maker's pricing page.",
+        "pricing_detail": "Plans start at $49 a month for one location on the maker's pricing page. Checked 2026-11-28.",
     }
     row.update(overrides)
     return row
@@ -131,6 +131,10 @@ class RuleTextTests(unittest.TestCase):
     def test_rules_document_states_the_owner_decisions(self) -> None:
         text = (ROOT / "docs" / "LISTING_RULES.md").read_text(encoding="utf-8")
         self.assertTrue(text.startswith("# Listing rules\n\nEvery scheduled run, build, enrichment, and ingest job must read this file first."))
+        self.assertIn("Every new listing must meet this minimum before it can publish.", text)
+        self.assertIn("flagged for owner review", text)
+        self.assertIn("at least 4 product-specific sentences", text)
+        self.assertIn("No invented details.", text)
         for phrase in (
             "120 characters",
             "20 words",
@@ -231,10 +235,8 @@ class GateBehaviorTests(unittest.TestCase):
         return gate.evaluate(self.repo.path, base, "HEAD")
 
     def test_hold_does_not_fail_the_run(self) -> None:
-        # A held row can be new, short, and even indexed in the diff.
-        # It ships noindex by policy and must not fail the build or the PR.
-        self.repo.write_json("tools.json", [])
-        base = self.repo.commit("empty")
+        # An existing copy_source row stays a hold: noindex, and it does not fail the run.
+        # A new upload that misses the minimum is blocked instead, in the test below.
         row = _listing(
             slug="promarkia",
             name="Promarkia",
@@ -246,8 +248,10 @@ class GateBehaviorTests(unittest.TestCase):
             pricing_detail="",
         )
         self.repo.write_json("tools.json", [row])
-        self.repo.write("tools/promarkia.html", page(KAGI, noindex=False))
-        self.repo.commit("held directory row")
+        self.repo.write("tools/promarkia.html", page(KAGI, noindex=True))
+        base = self.repo.commit("existing held row")
+        self.repo.write("README.md", "no listing change\n")
+        self.repo.commit("docs only")
         result = self._evaluate(base)
         self.assertEqual(result.blocks, [])
         self.assertEqual(result.exit_code, 0)
@@ -256,6 +260,23 @@ class GateBehaviorTests(unittest.TestCase):
         self.assertIn("noindex", result.holds[0].lower())
         self.assertIn("does not fail", result.holds[0].lower())
         self.assertIn("promarkia", gate.held_slugs([row]))
+
+    def test_too_short_new_upload_is_blocked_for_owner_review(self) -> None:
+        row = _listing(
+            slug="tiny-upload",
+            name="Tiny Upload",
+            description=KAGI,
+            pricing="See site",
+            pricing_detail="",
+            fast_track=True,
+        )
+        messages = gate.blocks_for_new_listing(row)
+        self.assertTrue(messages, messages)
+        self.assertIn("under the minimum", messages[0])
+        self.assertIn("held out of publishing", messages[0])
+        self.assertIn("flagged for owner review", messages[0])
+        ready = _listing(slug="northwind-desk", name="Northwind Desk", description=GOOD)
+        self.assertEqual(gate.blocks_for_new_listing(ready, RICH), [])
 
     def test_new_short_description_blocks_and_an_existing_edit_does_not(self) -> None:
         existing = _listing(
