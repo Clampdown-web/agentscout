@@ -127,6 +127,7 @@ describe("prompt submissions", { concurrency: false }, () => {
     assert.match(message.text, /Title: Fix <script>alert\(1\)<\/script> tests/);
     assert.match(message.text, /Stored key: prompt:/);
     assert.match(message.text, /Category: coding-agents/);
+    assert.match(message.text, /^Referrer: $/m);
     // The builder agrees with what the handler sent.
     const record = JSON.parse([...kv.store.values()][0].value);
     assert.deepEqual(message, buildPromptNotificationEmail(record, [...kv.store.keys()][0]));
@@ -266,6 +267,38 @@ describe("prompt submissions", { concurrency: false }, () => {
     const result = await handlePromptSubmit(promptBody(), null);
     assert.equal(result.handled, true);
     assert.equal(result.status, 503);
+  });
+
+  test("a prompt stores a sanitized referrer and the email has one Referrer line", async () => {
+    const kv = fakeKv();
+    const sent = [];
+    const long = "https://news.example/item?" + "q".repeat(400);
+    const result = await handlePromptSubmit(promptBody({
+      referrer: long,
+      name: 'Title with <tag> & "quotes"',
+    }), kv, 1795019000000, async (message) => { sent.push(message); });
+    assert.equal(result.status, 200);
+    const record = JSON.parse([...kv.store.values()][0].value);
+    assert.equal(record.referrer.length, 300);
+    assert.equal(record.referrer.startsWith("https://news.example/item?"), true);
+    assert.equal(sent.length, 1);
+    const lines = sent[0].text.split("\n").filter((line) => line.startsWith("Referrer:"));
+    assert.deepEqual(lines, [`Referrer: ${record.referrer}`]);
+    assert.ok(sent[0].html.includes("Referrer"));
+    assert.ok(!sent[0].html.includes("<tag>"));
+  });
+
+  test("an invalid or own-host referrer is stored empty and does not reject the prompt", async () => {
+    const kv = fakeKv();
+    const sent = [];
+    const result = await handlePromptSubmit(promptBody({
+      referrer: "https://user:secret@www.agentscouthq.com/submit.html",
+    }), kv, Date.now(), async (message) => { sent.push(message); });
+    assert.equal(result.status, 200);
+    const record = JSON.parse([...kv.store.values()][0].value);
+    assert.equal(record.referrer, "");
+    assert.match(sent[0].text, /^Referrer: $/m);
+    assert.equal(sent[0].text.includes("secret"), false);
   });
 
   test("validatePromptSubmission rejects a non-object body", () => {

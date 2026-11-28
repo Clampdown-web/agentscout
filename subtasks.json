@@ -3701,24 +3701,27 @@
 "mcp-servers"
 ],
 "altmetric-mcp": [
+"planning-tasks",
 "vector-rag",
 "marketing-agents",
 "research-agents",
 "guardrails",
-"mcp-servers"
+"local-models"
 ],
 "playgama-mcp": [
 "mcp-servers",
 "games"
 ],
 "ifttt-mcp": [
-"mcp-servers"
+"mcp-gateways",
+"rules-config"
 ],
 "rocketreach-mcp": [
-"text-to-sql",
+"planning-tasks",
+"token-costs",
 "voice-phone",
 "email-agents",
-"mcp-servers"
+"rules-config"
 ],
 "sonatype-mcp": [
 "mcp-servers"
@@ -3746,8 +3749,10 @@
 "video-editing"
 ],
 "printfriendly-mcp": [
+"planning-tasks",
 "vector-rag",
-"mcp-servers"
+"voice-phone",
+"marketing-agents"
 ],
 "devcycle-mcp": [
 "codebase-context",
@@ -3804,8 +3809,7 @@
 "mcp-servers"
 ],
 "chainstack-mcp": [
-"mcp-servers",
-"vfx-compositing"
+"vector-rag"
 ],
 "polar-analytics-mcp": [
 "marketing-agents",
@@ -3815,7 +3819,7 @@
 "voice-phone",
 "chat-app-agents",
 "email-agents",
-"mcp-servers"
+"terminal-agents"
 ],
 "daily-dev-mcp": [
 "mcp-servers"
@@ -3828,10 +3832,9 @@
 "mcp-servers"
 ],
 "frase-mcp": [
-"marketing-agents",
 "research-agents",
-"observability",
-"mcp-servers"
+"computer-use",
+"local-models"
 ],
 "cypress-cloud-mcp": [
 "mcp-servers",
@@ -3850,8 +3853,9 @@
 "mcp-servers"
 ],
 "lusha-mcp": [
-"agent-auth",
-"mcp-servers"
+"planning-tasks",
+"voice-phone",
+"email-agents"
 ],
 "logo-dev-mcp": [
 "mcp-servers"
@@ -3870,7 +3874,7 @@
 ],
 "locize-mcp": [
 "agent-memory",
-"mcp-servers"
+"video-editing"
 ],
 "unleash-mcp": [
 "mcp-servers"
@@ -3929,7 +3933,7 @@
 ],
 "pandadoc-mcp": [
 "vector-rag",
-"mcp-servers"
+"rules-config"
 ],
 "smartbear-mcp": [
 "browser-automation",
@@ -21763,5 +21767,147 @@
 "workflow-automation",
 "stem-separation",
 "rules-config"
+],
+"verdict-protocol": [
+"vfx-compositing",
+"mastering"
+],
+"omnigate": [
+"agent-wallets",
+"agent-payments",
+"voice-phone",
+"mastering"
+],
+"claimgate": [
+"vfx-compositing",
+"mixing"
+],
+"agent-verify": [
+"mcp-servers",
+"stem-separation",
+"mastering"
+],
+"clipshrink": [
+"agent-payments",
+"vector-rag",
+"browser-automation",
+"local-models",
+"subtitles-transcripts",
+"video",
+"images-design"
+],
+"nest-pixel": [
+"color-upscaling",
+"video-editing",
+"rules-config"
+],
+"tunedgift": [
+"agent-memory",
+"planning-tasks",
+"video"
+],
+"anxinzhuan": [
+"voice-phone",
+"mcp-servers",
+"local-models",
+"subtitles-transcripts",
+"dialogue-cleanup",
+"video",
+"mobile"
+],
+"sheru-bhai-ai-photo-generator": [],
+"conecto": [
+"voice-phone",
+"email-agents",
+"ai-dubbing-voices"
+],
+"vertov": [
+"computer-use",
+"mcp-servers",
+"subtitles-transcripts",
+"video"
+],
+"text-match-cut-art": [
+"marketing-agents",
+"video",
+"images-design"
+],
+"opendesign": [
+"planning-tasks",
+"local-models",
+"vfx-compositing",
+"video",
+"images-design"
+],
+"agent-browser": [
+"browser-automation",
+"computer-use",
+"terminal-agents",
+"stem-separation"
+],
+"video-use": [
+"browser-automation",
+"video-editing",
+"dialogue-cleanup",
+"video"
+],
+"multica": [
+"planning-tasks",
+"voice-phone"
+],
+"ifixai": [],
+"tooljet": [
+"observability",
+"mcp-servers"
+],
+"perplexity-api-mcp": [
+"voice-phone",
+"sandboxes",
+"mcp-servers",
+"vfx-compositing",
+"stem-separation"
+],
+"codegraph": [
+"codebase-context",
+"local-models"
+],
+"openshorts": [
+"planning-tasks",
+"subtitles-transcripts",
+"video-editing",
+"ai-dubbing-voices",
+"video"
+],
+"mr-office": [
+"vector-rag",
+"computer-use",
+"ide-agents",
+"video-editing"
+],
+"ai-website-cloner": [],
+"supergateway": [
+"mcp-gateways",
+"mcp-servers",
+"local-models",
+"stem-separation"
+],
+"spec-workflow-mcp": [
+"planning-tasks",
+"observability",
+"workflow-automation",
+"ide-agents"
+],
+"markdownify-mcp": [
+"vector-rag",
+"subtitles-transcripts",
+"stem-separation",
+"images-design"
+],
+"pal-mcp": [
+"voice-phone",
+"workflow-automation",
+"local-models",
+"terminal-agents",
+"stem-separation"
 ]
 }

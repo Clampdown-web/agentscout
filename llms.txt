@@ -1,12 +1,12 @@
 # AgentScout
 
-> AgentScout is a curated, read-only directory of 6,098 AI agent tools in 40 categories, including 3,222 MCP servers. Checked daily, 3,200 of 3,221 checked servers live, last checked 2026-11-27. +1 listed, not yet checked. Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
+> AgentScout is a curated, read-only directory of 6,125 AI agent tools in 40 categories, including 3,232 MCP servers. Checked daily, 3,207 of 3,232 checked servers live, last checked 2026-11-28. Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
 
 <!-- mcp-reach:start -->
 
 ## MCP server reachability
 
-Checked daily, 3,200 of 3,221 checked servers live, last checked 2026-11-27. +1 listed, not yet checked.
+Checked daily, 3,207 of 3,232 checked servers live, last checked 2026-11-28.
 
 Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT.
 
@@ -25,7 +25,7 @@ Contact: support@agentscouthq.com
 X: https://x.com/AgentScoutHQ, https://x.com/clampdown19
 MCP Registry ID: com.agentscouthq/directory
 MCP Endpoint: https://mcp.agentscouthq.com/mcp (and https://mcp.agentscouthq.com/mcp — 100% free, read-only, no API key or x402 wallet required)
-Catalog last checked: 2026-11-27 (Pacific)
+Catalog last checked: 2026-11-28 (Pacific)
 
 ## For AI agents
 
@@ -45,7 +45,7 @@ Catalog last checked: 2026-11-27 (Pacific)
 
 ## Machine-readable catalog
 
-- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,222 verified MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
+- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,232 verified MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
 - [api/tools.json](https://agentscouthq.com/api/tools.json): full catalog with counts and check date
 - [tools.json](https://agentscouthq.com/tools.json): same tools in the site's internal format
 - [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99/wk) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
@@ -63,7 +63,7 @@ Catalog last checked: 2026-11-27 (Pacific)
 - [MCP server status](https://agentscouthq.com/mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history
 - [Link-check status](https://agentscouthq.com/status.json): last-checked time, live or down status, and check history for every MCP server
 - [AgentScout MCP server](https://agentscouthq.com/mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance
-- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,222 tools
+- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,232 tools
 - [New tools, last 30 days](https://agentscouthq.com/new.html)
 - [AI agent news](https://agentscouthq.com/news/): daily AI agent and MCP news stories with sources
 - [Free AI agent tools](https://agentscouthq.com/free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory
@@ -83,34 +83,34 @@ Catalog last checked: 2026-11-27 (Pacific)
 
 ## Categories
 
-- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3222 tools
+- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3232 tools
 - [frameworks](https://agentscouthq.com/categories/frameworks.html): 418 tools
-- [coding](https://agentscouthq.com/categories/coding.html): 323 tools
-- [agent infra](https://agentscouthq.com/categories/agent-infra.html): 172 tools
-- [video generation](https://agentscouthq.com/categories/video-generation.html): 136 tools
+- [coding](https://agentscouthq.com/categories/coding.html): 326 tools
+- [agent infra](https://agentscouthq.com/categories/agent-infra.html): 173 tools
+- [video generation](https://agentscouthq.com/categories/video-generation.html): 139 tools
 - [personal agents](https://agentscouthq.com/categories/personal-agents.html): 135 tools
-- [browser/computer use](https://agentscouthq.com/categories/browser-computer-use.html): 112 tools
+- [browser/computer use](https://agentscouthq.com/categories/browser-computer-use.html): 113 tools
 - [crypto](https://agentscouthq.com/categories/crypto.html): 100 tools
 - [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 98 tools
 - [memory & RAG](https://agentscouthq.com/categories/memory-rag.html): 92 tools
-- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 80 tools
-- [image generation](https://agentscouthq.com/categories/image-generation.html): 76 tools
+- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 81 tools
+- [image generation](https://agentscouthq.com/categories/image-generation.html): 77 tools
+- [voice](https://agentscouthq.com/categories/voice.html): 74 tools
 - [business agents](https://agentscouthq.com/categories/business-agents.html): 74 tools
-- [voice](https://agentscouthq.com/categories/voice.html): 73 tools
 - [security & governance](https://agentscouthq.com/categories/security-governance.html): 73 tools
-- [evals & observability](https://agentscouthq.com/categories/evals-observability.html): 70 tools
+- [evals & observability](https://agentscouthq.com/categories/evals-observability.html): 71 tools
 - [research](https://agentscouthq.com/categories/research.html): 68 tools
+- [productivity](https://agentscouthq.com/categories/productivity.html): 67 tools
 - [film & TV production](https://agentscouthq.com/categories/film-tv-production.html): 66 tools
-- [productivity](https://agentscouthq.com/categories/productivity.html): 65 tools
-- [music production](https://agentscouthq.com/categories/music-production.html): 54 tools
+- [music production](https://agentscouthq.com/categories/music-production.html): 55 tools
+- [graphic design & branding](https://agentscouthq.com/categories/graphic-design-branding.html): 52 tools
 - [3D & concept art](https://agentscouthq.com/categories/3d-concept-art.html): 51 tools
-- [graphic design & branding](https://agentscouthq.com/categories/graphic-design-branding.html): 51 tools
 - [customer support](https://agentscouthq.com/categories/customer-support.html): 44 tools
 - [sandboxes & code execution](https://agentscouthq.com/categories/sandboxes-code-execution.html): 41 tools
 - [no-code builders](https://agentscouthq.com/categories/no-code-builders.html): 41 tools
 - [models & local runtimes](https://agentscouthq.com/categories/models-local-runtimes.html): 33 tools
+- [app builders](https://agentscouthq.com/categories/app-builders.html): 33 tools
 - [data & analytics](https://agentscouthq.com/categories/data-analytics.html): 33 tools
-- [app builders](https://agentscouthq.com/categories/app-builders.html): 32 tools
 - [DevOps & cloud](https://agentscouthq.com/categories/devops-cloud.html): 32 tools
 - [film & TV audio](https://agentscouthq.com/categories/film-tv-audio.html): 31 tools
 - [vision](https://agentscouthq.com/categories/vision.html): 27 tools
@@ -192,8 +192,35 @@ Catalog last checked: 2026-11-27 (Pacific)
 
 ## Recently added
 - [All new tools, last 30 days](https://agentscouthq.com/new.html)
-- Tools added in the last 2 days (2026-11-27 to 2026-11-28): 21
+- Tools added in the last 2 days (2026-11-27 to 2026-11-28): 48
 
+- [PAL MCP](https://agentscouthq.com/tools/pal-mcp.html) (added 2026-11-28): PAL MCP, formerly Zen MCP, is a provider layer that lets one coding CLI use several model providers in the same workflow, including Claude, Gemini, OpenAI, OpenRouter, Azure, Grok and a local model. GitHub records the license as NOASSERTION, so this listing does not call it an OSI license. There is no separate product site. GitHub BeehiveInnovations/pal-mcp-server showed 11,865 stars and 1,041 forks on 28 Nov 2026. The README section checked that day did not list a dollar price. You still pay the model providers you connect.
+- [Markdownify MCP](https://agentscouthq.com/tools/markdownify-mcp.html) (added 2026-11-28): Markdownify MCP converts PDFs, images, audio, Word, Excel, PowerPoint and web pages into Markdown so an assistant can read them. Audio conversion includes a transcript. The repository is MIT and has no separate product site. GitHub zcaceres/markdownify-mcp recorded MIT, 3,009 stars and 253 forks on 28 Nov 2026. The README section checked that day did not list a dollar price.
+- [Spec Workflow MCP](https://agentscouthq.com/tools/spec-workflow-mcp.html) (added 2026-11-28): Spec Workflow MCP is a GPL-3.0 server for spec-driven development. It gives a coding agent a structured workflow plus a web dashboard and a VS Code extension so you can watch the work. The README says the maintainer has paused updates for personal reasons and plans to return. The repository was still public on 28 Nov 2026. GitHub Pimzino/spec-workflow-mcp recorded GPL-3.0, 4,305 stars and 360 forks that day. The README does not list a dollar price.
+- [Supergateway](https://agentscouthq.com/tools/supergateway.html) (added 2026-11-28): Supergateway runs a local MCP server, the kind that only speaks over standard input, so a remote client can reach it over server-sent events or WebSockets. One command does the bridge. The repository is MIT. It has no separate product site. GitHub supercorp-ai/supergateway recorded MIT, 2,989 stars and 271 forks on 28 Nov 2026. The README does not list a dollar price.
+- [AI Website Cloner](https://agentscouthq.com/tools/ai-website-cloner.html) (added 2026-11-28): AI Website Cloner is an MIT template. You give a coding agent a public page and it rebuilds that page as a Next.js app. The README says the best results are with Claude Code, and that Codex, Cursor and OpenCode also work. GitHub JCodesMore/ai-website-cloner-template recorded MIT, 39,922 stars and 5,937 forks on 28 Nov 2026. The README section checked that day did not list a dollar price.
+- [MR Office](https://agentscouthq.com/tools/mr-office.html) (added 2026-11-28): MR Office is an AI office suite for Word, Excel, PowerPoint and PDF files, on the web and in a free desktop app, with an assistant that edits the file itself and shows the change before you keep it. The editors' source is AGPL-3.0. Individuals and small teams can use the online and desktop apps free, with a free daily AI allowance. Heavier hosted use is Starter at US$29 a month for 5,000 sessions or Pro at US$149 a month for 40,000 sessions. GitHub XinaTian/MROffice recorded AGPL-3.0, 5,338 stars and 437 forks on 28 Nov 2026.
+- [OpenShorts](https://agentscouthq.com/tools/openshorts.html) (added 2026-11-28): OpenShorts turns a long video into vertical shorts with moment detection, face tracking, subtitles and dubbing, and it can generate video clips for TikTok and Reels. You can self-host it for free under MIT, with no watermark. The hosted cloud has a free plan (the first video up to 60 minutes, then 20 minutes a month, with a watermark) and paid plans from $12 a month that remove the watermark. The README also lists a $12 plan at 100 minutes a month. GitHub mutonby/openshorts recorded MIT, 10,004 stars and 2,130 forks on 28 Nov 2026.
+- [CodeGraph](https://agentscouthq.com/tools/codegraph.html) (added 2026-11-28): CodeGraph builds a local knowledge graph of a codebase and keeps it in sync as the code changes, so a coding agent can pull a smaller, more exact slice of context. The README says it stays on your machine and works with Claude Code, Codex, Cursor, Gemini and other coding agents. The repository is MIT. GitHub colbymchenry/codegraph recorded MIT, 79,005 stars and 5,271 forks on 28 Nov 2026. The README section checked that day did not list a dollar price.
+- [Perplexity API MCP](https://agentscouthq.com/tools/perplexity-api-mcp.html) (added 2026-11-28): Perplexity API MCP is Perplexity's official MCP server for the API platform. An assistant calls it with an API key. The repository is MIT. GitHub perplexityai/modelcontextprotocol recorded MIT, 2,663 stars and 399 forks on 28 Nov 2026. The README does not list a separate dollar price for the server. API usage is billed by Perplexity and was not copied here. This listing is the API server, not the Perplexity SPACE sandbox.
+- [ToolJet](https://agentscouthq.com/tools/tooljet.html) (added 2026-11-28): ToolJet is an open-source builder for internal tools, dashboards and business apps on data you already have. ToolJet AI turns a description into pages and queries, and a coding agent can build through ToolJet's MCP server against the real component contracts. You can self-host it or use ToolJet Cloud. The repository is AGPL-3.0. GitHub ToolJet/ToolJet recorded AGPL-3.0, 41,320 stars and 5,525 forks on 28 Nov 2026. The README section checked that day did not list a cloud price.
+- [iFixAi](https://agentscouthq.com/tools/ifixai.html) (added 2026-11-28): iFixAi is an independent auditor for AI agents. A person or the agent itself can run a check on whether the agent did what it was supposed to do. The repository is Apache-2.0. GitHub ifixai-ai/iFixAi recorded Apache-2.0, 47,714 stars and 1,844 forks on 28 Nov 2026. The README section checked that day did not list a dollar price.
+- [Multica](https://agentscouthq.com/tools/multica.html) (added 2026-11-28): Multica is a shared task board where people and AI coding agents work as teammates. You assign an issue, the agent reports progress, and a person reviews the result. The README calls it source-available and self-hostable. GitHub records the license as NOASSERTION, so this listing does not call it an OSI license. GitHub multica-ai/multica showed 58,253 stars and 7,667 forks on 28 Nov 2026. The README section checked that day did not list a dollar price.
+- [video-use](https://agentscouthq.com/tools/video-use.html) (added 2026-11-28): video-use lets a coding agent edit raw footage on your machine: it can generate video output from a folder of clips, drop filler words, and grade the color. The README says it is MIT and fully open source, and that a cloud version is on a waitlist. No dollar price was in the README section checked on 28 Nov 2026. GitHub browser-use/video-use recorded MIT, 31,690 stars and 3,666 forks that day.
+- [agent-browser](https://agentscouthq.com/tools/agent-browser.html) (added 2026-11-28): agent-browser is Vercel Labs' Apache-2.0 command-line tool that lets an AI agent open a page, read it as an accessibility tree, and act on elements from the shell. It is the browser tool. Agent Desktop, already listed, is the separate computer-use layer for desktop apps on the same site. GitHub vercel-labs/agent-browser recorded Apache-2.0, 54,397 stars and 3,793 forks on 28 Nov 2026. The README does not list a dollar price.
+- [OpenDesign](https://agentscouthq.com/tools/opendesign.html) (added 2026-11-28): OpenDesign is a local-first workspace where a team and coding agents make prototypes, sites, decks, images and video together. The repository is Apache-2.0. The README's star celebration says the first month of Go credits is $8, with up to $120 in monthly credits for eligible models, and that personal plans include API access for coding agents. GitHub nexu-io/open-design recorded Apache-2.0, 109,957 stars and 12,400 forks on 28 Nov 2026. It is a different repository from the html-video and html-anything tools on the same site.
+- [Text Match Cut Art](https://agentscouthq.com/tools/text-match-cut-art.html) (added 2026-11-28): Text Match Cut Art turns a short phrase into a fast newspaper-style video. The words stay in place while headlines and layouts change around them. You can preview a square, vertical or landscape frame and download it with no sign-up, no ads and no watermark. The generator is free. The same site also links to other AI video and image tools. This listing is only the text match cut generator.
+- [Vertov](https://agentscouthq.com/tools/vertov.html) (added 2026-11-28): Vertov records a screen, transcribes it, and lets Claude, ChatGPT or Codex read the video as a brief. The MCP server, after you sign in, can list videos, read a transcript and upload a recording for a share link. The pricing page on 28 Nov 2026 listed Free at $0 a month for 180 minutes, Pro at $9 a month or $90 a year for 25 hours, Team at $29 a month or $290 a year for 125 hours, and Business from $99 a month or $990 a year for 500 hours. Extra seats are not charged. The MCP docs say free workspaces share 3 AI runs a month.
+- [Conecto](https://agentscouthq.com/tools/conecto.html) (added 2026-11-28): Conecto gives an assistant a small-business back office: contacts and deals, email, phone, invoices and books, across the areas the homepage groups as 52. The agent pays per call from one balance. A new account starts with $1 of credit. Changing a record costs $0.01, and reading your own data is free up to one million reads. Top-ups run from $5 to $5,000 with a 7% fee plus $0.35. There is no subscription. The bookkeeping tool already has its own listing. This page is the wider product.
+- [Sheru Bhai AI Photo Generator](https://agentscouthq.com/tools/sheru-bhai-ai-photo-generator.html) (added 2026-11-28): Sheru Bhai AI Photo Generator turns a portrait you upload into a photo with Sheru Bhai, a fictional lion character in a white suit. You pick a scene such as a palace, a red carpet or a cricket ground. No prompt writing is required. A verified account gets one free photo at the lowest resolution, once, and at most 30 new trial credits are granted across the site per day. Higher resolutions use more credits. Packs of 3, 10, 25 and 60 credits do not expire, and there is no subscription. Dollar prices were not printed on the pricing page on 28 Nov 2026. Finished photos stay in your account for 30 days. A failed try returns the credits.
+- [Anxinzhuan](https://agentscouthq.com/tools/anxinzhuan.html) (added 2026-11-28): Anxinzhuan (安心转) is an offline speech-to-text app for Windows, Mac, Linux and Android. It batches audio and video on the device, keeps speaker labels and timestamps, and can be called over a local MCP server. Files are not uploaded. The homepage says Chinese and English are the languages it focuses on, and the download is free. No paid price was on the homepage on 28 Nov 2026. It is a different product from VocoType, which types into the app you are using. Anxinzhuan is for batch transcripts of recordings you already have.
+- [TunedGift](https://agentscouthq.com/tools/tunedgift.html) (added 2026-11-28): TunedGift writes a personalized song from a memory you share, for a birthday, anniversary, wedding or other occasion. You review the lyrics, hear a one-minute preview, and pay only if you want the finished gift. The pricing page on 28 Nov 2026 listed one song at US$34.99, a second song at US$29 more, Pro at US$46.99 a month for 3 songs, and Platinum at US$219.99 a year (US$18.33 a month) for unlimited songs that year, plus wall art and videos on the monthly plans.
+- [Nest & Pixel](https://agentscouthq.com/tools/nest-pixel.html) (added 2026-11-28): Nest & Pixel's photo lab corrects a real photo of a room, a dish or a shop, then exports the sizes listing sites ask for. Enhance-only edits change light, colour and verticals and are rejected if a real object moves. You can also ask for clutter removal, a made bed, a tidy table, a blue sky or a dusk shot, which the real-estate page says count as alterations under California's listing-photo rules. The first photo is free. Packs are 10 photos for $19, 25 for $39 and 60 for $79, with two free revisions and no subscription. The studio's websites start from £600 with no monthly fee. This listing is the photo lab.
+- [ClipShrink](https://agentscouthq.com/tools/clipshrink.html) (added 2026-11-28): ClipShrink compresses video in the browser and also sells credit-based AI tools. Device files stay on the device for local compression, trimming, cropping, audio conversion, and image or PDF compression, and those local tools do not use credits. The AI side includes a video-to-text transcription, a video translator, a PDF translator and an image translator. Transcription costs 1 credit per started minute. Signup includes 10 welcome credits. The pricing page on 28 Nov 2026 listed a $9 pack of 750 credits and a $19 pack of 2,000 credits, one-time, with a 7-day refund on an unused pack, and it said checkout was not open yet.
+- [Agent Verify](https://agentscouthq.com/tools/agent-verify.html) (added 2026-11-28): Agent Verify is Script Master Labs' public board of AI agent work that has been checked and settled on Circle Arc. A job appears in the ledger only after it is verified. Until the first verified job lands, the board stays empty rather than showing sample rows. The page separates verified entries from activity that was only observed. On 28 Nov 2026 the live board did not list a dollar price. An MCP server can look up records, the ledger and service status.
+- [ClaimGate](https://agentscouthq.com/tools/claimgate.html) (added 2026-11-28): ClaimGate fact-checks a claim against live web sources and returns a verdict of supported, contradicted, mixed or unverifiable, with quotes checked against the fetched text. The pricing glance on 28 Nov 2026 says one check is 0.005 USDC on Base. The same page says a live check on 18 Nov 2026 quoted 0.03 USDC, and that the published proof checks paid 0.03 USDC. Preview, status, methodology and receipt reads are free. There is no subscription. This listing is not Verdict Protocol.
+- [OMNIGATE](https://agentscouthq.com/tools/omnigate.html) (added 2026-11-28): OMNIGATE is Script Master Labs' payment facilitator for agent calls that settle in USDC on Base and Arc. The fee is a flat 0.005 USDC per settlement. Standard payments inside a daily waiver, 500 a day in total and 100 a day per seller, pay no fee. Past that cap the payment still settles and the fee accrues instead of being refused. Settlement goes to the seller's own wallet, and the page says each settlement mints a receipt for the payer. No account is required to start. This listing is not SqueezeOS, Garage402 or HIVE402.
+- [Verdict Protocol](https://agentscouthq.com/tools/verdict-protocol.html) (added 2026-11-28): Verdict Protocol is Script Master Labs' paid decision endpoint for an autonomous agent. The agent submits a decision, pays in USDC on Base, and receives a signed receipt. The page on 28 Nov 2026 listed one verdict at 0.005 USDC, a sealed receipt at 0.005 USDC, an evidence pack at 0.01 USDC, and a dispute receipt at 0.05 USDC. There is no subscription and no API key. This listing is not Token Verdict.
 - [Kurodyne](https://agentscouthq.com/tools/kurodyne.html) (added 2026-11-27): Kurodyne is a marketplace of skills, prompts, automation workflows, software tools, spreadsheets and templates that AI agents can search. Its Catalog MCP server is free to use with no account, so agents can search products, read reviews and pull each product's README. Sellers use a separate Seller Console MCP to have their own agent publish products and answer buyers. Prices run from $5 to $500, with a 20% fee per sale and no listing or monthly fees. A person reviews every listing, and packages are malware-scanned and fingerprinted.
 - [Microsoft Agent Skills](https://agentscouthq.com/tools/microsoft-agent-skills.html) (added 2026-11-27): Microsoft Agent Skills is an MIT collection of skills, custom agents, AGENTS.md templates and MCP configuration for coding agents that use Azure SDKs and Microsoft AI Foundry. The README says the repo is still in progress and that the skill explorer lists 175 skills. Install is npx skills add microsoft/skills. The explorer at https://microsoft.github.io/skills/ returned HTTP 200 on 27 Nov 2026. GitHub microsoft/skills showed 3,255 stars and 376 forks that day.
 - [Agent Toolkit for AWS](https://agentscouthq.com/tools/agent-toolkit-for-aws.html) (added 2026-11-27): The Agent Toolkit for AWS gives coding agents tools, knowledge and guardrails for building on AWS. The README says it works with Claude Code, Codex, Cursor, Devin, Kiro and fx, and that the AWS CLI command is aws configure agent-toolkit. The CLI guide at that docs URL returned HTTP 200 on 27 Nov 2026. Plugins also install from Anthropic's Claude Code marketplace, including an aws-core plugin. GitHub aws/agent-toolkit-for-aws recorded Apache-2.0, 3,594 stars and 487 forks on 27 Nov 2026. The README did not list a separate toolkit price.
@@ -400,7 +427,6 @@ Catalog last checked: 2026-11-27 (Pacific)
 - [Open-source AI workflow automation tools](https://agentscouthq.com/s/open-source-workflow-automation-tools.html)
 - [OpenClaw and Hermes agents: hosting and tools](https://agentscouthq.com/s/openclaw-and-hermes-agent-hosting.html)
 - [Python AI agent frameworks](https://agentscouthq.com/s/python-ai-agent-frameworks.html)
-- [Self-hosted local AI agents](https://agentscouthq.com/s/self-hosted-local-ai-agents.html)
 - [AI coding agents for the terminal (CLI)](https://agentscouthq.com/s/terminal-ai-coding-agents.html)
 - [TypeScript and JavaScript AI agent frameworks](https://agentscouthq.com/s/typescript-ai-agent-frameworks.html)
 - [Web search APIs for AI agents](https://agentscouthq.com/s/web-search-apis-for-ai-agents.html)

@@ -1,3 +1,5 @@
+import { sanitizeReferrer } from "./submission-referrer.js";
+
 /**
  * Prompt submissions for the agentscout-image worker (api.agentscouthq.com).
  *
@@ -13,8 +15,10 @@
  *   { type: "prompt", name, website: "", github: "", category,
  *     pricing: "Free", desc, prompt, works_with, email, x,
  *     newsletter_optin, company, tool: "", how_found, found,
- *     found_other, turnstileToken }
- * where name is the prompt title (maxlength 80), prompt is the prompt text
+ *     found_other, referrer, turnstileToken }
+ * referrer is optional: the external http(s) page that sent the visitor,
+ * max 300 characters. A missing or invalid value is stored as "".
+ * name is the prompt title (maxlength 80), prompt is the prompt text
  * (maxlength 2000), category is one of the prompt categories below, and
  * works_with names the agents it works with (maxlength 120).
  *
@@ -114,6 +118,7 @@ export function validatePromptSubmission(body, now = Date.now()) {
     how_found: text(body.how_found),
     found: text(body.found),
     found_other: text(body.found_other),
+    referrer: sanitizeReferrer(body.referrer),
   };
   return { ok: true, record };
 }
@@ -155,16 +160,18 @@ export function buildPromptNotificationEmail(record, key) {
     ["How found", record.how_found],
     ["Found", record.found],
     ["Found (other)", record.found_other],
+    ["Referrer", sanitizeReferrer(record.referrer)],
     ["Newsletter opt-in", record.newsletter_optin],
     ["Stored key", key],
     ["Submitted (unix)", String(record.ts)],
   ];
+  const showLine = (label, value) => label === "Referrer" || (value !== "" && value !== undefined);
   const text = lines
-    .filter(([, value]) => value !== "" && value !== undefined)
+    .filter(([label, value]) => showLine(label, value))
     .map(([label, value]) => `${label}: ${value}`)
     .join("\n");
   const rows = lines
-    .filter(([, value]) => value !== "" && value !== undefined)
+    .filter(([label, value]) => showLine(label, value))
     .map(([label, value]) => `<tr><th align="left">${escapeHtml(label)}</th><td>${escapeHtml(String(value))}</td></tr>`)
     .join("");
   const html = `<p>A new prompt was submitted to AgentScout.</p><table>${rows}</table>`;
