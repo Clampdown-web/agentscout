@@ -3662,6 +3662,7 @@
 ],
 "lovable-mcp": [
 "voice-phone",
+"mcp-servers",
 "rules-config"
 ],
 "parse-ly-mcp": [
@@ -3880,7 +3881,6 @@
 "parallel-search-mcp": [
 "parallel-orchestration",
 "search-apis",
-"agent-auth",
 "terminal-agents"
 ],
 "supermetrics-mcp": [
@@ -3896,9 +3896,7 @@
 "web-scraping",
 "mcp-servers"
 ],
-"brandfetch-mcp": [
-"voice-phone"
-],
+"brandfetch-mcp": [],
 "picsart-genai-mcp": [
 "mcp-servers",
 "video-editing",
@@ -5178,6 +5176,7 @@
 "planning-tasks",
 "mcp-servers",
 "local-models",
+"stem-separation",
 "images-design",
 "rules-config"
 ],
@@ -7722,7 +7721,7 @@
 "images-design"
 ],
 "jeecgboot": [
-"rules-config"
+"workflow-automation"
 ],
 "ods": [],
 "yuxi": [
@@ -20797,6 +20796,7 @@
 "local-models"
 ],
 "1lookup": [
+"token-costs",
 "voice-phone",
 "email-agents",
 "mcp-servers"
@@ -21360,6 +21360,7 @@
 ],
 "morse-code-translator": [
 "mcp-servers",
+"video-editing",
 "rules-config"
 ],
 "social-fetch": [
@@ -21384,7 +21385,8 @@
 ],
 "toshi": [],
 "colorwillow": [
-"planning-tasks"
+"planning-tasks",
+"mcp-servers"
 ],
 "fabbo": [
 "agent-payments",
@@ -21489,7 +21491,7 @@
 "clam": [
 "email-agents",
 "guardrails",
-"agent-auth",
+"mcp-servers",
 "rules-config"
 ],
 "granular": [
@@ -21507,7 +21509,8 @@
 "computer-use"
 ],
 "keeper-sh": [
-"planning-tasks"
+"planning-tasks",
+"mcp-servers"
 ],
 "inkeep": [
 "voice-phone",
@@ -21544,6 +21547,7 @@
 "hive402": [
 "agent-payments",
 "agent-auth",
+"mcp-servers",
 "vfx-compositing",
 "mastering"
 ],
@@ -21557,6 +21561,7 @@
 ],
 "company-finders": [
 "marketing-agents",
+"mcp-servers",
 "local-models"
 ],
 "movoa": [
@@ -21567,6 +21572,7 @@
 "unorouter": [],
 "lianex": [
 "mcp-gateways",
+"mcp-servers",
 "terminal-agents"
 ],
 "hookr-mcp": [
@@ -21666,7 +21672,8 @@
 ],
 "sandscale": [
 "planning-tasks",
-"sandboxes"
+"sandboxes",
+"mcp-servers"
 ],
 "pennycompute": [
 "voice-phone",
@@ -21705,8 +21712,8 @@
 "games"
 ],
 "pepys": [
-"agent-auth",
 "mcp-servers",
+"local-models",
 "subtitles-transcripts",
 "stem-separation",
 "video"
@@ -21737,7 +21744,6 @@
 ],
 "laravel-boost": [
 "vector-rag",
-"agent-frameworks",
 "rules-config"
 ],
 "agent-toolkit-for-aws": [
@@ -21752,8 +21758,8 @@
 "rules-config"
 ],
 "kurodyne": [
-"browser-automation",
 "mcp-gateways",
+"mcp-servers",
 "workflow-automation",
 "stem-separation",
 "rules-config"
