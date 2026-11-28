@@ -399,12 +399,16 @@ class GateBehaviorTests(unittest.TestCase):
         self.assertTrue(any("paid-desk" in item and "Fast-Track" in item for item in result.reports), result.reports)
 
     def test_build_enriches_fast_track_before_promotion_and_excludes_holds(self) -> None:
-        text = (ROOT / "build_site.py").read_text(encoding="utf-8")
-        start = text.index("def apply_thin_page_rule")
-        body = text[start : text.index("import atexit as _axq", start)]
-        self.assertLess(body.index("enrich_fast_track_before_flip"), body.index("for x in sorted"))
-        self.assertLess(body.index("for x in sorted"), body.index("if slug in _copy_held"))
-        self.assertIn("scripts/guards/listing_quality_gate.py", text)
+        # apply_thin_page_rule already noindexes slugs from index_hold.held_slugs
+        # before the promotion loop. That function now enriches Fast-Track and
+        # unions copy_source holds, so the build does not need a second pass.
+        site = (ROOT / "build_site.py").read_text(encoding="utf-8")
+        start = site.index("def apply_thin_page_rule")
+        body = site[start : site.index("import atexit as _axq", start)]
+        self.assertLess(body.index("held=_ih.held_slugs"), body.index("for x in sorted"))
+        hold = (ROOT / "index_hold.py").read_text(encoding="utf-8")
+        self.assertLess(hold.index("enrich_fast_track_before_flip"), hold.index("return held"))
+        self.assertLess(hold.index("prepare_before_index()"), hold.index("return held"))
         recheck = (ROOT / "scripts" / "recheck.py").read_text(encoding="utf-8")
         self.assertIn("scripts/guards/listing_quality_gate.py", recheck)
         pipeline = (ROOT / "scripts" / "morning_pipeline.py").read_text(encoding="utf-8")
