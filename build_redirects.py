@@ -65,32 +65,6 @@ def _is_redirect(path):
     except Exception:
         return False
 
-def catalog_slugs():
-    """Slugs in the current tools.json. A listed tool must not become a redirect stub."""
-    try:
-        with open("tools.json", encoding="utf-8") as fh:
-            tools = json.load(fh)
-    except Exception:
-        return set()
-    if not isinstance(tools, list):
-        return set()
-    return {x.get("slug") for x in tools if isinstance(x, dict) and x.get("slug")}
-
-def is_catalog_tool_page(src, slugs):
-    src = (src or "").lstrip("/")
-    if not src.startswith("tools/") or not src.endswith(".html"):
-        return False
-    return src[len("tools/"):-len(".html")] in slugs
-
-def drop_catalog_redirects(m, slugs):
-    """Remove redirect entries whose source is still a catalog listing."""
-    if not isinstance(m, dict):
-        return {}
-    dropped = [k for k in list(m) if is_catalog_tool_page(k, slugs)]
-    for k in dropped:
-        print("redirects: catalog listing, removing redirect", k, "->", m.pop(k))
-    return m
-
 def _target(src, live):
     d, f = os.path.split(src)
     stem = f[:-5] if f.endswith(".html") else f
@@ -158,11 +132,6 @@ def detect(m):
         print("redirects: page is live again, removing entry", k, "->", m.pop(k))
     if back:
         _save(m)
-    slugs = catalog_slugs()
-    before = set(m)
-    drop_catalog_redirects(m, slugs)
-    if set(m) != before:
-        _save(m)
     if not prev:
         return m
     if len(cur) < 0.8 * len(prev):
@@ -170,9 +139,6 @@ def detect(m):
         return m
     added = 0
     for src in sorted(prev - cur):
-        if is_catalog_tool_page(src, slugs):
-            print("redirects: catalog listing still in tools.json, not redirecting", src)
-            continue
         if src in m or src == "" or src.endswith("/"):
             if src.endswith("/") and src not in m:
                 print("redirects: WARNING directory URL vanished, add a redirect by hand:", src)
@@ -209,12 +175,7 @@ def ensure_cf_redirects():
 
 def run():
     ensure_cf_redirects()
-    loaded = load()
-    before = set(loaded)
-    m = drop_catalog_redirects(loaded, catalog_slugs())
-    if set(m) != before:
-        _save(m)
-    m = detect(m)
+    m = detect(load())
     dropped = [k for k in list(m) if k.lstrip("/") in HTML_FORWARDERS]
     for k in dropped:
         print("redirects: html forwarder, not a _redirects rule", k, "->", m.pop(k))
@@ -237,9 +198,6 @@ def run():
             print("redirects: skip bad paths", src, "->", dst)
             continue
         if src in HTML_FORWARDERS:
-            continue
-        if is_catalog_tool_page(src, catalog_slugs()):
-            print("redirects: catalog listing, not writing a stub", src)
             continue
         if src in live:
             print("redirects: page is live again, skip", src)

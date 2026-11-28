@@ -11,7 +11,8 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 sys.path.insert(0, str(ROOT))
 
-import build_redirects
+sys.path.insert(0, str(ROOT / "scripts" / "guards"))
+import catalog_redirect_guard  # noqa: E402
 
 
 class CatalogRedirectTests(unittest.TestCase):
@@ -28,16 +29,28 @@ class CatalogRedirectTests(unittest.TestCase):
             "tools/nest-pixel.html": "leaderboard/",
             "best/old.html": "best/",
         }
-        cleaned = build_redirects.drop_catalog_redirects(dict(mapped), {"omnigate", "nest-pixel"})
+        cleaned = catalog_redirect_guard.drop_catalog_redirects(dict(mapped), {"omnigate", "nest-pixel"})
         self.assertNotIn("tools/omnigate.html", cleaned)
         self.assertNotIn("tools/nest-pixel.html", cleaned)
         self.assertEqual(cleaned["best/old.html"], "best/")
-        self.assertFalse(build_redirects.is_catalog_tool_page("best/old.html", {"omnigate"}))
+        self.assertFalse(catalog_redirect_guard.is_catalog_tool_page("best/old.html", {"omnigate"}))
 
     def test_omnigate_and_nest_pixel_are_in_the_catalog(self) -> None:
-        slugs = build_redirects.catalog_slugs()
+        slugs = catalog_redirect_guard.catalog_slugs()
         self.assertIn("omnigate", slugs)
         self.assertIn("nest-pixel", slugs)
+
+    def test_install_strips_catalog_slugs_after_detect(self) -> None:
+        class Module:
+            def detect(self, mapped):
+                mapped["tools/omnigate.html"] = "leaderboard/"
+                mapped["tools/nest-pixel.html"] = "leaderboard/"
+                return mapped
+
+        module = Module()
+        catalog_redirect_guard.install(module)
+        result = module.detect({"best/old.html": "best/"})
+        self.assertEqual(result, {"best/old.html": "best/"})
 
 
 if __name__ == "__main__":

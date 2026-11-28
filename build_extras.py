@@ -938,7 +938,14 @@ def _apply_featured():
             import build_lastmod; build_lastmod.run()
         # Re-write redirects.json pages after cleanup in best/ and tasks/ may have deleted them.
         if _os.path.exists("redirects.json"):
-            import build_redirects; build_redirects.run()
+            import sys as _sys
+            _guards = _os.path.join(_os.path.dirname(_os.path.abspath(__file__)), "scripts", "guards")
+            if _guards not in _sys.path:
+                _sys.path.insert(0, _guards)
+            import catalog_redirect_guard
+            import build_redirects
+            catalog_redirect_guard.install(build_redirects)
+            build_redirects.run()
         if _os.path.exists("llms.txt"):
             import build_seo; build_seo.llms_extra()
         _os.chdir(_here)
