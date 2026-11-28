@@ -1,4 +1,106 @@
-/* Shared helpers: local-only upvotes and saves (localStorage). No server, no tracking. */
+/* Shared helpers: local-only upvotes and saves (localStorage). No server.
+   The first block stores only an external http(s) referrer and the landing path for the submit form. */
+/* as-referrer:start */
+/* First-touch external referrer. localStorage for 30 days, sessionStorage only if that throws.
+   Stored fields: url, path, exp. Not our own host. No other personal data. */
+(function(root){
+  var KEY="as_ext_ref";
+  var TTL=30*24*60*60*1000;
+  var MAX=300;
+  function hostName(h){return String(h||"").toLowerCase().replace(/\.$/,"")}
+  function ownHost(h, pageHost){
+    h=hostName(h);
+    if(!h)return true;
+    if(h==="agentscouthq.com"||h==="www.agentscouthq.com"||h.slice(-17)===".agentscouthq.com")return true;
+    if(pageHost&&h===hostName(pageHost))return true;
+    return false;
+  }
+  function cleanUrl(raw, pageHost){
+    var s=String(raw==null?"":raw).replace(/[\u0000-\u001f\u007f]/g,"").trim();
+    if(!s)return "";
+    try{
+      var u=new URL(s);
+      if(u.protocol!=="http:"&&u.protocol!=="https:")return "";
+      if(ownHost(u.hostname, pageHost))return "";
+      u.username="";u.password="";u.hash="";
+      var out=u.toString();
+      if(out.length>MAX)out=out.slice(0,MAX);
+      if(/[\r\n]/.test(out))return "";
+      var again=new URL(out);
+      if(again.protocol!=="http:"&&again.protocol!=="https:")return "";
+      if(ownHost(again.hostname, pageHost))return "";
+      return out;
+    }catch(e){return ""}
+  }
+  function landingPath(path){
+    var p=String(path||"/").split("?")[0].split("#")[0];
+    if(!p||p.charAt(0)!=="/")p="/"+(p||"");
+    return p.slice(0,200);
+  }
+  function storages(){
+    var out=[];
+    try{if(root.localStorage)out.push(root.localStorage)}catch(e){}
+    try{if(root.sessionStorage)out.push(root.sessionStorage)}catch(e2){}
+    return out;
+  }
+  function readStore(storage, now, pageHost){
+    var raw;
+    try{raw=storage.getItem(KEY)}catch(e){return null}
+    if(!raw)return null;
+    try{
+      var j=JSON.parse(raw);
+      if(!j||typeof j.url!=="string"||typeof j.exp!=="number"||!isFinite(j.exp))return null;
+      if(now>=j.exp){try{storage.removeItem(KEY)}catch(e2){}return null}
+      var url=cleanUrl(j.url, pageHost);
+      if(!url){try{storage.removeItem(KEY)}catch(e3){}return null}
+      var path=typeof j.path==="string"?landingPath(j.path):"/";
+      return {url:url, path:path, exp:j.exp};
+    }catch(e4){return null}
+  }
+  function writeStore(storage, url, path, now){
+    storage.setItem(KEY, JSON.stringify({url:url, path:landingPath(path), exp:now+TTL}));
+  }
+  function pageOf(doc){
+    var pageHost="", path="/", ref="";
+    try{pageHost=doc.location.hostname||"";path=doc.location.pathname||"/";ref=doc.referrer||""}catch(e){}
+    return {pageHost:pageHost, path:path, ref:ref};
+  }
+  function remember(doc, now){
+    now=now||Date.now();
+    var page=pageOf(doc);
+    var url=cleanUrl(page.ref, page.pageHost);
+    var bins=storages();
+    for(var i=0;i<bins.length;i++){
+      var hit=readStore(bins[i], now, page.pageHost);
+      if(hit)return hit.url;
+    }
+    if(!url)return "";
+    for(var j=0;j<bins.length;j++){
+      try{writeStore(bins[j], url, page.path, now);return url}catch(e){}
+    }
+    return url;
+  }
+  function current(doc, now){
+    now=now||Date.now();
+    var page=pageOf(doc||{});
+    var bins=storages();
+    for(var i=0;i<bins.length;i++){
+      var hit=readStore(bins[i], now, page.pageHost);
+      if(hit)return hit.url;
+    }
+    return cleanUrl(page.ref, page.pageHost);
+  }
+  var api={
+    KEY:KEY, TTL:TTL, MAX:MAX,
+    ownHost:ownHost, cleanUrl:cleanUrl, landingPath:landingPath,
+    readStore:readStore, writeStore:writeStore, remember:remember, current:current
+  };
+  root.ASReferrerCapture=api;
+  root.ASReferrer=function(){try{return api.current(root.document, Date.now())}catch(e){return ""}};
+  try{if(root.document)api.remember(root.document, Date.now())}catch(e){}
+})(typeof globalThis!=="undefined"?globalThis:this);
+/* as-referrer:end */
+
 /* Logo img error: retry twice with a cache-busting query, then show the letter (Oct 18 2026 logo fix). */
 function ASimgErr(i){var n=+(i.dataset.r||0);if(n<2){i.dataset.r=n+1;setTimeout(function(){i.src=i.src.split('?')[0]+'?r='+(n+1)},1500*(n+1))}else i.remove()}
 const ASe=s=>String(s??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
