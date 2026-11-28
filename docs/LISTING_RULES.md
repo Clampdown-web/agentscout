@@ -45,7 +45,9 @@ The hold key is the explicit field `copy_source`. The only values that start a h
 
 The hold does not look at `maker_submitted`. On real maker listings that field is null. Today's Reviewed submission rows, including Verdict Protocol and ClaimGate, have no `maker_submitted` flag. Keying the hold on maker status would stop those rows. The older `source` field is also not the hold key. A row whose `source` is `directory` or `Reviewed submission` is not held unless `copy_source` itself is `directory` or `research`.
 
-A held row does not go live. The build writes `noindex` on that page and leaves it out of the sitemap for that run. The row is excluded from the run. The gate still exits 0. One held row must never fail the whole build or the whole pull request.
+A hold applies only to a listing that is not yet published. The build writes `noindex` on that page and leaves it out of the sitemap for that run. The row is excluded from the run. The gate still exits 0. One held row must never fail the whole build or the whole pull request.
+
+A listing that is already indexable is not held. `copy_source` of directory or research, a description under the length floor, and a repeated sentence are report-only on that page. The page stays indexable. The gate writes the line into the report and continues.
 
 `copy_reviewed` clears the hold. It is an object with a `date` (`YYYY-MM-DD`) and a `reviewer`. The reviewer is `CEO Grok` or `SEO bot`. Those two set the field after they check the copy. There is no owner-review step. A reviewer name that is anyone else leaves the hold in place.
 
@@ -84,4 +86,4 @@ The daily free indexable page cap is 2. That is the owner rule as of 28 Nov 2026
 
 ## Already on the site
 
-Listings already on main keep their pages. The gate reports them. It blocks a new listing that misses the new-listing minimum, and it blocks a noindex-to-indexable flip that breaks the length rule, the one-sentence rule, or the enrichment bar above. A held `copy_source` row that already exists ships noindex without failing the run. Star counts, link-check dates, and logo paths are not copy changes.
+Listings already on main keep their pages. The gate reports them. It blocks a new listing that misses the new-listing minimum, and it blocks a noindex-to-indexable flip that breaks the length rule, the one-sentence rule, or the enrichment bar above. A `copy_source` hold applies only to a listing that is not yet published. An already indexable listing stays indexable, including when `copy_source` is directory or research, the description is short, or the page repeats one sentence. Those are report-only. Star counts, link-check dates, and logo paths are not copy changes.

@@ -261,6 +261,46 @@ class GateBehaviorTests(unittest.TestCase):
         self.assertIn("does not fail", result.holds[0].lower())
         self.assertIn("promarkia", gate.held_slugs([row]))
 
+    def test_already_indexable_directory_listing_stays_indexable(self) -> None:
+        # A live page with copy_source directory is report-only. The hold step
+        # does not include it, so the build does not write noindex.
+        row = _listing(
+            slug="live-desk",
+            name="Live Desk",
+            description=KAGI,
+            copy_source="directory",
+            source="directory",
+            pricing="See site",
+            pricing_detail="",
+        )
+        self.repo.write_json("tools.json", [row])
+        self.repo.write("tools/live-desk.html", page(KAGI, noindex=False))
+        base = self.repo.commit("live directory listing")
+        self.repo.write("README.md", "no listing change\n")
+        self.repo.commit("docs only")
+        result = self._evaluate(base)
+        self.assertEqual(result.blocks, [])
+        self.assertEqual(result.exit_code, 0)
+        self.assertFalse(any("live-desk" in item for item in result.holds), result.holds)
+        self.assertTrue(
+            any("live-desk" in item and "already indexable" in item and "not held" in item for item in result.reports),
+            result.reports,
+        )
+        published = gate.indexable_slugs(self.repo.path, base)
+        self.assertIn("live-desk", published)
+        held = gate.held_slugs([row], published=published)
+        self.assertNotIn("live-desk", held)
+        html = (self.repo.path / "tools" / "live-desk.html").read_text(encoding="utf-8")
+        self.assertNotIn("noindex", html)
+
+    def test_build_hold_step_skips_pages_already_indexable(self) -> None:
+        if str(ROOT) not in sys.path:
+            sys.path.insert(0, str(ROOT))
+        import index_hold
+        held = index_hold.prepare_before_index()
+        live = gate.indexable_slugs(ROOT, "WORKTREE")
+        self.assertTrue(held.isdisjoint(live), sorted(held & live)[:12])
+
     def test_too_short_new_upload_is_blocked_for_owner_review(self) -> None:
         row = _listing(
             slug="tiny-upload",

@@ -12,6 +12,7 @@ from __future__ import annotations
 import json
 import sys
 import unittest
+from datetime import date, timedelta
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -126,8 +127,11 @@ class HoldReleaseTests(unittest.TestCase):
 
     def test_nothing_releases_before_nov_10(self):
         state = {}
+        slugs = set(self._slugs())
         held = index_hold.held_slugs("2026-11-09", self.schedule(), state, 5)
-        self.assertEqual(held, set(self._slugs()))
+        # Dated batches stay intact. Unpublished copy_source rows may be added;
+        # an already indexable page is not.
+        self.assertEqual(held & slugs, slugs)
         self.assertNotIn("hold_release_day", state)
 
     def test_nov_10_releases_only_the_first_batch(self):
@@ -138,30 +142,48 @@ class HoldReleaseTests(unittest.TestCase):
         self.assertEqual(state["hold_released"], ["2026-11-10"])
         released = set(state["hold_released_slugs"])
         self.assertEqual(released, set(slugs[:5]))
-        self.assertEqual(held, set(slugs[5:]))
+        self.assertEqual(held & set(slugs), set(slugs[5:]))
         again = index_hold.held_slugs("2026-11-10", self.schedule(), state, 5)
-        self.assertEqual(again, held)
+        self.assertEqual(again & set(slugs), held & set(slugs))
         self.assertEqual(state["hold_released"], ["2026-11-10"])
+
+    def _chunks(self, cap=5):
+        chunks = []
+        for item in self.schedule()["releases"]:
+            slugs = item["slugs"]
+            for i in range(0, len(slugs), cap):
+                chunks.append((item["date"], slugs[i:i + cap]))
+        return chunks
 
     def test_a_later_build_releases_one_overdue_batch_per_day(self):
         state = {}
-        slugs = self._slugs()
+        chunks = self._chunks()
+        dated = set(self._slugs())
         held = index_hold.held_slugs("2026-11-12", self.schedule(), state, 5)
-        self.assertEqual(set(state["hold_released_slugs"]), set(slugs[:5]))
-        self.assertEqual(held, set(slugs[5:]))
-        held = index_hold.held_slugs("2026-11-13", self.schedule(), state, 5)
-        self.assertEqual(set(state["hold_released_slugs"]), set(slugs[:10]))
-        self.assertEqual(held, set(slugs[10:]))
-        released = 10
-        day = 14
-        while released < len(slugs):
-            held = index_hold.held_slugs(f"2026-11-{day:02d}", self.schedule(), state, 5)
-            released = min(released + 5, len(slugs))
-            self.assertEqual(set(state["hold_released_slugs"]), set(slugs[:released]))
-            self.assertEqual(held, set(slugs[released:]))
-            day += 1
-        held = index_hold.held_slugs(f"2026-11-{day:02d}", self.schedule(), state, 5)
-        self.assertEqual(held, set())
+        self.assertEqual(set(state["hold_released_slugs"]), set(chunks[0][1]))
+        copy_holds = index_hold.prepare_before_index()
+        self.assertTrue((dated - set(chunks[0][1])).issubset(held))
+        self.assertTrue((set(chunks[0][1]) & held).issubset(copy_holds))
+        # One overdue chunk per calendar day. The day has to reach that chunk's date,
+        # so a December batch does not release in November.
+        day = date(2026, 11, 13)
+        released = list(chunks[0][1])
+        for batch_date, chunk in chunks[1:]:
+            need = date.fromisoformat(batch_date)
+            if day < need:
+                day = need
+            held = index_hold.held_slugs(day.isoformat(), self.schedule(), state, 5)
+            released.extend(chunk)
+            self.assertEqual(set(state["hold_released_slugs"]), set(released))
+            # A dated slug that is not released yet stays held. One that was
+            # released stays held only when it is also an unpublished copy_source row.
+            copy_holds = index_hold.prepare_before_index()
+            self.assertTrue((dated - set(released)).issubset(held))
+            self.assertTrue((set(released) & held).issubset(copy_holds))
+            day += timedelta(days=1)
+        held = index_hold.held_slugs(day.isoformat(), self.schedule(), state, 5)
+        copy_holds = index_hold.prepare_before_index()
+        self.assertTrue((dated & held).issubset(copy_holds))
 
     def test_the_rule_uses_the_dated_hold_and_keeps_the_cap(self):
         rule = (ROOT / "build_site.py").read_text(encoding="utf-8")
