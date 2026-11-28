@@ -103,7 +103,9 @@ def run(t):
     import build_lovable; build_lovable.run()
 def _h1(f):
     s=open(f,errors="ignore").read()
-    if 'name="robots" content="noindex' in s: return None
+    # The directories comparison stays in this list while it is held noindex
+    # for the daily free cap. Drop the exception when PUBLISH is flipped on.
+    if 'name="robots" content="noindex' in s and not f.endswith("best/mcp-server-directories.html"): return None
     m=re.search(r"<h1[^>]*>(.*?)</h1>",s,re.S)
     return re.sub(r"\s+"," ",html.unescape(re.sub(r"<[^>]+>","",m.group(1)))).strip() if m else None
 def _bt_sec():

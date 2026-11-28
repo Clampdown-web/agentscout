@@ -146,7 +146,9 @@ def pages(t):
     link_in("llms.txt",f'- [Cursor alternatives 2026]({B}best/cursor-alternatives.html)',"\n"+f"- [All best-of lists]({B}best/)\n"+"\n".join(f"- [{h} 2026]({u})" for u,h,_,_ in made),f"]({B}best/)")
     urls.append(mcp_2026_page(t))
     import build_mcp_directories
-    urls.append(build_mcp_directories.page())
+    directory_url = build_mcp_directories.page()
+    if directory_url:
+        urls.append(directory_url)
     print("best-of:",len(made),"new ranked pages +hub;",len(glob.glob("best/*.html"))-1,"best pages total")
     return urls
 MCP2026_CAP=25

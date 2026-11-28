@@ -17,6 +17,10 @@ import re
 PATH = "best/mcp-server-directories.html"
 CANON_PATH = "mcp-server-directories.html"
 SNAPSHOT = "28 Nov 2026"
+# Held out of the sitemap on 28 Nov 2026. Main had already added two free
+# indexable URLs that Pacific day (omnigate, nest-pixel), and the free cap is 2.
+# Set this True on a Pacific day that still has room, then render the page again.
+PUBLISH = False
 # Public homepages only. Read 28 Nov 2026.
 HOME = {
     "glama": "https://glama.ai/",
@@ -248,6 +252,12 @@ def page():
         ],
     }
     best._write_best_chrome(PATH, title, desc, canon, body, ld)
+    if not PUBLISH:
+        import build_extras
+        html = open(PATH, encoding="utf-8").read()
+        open(PATH, "w", encoding="utf-8").write(build_extras.add_noindex(html))
+        print(f"mcp directories: held noindex (daily free cap). title {len(title)} chars, description {len(desc)} chars, AgentScout {n} on {day}")
+        return None
     _sitemap(canon, c["iso"])
     print(f"mcp directories: title {len(title)} chars, description {len(desc)} chars, AgentScout {n} on {day}")
     return canon
