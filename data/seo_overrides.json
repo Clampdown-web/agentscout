@@ -357,7 +357,7 @@
  ],
  "tools/tapline.html": [
   "Tapline: what it does, pricing and alternatives · AgentScout",
-  "Tapline is a hosted MCP server for social, property, travel and market data. Failed requests do not use credits, and a free plan includes 100 credits."
+  "Tapline: Tapline is a hosted MCP server and web data API at https://api.tapline.sh/mcp. Agents can query maintained social, property, travel and market…"
  ],
  "tools/aippt-org.html": [
   "AIPPT.org: what it does, pricing and alternatives · AgentScout",
@@ -365,7 +365,7 @@
  ],
  "tools/backtesting-arena.html": [
   "Backtesting Arena: what it does, pricing and alternatives",
-  "Backtesting Arena is an MCP server for quantitative crypto backtesting and Bitcoin market-regime analytics, with look-ahead-aware checks and on-chain series."
+  "Backtesting Arena: Connect directly: https://tradingstrategies.work/api/mcp Quantitative crypto backtesting & Bitcoin market-regime analytics. 73 MCP…"
  ],
  "tools/claude-code-templates.html": [
   "Claude Code Templates: what it does, pricing and alternatives",
@@ -373,7 +373,7 @@
  ],
  "tools/contextbolt-seo.html": [
   "ContextBolt SEO: what it does, pricing and alternatives",
-  "ContextBolt SEO is a hosted SEO MCP server for keyword, backlink, site-audit and AI-visibility questions inside Claude, Cursor and Codex. It costs $35 a month after a 7-day trial."
+  "ContextBolt SEO: ContextBolt SEO is a hosted SEO MCP server (https://seo.contextbolt.app/mcp) that puts live keyword, SERP, backlink, domain, site-audit…"
  ],
  "tools/contracts-io.html": [
   "contracts.io: what it does, pricing and alternatives · AgentScout",
@@ -381,7 +381,7 @@
  ],
  "tools/deployhq-mcp-server.html": [
   "DeployHQ MCP Server: what it does, pricing and alternatives",
-  "DeployHQ MCP Server lets Claude Code, Codex and Cursor ask what is deployed and which deployments failed. You sign in in the browser, and the server is read-only."
+  "DeployHQ MCP Server: DeployHQ's hosted MCP server at mcp.deployhq.com: add one URL to Claude Code, Codex, Gemini CLI or Cursor, sign in to DeployHQ in…"
  ],
  "tools/devcycle-mcp.html": [
   "DevCycle MCP: what it does, pricing and alternatives · AgentScout",
@@ -405,7 +405,7 @@
  ],
  "tools/kling-ai.html": [
   "Kling AI: what it does, pricing and alternatives · AgentScout",
-  "Kling AI is Kuaishou's video and image generator. Claude can run image and video generation on the credits of the account you sign in to."
+  "Kling AI: Kuaishou's AI video and image generator. Turn text, images and references into clips. Global accounts use https://kling.ai/mcp and the Claude…"
  ],
  "tools/loppee.html": [
   "Loppee: what it does, pricing and alternatives · AgentScout",
@@ -421,11 +421,11 @@
  ],
  "tools/mobilebuildmcp.html": [
   "MobileBuildMCP: what it does, pricing and alternatives",
-  "MobileBuildMCP is Sentry's MCP server and command-line tool for coding agents that build iOS and macOS apps. It needs macOS and Xcode, and the license is MIT."
+  "MobileBuildMCP: MobileBuildMCP is Sentry's MCP server and CLI for coding agents on iOS and macOS projects. Release v2.7.1 renamed it from XcodeBuildMCP.…"
  ],
  "tools/neverapply.html": [
   "NeverApply: what it does, pricing and alternatives · AgentScout",
-  "NeverApply is an AI job-search agent and a hosted streamable HTTP MCP server. You sign in from Claude, ChatGPT or Cursor, and each application waits for your approval."
+  "NeverApply: NeverApply is an AI job-search agent and hosted Streamable HTTP MCP server (neverapply.co/mcp) with 15 tools across job discovery, profile…"
  ],
  "tools/obot.html": [
   "Obot: what it does, pricing and alternatives · AgentScout",
@@ -433,11 +433,11 @@
  ],
  "tools/omophub.html": [
   "OMOPHub: what it does, pricing and alternatives · AgentScout",
-  "OMOPHub is a hosted MCP server and API for standard medical vocabularies, including SNOMED CT, ICD-10, LOINC and RxNorm. A free tier includes 100 requests a day."
+  "OMOPHub: OMOPHub is a hosted MCP server (mcp.omophub.com and npm @omophub/omophub-mcp, MIT) and REST API for OHDSI OMOP standardized medical…"
  ],
  "tools/pangolinfo-amazon-data-mcp.html": [
   "Pangolinfo Amazon Data MCP: pricing and alternatives · AgentScout",
-  "Pangolinfo Amazon Data MCP is a hosted streamable HTTP MCP server and an MIT-licensed stdio bridge for live Amazon product, review and seller data."
+  "Pangolinfo Amazon Data MCP: Pangolinfo Amazon Data MCP is a hosted Streamable HTTP MCP server (mcp.pangolinfo.com/mcp) and MIT-licensed stdio bridge that…"
  ],
  "tools/remotify-mcp.html": [
   "remotify-mcp: what it does, pricing and alternatives · AgentScout",
