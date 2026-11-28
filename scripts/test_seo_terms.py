@@ -46,8 +46,51 @@ class TermHelpers(unittest.TestCase):
             "at mcp.sandscale.dev and a streamable HTTP option."
         )
         found = lint.protected_in(text)
-        for term in ("Firecracker", "Claude Code", "MCP server", "streamable HTTP", "mcp.sandscale.dev"):
+        for term in ("Firecracker", "Claude Code", "MCP server", "streamable HTTP"):
             self.assertIn(term, found, found)
+        self.assertNotIn("mcp.sandscale.dev", found)
+
+    def test_addresses_versions_and_abbreviations_are_not_required(self) -> None:
+        old = (
+            "Acme MCP server v1.2.3 (acme@1.4.0, also 2.0.1) at https://mcp.acme.dev/mcp "
+            "and 127.0.0.1, localhost, e.g. a note, i.e. the GET /market path. "
+            "Works with Claude Code over streamable HTTP and stdio. Category: x402. "
+            "Runs on Node.js. Plans from $9.99."
+        )
+        new = (
+            "Acme is an MCP server for Claude Code over streamable HTTP and stdio, in the x402 category. "
+            "It runs on Node.js. Plans from $9.99."
+        )
+        self.assertEqual(lint.missing_terms(old, new), [])
+        found = lint.protected_in(old)
+        for dropped in (
+            "v1.2.3", "1.4.0", "2.0.1", "mcp.acme.dev", "127.0.0.1", "e.g", "i.e", "GET /market",
+        ):
+            self.assertNotIn(dropped, found, found)
+        for kept in ("MCP server", "Claude Code", "streamable HTTP", "stdio", "x402", "Node.js", "9.99"):
+            self.assertIn(kept, found, found)
+
+    def test_dropping_node_and_price_fails(self) -> None:
+        old = "Acme runs on Node.js. Plans from $9.99."
+        new = "Acme runs in the cloud. Plans are paid."
+        missing = lint.missing_terms(old, new)
+        self.assertIn("Node.js", missing)
+        self.assertIn("9.99", missing)
+
+    def test_dropping_client_category_and_protocol_fails(self) -> None:
+        old = (
+            "Acme is an MCP server for Claude and Claude Code over streamable HTTP and stdio, "
+            "in the x402 category."
+        )
+        new = "Acme helps agents."
+        missing = lint.missing_terms(old, new)
+        for term in ("MCP server", "Claude Code", "Claude", "streamable HTTP", "stdio", "x402"):
+            self.assertIn(term, missing, missing)
+
+    def test_http_put_is_still_required(self) -> None:
+        old = "Publish with an HTTP PUT."
+        new = "Publish the files."
+        self.assertIn("HTTP PUT", lint.missing_terms(old, new))
 
     def test_claude_code_kept_still_counts_as_claude(self) -> None:
         old = "The docs tell Claude Code how to connect."
@@ -59,10 +102,10 @@ class TermHelpers(unittest.TestCase):
         new = "Firecracker sandboxes for Claude"
         self.assertIn("Claude Code", lint.missing_terms(old, new))
 
-    def test_official_url_drop_is_detected(self) -> None:
+    def test_official_url_drop_passes(self) -> None:
         old = "Docs are at docs.superagent.sh."
         new = "Docs are linked from the project."
-        self.assertIn("docs.superagent.sh", lint.missing_terms(old, new))
+        self.assertEqual(lint.missing_terms(old, new), [])
 
     def test_github_urls_are_not_protected(self) -> None:
         old = "See the repo at github.com/ankurmans/pepys-mcp."
@@ -171,6 +214,19 @@ class DiffAwareTests(unittest.TestCase):
             ),
         )
         head = self.repo.commit("reword title and meta, keep terms")
+        self.assertEqual(lint.failures(self.repo.path, self.base, head), [])
+
+    def test_dropping_url_and_version_from_meta_passes(self) -> None:
+        self.repo.write(
+            "tools/sandscale.html",
+            page(
+                "Sandscale: Firecracker sandboxes for Claude Code",
+                "Sandscale runs Firecracker microVM sandboxes for Claude Code, with an MCP server.",
+                "Sandscale runs Firecracker microVM sandboxes for AI agents. The MCP server asks you to sign in.",
+                "The docs tell Claude Code how to connect. MCP server at mcp.sandscale.dev. Server v1.2.3.",
+            ),
+        )
+        head = self.repo.commit("drop host and version from the meta")
         self.assertEqual(lint.failures(self.repo.path, self.base, head), [])
 
     def test_dropping_product_name_from_title_fails(self) -> None:

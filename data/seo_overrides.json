@@ -269,7 +269,7 @@
  ],
  "tools/1lookup.html": [
   "1Lookup MCP: what it does, pricing and alternatives · AgentScout",
-  "1Lookup MCP is a hosted MCP server at app.1lookup.io/api/mcp. Add it in Claude or Cursor, sign in, and the agent can validate phone numbers, emails and IP addresses."
+  "1Lookup MCP is a hosted MCP server. Add it in Claude or Cursor, sign in, and the agent can validate phone numbers, emails and IP addresses."
  ],
  "tools/aihot.html": [
   "AIHOT: what it does, pricing and alternatives · AgentScout",
@@ -289,7 +289,7 @@
  ],
  "tools/coworkingview-mcp.html": [
   "CoworkingView MCP: what it does, pricing and alternatives",
-  "CoworkingView MCP is a free, read-only remote MCP server at mcp.coworkingview.com/mcp that lets an assistant search coworking spaces, private offices and published prices."
+  "CoworkingView MCP is a free, read-only remote MCP server that lets an assistant search coworking spaces, private offices and published prices."
  ],
  "tools/frase-mcp.html": [
   "Frase MCP: what it does, pricing and alternatives · AgentScout",
@@ -313,7 +313,7 @@
  ],
  "tools/porkbun-mcp.html": [
   "Porkbun MCP: what it does, pricing and alternatives · AgentScout",
-  "Porkbun MCP is Porkbun's own server for the Porkbun API, also hosted at mcp.porkbun.com/mcp. Some calls can spend account credit."
+  "Porkbun MCP is Porkbun's own server for the Porkbun API, and it is also hosted for sign-in. Some calls can spend account credit."
  ],
  "tools/printfriendly-mcp.html": [
   "PrintFriendly MCP: what it does, pricing and alternatives",
@@ -329,10 +329,14 @@
  ],
  "tools/senzing.html": [
   "Senzing: what it does, pricing and alternatives · AgentScout",
-  "Senzing MCP server v0.39.11 gives an assistant entity-resolution knowledge. The page says it is an endpoint for Claude Desktop and Claude Code, not a web page."
+  "Senzing's MCP server gives an assistant entity-resolution knowledge. The page says it is an endpoint for Claude Desktop and Claude Code, not a web page."
  ],
  "tools/wenbu.html": [
   "Wenbu: what it does, pricing and alternatives · AgentScout",
-  "Wenbu is a hosted streamable HTTP MCP server at wenbu.app/mcp (wenbu 1.5.0, listed as app.wenbu/mcp) and a web app for traditional Chinese cultural systems."
+  "Wenbu is a hosted streamable HTTP MCP server and a web app for traditional Chinese cultural systems and reflection. Connect Claude, Cursor or any MCP client with no API key."
+ ],
+ "tools/tanatasa-beauty-mcp.html": [
+  "Tanatasa Beauty MCP: what it does, pricing and alternatives",
+  "Tanatasa Beauty MCP is a hosted Streamable HTTP MCP server, REST API and CLI for Tanatasa, a Singapore skincare and beauty store. Connect Claude, Cursor or any MCP client with no API key to search products, check live inventory and SGD prices, and create guest carts."
  ]
 }
