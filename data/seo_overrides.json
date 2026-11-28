@@ -334,5 +334,145 @@
  "tools/wenbu.html": [
   "Wenbu: what it does, pricing and alternatives · AgentScout",
   "Wenbu is a hosted streamable HTTP MCP server at wenbu.app/mcp (wenbu 1.5.0, listed as app.wenbu/mcp) and a web app for traditional Chinese cultural systems."
+ ],
+ "tools/koed.html": [
+  "Koed: what it does, pricing and alternatives · AgentScout",
+  "Koed is an Apache-2.0 memory layer for Codex, Claude Code and Pi. It records coding sessions on your machine so the next session can search them."
+ ],
+ "tools/librechat.html": [
+  "LibreChat: what it does, pricing and alternatives · AgentScout",
+  "LibreChat is a self-hosted chat app for OpenAI, Anthropic and other model providers, with agents and multi-user sign-in. You run it on your own server."
+ ],
+ "tools/magic-studio.html": [
+  "Magic Studio: what it does, pricing and alternatives · AgentScout",
+  "Magic Studio makes AI headshots and quick photo edits, including an image generator, a background remover and Magic Eraser. Headshot packs start at $29, and a preview is free."
+ ],
+ "tools/priorivo.html": [
+  "Priorivo: what it does, pricing and alternatives · AgentScout",
+  "Priorivo checks a site's technical SEO and tells you which issues to fix first. A free scan needs no account, and agents can order the same check for €9.90 per site."
+ ],
+ "tools/simlock.html": [
+  "Simlock: what it does, pricing and alternatives · AgentScout",
+  "Simlock leases iOS simulators, Android emulators and phones to coding agents so two agents never share one device. It is free and open source, and one Mac is enough to start."
+ ],
+ "tools/tapline.html": [
+  "Tapline: what it does, pricing and alternatives · AgentScout",
+  "Tapline is a hosted MCP server for social, property, travel and market data. Failed requests do not use credits, and a free plan includes 100 credits."
+ ],
+ "tools/aippt-org.html": [
+  "AIPPT.org: what it does, pricing and alternatives · AgentScout",
+  "AIPPT.org merges and compresses PowerPoint decks in the browser, turns PDFs into slides, and drafts a presentation from a topic. A full download uses paid credits or a Pro plan."
+ ],
+ "tools/backtesting-arena.html": [
+  "Backtesting Arena: what it does, pricing and alternatives",
+  "Backtesting Arena is an MCP server for quantitative crypto backtesting and Bitcoin market-regime analytics, with look-ahead-aware checks and on-chain series."
+ ],
+ "tools/claude-code-templates.html": [
+  "Claude Code Templates: what it does, pricing and alternatives",
+  "Claude Code Templates is a catalog and installer for Claude Code skills, agents, hooks and MCP servers. You can preview each file before it merges into your setup."
+ ],
+ "tools/contextbolt-seo.html": [
+  "ContextBolt SEO: what it does, pricing and alternatives",
+  "ContextBolt SEO is a hosted SEO MCP server for keyword, backlink, site-audit and AI-visibility questions inside Claude, Cursor and Codex. It costs $35 a month after a 7-day trial."
+ ],
+ "tools/contracts-io.html": [
+  "contracts.io: what it does, pricing and alternatives · AgentScout",
+  "contracts.io drafts a plain-English contract from one sentence, then lets the other side redline and e-sign with no account. The free plan covers three active contracts, and Plus is £15 a month."
+ ],
+ "tools/deployhq-mcp-server.html": [
+  "DeployHQ MCP Server: what it does, pricing and alternatives",
+  "DeployHQ MCP Server lets Claude Code, Codex and Cursor ask what is deployed and which deployments failed. You sign in in the browser, and the server is read-only."
+ ],
+ "tools/devcycle-mcp.html": [
+  "DevCycle MCP: what it does, pricing and alternatives · AgentScout",
+  "DevCycle MCP is the MCP server in the DevCycle command-line tool, so a coding assistant can manage feature flags, targeting and TypeScript types. The project is MIT-licensed."
+ ],
+ "tools/fileaify.html": [
+  "Fileaify: what it does, pricing and alternatives · AgentScout",
+  "Fileaify gives Claude Code, Codex, Cursor or Windsurf a project's docs and decisions in each new chat, while credentials stay in a vault. Paid plans start at €4.90 a month."
+ ],
+ "tools/finance-skills.html": [
+  "Finance Skills: what it does, pricing and alternatives",
+  "Finance Skills is a free, MIT-licensed set of agent skills for financial analysis and trading research, including packs you can install in Codex. It is for education, not financial advice."
+ ],
+ "tools/forkd.html": [
+  "Sandstorm (formerly forkd): pricing and alternatives · AgentScout",
+  "Sandstorm, previously listed as forkd, is an Apache-2.0 sandbox runtime that pauses idle AI-agent sandboxes and restores them from disk. gVisor is the default backend, and Firecracker is optional."
+ ],
+ "tools/kicad-mcp-server.html": [
+  "KiCAD-MCP-Server: what it does, pricing and alternatives",
+  "KiCAD MCP Server is an MIT-licensed Model Context Protocol server that lets Claude design printed circuit boards from plain instructions, from schematics through fabrication files."
+ ],
+ "tools/kling-ai.html": [
+  "Kling AI: what it does, pricing and alternatives · AgentScout",
+  "Kling AI is Kuaishou's video and image generator. Claude can run image and video generation on the credits of the account you sign in to."
+ ],
+ "tools/loppee.html": [
+  "Loppee: what it does, pricing and alternatives · AgentScout",
+  "Loppee is a US directory of local businesses that marks which listings it has verified. Assistants can look up a business and its reviews for free, with no sign-in."
+ ],
+ "tools/macswarm.html": [
+  "Macswarm: what it does, pricing and alternatives · AgentScout",
+  "Macswarm rents cloud Macs so Claude Code or Codex can build and test iOS apps without a local Mac. New accounts get 3 free Pod-hours, and Pro is $99 a month."
+ ],
+ "tools/mcp-ui.html": [
+  "MCP-UI: what it does, pricing and alternatives · AgentScout",
+  "MCP-UI is an SDK that lets MCP servers send forms, charts and buttons for the chat host to render inside the conversation."
+ ],
+ "tools/mobilebuildmcp.html": [
+  "MobileBuildMCP: what it does, pricing and alternatives",
+  "MobileBuildMCP is Sentry's MCP server and command-line tool for coding agents that build iOS and macOS apps. It needs macOS and Xcode, and the license is MIT."
+ ],
+ "tools/neverapply.html": [
+  "NeverApply: what it does, pricing and alternatives · AgentScout",
+  "NeverApply is an AI job-search agent and a hosted streamable HTTP MCP server. You sign in from Claude, ChatGPT or Cursor, and each application waits for your approval."
+ ],
+ "tools/obot.html": [
+  "Obot: what it does, pricing and alternatives · AgentScout",
+  "Obot is an open-source platform for approving the AI clients, models and tools an organization uses, with gateways and an audit log. Every edition runs the same MIT-licensed image."
+ ],
+ "tools/omophub.html": [
+  "OMOPHub: what it does, pricing and alternatives · AgentScout",
+  "OMOPHub is a hosted MCP server and API for standard medical vocabularies, including SNOMED CT, ICD-10, LOINC and RxNorm. A free tier includes 100 requests a day."
+ ],
+ "tools/pangolinfo-amazon-data-mcp.html": [
+  "Pangolinfo Amazon Data MCP: pricing and alternatives · AgentScout",
+  "Pangolinfo Amazon Data MCP is a hosted streamable HTTP MCP server and an MIT-licensed stdio bridge for live Amazon product, review and seller data."
+ ],
+ "tools/remotify-mcp.html": [
+  "remotify-mcp: what it does, pricing and alternatives · AgentScout",
+  "remotify-mcp is an Apache-2.0 local stdio MCP server that lets Claude Code, Cursor and Codex run shell commands on a remote computer, with optional human approval."
+ ],
+ "tools/shipswift.html": [
+  "ShipSwift: what it does, pricing and alternatives · AgentScout",
+  "ShipSwift is a free SwiftUI component library with skills your coding agent can install, plus an MCP server that exposes the source. A showcase app previews every component on a device."
+ ],
+ "tools/skillopt.html": [
+  "SkillOpt: what it does, pricing and alternatives · AgentScout",
+  "SkillOpt is Microsoft's free optimizer for training natural-language skills on a frozen language model, without changing the model's weights. The paper is a NeurIPS 2026 spotlight."
+ ],
+ "tools/toonflow-app.html": [
+  "Toonflow App: what it does, pricing and alternatives · AgentScout",
+  "Toonflow is an open-source workspace for AI short dramas and motion comics, with an infinite canvas, storyboarding, and image and video generation. You can run it on your own computer or a server."
+ ],
+ "tools/uptimerobot-mcp.html": [
+  "UptimeRobot MCP: what it does, pricing and alternatives",
+  "UptimeRobot MCP is the hosted MCP server for UptimeRobot. You sign in in the browser over streamable HTTP, and an assistant can check monitors, status pages and maintenance windows."
+ ],
+ "tools/kagi-mcp.html": [
+  "Kagi MCP: what it does, pricing and alternatives · AgentScout",
+  "Kagi MCP is Kagi's official open-source MCP server. It gives an assistant Kagi search and page extraction through the Kagi API, in the MCP servers category."
+ ],
+ "tools/holyclaude.html": [
+  "HolyClaude: what it does, pricing and alternatives · AgentScout",
+  "HolyClaude is an open-source coding workstation that bundles Claude Code with a web interface, a headless browser and common developer tools. One Docker Compose command starts the setup."
+ ],
+ "tools/qwen-audio-agent.html": [
+  "Qwen Audio Agent: what it does, pricing and alternatives",
+  "Qwen Audio Agent is a real-time voice runtime from the Qwen Audio team. The agent keeps talking while it thinks, calls tools, or works on a longer task."
+ ],
+ "tools/palmier-pro.html": [
+  "Palmier Pro: what it does, pricing and alternatives · AgentScout",
+  "Palmier Pro is a macOS video editor where an assistant can search footage, assemble cuts and edit the timeline. The editor is free to start, Pro is $29 a month, and Max is $69 a month."
  ]
 }
