@@ -30,6 +30,11 @@ if str(SCRIPTS) not in sys.path:
 import lint_listing_copy
 import lint_seo_terms
 
+GUARDS = SCRIPTS / "guards"
+if str(GUARDS) not in sys.path:
+    sys.path.insert(0, str(GUARDS))
+import listing_quality_gate
+
 from pages import (
     DAILY_CAP,
     HEURISTIC,
@@ -263,6 +268,7 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
             )
     failures.extend(lint_listing_copy.failures(repo, base, head))
     failures.extend(lint_seo_terms.failures(repo, base, head))
+    failures.extend(listing_quality_gate.blocking_messages(repo, base, head))
     return failures
 
 

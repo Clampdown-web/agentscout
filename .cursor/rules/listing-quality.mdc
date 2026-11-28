@@ -1,0 +1,6 @@
+---
+description: Tool listing quality rules
+alwaysApply: true
+---
+
+Read docs/LISTING_RULES.md before a scheduled run, build, enrichment, or ingest. Thresholds are in data/listing_rules.json. The gate is scripts/guards/listing_quality_gate.py.

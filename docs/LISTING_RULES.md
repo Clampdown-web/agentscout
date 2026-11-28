@@ -1,0 +1,72 @@
+# Listing rules
+
+Every scheduled run, build, enrichment, and ingest job must read this file first.
+
+The numbers live in `data/listing_rules.json`. The script that enforces them is `scripts/guards/listing_quality_gate.py`. It prints one plain-English reason per listing, writes `reports/listing-quality.md`, and exits non-zero only when a listing is blocked. A hold does not fail the run.
+
+## What this file is for
+
+Some listings ship with one sentence copied from the tool's own site. That sentence is the summary, the About text, the FAQ answer, and the meta description. The rest of the page is the directory template, and the price says it is not verified. These rules stop a new page, or a page newly opened to search engines, from publishing in that shape.
+
+## Description length
+
+A description must be at least 120 characters and at least 20 words.
+
+This floor blocks a new listing. It also blocks a page that flips from noindex to indexable.
+
+An edit to a listing that is already on main is report-only. The rewrite of kagi-mcp is the example: the description is 86 characters and 15 words after the cleanup (a hyphenated word counts as two), and that edit must not fail the build or the pull request. The gate writes it into the report and continues.
+
+## One sentence repeated
+
+Block a new listing, and block a noindex-to-indexable flip, when the page's own text is one sentence repeated. The description equals or nearly equals the About text, the "What is this tool?" FAQ answer, and the meta description, and there is no other sentence about that tool.
+
+Template lines do not count as another sentence. Those lines are the category boilerplate, "pricing as the maker states it", "we have not verified the price", and "similar tools include".
+
+An edit to an existing listing that is still one sentence is report-only. It is not a block.
+
+## Directory and research copy
+
+The hold key is the explicit field `copy_source`. The only values that start a hold are `directory` and `research`.
+
+The hold does not look at `maker_submitted`. On real maker listings that field is null. Today's Reviewed submission rows, including Verdict Protocol and ClaimGate, have no `maker_submitted` flag. Keying the hold on maker status would stop those rows. The older `source` field is also not the hold key. A row whose `source` is `directory` or `Reviewed submission` is not held unless `copy_source` itself is `directory` or `research`.
+
+A held row does not go live. The build writes `noindex` on that page and leaves it out of the sitemap for that run. The row is excluded from the run. The gate still exits 0. One held row must never fail the whole build or the whole pull request.
+
+`copy_reviewed` clears the hold. It is an object with a `date` (`YYYY-MM-DD`) and a `reviewer`. The reviewer is `CEO Grok` or `SEO bot`. Those two set the field after they check the copy. There is no owner-review step. A reviewer name that is anyone else leaves the hold in place.
+
+```json
+"copy_source": "directory",
+"copy_reviewed": {"date": "2026-11-28", "reviewer": "CEO Grok"}
+```
+
+## Opening a page to search engines
+
+Block a flip from noindex to indexable unless the page has real enriched content, not the template:
+
+- At least 4 tool-specific sentences that are not the description repeated.
+- Verified pricing, or an explicit pricing note. A label such as Paid, Free, Freemium, or Open source counts as the maker's stated price. "See site", "unknown", and an empty price do not. A note of at least 40 characters that is not the stock "we have not verified this price" line also counts.
+- At least one feature or one audience detail. The stock "builders" or "ready to use" label does not count. A feature line, or a `who` line about the people who use the tool, does.
+
+Compare the page with base main. A page that was already indexable on main is not a flip. It stays up. The report counts how many of those live pages would fail this bar. It does not take them down.
+
+## Paid Fast-Track
+
+A paid Fast-Track listing (`fast_track`, or `listing_tier` of `fast_track`) that is promoted by a flip gets an enrichment step before that flip. The build calls `enrich_fast_track_before_flip` before it decides which pages become indexable. The step reads the enriched record already on the listing (`tool_rich.json` and `data/quality_tool_extras.json`). It does not invent copy.
+
+The gate does not fail the build or the pull request for a Fast-Track listing. Same-day paid delivery is not stopped by this gate. The existing thin-page rule still keeps a one-line page noindex until the enriched fields are on the listing. After that step has real enriched content, the same run can promote the page.
+
+## Search terms in titles and descriptions
+
+Owner decision, 28 Nov 2026, 11:01 AM Pacific.
+
+Web addresses (URLs, endpoints, and IP addresses) and version strings are not required search terms. Leave them out of descriptions and meta descriptions. Put them in the technical section of the page only.
+
+Product names, client names, category names, and protocol names stay required. A rewrite of a title or a meta description keeps those names when they were already there.
+
+## Daily free indexable page cap
+
+The daily free indexable page cap is 2. That is the owner rule as of 28 Nov 2026, 11:01 AM Pacific. Paid listings sit outside this free cap.
+
+## Already on the site
+
+Listings already on main keep their pages. The gate reports them. It blocks only a new listing, or a noindex-to-indexable flip, that breaks the length rule, the one-sentence rule, or the enrichment bar above. A held `copy_source` row is the exception that ships noindex without failing the run. Star counts, link-check dates, and logo paths are not copy changes.

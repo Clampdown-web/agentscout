@@ -158,6 +158,11 @@ def listing_flags(e):
   """catalog_only and a submit-form listing are different rows. A submission source is enough; --maker-submitted covers any other source."""
   if CATALOG_ONLY: e["catalog_only"]=True
   elif MAKER or is_submission_source(SOURCE): stamp_new(e)
+  # copy_source is the quality-gate hold key. maker_submitted is not.
+  _gate_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),"guards")
+  if _gate_dir not in sys.path: sys.path.insert(0,_gate_dir)
+  import listing_quality_gate as _lqg
+  _lqg.stamp_copy_source(e, SOURCE)
   return e
 def guard_import_flags():
   if CATALOG_ONLY and (MAKER or is_submission_source(SOURCE)):
@@ -200,5 +205,15 @@ if __name__=="__main__":
         skipped.setdefault("no logo",[]).append(e["name"]); continue
     added.append(e)
   if "--dry" not in sys.argv:
+    if added:
+      _gate_dir=os.path.join(os.path.dirname(os.path.abspath(__file__)),"guards")
+      if _gate_dir not in sys.path: sys.path.insert(0,_gate_dir)
+      import listing_quality_gate as _lqg
+      _blocked=[]
+      for _e in added: _blocked.extend(_lqg.blocks_for_new_listing(_e))
+      if _blocked:
+        print("Listing quality gate blocked a new listing. tools.json was not changed.")
+        print("\n".join(_blocked))
+        sys.exit(1)
     t+=added; json.dump(t,open('tools.json','w'),indent=2,ensure_ascii=False)
   print(json.dumps({"added":len(added),"total":len(t),"skipped":{k:len(v) for k,v in skipped.items()},"skipped_detail":skipped},indent=1))

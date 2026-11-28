@@ -153,9 +153,16 @@ class MorningPipelineTest(unittest.TestCase):
 
     def test_default_steps_retry_only_the_live_audit(self):
         steps = morning_pipeline.pipeline_steps()
-        self.assertEqual([step.name for step in steps], ["recheck", "predeploy", "audit", "tests", "live"])
+        self.assertEqual(
+            [step.name for step in steps],
+            ["listing_quality", "recheck", "predeploy", "audit", "tests", "live"],
+        )
         self.assertEqual([step.name for step in steps if step.transient], ["live"])
         root = morning_pipeline.ROOT
+        self.assertEqual(
+            morning_pipeline.command_for("listing_quality", root)[0][-1],
+            str(root / "scripts" / "guards" / "listing_quality_gate.py"),
+        )
         self.assertEqual(morning_pipeline.command_for("recheck", root)[0][-1], str(root / "scripts" / "recheck.py"))
         self.assertIn("--predeploy", morning_pipeline.command_for("predeploy", root)[0])
         self.assertNotIn("--predeploy", morning_pipeline.command_for("audit", root)[0])

@@ -471,6 +471,12 @@ def _well_filled(x,rich):
     if not any(isinstance(p,str) and p.strip() for p in feats): return False
     logo=x.get("logo") or ""
     return logo==f"assets/logos/{x['slug']}.png" and os.path.isfile(logo)
+def _listing_quality_gate():
+    import sys
+    p="scripts/guards"
+    if p not in sys.path: sys.path.insert(0,p)
+    import listing_quality_gate
+    return listing_quality_gate
 def apply_thin_page_rule(tools):
     """Tool pages under 80 unique words and with no enrichment fields get noindex,follow and leave sitemap.xml.
     They still render and stay linked. The daily build admits at most NEW_TOOL_CAP new full tool URLs. A new
@@ -501,10 +507,18 @@ def apply_thin_page_rule(tools):
     # Slots are today's new full pages. A promoted catalog_only row stays in the count
     # after it is enriched, so a second build the same day does not open another batch.
     slots=[s for s in slots if s in by and s not in held and not by[s].get("catalog_only") and _well_filled(by[s],rich) and not _is_thin_tool(by[s],rich)]
+    # Paid Fast-Track enrichment runs before any noindex-to-index promotion.
+    # A copy_source hold ships noindex and is left out of this run.
+    _lg=_listing_quality_gate()
+    _prepared=_lg.enrich_fast_track_before_flip(tools, rich)
+    _copy_held=set(_lg.held_slugs(tools))
+    if _prepared: print(f"fast-track enrichment before index promotion: {len(_prepared)}")
     noindex=[]; queued=[]; indexed=[]
     for x in sorted(tools, key=lambda z:((z.get("added") or ""), z["slug"])):
         slug=x["slug"]
         if x.get("catalog_only"):
+            noindex.append(slug); continue
+        if slug in _copy_held:
             noindex.append(slug); continue
         enr=_has_enrichment(x,rich) and slug not in held; thin=_is_thin_tool(x,rich) or slug in held
         grandfather=admitted.get(slug,"") not in ("", today) and admitted.get(slug,"")<today
@@ -622,6 +636,9 @@ def _quality_finish():
     # fails the build on those URLs before the thin-page rule can drop them.
     if _sp.run([_sys.executable,"scripts/check_counts.py"]).returncode:
         print("BUILD FAILED: count check (see scripts/check_counts.py)")
+        _sys.exit(1)
+    if _sp.run([_sys.executable,"scripts/guards/listing_quality_gate.py"]).returncode:
+        print("BUILD FAILED: listing quality gate (see docs/LISTING_RULES.md)")
         _sys.exit(1)
 _axq.unregister(_bxq._apply_featured)
 _axq.register(_quality_finish)
