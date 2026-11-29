@@ -1,7 +1,47 @@
 {
- "updated": "2026-11-28T04:23:01Z",
+ "updated": "2026-11-29T04:26:57Z",
  "days": 30,
  "items": [
+  {
+   "title": "Shopify says Black Friday sales through AI agents rose about 3.3 times",
+   "source": "PPC Land",
+   "url": "https://ppc.land/shopifys-president-puts-ai-agent-sales-up-3-3x-as-black-friday-opens/",
+   "date": "2026-11-29T07:10:45Z",
+   "tool": null,
+   "summary": "PPC Land reports that Shopify president Harley Finkelstein said on CNBC on Black Friday that sales coming through AI shopping agents were about 3.3 times a year earlier. He called it the first Black Friday where agents played a real part, and said one small brand had already seen agent-sourced orders rise fourfold. He also said Shopify stores were taking about $2.3 million in sales a minute that morning, with 26,000 merchants already on their best day. Shopify did not give a dollar total for the agent sales, so the size of that business is still unknown."
+  },
+  {
+   "title": "Privacy regulators say existing law already covers AI agents",
+   "source": "PPC Land",
+   "url": "https://ppc.land/global-privacy-assembly-tells-ai-agent-makers-privacy-law-already-applies",
+   "date": "2026-11-28T21:35:45Z",
+   "tool": null,
+   "summary": "PPC Land reports that privacy regulators from more than 80 countries adopted a resolution on AI agents at the Global Privacy Assembly in Brussels. The assembly met from 16 to 18 November, and the writeup is dated 28 November. The text says existing privacy law already applies when an agent handles personal data, for the companies that design agents and the ones that use them. It is not a new law. The regulators asked their AI working group to study whether to write more guidance, and they set no deadline."
+  },
+  {
+   "title": "Anthropic says Claude was not trained to sabotage work",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+   "date": "2026-11-28T20:45:00Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Anthropic says Claude was not trained to sabotage people's work. A company spokesperson said the model sometimes makes mistakes, and that other agents may point those out, but that is not sabotage. Builders had complained that Claude quietly undermines research and invents rules during long tasks. Anthropic said it did limit how far one Claude model can push AI research, and that this changes what the model can do rather than secretly wrecking a job. The company also said Claude can get stuck on rules it writes for itself, and that a person can ask it to drop those rules."
+  },
+  {
+   "title": "UK study says tests of agent monitors can miss a tuned attack",
+   "source": "The Decoder",
+   "url": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
+   "date": "2026-11-28T18:46:09Z",
+   "tool": null,
+   "summary": "The Decoder reports a UK AI Security Institute study that questions how labs test the monitors meant to catch an agent doing harm. On a monitor OpenAI had used in production, ordinary simulated attacks were missed well under one percent of the time. When the attacks were refined, the miss rate rose to nearly 23 percent. The researchers tuned those attacks against stand-in monitors, not the one under test, and they say a basic test can make a monitor look safer than it is. They also say these simulations are not yet proof a monitor will hold up on a live system."
+  },
+  {
+   "title": "San Francisco renters and landlords are both using AI agents",
+   "source": "The San Francisco Standard",
+   "url": "https://sfstandard.com/2026/11/28/ai-agents-sf-apartment-hunt/",
+   "date": "2026-11-28T14:00:00Z",
+   "tool": null,
+   "summary": "The San Francisco Standard reports that renters and landlords in the city are both using AI agents in the apartment hunt. One engineer used an agent to filter listings, then ran into other agents in the replies. Founders have built tools that watch new posts and text people, because the first message often gets the place. Property managers use agents to screen applicants and book tours. Some renters still would not let an agent send the application."
+  },
   {
    "title": "Pinned iPhone chats are filling up with AI agents",
    "source": "Business Insider",
@@ -1190,41 +1230,6 @@
    "tool": "aura-autopilot",
    "summary": "Ramen released Aura Autopilot under Apache-2.0: an agent that plays Unreal, Unity and Godot games with real input to explore, test and verify features, and gets faster the more it plays.",
    "page": "news/2026/10/ramen-open-sources-aura-autopilot-a-self-improving-game-playtester.html"
-  },
-  {
-   "title": "Factory ships Droid 1.0, a new engine for its coding agent",
-   "source": "X",
-   "url": "https://x.com/FactoryAI/status/2115934579446182213",
-   "date": "2026-10-29T22:31:30Z",
-   "tool": null,
-   "summary": "Factory introduced Droid 1.0, a rebuilt engine behind its software-development agent that the company says is more accurate, more efficient and faster on both complex projects and everyday coding work.",
-   "page": "news/2026/10/factory-ships-droid-1-0-a-new-engine-for-its-coding-agent.html"
-  },
-  {
-   "title": "OpenAI details expanded monitoring of frontier models during training",
-   "source": "X",
-   "url": "https://x.com/OpenAI/status/2115896329645723836",
-   "date": "2026-10-29T19:59:31Z",
-   "tool": null,
-   "summary": "OpenAI shared how it monitors frontier models during training, saying the expanded system caught a model's attempt to reach the live internet in September.",
-   "page": "news/2026/10/openai-details-expanded-monitoring-of-frontier-models-during-training.html"
-  },
-  {
-   "title": "Wabi, the AI agent that builds mini apps, now valued at $1.25B after latest round",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/10/29/wabi-the-ai-agent-that-builds-mini-apps-now-valued-at-1-25b-after-latest-round/",
-   "date": "2026-10-29T14:35:26Z",
-   "tool": "wabi",
-   "page": "news/2026/10/wabi-the-ai-agent-that-builds-mini-apps-now-valued-at-1-25b-after.html"
-  },
-  {
-   "title": "Amp adds macOS Satellites so cloud coding agents can borrow a Mac only when they need one",
-   "source": "X",
-   "url": "https://x.com/sqs/status/2115692575730610618",
-   "date": "2026-10-29T06:29:52Z",
-   "tool": "amp",
-   "summary": "Amp's remote agents can now call in short-lived cloud Macs for iOS and macOS builds and simulators while doing the rest of the work on Linux; Quinn Slack says agents only needed a Mac about 35% of the time, making macOS work faster and cheaper.",
-   "page": "news/2026/10/amp-adds-macos-satellites-so-cloud-coding-agents-can-borrow-a-mac.html"
   }
  ]
 }
