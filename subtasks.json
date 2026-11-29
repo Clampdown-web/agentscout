@@ -3368,7 +3368,8 @@
 "mcp-servers"
 ],
 "next-js-devtools-mcp": [
-"mcp-servers"
+"browser-automation",
+"workflow-automation"
 ],
 "sentry-mcp": [
 "observability",
@@ -3772,8 +3773,11 @@
 "mcp-servers"
 ],
 "tipranks-mcp": [
-"mcp-servers",
-"mobile"
+"trading-agents",
+"planning-tasks",
+"voice-phone",
+"research-agents",
+"stem-separation"
 ],
 "gocardless-mcp": [
 "agent-payments",
@@ -21909,5 +21913,70 @@
 "local-models",
 "terminal-agents",
 "stem-separation"
+],
+"pinky": [
+"voice-phone",
+"mobile"
+],
+"pi-bot": [
+"agent-memory",
+"planning-tasks",
+"computer-use",
+"local-models",
+"video-editing",
+"mobile"
+],
+"janus": [
+"terminal-agents",
+"video-editing"
+],
+"agy-fast": [
+"code-review",
+"token-costs",
+"computer-use",
+"terminal-agents",
+"ide-agents",
+"video-editing"
+],
+"last30days": [
+"research-agents",
+"terminal-agents"
+],
+"captae": [
+"browser-automation",
+"mcp-servers",
+"agent-frameworks",
+"local-models",
+"subtitles-transcripts"
+],
+"fast-anything": [
+"trading-agents",
+"voice-phone"
+],
+"tokeneconomizer": [
+"research-agents",
+"agent-auth",
+"evals"
+],
+"dusk-bot": [
+"agent-payments",
+"agent-memory",
+"computer-use"
+],
+"persona": [
+"voice-phone"
+],
+"airoom": [
+"local-models",
+"subtitles-transcripts"
+],
+"opencrawl": [
+"web-scraping",
+"agent-auth",
+"local-models",
+"stem-separation"
+],
+"graypass": [
+"agent-auth"
 ]
 }

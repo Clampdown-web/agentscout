@@ -23319,17 +23319,18 @@
     "pricing_detail": "MIT. The README does not list a dollar price. Checked 29 Nov 2026.",
     "use_cases": [
       "write code",
-      "connect tools via MCP"
+      "automate the browser",
+      "automate workflows"
     ],
     "website": "",
     "github": "https://github.com/vercel/next-devtools-mcp",
     "repo": "vercel/next-devtools-mcp",
-    "github_stars": 835,
+    "github_stars": 834,
     "license": "MIT",
     "id": 892,
     "slug": "next-js-devtools-mcp",
     "logo": "assets/logos/next-js-devtools-mcp.png",
-    "stars_checked": "2026-11-29"
+    "stars_checked": "2026-10-30"
   },
   {
     "name": "Sentry MCP",
@@ -26087,6 +26088,8 @@
     "source": "MCP registry",
     "pricing_detail": "Free plan $0 for 50 calls a month. Paid API-key plans $49.99, $99.99 and $199.99 a month for 1,000, 2,500 and 6,000 calls, or $499, $999 and $1,999 a year. Signed-in connector quotas are 10, 100 and 200 calls a month on Basic, Premium and Ultimate. Checked 29 Nov 2026.",
     "use_cases": [
+      "research the web",
+      "voice & phone calls",
       "connect tools via MCP"
     ],
     "website": "https://mcp.tipranks.com/",
@@ -26097,7 +26100,7 @@
     "repo": "TipRanks/mcp",
     "github_stars": 16,
     "license": "MIT",
-    "stars_checked": "2026-11-29"
+    "stars_checked": "2026-10-30"
   },
   {
     "name": "GoCardless MCP",
@@ -150299,7 +150302,7 @@
     "maturity": "Mature",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150327,7 +150330,7 @@
     "maturity": "Mature",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150355,7 +150358,7 @@
     "maturity": "Mature",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150381,7 +150384,7 @@
     "maturity": "Mature",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150409,7 +150412,7 @@
     "maturity": "Mature",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150436,7 +150439,7 @@
     "maturity": "Mature",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150463,7 +150466,7 @@
     "maturity": "Mature",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150489,7 +150492,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150516,7 +150519,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150543,7 +150546,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150569,7 +150572,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150597,7 +150600,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150625,7 +150628,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150652,7 +150655,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150678,7 +150681,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150706,7 +150709,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150734,7 +150737,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "GitHub",
@@ -150762,7 +150765,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150789,7 +150792,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150818,7 +150821,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150843,7 +150846,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150869,7 +150872,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150896,7 +150899,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150922,7 +150925,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150947,7 +150950,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150973,7 +150976,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -150998,7 +151001,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -151024,7 +151027,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -151053,7 +151056,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -151080,7 +151083,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -151105,7 +151108,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -151130,7 +151133,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Maker submission",
@@ -151155,7 +151158,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-11-23",
     "added": "2026-11-15",
     "source": "Official site",
@@ -158344,9 +158347,9 @@
     "license": "Apache-2.0",
     "logo": "assets/logos/pinky.png",
     "use_cases": [
-      "control a computer",
+      "write code",
       "automate the browser",
-      "connect tools via MCP"
+      "voice & phone calls"
     ],
     "audience_detail": "People who want a coding agent to use a real phone while they approve each risky tap.",
     "pricing_detail": "Apache-2.0. No dollar price was in the README sections checked on 29 Nov 2026.",
@@ -158376,8 +158379,7 @@
     "logo": "assets/logos/pi-bot.png",
     "use_cases": [
       "control a computer",
-      "automate workflows",
-      "write code"
+      "give agents memory"
     ],
     "audience_detail": "People who want several named agents working in one folder on their own computer, with a pause before risky steps.",
     "pricing_detail": "Apache-2.0. No dollar price was in the README sections checked on 29 Nov 2026.",
@@ -158435,7 +158437,7 @@
     "license": "MIT",
     "logo": "assets/logos/agy-fast.png",
     "use_cases": [
-      "write code",
+      "control a computer",
       "connect tools via MCP"
     ],
     "audience_detail": "People who use Google Antigravity and want fewer model turns and less token use on the same work.",
@@ -158465,6 +158467,7 @@
     "license": "MIT",
     "logo": "assets/logos/last30days.png",
     "use_cases": [
+      "write code",
       "research the web"
     ],
     "audience_detail": "Researchers who want a coding agent to summarize what people actually said about a topic in the last month.",
@@ -158494,7 +158497,8 @@
     "license": "AGPL-3.0",
     "logo": "assets/logos/captae.png",
     "use_cases": [
-      "connect tools via MCP",
+      "automate the browser",
+      "build an agent",
       "research the web"
     ],
     "audience_detail": "People who want an assistant to search and transcribe a media library that never leaves their computer.",
@@ -158524,7 +158528,8 @@
     "license": "MIT",
     "logo": "assets/logos/fast-anything.png",
     "use_cases": [
-      "write code"
+      "write code",
+      "voice & phone calls"
     ],
     "audience_detail": "Developers who want a coding agent to speed up the slow functions in an app they already run.",
     "pricing_detail": "MIT. No dollar price was in the README sections checked on 29 Nov 2026.",
@@ -158553,8 +158558,9 @@
     "license": "MIT",
     "logo": "assets/logos/tokeneconomizer.png",
     "use_cases": [
-      "monitor & evaluate agents",
-      "write code"
+      "write code",
+      "research the web",
+      "monitor & evaluate agents"
     ],
     "audience_detail": "Researchers measuring how to lower a coding agent's bill without opening the model.",
     "pricing_detail": "MIT. No dollar price was in the README sections checked on 29 Nov 2026. This is a code release, not a hosted plan.",
@@ -158583,12 +158589,13 @@
     "license": "NOASSERTION",
     "logo": "assets/logos/dusk-bot.png",
     "use_cases": [
-      "automate workflows",
-      "control a computer"
+      "control a computer",
+      "give agents memory",
+      "sales & support"
     ],
     "audience_detail": "People who want a desktop team of bots that use the AI accounts they already pay for.",
     "pricing_detail": "Personal use is $0, with no account and no card. A team license is $30 a month for 2 seats, and each extra member is $20 a month. A cloud computer is offered separately; its price was not copied. Checked 29 Nov 2026.",
-    "description": "dusk bot is a desktop app for a small team of helpers, each with its own memory and its own computer. You message a bot like a teammate. It can work on your machine, on a server you run, or on a dusk cloud computer, using the ChatGPT, Claude or Grok account you already pay for. Personal use is free, with no account and no card, and the site says every feature on your computer is included. A team license is $30 a month for 2 seats, and each extra member is $20 a month. GitHub records the license as NOASSERTION, so this listing does not call it an OSI license. The README says the source is available. GitHub showed 698 stars and 93 forks on 29 Nov 2026."
+    "description": "dusk bot is a desktop app for a small team of helpers, each with its own memory and its own computer. You message a bot like a teammate. It can work on your machine, on a server you run, or on a dusk cloud computer, using the ChatGPT, Claude or Grok account you already pay for. Personal use is free, with no account and no card, and the site says every feature on your computer is included. A team license is $30 a month for 2 seats, and each extra member is $20 a month. GitHub has not recorded a standard license name, so this listing leaves the license unnamed. The README says the source is available. GitHub showed 698 stars and 93 forks on 29 Nov 2026."
   },
   {
     "maturity": "Active",
@@ -158613,9 +158620,8 @@
     "license": "MIT",
     "logo": "assets/logos/persona.png",
     "use_cases": [
-      "automate workflows",
-      "write code",
-      "control a computer"
+      "voice & phone calls",
+      "sales & support"
     ],
     "audience_detail": "People who want one assistant across a phone and several computers, with approvals on the phone.",
     "pricing_detail": "MIT. No dollar price was in the README sections checked on 29 Nov 2026. A demo needs no account.",
@@ -158645,7 +158651,7 @@
     "logo": "assets/logos/airoom.png",
     "use_cases": [
       "write code",
-      "automate workflows"
+      "sales & support"
     ],
     "audience_detail": "Developers who run several Claude Code sessions and want one screen that shows which one is waiting.",
     "pricing_detail": "Apache-2.0. The product page says it costs nothing, with no account, no key and no trial, at home or at work. A hosted office for several machines is planned as the paid part and is not on sale. Checked 29 Nov 2026.",
@@ -158675,6 +158681,7 @@
     "logo": "assets/logos/opencrawl.png",
     "use_cases": [
       "write code",
+      "research the web",
       "connect tools via MCP"
     ],
     "audience_detail": "Teams who run several coding agents and want each one to search what the others already tried.",
