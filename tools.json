@@ -33333,7 +33333,7 @@
   {
     "name": "Magic Studio",
     "url": "https://magicstudio.com",
-    "description": "Magic Studio, formerly InstaHeadshots, makes AI headshots and quick photo edits in the browser or on a phone, including an image generator, a background remover and Magic Eraser. You can preview a first batch of watermarked photos for free, and HD headshot packs start at $29.",
+    "description": "AI headshots (formerly InstaHeadshots) and quick AI photo tools: image generator, background remover, and Magic Eraser.",
     "category": "image generation",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -44596,7 +44596,7 @@
     "category": "agent infra",
     "description": "Fileaify is a project workspace that plugs into the coding agent you already use, such as Claude Code, Codex, Cursor or Windsurf. You connect the agent, or the hosted MCP connector, approve its access, and it finds the project's documentation, architecture decisions, roadmap and known issues in each new conversation, so you don't have to explain the project again, even when you switch agents. Credentials stay in a vault: the agent can run approved actions with them without ever seeing the keys, sensitive actions need a person's approval, and paid tiers add a sandboxed executor where the agent can actually run work. The agent also writes its contributions back into the project docs, following your review rules. A live demo project lets you try it without installing anything.",
     "pricing": "Freemium",
-    "pricing_detail": "Free €0 (1 project, 5 services and secrets); Solo €4.90/month; Pro €14.90/month; Premium €39.90/month; Enterprise on request",
+    "pricing_detail": "Free €0 (1 project, 5 services and 5 keys); Solo €4.90 a month; Pro €14.90 a month. A Premium plan is also named on the site. Checked 29 Nov 2026.",
     "use_cases": [
       "write code",
       "give agents memory",
@@ -45817,7 +45817,7 @@
     "category": "MCP servers",
     "description": "NeverApply is an AI job-search agent and a hosted streamable HTTP MCP server, with 15 tools for job discovery, profile and resume preparation, and application submission that waits for your approval. Connect Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Kiro or Grok and sign in with OAuth 2.1 and PKCE to search 919,000-plus live roles, inspect match scores and quiet applications, tailor resumes, generate interview prep, and submit applications on employer career sites after you approve each job.",
     "pricing": "Freemium",
-    "pricing_detail": "Free ($0 forever, no card, 10 lifetime auto-applies, 5 matches/day preview, 50 MCP reads/day per client); Pro $29/month (150 apply credits/month, up to 5 Autopilot applies/day, Resume Studio, interview prep, 2,000 MCP reads/day); Max $49/month (450 apply credits/month, up to 15 Autopilot applies/day, automatic per-job resume tailoring)",
+    "pricing_detail": "Free ($0 forever, no card, 5 matches a day preview, 50 MCP reads a day per client; auto-apply needs Pro or Max); Pro $29 a month (150 apply credits a month, up to 5 Autopilot applies a day, 2,000 MCP reads a day); Max $49 a month (450 apply credits a month, up to 15 Autopilot applies a day). Checked 29 Nov 2026.",
     "use_cases": [
       "connect tools via MCP",
       "automate workflows"
@@ -46033,7 +46033,7 @@
     "category": "healthcare & biotech",
     "description": "OMOPHub is a hosted MCP server, an MIT-licensed package, and a REST API for OHDSI OMOP standardized medical vocabularies. It gives AI agents and healthcare developers access to 11M-plus clinical concepts and 63M-plus relationships across SNOMED CT, ICD-10, LOINC, RxNorm and CPT without hosting a local vocabulary database.",
     "pricing": "Freemium",
-    "pricing_detail": "Free tier ($0, 100 requests/day, all standard OMOP vocabularies, Python/TypeScript SDKs and MIT-licensed MCP server); Pay-as-you-go from $10 credit pack ($0.001/request, credits never expire); Enterprise custom volume and SLA",
+    "pricing_detail": "Free $0 a month for 3,000 API calls, with API access and SDKs; Pro $29 a month for 50,000 calls; Scale $79 a month for 175,000 calls; Business $149 a month for 400,000 calls. Checked 29 Nov 2026.",
     "use_cases": [
       "connect tools via MCP"
     ],
@@ -139611,7 +139611,7 @@
   {
     "name": "Backtesting Arena",
     "url": "https://tradingstrategies.work/api",
-    "description": "Backtesting Arena is an MCP server for quantitative crypto backtesting and Bitcoin market-regime analytics. It offers 73 tools, including look-ahead-aware backtest checks with a deflated Sharpe ratio correction, point-in-time Bitcoin cycle scoring across ten indicators, macro-regime composites, edge-library filter effects, 22 on-chain series going back to 2009, an altcoin screener, sentiment, and a buy-now-or-wait read. Pricing is on the project site.",
+    "description": "Backtesting Arena is an MCP server for quantitative crypto backtesting and Bitcoin market-regime analytics. The project site, checked 29 Nov 2026, lists 104 tools for Claude Desktop and Cursor, including look-ahead-aware backtest checks with a deflated Sharpe correction. It also publishes 21 on-chain series. A free-tier key does not need a card, Pro is €9.99 a month, and Power is €29.99 a month.",
     "category": "MCP servers",
     "pricing": "See site",
     "maturity": "Active",
@@ -149784,7 +149784,7 @@
   {
     "name": "contracts.io",
     "url": "https://contracts.io/",
-    "description": "Lex drafts a contract from one sentence: a plain-English agreement such as a statement of work for England and Wales. You send one link, and the other side reads, counters clause by clause with tracked redlines and e-signs without an account or fee. Lex also explains contracts you have been sent. The free plan covers three active contracts, and Plus at £15 a month adds unlimited contracts and templates.",
+    "description": "contracts.io drafts a contract from one sentence: its assistant Lex writes a plain-English agreement such as a statement of work for England and Wales, you send a single link, and the other side reads, counters clause by clause with tracked redlines and e-signs without an account or fee. Lex also explains contracts you have been sent. The free plan covers three active contracts; Plus (£15/month) adds unlimited contracts and templates.",
     "category": "legal & compliance",
     "pricing": "Freemium",
     "maturity": "Active",

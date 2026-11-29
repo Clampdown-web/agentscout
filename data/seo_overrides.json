@@ -347,10 +347,6 @@
   "LibreChat: what it does, pricing and alternatives · AgentScout",
   "LibreChat is a self-hosted chat app for OpenAI, Anthropic and other model providers, with agents and multi-user sign-in. You run it on your own server."
  ],
- "tools/magic-studio.html": [
-  "Magic Studio: what it does, pricing and alternatives · AgentScout",
-  "Magic Studio makes AI headshots and quick photo edits, including an image generator, a background remover and Magic Eraser. Headshot packs start at $29, and a preview is free."
- ],
  "tools/priorivo.html": [
   "Priorivo: what it does, pricing and alternatives · AgentScout",
   "Priorivo checks a site's technical SEO and tells you which issues to fix first. A free scan needs no account, and agents can order the same check for €9.90 per site."
@@ -361,7 +357,7 @@
  ],
  "tools/tapline.html": [
   "Tapline: what it does, pricing and alternatives · AgentScout",
-  "Tapline: Tapline is a hosted MCP server and web data API at https://api.tapline.sh/mcp. Agents can query maintained social, property, travel and market…"
+  "Tapline is a hosted MCP server and web data API for social, property, travel and market data. Failed requests do not use credits. The free plan is $0 for 100 credits, and a one-time credit pack starts at $9."
  ],
  "tools/aippt-org.html": [
   "AIPPT.org: what it does, pricing and alternatives · AgentScout",
@@ -369,7 +365,7 @@
  ],
  "tools/backtesting-arena.html": [
   "Backtesting Arena: what it does, pricing and alternatives",
-  "Backtesting Arena: Connect directly: https://tradingstrategies.work/api/mcp Quantitative crypto backtesting & Bitcoin market-regime analytics. 73 MCP…"
+  "Backtesting Arena is an MCP server for quantitative crypto backtesting and Bitcoin market-regime analytics. The site lists 104 tools, with a free key that needs no card. Pro is €9.99 a month and Power is €29.99 a month."
  ],
  "tools/claude-code-templates.html": [
   "Claude Code Templates: what it does, pricing and alternatives",
@@ -377,15 +373,11 @@
  ],
  "tools/contextbolt-seo.html": [
   "ContextBolt SEO: what it does, pricing and alternatives",
-  "ContextBolt SEO: ContextBolt SEO is a hosted SEO MCP server (https://seo.contextbolt.app/mcp) that puts live keyword, SERP, backlink, domain, site-audit…"
- ],
- "tools/contracts-io.html": [
-  "contracts.io: what it does, pricing and alternatives · AgentScout",
-  "contracts.io drafts a plain-English contract from one sentence, then lets the other side redline and e-sign with no account. The free plan covers three active contracts, and Plus is £15 a month."
+  "ContextBolt SEO is a hosted SEO MCP server for keyword, SERP, backlink and site-audit data in Claude, Cursor, Codex and ChatGPT. It costs $35 a month for 1,000 credits after a 7-day trial, and top-up packs start at $9."
  ],
  "tools/deployhq-mcp-server.html": [
   "DeployHQ MCP Server: what it does, pricing and alternatives",
-  "DeployHQ MCP Server: DeployHQ's hosted MCP server at mcp.deployhq.com: add one URL to Claude Code, Codex, Gemini CLI or Cursor, sign in to DeployHQ in…"
+  "DeployHQ MCP Server is DeployHQ's hosted MCP server for Claude Code, Codex, Gemini CLI and Cursor. You sign in and ask what is deployed where. It launched read-only, with six tools, and there is no package to install."
  ],
  "tools/devcycle-mcp.html": [
   "DevCycle MCP: what it does, pricing and alternatives · AgentScout",
@@ -409,7 +401,7 @@
  ],
  "tools/kling-ai.html": [
   "Kling AI: what it does, pricing and alternatives · AgentScout",
-  "Kling AI: Kuaishou's AI video and image generator. Turn text, images and references into clips. Global accounts use https://kling.ai/mcp and the Claude…"
+  "Kling AI is Kuaishou's video and image generator. You turn text, images and references into clips, and generation spends credits on the account you sign in to. Global and China accounts are separate. Claude can use the hosted connection."
  ],
  "tools/loppee.html": [
   "Loppee: what it does, pricing and alternatives · AgentScout",
@@ -425,11 +417,11 @@
  ],
  "tools/mobilebuildmcp.html": [
   "MobileBuildMCP: what it does, pricing and alternatives",
-  "MobileBuildMCP: MobileBuildMCP is Sentry's MCP server and CLI for coding agents on iOS and macOS projects. Release v2.7.1 renamed it from XcodeBuildMCP.…"
+  "MobileBuildMCP is Sentry's MCP server and command-line tool for coding agents on iOS and macOS projects. It was renamed from XcodeBuildMCP, needs macOS 14.5 or later and Xcode 16, and the license is MIT."
  ],
  "tools/neverapply.html": [
   "NeverApply: what it does, pricing and alternatives · AgentScout",
-  "NeverApply: NeverApply is an AI job-search agent and hosted Streamable HTTP MCP server (neverapply.co/mcp) with 15 tools across job discovery, profile…"
+  "NeverApply is an AI job-search agent and a hosted streamable HTTP MCP server. You search live roles and approve each application. The free plan is $0 with no card. Pro is $29 a month and Max is $49 a month."
  ],
  "tools/obot.html": [
   "Obot: what it does, pricing and alternatives · AgentScout",
@@ -437,11 +429,11 @@
  ],
  "tools/omophub.html": [
   "OMOPHub: what it does, pricing and alternatives · AgentScout",
-  "OMOPHub: OMOPHub is a hosted MCP server (mcp.omophub.com and npm @omophub/omophub-mcp, MIT) and REST API for OHDSI OMOP standardized medical…"
+  "OMOPHub is a hosted MCP server and REST API for OHDSI OMOP medical vocabularies such as SNOMED CT, ICD-10, LOINC and RxNorm. The free plan is $0 for 3,000 calls a month, and Pro is $29 a month."
  ],
  "tools/pangolinfo-amazon-data-mcp.html": [
   "Pangolinfo Amazon Data MCP: pricing and alternatives · AgentScout",
-  "Pangolinfo Amazon Data MCP: Pangolinfo Amazon Data MCP is a hosted Streamable HTTP MCP server (mcp.pangolinfo.com/mcp) and MIT-licensed stdio bridge that…"
+  "Pangolinfo Amazon Data MCP is a hosted streamable HTTP MCP server and an MIT-licensed stdio bridge for live Amazon product data. The free plan includes 60 credits a month, and no card is required."
  ],
  "tools/remotify-mcp.html": [
   "remotify-mcp: what it does, pricing and alternatives · AgentScout",
@@ -449,7 +441,7 @@
  ],
  "tools/shipswift.html": [
   "ShipSwift: what it does, pricing and alternatives · AgentScout",
-  "ShipSwift is a free SwiftUI component library with skills your coding agent can install, plus an MCP server that exposes the source. A showcase app previews every component on a device."
+  "ShipSwift is an MIT-licensed SwiftUI component library with free open-source skills, plus an MCP server that exposes the source. Pro skills are $89 a year, or $199 once."
  ],
  "tools/skillopt.html": [
   "SkillOpt: what it does, pricing and alternatives · AgentScout",
@@ -478,5 +470,9 @@
  "tools/palmier-pro.html": [
   "Palmier Pro: what it does, pricing and alternatives · AgentScout",
   "Palmier Pro is a macOS video editor where an assistant can search footage, assemble cuts and edit the timeline. The editor is free to start, Pro is $29 a month, and Max is $69 a month."
+ ],
+ "tools/openmausbot.html": [
+  "MausBot (OpenMausBot): what it does, pricing and alternatives",
+  "MausBot (OpenMausBot) is a free, open-source desktop app for running a team of AI bots on your own computer. Optional MausBot Cloud is $15, $49 or $99 a month, and model use is billed by your own provider."
  ]
 }
