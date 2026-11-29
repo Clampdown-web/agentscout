@@ -4,11 +4,9 @@ Rival catalog figures are a snapshot read from each site's public pages on
 28 Nov 2026. They are not refreshed by the daily build. AgentScout's own
 counts are read from status.json at build time.
 
-Smithery's catalog size was not checked. PulseMCP and the official MCP
-Registry did not state a size in the pages this read could open. Glama's
-homepage that day said 132,609 servers and 55,634 remote connectors (an
-earlier read the same day said 132,603 and 55,632). MCP Market's homepage
-said 57,856 servers. Its agent guide did not state a total.
+Smithery's catalog size was not checked. PulseMCP, MCP Market, and the
+official MCP Registry did not state a total. Glama's llms.txt that day
+stated 132,603 servers and 55,632 remote connectors.
 """
 import json
 import os
@@ -17,10 +15,8 @@ import re
 PATH = "best/mcp-server-directories.html"
 CANON_PATH = "mcp-server-directories.html"
 SNAPSHOT = "28 Nov 2026"
-# Held out of the sitemap on 28 Nov 2026. Main had already added two free
-# indexable URLs that Pacific day (omnigate, nest-pixel), and the free cap is 2.
-# Set this True on a Pacific day that still has room, then render the page again.
-PUBLISH = False
+# Published 29 Nov 2026. The 28 Nov hold was the daily free cap (already 2).
+PUBLISH = True
 # Public homepages only. Read 28 Nov 2026.
 HOME = {
     "glama": "https://glama.ai/",
@@ -94,7 +90,7 @@ def page():
     h1 = "Best MCP Server Directories in 2026: Glama, PulseMCP, Smithery, mcp.so and More"
     desc = (
         "How the main MCP server directories differ: size, how fresh the listings are, "
-        "and which ones check that servers are still up. Updated 28 Nov 2026."
+        "and which ones check that servers are still up. Updated 29 Nov 2026."
     )
     if len(title) > 60 or not (40 <= len(desc) <= 156):
         raise SystemExit(f"seo length title={len(title)} desc={len(desc)}")
@@ -111,7 +107,7 @@ def page():
     rows = "".join([
         _row(_a("glama", "Glama"),
              "Breadth, and trying a server in the browser",
-             f"132,609 servers and 55,634 remote connectors, as stated on the site, {SNAPSHOT}",
+             f"132,603 servers and 55,632 remote connectors, as stated on the site, {SNAPSHOT}",
              "Publishes a scan and a score. Does not state a public up-or-down list, or how often it scans."),
         _row(_a("pulsemcp", "PulseMCP"),
              "Not stated in a page this read could open",
@@ -127,7 +123,7 @@ def page():
              "Not stated"),
         _row(_a("market", "MCP Market"),
              "Servers and agent skills, with install notes and FAQs",
-             f"57,856 servers, as stated on the homepage, {SNAPSHOT}. A separate agent guide on the site does not state a total.",
+             "Not stated",
              "Not stated"),
         _row(_a("mcpservers", "mcpservers.org"),
              "A curated browse of servers, remote servers, skills, and clients",
@@ -148,7 +144,7 @@ def page():
          "The official MCP Registry is the canonical list for a hosted server. "
          f"AgentScout is a much shorter list of {n} MCP servers, link-checked daily, with pricing as the maker states it and a public status history."),
         ("How do Glama, PulseMCP, and Smithery differ?",
-         f"Glama states 132,609 servers and 55,634 remote connectors as of {SNAPSHOT}, and it says each server is scanned and scored, with a way to try one in the browser. "
+         f"Glama states 132,603 servers and 55,632 remote connectors as of {SNAPSHOT}, and it says each server is scanned and scored, with a way to try one in the browser. "
          "PulseMCP did not state a catalog size or an up-or-down check in the page this read could open that day. "
          "Smithery's homepage does not state a catalog size, so that size was not checked. "
          "The homepage says Smithery is now part of Arcade and that its MCP proxy shut down on 31 Oct 2026. It describes connecting agents to tools with auth handled."),
@@ -187,14 +183,14 @@ def page():
         f'<div class="cmpwrap"><div class="cmpscroll"><table class="cmptbl">'
         f'<caption class="muted" style="caption-side:bottom;text-align:left;padding:8px 10px;font-size:12.5px">'
         f'Rival figures are as stated on each site on {SNAPSHOT}. AgentScout figures are from its link check on {day} ({c["clock"]}). '
-        f'Smithery\'s catalog size was not checked. PulseMCP and the official registry did not state a size in the pages this read could open.'
+        f'Smithery\'s catalog size was not checked. PulseMCP, MCP Market, and the official registry did not state a total.'
         f'</caption>'
         f'<thead><tr><th scope="col">Directory</th><th scope="col">Best at</th>'
         f'<th scope="col">Catalog size, as the site states it</th><th scope="col">Up or down checks</th></tr></thead>'
         f'<tbody>{rows}</tbody></table></div></div>'
         f'<h2 style="font-size:17px;margin:28px 0 8px">Which directory to open</h2>'
         f'<p style="margin:0 0 12px;max-width:68ch">Open {_a("glama", "Glama")} when you want breadth and a way to try a server in the browser. '
-        f'Glama says it lists 132,609 servers and 55,634 remote connectors, and that each server is scanned and scored. '
+        f'Glama says it lists 132,603 servers and 55,632 remote connectors, and that each server is scanned and scored. '
         f'It calls itself a superset of the official MCP Registry. It does not say how often it scans.</p>'
         f'<p style="margin:0 0 12px;max-width:68ch">{_a("pulsemcp", "PulseMCP")} is one of the names in this search. '
         f'On {SNAPSHOT} its pages did not return a catalog size or an up-or-down check to this read, so this page does not give it a number or a specialty.</p>'
@@ -204,7 +200,7 @@ def page():
         f'<p style="margin:0 0 12px;max-width:68ch">Open {_a("mcpso", "mcp.so")} when you want a community list that puts client setup and a source link on each listing. '
         f'The site states 20,947 listings and 1,644 remote servers, as of {SNAPSHOT}. It does not state an up-or-down check.</p>'
         f'<p style="margin:0 0 12px;max-width:68ch">Open {_a("market", "MCP Market")} when you want servers and agent skills together, with install notes and FAQs. '
-        f'The homepage states 57,856 servers on {SNAPSHOT}. A separate agent guide on the site does not state a total. It does not state an up-or-down check.</p>'
+        f'The site does not state a catalog total. It does not state an up-or-down check.</p>'
         f'<p style="margin:0 0 12px;max-width:68ch">Open {_a("mcpservers", "mcpservers.org")} when you want a curated browse of servers, remote servers, agent skills, and clients. '
         f'The site states 25,067 servers on {SNAPSHOT}. It does not state an up-or-down check.</p>'
         f'<p style="margin:0 0 12px;max-width:68ch">Open the {_a("registry", "official MCP Registry")} when you want the canonical entry for a published server. '
