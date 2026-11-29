@@ -9,8 +9,10 @@ is one repeated sentence. A flip also needs enriched content. Edits to a
 listing already on main are report-only.
 
 A row with copy_source of directory or research is held until CEO Grok or
-the SEO bot sets copy_reviewed. A hold ships noindex and does not fail the
-run. maker_submitted is not the hold key.
+the SEO bot sets copy_reviewed, but only when that listing is not yet
+published. A hold ships noindex and does not fail the run. A listing that is
+already indexable stays indexable: the directory flag, a short description,
+and a repeated sentence are report-only. maker_submitted is not the hold key.
 
 Paid Fast-Track listings are enriched by enrich_fast_track_before_flip
 before a flip is judged. The gate does not fail the run for those listings.
@@ -375,13 +377,27 @@ def is_held(tool: dict, rules: dict | None = None) -> bool:
     return not review_ok(tool.get(field_name), rules)
 
 
-def held_slugs(tools: Any, rules: dict | None = None) -> list[str]:
+def held_slugs(
+    tools: Any,
+    rules: dict | None = None,
+    published: set[str] | None = None,
+) -> list[str]:
+    """Slugs the build keeps noindex.
+
+    published is the set of listings that already have an indexable page.
+    Those stay up. A directory or research flag on a live page is report-only.
+    """
     rules = rules or load_rules()
+    live = published or set()
     rows = tools.values() if isinstance(tools, dict) else tools
     slugs: list[str] = []
     for tool in rows or []:
-        if isinstance(tool, dict) and tool.get("slug") and is_held(tool, rules):
-            slugs.append(str(tool["slug"]))
+        if not isinstance(tool, dict) or not tool.get("slug") or not is_held(tool, rules):
+            continue
+        slug = str(tool["slug"])
+        if slug in live:
+            continue
+        slugs.append(slug)
     return slugs
 
 
@@ -707,8 +723,14 @@ def classify_listing(
     edited: bool,
     flip: bool,
     fast_track: bool,
+    published: bool = False,
 ) -> tuple[str | None, str]:
-    """Return (kind, message). kind is block, hold, report, or None."""
+    """Return (kind, message). kind is block, hold, report, or None.
+
+    published means the page is already indexable. Those listings are
+    report-only for the directory flag, a short description, and a repeated
+    sentence. A hold is only for a listing that is not yet published.
+    """
     if new and is_listing(tool):
         problems = new_listing_problems(tool, rich, rules)
         if problems:
@@ -716,19 +738,32 @@ def classify_listing(
                 f"Blocked {_label(tool)}: this new listing is held out of publishing and flagged for owner review. "
                 f"{_join(problems)}."
             )
+    length = length_problem(tool, rules) if is_listing(tool) else None
+    repeated = is_repeated_one_liner(tool, rich, rules) if is_listing(tool) else False
     if is_held(tool, rules):
         source = copy_source_of(tool, rules)
+        if published:
+            bits = [
+                f"copy_source is {source} and copy_reviewed has not been set by CEO Grok or the SEO bot"
+            ]
+            if length:
+                bits.append(length)
+            if repeated:
+                bits.append(ONE_LINER_REASON)
+            return "report", (
+                f"Report only, {_label(tool)}: {_join(bits)}. "
+                f"This listing is already indexable, so it is not held and it stays in the index. "
+                f"It does not fail the build or the pull request."
+            )
         message = (
             f"Held {_label(tool)}: copy_source is {source} and copy_reviewed has not been set "
-            f"by CEO Grok or the SEO bot. This listing ships noindex and is left out of this run. "
+            f"by CEO Grok or the SEO bot. This listing is not yet published. It ships noindex and is left out of this run. "
             f"It does not fail the build or the pull request."
         )
         return "hold", message
 
     floor = new or flip
     reasons: list[str] = []
-    length = length_problem(tool, rules) if is_listing(tool) else None
-    repeated = is_repeated_one_liner(tool, rich, rules) if is_listing(tool) else False
     gaps = enrichment_gaps(tool, rich, rules) if flip and is_listing(tool) else []
     if floor and length:
         reasons.append(length)
@@ -816,6 +851,8 @@ def evaluate(repo: Path, base: str, head: str = "WORKTREE", rules: dict | None =
 
     flipped = index_flips(repo, base, head)
     live = indexable_slugs(repo, head)
+    # Already indexable on the base (main). Those pages stay up.
+    published = indexable_slugs(repo, base)
 
     for slug, tool in head_tools.items():
         rich = head_rich.get(slug) or {}
@@ -842,6 +879,7 @@ def evaluate(repo: Path, base: str, head: str = "WORKTREE", rules: dict | None =
             edited=edited,
             flip=flip,
             fast_track=fast,
+            published=slug in published,
         )
         if kind == "block" and message:
             result.blocks.append(message)
@@ -901,7 +939,7 @@ def render_report(result: Result, rules: dict) -> str:
     live = [
         line("Short description", "live_short"),
         line("One repeated sentence", "live_one_liner"),
-        line("copy_source directory or research without a review", "live_hold"),
+        line("Already indexable, copy_source directory or research, report only", "live_hold"),
         line("Indexable page under the enrichment bar", "live_thin_indexable"),
     ]
     catalog = [
@@ -918,8 +956,9 @@ def render_report(result: Result, rules: dict) -> str:
     cap = rules.get("daily_free_indexable_cap")
     return (
         "# Listing quality report\n\n"
-        "Existing listings are report-only. A block applies to a new listing or to a "
-        "noindex-to-indexable flip. A copy_source hold ships noindex and does not fail the run.\n\n"
+        "Existing listings that are already indexable are report-only. A block applies to a new listing or to a "
+        "noindex-to-indexable flip. A copy_source hold ships noindex only for a listing that is not yet published, "
+        "and it does not fail the run. An already indexable page stays in the index.\n\n"
         f"Daily free indexable page cap recorded in the rules: {cap}.\n\n"
         "## Blocked\n\n"
         f"{blocked}\n\n"

@@ -53,6 +53,7 @@ from pages import (
     reason_problem,
     sitemap_locs,
     source_outputs,
+    tools_json_metadata_only,
 )
 
 PT = ZoneInfo("America/Los_Angeles")
@@ -162,8 +163,23 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
     changed = [path for _status, path in rows]
     failures: list[str] = []
 
+    # copy_source and copy_reviewed are catalog flags. They are not rendered,
+    # so a tools.json edit that only sets them must not demand a rebuilt page
+    # or a new sitemap lastmod.
+    metadata_only_tools = False
+    if "tools.json" in changed:
+        merge_base = _git(repo, "merge-base", base, head, check=False)
+        base_sha = merge_base.stdout.strip() if merge_base.returncode == 0 else ""
+        if base_sha:
+            metadata_only_tools = tools_json_metadata_only(
+                _blob(repo, base_sha, "tools.json"),
+                _blob(repo, head, "tools.json"),
+            )
+
     grouped: dict[tuple[str, ...], list[str]] = {}
     for path in changed:
+        if path == "tools.json" and metadata_only_tools:
+            continue
         outputs = source_outputs(path)
         if outputs is None:
             continue

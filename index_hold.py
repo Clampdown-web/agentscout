@@ -6,8 +6,9 @@ day, oldest first, and each batch is capped at `cap` slugs (the same daily
 limit as new full tool URLs). Progress is stored on the index state dict
 the caller saves, so a second build the same day does not release another batch.
 
-The same set also keeps a copy_source hold (directory or research without
-copy_reviewed) noindex. Paid Fast-Track enrichment runs here, before
+The same set also keeps an unpublished copy_source hold (directory or
+research without copy_reviewed) noindex. A page that is already indexable
+is not added. Paid Fast-Track enrichment runs here, before
 apply_thin_page_rule promotes any page, so a same-day flip is not judged first.
 """
 
@@ -24,10 +25,11 @@ def _quality_gate():
 
 
 def prepare_before_index():
-    """Enrich Fast-Track listings, then return copy_source slugs that stay noindex.
+    """Enrich Fast-Track listings, then return unpublished copy_source slugs.
 
     Called from held_slugs, which the build runs before it promotes pages.
-    Does not write catalog files.
+    A listing that already has an indexable page is not held. Does not write
+    catalog files or change a page that is already indexable.
     """
     import json
     gate, root = _quality_gate()
@@ -40,7 +42,8 @@ def prepare_before_index():
     if not isinstance(rich, dict):
         rich = {}
     gate.enrich_fast_track_before_flip(tools, rich)
-    return set(gate.held_slugs(tools))
+    published = gate.indexable_slugs(root, "WORKTREE")
+    return set(gate.held_slugs(tools, published=published))
 
 
 def held_slugs(today, hold, state, cap=3):

@@ -157,6 +157,11 @@ SOURCE_OUTPUTS = {
     "scripts/update_latest_issue.py": ("newsletter.html", "index.html", "sitemap.xml"),
 }
 
+# Fields the page build does not write into HTML or the sitemap. A tools.json
+# edit that only sets these does not need a rebuilt page. Any other field,
+# or a listing added or removed, still does.
+CATALOG_META_FIELDS = frozenset({"copy_source", "copy_reviewed"})
+
 _LINK = re.compile(r"<link\b[^>]*>", re.I)
 _META = re.compile(r"<meta\b[^>]*>", re.I)
 _REL_CANON = re.compile(r"""\brel\s*=\s*["']canonical["']""", re.I)
@@ -307,6 +312,45 @@ def is_refresh_generated(path: str) -> bool:
     if parent == "cloudflare-mcp-worker" and name.endswith("_snapshot.json"):
         return True
     return False
+
+
+def tools_json_metadata_only(old_raw: str | None, new_raw: str | None) -> bool:
+    """True when two tools.json documents differ only by copy_source or copy_reviewed.
+
+    Adding or removing a listing, or changing any other field, is not metadata.
+    Those edits still have to land with the generated pages.
+    """
+    if not old_raw or not new_raw:
+        return False
+    try:
+        old = json.loads(old_raw)
+        new = json.loads(new_raw)
+    except json.JSONDecodeError:
+        return False
+    if not isinstance(old, list) or not isinstance(new, list):
+        return False
+
+    def index(rows: list) -> dict | None:
+        found: dict = {}
+        for row in rows:
+            if not isinstance(row, dict):
+                return None
+            slug = row.get("slug")
+            if not isinstance(slug, str) or not slug or slug in found:
+                return None
+            found[slug] = row
+        return found
+
+    old_map = index(old)
+    new_map = index(new)
+    if old_map is None or new_map is None or set(old_map) != set(new_map):
+        return False
+    for slug, row in new_map.items():
+        previous = {key: value for key, value in old_map[slug].items() if key not in CATALOG_META_FIELDS}
+        current = {key: value for key, value in row.items() if key not in CATALOG_META_FIELDS}
+        if previous != current:
+            return False
+    return True
 
 
 def source_outputs(path: str) -> tuple[str, ...] | None:
