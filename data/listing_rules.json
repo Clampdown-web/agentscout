@@ -1,0 +1,27 @@
+{
+  "min_description_chars": 120,
+  "min_description_words": 20,
+  "min_unique_sentences_for_index": 4,
+  "min_product_sentences": 4,
+  "new_listing_minimum": {
+    "min_description_chars": 120,
+    "min_description_words": 20,
+    "min_product_sentences": 4,
+    "require_feature_or_audience": true,
+    "forbid_raw_urls_in_main_copy": true,
+    "forbid_tech_strings_in_main_copy": true,
+    "require_pricing_verified_at_source": true,
+    "require_pricing_check_date": true,
+    "forbid_invented_details": true,
+    "applies_to": ["add_tools", "morning_pipeline", "daily discovery", "maker submissions"]
+  },
+  "min_sentence_words": 4,
+  "near_duplicate_jaccard": 0.82,
+  "review_sources": ["directory", "research"],
+  "copy_source_field": "copy_source",
+  "copy_reviewed_field": "copy_reviewed",
+  "allowed_reviewers": ["CEO Grok", "SEO bot"],
+  "explicit_pricing_note_chars": 40,
+  "unverified_pricing": ["", "see site", "unknown", "not verified", "n/a", "none"],
+  "daily_free_indexable_cap": 2
+}

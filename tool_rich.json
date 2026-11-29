@@ -36187,5 +36187,84 @@
       "auth": "Vertov account. Scripts can use an API key from Settings.",
       "docs": "https://vertov.app/docs/mcp"
     }
+  },
+"next-js-devtools-mcp": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-11-29",
+    "sources": [
+      "https://github.com/vercel/next-devtools-mcp",
+      "https://github.com/vercel/next-devtools-mcp/releases/tag/v0.4.2"
+    ],
+    "long": [
+      "Next.js DevTools MCP is a thin connector. It finds a Next.js dev server that is already running and lets a coding agent read live errors, routes and logs from it. It also points the agent at the docs that shipped with that install, and at a browser tool the agent runs on its own.",
+      "A release published 28 Nov 2026 keeps that shape. The server no longer fetches docs over the network, and the upgrade workflows now live in separate skills. GitHub recorded MIT, 835 stars and 68 forks on 29 Nov 2026. The README does not list a dollar price."
+    ],
+    "who": "Developers who want a coding agent to see errors and routes in a Next.js app that is already running.",
+    "features": [
+      "Finds a running dev server and reads live errors, routes and logs",
+      "Points the agent at the docs bundled with the installed Next.js release",
+      "A release on 28 Nov 2026 leaves upgrade workflows to separate skills",
+      "MIT. 835 GitHub stars and 68 forks on 29 Nov 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "The README does not list a dollar price. The license is MIT. Checked 29 Nov 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 29 Nov 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 835,
+      "forks": 68,
+      "repo": "https://github.com/vercel/next-devtools-mcp",
+      "release_date": "2026-11-28",
+      "checked": "2026-11-29"
+    }
+  },
+  "tipranks-mcp": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-11-29",
+    "sources": [
+      "https://mcp.tipranks.com/",
+      "https://github.com/TipRanks/mcp"
+    ],
+    "long": [
+      "TipRanks MCP is the hosted server for TipRanks market research. An assistant can read analyst forecasts, news, company operating figures and the Smart Score, and it can also look at hedge-fund, insider and congressional trading. Portfolio reads use a signed-in connector. The other calls can use an API key.",
+      "On 29 Nov 2026 the pricing page listed a free plan at $0 for 50 calls a month, then three paid plans at $49.99, $99.99 and $199.99 a month, or $499, $999 and $1,999 a year. The signed-in connector allows 10 calls a month on Basic, 100 on Premium and 200 on Ultimate. GitHub recorded MIT, 16 stars and 1 fork that day. No GitHub release was listed."
+    ],
+    "who": "Investors and developers who want an assistant to check ratings, news and a Smart Score before it answers.",
+    "features": [
+      "Analyst forecasts, news, company figures and the Smart Score",
+      "Hedge-fund, insider and congressional trading on the same server",
+      "A free plan of 50 calls a month, then paid monthly or yearly plans",
+      "MIT. 16 GitHub stars and 1 fork on 29 Nov 2026"
+    ],
+    "faq": [
+      [
+        "What does a call cost?",
+        "On 29 Nov 2026 the free plan was $0 for 50 calls a month. Paid plans were $49.99, $99.99 and $199.99 a month, or $499, $999 and $1,999 a year."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 29 Nov 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 16,
+      "forks": 1,
+      "repo": "https://github.com/TipRanks/mcp",
+      "checked": "2026-11-29"
+    }
   }
 }

@@ -10,7 +10,8 @@ are excluded from the free cap.
 It also runs scripts/lint_listing_copy.py on listing fields added or
 changed in the PR (description, pricing_detail, long, features, FAQ answers),
 and scripts/lint_seo_terms.py so a rewrite cannot drop product, client,
-category, protocol, or official MCP/docs terms from a listing title or meta.
+category, or protocol terms from a listing title or meta. URLs, version
+strings, and the abbreviations e.g. and i.e. are not required search terms.
 
 Exit 1 prints every failure. Exit 0 means the pull request passed.
 """
@@ -29,6 +30,11 @@ if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
 import lint_listing_copy
 import lint_seo_terms
+
+GUARDS = SCRIPTS / "guards"
+if str(GUARDS) not in sys.path:
+    sys.path.insert(0, str(GUARDS))
+import listing_quality_gate
 
 from pages import (
     DAILY_CAP,
@@ -263,6 +269,7 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
             )
     failures.extend(lint_listing_copy.failures(repo, base, head))
     failures.extend(lint_seo_terms.failures(repo, base, head))
+    failures.extend(listing_quality_gate.blocking_messages(repo, base, head))
     return failures
 
 

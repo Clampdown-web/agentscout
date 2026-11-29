@@ -54,7 +54,15 @@ jobs:
           fi
 
       - name: Unit tests
-        run: python3 scripts/guardrails/test_pr_check.py
+        run: |
+          python3 scripts/guardrails/test_pr_check.py
+          python3 scripts/test_listing_quality_gate.py
+
+      - name: Listing quality gate
+        env:
+          BASE_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.base_sha || github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event_name == 'workflow_dispatch' && inputs.head_sha || github.event.pull_request.head.sha }}
+        run: python3 scripts/guards/listing_quality_gate.py --base "$BASE_SHA" --head "$HEAD_SHA"
 
       - name: Check this pull request
         env:

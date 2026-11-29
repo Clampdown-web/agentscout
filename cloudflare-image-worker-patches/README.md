@@ -172,6 +172,27 @@ and only with the owner's separate OK.
 node --test cloudflare-image-worker-patches/prompt-submit.test.mjs
 ```
 
+A prompt record also stores `referrer` (http or https, not this site, at most 300 characters, or `""`). The notification email includes one `Referrer:` line. An invalid value does not reject the prompt.
+
+## External referrer (`submission-referrer.js`)
+
+The submit form sends an optional `referrer` string with tool, update, and prompt posts. It is the external page that first sent the visitor, not the "How did you find us?" answer. The deployed `handleSubmit` in `index.js` is not in this repository. Until that handler is updated, it keeps ignoring unknown JSON keys, which is the same way it already ignores `newsletter_optin` and `company`, so the new field does not change an old worker's response.
+
+Copy `submission-referrer.js` into the agentscout-image project next to `prompt-submit.js`. `handlePromptSubmit` already stores the field and adds the email line. For a tool or update submission, after the existing record is validated and before the KV write, and when the notification email text is built:
+
+```js
+import { appendReferrerEmailLine, attachSubmissionReferrer } from "./submission-referrer.js";
+
+record = attachSubmissionReferrer(record, body);
+emailText = appendReferrerEmailLine(emailText, record.referrer);
+```
+
+`attachSubmissionReferrer` copies the record and sets `referrer`. It does not change Turnstile or any other check. A missing, non-http(s), or agentscouthq.com value is stored as `""`. `appendReferrerEmailLine` adds one `Referrer:` line and does not add a second one. Do not deploy this from this repository. Deploy only `agentscout-image` after the owner approves that deploy. The form works before that deploy; the KV field and the email line appear after it.
+
+```sh
+node --test cloudflare-image-worker-patches/submission-referrer.test.mjs
+```
+
 ## Test the patch before you copy it
 
 From the agentscout repo root:

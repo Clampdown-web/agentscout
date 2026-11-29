@@ -19,6 +19,9 @@ com.x/y), snake_case function/tool names, test-log/handshake lines
 two catalog templates ("is an open-source agent project that helps builders
 handle…" and "is an MCP server that gives agents a way to handle…").
 
+URLs and version strings are not required search terms. Leave them out of
+descriptions and metas (they may stay in a tool page's technical section).
+
 Handshake and probe evidence belongs in tool_rich.json "mcp" (the tool-page
 MCP server section), not in the fields above.
 

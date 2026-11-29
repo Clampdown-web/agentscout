@@ -9,7 +9,7 @@
 - [ ] sitemap.xml is updated when pages were added, removed, or had their indexability change
 - [ ] New indexable pages in this PR: 0
 
-New indexable pages are new HTML documents with no `noindex` that are listed in sitemap.xml. The daily cap is 3, including sitemap URLs already merged to main today (Pacific time).
+New indexable pages are new HTML documents with no `noindex` that are listed in sitemap.xml. The daily free cap is 2, including sitemap URLs already merged to main today (Pacific time). Paid listings have a separate cap of 2.
 
 Reason this page exists:
 

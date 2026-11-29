@@ -297,11 +297,27 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.write("sitemap.xml", current)
         self.repo.commit("two new guides", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertTrue(any("daily free cap of 3" in item for item in failures), failures)
+        self.assertTrue(any("daily free cap of 2" in item for item in failures), failures)
         self.assertTrue(any("guides/alpha.html" in item for item in failures))
         self.assertTrue(any(f"{SITE}/tools/one.html" in item for item in failures))
 
-    def test_three_new_urls_across_main_and_the_pr_pass(self) -> None:
+    def test_two_new_urls_across_main_and_the_pr_pass(self) -> None:
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.commit("yesterday", YESTERDAY_STAMP)
+        self.repo.write("sitemap.xml", sitemap([f"{SITE}/tools/one.html"]))
+        self.repo.commit("one url today", TODAY_STAMP)
+        self.repo.git("checkout", "-b", "pr")
+        path = "guides/alpha.html"
+        self.repo.write(path, document(f"{SITE}/{path}"))
+        self.repo.write(
+            "sitemap.xml",
+            sitemap([f"{SITE}/tools/one.html", f"{SITE}/guides/alpha.html"]),
+        )
+        self.repo.commit("one guide", TODAY_STAMP)
+        failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
+        self.assertEqual(failures, [], failures)
+
+    def test_three_new_urls_across_main_and_the_pr_fail(self) -> None:
         self.repo.write("sitemap.xml", sitemap([]))
         self.repo.commit("yesterday", YESTERDAY_STAMP)
         self.repo.write("sitemap.xml", sitemap([f"{SITE}/tools/one.html"]))
@@ -316,7 +332,7 @@ class PullRequestDiffTest(unittest.TestCase):
         )
         self.repo.commit("two guides", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertEqual(failures, [], failures)
+        self.assertTrue(any("daily free cap of 2" in item for item in failures), failures)
 
     def test_yesterdays_sitemap_urls_do_not_count(self) -> None:
         urls = [f"{SITE}/tools/{i}.html" for i in range(5)]
@@ -336,11 +352,10 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.write("tools.json", json.dumps(entries))
 
     def test_paid_page_on_main_does_not_consume_the_free_cap(self) -> None:
-        """2 free + 1 paid already today, plus 1 free in the PR, is 3 free and must pass."""
+        """1 free + 1 paid already today, plus 1 free in the PR, is 2 free and must pass."""
         self.repo.write("sitemap.xml", sitemap([f"{SITE}/old.html"]))
         self._write_tools([
             {"slug": "one", "name": "One"},
-            {"slug": "two", "name": "Two"},
             {"slug": "kurodyne", "name": "Kurodyne", "fast_track": True},
         ])
         self.repo.commit("yesterday", YESTERDAY_STAMP)
@@ -349,11 +364,10 @@ class PullRequestDiffTest(unittest.TestCase):
             sitemap([
                 f"{SITE}/old.html",
                 f"{SITE}/tools/one.html",
-                f"{SITE}/tools/two.html",
                 f"{SITE}/tools/kurodyne.html",
             ]),
         )
-        self.repo.commit("two free and one paid today", TODAY_STAMP)
+        self.repo.commit("one free and one paid today", TODAY_STAMP)
         self.repo.git("checkout", "-b", "pr")
         path = "guides/alpha.html"
         url = f"{SITE}/{path}"
@@ -363,7 +377,6 @@ class PullRequestDiffTest(unittest.TestCase):
             sitemap([
                 f"{SITE}/old.html",
                 f"{SITE}/tools/one.html",
-                f"{SITE}/tools/two.html",
                 f"{SITE}/tools/kurodyne.html",
                 url,
             ]),
@@ -373,18 +386,17 @@ class PullRequestDiffTest(unittest.TestCase):
         self.assertEqual(failures, [], failures)
 
     def test_paid_page_in_the_pr_is_read_from_head_tools_json(self) -> None:
-        """3 free already on main; a Fast-Track in this PR must not trip the free cap."""
+        """2 free already on main; a Fast-Track in this PR must not trip the free cap."""
         self.repo.write("sitemap.xml", sitemap([]))
         self._write_tools([])
         self.repo.commit("yesterday", YESTERDAY_STAMP)
         self.repo.write(
             "sitemap.xml",
-            sitemap([f"{SITE}/tools/one.html", f"{SITE}/tools/two.html", f"{SITE}/guides/alpha.html"]),
+            sitemap([f"{SITE}/tools/one.html", f"{SITE}/tools/two.html"]),
         )
-        self.repo.write("guides/alpha.html", document(f"{SITE}/guides/alpha.html"))
         self.repo.write("tools/one.html", document(f"{SITE}/tools/one.html"))
         self.repo.write("tools/two.html", document(f"{SITE}/tools/two.html"))
-        self.repo.commit("three free today", TODAY_STAMP)
+        self.repo.commit("two free today", TODAY_STAMP)
         self.repo.git("checkout", "-b", "pr")
         path = "tools/kurodyne.html"
         url = f"{SITE}/{path}"
@@ -395,7 +407,6 @@ class PullRequestDiffTest(unittest.TestCase):
             sitemap([
                 f"{SITE}/tools/one.html",
                 f"{SITE}/tools/two.html",
-                f"{SITE}/guides/alpha.html",
                 url,
             ]),
         )
