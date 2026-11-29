@@ -133,6 +133,20 @@ class SourceRulesTest(unittest.TestCase):
         self.assertIsNotNone(pages.reason_problem("Reason this page exists: TODO\n", ["guides/a.html"]))
         self.assertIsNone(pages.reason_problem("Reason this page exists:\n", []))
 
+    def test_copy_source_flag_is_not_a_page_change(self) -> None:
+        old = '[{"slug": "one", "description": "Same sentence."}]'
+        flagged = (
+            '[{"slug": "one", "description": "Same sentence.", "copy_source": "directory", '
+            '"copy_reviewed": {"date": "2026-11-28", "reviewer": "CEO Grok"}}]'
+        )
+        rewritten = '[{"slug": "one", "description": "Different sentence.", "copy_source": "directory"}]'
+        added = '[{"slug": "one", "description": "Same sentence."}, {"slug": "two", "description": "New."}]'
+        self.assertTrue(pages.tools_json_metadata_only(old, flagged))
+        self.assertFalse(pages.tools_json_metadata_only(old, rewritten))
+        self.assertFalse(pages.tools_json_metadata_only(old, added))
+        self.assertFalse(pages.tools_json_metadata_only(None, flagged))
+        self.assertFalse(pages.tools_json_metadata_only("", flagged))
+
 
 class PullRequestDiffTest(unittest.TestCase):
     def setUp(self) -> None:
@@ -218,6 +232,56 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.write("sitemap.xml", sitemap([f"{SITE}/prompts/"]))
         self.repo.commit("data and sitemap", TODAY_STAMP)
         self.assertEqual(self._failures(), [])
+
+    def test_copy_source_only_tools_json_does_not_require_pages(self) -> None:
+        self._seed_main()
+        self.repo.write(
+            "tools.json",
+            '[{"slug": "kurodyne", "name": "Kurodyne", "description": "Keeps the existing sentence."}]\n',
+        )
+        self.repo.commit("catalog", YESTERDAY_STAMP)
+        self._start_pr()
+        self.repo.write(
+            "tools.json",
+            '[{"slug": "kurodyne", "name": "Kurodyne", "description": "Keeps the existing sentence.", '
+            '"copy_source": "maker", "copy_reviewed": {"date": "2026-11-28", "reviewer": "SEO bot"}}]\n',
+        )
+        self.repo.commit("tag copy source", TODAY_STAMP)
+        self.assertEqual(self._failures(), [])
+
+    def test_description_change_in_tools_json_still_requires_pages(self) -> None:
+        self._seed_main()
+        self.repo.write(
+            "tools.json",
+            '[{"slug": "kurodyne", "name": "Kurodyne", "description": "Old sentence about the product."}]\n',
+        )
+        self.repo.commit("catalog", YESTERDAY_STAMP)
+        self._start_pr()
+        self.repo.write(
+            "tools.json",
+            '[{"slug": "kurodyne", "name": "Kurodyne", "description": "A rewritten sentence about the same product.", '
+            '"copy_source": "maker"}]\n',
+        )
+        self.repo.commit("rewrite and tag", TODAY_STAMP)
+        failures = self._failures()
+        self.assertTrue(any("tools.json" in item and "does not update the pages" in item for item in failures), failures)
+
+    def test_added_listing_in_tools_json_still_requires_pages(self) -> None:
+        self._seed_main()
+        self.repo.write(
+            "tools.json",
+            '[{"slug": "kurodyne", "name": "Kurodyne", "description": "Keeps the existing sentence."}]\n',
+        )
+        self.repo.commit("catalog", YESTERDAY_STAMP)
+        self._start_pr()
+        self.repo.write(
+            "tools.json",
+            '[{"slug": "kurodyne", "name": "Kurodyne", "description": "Keeps the existing sentence.", "copy_source": "maker"}, '
+            '{"slug": "promarkia", "name": "Promarkia", "description": "A second listing."}]\n',
+        )
+        self.repo.commit("add a listing", TODAY_STAMP)
+        failures = self._failures()
+        self.assertTrue(any("tools.json" in item and "does not update the pages" in item for item in failures), failures)
 
     def test_new_indexable_page_needs_a_real_reason(self) -> None:
         self._seed_main()
