@@ -216,6 +216,7 @@ def page():
         f'<li><a href="../mcp/status/">MCP server status</a></li>'
         f'<li><a href="../mcp/pricing.html">MCP server pricing</a></li>'
         f'<li><a href="../categories/mcp-servers.html">All MCP servers</a></li>'
+        f'<li><a href="../tools/smithery.html">Smithery on AgentScout</a></li>'
         f'</ul>'
         f'<p class="disclose">Rival counts are what those sites stated on {SNAPSHOT}. '
         f'AgentScout counts are from status.json on {day}. Nothing else on this page is estimated. No one paid for a place in this comparison.</p></section>'
