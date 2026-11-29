@@ -45,7 +45,7 @@ Catalog last checked: 2026-11-28 (Pacific)
 
 ## Machine-readable catalog
 
-- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,234 verified MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
+- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,234 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
 - [api/tools.json](https://agentscouthq.com/api/tools.json): full catalog with counts and check date
 - [tools.json](https://agentscouthq.com/tools.json): same tools in the site's internal format
 - [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99/wk) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
@@ -344,6 +344,7 @@ Catalog last checked: 2026-11-28 (Pacific)
 - [Best Crypto AI Agents](https://agentscouthq.com/best/crypto-ai-agents.html)
 - [Best Free AI Agents (Free Plans)](https://agentscouthq.com/best/free-ai-agents.html)
 - [Best Local & Offline AI Agents](https://agentscouthq.com/best/local-offline-ai-agents.html)
+- [Best MCP Server Directories in 2026: Glama, PulseMCP, Smithery, mcp.so and More](https://agentscouthq.com/best/mcp-server-directories.html)
 - [MCP servers that work with Claude Code](https://agentscouthq.com/best/mcp-servers-for-claude-code.html)
 - [MCP servers that work with Codex](https://agentscouthq.com/best/mcp-servers-for-codex.html)
 - [MCP servers that work with Cursor](https://agentscouthq.com/best/mcp-servers-for-cursor.html)
