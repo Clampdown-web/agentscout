@@ -20216,7 +20216,7 @@
     "src_kind": "README",
     "long": [
       "LibreChat is an open-source, self-hosted chat interface that works with many AI providers, often described as an enhanced ChatGPT clone with multi-provider support.",
-      "Recent releases (v0.8.8) add an Agent Management API in beta, experimental attached workspaces where agents can read files and run commands, and admin controls to ask, allow or deny file writes and command execution."
+      "A recent release adds an Agent Management API in beta, experimental attached workspaces where agents can read files and run commands, and admin controls to ask, allow or deny file writes and command execution."
     ],
     "who": "Teams and individuals who want to self-host one chat app for several AI providers, with agents and admin controls.",
     "features": [
@@ -20598,7 +20598,7 @@
     "src_kind": "README",
     "long": [
       "ScrapeGraphAI is a Python web-scraping library that uses LLMs and graph logic to build scraping pipelines for websites and local documents such as XML, HTML, JSON and Markdown. You say what information you want and it extracts it.",
-      "It has Python and Node SDKs, an API, an MCP server, and integrations with LangChain, LlamaIndex, CrewAI, Agno and low-code tools such as Zapier, n8n and Dify. A hosted version is offered at ScrapeGraphAI.com."
+      "It has Python and Node SDKs, an API, an MCP server, and integrations with LangChain, LlamaIndex, CrewAI, Agno and low-code tools such as Zapier, n8n and Dify. A hosted version is also offered."
     ],
     "who": "Developers who want to extract structured data from websites or documents by describing what they need, instead of writing selectors.",
     "features": [
@@ -24171,14 +24171,14 @@
     ],
     "long": [
       "MobileBuildMCP is a Model Context Protocol server and a CLI that gives coding agents build, test and run tools for iOS and macOS projects. The README says one npm package covers both the mobilebuildmcp terminal command and the MCP server, including npx -y mobilebuildmcp@latest mcp.",
-      "Release v2.7.1 (23 Sep 2026) renamed the project from XcodeBuildMCP. The README requires macOS 14.5 or later, Xcode 16.x or later, and Node.js 18 or newer for the npm install. Homebrew is the other install path. GitHub recorded MIT and 6,601 stars on 24 Nov 2026."
+      "The 23 Sep 2026 release renamed the project from XcodeBuildMCP. The README requires macOS 14.5 or later, Xcode 16 or later, and Node.js 18 or newer for the npm install. Homebrew is the other install path. GitHub recorded an MIT license and 6,601 stars on 24 Nov 2026."
     ],
     "who": "Developers who want a coding agent to build and run an Xcode project on a Mac.",
     "features": [
-      "MCP server and CLI in one package for iOS and macOS builds",
-      "npm (Node.js 18+) or Homebrew",
-      "Renamed from XcodeBuildMCP in v2.7.1",
-      "MIT. 6,601 GitHub stars and 328 forks on 24 Nov 2026"
+      "MCP server and command-line tool in one package for iOS and macOS builds",
+      "npm (Node.js 18 or newer) or Homebrew",
+      "Renamed from XcodeBuildMCP on 23 Sep 2026",
+      "MIT license. 6,601 GitHub stars and 328 forks on 24 Nov 2026"
     ],
     "faq": [
       [
@@ -26776,7 +26776,7 @@
         [
           "Free",
           "$0",
-          "10 lifetime auto-applies (no card), 5 curated matches/day preview, application tracker, resume score & AI review, Otto chat (3 messages/day) and MCP connection (50 reads/day per client)"
+          "no card, 5 curated matches/day preview, auto-apply needs Pro or Max, application tracker, resume score & AI review, Otto chat (3 messages/day) and MCP connection (50 reads/day per client)"
         ],
         [
           "Pro",
@@ -26802,15 +26802,15 @@
       "status": "Active hosted Streamable HTTP MCP server (neverapply.co/mcp) and MIT-licensed multi-client plugin manifests"
     },
     "long": [
-      "NeverApply is an AI job-search platform and hosted remote MCP server (neverapply.co/mcp) that connects your live job hunt directly to Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Kiro, Grok and other MCP-compatible assistants. Rather than answering career questions from generic guesses, a connected assistant reads your live NeverApply shortlist, resume fit scores, profile facts and application tracker across an index of 919,000+ open roles from 37,000+ companies across 69 countries.",
+      "NeverApply is an AI job-search platform and a hosted remote MCP server that connects your live job hunt directly to Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Kiro, Grok and other MCP-compatible assistants. Rather than answering career questions from generic guesses, a connected assistant reads your live NeverApply shortlist, resume fit scores, profile facts and application tracker across an index of 919,000+ open roles from 37,000+ companies across 69 countries.",
       "Authentication uses OAuth 2.1 with PKCE and dynamic client registration—no personal API keys or bearer tokens in config files—with granular permission scopes for reading (mcp:read), profile and document preparation (mcp:write), and submitting applications (mcp:apply). When you ask your assistant to apply to a role, NeverApply enforces explicit human approval for each named job and company, handles employer screening questions without guessing personal facts, and dispatches the application through its browser agent."
     ],
     "who": "Job seekers and builders who want Claude, ChatGPT, Cursor, Codex, Gemini CLI or Grok to search live job matches, track quiet applications, tailor resumes, build interview prep and submit approved applications via MCP.",
     "features": [
-      "Hosted Streamable HTTP MCP server (https://neverapply.co/mcp) with OAuth 2.1 + PKCE sign-in and granular read, edit and apply permission scopes.",
-      "15 MCP tools spanning job search and match scoring, application pipeline tracking, profile updates, background resume tailoring, interview prep and human-approved job applications.",
-      "Live job index covering 919,000+ verified open roles across 37,000+ hiring companies and 69 countries, with 30-day expiry and dead-link pruning.",
-      "MIT-licensed plugin and skill repository (kasovy/neverapply-mcp) providing ready-made manifests and guided skills (find-jobs, apply-to-jobs, track-applications) for Claude Code, Codex, Cursor, Gemini CLI, Kiro and Grok."
+      "Hosted streamable HTTP MCP server with OAuth 2.1 and PKCE sign-in, and separate permission scopes for reading, editing and applying.",
+      "15 tools spanning job search and match scoring, application pipeline tracking, profile updates, background resume tailoring, interview prep and human-approved job applications.",
+      "Live job index covering 919,000-plus verified open roles across 37,000-plus hiring companies and 69 countries, with 30-day expiry and dead-link pruning.",
+      "MIT-licensed plugin and skill repository with ready-made manifests and guided skills for finding jobs, applying, and tracking applications in Claude Code, Codex, Cursor, Gemini CLI, Kiro and Grok."
     ],
     "mcp": {
       "endpoint": "https://neverapply.co/mcp",
@@ -26884,7 +26884,7 @@
     "faq": [
       [
         "How do I connect NeverApply to Claude, Cursor, ChatGPT or Codex?",
-        "Add https://neverapply.co/mcp as a remote Streamable HTTP MCP connector and complete the browser OAuth 2.1 sign-in to grant mcp:read, mcp:write or mcp:apply access. You can also install the plugin and skills from kasovy/neverapply-mcp in Claude Code, Codex, Cursor, Gemini CLI, Kiro or Grok."
+        "Add the hosted streamable HTTP server as a remote connector and complete the browser OAuth 2.1 sign-in so you can grant read, edit or apply access. You can also install the plugin and skills from the published repository in Claude Code, Codex, Cursor, Gemini CLI, Kiro or Grok."
       ],
       [
         "Does NeverApply submit job applications without my permission?",
@@ -32014,15 +32014,15 @@
   "mcp-ui": {
     "long": [
       "mcp-ui is an SDK for sending interactive user interfaces over the Model Context Protocol. It pioneered UI over MCP, and its patterns fed into the official MCP Apps specification; the @mcp-ui packages now implement that standard.",
-      "Servers create UI resources with @mcp-ui/server (TypeScript), mcp_ui_server (Ruby) or mcp-ui-server (Python) and link them to tools, while hosts render them with @mcp-ui/client, so a tool can return forms, charts or buttons inside the chat instead of plain text."
+      "Servers create UI resources with the TypeScript, Ruby or Python server packages and link them to tools, while hosts render them with the client package, so a tool can return forms, charts or buttons inside the chat instead of plain text."
     ],
     "who": "Developers building MCP servers or MCP host apps who want tools to return interactive widgets.",
     "features": [
       "Implements the MCP Apps standard for UI over MCP",
-      "Server SDKs in TypeScript, Ruby and Python",
-      "@mcp-ui/client AppRenderer for MCP Apps hosts",
-      "Legacy UIResourceRenderer for older MCP-UI hosts",
-      "Tools link to UIs via _meta.ui.resourceUri",
+      "Server packages in TypeScript, Ruby and Python",
+      "A client renderer for MCP Apps hosts",
+      "A renderer for older MCP-UI hosts",
+      "Tools point at the interface they should show",
       "Examples and a security guide"
     ],
     "faq": [
@@ -32616,16 +32616,16 @@
       "https://docs.aitmpl.com/"
     ],
     "long": [
-      "Claude Code Templates is an MIT-licensed catalog and CLI of Claude Code components. The README says the catalog at aitmpl.com holds more than 1,980 components and that you can preview every file a component writes before you install it. The CLI merges into the configuration you already have instead of replacing it. A table in the README breaks the catalog down as 918 skills, 422 agents, 288 commands, 119 MCPs, 80 settings, 63 hooks, 50 mods, 18 loops, 14 templates, 11 sandboxes and 1 plugin, and points at dashboard/public/counts.json for live counts.",
-      "npx claude-code-templates@latest browses and installs with no global install. One command can pass --skill, --agent, --command and --mcp together. --yes skips the confirmation. Three local tools are documented: --analytics on localhost:3333, --chats on localhost:9876, and --health-check. The README says the two dashboards listen on 127.0.0.1 only because they serve conversation history. A list of flags removed in 1.31.0 is in the README."
+      "Claude Code Templates is an MIT-licensed catalog and command-line installer of Claude Code components. The README says the catalog holds more than 1,980 components and that you can preview every file a component writes before you install it. The installer merges into the configuration you already have instead of replacing it. A table in the README breaks the catalog down as 918 skills, 422 agents, 288 commands, 119 MCPs, 80 settings, 63 hooks, 50 mods, 18 loops, 14 templates, 11 sandboxes and 1 plugin, and points at a counts file for live numbers.",
+      "You can browse and install without a global install. One command can add a skill, an agent, a command and an MCP server together, and you can skip the confirmation. The README also documents local analytics, a chat browser and a health check. It says the two dashboards listen only on your own machine because they serve conversation history."
     ],
     "who": "Claude Code users who want to preview and install skills, agents, hooks, MCP servers or settings from one catalog, without hand-copying each file.",
     "features": [
       "Catalog of skills, agents, commands, MCP servers, settings, hooks, mods, loops, templates, sandboxes and plugins",
-      "npx claude-code-templates@latest, with --search and a one-shot install of several component types",
-      "Preview of the files a component writes, on aitmpl.com",
-      "Local analytics and chat browser bound to localhost, plus a health check",
-      "MIT license. Docs at docs.aitmpl.com"
+      "A command-line installer you can run without a global install, with search and a one-shot install of several component types",
+      "A preview of the files a component writes before you install it",
+      "Local analytics and a chat browser that stay on your machine, plus a health check",
+      "MIT license"
     ],
     "pros": [
       "The CLI merges existing configuration. The README says it does not overwrite it.",
@@ -32889,7 +32889,7 @@
     ],
     "long": [
       "Toonflow is an open-source AI workspace for short dramas, motion comics and short video. The README says it keeps the script, assets and video clips on one infinite canvas. You can run it on your own desktop, on Android, with Docker, or on a server. It connects external tools over MCP, has a plugin market, and lets you point text, image and video nodes at a third-party API, a local model, or a local ComfyUI workflow.",
-      "The current licence is MIT. The README's non-retroactive note says use before v1.0.8 stays under AGPL-3.0, and v1.0.8 through v1.1.8 stays under Apache-2.0 plus its extra terms. The interface lists 21 languages. The README says you still review and edit what the models produce, and that reference types, duration, resolution and audio depend on the model you configured. Third-party API calls can cost money. A local model or ComfyUI needs the hardware you supply. Example production costs in the README are for that example, not a price list."
+      "The current licence is MIT. The README's non-retroactive note keeps older releases on the licences they shipped with. The interface lists 21 languages. The README says you still review and edit what the models produce, and that reference types, duration, resolution and audio depend on the model you configured. Third-party API calls can cost money. A local model or a local ComfyUI workflow needs the hardware you supply. Example production costs in the README are for that example, not a price list."
     ],
     "who": "Creators who want a self-hosted canvas for AI short-form video, with their own model keys, rather than a hosted editor that stores the project for them.",
     "features": [
@@ -33448,14 +33448,14 @@
     ],
     "long": [
       "MausBot, published on GitHub as OpenMausBot by Milind Soni and contributors, is a desktop chat app where each contact is an AI bot with its own job. You create a bot, give it a name, pick the engine and model it thinks with, and talk to it like a person in a messaging app. The bots run in parallel on your machine and come back to you when something needs a decision. The project calls itself an open-source alternative to Grok Bot and similar hosted assistants, and states it is independent and not affiliated with xAI. The repository had about 23,100 GitHub stars when we checked on Nov 15, 2026.",
-      "Under the hood, one local harness server on 127.0.0.1 owns every agent process. It drives the claude, codex and grok CLIs you already have installed and signed in, so bots use your own subscriptions or API keys with no proxy in between, and the model picker also lists engines such as Cursor, Kimi, Qwen, OpenCode, Hermes, Pi, Antigravity and Droid. Transcripts, keys and events stay in ~/.openmausbot on your disk. Bots can get a cloud desktop with a live screen preview (using the Cua driver) or work on the local computer, use Gmail, Slack, GitHub, Notion, Linear and other apps through Composio, and run on schedules or webhooks set up from one sentence. Supported actions show an approval request in chat first, though the project notes that approval coverage depends on the engine and tool.",
+      "Under the hood, one local harness server on your machine owns every agent process. It drives the claude, codex and grok CLIs you already have installed and signed in, so bots use your own subscriptions or API keys with no proxy in between, and the model picker also lists engines such as Cursor, Kimi, Qwen, OpenCode, Hermes, Pi, Antigravity and Droid. Transcripts, keys and events stay in ~/.openmausbot on your disk. Bots can get a cloud desktop with a live screen preview (using the Cua driver) or work on the local computer, use Gmail, Slack, GitHub, Notion, Linear and other apps through Composio, and run on schedules or webhooks set up from one sentence. Supported actions show an approval request in chat first, though the project notes that approval coverage depends on the engine and tool.",
       "The desktop app is free under Apache 2.0 for macOS (Apple silicon and Intel), Windows x64 and Ubuntu 24.04 x64 (beta), in 10 languages, with Android and iOS companion apps. It also ships a stdio MCP server so Claude Desktop or Cursor can manage bots, and an openmausbot command for scripts and CI. MausBot Cloud is optional: Starter at $15 a month, Pro at $49 and Max at $99 give the bots an always-on cloud machine with monthly computer-hour and voice allowances, and a Team plan lets up to 5 people share bots. Model usage is billed separately by your provider. The README calls the project early: hosted and mobile connectivity are still being built, and webhook triggers use a local receiver."
     ],
     "who": "People and small teams who already pay for Claude, ChatGPT or Grok and want several always-available AI helpers (inbox triage, sales follow-ups, bookkeeping reminders, bug fixing, research) in one local app, without handing their data and logins to a hosted service.",
     "features": [
       "A team of bots in a chat app: each bot has its own name, job, engine and model, and you can switch the model mid-conversation",
       "Runs the claude, codex and grok CLIs on your machine with your own subscriptions or API keys; more engines through ACP or OpenAI-compatible endpoints",
-      "One local harness on 127.0.0.1; transcripts, keys and events stored in ~/.openmausbot",
+      "One local harness on your machine; transcripts, keys and events stored in ~/.openmausbot",
       "Per-bot computer use: a cloud desktop with live preview, or the local machine",
       "Gmail, Slack, GitHub, Notion, Linear and more through Composio; automations on schedules or webhooks",
       "Approval requests in chat for supported actions; voice calls with your own OpenAI key",
@@ -33511,7 +33511,7 @@
       "https://contextbolt.com/docs/seo/faq/"
     ],
     "long": [
-      "ContextBolt SEO is a hosted MCP server that gives an AI agent live SEO data. You add https://seo.contextbolt.app/mcp to Claude Code, Claude Desktop, Cursor, Codex or another MCP client, sign in with your account email, the emailed code and an approval step, and then ask SEO questions in plain English. The agent picks the tool, ContextBolt fetches the data, and the answer comes back in the chat, so the research and the fix to your pages can happen in the same conversation.",
+      "ContextBolt SEO is a hosted MCP server that gives an AI agent live SEO data. You add the hosted server to Claude Code, Claude Desktop, Cursor, Codex or another MCP client, sign in with your account email, the emailed code and an approval step, and then ask SEO questions in plain English. The agent picks the tool, ContextBolt fetches the data, and the answer comes back in the chat, so the research and the fix to your pages can happen in the same conversation.",
       "The tools cover keyword research and difficulty, Google's live top 10, domain and competitor analysis, backlinks and backlink gaps, on-page site audits, and AI visibility: how often ChatGPT and Google's AI answers name you and what they cite. You can connect your own Google Search Console read-only for no credits. Every lookup is saved to a private SEO Dashboard and remembered between sessions, so asking about a keyword again leads with what changed. Keyword and backlink estimates come from DataForSEO, which ContextBolt describes as decision-useful rather than an exact match for Ahrefs or Semrush numbers.",
       "Pricing is one flat plan: $35 a month with 1,000 credits, after a 7-day free trial that needs a card and includes 100 credits. Most research tools cost 1 credit, backlink tools 3, AI-visibility checks 8 and site audits 1 per audited page. Search Console, memory, the dashboard and credit checks are free, and optional top-up packs ($9 for 250 credits, $19 for 600, $39 for 1,500) never expire. Billing runs through Lemon Squeezy and you can cancel any time."
     ],
@@ -33759,8 +33759,8 @@
       "https://klingai.com/app/mcp/guide"
     ],
     "long": [
-      "Kling AI is Kuaishou's video and image generator. Its official MCP and CLI guide documents a remote HTTP server for international accounts at https://kling.ai/mcp. A client adds that URL, the user signs in to a Kling account, and generation spends that account's credits. The official Claude Code plugin is a separate connection to https://kling.ai/mcp/plugin and does not ask for an API key. The plugin README says to keep only one active Kling connection.",
-      "China is a separate Kling service. The China Claude plugin README (klingai-tech/claude-plugin-cn, checked 24 Nov 2026) says klingai.com accounts, credits and tasks are independent from kling.ai. The plugin connects to https://klingai.com/mcp/plugin. Global stays on https://kling.ai/mcp for the manual connector and https://kling.ai/mcp/plugin for the Global plugin. Keep one Kling connection in a given assistant."
+      "Kling AI is Kuaishou's video and image generator. Its official MCP and command-line guide documents a remote server for international accounts. A client adds that connection, the user signs in to a Kling account, and generation spends that account's credits. The official Claude Code plugin is a separate connection and does not ask for an API key. The plugin README says to keep only one active Kling connection.",
+      "China is a separate Kling service. The China Claude plugin README, checked 24 Nov 2026, says those accounts, credits and tasks are independent from the global service. The China plugin connects to the China service, and the global connector and global plugin stay on the global service. Keep one Kling connection in a given assistant."
     ],
     "who": "People who already use an MCP client such as Claude or Claude Code and want that assistant to run Kling image and video generation on their Kling account.",
     "setup": [
@@ -33979,7 +33979,7 @@
     ],
     "long": [
       "Macswarm is hosted macOS for AI coding agents. Each developer gets a Pod: one macOS virtual machine on an Apple silicon Mac mini with the latest Xcode, the iOS runtimes, pre-booted Simulators, Claude Code, Codex and XcodeBuildMCP already installed. That developer's agents share the Pod, each in its own Git worktree, so a cloud coding agent that normally runs on Linux can build, test and screenshot an iOS or macOS app and open a pull request without anyone keeping a Mac switched on.",
-      "You connect once and then start sessions from the tools you already use. Claude Code reaches a Pod through a Claude Team or Enterprise self-hosted environment key, started from claude.ai, Claude Desktop or Slack; Codex reaches it through an OpenAI Agents API webhook that makes Macswarm its sandbox. A standard Pod guarantees 2 to 3 active agents, runs two xcodebuild jobs at a time and leases 3 to 4 Simulators. Pods are outbound-only (no inbound ports, SSH or screen sharing), start from a fresh clone of a golden image and are destroyed ten minutes after the last session, with uncommitted work pushed to a rescue branch.",
+      "You connect once and then start sessions from the tools you already use. Claude Code reaches a Pod through a Claude Team or Enterprise self-hosted environment key, started from Claude on the web, Claude Desktop or Slack; Codex reaches it through an OpenAI Agents API webhook that makes Macswarm its sandbox. A standard Pod guarantees 2 to 3 active agents, runs two xcodebuild jobs at a time and leases 3 to 4 Simulators. Pods are outbound-only (no inbound ports, SSH or screen sharing), start from a fresh clone of a golden image and are destroyed ten minutes after the last session, with uncommitted work pushed to a rescue branch.",
       "Billing is per Pod-hour, metered per second, however many agents share the Pod; the ten minutes after the last session are billed. Free gives 3 Pod-hours once with no card. Pro is $99 a month for 300 Pod-hours and up to 4 Pods ($0.40 per extra hour), Team $399 a month for 1,500 Pod-hours and up to 10 Pods ($0.30 per extra hour), and Enterprise starts at $3,000 a month with reserved Macs, SSO and invoicing. Model usage is billed by Anthropic or OpenAI on your own account. Pods run in the EU (Netherlands) or the US."
     ],
     "who": "iOS and macOS developers and small app teams who run Claude Code or Codex as cloud agents and need those agents to build and test on real Xcode and iOS Simulators without buying or babysitting Macs.",
@@ -34209,16 +34209,16 @@
       "https://tapline.sh/"
     ],
     "long": [
-      "Tapline is a hosted MCP server and a set of maintained web data APIs for social, property, travel, search, jobs and market data. The MCP URL is https://api.tapline.sh/mcp. You can add it in Claude Code, Codex, ChatGPT, Cursor or VS Code and ask in plain words; failed requests do not use credits.",
-      "On 22 Nov 2026 the site listed a free plan at $0 with no card and 100 API credits (1 req/s), a Pay As You Go pack at $9 one-time from 5,000 credits that never expire (5 req/s), and Starter at $39/mo or $468/year with 100,000 credits a month. Growth, Pro and custom Enterprise tiers are also listed."
+      "Tapline is a hosted MCP server and a set of maintained web data APIs for social, property, travel, search, jobs and market data. You can add it in Claude Code, Codex, ChatGPT, Cursor or VS Code and ask in plain words. Failed requests do not use credits.",
+      "On 22 Nov 2026 the site listed a free plan at $0 with no card and 100 API credits (1 request a second), a Pay As You Go pack at $9 one-time from 5,000 credits that never expire (5 requests a second), and Starter at $39 a month or $468 a year with 100,000 credits a month. Growth, Pro and custom Enterprise tiers are also listed."
     ],
     "who": "Developers and coding agents that need maintained web data APIs, including an MCP connection, without running their own scrapers.",
     "features": [
-      "Hosted MCP server at https://api.tapline.sh/mcp for Claude, ChatGPT, Cursor, VS Code and other clients",
+      "Hosted MCP server for Claude, ChatGPT, Cursor, VS Code and other clients",
       "Maintained APIs for social, property, travel, search, jobs and market data; failed requests cost 0 credits",
-      "Free $0 plan: 100 API credits, no card, 1 req/s (tapline.sh, 22 Nov 2026)",
-      "Pay As You Go $9 one-time from 5,000 credits that never expire, 5 req/s",
-      "Starter $39/mo or $468/year with 100,000 credits/mo; Growth, Pro and Enterprise tiers also listed"
+      "Free $0 plan: 100 API credits, no card, 1 request a second (checked 22 Nov 2026)",
+      "Pay As You Go is $9 one-time from 5,000 credits that never expire, at 5 requests a second",
+      "Starter is $39 a month or $468 a year with 100,000 credits a month; Growth, Pro and Enterprise tiers are also listed"
     ],
     "faq": [
       [
@@ -34227,11 +34227,11 @@
       ],
       [
         "What do paid plans cost?",
-        "Pay As You Go is $9 one-time from 5,000 credits. Starter is $39/mo or $468/year. Growth, Pro and custom Enterprise tiers are also listed."
+        "Pay As You Go is $9 one-time from 5,000 credits. Starter is $39 a month or $468 a year. Growth, Pro and custom Enterprise tiers are also listed."
       ],
       [
         "How do I connect MCP?",
-        "Add https://api.tapline.sh/mcp in your client (for example `claude mcp add --transport http tapline https://api.tapline.sh/mcp`) and sign in."
+        "Add the hosted server in your client and sign in. Failed requests do not use credits."
       ]
     ]
   },
@@ -34500,7 +34500,7 @@
     ],
     "long": [
       "Sandstorm, the project previously listed as forkd, is a Rust sandbox runtime for AI agents. The README says one machine can hold thousands of sandboxes because idle ones are paused and snapshotted to disk, then restored when a request arrives. Backends are gVisor containers and Firecracker microVMs. Each sandbox has its own network namespace.",
-      "The README status section says v0.6 is the current release: gVisor is the default backend, so a node needs no KVM, and Firecracker is chosen node by node. One sandstormd binary is the master, the node and the web console. GitHub release v0.6.0 was published on 1 Nov 2026. GitHub recorded Apache-2.0, 6,110 stars and 410 forks on 25 Nov 2026. The repo has no separate homepage."
+      "The README status section says the current release makes gVisor the default backend, so a node needs no KVM, and chooses Firecracker node by node. One sandstormd binary is the master, the node and the web console. That release was published on 1 Nov 2026. GitHub recorded Apache-2.0, 6,110 stars and 410 forks on 25 Nov 2026. The repo has no separate homepage."
     ],
     "who": "Engineers who want many AI-agent sandboxes on one Linux machine, with idle ones stored on disk instead of kept running.",
     "features": [
@@ -34511,8 +34511,8 @@
     ],
     "faq": [
       [
-        "What changed in v0.6?",
-        "The README says gVisor becomes the default backend, Firecracker stays as a per-node second backend, and one host can act as a fleet. Release v0.6.0 was published on 1 Nov 2026."
+        "What did the 1 Nov 2026 release change?",
+        "The README says gVisor becomes the default backend, Firecracker stays as a per-node second backend, and one host can act as a fleet. The release was published on 1 Nov 2026."
       ],
       [
         "What license is it under?",
@@ -34542,16 +34542,16 @@
     "long": [
       "Obot is an open-source platform for governing how an organization uses AI clients, models and tools. The README says desktop agents such as Claude Code, Codex, Cursor, VS Code and other IDEs and CLIs can use the parts that apply to them, and that Obot does not require one client or one model provider.",
       "On user devices, the Obot CLI installs approved MCP servers and skills, and Obot Sentry (beta, in a separate repository) can inventory clients and record local tool calls. The server side provides MCP and LLM gateways, hosted MCP servers in Docker or Kubernetes, Git-backed catalogs, and audit logs. Claude Environments, which runs Claude cloud sessions on the organization's Kubernetes, is described as experimental and disabled by default.",
-      "Release v0.28.2 was published on 19 Nov 2026. The notes say MCP audit log bodies are compressed before they are stored, scheduled exports send only entries added or updated since the last successful run, and the release includes security fixes that installations should apply. GitHub recorded MIT, 1,221 stars and 255 forks on 26 Nov 2026."
+      "The release published on 19 Nov 2026 says MCP audit log bodies are compressed before they are stored, scheduled exports send only entries added or updated since the last successful run, and the release includes security fixes that installations should apply. GitHub recorded an MIT license, 1,221 stars and 255 forks on 26 Nov 2026."
     ],
     "who": "Platform teams who want one place to approve MCP servers, models and skills, and a record of what agents did.",
     "features": [
       "MCP gateway with virtual MCP servers, tunnels, profiles and tool search",
       "LLM gateway for OpenAI, Anthropic, Amazon Bedrock, Azure and generic compatible providers, with provider keys kept in Obot",
-      "Hosted npx, uvx, container and OpenAPI MCP servers, plus an Obot CLI for approved servers and skills",
+      "Hosted package, container and OpenAPI MCP servers, plus an Obot command-line tool for approved servers and skills",
       "Obot Sentry on devices for Claude Code, Codex, Cursor, Kiro and VS Code",
-      "v0.28.2 (19 Nov 2026): compressed MCP audit logs, incremental exports, and security fixes",
-      "MIT. 1,221 GitHub stars and 255 forks on 26 Nov 2026"
+      "19 Nov 2026 release: compressed MCP audit logs, incremental exports, and security fixes",
+      "MIT license. 1,221 GitHub stars and 255 forks on 26 Nov 2026"
     ],
     "faq": [
       [
@@ -34559,7 +34559,7 @@
         "GitHub records MIT. The README says every edition runs the same open-source image and editions differ by license key. Checked 26 Nov 2026."
       ],
       [
-        "What changed in v0.28.2?",
+        "What did the 19 Nov 2026 release change?",
         "The release notes say MCP audit log storage is compressed, scheduled exports are incremental, and the release includes security fixes. Published 19 Nov 2026."
       ]
     ],
@@ -35066,15 +35066,15 @@
       "https://github.com/uptimerobot/ai/releases/tag/0.2.0"
     ],
     "long": [
-      "UptimeRobot publishes its agent integrations from the uptimerobot/ai repo. The README says Claude Code, Cursor and Codex connect to https://mcp.uptimerobot.com/mcp and complete OAuth in the browser. The server is hosted. The repo also ships skills for monitor setup, status pages, maintenance windows and incident response.",
-      "Release 0.2.0, published 2 Jul 2026, says the tool inventory grew from 10 tools to 32. GitHub recorded MIT, 24 stars and 0 forks on 27 Nov 2026. The default branch was pushed on 25 Nov 2026. The README does not list a price for monitors."
+      "UptimeRobot publishes its agent integrations from the uptimerobot/ai repo. The README says Claude Code, Cursor and Codex connect to the hosted server and complete OAuth in the browser. The server is hosted. The repo also ships skills for monitor setup, status pages, maintenance windows and incident response.",
+      "The release published 2 Jul 2026 says the tool inventory grew from 10 tools to 32. GitHub recorded an MIT license, 24 stars and 0 forks on 27 Nov 2026. The default branch was pushed on 25 Nov 2026. The README does not list a price for monitors."
     ],
     "who": "People who already use UptimeRobot and want an assistant to check monitors and incidents.",
     "features": [
-      "Hosted MCP at https://mcp.uptimerobot.com/mcp with browser OAuth",
-      "Release 0.2.0 grew the tool list from 10 to 32",
+      "Hosted MCP server with browser sign-in",
+      "The 2 Jul 2026 release grew the tool list from 10 to 32",
       "Skills for monitors, status pages, maintenance windows and incidents",
-      "MIT. 24 GitHub stars and 0 forks on 27 Nov 2026"
+      "MIT license. 24 GitHub stars and 0 forks on 27 Nov 2026"
     ],
     "faq": [
       [
@@ -35149,14 +35149,14 @@
     ],
     "long": [
       "The DevCycle CLI manages feature flags from the terminal and includes an MCP server for coding assistants. The README says it can manage features, variables, variations and targeting rules, list where variables are used, set self-targeting overrides, and generate TypeScript types.",
-      "Release v6.6.2 was published 24 Nov 2026. The notes only record the release. GitHub recorded MIT, 20 stars and 5 forks on 27 Nov 2026. The README does not list a dollar price."
+      "The release published 24 Nov 2026 only records the release. GitHub recorded an MIT license, 20 stars and 5 forks on 27 Nov 2026. The README does not list a dollar price."
     ],
     "who": "Developers who want an assistant to read and change DevCycle feature flags in a repo.",
     "features": [
-      "CLI plus an MCP server for DevCycle feature flags",
+      "Command-line tool plus an MCP server for DevCycle feature flags",
       "Variable usage search, targeting overrides and TypeScript types",
-      "v6.6.2 published 24 Nov 2026",
-      "MIT. 20 GitHub stars and 5 forks on 27 Nov 2026"
+      "Release published 24 Nov 2026",
+      "MIT license. 20 GitHub stars and 5 forks on 27 Nov 2026"
     ],
     "faq": [
       [
@@ -35164,7 +35164,7 @@
         "GitHub records MIT. Checked 27 Nov 2026."
       ],
       [
-        "What changed in v6.6.2?",
+        "What did the 24 Nov 2026 release change?",
         "The release notes published 24 Nov 2026 only record the release itself."
       ]
     ],

@@ -28146,7 +28146,7 @@
    "website": "https://www.librechat.ai/",
    "github": "https://github.com/LibreChat-AI/LibreChat",
    "category": "personal agents",
-   "description": "LibreChat is an MIT-licensed, self-hosted multi-user AI chat platform that puts OpenAI, Anthropic, Google Gemini, AWS Bedrock, Azure, Mistral, OpenRouter and other providers behind one ChatGPT-style interface. It includes agents with MCP tools and skills, a code interpreter, artifacts, message search, presets and secure multi-user auth; v0.8.8 added a beta Agent Management API with OpenAPI docs, per-agent workspaces and Ask/Allow/Deny approval controls for file writes and commands.",
+   "description": "LibreChat is an MIT-licensed, self-hosted multi-user AI chat platform that puts OpenAI, Anthropic, Google Gemini, AWS Bedrock, Azure, Mistral, OpenRouter and other providers behind one ChatGPT-style interface. It includes agents with MCP tools and skills, a code interpreter, artifacts, message search, presets and secure multi-user sign-in. A recent release added a beta Agent Management API with OpenAPI docs, per-agent workspaces, and ask, allow or deny controls for file writes and commands.",
    "key_features": [
     "Open source",
     "Mature",
@@ -29515,7 +29515,7 @@
    "website": "",
    "github": "https://github.com/getsentry/MobileBuildMCP",
    "category": "coding",
-   "description": "MobileBuildMCP is Sentry's MCP server and CLI for coding agents on iOS and macOS projects. Release v2.7.1 renamed it from XcodeBuildMCP. Install with npm (Node.js 18 or newer) or Homebrew. It needs macOS 14.5 or later and Xcode 16. The license is MIT.",
+   "description": "MobileBuildMCP is Sentry's MCP server and command-line tool for coding agents on iOS and macOS projects. The 23 Sep 2026 release renamed it from XcodeBuildMCP. Install it with npm (Node.js 18 or newer) or Homebrew. It needs macOS 14.5 or later and Xcode 16. The license is MIT.",
    "key_features": [
     "Free and open source (MIT).",
     "Mature",
@@ -32374,7 +32374,7 @@
    "website": "",
    "github": "https://github.com/deeplethe/sandstorm",
    "category": "sandboxes & code execution",
-   "description": "Sandstorm, previously listed as forkd, is an Apache-2.0 sandbox runtime in Rust. It pauses idle AI-agent sandboxes and restores them from disk so one machine can hold more than it can run at once. The README for release v0.6.0, published 1 Nov 2026, says gVisor is the default backend, so a node needs no KVM, and Firecracker is a second backend chosen node by node. One sandstormd binary serves as master, node and web console. GitHub recorded 6,110 stars on 25 Nov 2026.",
+   "description": "Sandstorm, previously listed as forkd, is an Apache-2.0 sandbox runtime in Rust. It pauses idle AI-agent sandboxes and restores them from disk so one machine can hold more than it can run at once. The README for the release published 1 Nov 2026 says gVisor is the default backend, so a node needs no KVM, and Firecracker is a second backend chosen node by node. One sandstormd binary serves as master, node and web console. GitHub recorded 6,110 stars on 25 Nov 2026.",
    "key_features": [
     "Free and open source (Apache-2.0). 6,110 GitHub stars and 410 forks on 25 Nov 2026.",
     "Mature",
@@ -34782,7 +34782,7 @@
    "website": "https://scrapegraphai.com/",
    "github": "https://github.com/ScrapeGraphAI/Scrapegraph-ai",
    "category": "browser/computer use",
-   "description": "ScrapeGraphAI is an MIT-licensed Python library for LLM-driven web scraping: you describe the data you want in plain language and it builds a graph pipeline that fetches a page, website or document (HTML, XML, JSON, Markdown) and returns structured output, with ready graphs for single pages, multi-page search and scripted scrapers. It works with hosted models such as OpenAI or with local ones through Ollama. The same team runs a hosted API at scrapegraphai.com for scraping at scale.",
+   "description": "ScrapeGraphAI is an MIT-licensed Python library for LLM-driven web scraping. You describe the data you want in plain language and it builds a graph pipeline that fetches a page, website or document (HTML, XML, JSON or Markdown) and returns structured output, with ready graphs for single pages, multi-page search and scripted scrapers. It works with hosted models such as OpenAI or with local ones through Ollama. The same team runs a hosted API for scraping at scale.",
    "key_features": [
     "Open source + cloud",
     "Mature",
@@ -41114,16 +41114,16 @@
    "website": "https://uptimerobot.com/",
    "github": "https://github.com/uptimerobot/ai",
    "category": "MCP servers",
-   "description": "UptimeRobot's AI repo is the MIT source for its agent integrations. The README says clients connect to the hosted server at https://mcp.uptimerobot.com/mcp over streamable HTTP and sign in with OAuth in the browser. Nothing in that setup runs on the user's machine. Release 0.2.0, published 2 Jul 2026, says the MCP tool inventory grew from 10 tools to 32, and adds skills for monitor groups, status pages, maintenance windows and a no-account quick monitor. GitHub uptimerobot/ai showed 24 stars and 0 forks on 27 Nov 2026. The repo was last pushed on 25 Nov 2026.",
+   "description": "UptimeRobot's AI repo is the MIT source for its agent integrations. Clients connect to the hosted MCP server over streamable HTTP and sign in with OAuth in the browser. Nothing in that setup runs on your machine. The release published 2 Jul 2026 grew the MCP tool list from 10 tools to 32, and added skills for monitor groups, status pages, maintenance windows and a no-account quick monitor. GitHub uptimerobot/ai showed 24 stars and 0 forks on 27 Nov 2026. The repo was last pushed on 25 Nov 2026.",
    "key_features": [
-    "MIT. Hosted MCP at https://mcp.uptimerobot.com/mcp. The README does not list a monitor price. Checked 27 Nov 2026.",
+    "MIT. The server is hosted and you sign in in the browser. The README does not list a monitor price. Checked 27 Nov 2026.",
     "Active",
     "24 GitHub stars",
     "Write code",
     "Automate the browser",
     "Connect tools via mcp"
    ],
-   "pricing": "MIT. Hosted MCP at https://mcp.uptimerobot.com/mcp. The README does not list a monitor price. Checked 27 Nov 2026.",
+   "pricing": "MIT. The server is hosted and you sign in in the browser. The README does not list a monitor price. Checked 27 Nov 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -41668,15 +41668,15 @@
    "website": "https://docs.devcycle.com/cli-mcp/mcp-getting-started/",
    "github": "https://github.com/DevCycleHQ/cli",
    "category": "MCP servers",
-   "description": "DevCycle MCP is the MCP server in the DevCycle CLI, so a coding assistant can manage feature flags. The README says the CLI covers features, variables, variations and targeting rules, can list variable usages in a codebase, and can set self-targeting overrides. It also generates TypeScript types. The latest GitHub release, v6.6.2, was published 24 Nov 2026 and the notes only record the release itself. GitHub DevCycleHQ/cli showed MIT, 20 stars and 5 forks on 27 Nov 2026.",
+   "description": "DevCycle MCP is the MCP server in the DevCycle command-line tool, so a coding assistant can manage feature flags. The README says the tool covers features, variables, variations and targeting rules, can list where variables are used in a codebase, and can set self-targeting overrides. It also generates TypeScript types. The GitHub release published 24 Nov 2026 only records the release itself. GitHub showed an MIT license, 20 stars and 5 forks on 27 Nov 2026.",
    "key_features": [
-    "MIT. The README and the v6.6.2 notes do not list a dollar price for the CLI or the MCP server. Checked 27 Nov 2026.",
+    "MIT. The README and the 24 Nov 2026 release notes do not list a dollar price for the command-line tool or the MCP server. Checked 27 Nov 2026.",
     "Active",
     "20 GitHub stars",
     "Write code",
     "Connect tools via mcp"
    ],
-   "pricing": "MIT. The README and the v6.6.2 notes do not list a dollar price for the CLI or the MCP server. Checked 27 Nov 2026.",
+   "pricing": "MIT. The README and the 24 Nov 2026 release notes do not list a dollar price for the command-line tool or the MCP server. Checked 27 Nov 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -45521,14 +45521,14 @@
    "website": "https://obot.ai/",
    "github": "https://github.com/obot-platform/obot",
    "category": "MCP servers",
-   "description": "Obot is an MIT-licensed platform for an organization to govern AI clients, models and tools. The README describes MCP and LLM gateways, Git-backed catalogs of approved MCP servers and skills, an Obot CLI, hosted MCP servers, and Obot Sentry on user devices for Claude Code, Codex, Cursor, Kiro and VS Code. Claude Environments is described as experimental and off by default. GitHub obot-platform/obot showed 1,221 stars and 255 forks on 26 Nov 2026. Release v0.28.2, published 19 Nov 2026, says it compresses MCP audit log storage, makes scheduled audit exports incremental, and includes security fixes the project tells installations to apply.",
+   "description": "Obot is an MIT-licensed platform for an organization to govern AI clients, models and tools. The README describes MCP and LLM gateways, Git-backed catalogs of approved MCP servers and skills, an Obot command-line tool, hosted MCP servers, and Obot Sentry on user devices for Claude Code, Codex, Cursor, Kiro and VS Code. Claude Environments is described as experimental and off by default. GitHub obot-platform/obot showed 1,221 stars and 255 forks on 26 Nov 2026. The release published 19 Nov 2026 compresses MCP audit log storage, makes scheduled audit exports incremental, and includes security fixes the project tells installations to apply.",
    "key_features": [
-    "MIT. The README says every edition runs the same open-source image and editions differ by license key. No dollar price was in the README or the v0.28.2 notes checked 26 Nov 2026.",
+    "MIT. The README says every edition runs the same open-source image and editions differ by license key. No dollar price was in the README or the 19 Nov 2026 release notes checked 26 Nov 2026.",
     "Active",
     "1,143 GitHub stars",
     "Connect tools via mcp"
    ],
-   "pricing": "MIT. The README says every edition runs the same open-source image and editions differ by license key. No dollar price was in the README or the v0.28.2 notes checked 26 Nov 2026.",
+   "pricing": "MIT. The README says every edition runs the same open-source image and editions differ by license key. No dollar price was in the README or the 19 Nov 2026 release notes checked 26 Nov 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)",
@@ -49519,7 +49519,7 @@
    "website": "https://kling.ai",
    "github": "https://github.com/klingai-tech/claude-plugin",
    "category": "video generation",
-   "description": "Kuaishou's AI video and image generator. Turn text, images and references into clips. Global accounts use https://kling.ai/mcp and the Claude plugin at https://kling.ai/mcp/plugin (repo https://github.com/klingai-tech/claude-plugin). China accounts are a separate service: https://klingai.com/mcp/plugin and https://github.com/klingai-tech/claude-plugin-cn, with a separate login and credit balance. npm plugins are @klingai/plugin-global and @klingai/plugin-cn (1.0.7, Node.js 18 or newer). Standalone CLIs are @klingai/cli-global and @klingai/cli-cn (0.2.4, Node.js 18.17 or newer, or 20.3 or newer). Hosted MCP uses OAuth. Image and video generation spends credits on the account you sign in to. The Global plugin README names Claude, Claude Code, GitHub Copilot CLI, VS Code, Antigravity CLI, Gemini CLI and Kiro.",
+   "description": "Kling AI is Kuaishou's video and image generator. You turn text, images and references into clips, and image and video generation spends credits on the account you sign in to. Global accounts and China accounts are separate services, each with its own login and credit balance. A hosted MCP connection signs you in in the browser, and there are Claude plugins and command-line tools for both regions. The global plugin names Claude, Claude Code, GitHub Copilot CLI, VS Code, Antigravity CLI, Gemini CLI and Kiro.",
    "key_features": [
     "API: prepaid credit packages (per-second units)",
     "Active",
@@ -59474,7 +59474,7 @@
    "website": "https://mcpui.dev/",
    "github": "https://github.com/MCP-UI-Org/mcp-ui",
    "category": "MCP servers",
-   "description": "SDK that lets MCP servers send interactive web components such as forms, charts and buttons that chat hosts render inside the conversation.",
+   "description": "MCP-UI is an SDK that lets MCP servers send interactive web components, such as forms, charts and buttons, that chat hosts render inside the conversation.",
    "key_features": [
     "Open source",
     "Mature",
@@ -63325,7 +63325,7 @@
    "website": "https://loppee.com/",
    "github": "https://github.com/loppee-ai/loppee-mcp",
    "category": "MCP servers",
-   "description": "Loppee is a US directory of local businesses that marks which ones it has verified (registration, an owner contact route and any required license). Its free, no-sign-in remote MCP server (loppee.com/mcp/discovery) and REST API let Claude, ChatGPT, Cursor and other assistants look up a business, read its Trust Card and identity-verified reviews, and compare options; owners can also manage their listing through their own AI agent.",
+   "description": "Loppee is a US directory of local businesses that marks which ones it has verified, checking registration, an owner contact route and any required license. Its free remote MCP server and REST API need no sign-in and let Claude, ChatGPT, Cursor and other assistants look up a business, read its Trust Card and identity-verified reviews, and compare options. Owners can also manage their listing through their own AI agent.",
    "key_features": [
     "Free public MCP and REST reads with no sign-in; free for businesses to list, paid plans add reach and gallery space",
     "Active",
@@ -63367,14 +63367,14 @@
    "website": "https://relay.remotify.run/",
    "github": "https://github.com/onlsol/relay.remotify.run",
    "category": "MCP servers",
-   "description": "remotify-mcp is a free, open-source (Apache-2.0) local stdio MCP server (npx remotify-mcp) that gives Claude Code, Cursor, Codex, OpenCode, Gemini CLI and other MCP hosts a remote_exec tool for running shell commands on a remote computer through an HTTP relay. The remote machine needs only curl and bash (no SSH port or installed agent), and each command can wait for human approval or run automatically.",
+   "description": "remotify-mcp is a free, Apache-2.0 local stdio MCP server. It lets Claude Code, Cursor, Codex, OpenCode, Gemini CLI and other MCP hosts run shell commands on a remote computer through an HTTP relay. The remote machine needs only curl and bash, with no SSH port and no installed agent, and each command can wait for human approval or run automatically.",
    "key_features": [
-    "Free and open source (Apache-2.0); the public relay at relay.remotify.run is free, or self-host it with Docker",
+    "Free and open source (Apache-2.0). The public relay is free, or you can self-host it with Docker.",
     "Active",
     "3 GitHub stars",
     "Connect tools via mcp"
    ],
-   "pricing": "Free and open source (Apache-2.0); the public relay at relay.remotify.run is free, or self-host it with Docker",
+   "pricing": "Free and open source (Apache-2.0). The public relay is free, or you can self-host it with Docker.",
    "price_tag": "free",
    "platforms": [
     "Developer (API/SDK)",
@@ -72325,15 +72325,15 @@
    "website": "https://fileaify.com/",
    "github": "",
    "category": "agent infra",
-   "description": "Fileaify is a project workspace that plugs into the coding agent you already use, such as Claude Code, Codex, Cursor or Windsurf. You give the agent one URL (fileaify.com/agent) or the hosted MCP connector, approve its access, and it finds the project's documentation, architecture decisions, roadmap and known issues in each new conversation, so you don't have to explain the project again, even when you switch agents. Credentials stay in a vault: the agent can run approved actions with them without ever seeing the keys, sensitive actions need a human's approval, and paid tiers add a sandboxed executor where the agent can actually run work. The agent also writes its contributions back into the project docs, following your review rules. A live demo project lets you try it without installing anything.",
+   "description": "Fileaify is a project workspace that plugs into the coding agent you already use, such as Claude Code, Codex, Cursor or Windsurf. You connect the agent, or the hosted MCP connector, approve its access, and it finds the project's documentation, architecture decisions, roadmap and known issues in each new conversation, so you don't have to explain the project again, even when you switch agents. Credentials stay in a vault: the agent can run approved actions with them without ever seeing the keys, sensitive actions need a person's approval, and paid tiers add a sandboxed executor where the agent can actually run work. The agent also writes its contributions back into the project docs, following your review rules. A live demo project lets you try it without installing anything.",
    "key_features": [
-    "Free €0 (1 project, 5 services and secrets); Solo €4.90/month; Pro €14.90/month; Premium €39.90/month; Enterprise on request",
+    "Free €0 (1 project, 5 services and 5 keys); Solo €4.90 a month; Pro €14.90 a month. A Premium plan is also named on the site. Checked 29 Nov 2026.",
     "Active",
     "Write code",
     "Give agents memory",
     "Connect tools via mcp"
    ],
-   "pricing": "Free €0 (1 project, 5 services and secrets); Solo €4.90/month; Pro €14.90/month; Premium €39.90/month; Enterprise on request",
+   "pricing": "Free €0 (1 project, 5 services and 5 keys); Solo €4.90 a month; Pro €14.90 a month. A Premium plan is also named on the site. Checked 29 Nov 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -73996,15 +73996,15 @@
    "website": "https://www.pangolinfo.com/amazon-data-mcp/",
    "github": "https://github.com/Pangolin-spg/amazon-data-mcp",
    "category": "MCP servers",
-   "description": "Pangolinfo Amazon Data MCP is a hosted Streamable HTTP MCP server (mcp.pangolinfo.com/mcp) and MIT-licensed stdio bridge that gives AI agents 19 read-only tools for live Amazon product search, reviews, seller catalogs, category metrics, WIPO design-patent checks and Google Trends research.",
+   "description": "Pangolinfo Amazon Data MCP is a hosted streamable HTTP MCP server and an MIT-licensed stdio bridge. It gives AI agents 19 read-only tools for live Amazon product search, reviews, seller catalogs, category metrics, WIPO design-patent checks and Google Trends research.",
    "key_features": [
-    "Free tier includes 60 credits/month; paid Pangolinfo API plans available for higher volume (MIT open-source stdio bridge via npx pangolinfo-amazon-data-mcp)",
+    "Free tier includes 60 credits a month. Paid Pangolinfo API plans are available for higher volume. The open-source stdio bridge is MIT-licensed.",
     "Active",
     "1 GitHub stars",
     "Connect tools via mcp",
     "Research the web"
    ],
-   "pricing": "Free tier includes 60 credits/month; paid Pangolinfo API plans available for higher volume (MIT open-source stdio bridge via npx pangolinfo-amazon-data-mcp)",
+   "pricing": "Free tier includes 60 credits a month. Paid Pangolinfo API plans are available for higher volume. The open-source stdio bridge is MIT-licensed.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -74177,14 +74177,14 @@
    "website": "https://neverapply.co/features/mcp",
    "github": "https://github.com/kasovy/neverapply-mcp",
    "category": "MCP servers",
-   "description": "NeverApply is an AI job-search agent and hosted Streamable HTTP MCP server (neverapply.co/mcp) with 15 tools across job discovery, profile and resume preparation, and human-approved application submission. Connect Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Kiro or Grok via OAuth 2.1 with PKCE to search 919,000+ live roles, inspect match scores and quiet applications, tailor resumes, generate interview prep and submit applications on employer career sites after explicit per-job approval.",
+   "description": "NeverApply is an AI job-search agent and a hosted streamable HTTP MCP server, with 15 tools for job discovery, profile and resume preparation, and application submission that waits for your approval. Connect Claude, ChatGPT, Codex, Cursor, VS Code, Gemini CLI, Kiro or Grok and sign in with OAuth 2.1 and PKCE to search 919,000-plus live roles, inspect match scores and quiet applications, tailor resumes, generate interview prep, and submit applications on employer career sites after you approve each job.",
    "key_features": [
-    "Free ($0 forever, no card, 10 lifetime auto-applies, 5 matches/day preview, 50 MCP reads/day per client); Pro $29/month (150 apply credits/month, up to 5 Autopilot applies/day, Resume Studio, interview prep, 2,000 MCP reads/day); Max $49/month (450 apply credits/month, up to 15 Autopilot applies/day, automatic per-job resume tailoring)",
+    "Free ($0 forever, no card, 5 matches a day preview, 50 MCP reads a day per client; auto-apply needs Pro or Max); Pro $29 a month (150 apply credits a month, up to 5 Autopilot applies a day, 2,000 MCP reads a day); Max $49 a month (450 apply credits a month, up to 15 Autopilot applies a day). Checked 29 Nov 2026.",
     "Active",
     "Connect tools via mcp",
     "Automate workflows"
    ],
-   "pricing": "Free ($0 forever, no card, 10 lifetime auto-applies, 5 matches/day preview, 50 MCP reads/day per client); Pro $29/month (150 apply credits/month, up to 5 Autopilot applies/day, Resume Studio, interview prep, 2,000 MCP reads/day); Max $49/month (450 apply credits/month, up to 15 Autopilot applies/day, automatic per-job resume tailoring)",
+   "pricing": "Free ($0 forever, no card, 5 matches a day preview, 50 MCP reads a day per client; auto-apply needs Pro or Max); Pro $29 a month (150 apply credits a month, up to 5 Autopilot applies a day, 2,000 MCP reads a day); Max $49 a month (450 apply credits a month, up to 15 Autopilot applies a day). Checked 29 Nov 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -74263,7 +74263,7 @@
    "website": "https://tanatasa.sg/ai-agent-docs",
    "github": "https://github.com/tanatasa-beauty/tanatasa",
    "category": "MCP servers",
-   "description": "Tanatasa Beauty MCP is a hosted Streamable HTTP MCP server (tanatasa-shopping 1.0.0 at tanatasa.sg/mcp), REST API and CLI for Tanatasa, a Singapore skincare and beauty store. Connect Claude, Cursor or any MCP-compatible assistant with no API key required to search authentic Korean and Japanese skincare and beauty products, inspect ingredients and usage details, verify live inventory and SGD prices, apply promo codes and create guest carts and 1-hour checkout links.",
+   "description": "Tanatasa Beauty MCP is a hosted Streamable HTTP MCP server, REST API and CLI for Tanatasa, a Singapore skincare and beauty store. Connect Claude, Cursor or any MCP-compatible assistant with no API key required to search authentic Korean and Japanese skincare and beauty products, inspect ingredients and usage details, verify live inventory and SGD prices, apply promo codes and create guest carts and 1-hour checkout links.",
    "key_features": [
     "Free (no API key or account required for catalog search, guest carts and checkout links; free standard delivery in Singapore on store purchases; MIT-licensed docs and @tanatasa/cli)",
     "Active",
@@ -74491,14 +74491,14 @@
    "website": "https://omophub.com/",
    "github": "https://github.com/OMOPHub/omophub-mcp",
    "category": "healthcare & biotech",
-   "description": "OMOPHub is a hosted MCP server (mcp.omophub.com and npm @omophub/omophub-mcp, MIT) and REST API for OHDSI OMOP standardized medical vocabularies, giving AI agents and healthcare developers instant access to 11M+ clinical concepts and 63M+ relationships across SNOMED CT, ICD-10, LOINC, RxNorm and CPT without hosting a local vocabulary database.",
+   "description": "OMOPHub is a hosted MCP server, an MIT-licensed package, and a REST API for OHDSI OMOP standardized medical vocabularies. It gives AI agents and healthcare developers access to 11M-plus clinical concepts and 63M-plus relationships across SNOMED CT, ICD-10, LOINC, RxNorm and CPT without hosting a local vocabulary database.",
    "key_features": [
-    "Free tier ($0, 100 requests/day, all standard OMOP vocabularies, Python/TypeScript SDKs and MIT-licensed MCP server); Pay-as-you-go from $10 credit pack ($0.001/request, credits never expire); Enterprise custom volume and SLA",
+    "Free $0 a month for 3,000 API calls, with API access and SDKs; Pro $29 a month for 50,000 calls; Scale $79 a month for 175,000 calls; Business $149 a month for 400,000 calls. Checked 29 Nov 2026.",
     "Active",
     "6 GitHub stars",
     "Connect tools via mcp"
    ],
-   "pricing": "Free tier ($0, 100 requests/day, all standard OMOP vocabularies, Python/TypeScript SDKs and MIT-licensed MCP server); Pay-as-you-go from $10 credit pack ($0.001/request, credits never expire); Enterprise custom volume and SLA",
+   "pricing": "Free $0 a month for 3,000 API calls, with API access and SDKs; Pro $29 a month for 50,000 calls; Scale $79 a month for 175,000 calls; Business $149 a month for 400,000 calls. Checked 29 Nov 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -80713,7 +80713,7 @@
    "website": "https://api.toonflow.net/toonflow/",
    "github": "https://github.com/HBAI-Ltd/Toonflow-app",
    "category": "frameworks",
-   "description": "、 Toonflow： AI ， 、 、 、 。 、AI Agent ， 、 、 、MCP 。Open-source AI short drama and motion comic creation tool with an infinite canvas, AI agents, storyboarding, image and video generation. Self-hosted and.",
+   "description": "Toonflow is an open-source workspace for AI short dramas, motion comics and short video. It keeps the script, assets and clips on one infinite canvas, with AI agents, storyboarding, and image and video generation. You can run it on your own computer or on a server.",
    "key_features": [
     "Open source + cloud",
     "Mature",
@@ -87755,7 +87755,7 @@
    "website": "https://www.deployhq.com/blog/introducing-the-deployhq-hosted-mcp-server",
    "github": "",
    "category": "MCP servers",
-   "description": "DeployHQ's hosted MCP server at mcp.deployhq.com: add one URL to Claude Code, Codex, Gemini CLI or Cursor, sign in to DeployHQ in the browser and ask in plain language what is deployed where, which deployments failed and how servers and auto-deploy are configured. Read-only at launch with six tools (accounts, projects, servers, deployments) and scoped to what your DeployHQ user can already see; no package or API key to manage.",
+   "description": "DeployHQ MCP Server is DeployHQ's hosted MCP server. Add it to Claude Code, Codex, Gemini CLI or Cursor, sign in to DeployHQ in the browser, and ask in plain language what is deployed where, which deployments failed, and how servers and auto-deploy are configured. It launched read-only, with six tools for accounts, projects, servers and deployments, scoped to what your DeployHQ user can already see. There is no package or API key to manage.",
    "key_features": [
     "Paid",
     "Active",
@@ -102454,7 +102454,7 @@
    "website": "https://www.aitmpl.com/",
    "github": "https://github.com/davila7/claude-code-templates",
    "category": "coding",
-   "description": "Claude Code Templates is an open catalog and CLI of more than 1,980 Claude Code components (skills, subagents, slash commands, hooks, MCP servers and settings) at aitmpl.com, where you preview each file and combine components into one npx install that merges with your existing configuration.",
+   "description": "Claude Code Templates is an open catalog and command-line installer of more than 1,980 Claude Code components, including skills, subagents, slash commands, hooks, MCP servers and settings. You can preview each file a component writes, then combine components into one install that merges with the configuration you already have.",
    "key_features": [
     "Open source",
     "Mature",
@@ -147566,7 +147566,7 @@
    "website": "https://aippt.org/",
    "github": "",
    "category": "productivity",
-   "description": "AIPPT.org is a free-to-try PowerPoint toolkit that merges and compresses decks in your browser without uploading files, turns PDFs into editable slides, and uses AI to draft a native .pptx presentation from a topic, pasted text, Markdown or a PDF, with paid credits or a Pro plan to download the full deck.",
+   "description": "AIPPT is a free-to-try PowerPoint toolkit that merges and compresses decks in your browser without uploading files, turns PDFs into editable slides, and uses AI to draft a native PowerPoint file from a topic, pasted text, Markdown or a PDF. Paid credits or a Pro plan unlock a download of the full deck.",
    "key_features": [
     "Freemium",
     "Active",
@@ -228689,13 +228689,13 @@
    "website": "https://tradingstrategies.work/api",
    "github": "",
    "category": "MCP servers",
-   "description": "Connect directly: https://tradingstrategies.work/api/mcp Quantitative crypto backtesting & Bitcoin market-regime analytics. 73 MCP tools: honest look-ahead-aware backtest validation with Deflated-Sharpe-Ratio correction, point-in-time 10-indicator Bitcoin cycle scoring, macro-regime composites, Edge-Library filter effects, 22 on-chain BRK series (since 2009), altcoin screener, sentiment, \"buy now or wait?\"",
+   "description": "Backtesting Arena is an MCP server for quantitative crypto backtesting and Bitcoin market-regime analytics. The project site, checked 29 Nov 2026, lists 104 tools for Claude Desktop and Cursor, including look-ahead-aware backtest checks with a deflated Sharpe correction. It also publishes 21 on-chain series. A free-tier key does not need a card, Pro is €9.99 a month, and Power is €29.99 a month.",
    "key_features": [
-    "See site",
+    "A free-tier key does not need a card. Pro is €9.99 a month and Power is €29.99 a month. One subscription covers the REST API and the MCP server. Checked 29 Nov 2026 on the API page",
     "Active",
     "Connect tools via mcp"
    ],
-   "pricing": "See site",
+   "pricing": "A free-tier key does not need a card. Pro is €9.99 a month and Power is €29.99 a month. One subscription covers the REST API and the MCP server. Checked 29 Nov 2026 on the API page",
    "price_tag": "unknown",
    "platforms": [
     "Developer (API/SDK)"
@@ -241168,7 +241168,7 @@
    "website": "https://microsoft.github.io/SkillOpt/",
    "github": "https://github.com/microsoft/SkillOpt",
    "category": "frameworks",
-   "description": "SkillOpt is Microsoft's MIT-licensed optimizer that trains reusable natural-language skills for frozen LLM agents without touching model weights: it runs epochs and mini-batches over agent trajectories, proposes text edits, keeps only changes that pass validation gates and exports a deployable best_skill.md. It is on PyPI, and the paper is a NeurIPS 2026 spotlight.",
+   "description": "SkillOpt is Microsoft's MIT-licensed optimizer that trains reusable natural-language skills for frozen language-model agents without touching model weights. It runs epochs and mini-batches over agent trajectories, proposes text edits, keeps only changes that pass validation gates, and exports a deployable skill file. It is on PyPI, and the paper is a NeurIPS 2026 spotlight.",
    "key_features": [
     "Open source",
     "Mature",
@@ -241341,7 +241341,7 @@
    "website": "https://skills.himself65.com/",
    "github": "https://github.com/himself65/finance-skills",
    "category": "finance & accounting",
-   "description": "Finance Skills is an MIT-licensed collection of Agent Skills for financial analysis and trading research, installable as Codex plugin groups or with npx skills for other agents, and grouped into market analysis and data-provider packs, some with bundled MCP servers; documentation and demos are at skills.himself65.com, and the README stresses it is for education, not financial advice.",
+   "description": "Finance Skills is an MIT-licensed collection of agent skills for financial analysis and trading research. You can install the packs as Codex plugins, or with a skills installer for other agents. They are grouped into market analysis and data-provider packs, and some include MCP servers. The README stresses that this is for education, not financial advice.",
    "key_features": [
     "Open source",
     "Active",
@@ -244457,7 +244457,7 @@
    "website": "https://shipswift.app/",
    "github": "https://github.com/signerlabs/ShipSwift",
    "category": "coding",
-   "description": "ShipSwift is an MIT-licensed, AI-native SwiftUI component library with agent skills: one command gives your coding agent production-ready SwiftUI components, animations, Metal shaders, charts and full-stack modules to build iOS apps from, and an MCP server and a searchable catalog at shipswift.app expose the source. A showcase app previews every component on device.",
+   "description": "ShipSwift is an MIT-licensed SwiftUI component library built for coding agents. One command gives your agent production-ready SwiftUI components, animations, Metal shaders, charts and full-stack modules for iOS apps, and an MCP server exposes the source alongside a searchable catalog. A showcase app previews every component on a device.",
    "key_features": [
     "Open source",
     "Active",
@@ -244674,7 +244674,7 @@
    "website": "https://getpriorivo.com/",
    "github": "",
    "category": "MCP servers",
-   "description": "Priorivo is a read-only technical SEO and indexability checker that checks up to 100 public pages of a site, opens ten selected pages on desktop and mobile, and returns the few issues worth fixing first, each with the exact URL, the HTML evidence it observed and a recommended next step. People can run a free scan without signing up; AI agents can order the same check through its remote MCP server at getpriorivo.com/mcp or a REST/n8n workflow for €9.90 per site, buyer-approved, and get the findings back as private JSON. Setup and a free preview are documented at getpriorivo.com/developers/agents.",
+   "description": "Priorivo is a read-only technical SEO and indexability checker. It checks up to 100 public pages of a site, opens ten selected pages on desktop and mobile, and returns the few issues worth fixing first, each with the page it concerns, the HTML evidence it observed and a recommended next step. People can run a free scan without signing up. AI agents can order the same check through its remote MCP server, or through a REST or n8n workflow, for €9.90 per site, with the buyer approving the charge, and get the findings back as private JSON.",
    "key_features": [
     "Freemium",
     "Active",
@@ -245773,7 +245773,7 @@
    "website": "https://kicad.orchis.ai/",
    "github": "https://github.com/mixelpixx/KiCAD-MCP-Server",
    "category": "MCP servers",
-   "description": "KiCAD MCP Server is an MIT-licensed Model Context Protocol server that lets Claude and other LLM clients drive KiCad for printed circuit board design: creating projects and schematics, placing and moving components, routing traces, running design-rule checks and exporting fabrication files from natural-language instructions. Its successor, Konnect-EDA at Orchis.ai, is a native KiCad 10 plugin with 228 tools and bundled skills for Claude and Codex.",
+   "description": "KiCAD MCP Server is an MIT-licensed Model Context Protocol server that lets Claude and other assistants drive KiCad for printed circuit board design: creating projects and schematics, placing and moving components, routing traces, running design-rule checks and exporting fabrication files from plain instructions. Its successor, Konnect-EDA, is a native KiCad 10 plugin with 228 tools and bundled skills for Claude and Codex.",
    "key_features": [
     "Open source",
     "Active",
@@ -247763,7 +247763,7 @@
    "website": "https://contextbolt.com/seo/",
    "github": "",
    "category": "MCP servers",
-   "description": "ContextBolt SEO is a hosted SEO MCP server (https://seo.contextbolt.app/mcp) that puts live keyword, SERP, backlink, domain, site-audit and AI-visibility data inside Claude, Cursor, Codex, ChatGPT and other MCP clients, so you can ask SEO questions in plain English and fix pages in the same chat. Research saves automatically to a private SEO Dashboard, and you can connect Google Search Console for free. Data comes from DataForSEO. It costs $35 a month with 1,000 credits after a 7-day trial (card required, 100 credits), with top-up packs from $9 that never expire.",
+   "description": "ContextBolt SEO is a hosted SEO MCP server that puts live keyword, SERP, backlink, domain, site-audit and AI-visibility data inside Claude, Cursor, Codex, ChatGPT and other MCP clients, so you can ask SEO questions in plain English and fix pages in the same chat. Research saves automatically to a private SEO Dashboard, and you can connect Google Search Console for free. Data comes from DataForSEO. It costs $35 a month with 1,000 credits after a 7-day trial (a card is required, and the trial includes 100 credits), with top-up packs from $9 that never expire.",
    "key_features": [
     "$35/mo with 1,000 credits; 7-day free trial (card required, 100 credits); top-up packs from $9 ($9/250, $19/600, $39/1,500) that never expire",
     "Active",
@@ -253036,14 +253036,14 @@
    "website": "https://tapline.sh/",
    "github": "",
    "category": "MCP servers",
-   "description": "Tapline is a hosted MCP server and web data API at https://api.tapline.sh/mcp. Agents can query maintained social, property, travel and market endpoints, and failed requests do not use credits.",
+   "description": "Tapline is a hosted MCP server and web data API. Agents can query maintained social, property, travel and market data, and failed requests do not use credits.",
    "key_features": [
-    "Free $0, no card, 100 API credits, all endpoints, failed requests cost 0 credits, 1 req/s. Pay As You Go $9 one-time from 5,000 credits that never expire, 5 req/s. Starter $39/mo or $468/year (100,000 credits/mo, email support, 5 req/s). Growth, Pro and custom Enterprise tiers are also listed (tapline.sh, 22 Nov 2026).",
+    "Free at $0, no card, 100 API credits, all endpoints, failed requests cost 0 credits, 1 request a second. Pay As You Go is $9 one-time from 5,000 credits that never expire, at 5 requests a second. Starter is $39 a month or $468 a year (100,000 credits a month, email support, 5 requests a second). Growth, Pro and custom Enterprise tiers are also listed (checked 22 Nov 2026).",
     "Active",
     "Research the web",
     "Connect tools via mcp"
    ],
-   "pricing": "Free $0, no card, 100 API credits, all endpoints, failed requests cost 0 credits, 1 req/s. Pay As You Go $9 one-time from 5,000 credits that never expire, 5 req/s. Starter $39/mo or $468/year (100,000 credits/mo, email support, 5 req/s). Growth, Pro and custom Enterprise tiers are also listed (tapline.sh, 22 Nov 2026).",
+   "pricing": "Free at $0, no card, 100 API credits, all endpoints, failed requests cost 0 credits, 1 request a second. Pay As You Go is $9 one-time from 5,000 credits that never expire, at 5 requests a second. Starter is $39 a month or $468 a year (100,000 credits a month, email support, 5 requests a second). Growth, Pro and custom Enterprise tiers are also listed (checked 22 Nov 2026).",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -256958,7 +256958,7 @@
    "website": "https://koed.ai/",
    "github": "https://github.com/koed-labs/koed",
    "category": "memory & RAG",
-   "description": "Koed is an Apache-2.0 memory layer for Codex, Claude Code and Pi. The README says it records coding sessions on a machine you run and lets the next session search them, with no extra model in the middle. koed.ai on 26 Nov 2026 listed self-hosted as free and said cloud, team and enterprise prices were not announced. GitHub koed-labs/koed showed 20 stars that day.",
+   "description": "Koed is an Apache-2.0 memory layer for Codex, Claude Code and Pi. It records coding sessions on a machine you run and lets the next session search them, with no extra model in the middle. On 26 Nov 2026 the project site listed self-hosted use as free and said cloud, team and enterprise prices were not announced. The GitHub project showed 20 stars that day.",
    "key_features": [
     "Open source",
     "Active",
@@ -257901,7 +257901,7 @@
    "website": "https://incubator.callstack.com/simlock/",
    "github": "https://github.com/callstackincubator/simlock",
    "category": "coding",
-   "description": "Simlock leases iOS simulators, Android emulators and enrolled phones to coding agents so two agents do not use the same device at once. The site on 27 Nov 2026 says it is free and open source, that one Mac is enough to start, and that more machines can sit behind a gateway. Install is npm i -g simlock. Release v0.9.0, published 26 Nov 2026, requires agent-device 0.21.40 or later on every worker. This listing is Simlock, not Agent Device. GitHub callstackincubator/simlock recorded MIT, 727 stars and 42 forks on 27 Nov 2026.",
+   "description": "Simlock leases iOS simulators, Android emulators and enrolled phones to coding agents so two agents do not use the same device at once. The site on 27 Nov 2026 says it is free and open source, that one Mac is enough to start, and that more machines can sit behind a gateway. You install it as a command-line tool. The release published 26 Nov 2026 asks for Agent Device on every worker. This listing is Simlock, not Agent Device. GitHub recorded an MIT license, 727 stars and 42 forks on 27 Nov 2026.",
    "key_features": [
     "MIT. The project site says it is free and open source. Checked 27 Nov 2026.",
     "Active",
