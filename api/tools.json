@@ -37119,7 +37119,7 @@
    "website": "",
    "github": "https://github.com/vercel/next-devtools-mcp",
    "category": "coding",
-   "description": "Next.js DevTools MCP is Vercel's MIT server that connects a coding agent to a Next.js app you already have running. It finds the dev server and passes through live errors, routes and logs, and it points the agent at the docs shipped with that install and at a browser tool the agent runs itself. It needs Next.js 16 or newer, because that is when the dev server started exposing this endpoint. A release published 28 Nov 2026 keeps this as a thin connector, and docs and upgrade workflows are no longer fetched by the server. GitHub recorded MIT, 835 stars and 68 forks on 29 Nov 2026. The README does not list a dollar price.",
+   "description": "Next.js DevTools MCP is Vercel's MCP server that connects a coding agent to a Next.js app you already have running. It finds the dev server and passes through live errors, routes and logs, and it points the agent at the docs shipped with that install and at a browser tool the agent runs itself. It needs Next.js 16 or newer, because that is when the dev server started exposing this endpoint. A release published 28 Nov 2026 keeps this as a thin connector, and docs and upgrade workflows are no longer fetched by the server. GitHub recorded MIT, 835 stars and 68 forks on 29 Nov 2026. The README does not list a dollar price.",
    "key_features": [
     "MIT. The README does not list a dollar price. Checked 29 Nov 2026.",
     "Active",
@@ -41831,7 +41831,7 @@
    "website": "https://mcp.tipranks.com/",
    "github": "https://github.com/TipRanks/mcp",
    "category": "MCP servers",
-   "description": "TipRanks MCP gives an assistant live market research from TipRanks: analyst forecasts, company news, operating figures and the Smart Score, plus hedge-fund, insider and congressional trading. Every API-key plan on the site includes the same tools, and portfolio reads use a separate sign-in. On 29 Nov 2026 the site listed a free plan at $0 for 50 calls a month, then $49.99 a month for 1,000 calls, $99.99 for 2,500 and $199.99 for 6,000, or $499, $999 and $1,999 a year. The signed-in connector allows 10 calls a month on Basic, 100 on Premium and 200 on Ultimate. GitHub recorded MIT, 16 stars and 1 fork that day, and no GitHub release was listed.",
+   "description": "TipRanks MCP server gives an assistant live market research from TipRanks, in the MCP servers category: analyst forecasts, company news, operating figures and the Smart Score, plus hedge-fund, insider and congressional trading. Every API-key plan on the site includes the same tools, and portfolio reads use a separate sign-in. On 29 Nov 2026 the site listed a free plan at $0 for 50 calls a month, then $49.99 a month for 1,000 calls, $99.99 for 2,500 and $199.99 for 6,000, or $499, $999 and $1,999 a year. The signed-in connector allows 10 calls a month on Basic, 100 on Premium and 200 on Ultimate. GitHub recorded MIT, 16 stars and 1 fork that day, and no GitHub release was listed.",
    "key_features": [
     "Free plan $0 for 50 calls a month. Paid API-key plans $49.99, $99.99 and $199.99 a month for 1,000, 2,500 and 6,000 calls, or $499, $999 and $1,999 a year. Signed-in connector quotas are 10, 100 and 200 calls a month on Basic, Premium and Ultimate. Checked 29 Nov 2026.",
     "Active",
