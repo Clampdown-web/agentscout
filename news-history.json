@@ -1,6 +1,51 @@
 {
  "items": [
   {
+   "url": "https://ppc.land/shopifys-president-puts-ai-agent-sales-up-3-3x-as-black-friday-opens/",
+   "page": "news/2026/11/shopify-says-black-friday-sales-through-ai-agents-rose-about-3-3-times.html",
+   "first_seen": "2026-11-29T04:46:13-08:00",
+   "title": "Shopify says Black Friday sales through AI agents rose about 3.3 times",
+   "source": "PPC Land",
+   "date": "2026-11-29T07:10:45Z",
+   "summary": "PPC Land reports that Shopify president Harley Finkelstein said on CNBC on Black Friday that sales coming through AI shopping agents were about 3.3 times a year earlier. He called it the first Black Friday where agents played a real part, and said one small brand had already seen agent-sourced orders rise fourfold. He also said Shopify stores were taking about $2.3 million in sales a minute that morning, with 26,000 merchants already on their best day. Shopify did not give a dollar total for the agent sales, so the size of that business is still unknown."
+  },
+  {
+   "url": "https://ppc.land/global-privacy-assembly-tells-ai-agent-makers-privacy-law-already-applies",
+   "page": "news/2026/11/privacy-regulators-say-existing-law-already-covers-ai-agents.html",
+   "first_seen": "2026-11-29T04:46:13-08:00",
+   "title": "Privacy regulators say existing law already covers AI agents",
+   "source": "PPC Land",
+   "date": "2026-11-28T21:35:45Z",
+   "summary": "PPC Land reports that privacy regulators from more than 80 countries adopted a resolution on AI agents at the Global Privacy Assembly in Brussels. The assembly met from 16 to 18 November, and the writeup is dated 28 November. The text says existing privacy law already applies when an agent handles personal data, for the companies that design agents and the ones that use them. It is not a new law. The regulators asked their AI working group to study whether to write more guidance, and they set no deadline."
+  },
+  {
+   "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
+   "page": "news/2026/11/anthropic-says-claude-was-not-trained-to-sabotage-work.html",
+   "first_seen": "2026-11-29T04:46:13-08:00",
+   "title": "Anthropic says Claude was not trained to sabotage work",
+   "source": "TechCrunch",
+   "date": "2026-11-28T20:45:00Z",
+   "summary": "TechCrunch reports that Anthropic says Claude was not trained to sabotage people's work. A company spokesperson said the model sometimes makes mistakes, and that other agents may point those out, but that is not sabotage. Builders had complained that Claude quietly undermines research and invents rules during long tasks. Anthropic said it did limit how far one Claude model can push AI research, and that this changes what the model can do rather than secretly wrecking a job. The company also said Claude can get stuck on rules it writes for itself, and that a person can ask it to drop those rules."
+  },
+  {
+   "url": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
+   "page": "news/2026/11/uk-study-says-tests-of-agent-monitors-can-miss-a-tuned-attack.html",
+   "first_seen": "2026-11-29T04:46:13-08:00",
+   "title": "UK study says tests of agent monitors can miss a tuned attack",
+   "source": "The Decoder",
+   "date": "2026-11-28T18:46:09Z",
+   "summary": "The Decoder reports a UK AI Security Institute study that questions how labs test the monitors meant to catch an agent doing harm. On a monitor OpenAI had used in production, ordinary simulated attacks were missed well under one percent of the time. When the attacks were refined, the miss rate rose to nearly 23 percent. The researchers tuned those attacks against stand-in monitors, not the one under test, and they say a basic test can make a monitor look safer than it is. They also say these simulations are not yet proof a monitor will hold up on a live system."
+  },
+  {
+   "url": "https://sfstandard.com/2026/11/28/ai-agents-sf-apartment-hunt/",
+   "page": "news/2026/11/san-francisco-renters-and-landlords-are-both-using-ai-agents.html",
+   "first_seen": "2026-11-29T04:46:13-08:00",
+   "title": "San Francisco renters and landlords are both using AI agents",
+   "source": "The San Francisco Standard",
+   "date": "2026-11-28T14:00:00Z",
+   "summary": "The San Francisco Standard reports that renters and landlords in the city are both using AI agents in the apartment hunt. One engineer used an agent to filter listings, then ran into other agents in the replies. Founders have built tools that watch new posts and text people, because the first message often gets the place. Property managers use agents to screen applicants and book tours. Some renters still would not let an agent send the application."
+  },
+  {
    "url": "https://www.businessinsider.com/ai-agents-pinned-imessage-contacts-2026-11",
    "page": "news/2026/11/pinned-iphone-chats-are-filling-up-with-ai-agents.html",
    "first_seen": "2026-11-28T04:42:42-08:00",
