@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-29 04:40",
+ "checked": "2026-11-30 10:31",
  "tz": "America/Los_Angeles",
  "includes_catalog_only": true,
  "results": {
@@ -230,7 +230,7 @@
    "url": 200
   },
   "aftership-mcp": {
-   "url": 403
+   "url": 200
   },
   "agency-ai-meta-google-ads-automation": {
    "url": 200,
@@ -2756,7 +2756,7 @@
    "url": 200
   },
   "creator-river": {
-   "url": 200
+   "url": 429
   },
   "creatordb": {
    "url": 200,
@@ -3355,7 +3355,7 @@
    "url": 200
   },
   "dynamic-document-api": {
-   "url": 200
+   "url": 403
   },
   "dynamoi-music-marketing-for-ai-agents": {
    "url": 200
@@ -4374,7 +4374,7 @@
    "url": 200
   },
   "genoplot": {
-   "url": 200
+   "url": 403
   },
   "genosys-uae": {
    "url": 200
@@ -4575,7 +4575,7 @@
    "github": 200
   },
   "goodwatch": {
-   "url": 503,
+   "url": 200,
    "github": 200
   },
   "google-ads": {
@@ -6586,7 +6586,7 @@
    "github": 200
   },
   "manylives-paid-tools": {
-   "url": 0,
+   "url": 403,
    "github": 200
   },
   "mapbox-mcp": {
@@ -7522,7 +7522,7 @@
    "github": 200
   },
   "neuronto-ard-registry-agentic-resource": {
-   "url": 200,
+   "url": 0,
    "github": 200
   },
   "neverapply": {
@@ -7564,7 +7564,7 @@
    "url": 200
   },
   "nextool-mcp-for-glpi": {
-   "url": 200,
+   "url": 301,
    "github": 200
   },
   "nexus": {
@@ -8654,7 +8654,7 @@
    "github": 200
   },
   "plendio-price-comparison": {
-   "url": 200
+   "url": 403
   },
   "plixlab": {
    "url": 200
@@ -9334,7 +9334,7 @@
    "url": 200
   },
   "recl": {
-   "url": 200
+   "url": 521
   },
   "recomma": {
    "url": 200,
@@ -9501,7 +9501,7 @@
    "url": 200
   },
   "repolode": {
-   "url": 0
+   "url": 403
   },
   "repondea-page-monitor": {
    "url": 522
@@ -9834,7 +9834,7 @@
    "github": 200
   },
   "se-ranking-mcp": {
-   "url": 200
+   "url": 0
   },
   "seal": {
    "url": 200
@@ -10170,7 +10170,7 @@
    "url": 200
   },
   "statsnet-mcp": {
-   "url": 403
+   "url": 200
   },
   "storeinspect-mcp": {
    "url": 200
@@ -10587,7 +10587,7 @@
    "github": 200
   },
   "uteke": {
-   "url": 0,
+   "url": 200,
    "github": 200
   },
   "vaaya": {
@@ -10652,7 +10652,7 @@
    "github": 200
   },
   "vivaldo-product-discovery": {
-   "url": 200
+   "url": 403
   },
   "vixel-film": {
    "url": 200,
@@ -10765,7 +10765,7 @@
    "github": 200
   },
   "wordradar": {
-   "url": 200
+   "url": 406
   },
   "workopia-mcp": {
    "url": 200
@@ -10880,6 +10880,24 @@
   "zotero-mcp": {
    "url": 200,
    "github": 200
+  },
+  "cadprops-connector": {
+   "url": 200
+  },
+  "roamsonar-mcp": {
+   "url": 200
+  },
+  "qonvert-connect-mcp": {
+   "url": 200
+  },
+  "store-mcp": {
+   "url": 200
+  },
+  "flowfeed-mcp": {
+   "url": 200
+  },
+  "c1k-me": {
+   "url": 200
   }
  }
 }

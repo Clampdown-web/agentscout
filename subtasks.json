@@ -2455,7 +2455,6 @@
 "local-models"
 ],
 "librechat": [
-"agent-auth",
 "local-models",
 "rules-config"
 ],
@@ -3369,6 +3368,7 @@
 ],
 "next-js-devtools-mcp": [
 "browser-automation",
+"mcp-servers",
 "workflow-automation"
 ],
 "sentry-mcp": [
@@ -3695,6 +3695,7 @@
 "uptimerobot-mcp": [
 "browser-automation",
 "observability",
+"mcp-servers",
 "rules-config"
 ],
 "scite-mcp": [
@@ -3777,6 +3778,7 @@
 "planning-tasks",
 "voice-phone",
 "research-agents",
+"mcp-servers",
 "stem-separation"
 ],
 "gocardless-mcp": [
@@ -4590,6 +4592,7 @@
 "images-design"
 ],
 "kling-ai": [
+"browser-automation",
 "agent-auth",
 "terminal-agents",
 "ide-agents",
@@ -7705,6 +7708,7 @@
 "toonflow-app": [
 "local-models",
 "storyboards-previs",
+"video-editing",
 "video",
 "images-design"
 ],
@@ -18663,8 +18667,8 @@
 "rules-config"
 ],
 "backtesting-arena": [
-"agent-frameworks",
-"vfx-compositing"
+"computer-use",
+"mcp-servers"
 ],
 "brave-search": [
 "search-apis",
@@ -19742,7 +19746,6 @@
 ],
 "finance-skills": [
 "trading-agents",
-"vector-rag",
 "research-agents",
 "mcp-servers",
 "rules-config"
@@ -20130,8 +20133,7 @@
 "shipswift": [
 "mcp-servers",
 "agent-frameworks",
-"mobile",
-"rules-config"
+"mobile"
 ],
 "synthadoc": [
 "vector-rag",
@@ -20148,7 +20150,6 @@
 "stem-separation"
 ],
 "priorivo": [
-"vector-rag",
 "marketing-agents",
 "computer-use",
 "mcp-servers",
@@ -21742,6 +21743,7 @@
 "simlock": [
 "voice-phone",
 "mcp-gateways",
+"terminal-agents",
 "mobile"
 ],
 "opengame": [
@@ -21978,5 +21980,104 @@
 ],
 "graypass": [
 "agent-auth"
+],
+"positrom": [
+"planning-tasks",
+"personal-assistants"
+],
+"roseram": [
+"planning-tasks",
+"no-code-apps"
+],
+"roamsonar-mcp": [
+"planning-tasks"
+],
+"comicstory-ai": [
+"token-costs",
+"storyboards-previs",
+"video-editing"
+],
+"cadprops-connector-for-claude": [],
+"phoenix-ai-harness": [
+"agent-memory",
+"research-agents",
+"agent-frameworks",
+"local-models"
+],
+"notagen": [
+"voice-phone",
+"browser-automation",
+"computer-use",
+"ide-agents",
+"video-editing"
+],
+"store-mcp": [
+"planning-tasks"
+],
+"hd-image-enhancer": [
+"browser-automation",
+"color-upscaling",
+"images-design"
+],
+"bringyour-ai": [
+"guardrails",
+"local-models",
+"terminal-agents",
+"stem-separation"
+],
+"relimit-monitor": [
+"token-costs",
+"observability"
+],
+"seed-music": [
+"browser-automation",
+"ide-agents",
+"video-editing"
+],
+"agents-kart-resume-screener": [
+"research-agents",
+"mcp-gateways"
+],
+"flowfeed-mcp": [],
+"c1k-me": [
+"planning-tasks",
+"vector-rag"
+],
+"anyscript": [
+"marketing-agents",
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"photo-to-sticker": [
+"browser-automation",
+"ide-agents",
+"video-editing"
+],
+"queststudio": [
+"planning-tasks",
+"voice-phone",
+"video",
+"images-design"
+],
+"qonvert-connect-mcp": [
+"marketing-agents",
+"guardrails",
+"agent-auth",
+"stem-separation"
+],
+"influence": [
+"voice-phone",
+"marketing-agents"
+],
+"summarize-text-from-image": [
+"browser-automation",
+"images-design"
+],
+"nanobanana0": [
+"planning-tasks",
+"video-editing",
+"video",
+"images-design"
 ]
 }

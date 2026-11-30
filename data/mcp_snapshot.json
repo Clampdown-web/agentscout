@@ -2829,6 +2829,11 @@
   "name": "C\u00f4te Priv\u00e9e: private driver in Burgundy",
   "pricing": "See site"
  },
+ "c1k-me": {
+  "link": "OK",
+  "name": "c1k.me",
+  "pricing": "Paid"
+ },
  "c4c-mortgage-industry-regulations": {
   "link": "OK",
   "name": "C4C: Mortgage Industry Regulations",
@@ -2848,6 +2853,11 @@
   "link": "OK",
   "name": "Cadencz",
   "pricing": "See site"
+ },
+ "cadprops-connector-for-claude": {
+  "link": "not checked",
+  "name": "CADProps Connector for Claude",
+  "pricing": "Freemium"
  },
  "caisey": {
   "link": "OK",
@@ -6039,6 +6049,11 @@
   "name": "Flowershow",
   "pricing": "See site"
  },
+ "flowfeed-mcp": {
+  "link": "OK",
+  "name": "FlowFeed MCP",
+  "pricing": "Paid"
+ },
  "flowie": {
   "link": "OK",
   "name": "Flowie",
@@ -6890,7 +6905,7 @@
   "pricing": "See site"
  },
  "goodwatch": {
-  "link": "Error",
+  "link": "OK",
   "name": "GoodWatch",
   "pricing": "See site"
  },
@@ -9940,7 +9955,7 @@
   "pricing": "See site"
  },
  "manylives-paid-tools": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "ManyLives paid tools",
   "pricing": "Open source"
  },
@@ -11290,7 +11305,7 @@
   "pricing": "See site"
  },
  "neuronto-ard-registry-agentic-resource": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Neuronto ARD Registry: Agentic Resource",
   "pricing": "Open source"
  },
@@ -13639,6 +13654,11 @@
   "name": "QodFlow",
   "pricing": "Open source"
  },
+ "qonvert-connect-mcp": {
+  "link": "OK",
+  "name": "Qonvert Connect MCP",
+  "pricing": "Freemium"
+ },
  "qovia": {
   "link": "OK",
   "name": "Qovia",
@@ -14010,7 +14030,7 @@
   "pricing": "See site"
  },
  "recl": {
-  "link": "OK",
+  "link": "Error",
   "name": "Recl",
   "pricing": "See site"
  },
@@ -14255,7 +14275,7 @@
   "pricing": "See site"
  },
  "repolode": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Repolode",
   "pricing": "See site"
  },
@@ -14504,6 +14524,11 @@
   "name": "Roamer MCP",
   "pricing": "See site"
  },
+ "roamsonar-mcp": {
+  "link": "OK",
+  "name": "RoamSonar MCP",
+  "pricing": "Free"
+ },
  "roasaurus": {
   "link": "OK",
   "name": "ROASaurus",
@@ -14750,7 +14775,7 @@
   "pricing": "Open source"
  },
  "se-ranking-mcp": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "SE Ranking MCP",
   "pricing": "Paid"
  },
@@ -15207,6 +15232,11 @@
  "statsnet-mcp": {
   "link": "OK",
   "name": "Statsnet MCP",
+  "pricing": "Freemium"
+ },
+ "store-mcp": {
+  "link": "OK",
+  "name": "Store MCP",
   "pricing": "Freemium"
  },
  "storeinspect-mcp": {
@@ -15770,7 +15800,7 @@
   "pricing": "Open source"
  },
  "uteke": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Uteke",
   "pricing": "Open source"
  },
@@ -16010,7 +16040,7 @@
   "pricing": "Open source"
  },
  "wordradar": {
-  "link": "OK",
+  "link": "Error",
   "name": "WordRadar",
   "pricing": "Paid"
  },
