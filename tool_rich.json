@@ -2761,8 +2761,9 @@
     "kind": "lite",
     "src_kind": "site",
     "long": [
-      "Cursor is an AI code editor built around coding agents. You can hand off tasks to its agents, and our listing notes an agent mode and background agents.",
-      "Its pricing page now sells Cursor together with X and Grok subscriptions: the $8 Plus plan uses only Grok models, while Premium and higher add cloud agents and automations, code hosting with AI code reviews, and third-party models at API list price."
+      "Grok Build (formerly Cursor) is an AI code editor built around coding agents. You can hand off tasks to its agents, and our listing notes an agent mode and background agents.",
+      "On Nov 30, 2026, the company renamed Cursor to Grok Build and said it rewrote the app from scratch, claiming it is 3 to 10 times faster and uses less memory.",
+      "Its pricing page now sells Grok Build together with X and Grok subscriptions: the $8 Plus plan uses only Grok models, while Premium and higher add cloud agents and automations, code hosting with AI code reviews, and third-party models at API list price."
     ],
     "who": "Developers who want an AI-first code editor with built-in agents rather than a terminal tool.",
     "features": [
@@ -2818,7 +2819,7 @@
           ""
         ]
       ],
-      "note": "Cursor's plans are now combined with X/Grok subscriptions. Third-party model usage in Cursor is billed separately by usage.",
+      "note": "Grok Build's plans are now combined with X/Grok subscriptions. Third-party model usage in Grok Build is billed separately by usage.",
       "src": "https://cursor.com/pricing",
       "checked": "2026-10-18"
     }

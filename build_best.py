@@ -10,7 +10,7 @@ def live(x): return "iscontinued" not in x["maturity"]
 PAGES=[
 ("ai-coding-agents","Best AI Coding Agents",lambda x:x["category"]=="coding","stars",20,
  "AI coding agents, AI editors and CLI coding tools that write, edit and review code for you.",
- '<a href="cursor-alternatives.html">Cursor alternatives</a> · <a href="../tasks/writing-code.html">AI agents for writing code</a> · <a href="../tasks/terminal-coding.html">Coding in the terminal</a>'),
+ '<a href="cursor-alternatives.html">Grok Build (formerly Cursor) alternatives</a> · <a href="../tasks/writing-code.html">AI agents for writing code</a> · <a href="../tasks/terminal-coding.html">Coding in the terminal</a>'),
 ("ai-agent-frameworks","Best AI Agent Frameworks",lambda x:x["category"]=="frameworks","stars",20,
  "Frameworks, SDKs and harnesses developers use to build their own AI agents.",
  '<a href="../tasks/building-ai-agents.html">AI agents for building AI agents</a> · <a href="../tasks/multi-agent-systems.html">Multi-agent systems</a>'),
@@ -19,7 +19,7 @@ PAGES=[
  '<a href="../tasks/browsing-the-web.html">AI agents for browsing the web</a> · <a href="../tasks/computer-use.html">Controlling a computer</a>'),
 ("open-source-mcp-servers","Best Open-Source MCP Servers",lambda x:x["category"]=="MCP servers" and x["pricing"] in OS,"stars",25,
  "Open-source MCP servers and MCP infrastructure you can run yourself and connect to Claude Code, Cursor, Codex and other MCP clients.",
- '<a href="../categories/mcp-servers.html">All MCP servers</a> · <a href="../categories/agent-infra.html">Agent infra</a> · <a href="mcp-servers-for-claude-code.html">for Claude Code</a> · <a href="mcp-servers-for-cursor.html">for Cursor</a> · <a href="mcp-servers-for-codex.html">for Codex</a>'),
+ '<a href="../categories/mcp-servers.html">All MCP servers</a> · <a href="../categories/agent-infra.html">Agent infra</a> · <a href="mcp-servers-for-claude-code.html">for Claude Code</a> · <a href="mcp-servers-for-cursor.html">for Grok Build</a> · <a href="mcp-servers-for-codex.html">for Codex</a>'),
 ("most-starred-open-source-ai-agents","Most-Starred Open-Source AI Agent Projects",lambda x:x["pricing"] in OS|{"Open weights","Open standard"},"stars",25,
  "The open-source AI agent projects in our directory with the most GitHub stars, across every category.",
  '<a href="../tasks/open-source-agents.html">Open-source agents by task</a> · <a href="self-hosted-ai-agents.html">Self-hosted AI agents</a>'),
@@ -63,7 +63,7 @@ PAGES=[
  '<a href="../categories/customer-support.html">Customer support category</a> · <a href="../for/customer-support-teams.html">AI agents for customer support teams</a> · <a href="ai-business-agents.html">AI agents for business teams</a>'),  # restored as a real best-of page Oct 29 2026 (owner-approved)
 # best/local-ai-models-and-runtimes removed Oct 18 2026: same tools as categories/models-local-runtimes (redirect in redirects.json)
 ]
-OLD=[("mcp-servers-for-claude-code","Best MCP servers for Claude Code"),("mcp-servers-for-cursor","Best MCP servers for Cursor"),("mcp-servers-for-codex","Best MCP servers for Codex"),("cursor-alternatives","Cursor alternatives")]
+OLD=[("mcp-servers-for-claude-code","Best MCP servers for Claude Code"),("mcp-servers-for-cursor","Best MCP servers for Grok Build (formerly Cursor)"),("mcp-servers-for-codex","Best MCP servers for Codex"),("cursor-alternatives","Grok Build (formerly Cursor) alternatives")]
 def rank(items,how):
     st=lambda x:-(x.get("github_stars") or 0)
     has=lambda x:x.get("github_stars") is None
@@ -142,8 +142,8 @@ def pages(t):
     # link from where best/ pages are already listed (additive)
     # The homepage guide list stays short. Every ranked list is linked from best/index.html.
     link_in("best/mcp-servers.html",'Guides by client: ','<a href="./">All best lists</a> · <a href="open-source-mcp-servers.html">Best open-source MCP servers</a> · ','href="open-source-mcp-servers.html"')
-    link_in("best/cursor-alternatives.html",'<a href="../compare/cursor-vs-windsurf.html">Cursor vs Windsurf</a>','. More: <a href="ai-coding-agents.html">Best AI coding agents (ranked)</a> · <a href="./">All best lists</a>','href="ai-coding-agents.html"')
-    link_in("llms.txt",f'- [Cursor alternatives 2026]({B}best/cursor-alternatives.html)',"\n"+f"- [All best-of lists]({B}best/)\n"+"\n".join(f"- [{h} 2026]({u})" for u,h,_,_ in made),f"]({B}best/)")
+    link_in("best/cursor-alternatives.html",'<a href="../compare/cursor-vs-windsurf.html">Grok Build (formerly Cursor) vs Windsurf</a>','. More: <a href="ai-coding-agents.html">Best AI coding agents (ranked)</a> · <a href="./">All best lists</a>','href="ai-coding-agents.html"')
+    link_in("llms.txt",f'- [Grok Build (formerly Cursor) alternatives 2026]({B}best/cursor-alternatives.html)',"\n"+f"- [All best-of lists]({B}best/)\n"+"\n".join(f"- [{h} 2026]({u})" for u,h,_,_ in made),f"]({B}best/)")
     urls.append(mcp_2026_page(t))
     import build_mcp_directories
     directory_url = build_mcp_directories.page()
@@ -293,7 +293,7 @@ def _link_mcp_2026(n):
     if os.path.exists("best/index.html"):
         s=open("best/index.html").read()
         if href not in s:
-            anchor='<a class="card" href="cursor-alternatives.html"><div class="ct"><h3>Cursor alternatives</h3></div><p>Curated list</p></a>'
+            anchor='<a class="card" href="cursor-alternatives.html"><div class="ct"><h3>Grok Build (formerly Cursor) alternatives</h3></div><p>Curated list</p></a>'
             if anchor in s:
                 s=s.replace(anchor, anchor+card, 1)
                 open("best/index.html","w").write(s)

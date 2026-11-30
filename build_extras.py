@@ -726,14 +726,14 @@ def seo(t,urls):
         r=_RICH.get(x["slug"]) or {}
         txt=x["description"]+" "+json.dumps([r.get("long"),r.get("features")],ensure_ascii=False)
         return bool(re.search(pat,txt))
-    CLIENTS=[("claude-code","Claude Code",r"\bClaude\b(?! (?:Sonnet|Opus|Haiku|models?\b))"),("cursor","Cursor",r"\bCursor\b"),("codex","Codex",r"\bCodex\b")]
+    CLIENTS=[("claude-code","Claude Code",r"\bClaude\b(?! (?:Sonnet|Opus|Haiku|models?\b))"),("cursor","Grok Build (formerly Cursor)",r"\bCursor\b"),("codex","Codex",r"\bCodex\b")]
     guides=' · '.join(f'<a href="mcp-servers-for-{s}.html">MCP servers for {c}</a>' for s,c,_ in CLIENTS)
     import build_counts as _bccat
     _cat=_bccat.metrics_catalog()
     for s,client,pat in CLIENTS:
         named=[x for x in mcp if _says(x,pat)]
         named=sorted(named,key=lambda x:(x.get("github_stars") is None,-(x.get("github_stars") or 0),x["name"].lower()))
-        cl=[x for x in t if x["name"] in {"Claude Code":["Claude Code"],"Cursor":["Cursor"],"Codex":["OpenAI Codex CLI"]}[client]]
+        cl=[x for x in t if x["slug"]==s or x["name"] in {"Claude Code":["Claude Code"],"Grok Build (formerly Cursor)":["Grok Build (formerly Cursor)","Cursor"],"Codex":["OpenAI Codex CLI"]}.get(client, [client])]
         cll=f' See our <a href="../tools/{cl[0]["slug"]}.html">{e(cl[0]["name"])} listing</a>.' if cl else ""
         copy=mcp_client_copy(client, named, _cat)
         out.append(listing_page(f"best/mcp-servers-for-{s}.html",f"Best MCP servers for {client} (2026) · AgentScout",
@@ -741,9 +741,9 @@ def seo(t,urls):
             f"MCP servers that work with {client}",f"{client} is an MCP client. {copy['count_sentence']} Check each tool's docs for {e(client)} setup.{cll} For every MCP server in the directory, see the <a href=\"../categories/mcp-servers.html\">MCP servers category</a>.",named,f"MCP servers for {client}",'<p style="margin-top:24px">More guides: <a href="../categories/mcp-servers.html">All MCP servers</a> · '+guides+'</p>'))
     out.append(news_page(t)); out.append(free_tools(t)); out.append(newsletter_page())
     alt=[x for x in t if x["category"]=="coding" and x["slug"]!="cursor"]
-    out.append(listing_page("best/cursor-alternatives.html",f"{len(alt)} Best Cursor Alternatives (2026): Free & Open-Source · AgentScout",
-        f"Compare {len(alt)} Cursor alternatives in 2026 ({sum(1 for x in alt if x['pricing'].startswith('Open'))} open source), including Windsurf, Claude Code, Cline and GitHub Copilot. Pricing & stars."[:158],
-        "Cursor alternatives (2026)",f'{len(alt)} other coding agents and AI editors in the AgentScout directory. See also our <a href="../tools/cursor.html">Cursor listing</a> and <a href="../compare/cursor-vs-windsurf.html">Cursor vs Windsurf</a>.',alt,"Cursor alternatives"))
+    out.append(listing_page("best/cursor-alternatives.html",f"{len(alt)} Best Grok Build (formerly Cursor) Alternatives (2026): Free & Open-Source · AgentScout",
+        f"Compare {len(alt)} Grok Build (formerly Cursor) alternatives in 2026 ({sum(1 for x in alt if x['pricing'].startswith('Open'))} open source), including Windsurf, Claude Code, Cline and GitHub Copilot. Pricing & stars."[:158],
+        "Grok Build (formerly Cursor) alternatives (2026)",f'{len(alt)} other coding agents and AI editors in the AgentScout directory. See also our <a href="../tools/cursor.html">Grok Build (formerly Cursor) listing</a> and <a href="../compare/cursor-vs-windsurf.html">Grok Build (formerly Cursor) vs Windsurf</a>.',alt,"Grok Build (formerly Cursor) alternatives"))
     # 404
     s=shell("/","Page not found · AgentScout","This page doesn't exist on AgentScout.",B,f'<section class="calm"><h1>Page not found</h1><p class="lede">That page doesn\'t exist. Try the <a href="/#directory">directory</a> or <a href="/categories/">categories</a>.</p></section>',{"@context":"https://schema.org","@type":"WebPage","name":"Not found"})
     open("404.html","w").write(s.replace('<link rel="canonical" href="'+B+'">','<meta name="robots" content="noindex">'))
@@ -801,7 +801,7 @@ def seo(t,urls):
                 _name = _name.replace("Agent Agent", "Agent")
             L.append(f"- [{_name}]({B}bot-store/{_slug}/)")
         L.append("")
-    L+=["","## Guides","",f"- [MCP servers]({B}categories/mcp-servers.html)",f"- [Agent Skills with install commands]({B}skills/)",f"- [Agent infra]({B}categories/agent-infra.html)",f"- [Best MCP servers 2026]({B}best/best-mcp-servers-2026.html)",f"- [Best MCP servers for Claude Code]({B}best/mcp-servers-for-claude-code.html)",f"- [Best MCP servers for Cursor]({B}best/mcp-servers-for-cursor.html)",f"- [Best MCP servers for Codex]({B}best/mcp-servers-for-codex.html)",f"- [Cursor alternatives 2026]({B}best/cursor-alternatives.html)",f"- [Best open-source browser automation agents]({B}best/open-source-browser-automation-agents.html)",f"- [Best local & offline AI agents]({B}best/local-offline-ai-agents.html)",""]
+    L+=["","## Guides","",f"- [MCP servers]({B}categories/mcp-servers.html)",f"- [Agent Skills with install commands]({B}skills/)",f"- [Agent infra]({B}categories/agent-infra.html)",f"- [Best MCP servers 2026]({B}best/best-mcp-servers-2026.html)",f"- [Best MCP servers for Claude Code]({B}best/mcp-servers-for-claude-code.html)",f"- [Best MCP servers for Grok Build (formerly Cursor)]({B}best/mcp-servers-for-cursor.html)",f"- [Best MCP servers for Codex]({B}best/mcp-servers-for-codex.html)",f"- [Grok Build (formerly Cursor) alternatives 2026]({B}best/cursor-alternatives.html)",f"- [Best open-source browser automation agents]({B}best/open-source-browser-automation-agents.html)",f"- [Best local & offline AI agents]({B}best/local-offline-ai-agents.html)",""]
     # every tool added in the last 2 days (today PT + yesterday), no fixed cap (owner bug fix Oct 20 2026); falls back to the 12 newest if none
     import datetime as _d,zoneinfo as _z
     _today=_d.datetime.now(_z.ZoneInfo("America/Los_Angeles")).date(); _cut=(_today-_d.timedelta(days=1)).isoformat()
