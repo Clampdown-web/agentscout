@@ -1,12 +1,12 @@
 {
- "date": "2026-11-28",
- "slug": "good-nature-vibe-catalog",
- "name": "Good Nature Vibe Catalog",
- "why": "A standout MCP servers tool for builders: public read-only catalog and knowledge of the Good Nature Vibe shop.",
- "category": "MCP servers",
- "description": "Public read-only catalog and knowledge of the Good Nature Vibe shop. No login.",
- "logo": "https://agentscouthq.com/assets/logos/good-nature-vibe-catalog.png",
- "page": "https://agentscouthq.com/tools/good-nature-vibe-catalog.html",
+ "date": "2026-11-30",
+ "slug": "mobile-use",
+ "name": "mobile-use",
+ "why": "A standout browser/computer use tool for builders: open-source AI agent that controls real Android and iOS apps from natural-language commands.",
+ "category": "browser/computer use",
+ "description": "Open-source AI agent that controls real Android and iOS apps from natural-language commands.",
+ "logo": "https://agentscouthq.com/assets/logos/mobile-use.png",
+ "page": "https://agentscouthq.com/tools/mobile-use.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -167,6 +167,10 @@
   {
    "date": "2026-11-28",
    "slug": "good-nature-vibe-catalog"
+  },
+  {
+   "date": "2026-11-30",
+   "slug": "mobile-use"
   }
  ]
 }

@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-11-29T04:53:02-08:00",
- "updated": "2026-11-29T04:53:02-08:00",
- "last_checked": "2026-11-29",
- "count": 6138,
- "total_tools": 6138,
+ "generated": "2026-11-30T11:02:25-08:00",
+ "updated": "2026-11-30T11:02:25-08:00",
+ "last_checked": "2026-11-30",
+ "count": 6160,
+ "total_tools": 6160,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -64572,7 +64572,7 @@
    "rating": {
     "average": 5,
     "count": 1,
-    "approved_reviews": 0,
+    "approved_reviews": 1,
     "reviews_api": "https://api.agentscouthq.com/reviews?tool=don-t-be-michael"
    }
   },
@@ -80718,8 +80718,7 @@
     "Open source + cloud",
     "Mature",
     "19,961 GitHub stars",
-    "Build an agent",
-    "Connect tools via mcp"
+    "Build an agent"
    ],
    "pricing": "Open source + cloud",
    "price_tag": "freemium",
@@ -80744,8 +80743,7 @@
    "open_source": true,
    "license": "",
    "tags": [
-    "build an agent",
-    "connect tools via MCP"
+    "build an agent"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/toonflow-app.png",
@@ -90550,7 +90548,13 @@
    "logo": "https://agentscouthq.com/assets/logos/footalytics.png",
    "page": "https://agentscouthq.com/tools/footalytics.html",
    "maker_submitted": true,
-   "submitted": "2026-11-04"
+   "submitted": "2026-11-04",
+   "rating": {
+    "average": 5,
+    "count": 1,
+    "approved_reviews": 1,
+    "reviews_api": "https://api.agentscouthq.com/reviews?tool=footalytics"
+   }
   },
   {
    "name": "TableThis",
@@ -102473,7 +102477,8 @@
    "added": "2026-11-09",
    "source": "GitHub",
    "goals": [
-    "coding"
+    "coding",
+    "writing"
    ],
    "skill": "developer",
    "weekly_pick": false,
@@ -253834,7 +253839,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -253878,7 +253883,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -253924,7 +253929,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -253968,7 +253973,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254010,7 +254015,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254053,7 +254058,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254094,7 +254099,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254134,7 +254139,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254174,7 +254179,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254213,7 +254218,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254253,7 +254258,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -259919,6 +259924,924 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/graypass.png",
    "page": "https://agentscouthq.com/tools/graypass.html"
+  },
+  {
+   "name": "Positrom",
+   "slug": "positrom",
+   "url": "https://positrom.com/",
+   "website": "https://positrom.com/",
+   "github": "",
+   "category": "personal agents",
+   "description": "Positrom is a Spanish-language personal assistant that gives you bots and your own Linux computer in the cloud. You ask for a task in writing, and the bots carry it out. The site on 30 Nov 2026 offered three monthly plans, each with a token allowance, and said you can cancel without a fixed term. It is aimed at people who want that help in Spanish.",
+   "key_features": [
+    "Three monthly plans were listed on 30 Nov 2026: Inicio at 8 euros a month with 10 million tokens, Pro at 22 euros a month with 29 million tokens, and Max at 39 euros a month with 52 million tokens. Every plan includes its own Linux computer in the cloud. The site said there is no fixed term. Checked 30 Nov 2026.",
+    "Active"
+   ],
+   "pricing": "Three monthly plans were listed on 30 Nov 2026: Inicio at 8 euros a month with 10 million tokens, Pro at 22 euros a month with 29 million tokens, and Max at 39 euros a month with 52 million tokens. Every plan includes its own Linux computer in the cloud. The site said there is no fixed term. Checked 30 Nov 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "crypto",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "personal agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/positrom.png",
+   "page": "https://agentscouthq.com/tools/positrom.html"
+  },
+  {
+   "name": "Roseram",
+   "slug": "roseram",
+   "url": "https://roseram.com/",
+   "website": "https://roseram.com/",
+   "github": "",
+   "category": "coding",
+   "description": "Roseram is a coding workspace and app builder where you write, review and preview websites and apps in one place. The site also offers free hosting with a plan, and it compares monthly cost against other coding and app-builder subscriptions. Model use is billed as credits. It is aimed at people who want that preview and publish flow without switching tools.",
+   "key_features": [
+    "Plans were advertised from 5 dollars a month, with model use consumed as credits. Website and app preview, publishing and hosting tools, custom domain setup, and list-building tools were described as included with a plan. Checked 30 Nov 2026.",
+    "Active",
+    "Write code",
+    "Research the web",
+    "Automate workflows"
+   ],
+   "pricing": "Plans were advertised from 5 dollars a month, with model use consumed as credits. Website and app preview, publishing and hosting tools, custom domain setup, and list-building tools were described as included with a plan. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "coding",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "research the web",
+    "automate workflows"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/roseram.png",
+   "page": "https://agentscouthq.com/tools/roseram.html"
+  },
+  {
+   "name": "RoamSonar MCP",
+   "slug": "roamsonar-mcp",
+   "url": "https://roamsonar.com/developers",
+   "website": "https://roamsonar.com/developers",
+   "github": "",
+   "category": "MCP servers",
+   "description": "RoamSonar MCP lets an assistant compare travel eSIM plans. You connect Claude or ChatGPT, or use Grok through xAI, then ask for options with data allowance, validity and price. The public connector is free for light use, with a capacity limit. This listing is only the assistant connector, not the main RoamSonar or eSIMAdvice shopping sites.",
+   "key_features": [
+    "The developers page said light use of the public connector is free and capacity-limited. Your own assistant may still need its own subscription. No dollar price was listed for the connector itself. Checked 30 Nov 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The developers page said light use of the public connector is free and capacity-limited. Your own assistant may still need its own subscription. No dollar price was listed for the connector itself. Checked 30 Nov 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/roamsonar-mcp.png",
+   "page": "https://agentscouthq.com/tools/roamsonar-mcp.html"
+  },
+  {
+   "name": "ComicStory AI",
+   "slug": "comicstory-ai",
+   "url": "https://comicstoryai.com/",
+   "website": "https://comicstoryai.com/",
+   "github": "",
+   "category": "image generation",
+   "description": "ComicStory AI turns a story, script or book passage into printable comic pages. You start with a free, editable text storyboard, then spend credits only when you are ready to draw the art. The site offers several art styles and A4 print-sized pages, and it said you can see the credit cost before any art is made.",
+   "key_features": [
+    "A text storyboard of up to 500 characters is free. Art is priced separately in credits, and the site said you can see the credit cost before you draw. It was free to try, with no card needed. Checked 30 Nov 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "A text storyboard of up to 500 characters is free. Art is priced separately in credits, and the site said you can see the credit cost before you draw. It was free to try, with no card needed. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/comicstory-ai.png",
+   "page": "https://agentscouthq.com/tools/comicstory-ai.html"
+  },
+  {
+   "name": "CADProps Connector for Claude",
+   "slug": "cadprops-connector-for-claude",
+   "url": "https://www.cadprops.com/connector/",
+   "website": "https://www.cadprops.com/connector/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "CADProps Connector for Claude lets you add CADProps to Claude, upload a CAD file through a one-time link, and check geometry on supported models. After the preview you can continue in the CADProps workspace. Guest uploads are limited to one file per link. The product is a CAD inspection helper, not a general drawing tool.",
+   "key_features": [
+    "The connector page described a guest upload of one file per link, up to 95 MiB, and said guest files and results expire automatically. No dollar price was listed on that page. Checked 30 Nov 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The connector page described a guest upload of one file per link, up to 95 MiB, and said guest files and results expire automatically. No dollar price was listed on that page. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "support"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/cadprops-connector-for-claude.png",
+   "page": "https://agentscouthq.com/tools/cadprops-connector-for-claude.html"
+  },
+  {
+   "name": "PHOENIX AI Harness",
+   "slug": "phoenix-ai-harness",
+   "url": "https://arisnachy.github.io/phoenix-harnes/",
+   "website": "https://arisnachy.github.io/phoenix-harnes/",
+   "github": "",
+   "category": "frameworks",
+   "description": "PHOENIX AI Harness is an open-source AI workspace made in the Dominican Republic. It brings local models and cloud providers together with agents, memory, tools and small apps, so you can research, write, program and turn ideas into work on your own machine. A named assistant called Kira is part of that workspace. The project page is in Spanish, with an English switch.",
+   "key_features": [
+    "The site described PHOENIX AI Harness as open source and said you can download it. No dollar price was listed on the homepage. Checked 30 Nov 2026.",
+    "Active",
+    "Write code",
+    "Build an agent",
+    "Research the web"
+   ],
+   "pricing": "The site described PHOENIX AI Harness as open source and said you can download it. No dollar price was listed on the homepage. Checked 30 Nov 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "write code",
+    "build an agent",
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/phoenix-ai-harness.png",
+   "page": "https://agentscouthq.com/tools/phoenix-ai-harness.html"
+  },
+  {
+   "name": "NotaGen",
+   "slug": "notagen",
+   "url": "https://notagen.ai/",
+   "website": "https://notagen.ai/",
+   "github": "",
+   "category": "music production",
+   "description": "NotaGen is a browser-based sheet music maker that can write an original classical score from a short idea, or turn a recording into editable notation. You can re-voice, transpose or arrange the result in the editor, then download it. The first run usually takes a couple of minutes. It is aimed at people who want that flow without installing desktop software first.",
+   "key_features": [
+    "The homepage presented a free online sheet music maker in the browser, with no install. Credit packs and paid plans were also listed on the site, including monthly options, for downloads and extra use. Checked 30 Nov 2026.",
+    "Active",
+    "Edit video",
+    "Make music"
+   ],
+   "pricing": "The homepage presented a free online sheet music maker in the browser, with no install. Credit packs and paid plans were also listed on the site, including monthly options, for downloads and extra use. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "make music"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/notagen.png",
+   "page": "https://agentscouthq.com/tools/notagen.html"
+  },
+  {
+   "name": "Store MCP",
+   "slug": "store-mcp",
+   "url": "https://store-mcp.com/",
+   "website": "https://store-mcp.com/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Store MCP connects Shopify, eBay, Square and WooCommerce shops to ChatGPT, Claude and similar assistants, so you can ask about orders, listings and stock across the stores you run. Viewing is free on up to 20 stores. Paid plans let the assistant make the changes you allow, and every action is recorded for you to review. You keep your existing store accounts.",
+   "key_features": [
+    "Viewing is free on up to 20 stores, with no card required to connect. Paid plans that let the assistant make approved changes were listed at 12, 29 and 79 dollars a month, or 120, 290 and 790 dollars a year. Checked 30 Nov 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "Viewing is free on up to 20 stores, with no card required to connect. Paid plans that let the assistant make approved changes were listed at 12, 29 and 79 dollars a month, or 120, 290 and 790 dollars a year. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/store-mcp.png",
+   "page": "https://agentscouthq.com/tools/store-mcp.html"
+  },
+  {
+   "name": "HD Image Enhancer",
+   "slug": "hd-image-enhancer",
+   "url": "https://hdimageenhancer.com/",
+   "website": "https://hdimageenhancer.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "HD Image Enhancer sharpens blurry, pixelated or low-resolution photos in one pass, and it can raise resolution toward 4K. It runs in the browser on photos, screenshots and scans, with a free daily quota and no account required for that quota. A paid VIP option is there if you want to enhance a batch at once.",
+   "key_features": [
+    "A free daily quota is available with no signup. Each enhance used 4 credits, with a 25 MB file limit. A VIP option allowed up to 20 images in one batch. Checked 30 Nov 2026.",
+    "Active",
+    "Edit photos"
+   ],
+   "pricing": "A free daily quota is available with no signup. Each enhance used 4 credits, with a 25 MB file limit. A VIP option allowed up to 20 images in one batch. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/hd-image-enhancer.png",
+   "page": "https://agentscouthq.com/tools/hd-image-enhancer.html"
+  },
+  {
+   "name": "BringYour.ai",
+   "slug": "bringyour-ai",
+   "url": "https://bringyour.ai/claude-code-to-codex",
+   "website": "https://bringyour.ai/claude-code-to-codex",
+   "github": "",
+   "category": "coding",
+   "description": "BringYour.ai helps you move a Claude Code setup into Codex. The page walks through Codex's own importer first, then asks you to review instructions, connections, hooks and permissions before you rely on the result. The paid command-line tool is for a separate local migration, with merge controls and rollback snapshots if you need more than the built-in importer.",
+   "key_features": [
+    "The page described a paid Bring Your AI command-line tool with merge controls, rollback snapshots and target-side notes. It also pointed to Codex's own built-in importer as a starting point. No dollar price was listed on that page. Checked 30 Nov 2026.",
+    "Active",
+    "Write code"
+   ],
+   "pricing": "The page described a paid Bring Your AI command-line tool with merge controls, rollback snapshots and target-side notes. It also pointed to Codex's own built-in importer as a starting point. No dollar price was listed on that page. Checked 30 Nov 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/bringyour-ai.png",
+   "page": "https://agentscouthq.com/tools/bringyour-ai.html"
+  },
+  {
+   "name": "ReLimit Monitor",
+   "slug": "relimit-monitor",
+   "url": "https://relimit.tiiny.site/",
+   "website": "https://relimit.tiiny.site/",
+   "github": "",
+   "category": "coding",
+   "description": "ReLimit Monitor is a small Mac and Windows app that watches account limits and token use, so you can see when you are close to a cap without checking the provider yourself. It is sold as a one-time lifetime key, not a subscription. The public page is hosted on a tiiny.site address.",
+   "key_features": [
+    "A 10 dollar one-time lifetime software key was listed, with no recurring fee. macOS downloads go through the Mac App Store, and a Windows build is offered on the same page. Checked 30 Nov 2026.",
+    "Active",
+    "Write code",
+    "Sales & support"
+   ],
+   "pricing": "A 10 dollar one-time lifetime software key was listed, with no recurring fee. macOS downloads go through the Mac App Store, and a Windows build is offered on the same page. Checked 30 Nov 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "coding",
+    "crypto"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/relimit-monitor.png",
+   "page": "https://agentscouthq.com/tools/relimit-monitor.html"
+  },
+  {
+   "name": "Seed Music",
+   "slug": "seed-music",
+   "url": "https://seedmusic.me/",
+   "website": "https://seedmusic.me/",
+   "github": "",
+   "category": "music production",
+   "description": "Seed Music turns a short prompt, lyrics, mood or style note into a vocal or instrumental track in the browser. You can start from text or from lyrics, listen to demos, and export a royalty-free song without opening a music editor. This is an independent site; it is not listed here as an official product of any large model lab.",
+   "key_features": [
+    "The site offered a free way to start, and paid plans were listed at 14.90 and 29.90 dollars. It said exports are royalty-free. Checked 30 Nov 2026.",
+    "Active",
+    "Edit video",
+    "Make music"
+   ],
+   "pricing": "The site offered a free way to start, and paid plans were listed at 14.90 and 29.90 dollars. It said exports are royalty-free. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "make music"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/seed-music.png",
+   "page": "https://agentscouthq.com/tools/seed-music.html"
+  },
+  {
+   "name": "Agents-Kart Resume Screener",
+   "slug": "agents-kart-resume-screener",
+   "url": "https://agents-kart.com/",
+   "website": "https://agents-kart.com/",
+   "github": "",
+   "category": "HR & recruiting",
+   "description": "Agents-Kart Resume Screener is a hiring agent on the Agents Kart marketplace. The homepage on 30 Nov 2026 said the product was in beta and that this resume-screener agent was already live, alongside other agents for research, content and similar multi-step work. You sign up to purchase and deploy an agent. This listing is for that screener, not for every agent on the marketplace.",
+   "key_features": [
+    "The homepage said the product was in beta, with the AI Resume Screener agent already live, and asked visitors to sign up to purchase and deploy agents. No clear public price for the Resume Screener itself was listed on the pages checked. Checked 30 Nov 2026.",
+    "Active",
+    "Research the web"
+   ],
+   "pricing": "The homepage said the product was in beta, with the AI Resume Screener agent already live, and asked visitors to sign up to purchase and deploy agents. No clear public price for the Resume Screener itself was listed on the pages checked. Checked 30 Nov 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agents-kart-resume-screener.png",
+   "page": "https://agentscouthq.com/tools/agents-kart-resume-screener.html"
+  },
+  {
+   "name": "FlowFeed MCP",
+   "slug": "flowfeed-mcp",
+   "url": "https://flowfeed.cc/",
+   "website": "https://flowfeed.cc/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "FlowFeed MCP brings live macro, forex and commodities news into Claude, ChatGPT, Cursor or Grok. Each headline is timestamped at the source and when it arrived, so you can ask what just moved a market and see the official release behind it. The site also describes a small set of tools for that news flow. A monthly key is required.",
+   "key_features": [
+    "The site listed the service at 9 dollars a month, with a 99 dollar option also shown, and a 30-day money-back note. A key is required. Checked 30 Nov 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The site listed the service at 9 dollars a month, with a 99 dollar option also shown, and a 30-day money-back note. A key is required. Checked 30 Nov 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/flowfeed-mcp.png",
+   "page": "https://agentscouthq.com/tools/flowfeed-mcp.html"
+  },
+  {
+   "name": "c1k.me",
+   "slug": "c1k-me",
+   "url": "https://c1k.me/",
+   "website": "https://c1k.me/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "c1k.me is a short link service for developers and small teams, with every limit published in the open. It costs 5 euros a year for one pack, reports recorded redirects rather than guessing at visitors, and includes both a documented programming interface and a remote assistant connector. There is no free tier and no plan above that one pack price.",
+   "key_features": [
+    "One plan was listed at 5 euros a year. Each pack covers one organization, 10 members, 100 active links and 400 dormant slugs, and you can stack packs. There is no free tier and no higher plan. Checked 30 Nov 2026.",
+    "Active",
+    "Write code",
+    "Connect tools via mcp"
+   ],
+   "pricing": "One plan was listed at 5 euros a year. Each pack covers one organization, 10 members, 100 active links and 400 dormant slugs, and you can stack packs. There is no free tier and no higher plan. Checked 30 Nov 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/c1k-me.png",
+   "page": "https://agentscouthq.com/tools/c1k-me.html"
+  },
+  {
+   "name": "AnyScript",
+   "slug": "anyscript",
+   "url": "https://anyscript.app/",
+   "website": "https://anyscript.app/",
+   "github": "",
+   "category": "research",
+   "description": "AnyScript transcribes short-form videos and ads, then breaks down hooks, script structure and content patterns. It accepts clips from TikTok, Instagram Reels, YouTube, paid ads, Drive, X and Pinterest. Each finding links back to the moment in the video it came from, and you can start without an account. It is aimed at people who want to reuse what already works in those clips.",
+   "key_features": [
+    "The site offered a free try with no login required. Paid plans were also listed. Checked 30 Nov 2026.",
+    "Active",
+    "Research the web",
+    "Sales & support"
+   ],
+   "pricing": "The site offered a free try with no login required. Paid plans were also listed. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "research",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/anyscript.png",
+   "page": "https://agentscouthq.com/tools/anyscript.html"
+  },
+  {
+   "name": "Photo to Sticker",
+   "slug": "photo-to-sticker",
+   "url": "https://www.phototosticker.org/",
+   "website": "https://www.phototosticker.org/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "Photo to Sticker turns a photo into a transparent sticker in the browser, keeping the original look, or into a 16-expression cartoon pack for chat apps. The first original sticker is free and, the site said, never leaves your browser. You only sign in when you want the full expression pack. It is a sticker maker, not a general photo editor.",
+   "key_features": [
+    "A single original-look transparent sticker is free, with no account, and the site said that first sticker never leaves the browser. A 16-expression cartoon pack includes three free uses per account, with watermarked zip files, and further uses are a paid upgrade. Checked 30 Nov 2026.",
+    "Active",
+    "Generate images",
+    "Edit photos"
+   ],
+   "pricing": "A single original-look transparent sticker is free, with no account, and the site said that first sticker never leaves the browser. A 16-expression cartoon pack includes three free uses per account, with watermarked zip files, and further uses are a paid upgrade. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images",
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/photo-to-sticker.png",
+   "page": "https://agentscouthq.com/tools/photo-to-sticker.html"
+  },
+  {
+   "name": "QuestStudio",
+   "slug": "queststudio",
+   "url": "https://queststudio.io/",
+   "website": "https://queststudio.io/",
+   "github": "",
+   "category": "image generation",
+   "description": "QuestStudio is a guided studio for product images and short promo videos, with voice and music options as well. You describe an idea, choose a format, review the details, then generate, and you can keep brand assets and return to a draft later. A free account includes a small number of images. Paid plans and a short trial are there if you need more credits.",
+   "key_features": [
+    "A free account included five images from a fast model. A 7-day trial with 100 credits was offered, with a card required, at no charge that day and then from 14.99 dollars a month unless canceled. Higher plans at 34.99 and 79.99 dollars were also listed. Checked 30 Nov 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "A free account included five images from a fast model. A 7-day trial with 100 credits was offered, with a card required, at no charge that day and then from 14.99 dollars a month unless canceled. Higher plans at 34.99 and 79.99 dollars were also listed. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/queststudio.png",
+   "page": "https://agentscouthq.com/tools/queststudio.html"
+  },
+  {
+   "name": "Qonvert Connect MCP",
+   "slug": "qonvert-connect-mcp",
+   "url": "https://qonvert.ai/connect/google-ads",
+   "website": "https://qonvert.ai/connect/google-ads",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Qonvert Connect MCP lets an assistant read Google Ads campaign metrics and help prepare a campaign brief. You save the source in a Qonvert project, add the connector to your assistant, and approve the project and data permissions. Each assistant can be authorized or revoked separately. This listing is for that Google Ads connector, not for every Qonvert product.",
+   "key_features": [
+    "The Google Ads connector page did not list a dollar price. Access is through a Qonvert project, and each assistant can be authorized or revoked on its own. Checked 30 Nov 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The Google Ads connector page did not list a dollar price. Access is through a Qonvert project, and each assistant can be authorized or revoked on its own. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/qonvert-connect-mcp.png",
+   "page": "https://agentscouthq.com/tools/qonvert-connect-mcp.html"
+  },
+  {
+   "name": "Influence",
+   "slug": "influence",
+   "url": "https://influence.so/",
+   "website": "https://influence.so/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "Influence is a social media scheduler that drafts posts in your brand voice, lets you review each channel's version, and publishes from one calendar. You connect the accounts you already use and can see what is scheduled for the week, along with drafts and basic insight counts. It is aimed at people who want that drafting and scheduling in one place, including when they work with an assistant.",
+   "key_features": [
+    "The site offered a start at 0 dollars. Paid plans were also listed, including monthly and yearly figures around 19, 39 and higher amounts. Checked 30 Nov 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Sales & support"
+   ],
+   "pricing": "The site offered a start at 0 dollars. Paid plans were also listed, including monthly and yearly figures around 19, 39 and higher amounts. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/influence.png",
+   "page": "https://agentscouthq.com/tools/influence.html"
+  },
+  {
+   "name": "Summarize Text from Image",
+   "slug": "summarize-text-from-image",
+   "url": "https://summarizeimages.com/",
+   "website": "https://summarizeimages.com/",
+   "github": "",
+   "category": "productivity",
+   "description": "Summarize Text from Image reads the words in a screenshot, a photo of a page or a scan, then gives you both the exact text and a short summary. It runs in the browser with no install, and the free daily limit needs no account. You can paste a screenshot from the clipboard, or upload common image types up to the stated size limits, then copy or export the result.",
+   "key_features": [
+    "A free daily limit is available with no signup; it resets at midnight UTC. Paid credit options were also listed. You can copy or export as text, a document or a PDF. Checked 30 Nov 2026.",
+    "Active",
+    "Automate the browser",
+    "Sales & support"
+   ],
+   "pricing": "A free daily limit is available with no signup; it resets at midnight UTC. Paid credit options were also listed. You can copy or export as text, a document or a PDF. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/summarize-text-from-image.png",
+   "page": "https://agentscouthq.com/tools/summarize-text-from-image.html"
+  },
+  {
+   "name": "nanobanana0",
+   "slug": "nanobanana0",
+   "url": "https://nanobanana0.com/",
+   "website": "https://nanobanana0.com/",
+   "github": "",
+   "category": "image generation",
+   "description": "nanobanana0 is an independent image and video generator that offers several third-party models in one place, including models other labs name Nano Banana, plus image-to-image editing. It is not an official Google product, and the model names on the site belong to the labs that published them. You see the credit cost before you submit, and the site said failed outputs are refunded. A free start and paid monthly plans are available.",
+   "key_features": [
+    "Free credits were offered on sign-up, with no card required to start, and failed outputs were refunded. Paid yearly-billed plans were listed as Starter at 8.99 dollars a month, Pro at 17.99 dollars a month and Premium at 35.99 dollars a month, with higher monthly-only prices also shown. Checked 30 Nov 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "Free credits were offered on sign-up, with no card required to start, and failed outputs were refunded. Paid yearly-billed plans were listed as Starter at 8.99 dollars a month, Pro at 17.99 dollars a month and Premium at 35.99 dollars a month, with higher monthly-only prices also shown. Checked 30 Nov 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-11-30",
+   "added": "2026-11-30",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/nanobanana0.png",
+   "page": "https://agentscouthq.com/tools/nanobanana0.html"
   }
  ]
 }

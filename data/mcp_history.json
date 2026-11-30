@@ -3381,5 +3381,24 @@
    "MoveSurge link status changed from Error to OK.",
    "Uteke link status changed from OK to Not responding."
   ]
+ },
+ {
+  "date": "2026-11-30",
+  "changes": [
+   "Added c1k.me (pricing: Paid).",
+   "Added CADProps Connector for Claude (pricing: Freemium).",
+   "Added FlowFeed MCP (pricing: Paid).",
+   "GoodWatch link status changed from Error to OK.",
+   "ManyLives paid tools link status changed from Not responding to OK.",
+   "Neuronto ARD Registry: Agentic Resource link status changed from OK to Not responding.",
+   "Added Qonvert Connect MCP (pricing: Freemium).",
+   "Recl link status changed from OK to Error.",
+   "Repolode link status changed from Not responding to OK.",
+   "Added RoamSonar MCP (pricing: Free).",
+   "SE Ranking MCP link status changed from OK to Not responding.",
+   "Added Store MCP (pricing: Freemium).",
+   "Uteke link status changed from Not responding to OK.",
+   "WordRadar link status changed from OK to Error."
+  ]
  }
 ]

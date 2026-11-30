@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T12:53:02.899Z",
+ "updated": "2026-11-30T19:02:25.870Z",
  "tools": {
   "agent-swipe-file": {
    "count": 1,
@@ -39,12 +39,33 @@
   "don-t-be-michael": {
    "count": 1,
    "avg": 5,
-   "reviews": []
+   "reviews": [
+    {
+     "id": "f09b9d39-1ee6-4f1d-96b9-c54c4906716b",
+     "name": "Vikram",
+     "stars": 5,
+     "text": "works like a charm for my IT consulting business. Great open source and very active community",
+     "ts": 1795896020524
+    }
+   ]
   },
   "figma-console-mcp": {
    "count": 1,
    "avg": 5,
    "reviews": []
+  },
+  "footalytics": {
+   "count": 1,
+   "avg": 5,
+   "reviews": [
+    {
+     "id": "9de060b4-484b-4726-a678-6ea7ad91eb4b",
+     "name": "Farvor",
+     "stars": 5,
+     "text": "Footalytics is AI chat for football match predictions from public data: win/draw/loss, over 2.5 goals, BTTS and correct-score probabilities. Every prediction is locked before kickoff and graded in public.",
+     "ts": 1796011966572
+    }
+   ]
   },
   "heyeddi-ci": {
    "count": 1,
