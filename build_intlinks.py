@@ -22,7 +22,7 @@ def targets(t):
         ("mcp/", "Best MCP servers by task"),
         ("mcp/pricing.html", "MCP server pricing"),
         ("mcp/status/", "MCP status"),
-        ("best/mcp-servers-for-cursor.html", "MCP servers for Cursor"),
+        ("best/mcp-servers-for-cursor.html", "MCP servers for Grok Build"),
         ("best/mcp-servers-for-claude-code.html", "MCP servers for Claude Code"),
         ("best/ai-coding-agents.html", "Best AI coding agents"),
         ("categories/coding.html", f"All {c:,} coding agents"),
@@ -62,7 +62,7 @@ CH = 'class="chip" style="display:inline-flex;align-items:center;min-height:44px
 # Strongest list pages for the site-wide footer line (no hard-coded counts).
 FOOT_LINKS = [
     ("s/best-mcp-servers.html", "Best MCP servers"),
-    ("best/mcp-servers-for-cursor.html", "MCP servers for Cursor"),
+    ("best/mcp-servers-for-cursor.html", "MCP servers for Grok Build"),
     ("best/ai-coding-agents.html", "Best AI coding agents"),
     ("best/ai-browser-agents.html", "Best AI browser agents"),
     ("best/", "All best-of lists"),
