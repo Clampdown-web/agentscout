@@ -1,12 +1,12 @@
 {
- "date": "2026-11-30",
- "slug": "mobile-use",
- "name": "mobile-use",
- "why": "A standout browser/computer use tool for builders: open-source AI agent that controls real Android and iOS apps from natural-language commands.",
- "category": "browser/computer use",
- "description": "Open-source AI agent that controls real Android and iOS apps from natural-language commands.",
- "logo": "https://agentscouthq.com/assets/logos/mobile-use.png",
- "page": "https://agentscouthq.com/tools/mobile-use.html",
+ "date": "2026-12-01",
+ "slug": "hermex",
+ "name": "Hermex",
+ "why": "A standout personal agents tool for everyday users: hermex is a native iPhone and iPad app for controlling a self-hosted Hermes agent.",
+ "category": "personal agents",
+ "description": "Hermex is a native iPhone and iPad app for controlling a self-hosted Hermes agent. The agent keeps running on your own server; the app connects to it over your private Tailscale network or an HTTPS tunnel, streams replies, lets you answer approval requests, manage tasks and Kanban boards, browse the agent's workspace and get push notifications when it needs you. It is free on the App Store with no in-app purchases, and its source is open.",
+ "logo": "https://agentscouthq.com/assets/logos/hermex.png",
+ "page": "https://agentscouthq.com/tools/hermex.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -171,6 +171,10 @@
   {
    "date": "2026-11-30",
    "slug": "mobile-use"
+  },
+  {
+   "date": "2026-12-01",
+   "slug": "hermex"
   }
  ]
 }

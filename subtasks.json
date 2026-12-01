@@ -132,6 +132,7 @@
 "video-editing"
 ],
 "cursor": [
+"agent-memory",
 "ide-agents",
 "video-editing"
 ],
@@ -22077,6 +22078,87 @@
 "nanobanana0": [
 "planning-tasks",
 "video-editing",
+"video",
+"images-design"
+],
+"magi-2-ai-video-generator": [
+"visual-dubbing",
+"video-editing",
+"video",
+"images-design"
+],
+"farna-control": [
+"guardrails",
+"local-models"
+],
+"ipgeolocation-io-mcp-server": [
+"mcp-gateways",
+"mcp-servers"
+],
+"pageree": [
+"planning-tasks",
+"images-design"
+],
+"xignifi": [
+"vector-rag",
+"web-scraping",
+"workflow-automation"
+],
+"apidly-cloud": [
+"notebooks",
+"fine-tuning",
+"vocal-tuning",
+"video",
+"images-design"
+],
+"betterppt": [
+"planning-tasks",
+"video-editing",
+"images-design"
+],
+"the-automated-future-ai-receptionist": [
+"trading-agents",
+"planning-tasks",
+"voice-phone",
+"sales-agents",
+"workflow-automation",
+"local-models"
+],
+"frisbi": [
+"agent-memory",
+"chat-app-agents",
+"email-agents",
+"personal-assistants"
+],
+"free-ai-generator": [
+"voice-phone",
+"email-agents",
+"browser-automation",
+"video",
+"images-design"
+],
+"sayretouch": [
+"email-agents",
+"browser-automation",
+"ide-agents",
+"video-editing",
+"images-design"
+],
+"sarj-ai": [
+"vector-rag",
+"workflow-automation"
+],
+"email-validation-org-mcp": [
+"email-agents"
+],
+"motion-control-ai": [
+"video-editing",
+"video",
+"images-design"
+],
+"mianvo": [
+"foley-sfx",
+"ai-dubbing-voices",
 "video",
 "images-design"
 ]
