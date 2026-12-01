@@ -1,5 +1,5 @@
 {
- "checked": "2026-11-30 10:31",
+ "checked": "2026-12-01 08:02",
  "tz": "America/Los_Angeles",
  "includes_catalog_only": true,
  "results": {
@@ -302,7 +302,7 @@
    "url": 200
   },
   "agent-verify": {
-   "url": 200
+   "url": 503
   },
   "agentcat": {
    "url": 200
@@ -704,7 +704,7 @@
    "url": 200
   },
   "anaella": {
-   "url": 200,
+   "url": 403,
    "github": 200
   },
   "anaf-e-factura": {
@@ -1891,6 +1891,9 @@
   "c-te-priv-e-private-driver-in-burgundy": {
    "url": 200
   },
+  "c1k-me": {
+   "url": 200
+  },
   "c4c-mortgage-industry-regulations": {
    "url": 200
   },
@@ -1901,6 +1904,9 @@
    "url": 200
   },
   "cadencz": {
+   "url": 200
+  },
+  "cadprops-connector-for-claude": {
    "url": 200
   },
   "caisey": {
@@ -2867,7 +2873,7 @@
    "github": 200
   },
   "cyber-library": {
-   "url": 200
+   "url": 429
   },
   "cybo-attest": {
    "url": 200
@@ -3355,7 +3361,7 @@
    "url": 200
   },
   "dynamic-document-api": {
-   "url": 403
+   "url": 200
   },
   "dynamoi-music-marketing-for-ai-agents": {
    "url": 200
@@ -4006,6 +4012,9 @@
    "url": 200,
    "github": 200
   },
+  "flowfeed-mcp": {
+   "url": 200
+  },
   "flowie": {
    "url": 200
   },
@@ -4309,7 +4318,7 @@
    "url": 200
   },
   "gamegene": {
-   "url": 200
+   "url": 429
   },
   "ganttfather": {
    "url": 200,
@@ -4374,7 +4383,7 @@
    "url": 200
   },
   "genoplot": {
-   "url": 403
+   "url": 200
   },
   "genosys-uae": {
    "url": 200
@@ -6950,7 +6959,7 @@
    "url": 200
   },
   "mediapronet": {
-   "url": 200
+   "url": 403
   },
   "medicinedata-mcp": {
    "url": 200
@@ -7522,7 +7531,7 @@
    "github": 200
   },
   "neuronto-ard-registry-agentic-resource": {
-   "url": 0,
+   "url": 200,
    "github": 200
   },
   "neverapply": {
@@ -7564,7 +7573,7 @@
    "url": 200
   },
   "nextool-mcp-for-glpi": {
-   "url": 301,
+   "url": 200,
    "github": 200
   },
   "nexus": {
@@ -8654,7 +8663,7 @@
    "github": 200
   },
   "plendio-price-comparison": {
-   "url": 403
+   "url": 200
   },
   "plixlab": {
    "url": 200
@@ -8669,7 +8678,7 @@
    "url": 200
   },
   "plyto": {
-   "url": 200
+   "url": 403
   },
   "pm-career-desk": {
    "url": 200
@@ -9087,6 +9096,9 @@
    "url": 200,
    "github": 200
   },
+  "qonvert-connect-mcp": {
+   "url": 200
+  },
   "qovia": {
    "url": 200
   },
@@ -9192,7 +9204,7 @@
    "url": 200
   },
   "quran-reels-mcp": {
-   "url": 200,
+   "url": 402,
    "github": 200
   },
   "qveris": {
@@ -9238,7 +9250,7 @@
    "github": 200
   },
   "raltan": {
-   "url": 0
+   "url": 200
   },
   "rampify": {
    "url": 200,
@@ -9334,7 +9346,7 @@
    "url": 200
   },
   "recl": {
-   "url": 521
+   "url": 200
   },
   "recomma": {
    "url": 200,
@@ -9659,6 +9671,9 @@
    "url": 200,
    "github": 200
   },
+  "roamsonar-mcp": {
+   "url": 200
+  },
   "roasaurus": {
    "url": 200
   },
@@ -9796,7 +9811,7 @@
    "github": 200
   },
   "schelling-add-forward": {
-   "url": 404,
+   "url": 200,
    "github": 200
   },
   "scigantic": {
@@ -9834,7 +9849,7 @@
    "github": 200
   },
   "se-ranking-mcp": {
-   "url": 0
+   "url": 200
   },
   "seal": {
    "url": 200
@@ -10170,6 +10185,9 @@
    "url": 200
   },
   "statsnet-mcp": {
+   "url": 200
+  },
+  "store-mcp": {
    "url": 200
   },
   "storeinspect-mcp": {
@@ -10881,22 +10899,13 @@
    "url": 200,
    "github": 200
   },
-  "cadprops-connector": {
+  "email-validation-org-mcp": {
    "url": 200
   },
-  "roamsonar-mcp": {
+  "pageree": {
    "url": 200
   },
-  "qonvert-connect-mcp": {
-   "url": 200
-  },
-  "store-mcp": {
-   "url": 200
-  },
-  "flowfeed-mcp": {
-   "url": 200
-  },
-  "c1k-me": {
+  "ipgeolocation-io-mcp-server": {
    "url": 200
   }
  }

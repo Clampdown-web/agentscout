@@ -450,7 +450,7 @@
   "pricing": "See site"
  },
  "agent-verify": {
-  "link": "OK",
+  "link": "Error",
   "name": "Agent Verify",
   "pricing": "Free"
  },
@@ -2855,7 +2855,7 @@
   "pricing": "See site"
  },
  "cadprops-connector-for-claude": {
-  "link": "not checked",
+  "link": "OK",
   "name": "CADProps Connector for Claude",
   "pricing": "Freemium"
  },
@@ -5268,6 +5268,11 @@
   "link": "OK",
   "name": "Elsewhere",
   "pricing": "See site"
+ },
+ "email-validation-org-mcp": {
+  "link": "OK",
+  "name": "email-validation.org MCP",
+  "pricing": "Freemium"
  },
  "emailchaser": {
   "link": "OK",
@@ -8118,6 +8123,11 @@
   "link": "OK",
   "name": "IP2Location.io",
   "pricing": "See site"
+ },
+ "ipgeolocation-io-mcp-server": {
+  "link": "OK",
+  "name": "IPGeolocation.io MCP Server",
+  "pricing": "Freemium"
  },
  "iphone-use": {
   "link": "OK",
@@ -11305,7 +11315,7 @@
   "pricing": "See site"
  },
  "neuronto-ard-registry-agentic-resource": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Neuronto ARD Registry: Agentic Resource",
   "pricing": "Open source"
  },
@@ -12418,6 +12428,11 @@
   "link": "OK",
   "name": "Pagehaus",
   "pricing": "See site"
+ },
+ "pageree": {
+  "link": "OK",
+  "name": "Pageree",
+  "pricing": "Freemium"
  },
  "pagesift": {
   "link": "OK",
@@ -13820,7 +13835,7 @@
   "pricing": "See site"
  },
  "quran-reels-mcp": {
-  "link": "OK",
+  "link": "Error",
   "name": "Quran Reels MCP",
   "pricing": "See site"
  },
@@ -13890,7 +13905,7 @@
   "pricing": "See site"
  },
  "raltan": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Raltan",
   "pricing": "See site"
  },
@@ -14030,7 +14045,7 @@
   "pricing": "See site"
  },
  "recl": {
-  "link": "Error",
+  "link": "OK",
   "name": "Recl",
   "pricing": "See site"
  },
@@ -14720,7 +14735,7 @@
   "pricing": "Open source"
  },
  "schelling-add-forward": {
-  "link": "Error",
+  "link": "OK",
   "name": "Schelling Add Forward",
   "pricing": "See site"
  },
@@ -14775,7 +14790,7 @@
   "pricing": "Open source"
  },
  "se-ranking-mcp": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "SE Ranking MCP",
   "pricing": "Paid"
  },

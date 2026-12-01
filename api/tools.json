@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-11-30T11:02:25-08:00",
- "updated": "2026-11-30T11:02:25-08:00",
- "last_checked": "2026-11-30",
- "count": 6160,
- "total_tools": 6160,
+ "generated": "2026-12-01T08:13:24-08:00",
+ "updated": "2026-12-01T08:13:24-08:00",
+ "last_checked": "2026-12-01",
+ "count": 6175,
+ "total_tools": 6175,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -1222,7 +1222,8 @@
     "Free tier + paid plans",
     "Mature",
     "33,299 GitHub stars",
-    "Write code"
+    "Write code",
+    "Give agents memory"
    ],
    "pricing": "Free tier + paid plans",
    "price_tag": "freemium",
@@ -1245,7 +1246,8 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "write code"
+    "write code",
+    "give agents memory"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/cursor.png",
@@ -254302,7 +254304,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254347,7 +254349,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254391,7 +254393,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254433,7 +254435,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254475,7 +254477,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254518,7 +254520,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254560,7 +254562,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254602,7 +254604,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "morse-translator/mcp-server",
    "github_stars": 0,
    "open_source": false,
@@ -254647,7 +254649,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "social-freak-ltd/socialfetch-mcp",
    "github_stars": 1,
    "open_source": false,
@@ -254691,7 +254693,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254733,7 +254735,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254772,7 +254774,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254811,7 +254813,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254851,7 +254853,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254890,7 +254892,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254931,7 +254933,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -254976,7 +254978,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "mark3labs/mcp-go",
    "github_stars": 9249,
    "open_source": true,
@@ -255022,7 +255024,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "Gentleman-Programming/engram",
    "github_stars": 8304,
    "open_source": true,
@@ -255067,7 +255069,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "leepokai/Codync",
    "github_stars": 2456,
    "open_source": true,
@@ -255112,7 +255114,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "freee/freee-mcp",
    "github_stars": 523,
    "open_source": true,
@@ -255157,7 +255159,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "argoproj-labs/mcp-for-argocd",
    "github_stars": 606,
    "open_source": true,
@@ -255202,7 +255204,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "rekog-labs/MCP-Nest",
    "github_stars": 733,
    "open_source": true,
@@ -255247,7 +255249,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "JimLiu/open-artifact",
    "github_stars": 500,
    "open_source": true,
@@ -255287,7 +255289,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -255326,7 +255328,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -260842,6 +260844,621 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/nanobanana0.png",
    "page": "https://agentscouthq.com/tools/nanobanana0.html"
+  },
+  {
+   "name": "Magi 2 AI Video Generator",
+   "slug": "magi-2-ai-video-generator",
+   "url": "https://magi2ai.video/",
+   "website": "https://magi2ai.video/",
+   "github": "",
+   "category": "video generation",
+   "description": "This independent site lets you write a scene or add reference images and turn them into a short cinematic clip with camera movement and sound. It uses the MAGI 2 video model from Sand AI, and the site says it is not affiliated with that lab. Clips can run up to 30 seconds at 1080p, with native audio and lip-sync.",
+   "key_features": [
+    "A Starter plan was listed at 15 dollars a month for 200 credits, or about six 5-second 1080p videos. Higher monthly plans were also listed, including 29 dollars and 129 dollars, with an annual option that the page said saved 20 percent. Credit packs were offered separately. Checked 1 Dec 2026.",
+    "Active",
+    "Generate video",
+    "Dub & localize"
+   ],
+   "pricing": "A Starter plan was listed at 15 dollars a month for 200 credits, or about six 5-second 1080p videos. Higher monthly plans were also listed, including 29 dollars and 129 dollars, with an annual option that the page said saved 20 percent. Credit packs were offered separately. Checked 1 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate video",
+    "dub & localize"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/magi-2-ai-video-generator.png",
+   "page": "https://agentscouthq.com/tools/magi-2-ai-video-generator.html"
+  },
+  {
+   "name": "Farna Control",
+   "slug": "farna-control",
+   "url": "https://farna.dev/control",
+   "website": "https://farna.dev/control",
+   "github": "",
+   "category": "security & governance",
+   "description": "Farna Control is a self-hosted delivery governance platform for teams that let agents help write and ship software. It is described as air-gap capable, with a product tour, docs, a security page, and a way to run it yourself. The site also explains what the platform governs and how it compares with alternatives.",
+   "key_features": [
+    "A free tier was described as available to everyone for the core pipeline features. A Team add-on was listed at a founding price of 6,000 dollars a year, moving to 12,000 dollars a year when version 1.0 ships. The page also mentioned 12 months free for a founding cohort. Checked 1 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "A free tier was described as available to everyone for the core pipeline features. A Team add-on was listed at a founding price of 6,000 dollars a year, moving to 12,000 dollars a year when version 1.0 ships. The page also mentioned 12 months free for a founding cohort. Checked 1 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "security & governance"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/farna-control.png",
+   "page": "https://agentscouthq.com/tools/farna-control.html"
+  },
+  {
+   "name": "IPGeolocation.io MCP Server",
+   "slug": "ipgeolocation-io-mcp-server",
+   "url": "https://ipgeolocation.io/integrations/ipgeolocation-io-mcp",
+   "website": "https://ipgeolocation.io/integrations/ipgeolocation-io-mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "This connector gives an assistant a way to look up an IP address and return location, time zone, network and threat context. The integration page describes geolocation, ASN and ISP data, plus signals such as VPN or proxy detection, so a chat or coding agent can use that context without leaving the conversation.",
+   "key_features": [
+    "The company's pricing page listed a free plan at 0 dollars a month, and paid plans starting at 19 dollars a month, with higher tiers at 49, 79, 129 and 249 dollars a month, plus yearly options. The connector uses that same service. Checked 1 Dec 2026.",
+    "Active",
+    "Write code",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The company's pricing page listed a free plan at 0 dollars a month, and paid plans starting at 19 dollars a month, with higher tiers at 49, 79, 129 and 249 dollars a month, plus yearly options. The connector uses that same service. Checked 1 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/ipgeolocation-io-mcp-server.png",
+   "page": "https://agentscouthq.com/tools/ipgeolocation-io-mcp-server.html"
+  },
+  {
+   "name": "Pageree",
+   "slug": "pageree",
+   "url": "https://pageree.com/",
+   "website": "https://pageree.com/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Pageree is a landing-page builder meant to work with ChatGPT and Claude. You can start a page, publish a small site, and ask an assistant to help through a published skill and a connector. Paid plans add a custom domain and AI images; the free plan is limited to a few pages and your own images.",
+   "key_features": [
+    "A free plan publishes up to 3 pages, with no card required. Paid plans were listed at 5 dollars a month for Solo, 20 dollars a month for Personal, and 40 dollars a month for Pro, with yearly totals of 50, 200 and 400 dollars also shown. Every paid plan included a 30-day trial, once per account. Checked 1 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "A free plan publishes up to 3 pages, with no card required. Paid plans were listed at 5 dollars a month for Solo, 20 dollars a month for Personal, and 40 dollars a month for Pro, with yearly totals of 50, 200 and 400 dollars also shown. Every paid plan included a 30-day trial, once per account. Checked 1 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/pageree.png",
+   "page": "https://agentscouthq.com/tools/pageree.html"
+  },
+  {
+   "name": "Xignifi",
+   "slug": "xignifi",
+   "url": "https://xignifi.ai/",
+   "website": "https://xignifi.ai/",
+   "github": "",
+   "category": "business agents",
+   "description": "Xignifi is a decision-intelligence platform aimed at enterprises. The site describes agents that extract and classify documents, reason through complex decisions, and run workflows across systems, with examples for insurance, wealth management, finance and technology operations. A public dollar price was not listed.",
+   "key_features": [
+    "No public dollar price was listed on the homepage or pricing page. The company presented the product as an enterprise platform and promoted a free executive webinar. Checked 1 Dec 2026.",
+    "Active",
+    "Automate workflows",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "No public dollar price was listed on the homepage or pricing page. The company presented the product as an enterprise platform and promoted a free executive webinar. Checked 1 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate workflows",
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/xignifi.png",
+   "page": "https://agentscouthq.com/tools/xignifi.html"
+  },
+  {
+   "name": "Apidly Cloud",
+   "slug": "apidly-cloud",
+   "url": "https://apidly.com/",
+   "website": "https://apidly.com/",
+   "github": "",
+   "category": "DevOps & cloud",
+   "description": "Apidly Cloud rents managed GPU servers by the second. You pick a machine and a software template, then use it for things like serving an open model, a private chat, fine-tuning, image or video jobs, notebooks, or batch work. The site also describes serverless endpoints, storage volumes, auto-stop schedules and a live status page.",
+   "key_features": [
+    "The pricing page billed GPU time by the second and published hourly rates for several machine types, including example rates around 9 cents an hour and higher rates for larger cards. Other example prices also appeared on that page. Checked 1 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The pricing page billed GPU time by the second and published hourly rates for several machine types, including example rates around 9 cents an hour and higher rates for larger cards. Other example prices also appeared on that page. Checked 1 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "coding",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "DevOps & cloud"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/apidly-cloud.png",
+   "page": "https://agentscouthq.com/tools/apidly-cloud.html"
+  },
+  {
+   "name": "BetterPPT",
+   "slug": "betterppt",
+   "url": "https://betterppt.com/",
+   "website": "https://betterppt.com/",
+   "github": "",
+   "category": "graphic design & branding",
+   "description": "BetterPPT takes an existing PowerPoint file and redesigns the slides into a new editable deck. You can pay once per deck, with a small deposit to start and the rest due when you download, or you can pick a monthly plan if you redesign often. The site says a failed or clearly broken generation can be refunded, and each page can be regenerated a few times.",
+   "key_features": [
+    "A one-off redesign was listed at 39 dollars for 1 to 30 pages and 59 dollars for 31 to 50 pages, with a 9.90 dollar deposit to start. Monthly plans were also listed at 13.90, 29.90 and 59.90 dollars a month. Checked 1 Dec 2026.",
+    "Active",
+    "Design graphics"
+   ],
+   "pricing": "A one-off redesign was listed at 39 dollars for 1 to 30 pages and 59 dollars for 31 to 50 pages, with a 9.90 dollar deposit to start. Monthly plans were also listed at 13.90, 29.90 and 59.90 dollars a month. Checked 1 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "design graphics"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/betterppt.png",
+   "page": "https://agentscouthq.com/tools/betterppt.html"
+  },
+  {
+   "name": "The Automated Future AI Receptionist",
+   "slug": "the-automated-future-ai-receptionist",
+   "url": "https://theautomatedfuture.com/",
+   "website": "https://theautomatedfuture.com/",
+   "github": "",
+   "category": "voice",
+   "description": "The Automated Future is a business platform whose headline product is an AI receptionist that answers calls. The same monthly plan is described as covering Google Business Profile management, customer follow-up, CRM, invoicing and GPS routing, aimed at local trades and practices. The company says it reviews the business, sets the tools up, and tests the workflows before launch.",
+   "key_features": [
+    "A flat 999 dollar monthly plan was listed, covering the receptionist and the related business tools described on the pricing page. The page also mentioned setup fees and voice and text allowances. A free 15-minute live demo and a business audit were offered. Checked 1 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Automate workflows",
+    "Sales & support"
+   ],
+   "pricing": "A flat 999 dollar monthly plan was listed, covering the receptionist and the related business tools described on the pricing page. The page also mentioned setup fees and voice and text allowances. A free 15-minute live demo and a business audit were offered. Checked 1 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "automate workflows",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/the-automated-future-ai-receptionist.png",
+   "page": "https://agentscouthq.com/tools/the-automated-future-ai-receptionist.html"
+  },
+  {
+   "name": "frisbi",
+   "slug": "frisbi",
+   "url": "https://www.frisbi.chat/",
+   "website": "https://www.frisbi.chat/",
+   "github": "",
+   "category": "personal agents",
+   "description": "frisbi is a personal assistant that works over WhatsApp. The homepage says it can read your messages, connect to Gmail, send a morning briefing, remember tasks, and help with everyday errands such as booking a table or ordering groceries. It is presented as a free service.",
+   "key_features": [
+    "The homepage described the assistant as free. A dedicated pricing page was not found (it returned 404). No dollar price was listed on the homepage. Checked 1 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The homepage described the assistant as free. A dedicated pricing page was not found (it returned 404). No dollar price was listed on the homepage. Checked 1 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "personal agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/frisbi.png",
+   "page": "https://agentscouthq.com/tools/frisbi.html"
+  },
+  {
+   "name": "Free AI Generator",
+   "slug": "free-ai-generator",
+   "url": "https://freeaigenerator.ai/",
+   "website": "https://freeaigenerator.ai/",
+   "github": "",
+   "category": "image generation",
+   "description": "This browser studio generates AI images without a signup, and signed-in users can also turn text or a reference photo into video. The same account covers photo, voice and chat tools, and credits work across them. A short email-verified trial gives a starter credit balance on eligible models, with no automatic renewal of that trial.",
+   "key_features": [
+    "Image generation was offered with no signup. After email verification, a 7-day trial of 30 credits was listed on eligible models, with no automatic renewal. A Starter plan was 9.99 dollars a month for 30 credits, or 99.90 dollars a year for 360 credits. Pro and Studio plans were also compared on the pricing page. Checked 1 Dec 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "Image generation was offered with no signup. After email verification, a 7-day trial of 30 credits was listed on eligible models, with no automatic renewal. A Starter plan was 9.99 dollars a month for 30 credits, or 99.90 dollars a year for 360 credits. Pro and Studio plans were also compared on the pricing page. Checked 1 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/free-ai-generator.png",
+   "page": "https://agentscouthq.com/tools/free-ai-generator.html"
+  },
+  {
+   "name": "SayRetouch",
+   "slug": "sayretouch",
+   "url": "https://sayretouch.com/",
+   "website": "https://sayretouch.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "SayRetouch is a browser photo editor that can cut out a subject, retouch a picture, and run paid AI image tools. A free account includes a daily cutout quota, and new accounts get trial credits once the email is verified. Paid tools show the exact total before they run, and the price depends on the model you pick.",
+   "key_features": [
+    "A free account included daily cutouts and trial credits after email verification. A Starter plan was listed at 19 dollars a month, or 16 dollars a month when billed 190 dollars a year, for 100 credits a month. Higher monthly plans were also listed, including 39 dollars and 269 dollars. Checked 1 Dec 2026.",
+    "Active",
+    "Edit photos"
+   ],
+   "pricing": "A free account included daily cutouts and trial credits after email verification. A Starter plan was listed at 19 dollars a month, or 16 dollars a month when billed 190 dollars a year, for 100 credits a month. Higher monthly plans were also listed, including 39 dollars and 269 dollars. Checked 1 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/sayretouch.png",
+   "page": "https://agentscouthq.com/tools/sayretouch.html"
+  },
+  {
+   "name": "Sarj AI",
+   "slug": "sarj-ai",
+   "url": "https://sarj.ai/",
+   "website": "https://sarj.ai/",
+   "github": "",
+   "category": "customer support",
+   "description": "Sarj is an enterprise automation platform for customer conversations, documents and everyday operations. The homepage says it is built for businesses in Saudi Arabia, including teams that work in Arabic as well as English, and that the aim is to handle more customer work without adding headcount. A public dollar price was not listed.",
+   "key_features": [
+    "No public dollar price was listed. A dedicated pricing page was not found (it returned 404). The homepage invited visitors to talk to a human, which matches an enterprise, contact-sales model. Checked 1 Dec 2026.",
+    "Active",
+    "Automate workflows",
+    "Sales & support"
+   ],
+   "pricing": "No public dollar price was listed. A dedicated pricing page was not found (it returned 404). The homepage invited visitors to talk to a human, which matches an enterprise, contact-sales model. Checked 1 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate workflows",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/sarj-ai.png",
+   "page": "https://agentscouthq.com/tools/sarj-ai.html"
+  },
+  {
+   "name": "email-validation.org MCP",
+   "slug": "email-validation-org-mcp",
+   "url": "https://email-validation.org/integrations/mcp/",
+   "website": "https://email-validation.org/integrations/mcp/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "This connector lets an assistant verify an email address through the Email Validation service. The integration page is written for agents: you start with free test credits, create a key, and can check whether an address is accepted, unknown or invalid. Unknown results are described as free and do not use a credit.",
+   "key_features": [
+    "The pricing page offered free credits to start, and paid credit packs at 22, 39, 65, 119, 199 and 265 dollars, with a lower per-check cost on the larger packs. A sandbox address was offered as a free test. The connector uses that same service. Checked 1 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The pricing page offered free credits to start, and paid credit packs at 22, 39, 65, 119, 199 and 265 dollars, with a lower per-check cost on the larger packs. A sandbox address was offered as a free test. The connector uses that same service. Checked 1 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/email-validation-org-mcp.png",
+   "page": "https://agentscouthq.com/tools/email-validation-org-mcp.html"
+  },
+  {
+   "name": "Motion Control AI",
+   "slug": "motion-control-ai",
+   "url": "https://motioncontrolai.ai/",
+   "website": "https://motioncontrolai.ai/",
+   "github": "",
+   "category": "video generation",
+   "description": "Motion Control AI turns one character image and one motion-reference clip into a short video, mapping body rhythm and gestures onto the character. It is powered by the Kling 3.0 Motion Control model. This is a different product from the already-listed Motion Control workspace at another host. Clips are described as 3 to 15 seconds, at 720p or 1080p.",
+   "key_features": [
+    "A 24.99 dollar monthly plan was listed for 900 credits, or about 18 five-second 720p Kling clips. One-time credit packs were also listed, including 3.99, 8.99, 28.99, 78.99 and 198.99 dollars. A 5-second clip was described as starting at 30 credits. Checked 1 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "A 24.99 dollar monthly plan was listed for 900 credits, or about 18 five-second 720p Kling clips. One-time credit packs were also listed, including 3.99, 8.99, 28.99, 78.99 and 198.99 dollars. A 5-second clip was described as starting at 30 credits. Checked 1 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/motion-control-ai.png",
+   "page": "https://agentscouthq.com/tools/motion-control-ai.html"
+  },
+  {
+   "name": "Mianvo",
+   "slug": "mianvo",
+   "url": "https://mianvo.com/",
+   "website": "https://mianvo.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "Mianvo is a workspace for AI video, image and audio. You can turn text or photos into a video, and the same site also creates images, music, voiceovers and sound effects, with a credit quote before a job starts. Some models named on the site include Kling for video and Z-Image for stills.",
+   "key_features": [
+    "A Starter plan was listed at 19.90 dollars a month (or 24.90 dollars on the higher monthly figure shown) for 2,800 credits. Pro was 49.90 dollars a month for 7,300 credits, with Studio and a higher tier at 99.90 and 199.90 dollars a month. One-time credit packs were also offered. Checked 1 Dec 2026.",
+    "Active",
+    "Sound effects & foley",
+    "Voiceover"
+   ],
+   "pricing": "A Starter plan was listed at 19.90 dollars a month (or 24.90 dollars on the higher monthly figure shown) for 2,800 credits. Pro was 49.90 dollars a month for 7,300 credits, with Studio and a higher tier at 99.90 and 199.90 dollars a month. One-time credit packs were also offered. Checked 1 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-01",
+   "added": "2026-12-01",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "sound effects & Foley",
+    "voiceover"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mianvo.png",
+   "page": "https://agentscouthq.com/tools/mianvo.html"
   }
  ]
 }
