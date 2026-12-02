@@ -1,4 +1,8 @@
-"""Accurate per-URL <lastmod> in sitemap.xml (Oct 18 2026). Runs at exit of every generator that imports build_extras (after featured).
+"""Accurate per-URL <lastmod> in sitemap.xml (Oct 18 2026).
+Dec 2 2026 (SEO recovery step 1): a date moves only for a real content change. Bookkeeping fields on a listing (copy_source,
+copy_reviewed) never count, page chrome (nav, footer, scripts, head) is not hashed, and date stamps inside a page (link-check
+dates, "Updated" lines) are stripped before hashing, so a link check or a sitewide menu edit cannot re-date thousands of pages.
+tool_dates() gives the same per-tool dates to build_fresh (visible "Updated" line and JSON-LD dateModified). Runs at exit of every generator that imports build_extras (after featured).
 Each URL's file is hashed with volatile bits stripped (asset ?v= strings, ISO timestamps, "Links checked" dates). The stored date only
 moves when the hash changes. First sighting is seeded from the file's last git commit date (PT), else today. State: data/lastmod.json."""
 import re,os,json,hashlib,subprocess,datetime
@@ -14,16 +18,28 @@ _V=[(re.compile(r"\?v=\d+"),""),(re.compile(r"\d{4}-\d{2}-\d{2}T\d{2}:\d{2}(:\d{
     (re.compile(r'<section id="nlblock".*?</section>',re.S),""),
     (re.compile(r'<!-- ga4 -->.*?<!-- /ga4 -->',re.S),""),(re.compile(r' https://\*\.google-analytics\.com https://\*\.analytics\.google\.com https://www\.googletagmanager\.com| https://www\.googletagmanager\.com'),""),(re.compile(r' https://votes\.agentscouthq\.com'),"")]  # GA4 tag + CSP hosts are page chrome (Oct 19 2026)  # sitewide signup box is page chrome, not content (Oct 18 2026)
 _V+=[(re.compile(r'<span id="pfm".*?</span></span>|<span id="pfm"[^>]*></span>'),""),(re.compile(r' data-pagefind-body| data-pagefind-weight="10"'),""),(re.compile(r'<a data-navsearch [^>]*>[^<]*</a>'),"")]  # site-search markers are not content (Oct 21 2026)
-def _hash(p):
-    s=open(p,encoding="utf-8",errors="replace").read()
+_V+=[(re.compile(r'<p class="updated">.*?</p>',re.S),""),
+     (re.compile(r"\b20\d\d-\d\d-\d\d\b"),""),
+     (re.compile(r"\b(?:Jan|Feb|Mar|Apr|May|Jun|Jul|Aug|Sep|Oct|Nov|Dec)[a-z]* \d{1,2}, 20\d\d\b"),"")]  # date stamps are not content (Dec 2 2026)
+def _body(s):
+    """The page's own content: <main> only (nav, footer, head and scripts are page chrome). Pages without <main> hash whole."""
+    a=s.find("<main"); b=s.rfind("</main>")
+    return s[a:b] if 0<=a<b else s
+def _hash_text(s):
+    s=_body(s)
     for r,v in _V: s=r.sub(v,s)
     return hashlib.sha1(s.encode()).hexdigest()[:16]
+def _hash(p):
+    return _hash_text(open(p,encoding="utf-8",errors="replace").read())
 def _gitdate(p):
     try:
         d=subprocess.run(["git","log","-1","--format=%cI","--",p],capture_output=True,text=True,timeout=20).stdout.strip()
         return datetime.datetime.fromisoformat(d).astimezone(ZoneInfo("America/Los_Angeles")).date().isoformat() if d else None
     except Exception: return None
 _TL=re.compile(r'tools/([a-z0-9][a-z0-9-]*)\.html')
+# copy_source / copy_reviewed record where listing copy came from; they are never rendered (Dec 2 2026: adding them to 6,123
+# listings on Nov 29 re-dated every tool page and most list pages to Nov 30).
+TOOL_VOLATILE={"verified","github_stars","stars","stars_checked","new","featured","last_checked","link_ok","status_code","copy_source","copy_reviewed"}
 def _tooldates(st,today):
     """Real per-tool content dates (Oct 22 2026, SEO audit): a tool's date moves only when its tools.json record or rich data changes.
     First sighting is seeded from the tool's own dates (rich 'updated', else 'added'), else its page's git date."""
@@ -32,7 +48,7 @@ def _tooldates(st,today):
     try: R=json.load(open("tool_rich.json"))
     except Exception: R={}
     if isinstance(R,list): R={r.get("slug"):r for r in R if isinstance(r,dict)}
-    V={"verified","github_stars","stars","stars_checked","new","featured","last_checked","link_ok","status_code"}  # daily-refreshed fields are not content changes
+    V=TOOL_VOLATILE  # daily-refreshed fields and bookkeeping flags are not content changes
     TS=st.setdefault("__tools__",{}); out={}
     for x in t:
         sl=x.get("slug"); 
@@ -48,6 +64,13 @@ def _tooldates(st,today):
         out[sl]=TS[sl][1]
     st["__tools__"]={k:v for k,v in TS.items() if k in out}
     return out
+def tool_dates():
+    """slug -> real content date (YYYY-MM-DD, Pacific) for every listing. Read-only: state is not written.
+    Used by build_fresh for the visible "Updated" line and JSON-LD dateModified, so they match sitemap lastmod."""
+    import copy
+    st=json.load(open("data/lastmod.json")) if os.path.exists("data/lastmod.json") else {}
+    if st.get("__v__")!=2: st={"__v__":2}
+    return _tooldates(copy.deepcopy(st),_today())
 def run():
     if not os.path.exists("sitemap.xml"): return
     os.makedirs("data",exist_ok=True)
@@ -73,9 +96,17 @@ def run():
         return f"<url><loc>{u}</loc><lastmod>{st[u][1]}</lastmod></url>"
     sm2=re.sub(r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>",rep,sm)
     if sm2!=sm: open("sitemap.xml","w").write(sm2)
+    if os.path.exists("sitemap-core.xml"):  # Dec 2 2026: the core sitemap carries the same real lastmod as sitemap.xml, not the build date
+        real=dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>",sm2))
+        core=open("sitemap-core.xml").read()
+        core2=re.sub(r"<loc>([^<]+)</loc><lastmod>[^<]*</lastmod>",lambda m:f"<loc>{m.group(1)}</loc><lastmod>{real.get(m.group(1),m.group(0).split('<lastmod>')[1].split('<')[0])}</lastmod>",core)
+        if core2!=core: open("sitemap-core.xml","w").write(core2)
     live=set(re.findall(r"<loc>([^<]+)</loc>",sm2))
     st={k:v for k,v in st.items() if k in live or k.startswith("__")}
     json.dump(dict(sorted(st.items())),open("data/lastmod.json","w"),indent=0)
     ds=re.findall(r"<lastmod>([^<]+)</lastmod>",sm2)
     print(f"lastmod: {len(live)} urls, {ch} changed today, {len(set(ds))} distinct dates, {sum(d==today for d in ds)} dated today")
+    try:
+        import build_fresh; print("redated from sitemap:",build_fresh.redate_from_sitemap(),"pages")
+    except Exception as ex: print("redate skipped:",ex)
 if __name__=="__main__": run()
