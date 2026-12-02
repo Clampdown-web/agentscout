@@ -65,6 +65,21 @@ def _upd(s,date):
     a,b=_main(s); m=re.compile(r'<p class="lede"[^>]*>.*?</p>',re.S).search(s,a,b)
     if not m: return s,False
     return s[:m.end()]+tag+s[m.end():],True
+def redate_from_sitemap():
+    """After build_lastmod has set the final sitemap lastmod: pages in the sitemap show that same real date in their Updated
+    line and dateModified, so a change to the page itself (not only to a listing on it) is reflected. Edits dates in place only."""
+    B="https://agentscouthq.com/"; n=0
+    try: sm=open("sitemap.xml",encoding="utf-8").read()
+    except Exception: return 0
+    for u,d in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>",sm):
+        p=u[len(B):]
+        if not p.endswith(".html") or p.split("/")[0] not in ("tools","categories","best","tasks","s") or not glob.glob(p): continue
+        s=s0=open(p,encoding="utf-8").read()
+        tag=f'<p class="updated">Updated <time datetime="{d}">{_fmt(d)}</time></p>'
+        s=re.sub(r'<p class="updated">.*?</p>',lambda m:tag,s,count=1,flags=re.S)
+        s=_ld(s,d,("WebPage","CollectionPage"),existing_only=True)
+        if s!=s0: open(p,"w",encoding="utf-8").write(s); n+=1
+    return n
 def run(t,include_noindex=False,dates_only=False):
     """include_noindex: also re-date pages that already carry noindex. A full build runs this before index_hold marks them,
     so every listing page gets the same Updated line; a targeted re-date after the build needs the flag.

@@ -45,6 +45,17 @@ def test_built_tree_dates_match():
         assert dm and dm.group(1) == d, f"{u}: dateModified {dm and dm.group(1)} != {d}"
         checked += 1
     assert checked > 100, f"only {checked} tool pages checked"
+    lists = 0
+    for u, d in sm.items():
+        m = re.match(r"https://agentscouthq\.com/((?:best|tasks|s|categories)/[a-z0-9-]+)\.html$", u)
+        if not m:
+            continue
+        html = (ROOT / f"{m.group(1)}.html").read_text(encoding="utf-8", errors="ignore")
+        up = re.search(r'<p class="updated">Updated <time datetime="([^"]+)"', html)
+        if up:
+            assert up.group(1) == d, f"{u}: visible Updated {up.group(1)} != sitemap lastmod {d}"
+            lists += 1
+    assert lists > 50, f"only {lists} list pages checked"
     assert max(sm.values()) <= L._today(), "a sitemap lastmod is in the future"
     return checked
 
@@ -53,4 +64,4 @@ if __name__ == "__main__":
     test_hash_ignores_chrome_and_date_stamps()
     test_bookkeeping_fields_are_not_content()
     n = test_built_tree_dates_match()
-    print(f"real dates ok: {n} indexable tool pages match listing date, sitemap and core sitemap")
+    print(f"real dates ok: {n} indexable tool pages and the list pages with an Updated line match the sitemap and core sitemap")

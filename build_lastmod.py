@@ -106,4 +106,7 @@ def run():
     json.dump(dict(sorted(st.items())),open("data/lastmod.json","w"),indent=0)
     ds=re.findall(r"<lastmod>([^<]+)</lastmod>",sm2)
     print(f"lastmod: {len(live)} urls, {ch} changed today, {len(set(ds))} distinct dates, {sum(d==today for d in ds)} dated today")
+    try:
+        import build_fresh; print("redated from sitemap:",build_fresh.redate_from_sitemap(),"pages")
+    except Exception as ex: print("redate skipped:",ex)
 if __name__=="__main__": run()
