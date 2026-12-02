@@ -547,6 +547,8 @@ def apply_thin_page_rule(tools):
     for fn in os.listdir("tools"):
         if fn.endswith(".html") and 'name="robots" content="noindex' in open(f"tools/{fn}",encoding="utf-8").read(2500):
             drop.add(f"{B}tools/{fn}")
+    import build_noindex_list as _nl
+    _nl.apply()  # owner-approved gentle cut (Dec 2 2026): data/noindex_list.json pages stay live, noindex,follow, out of the sitemaps
     sm=open("sitemap.xml",encoding="utf-8").read(); kept=[]; skip=False
     for line in sm.splitlines(True):
         if skip:
@@ -582,6 +584,9 @@ def _quality_finish():
     build_tasks.submit_page(t)
     import build_quality
     build_quality.inject(t)
+    import build_noindex_list as _nl_end; _nl_end.apply(quiet=True)  # last: nothing after this may re-open a listed page
+    _nl_bad=_nl_end.check()
+    if _nl_bad: print("BUILD FAILED: noindex list pages still indexable or in a sitemap:", _nl_bad[:5]); _sys.exit(1)
     # Those two generators run after sitewide and write the pre-bump script tags.
     # Put the shared scripts and the current cache-bust back before the build exits.
     for f in ("sponsor.html", "submit.html"):

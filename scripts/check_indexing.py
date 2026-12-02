@@ -87,7 +87,10 @@ def check_a2_homepage():
 def check_a3():
     data = json.loads((ROOT / "data" / "sponsored_links.json").read_text())
     tools = {x["slug"]: x for x in json.loads((ROOT / "tools.json").read_text())}
-    for slug in data["slugs"]:
+    # Dec 2 2026: paid Fast-Track and paid-tier listings carry the same rel on links to the maker's own host.
+    paid = [sl for sl, x in tools.items() if x.get("fast_track") or str(x.get("listing_tier") or x.get("tier") or "").lower().replace("-", "_")
+            in ("fast_track", "category_pin", "featured_49", "sponsor", "weekly_sponsor")]
+    for slug in list(dict.fromkeys(list(data["slugs"]) + paid)):
         x = tools[slug]
         host = _host_of(x.get("website") or x["url"])
         page = ROOT / "tools" / f"{slug}.html"

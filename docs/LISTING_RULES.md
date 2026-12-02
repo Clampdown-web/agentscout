@@ -89,3 +89,6 @@ The daily free indexable page cap is 2. That is the owner rule as of 28 Nov 2026
 ## Already on the site
 
 Listings already on main keep their pages. The gate reports them. It blocks a new listing that misses the new-listing minimum, and it blocks a noindex-to-indexable flip that breaks the length rule, the one-sentence rule, or the enrichment bar above. A `copy_source` hold applies only to a listing that is not yet published. An already indexable listing stays indexable, including when `copy_source` is directory or research, the description is short, or the page repeats one sentence. Those are report-only. Star counts, link-check dates, and logo paths are not copy changes.
+
+## Pages kept out of Google on purpose (gentle cut, Dec 2 2026)
+`data/noindex_list.json` lists pages that stay live and linked but are built `noindex,follow` and left out of `sitemap.xml` and `sitemap-core.xml` (`build_noindex_list.py`, called at the end of `apply_thin_page_rule` and `_quality_finish` in `build_site.py`; the build fails if a listed page is still indexable or listed). Canonicals and titles are unchanged, and the pages stay in the site search. To change the list, edit the data file; `python3 build_noindex_list.py` applies it to committed pages, `--check` reports, `--revert` undoes it. Owner checkpoints: movement check Jan 2, 2027; go-deeper decision Jan 30, 2027.

@@ -57,6 +57,28 @@ def sponsored_slugs():
         try: _SPONSORED=set(json.load(open("data/sponsored_links.json")).get("slugs") or [])
         except Exception: _SPONSORED=set()
     return _SPONSORED
+_PAID_REL=None
+def paid_rel_slugs():
+    """Slugs whose outbound links to the tool's own host must carry rel="sponsored nofollow noopener noreferrer".
+
+    Dec 2 2026 (SEO recovery step 1): affiliate slugs (data/sponsored_links.json, which also get the visible
+    "Affiliate link" label) plus every paid placement: tools.json fast_track / paid listing_tier entries and
+    featured.json entries with paid:true that have not expired. Only the rel attribute is added; no visible
+    label changes (sponsored_badge still follows sponsored_slugs only)."""
+    global _PAID_REL
+    if _PAID_REL is None:
+        out=set(sponsored_slugs())
+        try:
+            for x in json.load(open("tools.json")):
+                if isinstance(x,dict) and x.get("slug") and _paid_listing(x): out.add(x["slug"])
+        except Exception: pass
+        try:
+            today=datetime.datetime.now(__import__("zoneinfo").ZoneInfo("America/Los_Angeles")).date().isoformat()
+            for f in json.load(open("featured.json")):
+                if isinstance(f,dict) and f.get("paid") and f.get("slug") and not (f.get("expires") and f["expires"]<today): out.add(f["slug"])
+        except Exception: pass
+        _PAID_REL=out
+    return _PAID_REL
 def _host_of(u):
     h=re.sub(r"^https?://","",str(u or "")).split("/")[0].split("?")[0].lower()
     return h[4:] if h.startswith("www.") else h
@@ -67,7 +89,7 @@ def sponsored_rel(html,slug,host):
     tool's host (www-insensitive); other links and unlisted slugs are untouched.
     Later passes must not strip it: they rewrite blocks, nav and scripts, never rel.
     """
-    if slug not in sponsored_slugs() or not host: return html
+    if slug not in paid_rel_slugs() or not host: return html
     want=_host_of(host)
     def _fix(m):
         tag=m.group(0)
@@ -81,7 +103,7 @@ def sponsored_rel(html,slug,host):
     return re.sub(r'<a\b[^>]*>',_fix,html)
 def visit_rel(slug):
     """rel for a tool's outbound Visit link: sponsored for listed slugs, plain otherwise."""
-    return "sponsored nofollow noopener noreferrer" if slug in sponsored_slugs() else "noopener noreferrer"
+    return "sponsored nofollow noopener noreferrer" if slug in paid_rel_slugs() else "noopener noreferrer"
 def sponsored_badge(slug):
     """Visible affiliate label. Same span on best, compare, category, leaderboard, and status rows."""
     return ' <span class="b">Affiliate link</span>' if slug in sponsored_slugs() else ""
