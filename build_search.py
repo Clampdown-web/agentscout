@@ -30,12 +30,19 @@ def annotate():
     locs=re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>",sm)
     tools={x["slug"]:x for x in json.load(open("tools.json"))}
     keep=set(); n=0
+    # Gentle cut (Dec 2 2026): pages on data/noindex_list.json leave the sitemap for Google but stay in the
+    # site search, so visitors still find them. Other noindex pages stay out of the index as before.
+    import build_noindex_list as _nl
+    held={}
+    for it in _nl.load().get("pages",[]):
+        if isinstance(it,dict) and str(it.get("url","")).startswith(B): held[it["url"]]=it.get("lastmod") or ""
+    locs=list(locs)+[(u,lm) for u,lm in held.items() if u not in {x[0] for x in locs}]
     for u,lm in locs:
         p=u.replace(B,"")
         if not p or p.endswith("/"): p+="index.html"
         if not p.endswith(".html") or p=="index.html" or p.startswith("search/") or not os.path.exists(p): continue
         s=open(p,encoding="utf-8").read()
-        if 'name="robots" content="noindex' in s or 'http-equiv="refresh"' in s[:4000]: continue
+        if ('name="robots" content="noindex' in s and u not in held) or 'http-equiv="refresh"' in s[:4000]: continue
         a=[f'data-pagefind-filter="type:{ptype(p)}"']; date=lm; kw=""
         if p.startswith("tools/"):
             x=tools.get(p[6:-5])
