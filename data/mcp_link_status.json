@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-01 08:02",
+ "checked": "2026-12-02 04:44",
  "tz": "America/Los_Angeles",
  "includes_catalog_only": true,
  "results": {
@@ -230,7 +230,7 @@
    "url": 200
   },
   "aftership-mcp": {
-   "url": 200
+   "url": 403
   },
   "agency-ai-meta-google-ads-automation": {
    "url": 200,
@@ -355,7 +355,7 @@
    "github": 200
   },
   "agentkey": {
-   "url": 200,
+   "url": 0,
    "github": 200
   },
   "agentlinkops": {
@@ -704,7 +704,7 @@
    "url": 200
   },
   "anaella": {
-   "url": 403,
+   "url": 200,
    "github": 200
   },
   "anaf-e-factura": {
@@ -1401,7 +1401,7 @@
    "url": 200
   },
   "berthtime": {
-   "url": 200
+   "url": 503
   },
   "besidka": {
    "url": 200,
@@ -3491,6 +3491,9 @@
   "elsewhere": {
    "url": 200
   },
+  "email-validation-org-mcp": {
+   "url": 200
+  },
   "emailchaser": {
    "url": 200
   },
@@ -3585,7 +3588,7 @@
    "url": 200
   },
   "esg-hub-mcp-server": {
-   "url": 404,
+   "url": 0,
    "github": 200
   },
   "esta-no-ir-for-bots": {
@@ -5397,6 +5400,9 @@
    "url": 200,
    "github": 200
   },
+  "ipgeolocation-io-mcp-server": {
+   "url": 200
+  },
   "iphone-use": {
    "url": 200
   },
@@ -6595,7 +6601,7 @@
    "github": 200
   },
   "manylives-paid-tools": {
-   "url": 403,
+   "url": 0,
    "github": 200
   },
   "mapbox-mcp": {
@@ -6959,7 +6965,7 @@
    "url": 200
   },
   "mediapronet": {
-   "url": 403
+   "url": 200
   },
   "medicinedata-mcp": {
    "url": 200
@@ -7264,7 +7270,7 @@
    "url": 200
   },
   "moovtips-digital-agency": {
-   "url": 200
+   "url": 402
   },
   "more-ai-chatgpt-claude-mcp-fortnox": {
    "url": 200
@@ -8008,7 +8014,7 @@
   },
   "openany": {
    "url": 200,
-   "github": 200
+   "note": "github_404"
   },
   "openapi-schema-explorer": {
    "url": 200
@@ -8182,7 +8188,7 @@
   },
   "otinstaller": {
    "url": 200,
-   "github": 200
+   "note": "github_404"
   },
   "otis": {
    "url": 200,
@@ -8281,6 +8287,9 @@
    "url": 200
   },
   "pagehaus": {
+   "url": 200
+  },
+  "pageree": {
    "url": 200
   },
   "pagesift": {
@@ -8678,7 +8687,7 @@
    "url": 200
   },
   "plyto": {
-   "url": 403
+   "url": 200
   },
   "pm-career-desk": {
    "url": 200
@@ -8927,7 +8936,7 @@
    "github": 200
   },
   "product-hunt-mcp": {
-   "url": 200
+   "url": 403
   },
   "product-pillars": {
    "url": 200,
@@ -9198,7 +9207,7 @@
    "url": 200
   },
   "quizoffice": {
-   "url": 200
+   "url": 0
   },
   "quorumz-sense": {
    "url": 200
@@ -9513,7 +9522,7 @@
    "url": 200
   },
   "repolode": {
-   "url": 403
+   "url": 0
   },
   "repondea-page-monitor": {
    "url": 522
@@ -10185,7 +10194,7 @@
    "url": 200
   },
   "statsnet-mcp": {
-   "url": 200
+   "url": 403
   },
   "store-mcp": {
    "url": 200
@@ -10670,7 +10679,7 @@
    "github": 200
   },
   "vivaldo-product-discovery": {
-   "url": 403
+   "url": 200
   },
   "vixel-film": {
    "url": 200,
@@ -10776,7 +10785,7 @@
    "github": 200
   },
   "wolfram-mcp": {
-   "url": 200
+   "url": 0
   },
   "woopsocial-social-media-mcp": {
    "url": 200,
@@ -10898,15 +10907,6 @@
   "zotero-mcp": {
    "url": 200,
    "github": 200
-  },
-  "email-validation-org-mcp": {
-   "url": 200
-  },
-  "pageree": {
-   "url": 200
-  },
-  "ipgeolocation-io-mcp-server": {
-   "url": 200
   }
  }
 }
