@@ -36267,5 +36267,405 @@
       "repo": "https://github.com/TipRanks/mcp",
       "checked": "2026-11-29"
     }
+  },
+  "openmetadata": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://open-metadata.org/",
+      "https://github.com/open-metadata/OpenMetadata"
+    ],
+    "long": [
+      "OpenMetadata keeps a knowledge graph of metadata, quality, lineage, ownership, glossaries and data products so people and agents share one context layer. More than 150 connectors feed it, and an MCP server lets an assistant query that graph.",
+      "The site offered a free live sandbox and a free cloud signup, plus a managed service, and did not list a dollar price. A release was published on 24 Nov 2026. GitHub recorded Apache-2.0, 15,940 stars and 2,558 forks on 2 Dec 2026."
+    ],
+    "who": "Data teams and assistant builders who need governed context before an agent answers from company data.",
+    "features": [
+      "One graph for metadata, lineage, ownership, glossaries and data products",
+      "More than 150 connectors, plus an MCP server for assistants",
+      "A free sandbox and a free cloud signup were offered on the site",
+      "Apache-2.0. 15,940 GitHub stars and 2,558 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "Apache-2.0. The site offered a free sandbox and a free cloud signup, and did not list a dollar price. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records Apache-2.0. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "Apache-2.0",
+      "osi": true,
+      "stars": 15940,
+      "forks": 2558,
+      "repo": "https://github.com/open-metadata/OpenMetadata",
+      "release_date": "2026-11-24",
+      "checked": "2026-12-02"
+    }
+  },
+  "video-shotcraft": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://vincentwei1021.github.io/video-shotcraft/",
+      "https://github.com/Vincentwei1021/video-shotcraft"
+    ],
+    "long": [
+      "Video Shotcraft gives a coding agent a library of shot recipes and motion previews so a product video starts from a directed look. The site presents it as a Remotion shot library grouped by opening, type, camera, data, transitions and rhythm.",
+      "A showcase release was published on 1 Sep 2026. GitHub recorded Apache-2.0, 24,176 stars and 2,178 forks on 2 Dec 2026. No dollar price was listed on the pages checked that day."
+    ],
+    "who": "People using Claude Code or Codex who want a product film with a chosen shot and motion, not a blank timeline.",
+    "features": [
+      "Shot recipes and motion previews a coding agent can pick from",
+      "Presented as a Remotion shot library on the project site",
+      "Groups for openings, camera, data, transitions and rhythm",
+      "Apache-2.0. 24,176 GitHub stars and 2,178 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "Apache-2.0. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records Apache-2.0. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "Apache-2.0",
+      "osi": true,
+      "stars": 24176,
+      "forks": 2178,
+      "repo": "https://github.com/Vincentwei1021/video-shotcraft",
+      "release_date": "2026-09-01",
+      "checked": "2026-12-02"
+    }
+  },
+  "nightingale": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://n9e.io/",
+      "https://github.com/ccfos/nightingale"
+    ],
+    "long": [
+      "Nightingale evaluates alert rules across Prometheus, VictoriaMetrics, Elasticsearch, Loki, ClickHouse and PostgreSQL, then routes the events. The same self-hosted install includes a built-in AI agent, an MCP server and an A2A endpoint.",
+      "The site says there is no vendor lock-in. A release was published on 27 Nov 2026. GitHub recorded Apache-2.0, 13,541 stars and 1,807 forks on 2 Dec 2026. No dollar price was listed."
+    ],
+    "who": "Operations teams who already collect metrics and want alerts plus an agent in one install they host.",
+    "features": [
+      "Alert rules across Prometheus, VictoriaMetrics, Elasticsearch, Loki, ClickHouse and PostgreSQL",
+      "A built-in AI agent, an MCP server and an A2A endpoint",
+      "Self-hosted, with no vendor lock-in stated on the site",
+      "Apache-2.0. 13,541 GitHub stars and 1,807 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "Apache-2.0 and self-hosted. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records Apache-2.0. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "Apache-2.0",
+      "osi": true,
+      "stars": 13541,
+      "forks": 1807,
+      "repo": "https://github.com/ccfos/nightingale",
+      "release_date": "2026-11-27",
+      "checked": "2026-12-02"
+    }
+  },
+  "kami": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://kami.tw93.fun/",
+      "https://github.com/tw93/Kami"
+    ],
+    "long": [
+      "Kami gives coding agents layout rules and templates for one-pagers, letters, portfolios, resumes, reports and slides. The site says the export can be PDF, PNG or an editable PowerPoint file, with one typeface and one accent on a paper-colored canvas.",
+      "A release titled Cleaner Reports was published on 29 Oct 2026. GitHub recorded MIT, 12,695 stars and 594 forks on 2 Dec 2026. No dollar price was listed."
+    ],
+    "who": "People who ask a coding agent for a document or a deck that should look edited, not like a default export.",
+    "features": [
+      "Templates for one-pagers, letters, portfolios, resumes, reports and slides",
+      "Export to PDF, PNG or an editable PowerPoint file",
+      "One typeface and one accent on a paper-colored canvas",
+      "MIT. 12,695 GitHub stars and 594 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 12695,
+      "forks": 594,
+      "repo": "https://github.com/tw93/Kami",
+      "release_date": "2026-10-29",
+      "checked": "2026-12-02"
+    }
+  },
+  "fireworks-tech-graph": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://yizhiyanhua-ai.github.io/fireworks-tech-graph/",
+      "https://github.com/yizhiyanhua-ai/fireworks-tech-graph"
+    ],
+    "long": [
+      "Fireworks Tech Graph writes SVG and PNG diagrams, and a short motion preview, from an English or Chinese description of a system. The project site listed 12 styles and said the skill runs locally in Codex and Claude Code.",
+      "A strict text setting can reject a label that would be cut off. A release was published on 17 Jul 2026. GitHub recorded MIT, 12,115 stars and 944 forks on 2 Dec 2026. The site says it is free."
+    ],
+    "who": "Engineers who want a system diagram from a description, drawn as SVG or PNG, without placing every box by hand.",
+    "features": [
+      "SVG, PNG and a short motion preview from a plain-language description",
+      "12 styles listed on the project site, in English or Chinese",
+      "Runs locally in Codex and Claude Code",
+      "MIT. 12,115 GitHub stars and 944 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. The project site says it is free and runs locally. No dollar price was listed. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 12115,
+      "forks": 944,
+      "repo": "https://github.com/yizhiyanhua-ai/fireworks-tech-graph",
+      "release_date": "2026-07-17",
+      "checked": "2026-12-02"
+    }
+  },
+  "loop-engineering": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://cobusgreyling.github.io/loop-engineering/",
+      "https://github.com/cobusgreyling/loop-engineering"
+    ],
+    "long": [
+      "Loop Engineering collects patterns for a coding agent that should keep going until a job is done, plus a command-line starter that scores a repository. The site describes eight patterns and says the tools are not tied to one agent.",
+      "A release was published on 20 Jul 2026. GitHub recorded MIT, 11,864 stars and 1,584 forks on 2 Dec 2026. No dollar price was listed."
+    ],
+    "who": "People who design the loop around a coding agent and want a score before they trust it on a repository.",
+    "features": [
+      "Eight patterns for a loop that prompts and checks a coding agent",
+      "A command that scores whether a repository's loop is ready",
+      "Not tied to one coding agent, according to the project site",
+      "MIT. 11,864 GitHub stars and 1,584 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 11864,
+      "forks": 1584,
+      "repo": "https://github.com/cobusgreyling/loop-engineering",
+      "release_date": "2026-07-20",
+      "checked": "2026-12-02"
+    }
+  },
+  "codeburn": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://codeburn.app/",
+      "https://github.com/getagentseal/codeburn"
+    ],
+    "long": [
+      "CodeBurn totals tokens and cost from the session files already on disk for Claude Code, Cursor, Codex and 39 other coding tools. The site says nothing is uploaded and there is no telemetry, on Mac, Windows and Linux.",
+      "A desktop release was published on 8 Nov 2026. GitHub recorded MIT, 11,973 stars and 917 forks on 2 Dec 2026. The site says the tool is free."
+    ],
+    "who": "Developers who switch among several AI coding tools and want a local bill by model, project and task.",
+    "features": [
+      "Local token and cost totals from session files, with nothing uploaded",
+      "Claude Code, Cursor, Codex and 39 other tools",
+      "Breakdowns by model, project and task, on Mac, Windows and Linux",
+      "MIT. 11,973 GitHub stars and 917 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. The site says CodeBurn is free and open source. No dollar price for the tool was listed. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 11973,
+      "forks": 917,
+      "repo": "https://github.com/getagentseal/codeburn",
+      "release_date": "2026-11-08",
+      "checked": "2026-12-02"
+    }
+  },
+  "atlas": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://www.tryatlas.cc/",
+      "https://github.com/pacifio/atlas"
+    ],
+    "long": [
+      "Atlas records coding-agent runs and ties the lines that shipped back to the prompt that asked for them. The site shows a team workspace with agents, shared threads, a timeline and spend.",
+      "A release was published on 23 Nov 2026. GitHub recorded Apache-2.0, 9,092 stars and 374 forks on 2 Dec 2026. The pricing path did not return a public price list that day."
+    ],
+    "who": "Teams who run more than one coding agent and need to know which prompt produced a change.",
+    "features": [
+      "Links shipped lines back to the prompt behind them",
+      "Team workspace with agents, shared threads, a timeline and spend",
+      "A record of each agent run, not only the diff",
+      "Apache-2.0. 9,092 GitHub stars and 374 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "Apache-2.0. The pricing path did not return a public price list, so no dollar price was recorded. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records Apache-2.0. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "Apache-2.0",
+      "osi": true,
+      "stars": 9092,
+      "forks": 374,
+      "repo": "https://github.com/pacifio/atlas",
+      "release_date": "2026-11-23",
+      "checked": "2026-12-02"
+    }
+  },
+  "zcode": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://zcode.z.ai/en",
+      "https://github.com/zai-org/ZCode"
+    ],
+    "long": [
+      "ZCode is an open-source coding workspace with a desktop app, a browser interface and a terminal agent, built to keep several agents on one long job. The site also describes control from chat apps. The download showed no separate fee.",
+      "On 2 Dec 2026 the same page listed GLM Coding Lite at 12.60 dollars a month with 10,000 credits a week, Pro at 56 dollars a month, and Max at 117.60 dollars a month, with higher figures printed beside them. A release was published on 23 Nov 2026. GitHub recorded Apache-2.0, 9,020 stars and 2,828 forks that day."
+    ],
+    "who": "Engineers who want one workspace for a desktop, a browser and a terminal agent on a long coding job.",
+    "features": [
+      "Desktop, browser and terminal surfaces for several agents on one job",
+      "Open-source download with no separate fee shown",
+      "GLM Coding Lite, Pro and Max plans listed separately on the product page",
+      "Apache-2.0. 9,020 GitHub stars and 2,828 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does a plan cost?",
+        "On 2 Dec 2026 the ZCode page listed GLM Coding Lite at 12.60 dollars a month, Pro at 56 dollars a month, and Max at 117.60 dollars a month. The open-source download showed no separate fee. Higher figures were printed beside the monthly prices."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records Apache-2.0. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "Apache-2.0",
+      "osi": true,
+      "stars": 9020,
+      "forks": 2828,
+      "repo": "https://github.com/zai-org/ZCode",
+      "release_date": "2026-11-23",
+      "checked": "2026-12-02"
+    }
+  },
+  "jev": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://chatjevs.com/",
+      "https://github.com/jev-chat/jev-chat-jarvis"
+    ],
+    "long": [
+      "Jev reads a chat on Android, Windows or macOS, judges intent and risk, and drafts replies it can place in the box. You decide whether to send. The project says it does not send on its own and it does not touch transfers or payments.",
+      "An October 2026 release added WhatsApp. GitHub recorded MIT, 8,569 stars and 1,357 forks on 2 Dec 2026. No dollar price was listed on the pages checked that day."
+    ],
+    "who": "People who want a risk read and a draft reply before they send a chat on their phone or computer.",
+    "features": [
+      "Reads the on-screen chat and drafts a reply in the box",
+      "Judges what the other person wants and how risky the moment is",
+      "Does not send on its own, and does not touch transfers or payments",
+      "MIT. 8,569 GitHub stars and 1,357 forks on 2 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 2 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 8569,
+      "forks": 1357,
+      "repo": "https://github.com/jev-chat/jev-chat-jarvis",
+      "release_date": "2026-10-05",
+      "checked": "2026-12-02"
+    }
   }
 }
