@@ -67,7 +67,20 @@ def main():
     assert js_slugs == set(slugs), f"app.js sponsored set {sorted(js_slugs)} != {sorted(slugs)}"
     missing = grid_badge_problems(root, set(slugs))
     assert not missing, "sponsored grid without an Affiliate link label:\n" + "\n".join(missing[:12])
-    print(f"sponsored links ok: {len(slugs)} slugs ({', '.join(slugs)})")
+    # Dec 2 2026: every paid placement (fast_track / paid listing_tier in tools.json) gets the rel, but no
+    # visible "Affiliate link" label (that stays tied to data/sponsored_links.json).
+    paid = sorted(x["slug"] for x in tools.values() if X._paid_listing(x))
+    assert set(paid) <= X.paid_rel_slugs(), f"paid listings missing from paid_rel_slugs: {sorted(set(paid) - X.paid_rel_slugs())}"
+    assert set(slugs) <= X.paid_rel_slugs(), "affiliate slugs missing from paid_rel_slugs"
+    for slug in paid:
+        host = re.sub(r"^https?://(www\.)?", "", tools[slug]["url"]).split("/")[0]
+        out = X.sponsored_rel(_page(slug, tools[slug]["url"], host), slug, host)
+        assert len(re.findall(r'rel="sponsored nofollow noopener noreferrer"', out)) == 3, f"{slug}: paid listing links not sponsored"
+        assert 'rel="noopener noreferrer">GitHub' in out, f"{slug}: non-maker link was rewritten"
+        assert X.visit_rel(slug) == "sponsored nofollow noopener noreferrer", f"{slug}: visit_rel wrong"
+        if slug not in slugs:
+            assert X.sponsored_badge(slug) == "", f"{slug}: paid listing must not gain a visible label"
+    print(f"sponsored links ok: {len(slugs)} slugs ({', '.join(slugs)}); paid listings with rel only: {len(paid)} ({', '.join(paid)})")
 
 
 def grid_badge_problems(root: Path, slugs: set[str]) -> list[str]:
