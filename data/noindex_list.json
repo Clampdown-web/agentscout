@@ -1,5 +1,5 @@
 {
- "_note": "Gentle cut (owner-approved Dec 2, 2026, step B of the SEO traffic recovery plan). Every URL here is built noindex,follow and left out of sitemap.xml. The pages stay live and linked; canonicals are unchanged. build_noindex_list.py reads this file on every build. To undo: empty \"pages\" (or run python3 build_noindex_list.py --revert). Keep/cut CSV and counts: notes/seo-bot/gentle-cut-2026-12-02/ on the box.",
+ "_note": "Gentle cut (owner-approved Dec 2, 2026, step B of the SEO traffic recovery plan). Every URL here is built noindex,follow and left out of sitemap.xml and sitemap-core.xml. The pages stay live and linked; canonicals are unchanged. build_noindex_list.py reads this file on every build. To undo: python3 build_noindex_list.py --revert (restores the pages and sitemap entries and empties this list). Keep/cut CSV and counts: notes/seo-bot/gentle-cut-2026-12-02/ on the box.",
  "decided": "2026-12-02",
  "checkpoints": {
   "movement_check": "2027-01-02",
@@ -67,11 +67,6 @@
    "lastmod": "2026-11-30"
   },
   {
-   "url": "https://agentscouthq.com/tools/mastra.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
    "url": "https://agentscouthq.com/tools/elicit.html",
    "group": "tool",
    "lastmod": "2026-11-30"
@@ -98,26 +93,6 @@
   },
   {
    "url": "https://agentscouthq.com/tools/retell-ai.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
-   "url": "https://agentscouthq.com/tools/make.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
-   "url": "https://agentscouthq.com/tools/zapier-agents.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
-   "url": "https://agentscouthq.com/tools/lindy.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
-   "url": "https://agentscouthq.com/tools/relevance-ai.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
@@ -317,11 +292,6 @@
    "lastmod": "2026-11-30"
   },
   {
-   "url": "https://agentscouthq.com/tools/langflow.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
    "url": "https://agentscouthq.com/tools/chrome-devtools-mcp.html",
    "group": "tool",
    "lastmod": "2026-11-30"
@@ -333,6 +303,11 @@
   },
   {
    "url": "https://agentscouthq.com/tools/cowagent.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
+   "url": "https://agentscouthq.com/tools/codebase-memory-mcp.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
@@ -387,17 +362,12 @@
    "lastmod": "2026-11-30"
   },
   {
-   "url": "https://agentscouthq.com/tools/activepieces.html",
+   "url": "https://agentscouthq.com/tools/a2a.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
   {
    "url": "https://agentscouthq.com/tools/nocobase.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
-   "url": "https://agentscouthq.com/tools/n8n-mcp.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
@@ -482,6 +452,11 @@
    "lastmod": "2026-11-30"
   },
   {
+   "url": "https://agentscouthq.com/tools/cubesandbox.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
    "url": "https://agentscouthq.com/tools/google-artemis.html",
    "group": "tool",
    "lastmod": "2026-11-30"
@@ -493,6 +468,11 @@
   },
   {
    "url": "https://agentscouthq.com/tools/pocketflow.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
+   "url": "https://agentscouthq.com/tools/tambo.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
@@ -583,6 +563,11 @@
   },
   {
    "url": "https://agentscouthq.com/tools/agent-governance-toolkit.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
+   "url": "https://agentscouthq.com/tools/kun.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
@@ -778,6 +763,11 @@
   },
   {
    "url": "https://agentscouthq.com/tools/turix-cua.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
+   "url": "https://agentscouthq.com/tools/seekdb.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
@@ -992,11 +982,6 @@
    "lastmod": "2026-11-30"
   },
   {
-   "url": "https://agentscouthq.com/tools/scrapegraph-mcp.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
    "url": "https://agentscouthq.com/tools/snyk-agent-scan.html",
    "group": "tool",
    "lastmod": "2026-11-30"
@@ -1033,11 +1018,6 @@
   },
   {
    "url": "https://agentscouthq.com/tools/wix-mcp.html",
-   "group": "tool",
-   "lastmod": "2026-11-30"
-  },
-  {
-   "url": "https://agentscouthq.com/tools/zapier-mcp.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
@@ -1412,6 +1392,11 @@
    "lastmod": "2026-11-30"
   },
   {
+   "url": "https://agentscouthq.com/tools/stack-overflow-mcp.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
    "url": "https://agentscouthq.com/tools/coinmarketcap-mcp.html",
    "group": "tool",
    "lastmod": "2026-11-30"
@@ -1522,6 +1507,11 @@
    "lastmod": "2026-11-30"
   },
   {
+   "url": "https://agentscouthq.com/tools/hercules.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
    "url": "https://agentscouthq.com/tools/mirascope.html",
    "group": "tool",
    "lastmod": "2026-11-30"
@@ -1547,6 +1537,11 @@
    "lastmod": "2026-11-30"
   },
   {
+   "url": "https://agentscouthq.com/tools/openknowledge.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
    "url": "https://agentscouthq.com/tools/pr-lens.html",
    "group": "tool",
    "lastmod": "2026-11-30"
@@ -1563,6 +1558,11 @@
   },
   {
    "url": "https://agentscouthq.com/tools/layerfs.html",
+   "group": "tool",
+   "lastmod": "2026-11-30"
+  },
+  {
+   "url": "https://agentscouthq.com/tools/co-op-anything.html",
    "group": "tool",
    "lastmod": "2026-11-30"
   },
