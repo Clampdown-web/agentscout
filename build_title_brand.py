@@ -58,9 +58,9 @@ def _word_cut(base, room, ellipsis=False):
     return out + ("…" if ellipsis else "")
 
 
-def _clause_prefixes(base):
+def _clause_prefixes(base, breaks=None):
     seen = []
-    for sep in _BREAKS:
+    for sep in (breaks or _BREAKS):
         for m in re.finditer(re.escape(sep), base):
             p = _clean(base[:m.start()])
             if p and p not in seen:
@@ -97,7 +97,8 @@ def brand_title(t, cap, name=None, ellipsis=False):
             return cand + BRAND
     last = cand
     # Clause-level cut, keeping the product name (text before the first ': ') whole.
-    fit = [p for p in _clause_prefixes(last) if _fits(p, cap)]
+    # News headlines only break at punctuation (a cut mid-sentence gets an ellipsis instead).
+    fit = [p for p in _clause_prefixes(last, (": ", " — ", " – ", " (", ", ") if ellipsis else None) if _fits(p, cap)]
     if fit and not ellipsis:
         best = max(fit, key=len)
         # A clause break that throws away most of the description loses to a clean word-boundary cut.
@@ -110,7 +111,7 @@ def brand_title(t, cap, name=None, ellipsis=False):
     room = cap - len(BRAND)
     if fit:  # news headline: prefer a clause break when it is long enough to keep the story
         best = max(fit, key=len)
-        if len(best) >= 40:
+        if len(best) >= 35:
             return best + BRAND
     forms = []
     if name:
