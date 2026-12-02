@@ -98,6 +98,35 @@ class RedirectNavTest(unittest.TestCase):
         self.assertEqual(build_seo_new.redirect_page_chrome_problems("tasks/games.html", games), [])
         self.assertEqual(build_seo_new.apply_canonical_chrome(games, "../"), games)
 
+    def test_guides_dropdown_lists_written_guides_first(self):
+        clean = build_seo_new.canonical_index_html()
+        nav = re.search(r"<nav[^>]*>.*?</nav>", clean, re.S).group(0)
+        foot = re.search(r"<footer[^>]*>.*?</footer>", clean, re.S).group(0)
+        panel = re.search(
+            r'<span>Guides</span></summary><div class="navpanel">(.*?)</div>',
+            nav,
+        ).group(1)
+        written = (
+            '<a href="guides/">How-to guides</a>'
+            '<a href="guides/how-to-automate-workflows-with-ai-agents.html">How to automate workflows with AI agents</a>'
+            '<a href="guides/how-to-crawl-websites-for-ai-agents.html">How to crawl websites for AI agents</a>'
+            '<a href="guides/how-to-choose-ai-agents-for-your-business.html">How to choose AI agents for your business</a>'
+        )
+        self.assertTrue(panel.startswith(written + '<a href="videos/">Video guides</a>'), panel)
+        self.assertIn('class="msee" href="best/">All best-of lists</a>', panel)
+        self.assertNotIn("See all guides", nav)
+        self.assertNotIn('<span>How-to guides</span>', nav)
+        self.assertIn('href="videos/">Guides</a>', foot)
+        nested, _foot = build_seo_new.chrome_for("../")
+        self.assertIn('href="../guides/">How-to guides</a>', nested)
+        self.assertIn(
+            'href="../guides/how-to-choose-ai-agents-for-your-business.html">How to choose AI agents for your business</a>',
+            nested,
+        )
+        self.assertIn('href="../best/">All best-of lists</a>', nested)
+        again = build_seo_new.canonical_index_html(clean)
+        self.assertEqual(again, clean)
+
     def test_live_redirect_pages_match(self):
         self.assertEqual(build_seo_new.redirect_chrome_problems(), [])
         live = _read("mcp/link-status.html")
