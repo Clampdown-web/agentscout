@@ -235,7 +235,7 @@ class GateBehaviorTests(unittest.TestCase):
         return gate.evaluate(self.repo.path, base, "HEAD")
 
     def test_hold_does_not_fail_the_run(self) -> None:
-        # An existing copy_source row stays a hold: noindex, and it does not fail the run.
+        # An existing copy_source row stays a hold note, and it does not fail the run.
         # A new upload that misses the minimum is blocked instead, in the test below.
         row = _listing(
             slug="promarkia",
@@ -257,7 +257,7 @@ class GateBehaviorTests(unittest.TestCase):
         self.assertEqual(result.exit_code, 0)
         self.assertEqual(len(result.holds), 1)
         self.assertIn("promarkia", result.holds[0].lower())
-        self.assertIn("noindex", result.holds[0].lower())
+        self.assertIn("not kept out of the index", result.holds[0].lower())
         self.assertIn("does not fail", result.holds[0].lower())
         self.assertIn("promarkia", gate.held_slugs([row]))
 
@@ -388,7 +388,7 @@ class GateBehaviorTests(unittest.TestCase):
         self.assertEqual(result.blocks, [], result.blocks)
         self.assertTrue(any("one-line" in item and "not blocked" in item for item in result.reports), result.reports)
 
-    def test_noindex_to_index_flip_with_template_copy_blocks(self) -> None:
+    def test_noindex_to_index_flip_with_template_copy_is_report_only(self) -> None:
         row = _listing(
             slug="thin-flip",
             name="Thin Flip",
@@ -402,10 +402,10 @@ class GateBehaviorTests(unittest.TestCase):
         self.repo.write("tools/thin-flip.html", page(ONE_LINER, noindex=False))
         self.repo.commit("flip to indexable")
         result = self._evaluate(base)
-        self.assertTrue(result.blocks, result.blocks)
-        self.assertIn("flips from noindex to indexable", result.blocks[0])
-        self.assertIn("one sentence", result.blocks[0])
-        self.assertEqual(result.exit_code, 1)
+        self.assertEqual(result.blocks, [], result.blocks)
+        self.assertEqual(result.exit_code, 0)
+        self.assertTrue(any("thin-flip" in item and "flips from noindex to indexable" in item for item in result.reports), result.reports)
+        self.assertTrue(any("one sentence" in item for item in result.reports), result.reports)
 
     def test_good_enriched_listing_passes_including_a_flip(self) -> None:
         self.repo.write_json("tools.json", [])
@@ -456,17 +456,21 @@ class GateBehaviorTests(unittest.TestCase):
         self.assertIn("paid-desk", result.prepared_fast_track)
         self.assertNotIn("free-desk", result.prepared_fast_track)
         self.assertFalse(any("paid-desk" in item for item in result.blocks), result.blocks)
-        self.assertTrue(any("free-desk" in item and "flips from noindex" in item for item in result.blocks), result.blocks)
+        self.assertFalse(any("free-desk" in item for item in result.blocks), result.blocks)
+        self.assertTrue(any("free-desk" in item and "flips from noindex" in item for item in result.reports), result.reports)
         self.assertTrue(any("paid-desk" in item and "Fast-Track" in item for item in result.reports), result.reports)
 
-    def test_build_enriches_fast_track_before_promotion_and_excludes_holds(self) -> None:
-        # apply_thin_page_rule already noindexes slugs from index_hold.held_slugs
-        # before the promotion loop. That function now enriches Fast-Track and
-        # unions copy_source holds, so the build does not need a second pass.
+    def test_build_indexes_tool_pages_and_does_not_apply_the_thin_rule(self) -> None:
+        # The Nov 4 thin-page rule is gone. The build lists tool pages except
+        # Kagi Search and does not re-apply data/noindex_list.json.
         site = (ROOT / "build_site.py").read_text(encoding="utf-8")
-        start = site.index("def apply_thin_page_rule")
-        body = site[start : site.index("import atexit as _axq", start)]
-        self.assertLess(body.index("held=_ih.held_slugs"), body.index("for x in sorted"))
+        self.assertNotIn("def apply_thin_page_rule", site)
+        self.assertNotIn("NEW_TOOL_CAP", site)
+        self.assertNotIn("THIN_WORDS", site)
+        self.assertNotIn("build_noindex_list", site)
+        self.assertIn("publish_tool_pages", site)
+        extras = (ROOT / "build_extras.py").read_text(encoding="utf-8")
+        self.assertIn("KAGI_TOOL_ID=5699", extras)
         hold = (ROOT / "index_hold.py").read_text(encoding="utf-8")
         self.assertLess(hold.index("enrich_fast_track_before_flip"), hold.index("return held"))
         self.assertLess(hold.index("prepare_before_index()"), hold.index("return held"))

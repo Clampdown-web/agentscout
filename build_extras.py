@@ -150,6 +150,143 @@ def add_noindex(html):
 def strip_noindex(html):
     """Remove a noindex robots meta (kept pages must stay indexable); idempotent (TASK-18)."""
     return re.sub(r'\n?<meta name="robots" content="noindex[^"]*">\n?',"",html,count=1)
+# Kagi Search (tools.json id 5699) stays noindex. Every other tool page is indexable.
+# Owner decision, Dec 2 2026, 12:36 PM Pacific: the Nov 4 thin-page rule, the daily
+# new-page cap, and the index hold/admit files no longer keep a tool page out.
+KAGI_TOOL_ID=5699
+SITEMAP_URL_LIMIT=50000
+SITEMAP_BYTE_LIMIT=50*1024*1024
+_DATE_MOD=re.compile(r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})')
+_ISO_DAY=re.compile(r"^\d{4}-\d{2}-\d{2}$")
+def kagi_slug(tools):
+    """Slug for tool id 5699. Falls back to kagi-search when the row is absent."""
+    for x in tools or []:
+        if isinstance(x,dict) and x.get("id")==KAGI_TOOL_ID:
+            return x.get("slug") or "kagi-search"
+    return "kagi-search"
+def _read_head(path,n=4000):
+    try: return open(path,encoding="utf-8").read(n)
+    except OSError: return ""
+def _page_has_noindex(path):
+    return 'name="robots" content="noindex' in _read_head(path)
+def _page_lastmod(path,tool):
+    m=_DATE_MOD.search(_read_head(path,12000))
+    if m: return m.group(1)
+    for key in ("verified","added"):
+        val=str((tool or {}).get(key) or "")
+        if _ISO_DAY.match(val): return val
+    return ""
+def _write_if_changed(path,html):
+    cur=open(path,encoding="utf-8").read()
+    if cur==html: return False
+    open(path,"w",encoding="utf-8").write(html)
+    return True
+def _drop_sitemap_locs(path,drop):
+    """Remove <url> blocks whose <loc> is in drop. Other URLs stay, lastmod included."""
+    if not drop or not __import__("os").path.exists(path): return 0
+    kept=[]; skip=False; n=0
+    for line in open(path,encoding="utf-8").read().splitlines(True):
+        if skip:
+            if "</url>" in line: skip=False
+            continue
+        m=re.search(r"<loc>([^<]+)</loc>",line)
+        if m and m.group(1) in drop:
+            n+=1
+            if "</url>" not in line: skip=True
+            continue
+        kept.append(line)
+    if n: open(path,"w",encoding="utf-8").write("".join(kept))
+    return n
+def split_sitemap_if_needed(path="sitemap.xml"):
+    """Leave one sitemap when it is within Google's 50,000 URL and 50MB limits.
+
+    Over either limit, write sitemap-part-N.xml files and replace path with a
+    sitemap index. Returns the part count (1 when no split was needed).
+    """
+    import os
+    raw=open(path,"rb").read()
+    text=raw.decode("utf-8")
+    blocks=re.findall(r"[ \t]*<url>.*?</url>\n?",text,re.S)
+    if len(blocks)<=SITEMAP_URL_LIMIT and len(raw)<=SITEMAP_BYTE_LIMIT:
+        print(f"sitemap {path}: {len(blocks)} urls, {len(raw)} bytes")
+        return 1
+    parts=[]; cur=[]; size=200
+    for block in blocks:
+        b=block.encode("utf-8")
+        if cur and (len(cur)>=SITEMAP_URL_LIMIT or size+len(b)>SITEMAP_BYTE_LIMIT):
+            parts.append(cur); cur=[]; size=200
+        cur.append(block); size+=len(b)
+    if cur: parts.append(cur)
+    head='<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n'
+    tail="</urlset>\n"
+    names=[]
+    for i,chunk in enumerate(parts,1):
+        name=f"sitemap-part-{i}.xml"
+        open(name,"w",encoding="utf-8").write(head+"".join(chunk)+tail)
+        names.append(name)
+    index=['<?xml version="1.0" encoding="UTF-8"?>','<sitemapindex xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
+    for name in names:
+        index.append(f"  <sitemap><loc>{B}{name}</loc></sitemap>")
+    index.append("</sitemapindex>")
+    open(path,"w",encoding="utf-8").write("\n".join(index)+"\n")
+    print(f"sitemap index {path}: {len(names)} parts, {len(blocks)} urls")
+    return len(names)
+def publish_tool_pages(tools):
+    """Make every tool page indexable except Kagi Search (tool id 5699).
+
+    Strips noindex from those pages and adds any missing URLs to sitemap.xml.
+    Does not read index_hold.json, index_admit.json, or data/noindex_list.json.
+    Does not change sponsor.html or any page outside tools/.
+    """
+    import os
+    rows=[x for x in (tools or []) if isinstance(x,dict) and x.get("slug")]
+    hide=kagi_slug(rows)
+    opened=0; indexed=[]
+    for x in rows:
+        slug=x["slug"]; path=f"tools/{slug}.html"
+        if not os.path.isfile(path): continue
+        if slug==hide:
+            _write_if_changed(path, add_noindex(open(path,encoding="utf-8").read()))
+            continue
+        html=open(path,encoding="utf-8").read()
+        new=strip_noindex(html)
+        if new!=html:
+            open(path,"w",encoding="utf-8").write(new); opened+=1
+        if not _page_has_noindex(path): indexed.append(x)
+    sm="sitemap.xml"
+    if not os.path.exists(sm):
+        open(sm,"w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
+    have=set(re.findall(r"<loc>([^<]+)</loc>", open(sm,encoding="utf-8").read()))
+    drop=set()
+    for loc in have:
+        if not loc.startswith(B+"tools/") or not loc.endswith(".html"): continue
+        rel=loc[len(B):]
+        if not os.path.isfile(rel) or _page_has_noindex(rel): drop.add(loc)
+    removed=_drop_sitemap_locs(sm, drop)
+    have=set(re.findall(r"<loc>([^<]+)</loc>", open(sm,encoding="utf-8").read()))
+    add=[]
+    for x in indexed:
+        url=f"{B}tools/{x['slug']}.html"
+        if url in have: continue
+        lm=_page_lastmod(f"tools/{x['slug']}.html", x)
+        tag=f"<lastmod>{lm}</lastmod>" if lm else ""
+        add.append(f"  <url><loc>{url}</loc>{tag}</url>\n")
+    if add:
+        text=open(sm,encoding="utf-8").read()
+        if "</urlset>" not in text: raise SystemExit("sitemap.xml has no </urlset>; refusing to append tool URLs")
+        open(sm,"w",encoding="utf-8").write(text.replace("</urlset>", "".join(add)+"</urlset>", 1))
+    parts=split_sitemap_if_needed(sm)
+    write_core_sitemap(rows)
+    import build_counts as _bc
+    _bc.refresh_pages()
+    nrev=_bc.indexable_tool_pages()
+    if os.path.exists("index.html"):
+        home=open("index.html",encoding="utf-8").read()
+        home2,n=re.subn(r'(data-live-reviewed"?>)[\d,]*', lambda m: m.group(1)+f"{int(nrev):,}", home, count=1)
+        if n and home2!=home: open("index.html","w",encoding="utf-8").write(home2)
+    urls=open(sm,encoding="utf-8").read().count("<loc>") if parts==1 else sum(open(p,encoding="utf-8").read().count("<loc>") for p in __import__("glob").glob("sitemap-part-*.xml"))
+    print(f"tool pages: opened {opened}; indexable tools {len(indexed)}; kagi slug {hide} stays noindex; sitemap {urls} urls")
+    return {"opened":opened,"indexed_tools":len(indexed),"kagi":hide,"sitemap_urls":urls,"sitemap_removed":removed}
 def canonical_hrefs(page):
     """Internal links use the directory URL, never .../index.html (Nov 18 2026, indexing hygiene).
 

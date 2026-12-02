@@ -1,15 +1,10 @@
-"""Dated noindex hold for enriched tool pages.
+"""Dated hold math for enriched tool pages.
 
-A batch in data/index_hold.json stays out of the sitemap until its date,
-in America/Los_Angeles. The build lets out at most one batch per calendar
-day, oldest first, and each batch is capped at `cap` slugs (the same daily
-limit as new full tool URLs). Progress is stored on the index state dict
-the caller saves, so a second build the same day does not release another batch.
-
-The same set also keeps an unpublished copy_source hold (directory or
-research without copy_reviewed) noindex. A page that is already indexable
-is not added. Paid Fast-Track enrichment runs here, before
-apply_thin_page_rule promotes any page, so a same-day flip is not judged first.
+The build does not call this module. data/index_hold.json and
+data/index_admit.json do not noindex or hold a page. held_slugs remains so
+the old batch dates can still be checked. A page that is already indexable
+is not added to the copy_source set. Paid Fast-Track enrichment still runs
+inside prepare_before_index, before that set is returned.
 """
 
 

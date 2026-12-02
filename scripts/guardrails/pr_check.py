@@ -3,9 +3,11 @@
 
 Reads the diff of BASE_SHA...HEAD_SHA and the pull-request body in PR_BODY.
 MAIN_REF is the branch already on main (origin/main in CI). The daily free cap
-(DAILY_CAP) and paid sub-cap (PAID_DAILY_CAP) use that history, tools.json on
-main and the PR head, and the America/Los_Angeles committer date. Paid listings
-are excluded from the free cap.
+(DAILY_CAP) and paid sub-cap (PAID_DAILY_CAP) count newly added HTML files only.
+A tool page that already exists, including one that loses noindex and joins the
+sitemap, is not a new page and does not count. The caps use main's history,
+tools.json on main and the PR head, and the America/Los_Angeles committer date.
+Paid listings are excluded from the free cap.
 
 It also runs scripts/lint_listing_copy.py on listing fields added or
 changed in the PR (description, pricing_detail, long, features, FAQ answers),

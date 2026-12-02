@@ -224,7 +224,7 @@ def stale_literals(text, rel):
 
 
 def catalog_only_problems(tools, counts):
-    """Directory totals include catalog_only rows. Those rows stay noindex and out of the sitemap."""
+    """Directory totals include catalog_only rows. Those pages are indexable, except Kagi Search."""
     bad = []
     only = [row for row in tools if row.get("catalog_only")]
     if counts.get("tools") != len(tools):
@@ -232,11 +232,10 @@ def catalog_only_problems(tools, counts):
     if counts.get("catalog_only") != len(only):
         bad.append(f"site_counts.catalog_only is {counts.get('catalog_only')}, tools.json has {len(only)}")
     sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
-    for row in only:
-        slug = row.get("slug") or ""
-        if slug and f"tools/{slug}.html" in sitemap:
-            bad.append(f"sitemap includes catalog_only tools/{slug}.html")
-            break
+    if str(ROOT / "scripts") not in sys.path:
+        sys.path.insert(0, str(ROOT / "scripts"))
+    import content_check
+    bad.extend(content_check.tool_index_problems(ROOT, tools, sitemap))
     return bad
 
 

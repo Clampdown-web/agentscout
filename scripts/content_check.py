@@ -215,6 +215,60 @@ def shorten_brand_problems() -> list[str]:
     return bad
 
 
+KAGI_TOOL_ID = 5699
+SITE = "https://agentscouthq.com/"
+
+
+def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
+    """Every tools.json page is indexable and listed, except Kagi Search (id 5699).
+
+    sponsor.html stays noindex and out of the sitemap. News, alternatives,
+    redirects, search, and other non-tool pages are not checked here.
+    """
+    bad: list[str] = []
+    sponsor = root / "sponsor.html"
+    if sponsor.is_file():
+        if 'name="robots" content="noindex' not in _read(sponsor)[:2500]:
+            bad.append("sponsor.html is missing noindex")
+        if f"{SITE}sponsor.html" in sitemap:
+            bad.append("sitemap includes sponsor.html")
+    kagi = "kagi-search"
+    found = False
+    for row in tools:
+        if isinstance(row, dict) and row.get("id") == KAGI_TOOL_ID:
+            kagi = str(row.get("slug") or kagi)
+            found = True
+            break
+    if not found:
+        bad.append("tools.json has no tool id 5699 (Kagi Search)")
+    for row in tools:
+        if not isinstance(row, dict):
+            continue
+        slug = str(row.get("slug") or "")
+        if not slug:
+            continue
+        url = f"{SITE}tools/{slug}.html"
+        page = root / "tools" / f"{slug}.html"
+        if not page.is_file():
+            bad.append(f"tools/{slug}.html is missing")
+            continue
+        noindex = 'name="robots" content="noindex' in _read(page)[:2500]
+        listed = url in sitemap
+        if slug == kagi:
+            if not noindex:
+                bad.append(f"tools/{slug}.html (id 5699) is missing noindex")
+            if listed:
+                bad.append(f"sitemap includes tools/{slug}.html (id 5699)")
+            continue
+        if noindex:
+            bad.append(f"tools/{slug}.html is noindex")
+            break
+        if not listed:
+            bad.append(f"sitemap is missing tools/{slug}.html")
+            break
+    return bad
+
+
 def problems(root: Path | None = None) -> list[str]:
     global ROOT
     if root is not None:
@@ -299,17 +353,7 @@ def problems(root: Path | None = None) -> list[str]:
                 bad.append(f"site_counts.catalog_only is {counted.get('catalog_only')}, tools.json has {len(only)}")
         sm = ROOT / "sitemap.xml"
         sitemap = sm.read_text(encoding="utf-8") if sm.is_file() else ""
-        for row in only:
-            slug = row.get("slug") or ""
-            if not slug:
-                continue
-            if f"tools/{slug}.html" in sitemap:
-                bad.append(f"sitemap includes catalog_only tools/{slug}.html")
-                break
-            page = ROOT / "tools" / f"{slug}.html"
-            if page.is_file() and 'name="robots" content="noindex' not in _read(page)[:2500]:
-                bad.append(f"tools/{slug}.html is catalog_only but indexable")
-                break
+        bad.extend(tool_index_problems(ROOT, catalog, sitemap))
         by_kind["catalog_only"].append("checked")
         status_doc = ROOT / "status.json"
         link_doc = ROOT / "data" / "mcp_link_status.json"

@@ -63,8 +63,8 @@ class MagenticLiteIdentityTests(unittest.TestCase):
         self.assertIn("<span>MagenticLite</span>", self.html)
         self.assertIn("10,108 (as of 2026-10-30)", self.html)
         self.assertNotIn("42.52", self.html)
-        self.assertIn("NEW_TOOL_CAP=3", self.rule)
-        self.assertIn("THIN_WORDS=80", self.rule)
+        self.assertNotIn("NEW_TOOL_CAP", self.rule)
+        self.assertNotIn("THIN_WORDS", self.rule)
 
 
 if __name__ == "__main__":

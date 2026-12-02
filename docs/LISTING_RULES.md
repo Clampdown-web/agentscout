@@ -27,13 +27,13 @@ A new listing that fails this minimum is blocked. It is held out of publishing a
 
 A description must be at least 120 characters and at least 20 words.
 
-This floor blocks a new listing. It also blocks a page that flips from noindex to indexable.
+This floor blocks a new listing. A page that is already on main, including a page that flips from noindex to indexable, is report-only.
 
 An edit to a listing that is already on main is report-only. The rewrite of kagi-mcp is the example: the description is 86 characters and 15 words after the cleanup (a hyphenated word counts as two), and that edit must not fail the build or the pull request. The gate writes it into the report and continues.
 
 ## One sentence repeated
 
-Block a new listing, and block a noindex-to-indexable flip, when the page's own text is one sentence repeated. The description equals or nearly equals the About text, the "What is this tool?" FAQ answer, and the meta description, and there is no other sentence about that tool.
+Block a new listing when the page's own text is one sentence repeated. A page that is already on main, including a noindex-to-indexable flip, is report-only for that repeated sentence. The description equals or nearly equals the About text, the "What is this tool?" FAQ answer, and the meta description, and there is no other sentence about that tool.
 
 Template lines do not count as another sentence. Those lines are the category boilerplate, "pricing as the maker states it", "we have not verified the price", and "similar tools include".
 
@@ -45,7 +45,7 @@ The hold key is the explicit field `copy_source`. The only values that start a h
 
 The hold does not look at `maker_submitted`. On real maker listings that field is null. Today's Reviewed submission rows, including Verdict Protocol and ClaimGate, have no `maker_submitted` flag. Keying the hold on maker status would stop those rows. The older `source` field is also not the hold key. A row whose `source` is `directory` or `Reviewed submission` is not held unless `copy_source` itself is `directory` or `research`.
 
-A hold applies only to a listing that is not yet published. The build writes `noindex` on that page and leaves it out of the sitemap for that run. The row is excluded from the run. The gate still exits 0. One held row must never fail the whole build or the whole pull request.
+A `copy_source` note applies only to a listing that is not yet published. The build does not write `noindex` for that note, and it does not leave the page out of the sitemap. The gate still exits 0. One noted row must never fail the whole build or the whole pull request.
 
 A listing that is already indexable is not held. `copy_source` of directory or research, a description under the length floor, and a repeated sentence are report-only on that page. The page stays indexable. The gate writes the line into the report and continues.
 
@@ -58,7 +58,7 @@ A listing that is already indexable is not held. `copy_source` of directory or r
 
 ## Opening a page to search engines
 
-Block a flip from noindex to indexable unless the page has real enriched content, not the template:
+An existing page that flips from noindex to indexable stays indexable. The gate reports the gaps below and does not block the flip. A new listing is still blocked when it misses the new-listing minimum. The report counts an existing page that lacks:
 
 - At least 4 tool-specific sentences that are not the description repeated.
 - Verified pricing, or an explicit pricing note. A label such as Paid, Free, Freemium, or Open source counts as the maker's stated price. "See site", "unknown", and an empty price do not. A note of at least 40 characters that is not the stock "we have not verified this price" line also counts.
@@ -68,9 +68,9 @@ Compare the page with base main. A page that was already indexable on main is no
 
 ## Paid Fast-Track
 
-A paid Fast-Track listing (`fast_track`, or `listing_tier` of `fast_track`) that is promoted by a flip gets an enrichment step before that flip. The build calls `enrich_fast_track_before_flip` before it decides which pages become indexable. The step reads the enriched record already on the listing (`tool_rich.json` and `data/quality_tool_extras.json`). It does not invent copy.
+A paid Fast-Track listing (`fast_track`, or `listing_tier` of `fast_track`) that is promoted by a flip gets an enrichment step before that flip. The gate calls `enrich_fast_track_before_flip` before it reports the flip. The step reads the enriched record already on the listing (`tool_rich.json` and `data/quality_tool_extras.json`). It does not invent copy.
 
-The gate does not fail the build or the pull request for a Fast-Track listing. Same-day paid delivery is not stopped by this gate. The existing thin-page rule still keeps a one-line page noindex until the enriched fields are on the listing. After that step has real enriched content, the same run can promote the page.
+The gate does not fail the build or the pull request for a Fast-Track listing. Same-day paid delivery is not stopped by this gate. The Nov 4 thin-page rule no longer keeps a page noindex.
 
 ## Search terms in titles and descriptions
 
@@ -84,11 +84,14 @@ Product names, client names, category names, and protocol names stay required. A
 
 ## Daily free indexable page cap
 
-The daily free indexable page cap is 2. That is the owner rule as of 28 Nov 2026, 11:01 AM Pacific. Paid listings sit outside this free cap.
+The daily free indexable page cap is 2. That is the owner rule as of 28 Nov 2026, 11:01 AM Pacific, and it counts only a newly added HTML file. Paid listings sit outside this free cap. Opening a tool page that already exists does not count. The Nov 4 build cap (`NEW_TOOL_CAP`) is removed and does not noindex a page. Owner decision, 2 Dec 2026, 12:36 PM Pacific.
 
 ## Already on the site
 
-Listings already on main keep their pages. The gate reports them. It blocks a new listing that misses the new-listing minimum, and it blocks a noindex-to-indexable flip that breaks the length rule, the one-sentence rule, or the enrichment bar above. A `copy_source` hold applies only to a listing that is not yet published. An already indexable listing stays indexable, including when `copy_source` is directory or research, the description is short, or the page repeats one sentence. Those are report-only. Star counts, link-check dates, and logo paths are not copy changes.
+Listings already on main keep their pages. The gate reports them. It blocks a new listing that misses the new-listing minimum. It does not block a noindex-to-indexable flip of an existing page. A `copy_source` note does not noindex a page. An already indexable listing stays indexable, including when `copy_source` is directory or research, the description is short, or the page repeats one sentence. Those are report-only. Star counts, link-check dates, and logo paths are not copy changes.
 
-## Pages kept out of Google on purpose (gentle cut, Dec 2 2026)
-`data/noindex_list.json` lists pages that stay live and linked but are built `noindex,follow` and left out of `sitemap.xml` and `sitemap-core.xml` (`build_noindex_list.py`, called at the end of `apply_thin_page_rule` and `_quality_finish` in `build_site.py`; the build fails if a listed page is still indexable or listed). Canonicals and titles are unchanged, and the pages stay in the site search. To change the list, edit the data file; `python3 build_noindex_list.py` applies it to committed pages, `--check` reports, `--revert` undoes it. Owner checkpoints: movement check Jan 2, 2027; go-deeper decision Jan 30, 2027.
+## Tool pages in the index (Dec 2 2026)
+
+Owner decision, 2 Dec 2026, 12:36 PM Pacific. Every tool page is indexable and listed in `sitemap.xml`, including catalog-only rows. Kagi Search (tool id 5699) stays `noindex,follow` and out of the sitemap. `sponsor.html` stays `noindex,follow` and out of the sitemap. News stories, non-kept alternatives, redirects, and utility pages that were already `noindex` stay as they are.
+
+`data/noindex_list.json` is empty. The build does not apply it. `python3 build_noindex_list.py --revert` undoes a previous cut. `data/index_hold.json` and `data/index_admit.json` are not read by the build and do not noindex or hold a page.
