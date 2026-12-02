@@ -15,8 +15,8 @@ from html import unescape
 from urllib.parse import urlparse
 
 SITE = "https://agentscouthq.com"
-DAILY_CAP = 2  # free new indexable pages per PT day (owner, 28 Nov 2026)
-PAID_DAILY_CAP = 2  # paid indexable pages allowed the same day, outside the free cap
+DAILY_CAP = None  # no daily limit on free new indexable pages (owner removed the 2-a-day cap, 2 Dec 2026); counts are still reported
+PAID_DAILY_CAP = None  # no daily limit on paid indexable pages either (owner, 2 Dec 2026)
 PAID_TIERS = frozenset({"fast_track", "category_pin", "featured_49", "sponsor", "weekly_sponsor"})
 HEURISTIC = (
     "This check does not rebuild the site in CI. build_site.py calls the network, "
@@ -474,22 +474,9 @@ def reason_is_real(text: str) -> bool:
 
 
 def reason_problem(body: str, pages: list[str]) -> str | None:
-    if not pages:
-        return None
-    lines = reason_lines(body)
-    if any(reason_is_real(line) for line in lines):
-        return None
-    listed = ", ".join(pages)
-    if not lines:
-        return (
-            f"This PR adds an indexable page ({listed}) but the PR description has no "
-            '"Reason this page exists:" line. Add one that names a real search query or user need.'
-        )
-    return (
-        f"This PR adds an indexable page ({listed}) but the "
-        '"Reason this page exists:" line is empty or still a placeholder. '
-        "Name a real search query or user need."
-    )
+    """Retired 2 Dec 2026: a new page no longer needs a stated reason. Always None."""
+    return None
+
 
 def tool_slug_from_url(url: str) -> str | None:
     """Slug for a tool page URL such as /tools/kurodyne or /tools/kurodyne.html; else None."""

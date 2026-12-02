@@ -3,8 +3,8 @@
 
 Four tool URLs that earned a click were later marked noindex by the thin-page
 rule (under 80 unique words and no enrichment). Enrichment from the maker's
-own pages is the rule's existing way back into the sitemap. The daily cap
-for new full pages is 15. This test does not treat an unenriched short page
+own pages is the rule's existing way back into the sitemap. There is no daily cap
+for new full pages. This test does not treat an unenriched short page
 as indexable.
 """
 from __future__ import annotations
@@ -32,8 +32,8 @@ class ClickRecoveryTests(unittest.TestCase):
         cls.rule = (ROOT / "build_site.py").read_text(encoding="utf-8")
         cls.links = (ROOT / "build_intlinks.py").read_text(encoding="utf-8")
 
-    def test_daily_cap_and_thin_threshold_unchanged(self):
-        self.assertIn("NEW_TOOL_CAP=3", self.rule)
+    def test_no_daily_cap_and_thin_threshold_unchanged(self):
+        self.assertIn("NEW_TOOL_CAP=None", self.rule)
         self.assertIn("THIN_WORDS=80", self.rule)
         self.assertIn("if enr or (not thin and (grandfather or slug in slots)):", self.rule)
 

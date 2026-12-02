@@ -21,6 +21,7 @@ and GitHub can email the repository owner.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 import time
@@ -30,6 +31,7 @@ import urllib.request
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
+import listing_template
 from pages import (
     SITE,
     canonical_problem,
@@ -175,6 +177,11 @@ def page_problems(
             )
         if not main_text(body) and not skips_empty_main(path, noindex):
             problems.append(f"{path} has no text in <main>.")
+        # Directory listing pages use the CorpusIQ look. Neon package cards are for store products only.
+        if re.match(r"^tools/[^/]+\.html$", path):
+            neon = listing_template.neon_problem(body, path)
+            if neon:
+                problems.append(neon)
         return problems, not noindex
     return problems, False
 

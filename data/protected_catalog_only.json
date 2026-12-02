@@ -1,0 +1,4 @@
+{
+  "note": "Owner rule, 2 Dec 2026: these listings stay catalog-only and noindex (live page, linked, out of every sitemap). No build or guard may promote them, and none of them counts as a sitemap-versus-noindex mismatch. Kagi Search was left catalog-only on purpose by the owner.",
+  "slugs": ["kagi-search"]
+}

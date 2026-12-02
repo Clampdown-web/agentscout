@@ -23,5 +23,5 @@
   "allowed_reviewers": ["CEO Grok", "SEO bot"],
   "explicit_pricing_note_chars": 40,
   "unverified_pricing": ["", "see site", "unknown", "not verified", "n/a", "none"],
-  "daily_free_indexable_cap": 2
+  "daily_free_indexable_cap": null
 }

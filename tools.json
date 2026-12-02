@@ -151477,7 +151477,7 @@
   },
   {
     "name": "Kagi Search",
-    "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+    "url": "https://kagi.com/",
     "description": "TypeScript-based MCP server that integrates the Kagi Search API",
     "category": "MCP servers",
     "pricing": "See site",
@@ -151493,7 +151493,7 @@
     "use_cases": [
       "connect tools via MCP"
     ],
-    "website": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+    "website": "https://kagi.com/",
     "github": "https://github.com/ac3xx/mcp-servers-kagi",
     "catalog_only": true,
     "repo": "ac3xx/mcp-servers-kagi",
@@ -165521,8 +165521,7 @@
     "id": 6225,
     "slug": "farna-control",
     "logo": "assets/logos/farna-control.png",
-    "submitted": "2026-11-26",
-    "catalog_only": true
+    "submitted": "2026-11-26"
   },
   {
     "name": "IPGeolocation.io MCP Server",
@@ -165549,8 +165548,7 @@
     "id": 6226,
     "slug": "ipgeolocation-io-mcp-server",
     "logo": "assets/logos/ipgeolocation-io-mcp-server.png",
-    "submitted": "2026-11-26",
-    "catalog_only": true
+    "submitted": "2026-11-26"
   },
   {
     "name": "Pageree",
@@ -165576,8 +165574,7 @@
     "id": 6227,
     "slug": "pageree",
     "logo": "assets/logos/pageree.png",
-    "submitted": "2026-11-26",
-    "catalog_only": true
+    "submitted": "2026-11-26"
   },
   {
     "name": "Xignifi",
@@ -165604,8 +165601,7 @@
     "id": 6228,
     "slug": "xignifi",
     "logo": "assets/logos/xignifi.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "Apidly Cloud",
@@ -165631,8 +165627,7 @@
     "id": 6229,
     "slug": "apidly-cloud",
     "logo": "assets/logos/apidly-cloud.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "BetterPPT",
@@ -165658,8 +165653,7 @@
     "id": 6230,
     "slug": "betterppt",
     "logo": "assets/logos/betterppt.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "The Automated Future AI Receptionist",
@@ -165687,8 +165681,7 @@
     "id": 6231,
     "slug": "the-automated-future-ai-receptionist",
     "logo": "assets/logos/the-automated-future-ai-receptionist.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "frisbi",
@@ -165714,8 +165707,7 @@
     "id": 6232,
     "slug": "frisbi",
     "logo": "assets/logos/frisbi.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "Free AI Generator",
@@ -165741,8 +165733,7 @@
     "id": 6233,
     "slug": "free-ai-generator",
     "logo": "assets/logos/free-ai-generator.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "SayRetouch",
@@ -165768,8 +165759,7 @@
     "id": 6234,
     "slug": "sayretouch",
     "logo": "assets/logos/sayretouch.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "Sarj AI",
@@ -165796,8 +165786,7 @@
     "id": 6235,
     "slug": "sarj-ai",
     "logo": "assets/logos/sarj-ai.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "email-validation.org MCP",
@@ -165823,14 +165812,13 @@
     "id": 6236,
     "slug": "email-validation-org-mcp",
     "logo": "assets/logos/email-validation-org-mcp.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "Motion Control AI",
     "url": "https://motioncontrolai.ai/",
     "website": "https://motioncontrolai.ai/",
-    "description": "Motion Control AI turns one character image and one motion-reference clip into a short video, mapping body rhythm and gestures onto the character. It is powered by the Kling 3.0 Motion Control model. This is a different product from the already-listed Motion Control workspace at another host. Clips are described as 3 to 15 seconds, at 720p or 1080p.",
+    "description": "Motion Control AI turns one character image and one motion-reference clip into a short video, mapping body rhythm and gestures onto the character. It is powered by the Kling Motion Control model. This is a different product from the already-listed Motion Control workspace at another host. Clips are described as 3 to 15 seconds, at 720p or 1080p.",
     "category": "video generation",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -165850,8 +165838,7 @@
     "id": 6237,
     "slug": "motion-control-ai",
     "logo": "assets/logos/motion-control-ai.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "name": "Mianvo",
@@ -165878,8 +165865,7 @@
     "id": 6238,
     "slug": "mianvo",
     "logo": "assets/logos/mianvo.png",
-    "submitted": "2026-11-27",
-    "catalog_only": true
+    "submitted": "2026-11-27"
   },
   {
     "maturity": "Active",
@@ -165900,7 +165886,6 @@
     "pricing": "Paid",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "People who have one still photo and want a short silent clip with a chosen motion, at a standard or higher-definition setting.",
     "description": "Animate Picture turns one photo into a short silent video about five seconds long. You describe one or two small movements, or leave the motion blank and use a preset. The studio accepts JPG, PNG or WebP, and it shows the original beside the result. A standard clip and a higher-definition clip draw different point amounts, and you can compare them before you run the job. The same site also keeps a library of your videos.",
     "pricing_detail": "Monthly plans started at 9.90 dollars for 1,200 points, and one-time packs started at 6.90 dollars. A standard clip was listed at 25 points and a higher-definition clip at 125 points. Checked 2 Dec 2026.",
@@ -165926,7 +165911,6 @@
     "pricing": "Paid",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "People who want a short personal rap video for a birthday, a friend or a small win, starting from a portrait and a few words.",
     "description": "AIRapMaker makes a short rap video from a portrait and a short story. Templates cover a birthday, a friend and a personal hype moment, and each one starts from a different brief. You pick the template, add the photo and the detail, and the site says the rap, the music and the picture are created together. There is no separate lyrics step. The site asks you to sign in and review the credit cost before a video is made. Preparing an idea does not spend credits.",
     "pricing_detail": "One-time credit packs were 9.90 dollars for 80 credits, 19.90 dollars for 200 credits, and 29.90 dollars for 350 credits, with no automatic renewal. A 10-second 720p birthday, friend or personal hype video was listed at 80 credits. Checked 2 Dec 2026.",
@@ -165952,7 +165936,6 @@
     "pricing": "Freemium",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "Agencies, founders and small teams who want lead follow-up, content and inbound replies handled by assistants they schedule.",
     "description": "Parallel AI is a sales and marketing platform where you set up assistants for leads, content and customer replies. The site describes lead lists, multi-channel sequences, a content engine and an always-on receptionist, connected to tools a business already uses. You set goals and schedules, and the work continues between check-ins. Plans include a trial, and the site names a starter, an entrepreneur plan and a business plan. The product page says it is built for agencies, founders and the businesses they grow.",
     "pricing_detail": "Plans started at 29 dollars a month for Starter, 119 dollars a month for Entrepreneur, and 356 dollars a month for Business, with lower prices when billed yearly. A 7-day free trial was offered. Checked 2 Dec 2026.",
@@ -165979,7 +165962,6 @@
     "pricing": "Paid",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "Pet owners who want a set of styled portraits from one clear photo, including a printable pet resume and an ID badge.",
     "description": "PawHeadshots makes a set of styled portraits from one photo of a pet. The pet set is 30 included looks plus 6 styles you pick, such as hats or glasses, for 36 images. A second offer makes 30 portraits of you and the pet together. The pet set also includes an employee-style ID badge, a profile card and a printable pet resume. The site says uploads are deleted within 3 days and finished images after 7 days.",
     "pricing_detail": "The pet set was 19.90 dollars once for 36 images. Portraits of you and your pet together were 29.90 dollars once for 30 images. Checked 2 Dec 2026.",
@@ -166005,7 +165987,6 @@
     "pricing": "Freemium",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "Pet owners who want one short vertical clip of their own pet walking up to the camera, from a single still photo.",
     "description": "Paws at You AI makes a short vertical video from one photo of a pet. In the main template the pet notices the camera, walks up, and presses a paw on the lens. A second template adds a Santa hat and a gift before the same boop. Every account can make one watermarked preview before paying for a clean download. The site says a failed generation returns the credit, and the video stars your pet rather than turning the pet into another animal.",
     "pricing_detail": "One watermarked 480p preview was free. Full 720p downloads were 6.90 dollars for 1 video, 9.90 dollars for 2, and 19.90 dollars for 5. A failed generation returns the credit. Checked 2 Dec 2026.",
@@ -166031,7 +166012,6 @@
     "pricing": "Freemium",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "People who want a blurry or noisy photo sharpened in the browser, including a small batch, without installing an editor.",
     "description": "Photo Enhancer is a browser tool that sharpens a photo and tries to lift blur and noise. You upload a JPEG, PNG, GIF or WebP up to 10 MB, and each enhance spends credits. A before-and-after view shows the change. Signed-in visitors get a daily free credit allowance, and paid plans add a monthly balance. Batch runs of 2 to 20 photos are marked as a paid feature.",
     "pricing_detail": "The free allowance was 20 credits a day, and each enhance uses 4 credits. Yearly Starter was shown at 99.90 dollars a year (8.33 dollars a month) for 400 credits a month. Pro was 249.90 dollars a year and Ultra was 499.90 dollars a year, and one-time packs were also offered. Checked 2 Dec 2026.",
@@ -166057,7 +166037,6 @@
     "pricing": "Paid",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "People who want a meme-style clip of their own photo, with a chosen effect, caption and length, downloaded as a video file.",
     "description": "MemeMotion makes a meme video from a photo and a reference effect. You pick an effect from groups such as dance, pets, music, comedy, sports or action, then choose a stage and captions. The site says the model follows the movement and timing of the reference clip. Length, resolution and a fast or higher setting change how many credits a clip uses. You can buy credits once or subscribe, and the site says there is no watermark on the paid video.",
     "pricing_detail": "Monthly plans were 29.90 dollars for 100 credits, 49.90 dollars for 300 credits, and 99.90 dollars for 800 credits. A 10-second fast video at 720p was listed at 16 credits. One-time credit purchases were also offered. Checked 2 Dec 2026.",
@@ -166111,7 +166090,6 @@
     "pricing": "Freemium",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "catalog_only": true,
     "audience_detail": "Job seekers who want a shortlist, a tailored CV and application notes inside an assistant they already use, and who still send each application themselves.",
     "description": "roTEAMnet Career Workspace connects a job search to an assistant you already use. You can search a live catalogue of roles, check what a CV actually says, and tailor a draft that stays tied to facts you saved. The site says you review every change and you submit applications yourself. An MCP connection is how Claude, ChatGPT and coding assistants reach the workspace, and you can disconnect it from your account. Credits pay for the AI actions, while browsing the catalogue and manual edits stay on the free side.",
     "pricing_detail": "Free was 0 euros with 10 welcome credits. Starter was 5.90 euros a month for 60 credits, Career was 9.90 euros a month for 180 credits, and Sprint AI was 15 euros a month for 400 credits. One-time credit top-ups were also listed. A first-time discount was displayed on the pricing page the same day. Checked 2 Dec 2026.",
@@ -166137,7 +166115,6 @@
     "category": "games",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 4525,
     "stars_checked": "2026-12-02",
     "license": "Apache-2.0",
@@ -166167,7 +166144,6 @@
     "category": "coding",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 3044,
     "stars_checked": "2026-12-02",
     "license": "Apache-2.0",
@@ -166198,7 +166174,6 @@
     "category": "frameworks",
     "pricing": "Open source + cloud",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 1981,
     "stars_checked": "2026-12-02",
     "license": "MIT",
@@ -166228,7 +166203,6 @@
     "category": "coding",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 64726,
     "stars_checked": "2026-12-02",
     "license": "MIT",
@@ -166257,7 +166231,6 @@
     "category": "coding",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 6285,
     "stars_checked": "2026-12-02",
     "license": "MIT",
@@ -166288,7 +166261,6 @@
     "category": "coding",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 1674,
     "stars_checked": "2026-12-02",
     "license": "MIT",
@@ -166319,7 +166291,6 @@
     "category": "coding",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 2683,
     "stars_checked": "2026-12-02",
     "license": "MIT",
@@ -166349,7 +166320,6 @@
     "category": "productivity",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 6237,
     "stars_checked": "2026-12-02",
     "license": "MIT",
@@ -166379,7 +166349,6 @@
     "category": "business agents",
     "pricing": "Open source",
     "source": "GitHub",
-    "catalog_only": true,
     "github_stars": 5417,
     "stars_checked": "2026-12-02",
     "license": "AGPL-3.0",

@@ -1,12 +1,12 @@
 {
- "date": "2026-12-01",
- "slug": "hermex",
- "name": "Hermex",
- "why": "A standout personal agents tool for everyday users: hermex is a native iPhone and iPad app for controlling a self-hosted Hermes agent.",
- "category": "personal agents",
- "description": "Hermex is a native iPhone and iPad app for controlling a self-hosted Hermes agent. The agent keeps running on your own server; the app connects to it over your private Tailscale network or an HTTPS tunnel, streams replies, lets you answer approval requests, manage tasks and Kanban boards, browse the agent's workspace and get push notifications when it needs you. It is free on the App Store with no in-app purchases, and its source is open.",
- "logo": "https://agentscouthq.com/assets/logos/hermex.png",
- "page": "https://agentscouthq.com/tools/hermex.html",
+ "date": "2026-12-02",
+ "slug": "koma",
+ "name": "KOMA",
+ "why": "A standout film & TV production tool for everyday users: KOMA, from Alchemint, turns a line, a script or reference media into a storyboard and a video, and the homepage also describes a CLI that tells a local AI which shots to move or generate.",
+ "category": "film & TV production",
+ "description": "KOMA, from Alchemint, turns a line, a script or reference media into a storyboard and a video, and the homepage also describes a CLI that tells a local AI which shots to move or generate. The homepage on 27 Nov 2026 listed a one-time pack at US$10 for 1,000 credits, and monthly plans from US$10 a month. Lite includes 1,000 credits each month plus 100 image-01 images. The page says each generation spends credits based on the model and settings. Named models on the page included Seedance 2.5 and MiniMax H3. The page did not show a $0 plan.",
+ "logo": "https://agentscouthq.com/assets/logos/koma.png",
+ "page": "https://agentscouthq.com/tools/koma.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -175,6 +175,10 @@
   {
    "date": "2026-12-01",
    "slug": "hermex"
+  },
+  {
+   "date": "2026-12-02",
+   "slug": "koma"
   }
  ]
 }

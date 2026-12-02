@@ -121,7 +121,7 @@ class RuleTextTests(unittest.TestCase):
         self.assertEqual(loaded["min_description_chars"], 120)
         self.assertEqual(loaded["min_description_words"], 20)
         self.assertEqual(loaded["min_unique_sentences_for_index"], 4)
-        self.assertEqual(loaded["daily_free_indexable_cap"], 2)
+        self.assertIsNone(loaded["daily_free_indexable_cap"])  # cap removed 2 Dec 2026
         self.assertEqual(loaded["allowed_reviewers"], ["CEO Grok", "SEO bot"])
         self.assertEqual(loaded["review_sources"], ["directory", "research"])
         rules = gate.load_rules(ROOT)
@@ -149,7 +149,7 @@ class RuleTextTests(unittest.TestCase):
             "86 characters",
             "Fast-Track",
             "enrich_fast_track_before_flip",
-            "daily free indexable page cap is 2",
+            "no daily cap on new free indexable pages",
             "version strings are not required",
             "technical section",
             "Product names, client names, category names, and protocol names stay required",
