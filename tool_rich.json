@@ -36667,5 +36667,39 @@
       "release_date": "2026-10-05",
       "checked": "2026-12-02"
     }
+  },
+  "corpusiq": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-02",
+    "sources": [
+      "https://www.corpusiq.io/",
+      "https://www.corpusiq.io/pricing"
+    ],
+    "long": [
+      "CorpusIQ answers questions about revenue, orders and ads from the business systems an operator already runs. Each reply names the records behind the number, and the operator can open that source.",
+      "The pricing page lists Solo, Team and Business. A 30-day trial does not ask for a card, and the site says customer data is not used to train models and the connected systems are not changed."
+    ],
+    "who": "Operators who want a cited answer about revenue, orders or ads inside ChatGPT, Claude or Perplexity.",
+    "features": [
+      "MCP server access on every plan",
+      "Cited answers with the records behind a number",
+      "Solo, Team and Business plans, plus an extra-user price",
+      "A 30-day trial that does not ask for a card"
+    ],
+    "faq": [
+      [
+        "What do the plans cost?",
+        "Solo was 29.95 dollars a month for 1 user, Team was 109.95 dollars a month for 5 users, and Business was 189.95 dollars a month for 10 users. Each extra user was 9.95 dollars. Checked 2 Dec 2026."
+      ],
+      [
+        "Does every plan include the connectors?",
+        "Yes. The pricing page says every plan includes all 40+ connectors, and MCP server access is included."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-02"
+    }
   }
 }

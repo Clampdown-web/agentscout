@@ -3415,5 +3415,18 @@
    "Schelling Add Forward link status changed from Error to OK.",
    "SE Ranking MCP link status changed from Not responding to OK."
   ]
+ },
+ {
+  "date": "2026-12-02",
+  "changes": [
+   "AgentKey link status changed from OK to Not responding.",
+   "BerthTime link status changed from OK to Error.",
+   "ESG Hub MCP Server link status changed from Error to Not responding.",
+   "ManyLives paid tools link status changed from OK to Not responding.",
+   "Moovtips \u2014 digital agency link status changed from OK to Error.",
+   "QuizOffice link status changed from OK to Not responding.",
+   "Repolode link status changed from OK to Not responding.",
+   "Wolfram MCP link status changed from OK to Not responding."
+  ]
  }
 ]

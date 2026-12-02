@@ -5532,7 +5532,10 @@
 "workflow-automation",
 "agent-frameworks"
 ],
-"atlas": [],
+"atlas": [
+"code-review",
+"token-costs"
+],
 "openqodex": [
 "code-review",
 "stem-separation"
@@ -5764,11 +5767,11 @@
 "mcp-servers"
 ],
 "zcode": [
-"parallel-orchestration",
-"chat-app-agents",
+"planning-tasks",
+"browser-automation",
 "computer-use",
-"agent-frameworks",
-"terminal-agents"
+"terminal-agents",
+"stem-separation"
 ],
 "andee": [
 "voice-phone",
@@ -6847,6 +6850,8 @@
 "games"
 ],
 "jev": [
+"agent-payments",
+"chat-app-agents",
 "computer-use",
 "mobile"
 ],
@@ -7616,7 +7621,11 @@
 ],
 "nightingale": [
 "text-to-sql",
-"local-models"
+"observability",
+"evals",
+"mcp-servers",
+"local-models",
+"rules-config"
 ],
 "openstatus": [
 "ai-sre",
@@ -7722,15 +7731,19 @@
 "video"
 ],
 "video-shotcraft": [
+"agent-frameworks",
+"video-editing",
 "video"
 ],
 "kami": [
 "vector-rag",
 "video-editing",
+"images-design",
+"mobile",
 "rules-config"
 ],
 "fireworks-tech-graph": [
-"workflow-automation",
+"local-models",
 "images-design"
 ],
 "jeecgboot": [
@@ -7779,9 +7792,7 @@
 "terminal-agents"
 ],
 "loop-engineering": [
-"multi-agent",
-"terminal-agents",
-"images-design"
+"terminal-agents"
 ],
 "pi-desktop": [
 "computer-use",
@@ -8028,11 +8039,12 @@
 "mastering"
 ],
 "openmetadata": [
-"codebase-context"
+"codebase-context",
+"sandboxes",
+"mcp-servers"
 ],
 "codeburn": [
-"token-costs",
-"local-models"
+"computer-use"
 ],
 "greptimedb": [
 "text-to-sql",
@@ -8847,7 +8859,11 @@
 "images-design"
 ],
 "floowed": [
-"vector-rag"
+"vector-rag",
+"chat-app-agents",
+"email-agents",
+"vfx-compositing",
+"rules-config"
 ],
 "grigora-mcp": [],
 "resleap": [
@@ -22045,7 +22061,7 @@
 "vector-rag"
 ],
 "anyscript": [
-"marketing-agents",
+"planning-tasks",
 "subtitles-transcripts",
 "video-editing",
 "video"
@@ -22161,5 +22177,99 @@
 "ai-dubbing-voices",
 "video",
 "images-design"
+],
+"animate-picture": [
+"agent-frameworks",
+"video-editing",
+"video"
+],
+"airapmaker": [
+"token-costs",
+"stem-separation",
+"video"
+],
+"parallel-ai": [
+"parallel-orchestration",
+"planning-tasks",
+"sales-agents",
+"marketing-agents",
+"personal-assistants"
+],
+"pawheadshots": [
+"images-design"
+],
+"paws-at-you-ai": [
+"video"
+],
+"photo-enhancer": [
+"planning-tasks",
+"browser-automation",
+"color-upscaling",
+"dialogue-cleanup"
+],
+"mememotion": [
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"corpusiq": [
+"planning-tasks",
+"observability",
+"mcp-servers"
+],
+"roteamnet-career-workspace": [
+"agent-payments",
+"video-editing"
+],
+"oh-my-game": [
+"video",
+"images-design",
+"games"
+],
+"opensrc": [
+"voice-phone",
+"terminal-agents"
+],
+"open-mercato": [
+"parallel-orchestration",
+"sales-agents",
+"browser-automation",
+"agent-frameworks",
+"terminal-agents",
+"rules-config"
+],
+"hallmark": [
+"browser-automation",
+"computer-use",
+"images-design"
+],
+"kaku": [
+"vector-rag",
+"terminal-agents",
+"images-design"
+],
+"rulesync": [
+"vector-rag",
+"multi-agent",
+"terminal-agents",
+"rules-config"
+],
+"codenomad": [
+"parallel-orchestration",
+"voice-phone",
+"browser-automation",
+"computer-use",
+"terminal-agents"
+],
+"jantt": [
+"planning-tasks",
+"browser-automation",
+"mobile"
+],
+"monkeyai": [
+"local-models",
+"images-design",
+"mobile",
+"rules-config"
 ]
 }
