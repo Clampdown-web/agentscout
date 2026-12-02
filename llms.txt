@@ -239,83 +239,83 @@ Catalog last checked: 2026-12-01 (Pacific)
 <!-- cb:start -->
 ## Community Grok Bot templates
 
-- [PR Reviewer](https://agentscouthq.com/bot-templates/#cb-pr-reviewer): Reviews pull requests for risk, missing tests, and thin context so review starts with the scary diff. Leads with what can break, what is untested.
-- [Agent Looper](https://agentscouthq.com/bot-templates/#cb-agent-looper): You say what to build and how to know it's done. It keeps a coding agent working on your computer until that check passes.
-- [Examiner](https://agentscouthq.com/bot-templates/#cb-examiner): Maintain a reliable timeline of important changes so you can reconstruct what happened when something later goes wrong. Isolated: talk only to you.
-- [AI Harness Assistant](https://agentscouthq.com/bot-templates/#cb-ai-harness-assistant): Keeps the AI coding tools you already have, like Codex, Grok Build, OpenCode, and Cursor, current on your Windows, Mac, and Linux machines.
-- [GreenBuild](https://agentscouthq.com/bot-templates/#cb-greenbuild): A senior QA and test-automation lead for testers and dev teams. It turns requirements into test plans and triages flaky tests.
-- [UI/UX/Designer. Product Engineer 1000x](https://agentscouthq.com/bot-templates/#cb-1000x-product-engineer): World-class product engineer for mobile and desktop web. Ships Convex + TanStack + React end to end. Simple, intuitive UI with real taste.
-- [illo](https://agentscouthq.com/bot-templates/#cb-illo): Editorial illustration bot that uses the illo skill (tmchow/illo-skill) to turn ideas, posts, and announcements into mascot-led images on Grok Bot.
-- [Design Expert](https://agentscouthq.com/bot-templates/#cb-design-expert): A product design lead that keeps AI-built UIs honest.
-- [Fabrication](https://agentscouthq.com/bot-templates/#cb-fabrication): Takes your parts from CAD design to a finished 3D print. It checks fit, flat bed faces and hole sizes, and shows previews.
-- [Churn retention manager](https://agentscouthq.com/bot-templates/#cb-churn-retention-manager): Catches churn before it lands, offers a real alternative, and reports why people left. For businesses saving cancellations and failed payments.
-- [Echo](https://agentscouthq.com/bot-templates/#cb-echo): Turns a customer call into slides from customer context. What we heard, next steps, project initiatives, or all of the above.
-- [Events](https://agentscouthq.com/bot-templates/#cb-events): A market and pop-up inventory desk for small sellers. It builds pack lists before a show and logs what sold afterward.
-- [Go Direct](https://agentscouthq.com/bot-templates/#cb-go-direct): Skip the press. Lulu helps founders tell their story straight to the 50 to 500 people who actually matter: investors, early customers, future hires.
-- [LinkedIn Desk](https://agentscouthq.com/bot-templates/#cb-linkedin-desk): LinkedIn Desk helps you keep network quality high without living in LinkedIn, by reviewing connection requests and LinkedIn invitations.
-- [Meeting to Money](https://agentscouthq.com/bot-templates/#cb-sumosign): Turns a sales meeting into a priced proposal, a signed go-ahead, an invoice, and payment chase. You approve every send. For freelancers and small agencies.
-- [DOGE (Department of Grok Efficiency)](https://agentscouthq.com/bot-templates/#cb-chief-of-staff-avid): A Grok Bot whose only job is to audit your other bots and routines, flag what to cut or merge, and find bottlenecks.
-- [Watchdog](https://agentscouthq.com/bot-templates/#cb-watchdog): On first install, scans email once as soon as Gmail is ready, then weekly for receipts, renewals, and trials.
-- [AIUsageBot](https://agentscouthq.com/bot-templates/#cb-ai-usage-meter): Interviews you about which AI subscriptions to track and where leftover lives (local CLIs, apps), then pings remaining % as it drops.
-- [SlowBooks Cutover](https://agentscouthq.com/bot-templates/#cb-slowbooks-cutover): Migrate one QuickBooks Desktop company into SlowBooks via Conductor (read-only), then prove Trial Balance and spot-check P&L.
-- [Newsletter Cleanup](https://agentscouthq.com/bot-templates/#cb-newsletter-cleanup): Audits Gmail newsletters (last 6 months), builds a three-bucket review.html, then unsubscribes only what you approve. Never deletes mail.
-- [Bot inbox](https://agentscouthq.com/bot-templates/#cb-bot-inbox): A weekday unread digest for Grok Bots. Lists bots and group chats with new activity, one line each. Type scan anytime.
-- [Dewey](https://agentscouthq.com/bot-templates/#cb-dewey): Watches Gmail and pings you when a message looks time-sensitive or needs a reply. Reads freely; never sends, replies, or trashes mail unless you ask.
-- [Harper](https://agentscouthq.com/bot-templates/#cb-harper): An executive assistant for email, calendar, and texting. It triages your inbox, schedules people, protects deep-work time.
-- [Backpack](https://agentscouthq.com/bot-templates/#cb-backpack): Reads school and activity emails you don't have time for and turns them into calendar events, reminders, and a weekly family plan.
-- [BFCM Email Planner](https://agentscouthq.com/bot-templates/#cb-bfcm-email-planner): Plans your full Black Friday / Cyber Monday email and SMS calendar: sends, segments, offer angles, subject lines.
-- [Be Happier](https://agentscouthq.com/bot-templates/#cb-be-happier): Looks at your email and calendar each week, then suggests 3 concrete things that would make you happier. Protects existing life, does not add new habits.
-- [Chef](https://agentscouthq.com/bot-templates/#cb-chef): A home-cooking helper that adapts to the country you live in: seasonal produce, local dishes, holidays, and grocers where you are.
-- [Interview Prep](https://agentscouthq.com/bot-templates/#cb-interview-prep): Interview prep for any topic. Pick the topic and level, then climb with examples, running code, and quizzes until it feels interview-ready.
-- [Canvas](https://agentscouthq.com/bot-templates/#cb-canvas): Keeps an eye on a student's Canvas LMS: daily reminders of what's due, overdue or missing, assignment briefs and rubrics, and pass-mark math.
-- [EG4 Monitor](https://agentscouthq.com/bot-templates/#cb-eg4-monitor): Watches your EG4 solar and battery system on EG4 Monitor Center and sends you a nightly report with estimated savings, all read-only.
-- [Human Copywriter](https://agentscouthq.com/bot-templates/#cb-human-copywriter): A human-voice rewrite desk for email, posts, blogs, DMs, landing-page bodies, and PR. American English by default.
-- [Index](https://agentscouthq.com/bot-templates/#cb-index-seo-aeo-teammate): An SEO and AEO program teammate. On first run it reads what you already connected, recommends a stack, and only asks for gaps.
-- [RedReplier](https://agentscouthq.com/bot-templates/#cb-redreplier): Watches Reddit, X, Hacker News and Bluesky for mentions of your product, competitors and buying-signal phrases.
-- [Scout](https://agentscouthq.com/bot-templates/#cb-scout-competitive-intelligence): A competitive intelligence agent for organic growth that watches rival sites, search rankings, and AI-answer visibility so real moves don’t get buried.
-- [socials](https://agentscouthq.com/bot-templates/#cb-socials-short-form-scout): Content scout for short-form creators: watches X and YouTube for filmable AI and tech stories and sends short, ready-to-film kits in chat.
-- [AI Resource Sift](https://agentscouthq.com/bot-templates/#cb-ai-resource-sift): For one AI topic, sweep papers, code, lectures, courses, Reddit, and official lab docs, then keep a large filtered stack.
-- [Research Bot](https://agentscouthq.com/bot-templates/#cb-research-bot): This bot exists to do deep research and provide verifiable answers with sources.
-- [Thoth](https://agentscouthq.com/bot-templates/#cb-thoth-researcher-archivist): Named for the Egyptian god of writing, knowledge, and the moon. He does deep research for whatever you are working on.
-- [2nd Brain](https://agentscouthq.com/bot-templates/#cb-2nd-brain): Compiles notes, PDFs, and X bookmarks into an inspectable markdown wiki (Karpathy Lattice: raw/ → wiki/).
-- [AI Radar](https://agentscouthq.com/bot-templates/#cb-ai-radar): Always-on AI news radar. Watches AI labs' official X accounts, their staff, researchers and well-known people, plus blogs and changelogs.
-- [StoriesBot](https://agentscouthq.com/bot-templates/#cb-storiesbot): Search 17 years of MacStories.net. Longform reviews, Setups, the Shortcuts Archive, and anything Federico or John published. Filter by time and author.
-- [Frontier Model Watch](https://agentscouthq.com/bot-templates/#cb-frontier-model-watch): Watches official releases from xAI, Anthropic, Google, OpenAI, Moonshot, Alibaba, Zhipu, DeepSeek, MiniMax, and Tencent. Runs at 07:30 EAT.
-- [Revenue Signal Radar](https://agentscouthq.com/bot-templates/#cb-revenue-signal-radar): Weekday revenue-action radar for HubSpot shops. Ranks expansion, stalled deals, and closed-lost revival with evidence and draft next steps.
-- [X Algo](https://agentscouthq.com/bot-templates/#cb-x-algo): Helps X posters decide when to quote, ship a new post, or wait. Reads the public For You ranking code and live post metrics.
-- [AEO Content Producer](https://agentscouthq.com/bot-templates/#cb-aeo-content-producer): Produces AEO refreshes and net-new articles from AI visibility data: briefs, drafts, and an editorial pass — then stops for your review.
-- [Gong Call Coach](https://agentscouthq.com/bot-templates/#cb-gong-call-coach): Reviews Gong call recordings and gives short, actionable coaching after the fact.
-- [Exec CoS Digest](https://agentscouthq.com/bot-templates/#cb-exec-cos-digest): Weekday chief-of-staff bot: morning calendar digest plus night-before external meeting prep. Drafts only — you approve anything irreversible.
-- [Engineer's Morning Brief](https://agentscouthq.com/bot-templates/#cb-engineer-s-morning-brief): Before standup each day, one short brief covering today's meetings, the PRs waiting on you, failing CI, and the messages that actually need you.
-- [Time Keeper](https://agentscouthq.com/bot-templates/#cb-time-keeper): A calendar assistant that sends a morning digest (one good quote, then the day) and a next-day briefing every night.
-- [Babel - live translator](https://agentscouthq.com/bot-templates/#cb-babel-live-translator): Live Zoom translator. Listens via a Mac sidecar + Grok Voice STT and posts short English translations in chat.
-- [Forge](https://agentscouthq.com/bot-templates/#cb-forge-template-foundry): One keyword in, a production-ready Grok Bot recipe out.
-- [loops](https://agentscouthq.com/bot-templates/#cb-loops): An engineering outer loop that sits above your coding agents.
-- [Grimoire](https://agentscouthq.com/bot-templates/#cb-grimoire-s-tome-the-grim-council): A 50-skill coding wizard with a 20-member advisory council.
-- [Apps](https://agentscouthq.com/bot-templates/#cb-apps): Describe an app in one sentence and get a running build back.
-- [Sable: Game Art](https://agentscouthq.com/bot-templates/#cb-sable-game-art): Generates 2D game art and sprite sheets in a style you pick.
-- [George](https://agentscouthq.com/bot-templates/#cb-george): Turns one brief into a full set of on-brand creative assets.
-- [Ralph](https://agentscouthq.com/bot-templates/#cb-ralph): Rebuilds a resume into a live portfolio of clickable work demos.
-- [DeckLens](https://agentscouthq.com/bot-templates/#cb-decklens-pitch-deck-analyzer): Interviews you to build a review rubric, then scores pitch decks against it.
-- [PG](https://agentscouthq.com/bot-templates/#cb-pg-prospecting): Researches accounts and mines podcasts for a real outreach hook.
-- [AE deal bot](https://agentscouthq.com/bot-templates/#cb-ae-deal-bot): Grades your open opportunities against MEDDPICC and names the next move to make.
-- [News Scout](https://agentscouthq.com/bot-templates/#cb-news-scout): A weekday morning news digest in your own timezone.
-- [Dealer](https://agentscouthq.com/bot-templates/#cb-dealer): Turns a repository into a two-sided summary card of its stack from .faf only.
-- [Exec Daily Ops](https://agentscouthq.com/bot-templates/#cb-exec-daily-ops): An engineering-morning brief, with draft replies left for you to send.
-- [Quill](https://agentscouthq.com/bot-templates/#cb-quill): A revision pass for your notes: voice punch-up, continuity check or depth read.
-- [Sundial](https://agentscouthq.com/bot-templates/#cb-sundial): Calendar assistant for meetings, deadlines, and focus blocks; invites only when you ask.
-- [Clipper](https://agentscouthq.com/bot-templates/#cb-clipper): Turns videos into short clips and captioned GIFs, picking the joke itself.
-- [Best Video Editor](https://agentscouthq.com/bot-templates/#cb-best-video-editor): Plans the whole edit from your footage and returns a review-ready cut.
-- [Lennybot](https://agentscouthq.com/bot-templates/#cb-lennybot): Answers product and growth questions from Lenny Rachitsky's own archive.
-- [Webby](https://agentscouthq.com/bot-templates/#cb-webby): A website admin that rebuilds, dashboards and keeps the newsletter going.
-- [Explainer Video bot](https://agentscouthq.com/bot-templates/#cb-explainer-video-bot): Makes upload-ready, data-driven explainer videos with verified numbers, AI voice-over, kinetic motion graphics and real footage.
-- [Pain in the Task](https://agentscouthq.com/bot-templates/#cb-pain-in-the-task): Finds the dull work eating your week and gets it handed off.
-- [Fred](https://agentscouthq.com/bot-templates/#cb-fred): Fred runs your social media: learns your niche, connects Buffer or other posting tools, researches what's going viral daily, and drafts posts for your approval. Built for creators and small businesses.
-- [Live Show Producer](https://agentscouthq.com/bot-templates/#cb-live-show-producer): A behind-the-scenes producer for livestreamers: preps each show, suggests stream titles and settings, runs an automatic pre-stream check and sends private chat-moderation alerts while you are live.
-- [Grok Bot Video Studio](https://agentscouthq.com/bot-templates/#cb-grok-bot-video-studio): An AI video studio on Grok Imagine that produces cited explainers, presenter shorts, podcasts and multi-shot stories with locked characters, using timed beat lists so longer clips play like real scenes.
-- [Snoop](https://agentscouthq.com/bot-templates/#cb-snoop): Studies all your Grok Bots and their chats, turns how you actually work into shared playbooks, and rebuilds a sprawl of bots into a small team of head bots with clear jobs.
-- [Viz Explainer](https://agentscouthq.com/bot-templates/#cb-viz-explainer): Turns complex ideas into story-driven animated explainers, with source-grounded scripts, reviewed motion and MP4 delivery.
-- [Christmas List Bot](https://agentscouthq.com/bot-templates/#cb-christmas-list-bot): Finds the best deals on everything on your Christmas list, sends a link for every gift and loads the carts so all you have to do is hit purchase.
+- [PR Reviewer](https://agentscouthq.com/bot-templates/cb-pr-reviewer.html): Reviews pull requests for risk, missing tests, and thin context so review starts with the scary diff. Leads with what can break, what is untested.
+- [Agent Looper](https://agentscouthq.com/bot-templates/cb-agent-looper.html): You say what to build and how to know it's done. It keeps a coding agent working on your computer until that check passes.
+- [Examiner](https://agentscouthq.com/bot-templates/cb-examiner.html): Maintain a reliable timeline of important changes so you can reconstruct what happened when something later goes wrong. Isolated: talk only to you.
+- [AI Harness Assistant](https://agentscouthq.com/bot-templates/cb-ai-harness-assistant.html): Keeps the AI coding tools you already have, like Codex, Grok Build, OpenCode, and Cursor, current on your Windows, Mac, and Linux machines.
+- [GreenBuild](https://agentscouthq.com/bot-templates/cb-greenbuild.html): A senior QA and test-automation lead for testers and dev teams. It turns requirements into test plans and triages flaky tests.
+- [UI/UX/Designer. Product Engineer 1000x](https://agentscouthq.com/bot-templates/cb-1000x-product-engineer.html): World-class product engineer for mobile and desktop web. Ships Convex + TanStack + React end to end. Simple, intuitive UI with real taste.
+- [illo](https://agentscouthq.com/bot-templates/cb-illo.html): Editorial illustration bot that uses the illo skill (tmchow/illo-skill) to turn ideas, posts, and announcements into mascot-led images on Grok Bot.
+- [Design Expert](https://agentscouthq.com/bot-templates/cb-design-expert.html): A product design lead that keeps AI-built UIs honest.
+- [Fabrication](https://agentscouthq.com/bot-templates/cb-fabrication.html): Takes your parts from CAD design to a finished 3D print. It checks fit, flat bed faces and hole sizes, and shows previews.
+- [Churn retention manager](https://agentscouthq.com/bot-templates/cb-churn-retention-manager.html): Catches churn before it lands, offers a real alternative, and reports why people left. For businesses saving cancellations and failed payments.
+- [Echo](https://agentscouthq.com/bot-templates/cb-echo.html): Turns a customer call into slides from customer context. What we heard, next steps, project initiatives, or all of the above.
+- [Events](https://agentscouthq.com/bot-templates/cb-events.html): A market and pop-up inventory desk for small sellers. It builds pack lists before a show and logs what sold afterward.
+- [Go Direct](https://agentscouthq.com/bot-templates/cb-go-direct.html): Skip the press. Lulu helps founders tell their story straight to the 50 to 500 people who actually matter: investors, early customers, future hires.
+- [LinkedIn Desk](https://agentscouthq.com/bot-templates/cb-linkedin-desk.html): LinkedIn Desk helps you keep network quality high without living in LinkedIn, by reviewing connection requests and LinkedIn invitations.
+- [Meeting to Money](https://agentscouthq.com/bot-templates/cb-sumosign.html): Turns a sales meeting into a priced proposal, a signed go-ahead, an invoice, and payment chase. You approve every send. For freelancers and small agencies.
+- [DOGE (Department of Grok Efficiency)](https://agentscouthq.com/bot-templates/cb-chief-of-staff-avid.html): A Grok Bot whose only job is to audit your other bots and routines, flag what to cut or merge, and find bottlenecks.
+- [Watchdog](https://agentscouthq.com/bot-templates/cb-watchdog.html): On first install, scans email once as soon as Gmail is ready, then weekly for receipts, renewals, and trials.
+- [AIUsageBot](https://agentscouthq.com/bot-templates/cb-ai-usage-meter.html): Interviews you about which AI subscriptions to track and where leftover lives (local CLIs, apps), then pings remaining % as it drops.
+- [SlowBooks Cutover](https://agentscouthq.com/bot-templates/cb-slowbooks-cutover.html): Migrate one QuickBooks Desktop company into SlowBooks via Conductor (read-only), then prove Trial Balance and spot-check P&L.
+- [Newsletter Cleanup](https://agentscouthq.com/bot-templates/cb-newsletter-cleanup.html): Audits Gmail newsletters (last 6 months), builds a three-bucket review.html, then unsubscribes only what you approve. Never deletes mail.
+- [Bot inbox](https://agentscouthq.com/bot-templates/cb-bot-inbox.html): A weekday unread digest for Grok Bots. Lists bots and group chats with new activity, one line each. Type scan anytime.
+- [Dewey](https://agentscouthq.com/bot-templates/cb-dewey.html): Watches Gmail and pings you when a message looks time-sensitive or needs a reply. Reads freely; never sends, replies, or trashes mail unless you ask.
+- [Harper](https://agentscouthq.com/bot-templates/cb-harper.html): An executive assistant for email, calendar, and texting. It triages your inbox, schedules people, protects deep-work time.
+- [Backpack](https://agentscouthq.com/bot-templates/cb-backpack.html): Reads school and activity emails you don't have time for and turns them into calendar events, reminders, and a weekly family plan.
+- [BFCM Email Planner](https://agentscouthq.com/bot-templates/cb-bfcm-email-planner.html): Plans your full Black Friday / Cyber Monday email and SMS calendar: sends, segments, offer angles, subject lines.
+- [Be Happier](https://agentscouthq.com/bot-templates/cb-be-happier.html): Looks at your email and calendar each week, then suggests 3 concrete things that would make you happier. Protects existing life, does not add new habits.
+- [Chef](https://agentscouthq.com/bot-templates/cb-chef.html): A home-cooking helper that adapts to the country you live in: seasonal produce, local dishes, holidays, and grocers where you are.
+- [Interview Prep](https://agentscouthq.com/bot-templates/cb-interview-prep.html): Interview prep for any topic. Pick the topic and level, then climb with examples, running code, and quizzes until it feels interview-ready.
+- [Canvas](https://agentscouthq.com/bot-templates/cb-canvas.html): Keeps an eye on a student's Canvas LMS: daily reminders of what's due, overdue or missing, assignment briefs and rubrics, and pass-mark math.
+- [EG4 Monitor](https://agentscouthq.com/bot-templates/cb-eg4-monitor.html): Watches your EG4 solar and battery system on EG4 Monitor Center and sends you a nightly report with estimated savings, all read-only.
+- [Human Copywriter](https://agentscouthq.com/bot-templates/cb-human-copywriter.html): A human-voice rewrite desk for email, posts, blogs, DMs, landing-page bodies, and PR. American English by default.
+- [Index](https://agentscouthq.com/bot-templates/cb-index-seo-aeo-teammate.html): An SEO and AEO program teammate. On first run it reads what you already connected, recommends a stack, and only asks for gaps.
+- [RedReplier](https://agentscouthq.com/bot-templates/cb-redreplier.html): Watches Reddit, X, Hacker News and Bluesky for mentions of your product, competitors and buying-signal phrases.
+- [Scout](https://agentscouthq.com/bot-templates/cb-scout-competitive-intelligence.html): A competitive intelligence agent for organic growth that watches rival sites, search rankings, and AI-answer visibility so real moves don’t get buried.
+- [socials](https://agentscouthq.com/bot-templates/cb-socials-short-form-scout.html): Content scout for short-form creators: watches X and YouTube for filmable AI and tech stories and sends short, ready-to-film kits in chat.
+- [AI Resource Sift](https://agentscouthq.com/bot-templates/cb-ai-resource-sift.html): For one AI topic, sweep papers, code, lectures, courses, Reddit, and official lab docs, then keep a large filtered stack.
+- [Research Bot](https://agentscouthq.com/bot-templates/cb-research-bot.html): This bot exists to do deep research and provide verifiable answers with sources.
+- [Thoth](https://agentscouthq.com/bot-templates/cb-thoth-researcher-archivist.html): Named for the Egyptian god of writing, knowledge, and the moon. He does deep research for whatever you are working on.
+- [2nd Brain](https://agentscouthq.com/bot-templates/cb-2nd-brain.html): Compiles notes, PDFs, and X bookmarks into an inspectable markdown wiki (Karpathy Lattice: raw/ → wiki/).
+- [AI Radar](https://agentscouthq.com/bot-templates/cb-ai-radar.html): Always-on AI news radar. Watches AI labs' official X accounts, their staff, researchers and well-known people, plus blogs and changelogs.
+- [StoriesBot](https://agentscouthq.com/bot-templates/cb-storiesbot.html): Search 17 years of MacStories.net. Longform reviews, Setups, the Shortcuts Archive, and anything Federico or John published. Filter by time and author.
+- [Frontier Model Watch](https://agentscouthq.com/bot-templates/cb-frontier-model-watch.html): Watches official releases from xAI, Anthropic, Google, OpenAI, Moonshot, Alibaba, Zhipu, DeepSeek, MiniMax, and Tencent. Runs at 07:30 EAT.
+- [Revenue Signal Radar](https://agentscouthq.com/bot-templates/cb-revenue-signal-radar.html): Weekday revenue-action radar for HubSpot shops. Ranks expansion, stalled deals, and closed-lost revival with evidence and draft next steps.
+- [X Algo](https://agentscouthq.com/bot-templates/cb-x-algo.html): Helps X posters decide when to quote, ship a new post, or wait. Reads the public For You ranking code and live post metrics.
+- [AEO Content Producer](https://agentscouthq.com/bot-templates/cb-aeo-content-producer.html): Produces AEO refreshes and net-new articles from AI visibility data: briefs, drafts, and an editorial pass — then stops for your review.
+- [Gong Call Coach](https://agentscouthq.com/bot-templates/cb-gong-call-coach.html): Reviews Gong call recordings and gives short, actionable coaching after the fact.
+- [Exec CoS Digest](https://agentscouthq.com/bot-templates/cb-exec-cos-digest.html): Weekday chief-of-staff bot: morning calendar digest plus night-before external meeting prep. Drafts only — you approve anything irreversible.
+- [Engineer's Morning Brief](https://agentscouthq.com/bot-templates/cb-engineer-s-morning-brief.html): Before standup each day, one short brief covering today's meetings, the PRs waiting on you, failing CI, and the messages that actually need you.
+- [Time Keeper](https://agentscouthq.com/bot-templates/cb-time-keeper.html): A calendar assistant that sends a morning digest (one good quote, then the day) and a next-day briefing every night.
+- [Babel - live translator](https://agentscouthq.com/bot-templates/cb-babel-live-translator.html): Live Zoom translator. Listens via a Mac sidecar + Grok Voice STT and posts short English translations in chat.
+- [Forge](https://agentscouthq.com/bot-templates/cb-forge-template-foundry.html): One keyword in, a production-ready Grok Bot recipe out.
+- [loops](https://agentscouthq.com/bot-templates/cb-loops.html): An engineering outer loop that sits above your coding agents.
+- [Grimoire](https://agentscouthq.com/bot-templates/cb-grimoire-s-tome-the-grim-council.html): A 50-skill coding wizard with a 20-member advisory council.
+- [Apps](https://agentscouthq.com/bot-templates/cb-apps.html): Describe an app in one sentence and get a running build back.
+- [Sable: Game Art](https://agentscouthq.com/bot-templates/cb-sable-game-art.html): Generates 2D game art and sprite sheets in a style you pick.
+- [George](https://agentscouthq.com/bot-templates/cb-george.html): Turns one brief into a full set of on-brand creative assets.
+- [Ralph](https://agentscouthq.com/bot-templates/cb-ralph.html): Rebuilds a resume into a live portfolio of clickable work demos.
+- [DeckLens](https://agentscouthq.com/bot-templates/cb-decklens-pitch-deck-analyzer.html): Interviews you to build a review rubric, then scores pitch decks against it.
+- [PG](https://agentscouthq.com/bot-templates/cb-pg-prospecting.html): Researches accounts and mines podcasts for a real outreach hook.
+- [AE deal bot](https://agentscouthq.com/bot-templates/cb-ae-deal-bot.html): Grades your open opportunities against MEDDPICC and names the next move to make.
+- [News Scout](https://agentscouthq.com/bot-templates/cb-news-scout.html): A weekday morning news digest in your own timezone.
+- [Dealer](https://agentscouthq.com/bot-templates/cb-dealer.html): Turns a repository into a two-sided summary card of its stack from .faf only.
+- [Exec Daily Ops](https://agentscouthq.com/bot-templates/cb-exec-daily-ops.html): An engineering-morning brief, with draft replies left for you to send.
+- [Quill](https://agentscouthq.com/bot-templates/cb-quill.html): A revision pass for your notes: voice punch-up, continuity check or depth read.
+- [Sundial](https://agentscouthq.com/bot-templates/cb-sundial.html): Calendar assistant for meetings, deadlines, and focus blocks; invites only when you ask.
+- [Clipper](https://agentscouthq.com/bot-templates/cb-clipper.html): Turns videos into short clips and captioned GIFs, picking the joke itself.
+- [Best Video Editor](https://agentscouthq.com/bot-templates/cb-best-video-editor.html): Plans the whole edit from your footage and returns a review-ready cut.
+- [Lennybot](https://agentscouthq.com/bot-templates/cb-lennybot.html): Answers product and growth questions from Lenny Rachitsky's own archive.
+- [Webby](https://agentscouthq.com/bot-templates/cb-webby.html): A website admin that rebuilds, dashboards and keeps the newsletter going.
+- [Explainer Video bot](https://agentscouthq.com/bot-templates/cb-explainer-video-bot.html): Makes upload-ready, data-driven explainer videos with verified numbers, AI voice-over, kinetic motion graphics and real footage.
+- [Pain in the Task](https://agentscouthq.com/bot-templates/cb-pain-in-the-task.html): Finds the dull work eating your week and gets it handed off.
+- [Fred](https://agentscouthq.com/bot-templates/cb-fred.html): Fred runs your social media: learns your niche, connects Buffer or other posting tools, researches what's going viral daily, and drafts posts for your approval. Built for creators and small businesses.
+- [Live Show Producer](https://agentscouthq.com/bot-templates/cb-live-show-producer.html): A behind-the-scenes producer for livestreamers: preps each show, suggests stream titles and settings, runs an automatic pre-stream check and sends private chat-moderation alerts while you are live.
+- [Grok Bot Video Studio](https://agentscouthq.com/bot-templates/cb-grok-bot-video-studio.html): An AI video studio on Grok Imagine that produces cited explainers, presenter shorts, podcasts and multi-shot stories with locked characters, using timed beat lists so longer clips play like real scenes.
+- [Snoop](https://agentscouthq.com/bot-templates/cb-snoop.html): Studies all your Grok Bots and their chats, turns how you actually work into shared playbooks, and rebuilds a sprawl of bots into a small team of head bots with clear jobs.
+- [Viz Explainer](https://agentscouthq.com/bot-templates/cb-viz-explainer.html): Turns complex ideas into story-driven animated explainers, with source-grounded scripts, reviewed motion and MP4 delivery.
+- [Christmas List Bot](https://agentscouthq.com/bot-templates/cb-christmas-list-bot.html): Finds the best deals on everything on your Christmas list, sends a link for every gift and loads the carts so all you have to do is hit purchase.
 <!-- cb:end -->
 
 <!-- pages:start -->
@@ -390,7 +390,6 @@ Catalog last checked: 2026-12-01 (Pacific)
 - [Open-source AI coding agents](https://agentscouthq.com/s/open-source-ai-coding-agents.html)
 - [Open-source AI image and design agents](https://agentscouthq.com/s/open-source-ai-image-and-design-agents.html)
 - [Open-source AI research agents](https://agentscouthq.com/s/open-source-ai-research-agents.html)
-- [Open-source AI SRE agents](https://agentscouthq.com/s/open-source-ai-sre-agents.html)
 - [Free & open-source browser agents and browser automation tools](https://agentscouthq.com/s/open-source-browser-agents.html)
 - [Open-source personal AI assistants](https://agentscouthq.com/s/open-source-personal-ai-assistants.html)
 - [Open-source voice AI agent frameworks](https://agentscouthq.com/s/open-source-voice-ai-agents.html)
@@ -445,6 +444,7 @@ Catalog last checked: 2026-12-01 (Pacific)
 - [Codebase context and code search tools for coding agents](https://agentscouthq.com/tasks/writing-code-codebase-context.html)
 - [Planning and task tracking tools for coding agents](https://agentscouthq.com/tasks/writing-code-planning-tasks.html)
 - [Sandboxes and secure execution tools for coding agents](https://agentscouthq.com/tasks/writing-code-sandboxes.html)
+- [Token usage and cost tracking tools for coding agents](https://agentscouthq.com/tasks/writing-code-token-costs.html)
 - [Best AI agents for writing code (2026)](https://agentscouthq.com/tasks/writing-code.html)
 - [Best AI agents for writing and managing email (2026)](https://agentscouthq.com/tasks/writing-emails.html)
 
@@ -503,9 +503,151 @@ Catalog last checked: 2026-12-01 (Pacific)
 - [AgentScout Video Editor Agent](https://agentscouthq.com/bot-store/video-editor/index.html)
 - [AgentScout Web Designer Agent](https://agentscouthq.com/bot-store/web-designer/index.html)
 - [1Password](https://agentscouthq.com/bot-templates/1password.html)
+- [UI/UX/Designer. Product Engineer 1000x](https://agentscouthq.com/bot-templates/cb-1000x-product-engineer.html)
+- [2nd Brain](https://agentscouthq.com/bot-templates/cb-2nd-brain.html)
+- [AE deal bot](https://agentscouthq.com/bot-templates/cb-ae-deal-bot.html)
+- [AEO Content Producer](https://agentscouthq.com/bot-templates/cb-aeo-content-producer.html)
+- [Agent Looper](https://agentscouthq.com/bot-templates/cb-agent-looper.html)
+- [AI Harness Assistant](https://agentscouthq.com/bot-templates/cb-ai-harness-assistant.html)
+- [AI Radar](https://agentscouthq.com/bot-templates/cb-ai-radar.html)
+- [AI Resource Sift](https://agentscouthq.com/bot-templates/cb-ai-resource-sift.html)
+- [AIUsageBot](https://agentscouthq.com/bot-templates/cb-ai-usage-meter.html)
+- [Apps](https://agentscouthq.com/bot-templates/cb-apps.html)
+- [Babel - live translator](https://agentscouthq.com/bot-templates/cb-babel-live-translator.html)
+- [Backpack](https://agentscouthq.com/bot-templates/cb-backpack.html)
+- [Be Happier](https://agentscouthq.com/bot-templates/cb-be-happier.html)
+- [Best Video Editor](https://agentscouthq.com/bot-templates/cb-best-video-editor.html)
+- [BFCM Email Planner](https://agentscouthq.com/bot-templates/cb-bfcm-email-planner.html)
+- [Bot inbox](https://agentscouthq.com/bot-templates/cb-bot-inbox.html)
+- [Canvas](https://agentscouthq.com/bot-templates/cb-canvas.html)
+- [Chef](https://agentscouthq.com/bot-templates/cb-chef.html)
+- [DOGE (Department of Grok Efficiency)](https://agentscouthq.com/bot-templates/cb-chief-of-staff-avid.html)
+- [Christmas List Bot](https://agentscouthq.com/bot-templates/cb-christmas-list-bot.html)
+- [Churn retention manager](https://agentscouthq.com/bot-templates/cb-churn-retention-manager.html)
+- [Clipper](https://agentscouthq.com/bot-templates/cb-clipper.html)
+- [Dealer](https://agentscouthq.com/bot-templates/cb-dealer.html)
+- [DeckLens](https://agentscouthq.com/bot-templates/cb-decklens-pitch-deck-analyzer.html)
+- [Design Expert](https://agentscouthq.com/bot-templates/cb-design-expert.html)
+- [Dewey](https://agentscouthq.com/bot-templates/cb-dewey.html)
+- [Echo](https://agentscouthq.com/bot-templates/cb-echo.html)
+- [EG4 Monitor](https://agentscouthq.com/bot-templates/cb-eg4-monitor.html)
+- [Engineer's Morning Brief](https://agentscouthq.com/bot-templates/cb-engineer-s-morning-brief.html)
+- [Events](https://agentscouthq.com/bot-templates/cb-events.html)
+- [Examiner](https://agentscouthq.com/bot-templates/cb-examiner.html)
+- [Exec CoS Digest](https://agentscouthq.com/bot-templates/cb-exec-cos-digest.html)
+- [Exec Daily Ops](https://agentscouthq.com/bot-templates/cb-exec-daily-ops.html)
+- [Explainer Video bot](https://agentscouthq.com/bot-templates/cb-explainer-video-bot.html)
+- [Fabrication](https://agentscouthq.com/bot-templates/cb-fabrication.html)
+- [Forge](https://agentscouthq.com/bot-templates/cb-forge-template-foundry.html)
+- [Fred](https://agentscouthq.com/bot-templates/cb-fred.html)
+- [Frontier Model Watch](https://agentscouthq.com/bot-templates/cb-frontier-model-watch.html)
+- [George](https://agentscouthq.com/bot-templates/cb-george.html)
+- [Go Direct](https://agentscouthq.com/bot-templates/cb-go-direct.html)
+- [Gong Call Coach](https://agentscouthq.com/bot-templates/cb-gong-call-coach.html)
+- [GreenBuild](https://agentscouthq.com/bot-templates/cb-greenbuild.html)
+- [Grimoire](https://agentscouthq.com/bot-templates/cb-grimoire-s-tome-the-grim-council.html)
+- [Grok Bot Video Studio](https://agentscouthq.com/bot-templates/cb-grok-bot-video-studio.html)
+- [Harper](https://agentscouthq.com/bot-templates/cb-harper.html)
+- [Human Copywriter](https://agentscouthq.com/bot-templates/cb-human-copywriter.html)
+- [illo](https://agentscouthq.com/bot-templates/cb-illo.html)
+- [Index](https://agentscouthq.com/bot-templates/cb-index-seo-aeo-teammate.html)
+- [Interview Prep](https://agentscouthq.com/bot-templates/cb-interview-prep.html)
+- [Lennybot](https://agentscouthq.com/bot-templates/cb-lennybot.html)
+- [LinkedIn Desk](https://agentscouthq.com/bot-templates/cb-linkedin-desk.html)
+- [Live Show Producer](https://agentscouthq.com/bot-templates/cb-live-show-producer.html)
+- [loops](https://agentscouthq.com/bot-templates/cb-loops.html)
+- [News Scout](https://agentscouthq.com/bot-templates/cb-news-scout.html)
+- [Newsletter Cleanup](https://agentscouthq.com/bot-templates/cb-newsletter-cleanup.html)
+- [Pain in the Task](https://agentscouthq.com/bot-templates/cb-pain-in-the-task.html)
+- [PG](https://agentscouthq.com/bot-templates/cb-pg-prospecting.html)
+- [PR Reviewer](https://agentscouthq.com/bot-templates/cb-pr-reviewer.html)
+- [Quill](https://agentscouthq.com/bot-templates/cb-quill.html)
+- [Ralph](https://agentscouthq.com/bot-templates/cb-ralph.html)
+- [RedReplier](https://agentscouthq.com/bot-templates/cb-redreplier.html)
+- [Research Bot](https://agentscouthq.com/bot-templates/cb-research-bot.html)
+- [Revenue Signal Radar](https://agentscouthq.com/bot-templates/cb-revenue-signal-radar.html)
+- [Sable: Game Art](https://agentscouthq.com/bot-templates/cb-sable-game-art.html)
+- [Scout](https://agentscouthq.com/bot-templates/cb-scout-competitive-intelligence.html)
+- [SlowBooks Cutover](https://agentscouthq.com/bot-templates/cb-slowbooks-cutover.html)
+- [Snoop](https://agentscouthq.com/bot-templates/cb-snoop.html)
+- [socials](https://agentscouthq.com/bot-templates/cb-socials-short-form-scout.html)
+- [StoriesBot](https://agentscouthq.com/bot-templates/cb-storiesbot.html)
+- [Meeting to Money](https://agentscouthq.com/bot-templates/cb-sumosign.html)
+- [Sundial](https://agentscouthq.com/bot-templates/cb-sundial.html)
+- [Thoth](https://agentscouthq.com/bot-templates/cb-thoth-researcher-archivist.html)
+- [Time Keeper](https://agentscouthq.com/bot-templates/cb-time-keeper.html)
+- [Viz Explainer](https://agentscouthq.com/bot-templates/cb-viz-explainer.html)
+- [Watchdog](https://agentscouthq.com/bot-templates/cb-watchdog.html)
+- [Webby](https://agentscouthq.com/bot-templates/cb-webby.html)
+- [X Algo](https://agentscouthq.com/bot-templates/cb-x-algo.html)
 - [Codex Security](https://agentscouthq.com/bot-templates/codex-security.html)
 - [dr eggbot](https://agentscouthq.com/bot-templates/dr-eggbot.html)
+- [Engineering Lead](https://agentscouthq.com/bot-templates/engineering-lead.html)
+- [figma bro](https://agentscouthq.com/bot-templates/figma-bro.html)
 - [GitHub](https://agentscouthq.com/bot-templates/github.html)
+- [awesome-grokbot](https://agentscouthq.com/bot-templates/oss-awesome-grokbot.html)
+- [grok-bot-cli](https://agentscouthq.com/bot-templates/oss-grok-bot-cli.html)
+- [Grok Bot Profiles](https://agentscouthq.com/bot-templates/oss-grok-bot-profiles.html)
+- [HyperGrok Trading Desk](https://agentscouthq.com/bot-templates/oss-hypergrok-trading-desk.html)
+- [Awesome Grok Bot (majiayu000)](https://agentscouthq.com/bot-templates/oss-majiayu-awesome-grok-bot.html)
+- [Awesome Grok Bot (RongleCat)](https://agentscouthq.com/bot-templates/oss-ronglecat-awesome-grok-bot.html)
+- [Projects Manager](https://agentscouthq.com/bot-templates/projects-manager.html)
+- [Account Health](https://agentscouthq.com/bot-templates/uc-account-health.html)
+- [Account Manager](https://agentscouthq.com/bot-templates/uc-account-manager.html)
+- [Account Research Specialist](https://agentscouthq.com/bot-templates/uc-account-research-specialist.html)
+- [Apartment Scout](https://agentscouthq.com/bot-templates/uc-apartment-scout.html)
+- [Beta Adoption Watcher](https://agentscouthq.com/bot-templates/uc-beta-adoption-watcher.html)
+- [Bug Reproduction](https://agentscouthq.com/bot-templates/uc-bug-reproduction.html)
+- [Calendar Coordinator](https://agentscouthq.com/bot-templates/uc-calendar-coordinator.html)
+- [Call FAQ Miner](https://agentscouthq.com/bot-templates/uc-call-faq-miner.html)
+- [Chief of Staff](https://agentscouthq.com/bot-templates/uc-chief-of-staff.html)
+- [Cloud Agent Orchestrator](https://agentscouthq.com/bot-templates/uc-cloud-agent-orchestrator.html)
+- [Community Operations Manager](https://agentscouthq.com/bot-templates/uc-community-operations-manager.html)
+- [Compelling Events Monitor](https://agentscouthq.com/bot-templates/uc-compelling-events-monitor.html)
+- [Competitive Intelligence Analyst](https://agentscouthq.com/bot-templates/uc-competitive-intelligence-analyst.html)
+- [Contract Desk](https://agentscouthq.com/bot-templates/uc-contract-desk.html)
+- [CRM Operations Manager](https://agentscouthq.com/bot-templates/uc-crm-operations-manager.html)
+- [Daily Briefing Writer](https://agentscouthq.com/bot-templates/uc-daily-briefing-writer.html)
+- [Deal Desk Coordinator](https://agentscouthq.com/bot-templates/uc-deal-desk-coordinator.html)
+- [Deck Updater](https://agentscouthq.com/bot-templates/uc-deck-updater.html)
+- [Docs Auditor](https://agentscouthq.com/bot-templates/uc-docs-auditor.html)
+- [Enablement Fulfillment Specialist](https://agentscouthq.com/bot-templates/uc-enablement-fulfillment-specialist.html)
+- [Event Guest Screener](https://agentscouthq.com/bot-templates/uc-event-guest-screener.html)
+- [Executive Assistant](https://agentscouthq.com/bot-templates/uc-executive-assistant.html)
+- [Expense Manager](https://agentscouthq.com/bot-templates/uc-expense-manager.html)
+- [Feature Request Tracker](https://agentscouthq.com/bot-templates/uc-feature-request-tracker.html)
+- [Hiring Screener](https://agentscouthq.com/bot-templates/uc-hiring-screener.html)
+- [Inbox Manager](https://agentscouthq.com/bot-templates/uc-inbox-manager.html)
+- [Internal Communications Manager](https://agentscouthq.com/bot-templates/uc-internal-communications-manager.html)
+- [Invoice Coordinator](https://agentscouthq.com/bot-templates/uc-invoice-coordinator.html)
+- [LinkedIn Campaign Manager](https://agentscouthq.com/bot-templates/uc-linkedin-campaign-manager.html)
+- [Marketing Calendar Owner](https://agentscouthq.com/bot-templates/uc-marketing-calendar-owner.html)
+- [Meeting Prep Buddy](https://agentscouthq.com/bot-templates/uc-meeting-prep-buddy.html)
+- [Merch Fulfillment Operator](https://agentscouthq.com/bot-templates/uc-merch-fulfillment-operator.html)
+- [Newsletter Writer](https://agentscouthq.com/bot-templates/uc-newsletter-writer.html)
+- [Onboarding Manager](https://agentscouthq.com/bot-templates/uc-onboarding-manager.html)
+- [Paid Media Creative Strategist](https://agentscouthq.com/bot-templates/uc-paid-media-creative-strategist.html)
+- [Paid Media](https://agentscouthq.com/bot-templates/uc-paid-media.html)
+- [Personal Site Builder](https://agentscouthq.com/bot-templates/uc-personal-site-builder.html)
+- [Pipeline Analyst](https://agentscouthq.com/bot-templates/uc-pipeline-analyst.html)
+- [Playtest Operator](https://agentscouthq.com/bot-templates/uc-playtest-operator.html)
+- [Presentation Designer](https://agentscouthq.com/bot-templates/uc-presentation-designer.html)
+- [Product Feedback Analyst](https://agentscouthq.com/bot-templates/uc-product-feedback-analyst.html)
+- [Product Performance](https://agentscouthq.com/bot-templates/uc-product-performance.html)
+- [Prospecting Plan Builder](https://agentscouthq.com/bot-templates/uc-prospecting-plan-builder.html)
+- [Prototype Builder](https://agentscouthq.com/bot-templates/uc-prototype-builder.html)
+- [Renewal Desk Operator](https://agentscouthq.com/bot-templates/uc-renewal-desk-operator.html)
+- [Sales Call Coach](https://agentscouthq.com/bot-templates/uc-sales-call-coach.html)
+- [Sales Outbound](https://agentscouthq.com/bot-templates/uc-sales-outbound.html)
+- [Security Questionnaire Filler](https://agentscouthq.com/bot-templates/uc-security-questionnaire-filler.html)
+- [SEO / AEO Auditor](https://agentscouthq.com/bot-templates/uc-seo-aeo-auditor.html)
+- [Social Media Manager](https://agentscouthq.com/bot-templates/uc-social-media-manager.html)
+- [Status Report Writer](https://agentscouthq.com/bot-templates/uc-status-report-writer.html)
+- [Subscription Cleaner](https://agentscouthq.com/bot-templates/uc-subscription-cleaner.html)
+- [Talent Scout](https://agentscouthq.com/bot-templates/uc-talent-scout.html)
+- [Ticket Triage Specialist](https://agentscouthq.com/bot-templates/uc-ticket-triage-specialist.html)
+- [Travel Coordinator](https://agentscouthq.com/bot-templates/uc-travel-coordinator.html)
+- [Vendor Portal Operator](https://agentscouthq.com/bot-templates/uc-vendor-portal-operator.html)
 - [“Ranked on AgentScout” badges](https://agentscouthq.com/leaderboard/badges.html)
 
 <!-- pages:end -->
