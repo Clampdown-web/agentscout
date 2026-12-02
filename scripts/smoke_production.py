@@ -112,6 +112,19 @@ PAGES = (
         "canonical": f"{SITE}/best/open-source-mcp-servers.html",
         "fast_track": True,
     },
+    {"path": "/compare/aider-vs-claude-code.html", "title": ("Aider", "AgentScout"), "canonical": f"{SITE}/compare/aider-vs-claude-code.html", "fast_track": False},
+    {
+        "path": "/guides/how-to-crawl-websites-for-ai-agents.html",
+        "title": ("AI web crawler", "AgentScout"),
+        "canonical": f"{SITE}/guides/how-to-crawl-websites-for-ai-agents.html",
+        "fast_track": False,
+    },
+    {
+        "path": "/tools/goplus-security-mcp.html",
+        "title": ("GoPlus Security MCP", "AgentScout"),
+        "canonical": f"{SITE}/tools/goplus-security-mcp.html",
+        "fast_track": False,
+    },
     {
         "path": "/generate",
         "title": ("Free AI Image Generator", "AgentScout"),

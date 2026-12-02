@@ -59,7 +59,7 @@ class MagenticLiteIdentityTests(unittest.TestCase):
         )
         self.assertIn(BLOG, self.html)
         self.assertIn('href="https://github.com/microsoft/magentic-ui"', self.html)
-        self.assertIn("<title>MagenticLite: next generation of Magentic-UI</title>", self.html)
+        self.assertIn("<title>MagenticLite: next generation of Magentic-UI · AgentScout</title>", self.html)
         self.assertIn("<span>MagenticLite</span>", self.html)
         self.assertIn("10,108 (as of 2026-10-30)", self.html)
         self.assertNotIn("42.52", self.html)
