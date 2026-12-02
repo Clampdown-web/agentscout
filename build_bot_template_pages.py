@@ -22,9 +22,35 @@ SITE = bt.SITE
 D = bt.D
 MARK = "<!-- btx-catalog -->"
 CHECKED = "2026-12-02"
-# GitHub organization avatar. scripts/add_tools.py treats an org avatar as the
-# logo and a personal account photo as not a logo. galleonlabs is an Organization.
-ORG_LOGO = {"oss-hypergrok-trading-desk"}
+# Real marks found for these templates. Each file is a square PNG, at least 64px,
+# at most 20KB, and it opened as an image. The credit is the line on the page.
+# galleonlabs is a GitHub organization, so its avatar counts (scripts/add_tools.py).
+REAL_LOGOS = {
+    "oss-hypergrok-trading-desk": (
+        "icons/gh-galleonlabs.png",
+        "The picture is the galleonlabs organization mark on GitHub.",
+    ),
+    "oss-awesome-grokbot": (
+        "icons/logo-oss-awesome-grokbot.png",
+        "The picture is the awesome-grokbot favicon from the project site.",
+    ),
+    "cb-illo": (
+        "icons/logo-cb-illo.png",
+        "The picture is the illo skill mark from illo-skill.com.",
+    ),
+    "cb-dealer": (
+        "icons/logo-cb-dealer.png",
+        "The picture is the FAF mark from faf.one.",
+    ),
+    "cb-forge-template-foundry": (
+        "icons/logo-cb-forge-template-foundry.png",
+        "The picture is the God of Prompt mark from godofprompt.ai.",
+    ),
+    "cb-grok-bot-video-studio": (
+        "icons/logo-cb-grok-bot-video-studio.png",
+        "The picture is the SMF Works mark from smfworks.com.",
+    ),
+}
 EMOJI = re.compile(r"[\U0001F000-\U0001FAFF\u2600-\u27BF\uFE0F\u200D]")
 HOW = re.compile(
     r"^(Never|Do not|Don't|If |On first|You approve|You sign|Ask |Type |Daily |Weekday|After |Before |Only )",
@@ -112,11 +138,16 @@ def instructions(sents):
 
 
 def picture(rec):
+    found = REAL_LOGOS.get(rec["id"])
+    if found:
+        path, credit = found
+        if os.path.exists(f"{D}/{path}"):
+            return path, f"{rec['name']} logo", credit
     path = rec["logo"]
     if not path or not os.path.exists(f"{D}/{path}"):
         return None, f"{rec['name']} icon", "No separate product logo was on the listing, so this page does not show one."
-    if rec["id"] in ORG_LOGO:
-        return path, f"{rec['name']} logo", ""
+    if rec["kind"] == "oss" and rec["id"] not in REAL_LOGOS:
+        return path, f"{rec['name']} creator photo", "The picture is the GitHub account photo, not a separate product logo."
     if rec["kind"] == "official" or rec.get("logo_src") == "x-share-image":
         return path, f"{rec['name']} icon", "The picture is the listing's shared icon, not a separate product logo."
     return path, f"{rec['name']} creator photo", "The picture is the creator's account photo, not a separate product logo."
@@ -357,6 +388,13 @@ def patch_index(recs):
         else:
             s = s.replace(name, repl, 1)
         s = s.replace(f'"url": "{rec["url"]}"', f'"url": "{SITE}/{D}/{local}"')
+        found = REAL_LOGOS.get(rec["id"])
+        if found:
+            pat = rf'(id="{re.escape(rec["id"])}"[^>]*><img class="bt-ic logo" src=")[^"]+(" alt=")[^"]+'
+            s2, n = re.subn(pat, rf'\1{found[0]}\2{esc(rec["name"])} logo', s, count=1)
+            if n != 1:
+                raise SystemExit(f"index image missing for {rec['id']}")
+            s = s2
     s = s.replace(
         "AgentScout hosts the index and the short description. The Add button opens the publisher's own listing, repo, or marketplace.",
         "AgentScout hosts a page for each of the 195 templates, plus this index. The Add button still opens the publisher's own listing, repo, or marketplace.",
@@ -403,7 +441,7 @@ def logo_report(recs):
     missing = []
     for rec in recs:
         kind, _alt, note = picture(rec)
-        if rec["id"] in ORG_LOGO and kind:
+        if rec["id"] in REAL_LOGOS and kind:
             continue
         missing.append((rec["id"], rec["name"], rec["kind"], note))
     return missing
@@ -418,6 +456,8 @@ def write_all():
     n = 0
     thin = []
     for rec in recs:
+        if not picture(rec)[0]:
+            raise SystemExit(f"{rec['id']} has no image")
         pool = by_kind[rec["kind"]]
         html_out = render(rec, shell, related(rec, pool))
         if 'content="noindex' in html_out:
