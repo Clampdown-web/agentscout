@@ -26,6 +26,9 @@ def _cut_words(s, n):
 
 
 def fix_title(raw):
+    import build_title_brand as TB
+    if TB.has_brand(raw):  # owner rule: the brand stays; shorten the description part instead
+        return html.escape(TB.brand_title(html.unescape(raw), TMAX), quote=False)
     t = raw
     for a, b in TITLE_STEPS:
         if len(t) <= TMAX:

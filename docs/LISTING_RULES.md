@@ -74,6 +74,8 @@ The gate does not fail the build or the pull request for a Fast-Track listing. S
 
 ## Search terms in titles and descriptions
 
+Every page `<title>` ends with ` · AgentScout` (owner rule, Dec 1 2026). When a title is over the cap (65 for tool pages and news, 60 for other pages) the description part is shortened and the brand stays. `build_title_brand.py` runs at the end of `build_site.py` and fails the build if any title lacks AgentScout. For a quick fix on committed HTML, run `python3 build_title_brand.py`; `python3 build_title_brand.py --check` only reports.
+
 Owner decision, 28 Nov 2026, 11:01 AM Pacific.
 
 Web addresses (URLs, endpoints, and IP addresses) and version strings are not required search terms. Leave them out of descriptions and meta descriptions. Put them in the technical section of the page only.

@@ -35,9 +35,13 @@ def _set(s: str, attr: str, name: str, value: str) -> str:
     )
 
 
-def apply_one(html_s: str, title: str | None, description: str | None) -> str:
+def apply_one(html_s: str, title: str | None, description: str | None, rel: str = "tools/") -> str:
     s = html_s
     if title:
+        sys.path.insert(0, str(REPO_DEFAULT))
+        import build_title_brand as TB  # owner rule: every page title keeps AgentScout
+        if not TB.has_brand(title):
+            title = TB.brand_title(title, TB.CAP_TOOLS if rel.startswith(("tools/", "news/")) else TB.CAP_OTHER)
         value = html.escape(title, quote=True)
         s = re.sub(r"<title>.*?</title>", f"<title>{value}</title>", s, count=1, flags=re.S)
         s = _set(s, "property", "og:title", value)
@@ -73,7 +77,7 @@ def apply_paths(repo: Path, paths: list[str] | None = None) -> list[str]:
         if not target.is_file():
             continue
         original = target.read_text()
-        updated = apply_one(original, title, description)
+        updated = apply_one(original, title, description, rel)
         if updated != original:
             target.write_text(updated)
             changed.append(rel)

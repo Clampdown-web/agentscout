@@ -277,7 +277,7 @@ class ApplyOverridesTests(unittest.TestCase):
             "Sandscale: Firecracker sandboxes for Claude Code",
             "Sandscale runs Firecracker microVM sandboxes for Claude Code, with an MCP server at mcp.sandscale.dev.",
         )
-        self.assertIn("<title>Sandscale: Firecracker sandboxes for Claude Code</title>", updated)
+        self.assertIn("<title>Sandscale: Firecracker sandboxes for Claude Code · AgentScout</title>", updated)
         self.assertIn(
             'content="Sandscale runs Firecracker microVM sandboxes for Claude Code, with an MCP server at mcp.sandscale.dev."',
             updated,
