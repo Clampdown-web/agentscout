@@ -37,15 +37,16 @@ def test_keep_list():
 
 
 def test_sitemap_drop():
-    assert X.sitemap_drop(B + "news/2026/11/some-story.html")
-    assert X.sitemap_drop(B + "news/2026/10/another-story.html")
-    assert X.sitemap_drop(B + "best/cognee-alternatives.html")
-    assert X.sitemap_drop(B + "best/langchain-alternatives.html")
+    assert not X.sitemap_drop(B + "news/2026/11/some-story.html")
+    assert not X.sitemap_drop(B + "news/2026/10/another-story.html")
+    assert not X.sitemap_drop(B + "best/cognee-alternatives.html")
+    assert not X.sitemap_drop(B + "best/langchain-alternatives.html")
     assert X.sitemap_drop(B + "sponsor.html")
     assert not X.sitemap_drop(B + "news.html")
     assert not X.sitemap_drop(B + "news/")
     assert not X.sitemap_drop(B + "news/2026/11/")
     assert not X.sitemap_drop(B + "news/2026/10/")
+    assert not X.sitemap_drop(B + "news/2026/12/")
     for k in KEEP:
         assert not X.sitemap_drop(B + "best/" + k + ".html"), f"kept page dropped: {k}"
     assert not X.sitemap_drop(B + "best/best-mcp-servers-2026.html")
@@ -110,10 +111,10 @@ def check_built_tree():
         return
     locs = _locs(sm)
     stories = [u for u in locs if re.match(r"https://agentscouthq\.com/news/\d{4}/\d{2}/[^/]+\.html$", u)]
-    assert not stories, f"story pages in sitemap: {stories[:5]}"
+    assert stories, "story pages missing from sitemap"
     nonkept = [u for u in locs if re.match(r"https://agentscouthq\.com/best/([a-z0-9-]+)-alternatives\.html$", u)
                and u.split("/")[-1][:-5] not in KEEP]
-    assert not nonkept, f"non-kept alternatives in sitemap: {nonkept[:5]}"
+    assert nonkept, "non-kept alternatives missing from sitemap"
     assert B + "sponsor.html" not in locs, "sponsor.html is in the sitemap"
     for k in KEEP:
         assert B + "best/" + k + ".html" in locs, f"kept page missing from sitemap: {k}"
@@ -121,23 +122,19 @@ def check_built_tree():
         assert u in locs, f"news hub missing from sitemap: {u}"
     hubs = [u for u in locs if re.match(r"https://agentscouthq\.com/news/\d{4}/\d{2}/$", u)]
     assert hubs, "no monthly news hubs in sitemap"
-    print(f"built-tree sitemap ok: {len(locs)} locs, 0 story pages, 0 non-kept alternatives, "
+    print(f"built-tree sitemap ok: {len(locs)} locs, {len(stories)} story pages, {len(nonkept)} non-kept alternatives, "
           f"20/20 kept alternatives, sponsor out, {len(hubs)} monthly hubs")
 
     assert _noindex(ROOT / "sponsor.html"), "sponsor.html has no noindex meta"
     story_files = sorted(p for p in (ROOT / "news").glob("*/*/*.html") if p.name != "index.html")
     assert story_files, "no built news story pages found"
-    bad = [str(p.relative_to(ROOT)) for p in story_files if not _noindex(p)]
-    assert not bad, f"story pages without noindex: {bad[:5]}"
+    bad = [str(p.relative_to(ROOT)) for p in story_files if _noindex(p)]
+    assert not bad, f"story pages still noindex: {bad[:5]}"
     alt_files = sorted((ROOT / "best").glob("*-alternatives.html"))
-    bad = [str(p.relative_to(ROOT)) for p in alt_files
-           if p.name[:-5] not in KEEP and not _noindex(p)]
-    assert not bad, f"non-kept alternatives without noindex: {bad[:5]}"
-    bad = [str(p.relative_to(ROOT)) for p in alt_files
-           if p.name[:-5] in KEEP and _noindex(p)]
-    assert not bad, f"kept alternatives wrongly noindexed: {bad[:5]}"
-    print(f"built-tree noindex ok: {len(story_files)} story pages + "
-          f"{len(alt_files) - len(KEEP)} non-kept alternatives noindexed, 20 kept indexable")
+    bad = [str(p.relative_to(ROOT)) for p in alt_files if _noindex(p) and 'http-equiv="refresh"' not in _head(p)]
+    assert not bad, f"alternatives pages still noindex: {bad[:5]}"
+    print(f"built-tree noindex ok: {len(story_files)} story pages and "
+          f"{len(alt_files)} alternatives pages indexable; sponsor stays noindex")
 
     # Honest titles / H1s / meta descriptions: no catalog total anywhere.
     # preview/ is a stale test snapshot, not an indexed page, so it is out of scope.

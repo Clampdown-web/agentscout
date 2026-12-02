@@ -1,11 +1,9 @@
 #!/usr/bin/env python3
 """Indexability guard for the Oct 20-24 Web click pages.
 
-Four tool URLs that earned a click were later marked noindex by the thin-page
-rule (under 80 unique words and no enrichment). Enrichment from the maker's
-own pages is the rule's existing way back into the sitemap. The daily cap
-for new full pages is 15. This test does not treat an unenriched short page
-as indexable.
+Those four tool URLs stay indexable. The Nov 4 thin-page rule is gone, so a
+short unenriched tool page is indexable too. Kagi Search (id 5699) is the
+tool-page exception and is not one of these four.
 """
 from __future__ import annotations
 
@@ -32,10 +30,10 @@ class ClickRecoveryTests(unittest.TestCase):
         cls.rule = (ROOT / "build_site.py").read_text(encoding="utf-8")
         cls.links = (ROOT / "build_intlinks.py").read_text(encoding="utf-8")
 
-    def test_daily_cap_and_thin_threshold_unchanged(self):
-        self.assertIn("NEW_TOOL_CAP=3", self.rule)
-        self.assertIn("THIN_WORDS=80", self.rule)
-        self.assertIn("if enr or (not thin and (grandfather or slug in slots)):", self.rule)
+    def test_thin_page_rule_is_not_in_the_build(self):
+        self.assertNotIn("NEW_TOOL_CAP", self.rule)
+        self.assertNotIn("THIN_WORDS", self.rule)
+        self.assertNotIn("def apply_thin_page_rule", self.rule)
 
     def test_enriched_click_pages_are_eligible_and_in_the_sitemap(self):
         for slug in ENRICHED:
@@ -57,9 +55,11 @@ class ClickRecoveryTests(unittest.TestCase):
         page = (ROOT / "tools" / "scout-outcrawl.html").read_text(encoding="utf-8")
         self.assertNotIn("92.5", page)
 
-    def test_a_short_unenriched_page_stays_noindex(self):
+    def test_a_short_unenriched_page_is_indexable(self):
         found = None
         for tool in self.tools.values():
+            if tool.get("id") == 5699 or tool["slug"] == "kagi-search":
+                continue
             if tool["slug"] in self.rich:
                 continue
             if _words(tool.get("description") or "") >= 80:
@@ -68,10 +68,9 @@ class ClickRecoveryTests(unittest.TestCase):
             if not path.exists():
                 continue
             head = path.read_text(encoding="utf-8")[:2500]
-            if 'name="robots" content="noindex' not in head:
-                continue
+            self.assertNotIn('name="robots" content="noindex', head, tool["slug"])
             loc = f"https://agentscouthq.com/tools/{tool['slug']}.html"
-            self.assertNotIn(loc, self.sitemap)
+            self.assertIn(loc, self.sitemap, tool["slug"])
             found = tool["slug"]
             break
         self.assertIsNotNone(found)
