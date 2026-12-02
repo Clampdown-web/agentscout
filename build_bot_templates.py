@@ -96,6 +96,9 @@ def detail(e,shell,rel):
     s=e["slug"]; nm=esc(e["name"]); cr=esc(e["creator"]); title=f'{e["name"]}: Grok Bot template by {e["creator"]}'
     md=f'{e["name"]} by {e["creator"]}: {e["desc"]}'; url=f"{SITE}/{D}/{s}.html"
     h=shell
+    # The shell page (haggle-bot.html) is on data/noindex_list.json, so it carries noindex,follow. Generated pages must
+    # not inherit that: they start indexable, and build_noindex_list.apply() re-hides only the pages on the list.
+    h=re.sub(r'<meta name="robots" content="[^"]*">','<meta name="robots" content="index,follow">',h,count=1)
     h=re.sub(r'<title>.*?</title>',f'<title>{esc(title)} · AgentScout</title>',h,count=1)
     h=re.sub(r'(<meta name="description" content=")[^"]*',lambda m:m.group(1)+esc(md),h,count=1)
     h=re.sub(r'(<link rel="canonical" href=")[^"]*',lambda m:m.group(1)+url,h,count=1)
