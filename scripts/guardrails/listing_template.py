@@ -43,9 +43,12 @@ def neon_problem(document: str, path: str) -> str | None:
     )
 
 
+REDIRECT_STUB = re.compile(r"""<meta[^>]+http-equiv=["']refresh["']""", re.I)
+
+
 def stylesheet_problem(document: str, path: str) -> str | None:
-    if STYLESHEET.search(document or ""):
-        return None
+    if STYLESHEET.search(document or "") or REDIRECT_STUB.search(document or ""):
+        return None  # a "Moved" redirect stub has no layout, so it has no stylesheet either
     return f"{path} does not load ../styles.css, so it is not on the shared CorpusIQ listing template."
 
 

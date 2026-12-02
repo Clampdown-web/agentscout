@@ -458,8 +458,8 @@ def _has_enrichment(x,rich):
     r=rich.get(x["slug"]) or {}
     if any(r.get(k) for k in ENRICH_FIELDS): return True
     # First-party MCP probe (Nov 18 2026, indexing content): a server that responded
-    # to our own handshake counts as enriched. The daily new-page cap still gates
-    # admission in apply_thin_page_rule; this only changes the enriched signal.
+    # to our own handshake counts as enriched. Admission is decided in apply_thin_page_rule (there is
+    # no daily new-page cap); this only changes the enriched signal.
     return build_extras.mcp_responded(x["slug"])
 def _is_thin_tool(x,rich):
     """Short or boilerplate tool copy with no enrichment fields. Enriched pages are not thin."""
