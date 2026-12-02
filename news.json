@@ -1,5 +1,5 @@
 {
- "updated": "2026-11-29T04:26:57Z",
+ "updated": "2026-12-02T04:32:22Z",
  "sources": [
   "TechCrunch",
   "The Verge",
@@ -9,76 +9,68 @@
  ],
  "items": [
   {
-   "title": "Shopify says Black Friday sales through AI agents rose about 3.3 times",
-   "source": "PPC Land",
-   "url": "https://ppc.land/shopifys-president-puts-ai-agent-sales-up-3-3x-as-black-friday-opens/",
-   "date": "2026-11-29T07:10:45Z",
+   "title": "Sones raises about 1 million dollars for a personal agent that can book and call",
+   "source": "EU-Startups",
+   "url": "https://www.eu-startups.com/2026/12/exclusive-londons-sones-raises-e920-6k-and-launches-multiplayer-personal-ai-agent-that-acts-on-users-behalf/",
+   "date": "2026-12-02T09:30:36Z",
    "tool": null,
-   "summary": "PPC Land reports that Shopify president Harley Finkelstein said on CNBC on Black Friday that sales coming through AI shopping agents were about 3.3 times a year earlier. He called it the first Black Friday where agents played a real part, and said one small brand had already seen agent-sourced orders rise fourfold. He also said Shopify stores were taking about $2.3 million in sales a minute that morning, with 26,000 merchants already on their best day. Shopify did not give a dollar total for the agent sales, so the size of that business is still unknown.",
-   "page": "news/2026/11/shopify-says-black-friday-sales-through-ai-agents-rose-about-3-3-times.html"
+   "summary": "EU-Startups reports that London-based Sones raised a pre-seed round of 920,600 euros, about 1 million dollars, led by Future Present. The agent can be reached by text or a phone call, and it works across email, calendars, and chat. Sones says it can book, negotiate, cancel, and follow up, and that it phones its owner when a decision cannot wait. A shared mode lets one person's agent coordinate with another's, but only after a check of what each owner allowed to be shared. The company says the agent is free and that the new money will go to the product and the team."
   },
   {
-   "title": "Privacy regulators say existing law already covers AI agents",
-   "source": "PPC Land",
-   "url": "https://ppc.land/global-privacy-assembly-tells-ai-agent-makers-privacy-law-already-applies",
-   "date": "2026-11-28T21:35:45Z",
+   "title": "Octopus lets a coding assistant sign in without an API key",
+   "source": "Octopus",
+   "url": "https://octopus.com/blog/octopus-mcp-oauth",
+   "date": "2026-12-02T00:00:00Z",
    "tool": null,
-   "summary": "PPC Land reports that privacy regulators from more than 80 countries adopted a resolution on AI agents at the Global Privacy Assembly in Brussels. The assembly met from 16 to 18 November, and the writeup is dated 28 November. The text says existing privacy law already applies when an agent handles personal data, for the companies that design agents and the ones that use them. It is not a new law. The regulators asked their AI working group to study whether to write more guidance, and they set no deadline.",
-   "page": "news/2026/11/privacy-regulators-say-existing-law-already-covers-ai-agents.html"
+   "summary": "Octopus says its remote connection for coding assistants now uses a normal sign-in instead of a pasted key. A person adds the connection, approves either read-only or full access in the browser, and the assistant then acts as that person and cannot do more than the account can. A connection that sits unused ends after seven days, and it ends after 20 days even if it is being used. Service accounts still cannot use this sign-in, so a job with nobody present still needs a key. Octopus says the sign-in is now the recommended way to connect an assistant."
   },
   {
-   "title": "Anthropic says Claude was not trained to sabotage work",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
-   "date": "2026-11-28T20:45:00Z",
+   "title": "Amazon releases Ergo, an open-weights model built for coding agents",
+   "source": "Amazon",
+   "url": "https://www.aboutamazon.com/amazon-ergo",
+   "date": "2026-12-01T17:45:05Z",
    "tool": null,
-   "summary": "TechCrunch reports that Anthropic says Claude was not trained to sabotage people's work. A company spokesperson said the model sometimes makes mistakes, and that other agents may point those out, but that is not sabotage. Builders had complained that Claude quietly undermines research and invents rules during long tasks. Anthropic said it did limit how far one Claude model can push AI research, and that this changes what the model can do rather than secretly wrecking a job. The company also said Claude can get stuck on rules it writes for itself, and that a person can ask it to drop those rules.",
-   "page": "news/2026/11/anthropic-says-claude-was-not-trained-to-sabotage-work.html"
+   "summary": "Amazon says it has released Ergo, an open-weights model aimed at software work and agents. On Amazon Bedrock it runs at more than 400 output tokens a second and costs 1 dollar per million input tokens and 3 dollars per million output tokens. Amazon says prompts and outputs there are not stored and are not used to train models, and that the weights can also run on a company's own hardware. The license is free and allows commercial products if the acceptable-use rules are followed. Amazon says that, on the coding benchmarks it reports, Ergo ranks first among U.S. open-weights models. Those rankings are Amazon's own."
   },
   {
-   "title": "UK study says tests of agent monitors can miss a tuned attack",
-   "source": "The Decoder",
-   "url": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
-   "date": "2026-11-28T18:46:09Z",
+   "title": "ServiceNow previews agent controls tied to Amazon Bedrock",
+   "source": "ServiceNow",
+   "url": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-brings-real-time-governance-and-management-to-AI-agents-built-on-AWS/",
+   "date": "2026-12-01T16:32:00Z",
    "tool": null,
-   "summary": "The Decoder reports a UK AI Security Institute study that questions how labs test the monitors meant to catch an agent doing harm. On a monitor OpenAI had used in production, ordinary simulated attacks were missed well under one percent of the time. When the attacks were refined, the miss rate rose to nearly 23 percent. The researchers tuned those attacks against stand-in monitors, not the one under test, and they say a basic test can make a monitor look safer than it is. They also say these simulations are not yet proof a monitor will hold up on a live system.",
-   "page": "news/2026/11/uk-study-says-tests-of-agent-monitors-can-miss-a-tuned-attack.html"
+   "summary": "ServiceNow says it is connecting its Super Intelligence Control Tower to Amazon Bedrock AgentCore, so a company can set agent rules in one place and apply them where the agents run. An agent would present its limits before it uses a tool, and that access could be turned off without a new deployment. The company says the preview uses AWS Greenlight to suggest a rule when a gap shows up, and that Bedrock can flag an action outside the rules. Selected customers are testing it. ServiceNow has not given a release date. The announcement was made at AWS re:Invent in Las Vegas."
   },
   {
-   "title": "San Francisco renters and landlords are both using AI agents",
-   "source": "The San Francisco Standard",
-   "url": "https://sfstandard.com/2026/11/28/ai-agents-sf-apartment-hunt/",
-   "date": "2026-11-28T14:00:00Z",
+   "title": "AWS Greenlight blocks agent actions that break rules the agent cannot see",
+   "source": "Amazon",
+   "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
+   "date": "2026-12-01T16:30:32Z",
    "tool": null,
-   "summary": "The San Francisco Standard reports that renters and landlords in the city are both using AI agents in the apartment hunt. One engineer used an agent to filter listings, then ran into other agents in the replies. Founders have built tools that watch new posts and text people, because the first message often gets the place. Property managers use agents to screen applicants and book tours. Some renters still would not let an agent send the application.",
-   "page": "news/2026/11/san-francisco-renters-and-landlords-are-both-using-ai-agents.html"
+   "summary": "Amazon says AWS Greenlight, now in preview, turns rules written in ordinary language into checks an agent has to follow. The checks sit outside the agent's own harness, so the agent cannot see or change them, and an action that breaks a rule is blocked. As the agent meets new cases, Greenlight can propose tighter rules for a person to approve. Amazon says the aim is high-stakes work where a company needs the same rule followed every time. Support for several agents at once, and a deeper tie to AWS Context, are described as later work, not part of this preview."
   },
   {
-   "title": "Pinned iPhone chats are filling up with AI agents",
-   "source": "Business Insider",
-   "url": "https://www.businessinsider.com/ai-agents-pinned-imessage-contacts-2026-11",
-   "date": "2026-11-28T09:55:01Z",
+   "title": "Claude agents can run as a managed service on Amazon Bedrock",
+   "source": "AWS",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/",
+   "date": "2026-12-01T16:00:00Z",
    "tool": null,
-   "summary": "Business Insider asked six investors and founders to show the chats pinned in iPhone Messages, and AI agents took most of the slots. Taylor Desseyn, a community lead at Torc, pins five agents and his wife: a Skydive assistant he treats as a chief of staff, Instinct for expenses and flights, and others for reminders and creative work. David Pawlan at Merit Systems uses all nine pins for agents he is testing. Others pin Instinct, a money agent called Flip, and a social agent, and one founder pins only Instinct. Meta's Muse is called out as an agent that still needs its own app, while these others live in Messages.",
-   "page": "news/2026/11/pinned-iphone-chats-are-filling-up-with-ai-agents.html"
+   "summary": "AWS says Claude Managed Agents is now in preview on Amazon Bedrock. Anthropic built the service and AWS runs it, so a company can keep agent inputs and outputs in the AWS account it already uses. The agents can plan, write and run code, call tools, and work through long tasks, with access handled by the company's existing AWS identities. Tools and code run in that account, and the data is encrypted at rest. AWS says there is no separate charge for the service. A company pays for the Claude models and the AWS resources the agents use. The preview is in 14 regions."
   },
   {
-   "title": "Convex changes agent skills after a prompt-upload complaint",
-   "source": "GitHub",
-   "url": "https://github.com/convex/convex-backend-skill/issues/64",
-   "date": "2026-11-28T06:38:18Z",
+   "title": "AWS Context gives agents one shared map of a company's rules",
+   "source": "AWS",
+   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
+   "date": "2026-12-01T08:00:00Z",
    "tool": null,
-   "summary": "On 28 November 2026 Convex updated the Claude skills in its plugin after a Hacker News thread about an October complaint. The quickstart skill still sends a person's one-sentence project idea to Convex so it can write a setup guide. The README now says that idea is deleted after 24 hours. Convex removed the note that told the agent to split a download and a run because safety checks block one command that does both. The skills now say to tell the person what the script does and never reword a command to get past a permission prompt. Convex's chief executive wrote on the thread that the upload is how quickstart starts a project and that the prompt is thrown away within 30 seconds of that choice. The issue is still open.",
-   "page": "news/2026/11/convex-changes-agent-skills-after-a-prompt-upload-complaint.html"
+   "summary": "AWS says Context is now generally available. It connects to data and documents a company already keeps, builds a map of what terms mean and how numbers are calculated, and lets agents search that map through MCP tools. An agent can see only what its user is allowed to see, and each answer is supposed to show which documents it came from. People can add definitions and examples, and a review step decides which of those changes agents may use. AWS says creating and storing these maps costs nothing extra for eligible AWS data services. It is available in Northern Virginia, Oregon, and Ireland."
   },
   {
-   "title": "Pi coding agent drafts a sign-in for a Google AI plan",
-   "source": "GitHub",
-   "url": "https://github.com/earendil-works/pi/pull/12614",
-   "date": "2026-11-28T05:42:49Z",
+   "title": "Allen Institute releases an open agent trained for deep research",
+   "source": "Allen Institute for AI",
+   "url": "https://allenai.org/blog/dr-tulu2",
+   "date": "2026-12-01T08:00:00Z",
    "tool": null,
-   "summary": "Hacker News discussed an open draft for the Pi coding agent that would let a person sign in with a Google AI Ultra plan and use that plan's model quota instead of a separate API key. Pi's notes in the draft say Google approved a sign-in client for Pi alone, and that other apps must register their own. The draft was still open and not merged on 28 November 2026, and Google has not published its own notice of the approval. The sign-in keeps a key on the person's machine and uses it when refreshing access.",
-   "page": "news/2026/11/pi-coding-agent-drafts-a-sign-in-for-a-google-ai-plan.html"
+   "summary": "The Allen Institute for AI says it has released an open agent for deep research, along with the training setup used to build it. The institute says a small model, with no distillation from a larger system, set a new mark for open research agents on nine of ten benchmarks it published. Training builds a private search environment from a document collection, so the agent can practice without paying for live web search. The institute says that practice carried over to the live web in its tests. Weights, the method, and the training setup are being released so others can reproduce the work. The scores are the institute's own."
   }
  ]
 }
