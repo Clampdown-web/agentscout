@@ -733,6 +733,10 @@ def seo(t,urls):
             if _hs:
                 _lede+=" "+e(_hs)
         _pre=f'<p class="tcount" style="margin:0 0 6px;font-size:14px;color:var(--muted)">There are {fmt_n(n)} {e(_cn)}{f" ({fmt_n(_nd)} discontinued hidden)" if _nd else ""}: {e(_bs.price_line(items))}.</p>'+_chips
+        if c=="business agents":
+            _pre=('<p>The cards are the shelf. <a href="../guides/how-to-choose-ai-agents-for-your-business.html">How to choose AI agents for your business</a> covers which job to hand off first, what the pricing models look like, and how to test one for a week.</p>')+_pre
+        elif c=="customer support":
+            _pre=('<p>Answering repeat tickets is the usual first job for an agent. <a href="../guides/how-to-choose-ai-agents-for-your-business.html">How to choose AI agents for your business</a> walks through that choice, the cost, and a one-week test.</p>')+_pre
         if c=="crypto":  # Wallet safety sub-section + Moves funds explainer (Oct 21 2026, owner-approved)
             _ws=[x for x in items if x.get("wallet_safety")]; _mf=sum(1 for x in items if x.get("moves_funds"))
             if _ws: _pre+=(f'<section id="wallet-safety" aria-labelledby="wallet-safety-h"><h2 id="wallet-safety-h" style="font-size:18px;margin:24px 0 6px">Wallet safety</h2>'
