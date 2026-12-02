@@ -44,7 +44,7 @@ PAGES=[
  '<a href="../tasks/personal-assistants.html">AI agents for personal assistance</a> · <a href="../tasks/chat-apps.html">Agents in chat apps</a>'),
 ("ai-business-agents","Best AI Agents for Business Teams",lambda x:x["category"]=="business agents","maturity",20,
  "Ready-made AI agents for business work: operations, finance, support, sales and back-office tasks.",
- '<a href="../tasks/business-automation.html">Running business operations</a> · <a href="../categories/customer-support.html">Customer support category</a> · <a href="../categories/sales-marketing.html">Sales &amp; marketing category</a>'),
+ '<a href="../tasks/business-automation.html">Running business operations</a> · <a href="../categories/customer-support.html">Customer support category</a> · <a href="../categories/sales-marketing.html">Sales &amp; marketing category</a> · <a href="../guides/how-to-choose-ai-agents-for-your-business.html">How to choose AI agents for your business</a>'),
 ("crypto-ai-agents","Best Crypto AI Agents",lambda x:x["category"]=="crypto","maturity",20,
  "AI agents, MCP servers and toolkits for crypto: on-chain data, wallets, DeFi and research. None of this is financial advice.",
  '<a href="../tasks/crypto-and-wallets.html">Crypto and wallets</a> · <a href="../tasks/trading.html">Trading</a> · <a href="../tasks/smart-contract-security.html">Smart contract security</a>'),
@@ -60,7 +60,7 @@ PAGES=[
 # best/ai-sales-marketing-agents removed Oct 18 2026: same tools as categories/sales-marketing (redirect in redirects.json)
 ("ai-customer-support-agents","Best AI Customer Support Agents",lambda x:x["category"]=="customer support","maturity",20,
  "AI agents and platforms that answer customer questions, resolve support tickets and hand off to a person when needed.",
- '<a href="../categories/customer-support.html">Customer support category</a> · <a href="../for/customer-support-teams.html">AI agents for customer support teams</a> · <a href="ai-business-agents.html">AI agents for business teams</a>'),  # restored as a real best-of page Oct 29 2026 (owner-approved)
+ '<a href="../categories/customer-support.html">Customer support category</a> · <a href="../for/customer-support-teams.html">AI agents for customer support teams</a> · <a href="ai-business-agents.html">AI agents for business teams</a> · <a href="../guides/how-to-choose-ai-agents-for-your-business.html">How to choose AI agents for your business</a>'),  # restored as a real best-of page Oct 29 2026 (owner-approved)
 # best/local-ai-models-and-runtimes removed Oct 18 2026: same tools as categories/models-local-runtimes (redirect in redirects.json)
 ]
 OLD=[("mcp-servers-for-claude-code","Best MCP servers for Claude Code"),("mcp-servers-for-cursor","Best MCP servers for Grok Build (formerly Cursor)"),("mcp-servers-for-codex","Best MCP servers for Codex"),("cursor-alternatives","Grok Build (formerly Cursor) alternatives")]
