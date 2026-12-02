@@ -107,9 +107,8 @@ def visit_rel(slug):
 def sponsored_badge(slug):
     """Visible affiliate label. Same span on best, compare, category, leaderboard, and status rows."""
     return ' <span class="b">Affiliate link</span>' if slug in sponsored_slugs() else ""
-# Indexing quality (TASK-18): which alternatives pages stay indexable, and which URLs
-# must never reach sitemap.xml. The keep list lives in data/index_keep_alternatives.json
-# so it can change without touching code.
+# The keep list in data/index_keep_alternatives.json no longer decides indexability.
+# Alternatives pages stay in the sitemap (owner, Dec 2 2026, 1:26 PM PT).
 _KEPT_ALTS=None
 def kept_alternatives():
     global _KEPT_ALTS
@@ -117,8 +116,6 @@ def kept_alternatives():
         try: _KEPT_ALTS=set(json.load(open("data/index_keep_alternatives.json")).get("keep") or [])
         except Exception: _KEPT_ALTS=set()
     return _KEPT_ALTS
-_STORY_RE=re.compile(r"^https://agentscouthq\.com/news/\d{4}/\d{2}/[^/]+\.html$")
-_ALT_RE=re.compile(r"^https://agentscouthq\.com/best/([a-z0-9-]+)-alternatives\.html$")
 # Real free-tool pages. They stay indexable, so the sitemap writer has to list
 # them. build_growth appends them, then the next full sitemap rewrite dropped them.
 FREE_TOOL_SITEMAP=["free-tools/ai-tool-launch-day-checklist.html","free-tools/roast-my-ai-tool-listing.html"]
@@ -133,14 +130,10 @@ def indexable_extra_urls():
         out.append(B+rel)
     return out
 def sitemap_drop(u):
-    """True when a URL must not appear in sitemap.xml (TASK-18): news story pages,
-    non-kept alternatives pages, and sponsor.html. Monthly news hubs, news.html and
-    the kept alternatives pages are unaffected."""
-    if u==B+"sponsor.html": return True
-    if _STORY_RE.match(u): return True
-    m=_ALT_RE.match(u)
-    if m and m.group(1)+"-alternatives" not in kept_alternatives(): return True
-    return False
+    """True when a URL must not appear in sitemap.xml: sponsor.html.
+    News stories, monthly hubs, and alternatives pages stay. Redirect stubs are
+    left out by the writers that emit them, not by this filter."""
+    return u==B+"sponsor.html"
 NOINDEX_TAG='<meta name="robots" content="noindex,follow">'
 def add_noindex(html):
     """Insert a noindex,follow robots meta after <head>; idempotent (TASK-18)."""
@@ -596,7 +589,7 @@ def build(t):
     import glob as _g; urls+=[B+"bot-templates/"]+[B+"bot-templates/"+_os2.path.basename(x) for x in sorted(_g.glob("bot-templates/*.html")) if not x.endswith("/index.html")]  # Bot templates (launched Oct 19 2026 PT)
     _have=set(urls); urls+=[B+x for x in sorted(_g.glob("best/*-alternatives.html")) if B+x not in _have and 'http-equiv="refresh"' not in open(x).read(4000)]  # kept alternatives pages stay in the sitemap (Oct 20 2026)
     import build_guides; urls+=build_guides.pages()
-    urls=[u for u in urls if not sitemap_drop(u)]  # TASK-18: story pages, non-kept alternatives and sponsor.html leave the sitemap
+    urls=[u for u in urls if not sitemap_drop(u)]  # sponsor.html leaves the sitemap; stories and alternatives stay
     urls+=indexable_extra_urls()  # free tools the growth step publishes; a later full sitemap rewrite used to drop them
     sm=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in [B+s for s in SITEMAP_SEED]+[f"{B}tools/{x['slug']}.html" for x in t]+urls:

@@ -92,6 +92,8 @@ Listings already on main keep their pages. The gate reports them. It blocks a ne
 
 ## Tool pages in the index (Dec 2 2026)
 
-Owner decision, 2 Dec 2026, 12:36 PM Pacific. Every tool page is indexable and listed in `sitemap.xml`, including catalog-only rows. Kagi Search (tool id 5699) stays `noindex,follow` and out of the sitemap. `sponsor.html` stays `noindex,follow` and out of the sitemap. News stories, non-kept alternatives, redirects, and utility pages that were already `noindex` stay as they are.
+Owner decision, 2 Dec 2026, 12:36 PM Pacific. Every tool page is indexable and listed in `sitemap.xml`, including catalog-only rows. Kagi Search (tool id 5699) stays `noindex,follow` and out of the sitemap. `sponsor.html` stays `noindex,follow` and out of the sitemap.
+
+Owner decision, 2 Dec 2026, 1:26 PM Pacific. News story pages and the monthly news hubs are indexable, including `news/2026/12/`. Alternatives pages under `best/` are indexable whether or not they are on `data/index_keep_alternatives.json`. Redirect stubs, outreach drafts, `r/` sample reports, launches pages, stale category pager pages, and the utility pages that were already `noindex` stay as they are.
 
 `data/noindex_list.json` is empty. The build does not apply it. `python3 build_noindex_list.py --revert` undoes a previous cut. `data/index_hold.json` and `data/index_admit.json` are not read by the build and do not noindex or hold a page.
