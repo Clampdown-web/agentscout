@@ -13,6 +13,7 @@ import re
 import sys
 from collections import defaultdict
 from datetime import date
+from html import unescape
 from html.parser import HTMLParser
 from pathlib import Path
 
@@ -158,12 +159,72 @@ def _local_asset(page: Path, ref: str) -> str | None:
     return None
 
 
+def title_brand_problems(root: Path) -> list[str]:
+    """Fail when tools/cursor.html drops the AgentScout brand from <title>.
+
+    A site-wide check would fail on the pages already shortened without the
+    brand (more than a handful, mostly tools/). This guard covers the tool
+    page the production smoke test reads. shorten() in build_seo.py keeps the
+    brand on later tool-page rebuilds when a branded candidate fits the cap.
+    """
+    path = root / "tools" / "cursor.html"
+    if not path.is_file():
+        return []
+    match = re.search(r"<title>(.*?)</title>", path.read_text(encoding="utf-8", errors="replace"), re.S | re.I)
+    title = " ".join(unescape(match.group(1)).split()) if match else ""
+    if "AgentScout" in title and "Cursor" in title:
+        return []
+    return [f"tools/cursor.html title {title!r} must contain AgentScout and Cursor"]
+
+
+def shorten_brand_problems() -> list[str]:
+    """The tool-page shortener must keep ' · AgentScout' when that still fits."""
+    import build_seo
+
+    long = "Grok Build (formerly Cursor): what it does, pricing and alternatives · AgentScout"
+    page = f"<title>{long}</title>"
+    counts = {"title_shortened": 0, "title_still_long": 0}
+    out = build_seo.shorten(
+        "tools/cursor.html",
+        page,
+        {"cursor": "Grok Build (formerly Cursor)"},
+        counts,
+    )
+    match = re.search(r"<title>(.*?)</title>", out, re.S)
+    title = unescape(match.group(1)) if match else ""
+    bad: list[str] = []
+    if not title.endswith(" · AgentScout"):
+        bad.append(f"shorten() dropped the AgentScout brand: {title!r}")
+    if "Cursor" not in title:
+        bad.append(f"shorten() dropped Cursor: {title!r}")
+    if len(title) > build_seo.MAXT:
+        bad.append(f"shorten() left a tool title over {build_seo.MAXT}: {len(title)} chars {title!r}")
+    # A shorter name whose full pricing line plus the brand fits must not lose the brand.
+    name = "BrowserTools MCP"
+    full = f"{name}: what it does, pricing and alternatives · AgentScout"
+    out2 = build_seo.shorten(
+        "tools/browsertools-mcp.html",
+        f"<title>{full}</title>",
+        {"browsertools-mcp": name},
+        counts,
+    )
+    match2 = re.search(r"<title>(.*?)</title>", out2, re.S)
+    title2 = unescape(match2.group(1)) if match2 else ""
+    if not title2.endswith(" · AgentScout"):
+        bad.append(f"shorten() dropped the brand from a title that can keep it: {title2!r}")
+    return bad
+
+
 def problems(root: Path | None = None) -> list[str]:
     global ROOT
     if root is not None:
         ROOT = root
     bad: list[str] = []
     by_kind: dict[str, list[str]] = defaultdict(list)
+    bad.extend(title_brand_problems(ROOT))
+    # The shortener lives in this repo, not in a caller's fixture tree.
+    if root is None or ROOT == Path(__file__).resolve().parents[1]:
+        bad.extend(shorten_brand_problems())
 
     connect = ROOT / "mcp" / "connect.html"
     if connect.is_file():
