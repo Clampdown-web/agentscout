@@ -1,6 +1,6 @@
 """Technical SEO pass for the recently added page groups (tool pages, best-of, /s/, /for/, free tools, categories, homepage).
 Idempotent post-processing, run at the end of build_site.py:
-- shortens <title>/og:title over 65 chars on every generated page group (drops brand, then year; keeps the tool name),
+- shortens <title>/og:title over the cap (tool pages 65, other groups 60). Tool pages keep ' · AgentScout' when any branded candidate fits, trying shorter name forms before an unbranded title. Other groups still drop the brand, then the year.
 - adds twitter:title / twitter:description / twitter:image mirrored from the Open Graph tags when missing,
 - adds BreadcrumbList + ItemList JSON-LD to the best/, s/, for/ and categories/ hubs."""
 import glob,re,json,html
@@ -17,10 +17,43 @@ def _settitle(s,new):
     s=re.sub(r'(<meta name="twitter:title" content=")[^"]*(")',lambda m:m.group(1)+v+m.group(2),s,1)
     return s
 MAXT=65  # tool pages; Google shows about 60. Guide and category titles use 60 (see shorten).
+BRAND=" · AgentScout"
 def _generic(t):
     """Brand first, then the year, then both; keeps the meaning of the title."""
     a=re.sub(r" · AgentScout$| \| AgentScout$","",t); b=t.replace(" (2026)",""); c=a.replace(" (2026)","")
     return [a,b,c]
+def _keeps_brand(t):
+    return t.endswith(BRAND) or t.endswith(" | AgentScout")
+def _name_forms(n):
+    """Full listing name, then shorter forms (no parenthetical, then the part before a subtitle)."""
+    forms=[]
+    def add(x):
+        x=re.sub(r"\s+"," ",str(x or "")).strip(" -–—:;")
+        if x and x not in forms: forms.append(x)
+    add(n)
+    add(re.sub(r"\s*\([^)]*\)","",n))
+    for sep in (" — "," – "," - ",": "):
+        if sep in n: add(n.split(sep,1)[0])
+    return forms
+def _tool_cands(t,n):
+    """Branded candidates first (shorter name forms included), then unbranded fallbacks."""
+    branded=[]; plain=[]
+    def add(cand, keep):
+        cand=re.sub(r"\s+"," ",str(cand or "")).strip()
+        if keep and cand.endswith(" | AgentScout"): cand=cand[:-len(" | AgentScout")].rstrip()+BRAND
+        if not cand or cand==t: return
+        bucket=branded if keep else plain
+        if cand not in bucket: bucket.append(cand)
+    for cand in _generic(t):
+        add(cand, _keeps_brand(cand))
+    if n:
+        for name in _name_forms(n):
+            for suf in (": pricing and alternatives",": alternatives",""):
+                add(name+suf+BRAND, True)
+        for name in _name_forms(n):
+            for suf in (": pricing and alternatives",": alternatives"):
+                add(name+suf, False)
+    return branded, plain
 def shorten(f,s,names,c):
     t=_attr(s,r"<title>(.*?)</title>"); 
     if not t: return s
@@ -29,8 +62,12 @@ def shorten(f,s,names,c):
     if len(t)<=limit: return s
     cands=[]
     if f.startswith("tools/"):
-        n=names.get(f[6:-5])
-        if n: cands=_generic(t)+[f"{n}: pricing and alternatives · AgentScout",f"{n}: pricing and alternatives",f"{n}: alternatives · AgentScout",f"{n}: alternatives",f"{n} · AgentScout"]
+        n=names.get(f[6:-5]) if f.endswith(".html") else None
+        branded, plain=_tool_cands(t,n)
+        # Never drop ' · AgentScout' when a branded candidate still fits the cap.
+        for cand in branded:
+            if len(cand)<=limit: c["title_shortened"]+=1; return _settitle(s,cand)
+        cands=plain
     elif f.startswith("tasks/"):
         x=re.sub(r" \(\d+ tools\)","",t); cands=_generic(t)+[x]+_generic(x)
     elif f.startswith("best/") and f.endswith("-alternatives.html"):
@@ -100,7 +137,20 @@ def run(t):
         if s!=s0: open(f,"w").write(s)
     llms_extra(c)
     print("seo pass:",dict(c))
+    missing=_tool_titles_missing_brand()
+    if missing:
+        print(f"tool titles missing AgentScout: {len(missing)}")
+        for line in missing[:30]: print(" ",line)
+        raise SystemExit(1)
     import build_lovable; build_lovable.run()
+def _tool_titles_missing_brand():
+    """Every tools/*.html <title> must contain AgentScout. Other sections are not checked here."""
+    bad=[]
+    for f in sorted(glob.glob("tools/*.html")):
+        m=re.search(r"<title>(.*?)</title>", open(f, errors="ignore").read(), re.S)
+        title=html.unescape(re.sub(r"\s+"," ", m.group(1))).strip() if m else ""
+        if "AgentScout" not in title: bad.append(f"{f}: {title or '(no title)'}")
+    return bad
 def _h1(f):
     s=open(f,errors="ignore").read()
     if 'name="robots" content="noindex' in s: return None
