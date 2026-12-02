@@ -500,6 +500,14 @@ def apply_thin_page_rule(tools):
     except Exception: _hold={}
     # Dated batches stay noindex until that LA date, one batch of HOLD_BATCH per day.
     held=_ih.held_slugs(today, _hold, state, HOLD_BATCH)
+    # Owner rule: protected listings (data/protected_catalog_only.json, Kagi Search) stay
+    # catalog_only and noindex. The build fails if one of them ever loses that flag.
+    try: _prot=set(json.load(open("data/protected_catalog_only.json")).get("slugs") or [])
+    except Exception: _prot=set()
+    for _ps in sorted(_prot):
+        if _ps in by and not by[_ps].get("catalog_only"):
+            raise SystemExit(f"build_site: protected listing {_ps} must stay catalog_only and noindex")
+    held=set(held)|_prot
     # Slots are today's new full pages. A promoted catalog_only row stays in the count
     # after it is enriched, so a second build the same day does not open another batch.
     slots=[s for s in slots if s in by and s not in held and not by[s].get("catalog_only") and _well_filled(by[s],rich) and not _is_thin_tool(by[s],rich)]

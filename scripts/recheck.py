@@ -29,5 +29,6 @@ if os.path.exists("sponsor.html"):
         print("RECHECK FAILED: sponsor")
         sys.exit(1)
 run("listing quality",[sys.executable,"scripts/guards/listing_quality_gate.py"])
+if os.path.exists("scripts/guardrails/listing_template.py"): run("listing pages use the CorpusIQ look (no neon cards), protected catalog-only stays out",[sys.executable,"scripts/guardrails/listing_template.py"])
 print("RECHECK passed")
 sys.exit(0)

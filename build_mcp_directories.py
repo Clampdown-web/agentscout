@@ -15,7 +15,7 @@ import re
 PATH = "best/mcp-server-directories.html"
 CANON_PATH = "mcp-server-directories.html"
 SNAPSHOT = "28 Nov 2026"
-# Published 29 Nov 2026. The 28 Nov hold was the daily free cap (already 2).
+# Published 29 Nov 2026. There is no daily limit on new pages now.
 PUBLISH = True
 # Public homepages only. Read 28 Nov 2026.
 HOME = {
@@ -253,7 +253,7 @@ def page():
         import build_extras
         html = open(PATH, encoding="utf-8").read()
         open(PATH, "w", encoding="utf-8").write(build_extras.add_noindex(html))
-        print(f"mcp directories: held noindex (daily free cap). title {len(title)} chars, description {len(desc)} chars, AgentScout {n} on {day}")
+        print(f"mcp directories: held noindex (PUBLISH is False). title {len(title)} chars, description {len(desc)} chars, AgentScout {n} on {day}")
         return None
     _sitemap(canon, c["iso"])
     print(f"mcp directories: title {len(title)} chars, description {len(desc)} chars, AgentScout {n} on {day}")

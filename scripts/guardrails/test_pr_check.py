@@ -126,12 +126,12 @@ class SourceRulesTest(unittest.TestCase):
         self.assertEqual(pages.main_text(script), "Visible guide text")
         self.assertEqual(pages.main_text(style), "Visible guide text")
 
-    def test_reason_line_rejects_placeholders(self) -> None:
-        self.assertIsNone(pages.reason_problem(REASON, ["guides/a.html"]))
-        self.assertIsNotNone(pages.reason_problem("", ["guides/a.html"]))
-        self.assertIsNotNone(pages.reason_problem("Reason this page exists:\n", ["guides/a.html"]))
-        self.assertIsNotNone(pages.reason_problem("Reason this page exists: TODO\n", ["guides/a.html"]))
-        self.assertIsNone(pages.reason_problem("Reason this page exists:\n", []))
+    def test_a_new_page_needs_no_stated_reason(self) -> None:
+        # Retired 2 Dec 2026: the "Reason this page exists" line is no longer required.
+        for body in (REASON, "", "Reason this page exists:\n", "Reason this page exists: TODO\n"):
+            self.assertIsNone(pages.reason_problem(body, ["guides/a.html"]))
+        self.assertIsNone(pages.DAILY_CAP)
+        self.assertIsNone(pages.PAID_DAILY_CAP)
 
     def test_copy_source_flag_is_not_a_page_change(self) -> None:
         old = '[{"slug": "one", "description": "Same sentence."}]'
@@ -283,7 +283,7 @@ class PullRequestDiffTest(unittest.TestCase):
         failures = self._failures()
         self.assertTrue(any("tools.json" in item and "does not update the pages" in item for item in failures), failures)
 
-    def test_new_indexable_page_needs_a_real_reason(self) -> None:
+    def test_new_indexable_page_needs_no_stated_reason(self) -> None:
         self._seed_main()
         self._start_pr()
         path = "guides/postgres-mcp.html"
@@ -291,9 +291,10 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.write(path, document(url))
         self.repo.write("sitemap.xml", sitemap([url]))
         self.repo.commit("add a guide", TODAY_STAMP)
-        failures = self._failures("Reason this page exists: TODO\n")
-        self.assertTrue(any("Reason this page exists:" in item for item in failures))
-        self.assertEqual(pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY), [])
+        for body in ("", "Reason this page exists: TODO\n", REASON):
+            failures = self._failures(body)
+            self.assertFalse(any("Reason this page exists:" in item for item in failures), failures)
+            self.assertEqual(failures, [], failures)
 
     def test_prompts_index_canonical_matches_sitemap_index_html(self) -> None:
         self._seed_main()
@@ -479,7 +480,7 @@ class PullRequestDiffTest(unittest.TestCase):
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
         self.assertEqual(failures, [], failures)
 
-    def test_third_paid_page_fails_the_paid_cap(self) -> None:
+    def test_third_paid_page_passes_no_paid_cap(self) -> None:
         self.repo.write("sitemap.xml", sitemap([]))
         self._write_tools([
             {"slug": "pin-a", "listing_tier": "category_pin"},
@@ -506,8 +507,8 @@ class PullRequestDiffTest(unittest.TestCase):
         )
         self.repo.commit("third paid", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertTrue(any("daily paid cap of 2" in item for item in failures), failures)
-        self.assertFalse(any("daily free cap" in item for item in failures), failures)
+        self.assertFalse(any("daily paid cap" in item or "daily free cap" in item for item in failures), failures)
+        self.assertEqual(failures, [], failures)
 
     def test_three_free_and_two_paid_pass(self) -> None:
         self.repo.write("sitemap.xml", sitemap([]))
@@ -849,7 +850,8 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertIn("scripts/guardrails/post_deploy.py", live)
         self.assertIn("refs/heads/main", live)
         self.assertNotIn("${{ secrets", live)
-        self.assertIn("Reason this page exists:", template)
+        self.assertNotIn("Reason this page exists:", template)
+        self.assertIn("CorpusIQ", template)
         self.assertIn("Built HTML is included", template)
         self.assertIn("sitemap.xml is updated", template)
         self.assertIn("New indexable pages in this PR:", template)
@@ -881,6 +883,65 @@ class ListingCopyLintTests(unittest.TestCase):
         if result.returncode != 0:
             self.fail(result.stdout + "\n" + result.stderr)
 
+
+
+class ListingTemplateTest(unittest.TestCase):
+    """Directory listing pages use the CorpusIQ look (no neon). Kagi Search stays catalog-only."""
+
+    URL = f"{SITE}/tools/new-tool.html"
+
+    def _pr(self, page_html: str, tools: str = "[]", protected: str | None = None,
+            listed=None, page_noindex: bool = False) -> list[str]:
+        repo = Repo()
+        self.addCleanup(repo.close)
+        repo.write("sitemap.xml", sitemap([]))
+        repo.write("tools.json", "[]")
+        repo.commit("seed", YESTERDAY_STAMP)
+        repo.git("checkout", "-b", "pr")
+        repo.write("tools/new-tool.html", page_html)
+        repo.write("tools.json", tools)
+        repo.write("sitemap.xml", sitemap([self.URL] if listed is None else listed))
+        if protected is not None:
+            repo.write("data/protected_catalog_only.json", protected)
+        repo.commit("add a tool page", TODAY_STAMP)
+        return pr_check.evaluate(repo.path, "main", "HEAD", "", "main", TODAY)
+
+    def test_neon_package_card_on_a_listing_page_fails(self) -> None:
+        bad = document(self.URL, body='A listing. <div class="pkg-card neon-card">Buy</div>')
+        failures = self._pr(bad)
+        self.assertTrue(any("neon package-card markup" in item and "tools/new-tool.html" in item for item in failures), failures)
+
+    def test_corpusiq_style_listing_page_passes(self) -> None:
+        good = document(self.URL, body='A listing. <a class="npill" href="/">Nav</a> <section class="card"><h2>Features</h2></section>')
+        failures = self._pr(good)
+        self.assertFalse(any("neon" in item.lower() for item in failures), failures)
+        self.assertEqual(failures, [], failures)
+
+    def test_protected_kagi_row_must_stay_catalog_only(self) -> None:
+        prot = '{"slugs": ["kagi-search"]}'
+        good = document(self.URL)
+        ok = self._pr(good, '[{"slug": "kagi-search", "catalog_only": true}]', prot)
+        self.assertFalse(any("protected" in item for item in ok), ok)
+        bad = self._pr(good, '[{"slug": "kagi-search"}]', prot)
+        self.assertTrue(any("kagi-search" in item and "not catalog_only" in item for item in bad), bad)
+
+    def test_protected_kagi_page_must_be_noindex_and_out_of_the_sitemap(self) -> None:
+        prot = '{"slugs": ["kagi-search"]}'
+        tools = '[{"slug": "kagi-search", "catalog_only": true}]'
+        repo = Repo()
+        self.addCleanup(repo.close)
+        repo.write("sitemap.xml", sitemap([]))
+        repo.write("tools.json", tools)
+        repo.write("data/protected_catalog_only.json", prot)
+        repo.commit("seed", YESTERDAY_STAMP)
+        repo.git("checkout", "-b", "pr")
+        kagi = f"{SITE}/tools/kagi-search.html"
+        repo.write("tools/kagi-search.html", document(kagi))
+        repo.write("sitemap.xml", sitemap([kagi]))
+        repo.commit("kagi indexable", TODAY_STAMP)
+        failures = pr_check.evaluate(repo.path, "main", "HEAD", "", "main", TODAY)
+        self.assertTrue(any("kagi-search" in item and "indexable" in item for item in failures), failures)
+        self.assertTrue(any("kagi-search" in item and "sitemap.xml lists it" in item for item in failures), failures)
 
 if __name__ == "__main__":
     unittest.main()
