@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-02T04:56:11-08:00",
- "updated": "2026-12-02T04:56:11-08:00",
+ "generated": "2026-12-02T08:42:48-08:00",
+ "updated": "2026-12-02T08:42:48-08:00",
  "last_checked": "2026-12-02",
  "count": 6193,
  "total_tools": 6193,
@@ -238857,8 +238857,8 @@
   {
    "name": "Kagi Search",
    "slug": "kagi-search",
-   "url": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
-   "website": "https://modelcontextprotocol.io/docs/2026-07-28/getting-started/intro",
+   "url": "https://kagi.com/",
+   "website": "https://kagi.com/",
    "github": "https://github.com/ac3xx/mcp-servers-kagi",
    "category": "MCP servers",
    "description": "TypeScript-based MCP server that integrates the Kagi Search API",
@@ -261397,7 +261397,7 @@
    "website": "https://motioncontrolai.ai/",
    "github": "",
    "category": "video generation",
-   "description": "Motion Control AI turns one character image and one motion-reference clip into a short video, mapping body rhythm and gestures onto the character. It is powered by the Kling 3.0 Motion Control model. This is a different product from the already-listed Motion Control workspace at another host. Clips are described as 3 to 15 seconds, at 720p or 1080p.",
+   "description": "Motion Control AI turns one character image and one motion-reference clip into a short video, mapping body rhythm and gestures onto the character. It is powered by the Kling Motion Control model. This is a different product from the already-listed Motion Control workspace at another host. Clips are described as 3 to 15 seconds, at 720p or 1080p.",
    "key_features": [
     "A 24.99 dollar monthly plan was listed for 900 credits, or about 18 five-second 720p Kling clips. One-time credit packs were also listed, including 3.99, 8.99, 28.99, 78.99 and 198.99 dollars. A 5-second clip was described as starting at 30 credits. Checked 1 Dec 2026.",
     "Active"

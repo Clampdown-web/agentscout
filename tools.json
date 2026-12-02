@@ -165876,7 +165876,7 @@
     "audience": "ready to use",
     "github": "",
     "use_cases": [
-      "generate video"
+      "video generation"
     ],
     "name": "Animate Picture",
     "slug": "animate-picture",
@@ -165901,7 +165901,7 @@
     "audience": "ready to use",
     "github": "",
     "use_cases": [
-      "generate video"
+      "separate stems"
     ],
     "name": "AIRapMaker",
     "slug": "airapmaker",
@@ -165977,7 +165977,7 @@
     "audience": "ready to use",
     "github": "",
     "use_cases": [
-      "generate video"
+      "clean up audio"
     ],
     "name": "Paws at You AI",
     "slug": "paws-at-you-ai",
@@ -166027,7 +166027,7 @@
     "audience": "ready to use",
     "github": "",
     "use_cases": [
-      "generate video"
+      "subtitles & transcripts"
     ],
     "name": "MemeMotion",
     "slug": "mememotion",
@@ -166078,8 +166078,9 @@
     "audience": "ready to use",
     "github": "",
     "use_cases": [
-      "connect tools via MCP",
-      "research the web"
+      "write code",
+      "research the web",
+      "connect tools via MCP"
     ],
     "name": "roTEAMnet Career Workspace",
     "slug": "roteamnet-career-workspace",
@@ -166132,7 +166133,8 @@
     "audience": "builders",
     "github": "https://github.com/vercel-labs/opensrc",
     "use_cases": [
-      "write code"
+      "write code",
+      "voice & phone calls"
     ],
     "name": "opensrc",
     "slug": "opensrc",
@@ -166161,6 +166163,7 @@
     "github": "https://github.com/open-mercato/open-mercato",
     "use_cases": [
       "write code",
+      "automate the browser",
       "build an agent"
     ],
     "name": "Open Mercato",
@@ -166189,7 +166192,8 @@
     "audience": "builders",
     "github": "https://github.com/Nutlope/hallmark",
     "use_cases": [
-      "write code"
+      "write code",
+      "automate the browser"
     ],
     "name": "Hallmark",
     "slug": "hallmark",
@@ -166275,7 +166279,9 @@
     "audience": "builders",
     "github": "https://github.com/NeuralNomadsAI/CodeNomad",
     "use_cases": [
-      "write code"
+      "write code",
+      "automate the browser",
+      "control a computer"
     ],
     "name": "CodeNomad",
     "slug": "codenomad",
@@ -166332,8 +166338,8 @@
     "audience": "enterprise",
     "github": "https://github.com/chaitin/MonkeyAI",
     "use_cases": [
-      "connect tools via MCP",
-      "sales & support"
+      "write code",
+      "connect tools via MCP"
     ],
     "name": "MonkeyAI",
     "slug": "monkeyai",
