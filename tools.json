@@ -200,7 +200,7 @@
   {
     "name": "GitHub Agentic Workflows (gh-aw)",
     "url": "https://github.github.com/gh-aw/",
-    "description": "GitHub Agentic Workflows (gh-aw) is GitHub's MIT-licensed way to write repository automation in Markdown with YAML frontmatter and run AI agents safely inside GitHub Actions. The gh-aw CLI extension compiles each agentic workflow into a standard Actions workflow, so agents handle judgment tasks such as triage, reviews and reports while ordinary Actions keep deterministic builds and tests; v1.2.2 shipped Nov 10, 2026.",
+    "description": "GitHub Agentic Workflows is GitHub's open-source way to write repository automation in Markdown and run an agent inside GitHub Actions, with permissions and guardrails. The command-line extension compiles each workflow into a normal Actions workflow. The project is MIT licensed.",
     "category": "coding",
     "pricing": "Open source",
     "maturity": "Pre-release",
@@ -209,7 +209,7 @@
     "featured": false,
     "verified": "2026-12-01",
     "new": false,
-    "pricing_detail": "Open source",
+    "pricing_detail": "Open source (MIT). Checked 2 Dec 2026.",
     "github_stars": 5531,
     "repo": "github/gh-aw",
     "use_cases": [
@@ -257,7 +257,7 @@
   {
     "name": "NVIDIA OpenShell",
     "url": "https://docs.nvidia.com/openshell/latest/",
-    "description": "OpenShell is NVIDIA's Apache-2.0 safe, private runtime for fleets of autonomous AI agents: each agent runs in an isolated sandbox where declarative YAML policies control which files, networks, packages, APIs and credentials it can touch. The project is moving to the CNCF (ai-openshell); the 0.1.x line, at v0.1.8 on Nov 10, 2026, brought a stable release cadence, new isolation primitives, an expanded extension surface and new APIs.",
+    "description": "NVIDIA OpenShell is an Apache-2.0 runtime for fleets of agents. Each agent runs in its own sandbox, and declarative policies decide which files, networks, packages, and credentials it may touch. The project is now part of the CNCF, and the README does not list a paid plan.",
     "category": "sandboxes & code execution",
     "pricing": "Open source",
     "maturity": "Active; part of newly announced Open Agent Safety Platform",
@@ -266,7 +266,7 @@
     "featured": false,
     "verified": "2026-12-01",
     "new": false,
-    "pricing_detail": "Open source (Apache 2.0)",
+    "pricing_detail": "Open source (Apache-2.0). No paid plan is listed. Checked 2 Dec 2026.",
     "github_stars": 20733,
     "repo": "nvidia/openShell",
     "use_cases": [
@@ -504,7 +504,7 @@
   {
     "name": "NanoMuse",
     "url": "https://github.com/nano-muse",
-    "description": "Open-source AI agent for your phone and computer (Show HN, Oct 7).",
+    "description": "NanoMuse is an open-source personal agent for your phone and your computer. It can keep working while the app is closed, and it asks before it does something you could not undo. Sign-in includes a free allowance of model use, and after that you bring your own key or run the relay yourself.",
     "category": "personal agents",
     "pricing": "Open source",
     "maturity": "Early",
@@ -513,7 +513,7 @@
     "featured": false,
     "verified": "2026-12-01",
     "new": false,
-    "pricing_detail": "Open source",
+    "pricing_detail": "Open source (GPL-3.0-or-later). Sign-in includes a free model allowance; after that, bring your own key or host the relay. Checked 2 Dec 2026.",
     "use_cases": [
       "voice & phone calls"
     ],
@@ -1446,7 +1446,7 @@
   {
     "name": "Pydantic AI",
     "url": "https://pydantic.dev/pydantic-ai",
-    "description": "Pydantic AI is the Pydantic team's MIT-licensed Python AI SDK: a typed, extensible agent loop where every major model is a string swap away, with automatic fallback when a provider fails. The same agent runs behind a web frontend, in the terminal, on a realtime voice call, on a durable background queue or in GitHub Actions, and it also covers image generation and embeddings; v2.68.0 shipped Nov 12, 2026.",
+    "description": "Pydantic AI is the Pydantic team's free, MIT-licensed Python framework for building typed AI agents. Swapping the model is a one-line change, and the same agent can run behind a website, in a terminal, on a voice call, or in a background job. It also covers image generation and embeddings.",
     "category": "frameworks",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -1455,7 +1455,7 @@
     "new": false,
     "verified": "2026-12-01",
     "id": 49,
-    "pricing_detail": "Open source",
+    "pricing_detail": "Free and open source (MIT). Checked 2 Dec 2026.",
     "github_stars": 20956,
     "repo": "pydantic/pydantic-ai",
     "use_cases": [
@@ -7603,7 +7603,7 @@
   {
     "name": "Apify MCP Server",
     "url": "https://github.com/apify/apify-mcp-server",
-    "description": "Apify's MCP server giving agents access to thousands of scrapers for social media, search and maps.",
+    "description": "The Apify MCP server lets an agent search and run the Apify Store's scrapers for social media, search, maps, and online stores. Connecting to the server is free. Actor runs bill to your Apify account, where the free plan includes $5 of platform usage and paid plans start at $19 a month.",
     "category": "MCP servers",
     "pricing": "Open source + cloud",
     "maturity": "Mature",
@@ -7611,7 +7611,7 @@
     "featured": false,
     "new": false,
     "verified": "2026-12-01",
-    "pricing_detail": "",
+    "pricing_detail": "Connecting the MCP server is free. Apify plans: Free $0 with $5 of usage, Starter $19/month, Scale $199/month, Business $999/month, plus usage. Annual billing saves 10%. Checked 2 Dec 2026.",
     "use_cases": [
       "research the web",
       "connect tools via MCP"
@@ -18349,7 +18349,7 @@
   {
     "name": "PPT Master",
     "url": "https://hugohe3.github.io/ppt-master-examples/",
-    "description": "PPT Master is an MIT-licensed tool that turns documents or topics into native, editable PowerPoint decks with real shapes, transitions and animations, data-backed charts and tables, audio narration from speaker notes, and support for your own .pptx templates. It can read PDFs, Word files and web pages, structure the narrative and write a .pptx you can keep editing in PowerPoint; v6.9.0 shipped Nov 8, 2026.",
+    "description": "PPT Master is a free, MIT-licensed tool that turns a document or a topic into a native PowerPoint file you can keep editing. The slides use real shapes, charts, and tables rather than a flat picture of a deck. You can also start from your own template.",
     "category": "productivity",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -18360,7 +18360,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "Free and open source (MIT).",
+    "pricing_detail": "Free and open source (MIT). Checked 2 Dec 2026.",
     "use_cases": [
       "productivity"
     ],
@@ -18489,7 +18489,7 @@
   {
     "name": "DeepTutor",
     "url": "https://deeptutor.info/",
-    "description": "DeepTutor is an Apache-2.0 lifelong personalized tutoring agent from HKU DS that turns your study materials into guided explanations, practice, mastery tracking and long-term learning support. It offers a desktop app, a CLI for agent-native use, narrated video lessons, notebooks, Anki and calendar exports, and a skills community; v1.7.2 shipped Nov 6, 2026 with complete desktop downloads, selected-text speech, NVIDIA NIM embeddings and a Korean interface preview.",
+    "description": "DeepTutor is a free, Apache-2.0 tutoring agent from the University of Hong Kong that turns your own study materials into explanations, practice, and a record of what you have learned. You can use a desktop app or a command-line tool, and the project is fully open source.",
     "category": "education & tutoring",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -18500,7 +18500,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "Free and open source (Apache-2.0).",
+    "pricing_detail": "Free and open source (Apache-2.0). Checked 2 Dec 2026.",
     "use_cases": [
       "control a computer",
       "voice & phone calls",
@@ -18806,7 +18806,7 @@
   {
     "name": "Framelink Figma MCP",
     "url": "https://www.framelink.ai/",
-    "description": "MCP server that gives Cursor and other coding agents Figma layout data so they can implement designs accurately in one shot.",
+    "description": "Framelink Figma MCP is an MCP server that gives Cursor and other coding agents simplified layout data from a Figma file, so they can implement a frame without guessing from a screenshot. You paste a link to a file, a frame, or a group. It is free, open source under MIT, and you can host it yourself.",
     "category": "MCP servers",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -18817,7 +18817,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "Free and open source (MIT), self-hostable. Figma's own API access is separate. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "connect tools via MCP",
@@ -19230,7 +19230,7 @@
   {
     "name": "MCP Registry",
     "url": "https://github.com/modelcontextprotocol/registry",
-    "description": "Official community-driven registry service and API that lists Model Context Protocol servers for MCP clients, like an app store for servers.",
+    "description": "The MCP Registry is the official community registry of Model Context Protocol servers, so clients can find servers the way an app store lists apps. Server authors publish their own entries, and the public registry is free to use. The project's license is moving from MIT to Apache-2.0.",
     "category": "MCP servers",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -19241,7 +19241,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "Free and open source (Apache-2.0, transitioning from MIT); public registry API free",
+    "pricing_detail": "Open source, moving from MIT to Apache-2.0. The public registry is free. Checked 2 Dec 2026.",
     "use_cases": [
       "connect tools via MCP"
     ],
@@ -19257,7 +19257,7 @@
   {
     "name": "GLM-5",
     "url": "https://z.ai/blog/glm-5.3",
-    "description": "GLM-5 is Z.ai's open-weights model family for coding and long-horizon agent work. The README covers GLM-5, GLM-5.1, GLM-5.2, GLM-5.3 and GLM-5.3-Flash, with weights on Hugging Face and an API on the Z.ai platform. The repository is Apache-2.0.",
+    "description": "GLM-5 is Z AI's open-weights model family for coding and long-running agent work, including GLM-5.1, GLM-5.2, and GLM-5.3. The weights are Apache-2.0. On the Z AI API, GLM-5 is $1 per million input tokens and $3.20 per million output tokens.",
     "category": "models & local runtimes",
     "pricing": "Open weights",
     "maturity": "Mature",
@@ -19268,7 +19268,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "Open weights (Apache-2.0). Z.ai API prices were not in the README checked on 24 Nov 2026.",
+    "pricing_detail": "Open weights (Apache-2.0). Z AI API, per million tokens: GLM-5 is $1 input and $3.20 output; GLM-5.4 and GLM-5.3 are $1.40 input and $4.40 output; GLM-5.3-Flash is $0.15 input and $0.50 output. Checked 2 Dec 2026.",
     "use_cases": [
       "write code"
     ],
@@ -19403,7 +19403,7 @@
   {
     "name": "21st Magic MCP",
     "url": "https://21st.dev/mcp",
-    "description": "21st Magic MCP is now a compatibility proxy. The README says the current server is the 21st MCP at https://21st.dev/api/mcp, and this package forwards older @21st-dev/magic configs to that server. Old Magic API keys were reset. Hosted generate tools are listed only when the account has AI access.",
+    "description": "21st Magic MCP is the compatibility package that keeps older Magic setups pointed at the current 21st MCP. Old Magic keys were reset, and a new key is created in the 21st account. 21st's own pricing page lists a free plan and paid plans from $6 a month when billed yearly.",
     "category": "coding",
     "pricing": "Freemium",
     "maturity": "Mature",
@@ -19414,7 +19414,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "Compatibility package is ISC. The README says to create a key at 21st.dev/mcp. Hosted generation requires AI access on the account. Dollar plan prices were not re-checked on 24 Nov 2026.",
+    "pricing_detail": "The package is ISC. 21st pricing, billed yearly: Free $0 for 2 components a day, Builder $6/month, Builder + AI from $15/month, Team $7.50 per seat/month. A 100-credit top-up is $5. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "connect tools via MCP",
@@ -21489,7 +21489,7 @@
   {
     "name": "webclaw",
     "url": "https://webclaw.io/",
-    "description": "Rust web extraction tool that turns sites into clean Markdown or JSON for agents, as a CLI, MCP server and REST API, with a hosted API.",
+    "description": "webclaw turns websites into clean Markdown or JSON for agents. You can run it as a command-line tool, an MCP server, or a hosted API, and the open-source core is free to self-host. Hosted plans start at $19 a month after a 7-day trial.",
     "category": "browser/computer use",
     "pricing": "Open source + cloud",
     "maturity": "Active",
@@ -21500,7 +21500,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "Open-source core is free to self-host (AGPL-3.0). Hosted API: 7-day trial with a card, then Starter $19/month, Growth $49/month, Pro $99/month, Scale $399/month. Credit packs from $20. Checked 2 Dec 2026.",
     "use_cases": [
       "automate the browser",
       "connect tools via MCP",
@@ -22328,7 +22328,7 @@
   {
     "name": "Ollama",
     "url": "https://ollama.com/",
-    "description": "Ollama is an MIT-licensed tool for running open models such as Kimi, GLM, MiniMax, DeepSeek, gpt-oss, Qwen and Gemma locally or in Ollama's cloud, with apps for macOS, Windows and Linux plus an official Docker image. It can launch or connect those models to coding agents including Claude Code, Codex, Copilot CLI, DeepSeek Harness, Droid and OpenCode (`ollama launch claude`), and official Python and JavaScript libraries are available; v0.40.16 shipped Nov 9, 2026.",
+    "description": "Ollama runs open models such as MiniMax, Qwen, and Gemma on your own Mac, Windows, or Linux machine, and it can hand those models to coding agents. The local app is free under MIT. Cloud use can stay pay as you go, or you can take Pro at $20 a month.",
     "category": "models & local runtimes",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -22339,7 +22339,7 @@
     "added": "2026-10-18",
     "source": "awesome lists",
     "copy_source": "unknown",
-    "pricing_detail": "Free and open source (MIT); Ollama also offers a cloud option at ollama.com (no price listed in this update).",
+    "pricing_detail": "Local app is free (MIT). Cloud: pay as you go with no subscription; Pro $20/month or $200/year; Max $100/month; Team $500/month. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "automate workflows"
@@ -23062,7 +23062,7 @@
   {
     "name": "Manifest",
     "url": "https://manifest.build/",
-    "description": "Manifest is an open-source LLM gateway. Agents and apps call one OpenAI-compatible endpoint, and Manifest routes each request across API keys, subscriptions and local models, with spend logs and fallbacks. The README says the self-hosted Docker gateway is free and Manifest Cloud is $19 a month.",
+    "description": "Manifest is an open-source gateway that lets agents call one OpenAI-compatible endpoint while it routes each request across API keys, subscriptions, and local models. The self-hosted gateway is free. Manifest Cloud is $19 a month.",
     "category": "agent infra",
     "pricing": "Open source + cloud",
     "maturity": "Mature",
@@ -23073,7 +23073,7 @@
     "added": "2026-10-18",
     "source": "awesome lists",
     "copy_source": "unknown",
-    "pricing_detail": "Self-hosted gateway free (MIT). Manifest Cloud $19/month (README, 24 Nov 2026).",
+    "pricing_detail": "Self-hosted gateway is free (MIT). Manifest Cloud is $19 a month. Checked 2 Dec 2026.",
     "use_cases": [
       "voice & phone calls",
       "automate workflows"
@@ -23510,7 +23510,7 @@
   {
     "name": "Compozy",
     "url": "https://www.compozy.com/",
-    "description": "Operating system for AI agents that turns Claude Code, Codex, Gemini CLI and Cursor into a team with task handoff, loops, jobs and shared memory.",
+    "description": "Compozy is an open-source control plane that runs Claude Code, Codex, and Cursor as durable sessions you can see and steer. Closing the terminal does not stop a run. The local runtime is free under MIT, including one remote computer, and Pro is $79.99 a year.",
     "category": "coding",
     "pricing": "Open source",
     "maturity": "Active",
@@ -23521,7 +23521,7 @@
     "added": "2026-10-18",
     "source": "awesome lists",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "Local runtime is free (MIT), including one remote computer. Pro is $79.99 a year ($6.67 a month when billed yearly) for unlimited remote computers, hosted routes, and phone access. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "give agents memory"
@@ -28221,7 +28221,7 @@
   {
     "name": "Whimsical MCP",
     "url": "https://whimsical.com/mcp",
-    "description": "Whimsical MCP builds and edits Whimsical boards from an assistant. The README says the hosted endpoint is https://mcp.whimsical.com/mcp, sign-in is OAuth, and there is no API key. An assistant can make a flowchart, mind map, sequence diagram, wireframe or doc, and can search, read, edit and comment on boards already in the workspace. The free plan includes up to 50 board objects a month. The README says paid plans have no object limit. GitHub WhimsicalCode/mcp-server-guide recorded MIT, 11 stars and 0 forks on 27 Nov 2026. There was no GitHub release. The repo was last pushed on 14 Oct 2026.",
+    "description": "Whimsical MCP lets an assistant create and edit Whimsical boards, including flowcharts, mind maps, sequence diagrams, wireframes, and docs. Sign-in uses the account you already have, with no separate API key. The free plan includes up to 50 board objects a month, and paid plans remove that cap.",
     "category": "MCP servers",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -28232,7 +28232,7 @@
     "added": "2026-10-18",
     "source": "MCP registry",
     "copy_source": "unknown",
-    "pricing_detail": "MIT. Free plan: up to 50 board objects a month. The README says paid plans have no object limit and does not list those dollar prices. Checked 27 Nov 2026.",
+    "pricing_detail": "MIT guide. Free plan: up to 50 board objects a month. Paid plans have no object limit; the guide does not list those dollar prices. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "research the web",
@@ -28430,7 +28430,7 @@
   {
     "name": "OmniRoute",
     "url": "https://www.omniroute.online/",
-    "description": "OmniRoute is an MIT-licensed self-hosted AI gateway that puts hundreds of model providers behind one endpoint for Claude Code, Codex, Cursor, OpenCode, Cline and Copilot, with quota-aware automatic fallback and MCP/A2A support. You bring your own provider accounts; it catalogs third-party free tiers and shows the live totals on its dashboard rather than granting tokens itself, and it can compress prompts to cut token use. v3.8.53 shipped Nov 6, 2026.",
+    "description": "OmniRoute is a free, MIT-licensed gateway you host yourself so Claude Code, Codex, Cursor, and other clients share one endpoint across many model providers. You connect your own provider accounts, and you pay those providers directly. The project does not sell you a pool of tokens.",
     "category": "agent infra",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -28441,7 +28441,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "Free and open source (MIT); you supply your own model-provider accounts and pay those providers according to their terms.",
+    "pricing_detail": "Free and open source (MIT) to self-host. You pay the model providers whose accounts you connect. Checked 2 Dec 2026.",
     "use_cases": [
       "connect tools via MCP",
       "sales & support"
@@ -28542,7 +28542,7 @@
   {
     "name": "CloakBrowser",
     "url": "https://cloakbrowser.dev/",
-    "description": "CloakBrowser is a Chromium build that agent code can drive as a Playwright or Puppeteer replacement. The repository is MIT licensed. GitHub recorded 33,063 stars on 24 Nov 2026.",
+    "description": "CloakBrowser is a Chromium build that agent code can drive in place of Playwright or Puppeteer, with fingerprints changed in the browser itself. A free email key covers one session and does not need a card. Paid plans on the site start at a promotional $19 a month for five sessions.",
     "category": "browser/computer use",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -28553,7 +28553,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "Free and open source (MIT).",
+    "pricing_detail": "Free email key for one session, no card. Promotional plans: Solo $19/month (5 sessions), Team $49/month (20), Business $199/month (200), Scale $499/month (2,000). The repository is MIT. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "automate the browser"
@@ -28864,7 +28864,7 @@
   {
     "name": "Fabi.ai",
     "url": "https://www.fabi.ai/",
-    "description": "Discontinued: the AI data analysis platform that combined SQL, Python and AI shut down in 2026 after its team joined Omni (announced May 26, 2026); app.fabi.ai now shows a shutdown notice.",
+    "description": "Fabi was an AI data analysis platform that combined SQL, Python, and an analyst agent for dashboards and ad hoc questions. The app now shows a shutdown notice, updated June 2026, and says the team has joined Omni. It is no longer for sale.",
     "category": "research",
     "pricing": "See site",
     "maturity": "Discontinued (shut down 2026; team joined Omni)",
@@ -28875,7 +28875,7 @@
     "added": "2026-10-18",
     "source": "directory",
     "copy_source": "directory",
-    "pricing_detail": "No longer available",
+    "pricing_detail": "No longer for sale. The app shows a shutdown notice, updated June 2026, and the team has joined Omni. Checked 2 Dec 2026.",
     "use_cases": [
       "research the web"
     ],
@@ -29625,7 +29625,7 @@
   {
     "name": "Kilo Code",
     "url": "https://kilo.ai/",
-    "description": "Kilo Code is an MIT-licensed AI coding agent for VS Code, JetBrains IDEs and the command line, with a cloud option. It plans, writes and edits code, runs terminal commands and works across files in several modes, and lets you pick from 500+ models through Kilo's gateway at provider prices with no markup, or bring your own keys and local models. Releases are frequent (v7.8.27 in November 2026); new feature work now targets its v2 branch.",
+    "description": "Kilo Code is an open-source coding agent for VS Code, JetBrains, and the command line. It plans, edits, and runs commands across your project, and you can switch among hundreds of models mid-task. Individuals start free, model use is billed at the provider's rate with no markup, and Teams is $15 a user a month.",
     "category": "coding",
     "pricing": "Open source + cloud",
     "maturity": "Mature",
@@ -29636,7 +29636,7 @@
     "added": "2026-10-18",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "Open source (MIT). Individuals are free; model use is billed at the provider's rate with no markup. Teams are $15 per user a month. Enterprise is custom, with a 14-day trial. Checked 2 Dec 2026.",
     "use_cases": [
       "write code"
     ],
@@ -65245,7 +65245,7 @@
   {
     "name": "Archify",
     "url": "https://archify.si/",
-    "description": "Archify is an Apache-2.0 agent skill for Cursor, Claude Code, Codex CLI and OpenCode that turns an idea, plan or whole codebase into an interactive HTML diagram you can explore, follow source links through and share, from repository maps to learning paths and travel plans.",
+    "description": "Archify is an Apache-2.0 skill for Claude Code, Codex, and Cursor that turns a sentence, a plan, or a whole repository into an interactive HTML diagram you can open, follow, and share. It covers architecture, sequence, data-flow, and several other diagram types. The project is free.",
     "category": "coding",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -65256,7 +65256,7 @@
     "added": "2026-11-09",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "Free and open source (Apache-2.0). Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "make diagrams"
@@ -95416,7 +95416,7 @@
   {
     "name": "vAPI Network",
     "url": "https://vapinetwork.ai/",
-    "description": "vapi-network is an Apache-2.0, non-custodial TypeScript client from vAPI Network for finding and paying x402 APIs in USDC on Base from a terminal, an MCP client or your own code; keys stay encrypted on your device, a spend policy is checked before each payment is signed, payments go straight to the provider with no vAPI fee, and each call leaves a local receipt. It is not related to the voice company Vapi.ai.",
+    "description": "vAPI Network is an open-source client for finding x402 APIs and paying them in USDC on Base, from a terminal, an MCP client, or your own code. Keys stay on your device, a spend cap is checked before anything is signed, and the client takes no fee. It is not the voice product called Vapi.",
     "category": "crypto",
     "pricing": "Open source",
     "maturity": "Active",
@@ -95427,7 +95427,7 @@
     "added": "2026-11-10",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "Open source (Apache-2.0). The client takes no fee; you pay the API provider in USDC. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "voice & phone calls",
@@ -159406,7 +159406,7 @@
   {
     "name": "Alsona",
     "url": "https://alsona.com/",
-    "description": "Alsona is a sales agent that watches buying signals, scores prospects against an ideal customer profile, and drafts LinkedIn and email outreach. On 20 Nov 2026 alsona.com/pricing listed a 7-day trial, Starter at $99 a month, Pro at $149 a month (API access and an MCP server) and Ultra at $499 a month.",
+    "description": "Alsona is a sales agent that watches buying signals, scores prospects against an ideal customer profile, and drafts LinkedIn and email outreach. Every plan starts with a 7-day free trial. Starter is $99 a month, Pro is $149 a month, and Ultra is $499 a month.",
     "category": "sales & marketing",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -159417,7 +159417,7 @@
     "added": "2026-11-20",
     "source": "Product Hunt",
     "copy_source": "unknown",
-    "pricing_detail": "7-day trial; Starter $99/mo; Pro $149/mo; Ultra $499/mo (alsona.com/pricing, 20 Nov 2026)",
+    "pricing_detail": "7-day free trial. Starter $99/month, Pro $149/month, Ultra $499/month. Extra senders are $59/month each. Checked 2 Dec 2026.",
     "use_cases": [
       "connect tools via MCP",
       "sales & support"
@@ -159922,7 +159922,7 @@
   {
     "name": "Bitpont",
     "url": "https://www.bitpont.com/",
-    "description": "Bitpont is an onchain finance app for swaps, bridges, derivatives and earn positions, with a remote MCP for agents at https://www.bitpont.com/api/v1/mcp. The agent guides say a public read needs no API key, and a trade is signed by the agent's own wallet rather than by handing Bitpont the keys. Setup notes are at https://www.bitpont.com/help/ai-agents/ and the developer docs are at https://www.bitpont.com/developers/.",
+    "description": "Bitpont is an onchain finance app for swaps, bridges, derivatives, and earn positions, and it offers an MCP connection for agents. The agent guide says a public request can start without an API key, and a trade is signed by the agent's own wallet rather than by handing over the keys. The site does not publish a subscription price.",
     "category": "crypto",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -159933,7 +159933,7 @@
     "added": "2026-11-20",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "pricing_detail": "",
+    "pricing_detail": "No public subscription price. A public request can start without an API key, and a trade is signed by the agent's own wallet. Checked 2 Dec 2026.",
     "use_cases": [
       "connect tools via MCP"
     ],
@@ -160082,7 +160082,7 @@
   {
     "name": "Telo",
     "url": "https://telo.blynkai.app/",
-    "description": "Telo is an AI health coach that syncs sleep, heart-rate variability and workouts from Apple Health and shows daily readiness and recovery. The submitted URL https://telo.ferryman.app/ redirects to the live site at https://telo.blynkai.app/. The site also describes a custom MCP endpoint at https://api.incubator.blynkai.app/v1/health/mcp for ChatGPT.",
+    "description": "Telo is an AI health coach that syncs sleep, heart-rate variability, and workouts from Apple Health and shows a daily readiness and recovery score. You can also log meals, stress, and notes by voice, photo, or text, and see them next to the health signals. The site does not list a public price.",
     "category": "healthcare & biotech",
     "pricing": "See site",
     "maturity": "Active",
@@ -160093,7 +160093,7 @@
     "added": "2026-11-21",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "pricing_detail": "Public pricing was not stated on telo.blynkai.app on 21 Nov 2026.",
+    "pricing_detail": "The site does not list a public price. Checked 2 Dec 2026.",
     "use_cases": [
       "connect tools via MCP"
     ],
@@ -161406,7 +161406,7 @@
   {
     "name": "DailyTube Digest",
     "url": "https://dtdigest.com/",
-    "description": "DailyTube Digest turns updates from YouTube channels, X accounts and subreddits into one daily brief with links back to each source, delivered by Telegram, email, browser notification or webhook. The developer docs describe a hosted MCP at https://api.dtdigest.com/v1/mcp (streamable HTTP) that you add in Claude Code and approve in the browser. On 24 Nov 2026 the homepage listed a free tier with no card and a paid plan at $6.99 a month.",
+    "description": "DailyTube Digest turns updates from YouTube channels, X accounts, and subreddits into one daily brief, with a link back to each source. It can deliver by Telegram, email, a browser notification, or a webhook. The free tier needs no card, and Founding Pro is $6.99 a month for the first 12 months.",
     "category": "MCP servers",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -161417,7 +161417,7 @@
     "added": "2026-11-24",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "pricing_detail": "Free tier, no card. Paid plan $6.99/month (dtdigest.com, 24 Nov 2026).",
+    "pricing_detail": "Free tier, no card. Founding Pro is $6.99 a month for the first 12 months. A later standard price was not stated. Checked 2 Dec 2026.",
     "use_cases": [
       "automate the browser",
       "connect tools via MCP",
@@ -161836,7 +161836,7 @@
   {
     "name": "BRAINIAC.software",
     "url": "https://www.brainiac.software/",
-    "description": "BRAINIAC.software sells fixed-price data APIs for agents, including sanctions screening, wage and license checks, and token and wallet data. The pricing page on 25 Nov 2026 says every operation is available over REST and MCP. A free key includes 10 requests a month. Paid plans are Pro at $19 a month (12,500 credits), Pro+ at $79 a month (60,000 credits) and Enterprise at $249 a month (220,000 credits). Agents can also pay each request in USDC on Base with x402, from $0.001. A local stdio client, mcp-client.mjs, keeps the payment key on the buyer's machine.",
+    "description": "BRAINIAC sells fixed-price data APIs for agents, including sanctions screening, wage and license checks, and token and wallet data. Every operation is available over a web API and over MCP. The free plan is 10 requests a month, Pro is $19 a month, and pay as you go with x402 starts at $0.001 a call.",
     "category": "MCP servers",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -161847,7 +161847,7 @@
     "added": "2026-11-25",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "pricing_detail": "Free: 10 requests/month. Pro $19/mo (12,500 credits), Pro+ $79/mo (60,000), Enterprise $249/mo (220,000). x402 from $0.001 per request (brainiac.software/pricing, 25 Nov 2026).",
+    "pricing_detail": "Free: 10 requests a month, no card. Pro $19/month (12,500 credits), Pro+ $79/month (60,000), Enterprise $249/month (220,000). x402 pay as you go from $0.001 a call. Checked 2 Dec 2026.",
     "use_cases": [
       "connect tools via MCP"
     ],
@@ -161963,7 +161963,7 @@
   {
     "name": "Token Verdict",
     "url": "https://token-verdict.scriptmasterlabs.com/token-verdict",
-    "description": "Token Verdict grades a token A through F from on-chain and market data for Base, Ethereum, BNB Smart Chain, Robinhood Chain and Solana. Checks include a sell simulation, holders, liquidity and admin powers. On 25 Nov 2026 the page listed Flash at $0.005, Quick at $0.01 and Deep at $0.05 per request, paid in USDC with x402 on Base or Arc. There is no free tier and no API key. The MCP URL https://token-verdict.scriptmasterlabs.com/mcp returned JSON naming streamable HTTP and tools such as verdict-quick, verdict-deep and verdict-flash. This page is separate from Verdict Protocol pricing at scriptmasterlabs.com/verdict-protocol.",
+    "description": "Token Verdict grades a token from A to F using on-chain and market data for Base, Ethereum, BNB Smart Chain, Robinhood Chain, and Solana. Checks include a sell simulation, holders, liquidity, and admin powers. Flash is $0.005, Quick is $0.01, and Deep is $0.05 per request, paid in USDC with x402, and there is no free tier.",
     "category": "MCP servers",
     "pricing": "Usage-based",
     "maturity": "Active",
@@ -161974,7 +161974,7 @@
     "added": "2026-11-25",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "pricing_detail": "Flash $0.005, Quick $0.01, Deep $0.05 per request in USDC via x402 on Base or Arc. No free tier (token-verdict.scriptmasterlabs.com, 25 Nov 2026).",
+    "pricing_detail": "Flash $0.005, Quick $0.01, and Deep $0.05 per request, paid in USDC with x402 on Base or Arc. No free tier. Checked 2 Dec 2026.",
     "use_cases": [
       "connect tools via MCP"
     ],
@@ -162015,7 +162015,7 @@
   {
     "name": "Open Agent API",
     "url": "https://openagentapi.pages.dev/en/",
-    "description": "Open Agent API is a self-hosted Apache-2.0 server that runs an agent with tools, project memory and permission limits, then returns one task per request. The English page says official OpenAI, Claude and Gemini SDKs plus MCP need only a base URL and an API key. The page listed v0.0.70 and 32 or more CLI, ACP and local-LLM presets on 25 Nov 2026. GitHub jiangxingfan1-coder/Open-Agent-API recorded Apache-2.0 and 5 stars that day.",
+    "description": "Open Agent API is a self-hosted, Apache-2.0 server that runs an agent with tools, project memory, and permission limits, then returns one task per request. Official OpenAI, Claude, and Gemini clients can point at it with a base address and a key. The English page does not list a hosted price.",
     "category": "agent infra",
     "pricing": "Open source",
     "maturity": "Active",
@@ -162026,7 +162026,7 @@
     "added": "2026-11-25",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "pricing_detail": "Apache-2.0. Self-hosted. No hosted price on the English page on 25 Nov 2026.",
+    "pricing_detail": "Open source (Apache-2.0) and self-hosted. The English page does not list a hosted price. Checked 2 Dec 2026.",
     "use_cases": [
       "write code",
       "build an agent",
@@ -162611,7 +162611,7 @@
   {
     "name": "Movoa",
     "url": "https://movoa.ai/",
-    "description": "Movoa is an AI video generator that returns a clip with sound. The homepage on 26 Nov 2026 said the first clip is free with no account, and that paid plans make MiniMax H3 clips with no monthly cap. Grok Imagine Video 1.5, Seedance and Veo 3.1 Fast use the fast credits included in each plan. Starter was $14.90 a month, Creator $29 a month and Pro $59 a month. Photo-to-video and text-to-video are both on the page. A Black Friday note said yearly plans get double fast credits for a year with the code BLACKFRIDAY until 29 Nov 2026. This is not MOVO at himovo.com. The page did not describe face swapping.",
+    "description": "Movoa is an AI video generator that returns a clip with sound. The first clip is free and does not need an account. Paid plans start at $14.90 a month, and on those plans MiniMax H3 clips are not capped for the month.",
     "category": "video generation",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -162622,7 +162622,7 @@
     "added": "2026-11-26",
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "pricing_detail": "1 free clip, no account. Starter $14.90/mo, Creator $29/mo, Pro $59/mo (movoa.ai, 26 Nov 2026). Paid plans: unlimited MiniMax H3; other models use included fast credits.",
+    "pricing_detail": "First clip free, no account. Starter $14.90/month, Creator $29/month, Pro $59/month. Paid plans include uncapped MiniMax H3. Yearly plans include double fast credits through 26 Dec 2026. Checked 2 Dec 2026.",
     "use_cases": [
       "generate video"
     ],
@@ -162856,7 +162856,7 @@
   {
     "name": "a13n",
     "url": "https://a13n.dev/",
-    "description": "a13n is an Apache-2.0 runtime for running agents on your own machines. The README and a13n.dev describe a console, an HTTP API and Python, TypeScript, Go and Rust SDKs. You bring model, sandbox and search keys. A Docker Compose file starts the service. No dollar price was on a13n.dev on 26 Nov 2026. GitHub converge-ai-labs/agent-foundation showed 1,648 stars that day.",
+    "description": "a13n is an Apache-2.0 runtime for running agents on your own machines. It gives you a console, a web API, and SDKs for Python, TypeScript, Go, and Rust. You bring your own model, sandbox, and search keys. The site does not list a dollar price.",
     "category": "agent infra",
     "pricing": "Open source",
     "maturity": "Active",
@@ -162867,7 +162867,7 @@
     "added": "2026-11-26",
     "source": "GitHub",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "Open source (Apache-2.0), self-hosted. No dollar price on the site. Checked 2 Dec 2026.",
     "use_cases": [
       "build an agent",
       "research the web",
@@ -163152,7 +163152,7 @@
     "new": true,
     "verified": "2026-12-01",
     "added": "2026-11-27",
-    "pricing_detail": "Free trial: 10 welcome credits. Starter $12/mo (1,000 credits), Creator $24/mo (2,100), Studio $49/mo (4,500). Packs $5/500, $10/1,000, $25/2,500. The pricing page said paid subscriptions were not open yet (blendcanvas.com/pricing, 27 Nov 2026).",
+    "pricing_detail": "Free trial: 10 welcome credits at $0. Starter $12/month (1,000 credits), Creator $24/month (2,100), Studio $49/month (4,500). Packs are $5 for 500, $10 for 1,000, and $25 for 2,500. Paid subscriptions are not open yet. Checked 2 Dec 2026.",
     "use_cases": [
       "generate images"
     ],
@@ -163168,7 +163168,7 @@
     "source": "Reviewed submission",
     "copy_source": "maker",
     "catalog_only": true,
-    "description": "BlendCanvas is an infinite canvas for AI images and video. The pricing page on 27 Nov 2026 listed a free trial at $0 with 10 welcome credits for a new verified account, Starter at $12 a month for 1,000 credits, Creator at $24 for 2,100 and Studio at $49 for 4,500. One-time packs were $5 for 500 credits, $10 for 1,000 and $25 for 2,500. The same page said paid subscriptions were not open yet, and that a failed generation refunds the reserved credits. The MCP page documents https://app.blendcanvas.com/api/mcp and said remote MCP was currently unavailable for that workspace.",
+    "description": "BlendCanvas is an infinite canvas for AI images, video, music, and text, all drawing on one credit balance. A new verified account gets 10 welcome credits at no charge. Monthly plans start at $12 for 1,000 credits, and the pricing page says paid subscriptions are not open yet.",
     "docs_url": "https://blendcanvas.com/mcp/",
     "docs_label": "MCP setup",
     "logo": "assets/logos/blendcanvas.png"
