@@ -97,7 +97,7 @@ DEFAULT_RULES: dict[str, Any] = {
     "allowed_reviewers": ["CEO Grok", "SEO bot"],
     "explicit_pricing_note_chars": 40,
     "unverified_pricing": ["", "see site", "unknown", "not verified", "n/a", "none"],
-    "daily_free_indexable_cap": 2,
+    "daily_free_indexable_cap": None,
 }
 
 
@@ -959,7 +959,7 @@ def render_report(result: Result, rules: dict) -> str:
         "Existing listings that are already indexable are report-only. A block applies to a new listing or to a "
         "noindex-to-indexable flip. A copy_source hold ships noindex only for a listing that is not yet published, "
         "and it does not fail the run. An already indexable page stays in the index.\n\n"
-        f"Daily free indexable page cap recorded in the rules: {cap}.\n\n"
+        f"Daily free indexable page cap recorded in the rules: {cap if cap is not None else 'none (removed by the owner, 2 Dec 2026)'}.\n\n"
         "## Blocked\n\n"
         f"{blocked}\n\n"
         "## Held\n\n"

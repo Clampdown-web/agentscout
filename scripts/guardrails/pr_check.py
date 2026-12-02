@@ -2,10 +2,10 @@
 """Fail a pull request that publishes pages without the matching build output.
 
 Reads the diff of BASE_SHA...HEAD_SHA and the pull-request body in PR_BODY.
-MAIN_REF is the branch already on main (origin/main in CI). The daily free cap
-(DAILY_CAP) and paid sub-cap (PAID_DAILY_CAP) use that history, tools.json on
-main and the PR head, and the America/Los_Angeles committer date. Paid listings
-are excluded from the free cap.
+MAIN_REF is the branch already on main (origin/main in CI). There is no daily
+limit on free new indexable pages (owner removed the 2-a-day cap on 2 Dec 2026;
+DAILY_CAP is None). The paid sub-cap (PAID_DAILY_CAP) still uses that history,
+tools.json on main and the PR head, and the America/Los_Angeles committer date.
 
 It also runs scripts/lint_listing_copy.py on listing fields added or
 changed in the PR (description, pricing_detail, long, features, FAQ answers),
@@ -258,7 +258,7 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
         already_paid = [u for u in already_paid if u not in pr_norms]
         free_combined = set(pr_free) | set(already_free)
         paid_combined = set(pr_paid) | set(already_paid)
-        if len(free_combined) > DAILY_CAP:
+        if DAILY_CAP is not None and len(free_combined) > DAILY_CAP:
             failures.append(
                 f"This PR adds {len(pr_free)} new free indexable "
                 f"{'page' if len(pr_free) == 1 else 'pages'} that sitemap.xml newly lists, "

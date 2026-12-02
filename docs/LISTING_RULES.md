@@ -84,7 +84,7 @@ Product names, client names, category names, and protocol names stay required. A
 
 ## Daily free indexable page cap
 
-The daily free indexable page cap is 2. That is the owner rule as of 28 Nov 2026, 11:01 AM Pacific. Paid listings sit outside this free cap.
+There is no daily cap on new free indexable pages. The owner removed the 2-a-day cap on 2 Dec 2026 (it was set on 28 Nov 2026). Every listing that passes the quality gate and has a real logo gets a full page. The guards still report how many pages were added on a day, and nothing fails on that count. The paid sub-cap of 2 paid pages a day is unchanged. The gate's other rules, the title brand rule, and the noindex list are unchanged.
 
 ## Already on the site
 

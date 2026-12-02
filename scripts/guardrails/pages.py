@@ -15,7 +15,7 @@ from html import unescape
 from urllib.parse import urlparse
 
 SITE = "https://agentscouthq.com"
-DAILY_CAP = 2  # free new indexable pages per PT day (owner, 28 Nov 2026)
+DAILY_CAP = None  # no daily limit on free new indexable pages (owner removed the 2-a-day cap, 2 Dec 2026); counts are still reported
 PAID_DAILY_CAP = 2  # paid indexable pages allowed the same day, outside the free cap
 PAID_TIERS = frozenset({"fast_track", "category_pin", "featured_49", "sponsor", "weekly_sponsor"})
 HEURISTIC = (

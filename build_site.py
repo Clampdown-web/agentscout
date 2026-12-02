@@ -438,7 +438,8 @@ if _sp.run([_sys.executable,"scripts/check_relevance.py","--strict","--write"]).
 # (featured, GA, lastmod) and before Pagefind, which only indexes sitemap URLs that are not noindex.
 ENRICH_FIELDS=("long","who","features","pros","cons","setup","faq","pricing","pricing_v","mcp")
 THIN_WORDS=80
-NEW_TOOL_CAP=3  # three new indexable tool URLs per Pacific day
+NEW_TOOL_CAP=None  # no daily limit on new full tool pages (owner removed the 2-a-day cap, 2 Dec 2026). Today's new pages are still listed in data/index_admit.json.
+HOLD_BATCH=3  # data/index_hold.json releases its dated batches three slugs at a time, one batch a day. Unrelated to the removed cap.
 def _tool_rich():
     import build_rich
     return build_rich.R
@@ -474,9 +475,9 @@ def _well_filled(x,rich):
     return logo==f"assets/logos/{x['slug']}.png" and os.path.isfile(logo)
 def apply_thin_page_rule(tools):
     """Tool pages under 80 unique words and with no enrichment fields get noindex,follow and leave sitemap.xml.
-    They still render and stay linked. The daily build admits at most NEW_TOOL_CAP new full tool URLs. A new
+    They still render and stay linked. There is no daily limit on new full tool URLs. A new
     full page, including a catalog_only row promoted by dropping that flag, needs a real description, features,
-    use cases and a logo, and it takes one of those slots. Thin pages stay noindex. catalog_only listings are
+    use cases and a logo. Thin pages stay noindex. catalog_only listings are
     always noindex and never take a slot, even when the blurb is long. Returns counts for the build log."""
     import datetime as _d
     from zoneinfo import ZoneInfo as _Zi
@@ -497,8 +498,8 @@ def apply_thin_page_rule(tools):
     import index_hold as _ih
     try: _hold=json.load(open("data/index_hold.json"))
     except Exception: _hold={}
-    # Dated batches stay noindex until that LA date, one batch of NEW_TOOL_CAP per day.
-    held=_ih.held_slugs(today, _hold, state, NEW_TOOL_CAP)
+    # Dated batches stay noindex until that LA date, one batch of HOLD_BATCH per day.
+    held=_ih.held_slugs(today, _hold, state, HOLD_BATCH)
     # Slots are today's new full pages. A promoted catalog_only row stays in the count
     # after it is enriched, so a second build the same day does not open another batch.
     slots=[s for s in slots if s in by and s not in held and not by[s].get("catalog_only") and _well_filled(by[s],rich) and not _is_thin_tool(by[s],rich)]
@@ -514,7 +515,7 @@ def apply_thin_page_rule(tools):
             # Pages admitted on an earlier day stay. A new full page, including one
             # promoted out of catalog_only, has to be well-filled and takes a slot.
             if not grandfather:
-                if not filled or (slug not in slots and len(slots)>=NEW_TOOL_CAP):
+                if not filled:
                     noindex.append(slug)
                     if filled and not thin: queued.append(slug)
                     continue
@@ -523,10 +524,7 @@ def apply_thin_page_rule(tools):
             indexed.append(slug); continue
         if thin or not filled:
             noindex.append(slug); continue
-        if len(slots)<NEW_TOOL_CAP:
-            slots.append(slug); admitted[slug]=today; indexed.append(slug)
-        else:
-            noindex.append(slug); queued.append(slug)
+        slots.append(slug); admitted[slug]=today; indexed.append(slug)
     state["admitted"]=admitted
     state.setdefault("slots",{})[today]=slots
     state["queued"]=queued
@@ -565,7 +563,7 @@ def apply_thin_page_rule(tools):
     _bc.refresh_pages()
     if any(_blocked_tool(x) for x in tools):
         raise SystemExit("A takedown listing is still in the catalog")
-    print(f"thin-page rule: noindex {len(noindex)} tool pages ({len(queued)} queued by the {NEW_TOOL_CAP}/day cap); sitemap {urls} urls; indexed tools {len(indexed)}")
+    print(f"thin-page rule: noindex {len(noindex)} tool pages ({len(queued)} queued; no daily cap); sitemap {urls} urls; indexed tools {len(indexed)}")
     # Core sitemap (Nov 18 2026, indexing hygiene): after the prune, so every core
     # URL is also in the final sitemap.xml and indexable.
     build_extras.write_core_sitemap(tools)

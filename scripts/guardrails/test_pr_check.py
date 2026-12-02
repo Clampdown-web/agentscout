@@ -336,7 +336,7 @@ class PullRequestDiffTest(unittest.TestCase):
         failures = self._failures(REASON)
         self.assertTrue(any("canonical is" in item and "expected" in item for item in failures))
 
-    def test_daily_cap_counts_this_pr_and_main_today(self) -> None:
+    def test_no_daily_free_cap_counts_are_reported_not_enforced(self) -> None:
         self.repo.write("sitemap.xml", sitemap([f"{SITE}/old.html"]))
         self.repo.commit("yesterday", YESTERDAY_STAMP)
         self.repo.write(
@@ -361,9 +361,9 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.write("sitemap.xml", current)
         self.repo.commit("two new guides", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertTrue(any("daily free cap of 2" in item for item in failures), failures)
-        self.assertTrue(any("guides/alpha.html" in item for item in failures))
-        self.assertTrue(any(f"{SITE}/tools/one.html" in item for item in failures))
+        # Owner removed the 2-a-day free cap on 2 Dec 2026: four new free URLs in a day are fine.
+        self.assertFalse(any("daily free cap" in item for item in failures), failures)
+        self.assertEqual(failures, [], failures)
 
     def test_two_new_urls_across_main_and_the_pr_pass(self) -> None:
         self.repo.write("sitemap.xml", sitemap([]))
@@ -381,7 +381,7 @@ class PullRequestDiffTest(unittest.TestCase):
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
         self.assertEqual(failures, [], failures)
 
-    def test_three_new_urls_across_main_and_the_pr_fail(self) -> None:
+    def test_three_new_urls_across_main_and_the_pr_pass_no_free_cap(self) -> None:
         self.repo.write("sitemap.xml", sitemap([]))
         self.repo.commit("yesterday", YESTERDAY_STAMP)
         self.repo.write("sitemap.xml", sitemap([f"{SITE}/tools/one.html"]))
@@ -396,7 +396,8 @@ class PullRequestDiffTest(unittest.TestCase):
         )
         self.repo.commit("two guides", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertTrue(any("daily free cap of 2" in item for item in failures), failures)
+        self.assertFalse(any("daily free cap" in item for item in failures), failures)
+        self.assertEqual(failures, [], failures)
 
     def test_yesterdays_sitemap_urls_do_not_count(self) -> None:
         urls = [f"{SITE}/tools/{i}.html" for i in range(5)]
