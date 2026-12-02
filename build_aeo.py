@@ -220,7 +220,7 @@ def mcp_best_answer(by):
     return text
 
 def best_block(path, rows, all_items, date, ranked_by_stars, by):
-    """Quick answer, dated ranked table, How we rank, and Updated / sources checked for /best/ pages."""
+    """Quick answer, dated ranked table, How we rank, and Sources checked (the link-check date; the page's own Updated line comes from build_fresh) for /best/ pages."""
     if not date or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date)[:10]):
         date = ""
         pretty = "not yet checked"
@@ -291,7 +291,7 @@ def best_block(path, rows, all_items, date, ranked_by_stars, by):
         f'<p class="muted" style="margin:0 0 8px"><strong>How we rank:</strong> {e(how)}. '
         f'Stars and maturity come from each AgentScout listing. {"Some links are affiliate links; we may earn a commission. It does not change the order." if any(x["slug"] in X.sponsored_slugs() for x in rows) else "No vendor paid for a position."}</p>'
     )
-    updated = f'<p class="srcchecked" style="margin:0 0 14px">Updated / sources checked {time}.</p>'
+    updated = f'<p class="srcchecked" style="margin:0 0 14px">Sources checked {time}.</p>'
     return f"<!--ci:aeo-->{qa}{tbl}{rank}{updated}<!--/ci:aeo-->", plain
 
 def _place_best_block(s, block):
