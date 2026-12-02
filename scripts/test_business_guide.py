@@ -44,7 +44,9 @@ LIST_HREFS = [
 def _visible(html: str) -> str:
     main = re.search(r"<main\b[^>]*>(.*)</main>", html, re.S)
     body = main.group(1) if main else html
-    body = re.sub(r"<script\b[^>]*>.*?</script>", " ", body, flags=re.S)
+    # Case-insensitive, and the closing tag may carry whitespace. A case-sensitive
+    # <script> filter misses <SCRIPT> and is the CodeQL bad-tag-filter alert.
+    body = re.sub(r"(?is)<script\b[^>]*>.*?</script\b[^>]*>", " ", body)
     body = re.sub(r"<[^>]+>", " ", body)
     return unescape(re.sub(r"\s+", " ", body))
 
