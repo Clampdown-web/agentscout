@@ -481,7 +481,7 @@
  ],
  "tools/webclaw.html": [
   "webclaw: what it does, pricing and alternatives · AgentScout",
-  "webclaw turns sites into Markdown or JSON for agents, as a command-line tool, an MCP server, and a hosted API. Self-hosting is free. Hosted plans start at $19 a month."
+  "webclaw turns sites into Markdown or JSON for agents, as a CLI, an MCP server, and a hosted API. Self-hosting is free. Hosted plans start at $19 a month."
  ],
  "tools/21st-magic-mcp.html": [
   "21st Magic MCP: pricing and alternatives · AgentScout",
@@ -489,7 +489,7 @@
  ],
  "tools/bitpont.html": [
   "Bitpont: what it does, pricing and alternatives · AgentScout",
-  "Bitpont is an onchain app for swaps, bridges, derivatives, and earn positions, with an MCP connection for agents. A public request can start without an API key, and the agent's wallet signs a trade."
+  "Bitpont handles swaps, bridges, derivatives, and earn positions onchain, with an MCP connection for agents. No API key is needed. The agent's wallet signs the trade."
  ],
  "tools/deeptutor.html": [
   "DeepTutor: what it does, pricing and alternatives · AgentScout",
@@ -501,11 +501,11 @@
  ],
  "tools/glm-5.html": [
   "GLM-5: what it does, pricing and alternatives · AgentScout",
-  "GLM-5 is Z AI's open-weights family for coding and long agent work, including GLM-5.1, GLM-5.2, and GLM-5.3. The weights are Apache-2.0. GLM-5 on the API is $1 per million input tokens."
+  "Z AI's GLM-5 family covers coding and agent work, including GLM-5.1, GLM-5.2, and GLM-5.3. Weights are Apache-2.0. The API is $1 per million input tokens."
  ],
  "tools/kilo-code.html": [
   "Kilo Code: what it does, pricing and alternatives · AgentScout",
-  "Kilo Code is an open-source coding agent for VS Code, JetBrains, and the command line. Individuals start free and pay the model provider's rate with no markup. Teams is $15 a user a month."
+  "Kilo Code is an open-source AI coding agent for VS Code, JetBrains, and the command line. Individuals start free, with no markup. Teams is $15 a user a month."
  ],
  "tools/manifest.html": [
   "Manifest: what it does, pricing and alternatives · AgentScout",
@@ -513,7 +513,7 @@
  ],
  "tools/mcp-registry.html": [
   "MCP Registry: what it does, pricing and alternatives · AgentScout",
-  "The MCP Registry is the community registry of Model Context Protocol servers, with a public API that clients can build on. It is free to use, and the license is moving from MIT to Apache-2.0."
+  "The MCP Registry lists Model Context Protocol servers and offers a public API clients can build on. It is free to use. The license is moving from MIT to Apache-2.0."
  ],
  "tools/movoa.html": [
   "Movoa: what it does, pricing and alternatives · AgentScout",
@@ -521,23 +521,23 @@
  ],
  "tools/nanomuse.html": [
   "NanoMuse: what it does, pricing and alternatives · AgentScout",
-  "NanoMuse is an open-source personal agent for your phone and computer. Sign-in includes a free model allowance, and after that you bring your own key or host the relay. The license is GPL-3.0-or-later."
+  "NanoMuse is an open-source personal agent for phone and computer, under the GPL. Sign-in includes a free model allowance, then your own key or a self-hosted relay."
  ],
  "tools/nvidia-openshell.html": [
   "NVIDIA OpenShell: pricing and alternatives · AgentScout",
-  "NVIDIA OpenShell is an Apache-2.0 runtime that keeps each agent in a sandbox and limits what it can touch. The project is now part of the CNCF, and no paid plan is listed."
+  "NVIDIA OpenShell is an Apache-2.0 runtime that sandboxes each agent and limits what it can touch. It is now part of the CNCF, and no paid plan is listed."
  ],
  "tools/ollama.html": [
   "Ollama: what it does, pricing and alternatives · AgentScout",
-  "Ollama runs open models such as MiniMax, Qwen, and Gemma on your own computer, and it can hand them to coding agents. The local app is free under MIT. Cloud Pro is $20 a month."
+  "Ollama runs open models such as MiniMax, Qwen, and Gemma locally and can hand them to coding agents. The app is free under MIT. Cloud Pro is $20 a month."
  ],
  "tools/omniroute.html": [
   "OmniRoute: what it does, pricing and alternatives · AgentScout",
-  "OmniRoute is a free, MIT-licensed gateway you host yourself so Claude Code, Codex, and Cursor share one endpoint. You connect your own provider accounts and pay those providers."
+  "OmniRoute is a free gateway you host so Claude Code, Codex, and Cursor share one endpoint. Connect your own provider accounts and pay those providers. MIT licensed."
  ],
  "tools/open-agent-api.html": [
   "Open Agent API: pricing and alternatives · AgentScout",
-  "Open Agent API is a self-hosted Apache-2.0 server that runs one agent task per request, with tools, memory, and permission limits. The English page does not list a hosted price."
+  "Open Agent API is a self-hosted Apache-2.0 server that runs one agent task per request, with tools, memory, and permission limits. No hosted price is listed."
  ],
  "tools/ppt-master.html": [
   "PPT Master: what it does, pricing and alternatives · AgentScout",
@@ -549,23 +549,23 @@
  ],
  "tools/token-verdict.html": [
   "Token Verdict: pricing and alternatives · AgentScout",
-  "Token Verdict grades a token from A to F on Base, Ethereum, BNB Smart Chain, Robinhood Chain, and Solana. Flash is $0.005, Quick is $0.01, and Deep is $0.05, paid in USDC with x402. There is no free tier."
+  "Token Verdict grades a token A to F on Base, Ethereum, BNB Smart Chain, Robinhood Chain, and Solana. Flash $0.005, Quick $0.01, Deep $0.05 via x402. No free tier."
  ],
  "tools/whimsical-mcp.html": [
   "Whimsical MCP: pricing and alternatives · AgentScout",
-  "Whimsical MCP lets an assistant create and edit Whimsical boards, including flowcharts and wireframes. The free plan includes up to 50 board objects a month. Paid plans remove that cap."
+  "Whimsical MCP lets an assistant create and edit Whimsical boards, flowcharts, and wireframes. The free plan covers 50 objects a month. Paid plans remove that cap."
  ],
  "tools/a13n.html": [
   "a13n: what it does, pricing and alternatives · AgentScout",
-  "a13n is an Apache-2.0 runtime for agents on your own machines, with a console, a web API, and SDKs. You bring your own model keys. The site does not list a dollar price."
+  "a13n is an Apache-2.0 runtime for agents on your own machines, with a console, a web API, and SDKs. Bring your own model keys. The site lists no dollar price."
  ],
  "tools/alsona.html": [
   "Alsona: what it does, pricing and alternatives · AgentScout",
-  "Alsona is a sales agent that scores prospects on buying signals and drafts LinkedIn and email outreach. A 7-day trial is free. Starter is $99 a month, Pro is $149, and Ultra is $499."
+  "Alsona scores prospects on buying signals and drafts LinkedIn and email outreach. A 7-day trial is free. Starter is $99 a month, Pro is $149, and Ultra is $499."
  ],
  "tools/apify-mcp-server.html": [
   "Apify MCP Server: pricing and alternatives · AgentScout",
-  "The Apify MCP server connects agents to scrapers for social media, search, and maps. Connecting is free. The free Apify plan includes $5 of usage, and paid plans start at $19 a month. It is in the MCP servers category."
+  "Apify's MCP server connects agents to scrapers for social media, search, and maps. Free to connect, with $5 of usage. Paid plans from $19 a month. In MCP servers."
  ],
  "tools/archify.html": [
   "Archify: what it does, pricing and alternatives · AgentScout",
@@ -573,23 +573,23 @@
  ],
  "tools/blendcanvas.html": [
   "BlendCanvas: what it does, pricing and alternatives · AgentScout",
-  "BlendCanvas is an infinite canvas for AI images, video, music, and text. A new account gets 10 welcome credits. Monthly plans start at $12, and paid subscriptions are not open yet."
+  "BlendCanvas is an infinite canvas for AI images, video, music, and text. New accounts get 10 credits. Plans start at $12 a month. Paid plans are not open yet."
  ],
  "tools/brainiac-software.html": [
   "BRAINIAC.software: pricing and alternatives · AgentScout",
-  "BRAINIAC sells data APIs for agents, including sanctions, wage, and wallet checks, over a web API and MCP. The free plan is 10 requests a month. Pro is $19 a month, and x402 starts at $0.001 a call."
+  "BRAINIAC sells agent data APIs for sanctions, wage, and wallet checks. Free is 10 requests a month. Pro is $19 a month. x402 starts at $0.001 a call."
  ],
  "tools/cloakbrowser.html": [
   "CloakBrowser: what it does, pricing and alternatives · AgentScout",
-  "CloakBrowser is a Chromium build that agent code can drive in place of Playwright or Puppeteer. A free email key covers one session with no card. Paid plans start at $19 a month."
+  "CloakBrowser is a Chromium build agents can drive instead of Playwright or Puppeteer. A free email key covers one session, no card. Paid plans start at $19 a month."
  ],
  "tools/compozy.html": [
   "Compozy: what it does, pricing and alternatives · AgentScout",
-  "Compozy runs Claude Code, Codex, and Cursor as durable sessions you can steer. The local runtime is free under MIT. Pro, for remote computers and hosted routes, is $79.99 a year."
+  "Compozy runs Claude Code, Codex, and Cursor as durable sessions you can steer. The local runtime is free under MIT. Pro adds remote computers for $79.99 a year."
  ],
  "tools/dailytube-digest.html": [
   "DailyTube Digest: pricing and alternatives · AgentScout",
-  "DailyTube Digest folds YouTube, X, and Reddit into one daily brief. The free tier needs no card. Founding Pro is $6.99 a month for the first 12 months, and a hosted MCP connection works with Claude Code."
+  "DailyTube Digest folds YouTube, X, and Reddit into one daily brief. Free, no card. Founding Pro is $6.99 a month for 12 months, and MCP works with Claude Code."
  ],
  "tools/fabi-ai.html": [
   "Fabi.ai: what it does, pricing and alternatives · AgentScout",
@@ -597,6 +597,6 @@
  ],
  "tools/framelink-figma-mcp.html": [
   "Framelink Figma MCP: pricing and alternatives · AgentScout",
-  "Framelink Figma MCP is an MCP server that gives Cursor and other coding agents simplified layout data from a Figma file. It is free, open source under MIT, and you can host it yourself."
+  "Framelink's MCP server gives Cursor and other coding agents simplified Figma layout data. It is free, MIT licensed, and you can host it yourself."
  ]
 }

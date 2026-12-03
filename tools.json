@@ -257,7 +257,7 @@
   {
     "name": "NVIDIA OpenShell",
     "url": "https://docs.nvidia.com/openshell/latest/",
-    "description": "NVIDIA OpenShell is an Apache-2.0 runtime for fleets of agents. Each agent runs in its own sandbox, and declarative policies decide which files, networks, packages, and credentials it may touch. The project is now part of the CNCF, and the README does not list a paid plan.",
+    "description": "NVIDIA OpenShell is an Apache-2.0 runtime for fleets of agents. Each agent runs in its own sandbox, and declarative policies decide which files, networks, packages, and credentials it may touch. The project is now part of the CNCF, and the project does not list a paid plan.",
     "category": "sandboxes & code execution",
     "pricing": "Open source",
     "maturity": "Active; part of newly announced Open Agent Safety Platform",
@@ -1460,6 +1460,7 @@
     "repo": "pydantic/pydantic-ai",
     "use_cases": [
       "build an agent",
+      "research the web",
       "voice & phone calls"
     ],
     "slug": "pydantic-ai",
@@ -7614,7 +7615,8 @@
     "pricing_detail": "Connecting the MCP server is free. Apify plans: Free $0 with $5 of usage, Starter $19/month, Scale $199/month, Business $999/month, plus usage. Annual billing saves 10%. Checked 2 Dec 2026.",
     "use_cases": [
       "research the web",
-      "connect tools via MCP"
+      "connect tools via MCP",
+      "sales & support"
     ],
     "website": "",
     "github": "https://github.com/apify/apify-mcp-server",
@@ -18502,9 +18504,7 @@
     "copy_source": "unknown",
     "pricing_detail": "Free and open source (Apache-2.0). Checked 2 Dec 2026.",
     "use_cases": [
-      "control a computer",
-      "voice & phone calls",
-      "monitor & evaluate agents"
+      "control a computer"
     ],
     "website": "https://deeptutor.info/",
     "github": "https://github.com/HKUDS/DeepTutor",
@@ -19243,6 +19243,7 @@
     "copy_source": "unknown",
     "pricing_detail": "Open source, moving from MIT to Apache-2.0. The public registry is free. Checked 2 Dec 2026.",
     "use_cases": [
+      "automate workflows",
       "connect tools via MCP"
     ],
     "website": "",
@@ -21503,8 +21504,8 @@
     "pricing_detail": "Open-source core is free to self-host (AGPL-3.0). Hosted API: 7-day trial with a card, then Starter $19/month, Growth $49/month, Pro $99/month, Scale $399/month. Credit packs from $20. Checked 2 Dec 2026.",
     "use_cases": [
       "automate the browser",
-      "connect tools via MCP",
-      "monitor & evaluate agents"
+      "research the web",
+      "connect tools via MCP"
     ],
     "website": "https://webclaw.io/",
     "github": "https://github.com/0xMassi/webclaw",
@@ -22341,8 +22342,7 @@
     "copy_source": "unknown",
     "pricing_detail": "Local app is free (MIT). Cloud: pay as you go with no subscription; Pro $20/month or $200/year; Max $100/month; Team $500/month. Checked 2 Dec 2026.",
     "use_cases": [
-      "write code",
-      "automate workflows"
+      "write code"
     ],
     "website": "https://ollama.com/",
     "github": "https://github.com/ollama/ollama",
@@ -23075,8 +23075,7 @@
     "copy_source": "unknown",
     "pricing_detail": "Self-hosted gateway is free (MIT). Manifest Cloud is $19 a month. Checked 2 Dec 2026.",
     "use_cases": [
-      "voice & phone calls",
-      "automate workflows"
+      "voice & phone calls"
     ],
     "website": "https://manifest.build/",
     "github": "https://github.com/mnfst/llm-gateway",
@@ -23523,8 +23522,7 @@
     "copy_source": "unknown",
     "pricing_detail": "Local runtime is free (MIT), including one remote computer. Pro is $79.99 a year ($6.67 a month when billed yearly) for unlimited remote computers, hosted routes, and phone access. Checked 2 Dec 2026.",
     "use_cases": [
-      "write code",
-      "give agents memory"
+      "write code"
     ],
     "website": "https://www.compozy.com/",
     "github": "https://github.com/compozy/compozy",
@@ -28234,9 +28232,9 @@
     "copy_source": "unknown",
     "pricing_detail": "MIT guide. Free plan: up to 50 board objects a month. Paid plans have no object limit; the guide does not list those dollar prices. Checked 2 Dec 2026.",
     "use_cases": [
-      "write code",
-      "research the web",
-      "connect tools via MCP"
+      "connect tools via MCP",
+      "sales & support",
+      "make diagrams"
     ],
     "website": "https://whimsical.com/mcp",
     "github": "https://github.com/WhimsicalCode/mcp-server-guide",
@@ -28443,7 +28441,6 @@
     "copy_source": "unknown",
     "pricing_detail": "Free and open source (MIT) to self-host. You pay the model providers whose accounts you connect. Checked 2 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
       "sales & support"
     ],
     "website": "https://www.omniroute.online/",
@@ -51893,7 +51890,6 @@
     "copy_source": "directory",
     "pricing_detail": "Apache-2.0. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026.",
     "use_cases": [
-      "write code",
       "build an agent"
     ],
     "website": "https://vincentwei1021.github.io/video-shotcraft/",
@@ -161184,7 +161180,6 @@
     "copy_source": "unknown",
     "pricing_detail": "7-day free trial. Starter $99/month, Pro $149/month, Ultra $499/month. Extra senders are $59/month each. Checked 2 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
       "sales & support"
     ],
     "website": "https://alsona.com/",
@@ -161860,7 +161855,7 @@
     "copy_source": "maker",
     "pricing_detail": "The site does not list a public price. Checked 2 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP"
+      "voice & phone calls"
     ],
     "website": "https://telo.blynkai.app/",
     "github": "",
@@ -163627,6 +163622,7 @@
     "copy_source": "maker",
     "pricing_detail": "Free: 10 requests a month, no card. Pro $19/month (12,500 credits), Pro+ $79/month (60,000), Enterprise $249/month (220,000). x402 pay as you go from $0.001 a call. Checked 2 Dec 2026.",
     "use_cases": [
+      "voice & phone calls",
       "connect tools via MCP"
     ],
     "website": "https://www.brainiac.software/",
@@ -163806,9 +163802,7 @@
     "copy_source": "maker",
     "pricing_detail": "Open source (Apache-2.0) and self-hosted. The English page does not list a hosted price. Checked 2 Dec 2026.",
     "use_cases": [
-      "write code",
-      "build an agent",
-      "connect tools via MCP"
+      "give agents memory"
     ],
     "website": "https://openagentapi.pages.dev/en/",
     "github": "https://github.com/jiangxingfan1-coder/Open-Agent-API",

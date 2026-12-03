@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-03T05:05:36-08:00",
- "updated": "2026-12-03T05:05:36-08:00",
+ "generated": "2026-12-03T10:23:36-08:00",
+ "updated": "2026-12-03T10:23:36-08:00",
  "last_checked": "2026-12-03",
  "count": 6214,
  "total_tools": 6214,
@@ -406,7 +406,7 @@
    "website": "https://docs.nvidia.com/openshell/latest/",
    "github": "https://github.com/nvidia/openShell",
    "category": "sandboxes & code execution",
-   "description": "NVIDIA OpenShell is an Apache-2.0 runtime for fleets of agents. Each agent runs in its own sandbox, and declarative policies decide which files, networks, packages, and credentials it may touch. The project is now part of the CNCF, and the README does not list a paid plan.",
+   "description": "NVIDIA OpenShell is an Apache-2.0 runtime for fleets of agents. Each agent runs in its own sandbox, and declarative policies decide which files, networks, packages, and credentials it may touch. The project is now part of the CNCF, and the project does not list a paid plan.",
    "key_features": [
     "Open source (Apache-2.0). No paid plan is listed. Checked 2 Dec 2026.",
     "Active; part of newly announced Open Agent Safety Platform",
@@ -2271,6 +2271,7 @@
     "Mature",
     "21,511 GitHub stars",
     "Build an agent",
+    "Research the web",
     "Voice & phone calls"
    ],
    "pricing": "Free and open source (MIT). Checked 2 Dec 2026.",
@@ -2297,6 +2298,7 @@
    "license": "MIT",
    "tags": [
     "build an agent",
+    "research the web",
     "voice & phone calls"
    ],
    "hybrid": false,
@@ -11721,7 +11723,8 @@
     "Mature",
     "18,992 GitHub stars",
     "Research the web",
-    "Connect tools via mcp"
+    "Connect tools via mcp",
+    "Sales & support"
    ],
    "pricing": "Connecting the MCP server is free. Apify plans: Free $0 with $5 of usage, Starter $19/month, Scale $199/month, Business $999/month, plus usage. Annual billing saves 10%. Checked 2 Dec 2026.",
    "price_tag": "freemium",
@@ -11746,7 +11749,8 @@
    "license": "",
    "tags": [
     "research the web",
-    "connect tools via MCP"
+    "connect tools via MCP",
+    "sales & support"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/apify-mcp-server.png",
@@ -28077,7 +28081,6 @@
    "added": "2026-10-18",
    "source": "GitHub",
    "goals": [
-    "support",
     "writing"
    ],
    "skill": "no-code",
@@ -28288,9 +28291,7 @@
     "Free and open source (Apache-2.0). Checked 2 Dec 2026.",
     "Mature",
     "65,164 GitHub stars",
-    "Control a computer",
-    "Voice & phone calls",
-    "Monitor & evaluate agents"
+    "Control a computer"
    ],
    "pricing": "Free and open source (Apache-2.0). Checked 2 Dec 2026.",
    "price_tag": "free",
@@ -28301,9 +28302,7 @@
    "added": "2026-10-18",
    "source": "GitHub",
    "goals": [
-    "media",
-    "research",
-    "support"
+    "research"
    ],
    "skill": "no-code",
    "weekly_pick": false,
@@ -28315,9 +28314,7 @@
    "open_source": true,
    "license": "Apache-2.0",
    "tags": [
-    "control a computer",
-    "voice & phone calls",
-    "monitor & evaluate agents"
+    "control a computer"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/deeptutor.png",
@@ -29438,6 +29435,7 @@
     "Open source, moving from MIT to Apache-2.0. The public registry is free. Checked 2 Dec 2026.",
     "Mature",
     "7,525 GitHub stars",
+    "Automate workflows",
     "Connect tools via mcp"
    ],
    "pricing": "Open source, moving from MIT to Apache-2.0. The public registry is free. Checked 2 Dec 2026.",
@@ -29462,6 +29460,7 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
+    "automate workflows",
     "connect tools via MCP"
    ],
    "hybrid": false,
@@ -29492,6 +29491,7 @@
    "added": "2026-10-18",
    "source": "GitHub",
    "goals": [
+    "crypto",
     "writing"
    ],
    "skill": "developer",
@@ -32957,8 +32957,8 @@
     "Active",
     "2,468 GitHub stars",
     "Automate the browser",
-    "Connect tools via mcp",
-    "Monitor & evaluate agents"
+    "Research the web",
+    "Connect tools via mcp"
    ],
    "pricing": "Open-source core is free to self-host (AGPL-3.0). Hosted API: 7-day trial with a card, then Starter $19/month, Growth $49/month, Pro $99/month, Scale $399/month. Credit packs from $20. Checked 2 Dec 2026.",
    "price_tag": "freemium",
@@ -32984,8 +32984,8 @@
    "license": "AGPL-3.0",
    "tags": [
     "automate the browser",
-    "connect tools via MCP",
-    "monitor & evaluate agents"
+    "research the web",
+    "connect tools via MCP"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/webclaw.png",
@@ -34255,8 +34255,7 @@
     "Local app is free (MIT). Cloud: pay as you go with no subscription; Pro $20/month or $200/year; Max $100/month; Team $500/month. Checked 2 Dec 2026.",
     "Mature",
     "188,887 GitHub stars",
-    "Write code",
-    "Automate workflows"
+    "Write code"
    ],
    "pricing": "Local app is free (MIT). Cloud: pay as you go with no subscription; Pro $20/month or $200/year; Max $100/month; Team $500/month. Checked 2 Dec 2026.",
    "price_tag": "free",
@@ -34268,7 +34267,6 @@
    "added": "2026-10-18",
    "source": "awesome lists",
    "goals": [
-    "media",
     "writing"
    ],
    "skill": "developer",
@@ -34281,8 +34279,7 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "write code",
-    "automate workflows"
+    "write code"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/ollama.png",
@@ -35397,8 +35394,7 @@
     "Self-hosted gateway is free (MIT). Manifest Cloud is $19 a month. Checked 2 Dec 2026.",
     "Mature",
     "7,670 GitHub stars",
-    "Voice & phone calls",
-    "Automate workflows"
+    "Voice & phone calls"
    ],
    "pricing": "Self-hosted gateway is free (MIT). Manifest Cloud is $19 a month. Checked 2 Dec 2026.",
    "price_tag": "freemium",
@@ -35422,8 +35418,7 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "voice & phone calls",
-    "automate workflows"
+    "voice & phone calls"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/manifest.png",
@@ -36082,8 +36077,7 @@
     "Local runtime is free (MIT), including one remote computer. Pro is $79.99 a year ($6.67 a month when billed yearly) for unlimited remote computers, hosted routes, and phone access. Checked 2 Dec 2026.",
     "Active",
     "2,929 GitHub stars",
-    "Write code",
-    "Give agents memory"
+    "Write code"
    ],
    "pricing": "Local runtime is free (MIT), including one remote computer. Pro is $79.99 a year ($6.67 a month when billed yearly) for unlimited remote computers, hosted routes, and phone access. Checked 2 Dec 2026.",
    "price_tag": "free",
@@ -36107,8 +36101,7 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "write code",
-    "give agents memory"
+    "write code"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/compozy.png",
@@ -43716,9 +43709,9 @@
     "MIT guide. Free plan: up to 50 board objects a month. Paid plans have no object limit; the guide does not list those dollar prices. Checked 2 Dec 2026.",
     "Active",
     "11 GitHub stars",
-    "Write code",
-    "Research the web",
-    "Connect tools via mcp"
+    "Connect tools via mcp",
+    "Sales & support",
+    "Make diagrams"
    ],
    "pricing": "MIT guide. Free plan: up to 50 board objects a month. Paid plans have no object limit; the guide does not list those dollar prices. Checked 2 Dec 2026.",
    "price_tag": "freemium",
@@ -43741,9 +43734,9 @@
    "open_source": false,
    "license": "MIT",
    "tags": [
-    "write code",
-    "research the web",
-    "connect tools via MCP"
+    "connect tools via MCP",
+    "sales & support",
+    "make diagrams"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/whimsical-mcp.png",
@@ -44053,7 +44046,6 @@
     "Free and open source (MIT) to self-host. You pay the model providers whose accounts you connect. Checked 2 Dec 2026.",
     "Mature",
     "91,850 GitHub stars",
-    "Connect tools via mcp",
     "Sales & support"
    ],
    "pricing": "Free and open source (MIT) to self-host. You pay the model providers whose accounts you connect. Checked 2 Dec 2026.",
@@ -44067,8 +44059,7 @@
    "source": "GitHub",
    "goals": [
     "automation",
-    "crypto",
-    "support"
+    "crypto"
    ],
    "skill": "developer",
    "weekly_pick": false,
@@ -44080,7 +44071,6 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "connect tools via MCP",
     "sales & support"
    ],
    "hybrid": false,
@@ -45975,8 +45965,7 @@
    "added": "2026-10-18",
    "source": "GitHub",
    "goals": [
-    "coding",
-    "writing"
+    "coding"
    ],
    "skill": "developer",
    "weekly_pick": false,
@@ -62159,7 +62148,7 @@
    "website": "https://zcode.z.ai/en",
    "github": "https://github.com/zai-org/ZCode",
    "category": "coding",
-   "description": "ZCode is an open-source coding workspace with a desktop app, a browser interface and a terminal agent. It is built to run several agents on a long job, and the site also describes control from chat apps. The download itself showed no separate fee. Coding-model plans are sold separately from the open-source app. A release was published on 23 Nov 2026. GitHub recorded Apache-2.0, 9,020 stars and 2,828 forks on 2 Dec 2026.",
+   "description": "ZCode is an open-source coding workspace and harness for GLM-5.3, with a desktop app, a browser interface and a terminal agent. It is built to run several agents on a long job, and the site also describes control from chat apps. The download itself showed no separate fee. Coding-model plans are sold separately from the open-source app. A release was published on 23 Nov 2026. GitHub recorded Apache-2.0, 9,020 stars and 2,828 forks on 2 Dec 2026.",
    "key_features": [
     "Apache-2.0 app, with no separate download fee shown. On 2 Dec 2026 the ZCode page listed GLM Coding Lite at 12.60 dollars a month with 10,000 credits a week, Pro at 56 dollars a month, and Max at 117.60 dollars a month. Higher figures were printed beside those prices. Checked 2 Dec 2026.",
     "Mature",
@@ -80855,12 +80844,11 @@
    "website": "https://vincentwei1021.github.io/video-shotcraft/",
    "github": "https://github.com/Vincentwei1021/video-shotcraft",
    "category": "frameworks",
-   "description": "Video Shotcraft is a skill a coding agent uses to build product videos from a library of shot recipes and motion previews. You describe the piece, and the agent picks shots, motion and a template. The project site presents it as a Remotion shot library, with groups for openings, type, camera, data, transitions and rhythm. It is meant for product films that should look directed, not like a single generated clip. A showcase release was published on 1 Sep 2026. GitHub recorded Apache-2.0, 24,176 stars and 2,178 forks on 2 Dec 2026.",
+   "description": "Video Shotcraft is a skill for Claude Code and Codex that builds product videos from a library of shot recipes and motion previews. You describe the piece, and the agent picks shots, motion and a template. The project site presents it as a Remotion shot library, with groups for openings, type, camera, data, transitions and rhythm. It is meant for product films that should look directed, not like a single generated clip. A showcase release was published on 1 Sep 2026. GitHub recorded Apache-2.0, 24,176 stars and 2,178 forks on 2 Dec 2026.",
    "key_features": [
     "Apache-2.0. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026.",
     "Mature",
     "24,282 GitHub stars",
-    "Write code",
     "Build an agent"
    ],
    "pricing": "Apache-2.0. No dollar price was listed on the project site or the README sections checked. Checked 2 Dec 2026.",
@@ -80886,7 +80874,6 @@
    "open_source": true,
    "license": "Apache-2.0",
    "tags": [
-    "write code",
     "build an agent"
    ],
    "hybrid": false,
@@ -251580,7 +251567,6 @@
    "key_features": [
     "7-day free trial. Starter $99/month, Pro $149/month, Ultra $499/month. Extra senders are $59/month each. Checked 2 Dec 2026.",
     "Active",
-    "Connect tools via mcp",
     "Sales & support"
    ],
    "pricing": "7-day free trial. Starter $99/month, Pro $149/month, Ultra $499/month. Extra senders are $59/month each. Checked 2 Dec 2026.",
@@ -251604,7 +251590,6 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "connect tools via MCP",
     "sales & support"
    ],
    "hybrid": false,
@@ -252652,7 +252637,7 @@
    "key_features": [
     "The site does not list a public price. Checked 2 Dec 2026.",
     "Active",
-    "Connect tools via mcp"
+    "Voice & phone calls"
    ],
    "pricing": "The site does not list a public price. Checked 2 Dec 2026.",
    "price_tag": "unknown",
@@ -252663,7 +252648,8 @@
    "added": "2026-11-21",
    "source": "Reviewed submission",
    "goals": [
-    "automation"
+    "automation",
+    "media"
    ],
    "skill": "no-code",
    "weekly_pick": false,
@@ -252675,7 +252661,7 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "connect tools via MCP"
+    "voice & phone calls"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/telo.png",
@@ -255408,6 +255394,7 @@
    "key_features": [
     "Free: 10 requests a month, no card. Pro $19/month (12,500 credits), Pro+ $79/month (60,000), Enterprise $249/month (220,000). x402 pay as you go from $0.001 a call. Checked 2 Dec 2026.",
     "Active",
+    "Voice & phone calls",
     "Connect tools via mcp"
    ],
    "pricing": "Free: 10 requests a month, no card. Pro $19/month (12,500 credits), Pro+ $79/month (60,000), Enterprise $249/month (220,000). x402 pay as you go from $0.001 a call. Checked 2 Dec 2026.",
@@ -255432,6 +255419,7 @@
    "open_source": false,
    "license": "",
    "tags": [
+    "voice & phone calls",
     "connect tools via MCP"
    ],
    "hybrid": false,
@@ -255695,9 +255683,7 @@
     "Open source (Apache-2.0) and self-hosted. The English page does not list a hosted price. Checked 2 Dec 2026.",
     "Active",
     "5 GitHub stars",
-    "Write code",
-    "Build an agent",
-    "Connect tools via mcp"
+    "Give agents memory"
    ],
    "pricing": "Open source (Apache-2.0) and self-hosted. The English page does not list a hosted price. Checked 2 Dec 2026.",
    "price_tag": "free",
@@ -255721,9 +255707,7 @@
    "open_source": true,
    "license": "Apache-2.0",
    "tags": [
-    "write code",
-    "build an agent",
-    "connect tools via MCP"
+    "give agents memory"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/open-agent-api.png",
