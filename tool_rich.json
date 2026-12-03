@@ -1757,21 +1757,30 @@
     "kind": "lite",
     "src_kind": "README",
     "long": [
-      "Terax is a lightweight, open-source, terminal-first AI development environment built on Tauri 2, Rust and React 19. It is about 7-8 MB on disk, with no telemetry and no account.",
-      "It combines a native PTY terminal with WebGL rendering, an agentic AI side panel that uses your own keys or fully local models, a code editor, file explorer, source control with a git graph and a web preview pane. Its maker says it is returning to active development, with a major v0.9.0 update in progress."
+      "Windows builds are signed. The README credits a free signing certificate for that, which is not a charge for Terax.",
+      "A Nix package is documented for people who install tools that way. Everyone else can use the ordinary desktop build."
     ],
-    "who": "Developers who want a small, private, terminal-centered workspace with an AI agent built in.",
+    "who": "Developers who want a private, terminal-centered workspace with an agent built in, without a cloud account.",
     "features": [
-      "Native terminal with WebGL rendering",
-      "AI side panel with your own keys or local models",
-      "Editor, file explorer and git graph",
-      "No telemetry, no account"
+      "The terminal is native, with a fast on-screen renderer.",
+      "The agent panel can use your keys or a fully local model.",
+      "Git actions include staging hunks and reading history.",
+      "There is no telemetry and no account to create."
     ],
-    "faq": [],
+    "faq": [
+      [
+        "Do I need an account?",
+        "No. The README says there is no account and no telemetry."
+      ],
+      [
+        "What does it cost?",
+        "Apache 2.0. You pay only the model provider if you choose a hosted model."
+      ]
+    ],
     "sources": [
       "https://github.com/crynta/terax-ai"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-03",
     "facts": {
       "repo": "https://github.com/crynta/terax-ai",
       "checked": "2026-10-18",
@@ -3151,22 +3160,30 @@
     "kind": "lite",
     "src_kind": "README",
     "long": [
-      "Ruflo is an open-source (MIT) agent meta-harness for Claude Code and Codex. Core provides foundation tools, Console opens an agent cockpit, and Mods add routing and policy enforcement inside Claude Code.",
-      "In Claude Code it requires version 2.1.287 or later; for Codex or other MCP clients you set it up with npx and connect to the Ruflo MCP server. Mods run with your account's permissions, and the README recommends reviewing their code before installing. Model costs still apply."
+      "A plugin install is the smaller path, with slash commands and skills. The full command-line install adds the larger loop, including the MCP server and hooks, and it writes files into the project.",
+      "The README also offers a separate desktop called ruOS that you can sign up for at no charge, and connect to ChatGPT or Claude. That desktop is not the harness licence."
     ],
-    "who": "Claude Code and Codex users who want multi-agent coordination, a visual console and policy controls on top of their existing agent.",
+    "who": "Claude Code and Codex users who want multi-agent coordination, a console and policy controls on top of the agent they already pay for.",
     "features": [
-      "Meta-harness for Claude Code and Codex",
-      "Visual console",
-      "Mods for routing and policy",
-      "MCP server for other clients",
-      "MIT license"
+      "Mission control shows workflows, agents, models and token use.",
+      "Mods and plugins can add routing, cost tracking and other policy.",
+      "You review the diff in your own project after a run.",
+      "The harness itself is MIT."
     ],
-    "faq": [],
+    "faq": [
+      [
+        "Does Ruflo include model credits?",
+        "No. The README describes the harness as MIT. You pay the model provider you connect."
+      ],
+      [
+        "Does it work outside Claude Code?",
+        "Yes. Codex and other MCP clients are documented, as well as Claude Code."
+      ]
+    ],
     "sources": [
       "https://github.com/ruvnet/ruflo"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-03",
     "facts": {
       "repo": "https://github.com/ruvnet/ruflo",
       "stars": 76201,
@@ -19165,28 +19182,31 @@
     "kind": "lite",
     "src_kind": "README",
     "long": [
-      "Roo Code is discontinued. Its official README says the Roo Code extension was shut down on May 15, 2026, and the repository is archived. It remains under the Apache 2.0 license, so the code can still be read and forked.",
-      "Before the shutdown, Roo Code was an open-source AI coding agent for VS Code. It could generate code from natural-language specs, refactor and debug existing code, write documentation, answer questions about a codebase and use MCP servers, with Code, Architect, Ask, Debug and custom modes. The README points users to Cline, the project Roo Code was forked from, and to ZooCode, a community fork."
+      "The shutdown notice asks former paying users with billing questions to use the contact in the README. This listing does not repeat that address.",
+      "Modes covered everyday edits, planning, quick answers, debugging and custom workflows a team defined."
     ],
-    "who": "Existing Roo Code users planning a migration, and developers studying its mode-based agent design. New users should start with an actively maintained alternative.",
+    "who": "People who already used Roo Code and need a migration path, and developers studying its mode-based design. New projects should start on a maintained alternative.",
     "features": [
-      "Discontinued: the extension shut down on May 15, 2026, and the repo is archived",
-      "Was a VS Code coding agent with Code, Architect, Ask, Debug and custom modes",
-      "MCP server support",
-      "Apache 2.0 code you can still fork",
-      "Suggested alternatives: Cline and the community fork ZooCode"
+      "The repository is archived, so it is read-only.",
+      "Apache 2.0 still covers the source that remains.",
+      "Cline is the project the README names as the origin.",
+      "ZooCode is the community fork the README names."
     ],
     "faq": [
       [
-        "Is Roo Code still available?",
-        "No. The Roo Code extension was shut down on May 15, 2026, according to its official README, and the repository is archived. Billing questions go to billing@roocode.com."
+        "Can I still install Roo Code?",
+        "The README says the extension was shut down on 15 May and the repository is archived. Use a maintained alternative for new work."
+      ],
+      [
+        "What licence is the old code under?",
+        "Apache 2.0, so the archived source can still be read and forked."
       ]
     ],
     "sources": [
       "https://github.com/RooCodeInc/Roo-Code"
     ],
     "cite": true,
-    "updated": "2026-10-18",
+    "updated": "2026-12-03",
     "facts": {
       "repo": "https://github.com/RooCodeInc/Roo-Code",
       "checked": "2026-10-18",
@@ -19443,23 +19463,31 @@
     "kind": "lite",
     "src_kind": "site",
     "long": [
-      "Autoloop is the agent optimization engine in Kore.ai's Artemis agent platform, released on October 13, 2026. Teams set the goals an agent should meet. Autoloop then evaluates the agent against those goals, traces failures to their root cause, applies targeted fixes and re-checks every change for regressions before keeping it.",
-      "Goals cover seven dimensions: task completion, accuracy and grounding, business-rule adherence, token and cost efficiency, end-user experience, robustness, and guardrails and safety. Problems that can be fixed deterministically, such as contracts, fixtures and routing rules, are repaired directly, and models are used where judgment is needed. Changes can be applied in three modes: Autopilot applies them automatically, Copilot waits for a person to approve, and Advisor only recommends them."
+      "Before launch, Autoloop can build the agent and its tests from the organization's procedures. In production, real conversations start new cycles.",
+      "A fix that improves one goal and fails another is rejected. The announcement uses a routing change that skipped identity checks as that kind of failure."
     ],
-    "who": "Enterprises running complex networks of production agents on Kore.ai that need agent quality to improve continuously without regressions.",
+    "who": "Enterprises running production agents on the Kore AI platform who want quality to improve without a regression in another goal.",
     "features": [
-      "Goal-based evaluation across seven dimensions",
-      "Traces failures across multi-agent paths to root cause",
-      "Deterministic repairs plus model-based judgment",
-      "Every change gated and re-verified against all goals",
-      "Autopilot, Copilot and Advisor modes"
+      "Autopilot keeps a change that passes every configured goal.",
+      "Copilot waits for a person to approve the change first.",
+      "Advisor only recommends the change and shows the trace behind it.",
+      "Deterministic problems, such as a routing rule, are repaired directly."
     ],
-    "faq": [],
+    "faq": [
+      [
+        "Is there a public price?",
+        "The Autoloop announcement checked on 3 Dec 2026 does not list one. It ships as part of the agent platform."
+      ],
+      [
+        "When was it announced?",
+        "The page says it was published on 6 Oct 2026 and last updated on 13 Nov 2026."
+      ]
+    ],
     "sources": [
       "https://www.kore.ai/blog/autoloop-continuous-ai-agent-optimization-for-production"
     ],
     "cite": true,
-    "updated": "2026-10-18"
+    "updated": "2026-12-03"
   },
   "nanomuse": {
     "kind": "lite",
@@ -20865,23 +20893,31 @@
     "kind": "lite",
     "src_kind": "README",
     "long": [
-      "Taskmaster is a task management system for AI-driven development. It breaks work into structured tasks with dependencies and is designed to work with AI chat and coding tools, starting with Cursor and Claude.",
-      "It runs as a CLI and as an MCP server (with one-click install for Cursor), supports multiple AI providers through your own API keys, and adds commands for research, tags and workstreams, and team collaboration."
+      "The README documents research, tags and workstreams, a loop command and team collaboration, and it points the full guide at Hamster's docs. A one-click install is offered for Cursor, and you still replace the placeholder keys.",
+      "Hamster lists a pricing page for its broader products. This listing does not copy those figures, because they are not a price for the Task Master licence."
     ],
-    "who": "Developers using AI coding agents who want them to plan and work through a structured task list instead of ad-hoc prompts.",
+    "who": "Developers using Claude or Cursor who want the agent to work through a structured task list instead of a single long prompt.",
     "features": [
-      "Structured tasks with dependencies",
-      "CLI and MCP server",
-      "One-click install for Cursor",
-      "Works with multiple AI providers via your own API keys",
-      "Research and loop commands, tags and workstreams"
+      "Tasks carry dependencies so the agent knows what is unblocked.",
+      "MCP and the command line are both documented.",
+      "Several model providers are supported through keys you supply.",
+      "The Commons Clause is the limit on selling the software itself."
     ],
-    "faq": [],
+    "faq": [
+      [
+        "Is Task Master free?",
+        "The licence lets you use it at no charge. It is MIT with a Commons Clause, so selling the software is not granted. Model keys are your own cost."
+      ],
+      [
+        "Which editors does it name?",
+        "The README is written for Claude and for Cursor, and it documents MCP plus a command line."
+      ]
+    ],
     "sources": [
       "https://github.com/eyaltoledano/claude-task-master",
       "https://tryhamster.com/research/taskmaster"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-03",
     "facts": {
       "repo": "https://github.com/eyaltoledano/claude-task-master",
       "stars": 28242,
@@ -20949,30 +20985,30 @@
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
-    "updated": "2026-11-20",
+    "updated": "2026-12-03",
     "sources": [
       "https://github.com/micro/go-micro",
       "https://go-micro.dev/"
     ],
     "long": [
-      "Go Micro is a Go framework for distributed systems. The README lists RPC, service discovery, messaging, storage and configuration, each behind a Go interface you can replace. Agents use those services as tools.",
-      "The same README says the gateway exposes services over HTTP and MCP, and that a service can be built and chatted with from the terminal. Install is `go get go-micro.dev/v6@latest`. GitHub recorded Apache-2.0 and 23,077 stars on 20 Nov 2026. No commercial price list was found on go-micro.dev that day."
+      "You can start with a plain service, add an agent that keeps history and tools, or talk with a service from the terminal. Talking with a service does not require the gateway.",
+      "Community integration listings are free. Sponsored placement is a separate way the maintainers fund extra work, not a fee for using the framework."
     ],
-    "who": "Go developers who want services, and the agents that call them, in one framework.",
+    "who": "Go developers who want their services and the agents that call those services in one framework.",
     "features": [
-      "RPC with streaming, encoding and service discovery",
-      "Agents with models, history, tools, background tasks and recovery",
-      "Gateway that exposes services over HTTP and MCP",
-      "Apache-2.0. 23,077 GitHub stars on 20 Nov 2026"
+      "Remote calls include streaming, encoding and service discovery.",
+      "An agent can keep a model, a conversation history, tools and background tasks.",
+      "You can leave the gateway off when a service does not need outside callers.",
+      "The defaults can be swapped without leaving the framework."
     ],
     "faq": [
       [
-        "Does Go Micro speak MCP?",
-        "The README says the gateway exposes services through HTTP and MCP so other applications and agents can call them."
+        "Does the gateway speak MCP?",
+        "Yes. The README says the gateway exposes services through HTTP and MCP so other applications and agents can call them."
       ],
       [
-        "What license is it under?",
-        "GitHub records Apache-2.0. Checked 20 Nov 2026."
+        "Is there a hosted price?",
+        "No paid plan for the framework was listed on 3 Dec 2026. The licence is Apache 2.0."
       ]
     ],
     "facts": {
@@ -21234,30 +21270,30 @@
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
-    "updated": "2026-11-20",
+    "updated": "2026-12-03",
     "sources": [
       "https://github.com/rocketride-org/rocketride-server",
       "https://rocketride.ai/"
     ],
     "long": [
-      "RocketRide's README now calls it an open-source AI meta-harness with a C++ runtime for building, testing and publishing durable agents. The same README still documents pipelines (a first pipe, observability) and two ways to run it.",
-      "On-prem is marked free and MIT. RocketRide Cloud is marked now live; this listing does not quote a cloud price because the public pages checked on 20 Nov 2026 did not show a rate card. GitHub listed 20,008 stars. The repository homepage is https://rocketride.ai/. The older rocketride.org address redirects to the cloud host."
+      "The README still documents pipelines, a first pipe and observability, alongside the newer description of a runtime for durable agents. One project file is meant to run unchanged on your own host or on the cloud.",
+      "A model server is described as cheaper than ordinary hosting, without a numeric rate. This listing does not turn that claim into a price."
     ],
     "who": "Developers who want a self-hosted agent runtime, or the hosted cloud, and who still build AI work as pipelines.",
     "features": [
-      "C++ runtime the README describes as a meta-harness for durable agents",
-      "Pipeline builder still documented, with observability",
-      "On-prem marked free and MIT; Cloud marked live, price not quoted here",
-      "20,008 GitHub stars on 20 Nov 2026"
+      "Self-hosting is Docker, on premises or local, under MIT.",
+      "The cloud path uses the same pipeline file and skips the install.",
+      "Observability is part of the documented product, not a paid add-on in the README.",
+      "No cloud rate card was published in the README checked on 3 Dec 2026."
     ],
     "faq": [
       [
-        "Is RocketRide only a pipeline builder now?",
-        "The README leads with a C++ meta-harness for durable agents and still documents pipelines, a first pipe and observability."
+        "Is the cloud priced on the site?",
+        "Cloud is marked live. No dollar rate was in the README on 3 Dec 2026. On-premises use is marked free and MIT."
       ],
       [
-        "Is the cloud priced on the site?",
-        "Cloud is marked live. No rate card was on the pages checked 20 Nov 2026, so no cloud price is stated here. On-prem is marked free and MIT."
+        "Is there an enterprise edition?",
+        "The README says the whole engine is MIT and that there is no enterprise edition and nothing behind a paywall."
       ]
     ],
     "facts": {
@@ -24163,22 +24199,22 @@
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
-    "updated": "2026-11-24",
+    "updated": "2026-12-03",
     "sources": [
       "https://github.com/vladmandic/sdnext",
       "https://github.com/vladmandic/sdnext/blob/master/README.md",
       "https://vladmandic.github.io/sdnext/"
     ],
     "long": [
-      "SD.Next is a local web interface for diffusion models. The README says it generates and edits images and video, including text-to-image, image-to-image, text-to-video, image-to-video, inpainting, outpainting and hires refine. Guidance options named there include LoRA, ControlNet, IP-Adapters and prompt enhancement.",
-      "It also lists captioning, tagging, upscaling, interpolation and colorization, and it runs on NVIDIA, AMD, Intel, Apple silicon or CPU. Docs are at https://vladmandic.github.io/sdnext-docs/. GitHub recorded Apache-2.0 and 7,380 stars on 24 Nov 2026. No paid plan was in the README. GitHub had no latest-release object that day."
+      "Captioning, tagging, upscaling, interpolation and colorization are also in the feature list, so the UI is meant for a full local studio rather than a single generate button.",
+      "You install the build that matches your graphics card or CPU, then open the web UI on that computer."
     ],
     "who": "People who want a local web UI for image and video diffusion models on their own GPU or CPU.",
     "features": [
-      "Text and image generation for stills and video, plus inpaint and outpaint",
-      "LoRA, ControlNet, IP-Adapters, captioning and upscaling",
-      "Installers for NVIDIA, AMD, Intel, Apple silicon and CPU",
-      "Apache-2.0. 7,380 GitHub stars and 582 forks on 24 Nov 2026"
+      "Stills and video share the same generate and edit tools.",
+      "LoRA, ControlNet and related guidance are named in the README.",
+      "Installers cover the major GPU vendors and a CPU fallback.",
+      "The project is Apache 2.0, with no paid plan in the README."
     ],
     "faq": [
       [
@@ -24186,8 +24222,8 @@
         "No. The README lists text-to-video and image-to-video alongside image generation and editing."
       ],
       [
-        "What license is it under?",
-        "GitHub records Apache-2.0. Checked 24 Nov 2026."
+        "What does it cost?",
+        "Apache 2.0. No paid SD.Next plan was in the README on 3 Dec 2026. You supply the hardware and any models."
       ]
     ],
     "facts": {
@@ -24240,31 +24276,31 @@
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
-    "updated": "2026-11-24",
+    "updated": "2026-12-03",
     "sources": [
       "https://github.com/VAST-AI-Research/TripoSR",
       "https://github.com/VAST-AI-Research/TripoSR/blob/main/README.md",
       "https://arxiv.org/abs/2403.02151"
     ],
     "long": [
-      "TripoSR is the official codebase for a feedforward 3D reconstruction model from Tripo AI and Stability AI. You give it one image and it writes a mesh. The README says generation can finish in under 0.5 seconds on an NVIDIA A100, and that the default run.py path uses about 6 GB of VRAM for one image.",
-      "The MIT license covers the source, the pretrained weights and the interactive demo named in the README. A local Gradio app is gradio_app.py. Optional flags bake a texture instead of vertex colors. The research page linked from the repo returned HTTP 403 on 24 Nov 2026, so this listing keeps the GitHub URL. GitHub recorded 7,468 stars that day."
+      "You can pass more than one image path, and an optional flag bakes a texture instead of vertex colors. A local Gradio app is included for people who would rather use a form than the command line.",
+      "The research write-up is linked from the repository. This listing keeps the GitHub project as the source of the timing and memory figures."
     ],
     "who": "Researchers and artists who want a local, open image-to-mesh model rather than a hosted 3D studio.",
     "features": [
-      "Single-image feedforward mesh reconstruction",
-      "README timing: under 0.5 seconds on an NVIDIA A100, about 6 GB VRAM for one image",
-      "Optional texture bake and a local Gradio app",
-      "MIT for code and pretrained weights. 7,468 GitHub stars and 965 forks on 24 Nov 2026"
+      "One image is the default input.",
+      "The README's speed figure is under 0.5 seconds on an A100.",
+      "About 6 GB of video memory is the default for a single image.",
+      "Code and pretrained weights are both MIT."
     ],
     "faq": [
       [
         "How many photos does it need?",
-        "The README describes reconstruction from a single image. run.py can also take more than one path."
+        "The README describes reconstruction from a single image. The run script can also take more than one path."
       ],
       [
-        "What license is it under?",
-        "The README says MIT for the source code, pretrained models and the online demo. GitHub records MIT. Checked 24 Nov 2026."
+        "What licence are the weights under?",
+        "MIT, the same licence as the source code, according to the README."
       ]
     ],
     "facts": {
@@ -25522,21 +25558,24 @@
     "kind": "lite",
     "src_kind": "README",
     "long": [
-      "SwarmUI (formerly StableSwarmUI) is a modular web interface for running AI image, video and some audio models on your own hardware. It supports image models such as Stable Diffusion and Flux, video models such as Wan and LTX-2, and audio models such as ACE-Step.",
-      "Beginners can use the simple Generate tab, while advanced users can open the full ComfyUI workflow graph underneath. It adds convenience tools like an image editor, automatic workflow generation and a grid generator, and is in near-release beta (v0.9.8)."
+      "It was formerly called StableSwarmUI. The current README describes image models such as Stable Diffusion and Flux, video models, and audio models, plus an image editor and a grid generator.",
+      "A hosted GPU template is mentioned for people who do not have a local card. That host bills its own machine time. SwarmUI itself does not."
     ],
-    "who": "Hobbyists and pros who want one local interface for image and video models, from simple to node-based.",
+    "who": "Hobbyists and working artists who want one local interface for image and video models, from a simple tab to a node graph.",
     "features": [
-      "Simple Generate tab for beginners",
-      "Full ComfyUI workflow tab",
-      "Image, video and audio model support",
-      "Image editor and grid generator",
-      "Runs locally"
+      "The generate tab is the beginner path.",
+      "The ComfyUI tab is there when you want the full graph.",
+      "An image editor and a grid generator are included.",
+      "The project is MIT and the README says it stays free."
     ],
     "faq": [
       [
         "Is SwarmUI free?",
-        "Yes. It is open source under the MIT License and runs on your own GPU."
+        "Yes. The README says it is free and open source, with no paywall, and the licence is MIT."
+      ],
+      [
+        "Do I need a GPU?",
+        "It is built to run on your own hardware. A third-party GPU host is optional and bills its own time."
       ]
     ],
     "sources": [
@@ -25551,7 +25590,7 @@
       "license": "the MIT License",
       "osi": true
     },
-    "updated": "2026-10-23"
+    "updated": "2026-12-03"
   },
   "agency-swarm": {
     "kind": "lite",
@@ -30351,21 +30390,24 @@
     "kind": "lite",
     "src_kind": "README",
     "long": [
-      "joinly.ai is open-source connector middleware that lets AI agents join video calls and take part in them. Through its MCP server, an agent gets meeting tools and resources so it can listen, speak or chat, and carry out tasks live while the meeting runs.",
-      "It joins Google Meet, Zoom and Microsoft Teams through the browser, handles interruptions and several speakers, and lets you choose your LLM (including local Ollama) plus speech services such as Whisper or Deepgram for transcription and Kokoro, ElevenLabs or Deepgram for voice. It runs self-hosted via Docker, and a managed cloud is offered at cloud.joinly.ai. MIT."
+      "The quick start launches a container against a meeting link, and you can also run joinly as a server and attach another client. A GPU image is documented for people who want transcription on a graphics card.",
+      "Speech and transcription are modular. The README names Whisper and Deepgram for transcription, and Kokoro, ElevenLabs or Deepgram for the voice."
     ],
-    "who": "Teams building meeting assistants that act during calls, not just after them.",
+    "who": "Teams building meeting assistants that should act during the call, not only summarize it afterward.",
     "features": [
-      "MCP server with meeting tools and resources",
-      "Joins Google Meet, Zoom and Teams",
-      "Bring your own LLM, STT and TTS",
-      "Handles interruptions and multiple speakers",
-      "Self-hosted with Docker, or a managed cloud"
+      "Meeting tools cover speaking, chat messages and the live transcript.",
+      "The same agent can join a browser-based meeting beyond the three named apps.",
+      "Self-hosting is the default path, with Docker as the documented install.",
+      "The managed cloud is optional, and no public price was listed on 3 Dec 2026."
     ],
     "faq": [
       [
         "Which meeting apps work?",
         "Google Meet, Zoom and Microsoft Teams, plus other meetings that run in a browser."
+      ],
+      [
+        "What does it cost?",
+        "The software is MIT. You pay for the model and speech services you connect. The managed cloud did not list a rate card on 3 Dec 2026."
       ]
     ],
     "sources": [
@@ -30380,7 +30422,7 @@
       "license": "MIT",
       "osi": true
     },
-    "updated": "2026-11-04"
+    "updated": "2026-12-03"
   },
   "giselle": {
     "kind": "lite",
@@ -32655,16 +32697,15 @@
       "https://www.tasteskill.dev/"
     ],
     "long": [
-      "Taste Skill is an MIT-licensed agent skill for company websites. The README documents version 2.5.1 and one skill, design-taste-frontend. It classifies the business as software, gaming, tech, product, service or place, deals a palette and a hero layout, and starts from a static starter page with one section per screen. Photographs come from the skill's library and are credited in the footer. Shader and scroll effects are limited to software, tech and gaming pages.",
-      "Checks run in headless Chrome over HTTP at several widths. scripts/gate.mjs holds the finish until no fixable FAIL remains, for at most three rounds. The skill needs Node 22 or newer and Chrome, Edge or Chromium. It installs nothing and needs no API key. The README says an empty folder becomes a static page, and an existing React, Vue, Svelte, Astro or Tailwind project stays in that stack. Other skills that used to live here moved to taste-skill-classics and imagegen-skills. TasteCode, linked from the README, is a separate desktop app."
+      "An empty folder becomes a static page. An existing React, Vue, Svelte, Astro or Tailwind project stays in that stack.",
+      "Checks run in a headless browser at several widths, and a finish gate holds the page until fixable failures are gone, for a limited number of rounds."
     ],
-    "who": "People using a coding agent to build or redesign a company site, who want one design system, real photographs and a browser check before the page is called done.",
+    "who": "People using a coding agent to build or redesign a company site who want one design system and a real browser check.",
     "features": [
-      "One skill, design-taste-frontend, at the version the README names as 2.5.1",
-      "Node scripts for palette, type, hero layout, photographs, icons, and a headless-Chrome checker",
-      "Widths the checker names include 1440, 1024, 768 and 390",
-      "Install with npx skills add, or as a Claude Code or Codex plugin",
-      "MIT license. Needs Node 22+ and Chrome, Edge or Chromium. ffmpeg is optional"
+      "Brand icons and product UI are part of the rules, not stock decorations.",
+      "Motion is restrained, with a hero entrance and a couple of dealt moments.",
+      "The checker looks at desktop and phone widths.",
+      "The licence is MIT, and no API key is required."
     ],
     "pros": [
       "The README says the skill installs nothing and does not need an API key. Bundled photographs work offline.",
@@ -32693,8 +32734,18 @@
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
-    "updated": "2026-11-09",
-    "show_alts": true
+    "updated": "2026-12-03",
+    "show_alts": true,
+    "faq": [
+      [
+        "Does it call a paid design API?",
+        "The README says the skill needs no API key. You need Node and a Chromium browser."
+      ],
+      [
+        "Will it restyle an existing app?",
+        "The README says an existing React, Vue, Svelte, Astro or Tailwind project stays in that stack."
+      ]
+    ]
   },
   "impeccable": {
     "sources": [
@@ -32953,16 +33004,15 @@
       "https://hypit.ai/"
     ],
     "long": [
-      "Hypit is a skill and local toolchain that lets a coding agent build video as an editable workflow. The README says you can drop in a reference video and the agent rebuilds footage, captions, B-roll and effects anchored to words, or you can start from a template or a description with no reference. Generation models are optional. A workflow can render captions, motion graphics and code-driven visuals without calling a model.",
-      "Install is npx skills add hypit-ai/hypit -g. The README says Hypit is free to use, with no Hypit seat price, per-render fee or added watermark, and that your coding agent and any model service have their own charges. The licence is a modified Apache-2.0. It allows your own organization's use, including commercial work you do for clients, and forbids a multi-tenant hosted service and selling the software or a derivative unless Hypit.AI authorizes it in writing. The homepage comparison we checked on 9 Nov 2026 marks Hypit's software cost as included and does not list the Starter, Pro or Ultra monthly prices an older directory line carried, so those dollar amounts are not repeated here."
+      "The homepage comparison marks the open-source core at no software cost, and it also marks a hosted Pro as free for a limited time. That hosted offer is separate from the repository licence.",
+      "Install adds the skill for the agent you already use. On first use the agent checks for the Hypit program and can help you prepare it."
     ],
-    "who": "People who use Claude Code, Codex or another coding agent to produce short videos, and who will run Hypit themselves rather than resell it as a hosted service.",
+    "who": "People using Claude Code, Codex or another coding agent who want to produce short videos themselves rather than resell a hosted studio.",
     "features": [
-      "Skill install: npx skills add hypit-ai/hypit -g. The agent checks for the Hypit executable on first use",
-      "SVML workflows: clone a reference video, start from a template, or describe the video",
-      "Optional models. The README says a workflow can compile without a generation API call",
-      "Pluggable pieces: swap a host, a product or a language and keep the rest of the composition",
-      "Modified Apache-2.0. No Hypit seat price or per-render fee, according to the README"
+      "A reference clip becomes footage, captions, supporting shots and effects anchored to the words.",
+      "You can also describe the video and let the agent write the workflow from scratch.",
+      "Pieces such as the host or the product can be swapped without rebuilding the rest.",
+      "Generation models are optional when captions and graphics are enough."
     ],
     "pros": [
       "The software cost is zero in the README. You pay the model provider only if you call one.",
@@ -32991,8 +33041,18 @@
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
-    "updated": "2026-11-09",
-    "show_alts": true
+    "updated": "2026-12-03",
+    "show_alts": true,
+    "faq": [
+      [
+        "Do I pay Hypit to render?",
+        "The README says there is no Hypit seat price, per-render fee or added watermark. A model service you choose bills its own usage."
+      ],
+      [
+        "What licence is it under?",
+        "A modified Apache 2.0 with extra conditions. Read the licence file before commercial hosting."
+      ]
+    ]
   },
   "cube": {
     "sources": [
@@ -34300,35 +34360,30 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-11-21",
+    "updated": "2026-12-03",
     "sources": [
       "https://hanflowbot.com/",
       "https://hanflowbot.com/pricing"
     ],
     "long": [
-      "HanFlow Bot is a desktop AI assistant you install on a PC. One bot can write and draft email, work with office files, add calendar entries, write code, create images, and run web tasks such as filling forms. Voice input is built in. A free phone app can continue a session while the bot keeps running on the computer. Checkout is on account.hanflowbot.com.",
-      "On 21 Nov 2026 the pricing page listed a required HanFlow Bot (Base) plan at $10/mo or $90/year (25% off when billed yearly). Optional manager add-ons start at $2/mo or $18/year, with some at $4/mo or $36/year. A first subscription includes an extra free month after the paid period. The phone app is free. The pricing page is aimed at Windows; the homepage also mentions Mac."
+      "The first subscription includes an extra free month after the paid period ends. The base plan covers two computers, and more can be added in pairs.",
+      "Work Manager is $4 a month or $36 a year. Project Manager, Expense Manager and Trade Manager are each $2 a month or $18 a year."
     ],
-    "who": "People who want a desktop AI assistant on a Windows PC (the site also mentions Mac) that can write, handle files, draft email, use a calendar, and run web tasks.",
+    "who": "People who want one assistant on their own computer for writing, files, calendar items and ordinary web tasks.",
     "features": [
-      "One desktop bot for writing, images, office files, calendar, email drafts, code, and web or form tasks",
-      "Voice input on the computer, plus a free phone app that continues a session while the bot runs on the PC",
-      "Base plan $10/mo or $90/year, billed yearly for 25% off (hanflowbot.com/pricing, 21 Nov 2026)",
-      "Optional manager add-ons from $2/mo or $18/year; some at $4/mo or $36/year",
-      "First subscription includes an extra free month after the paid period; checkout on account.hanflowbot.com"
+      "Voice input is on the computer, and the phone app can send it more work.",
+      "Mac downloads are offered for Apple Silicon as well as the Windows installer.",
+      "Managers cover recordings and documents, projects, receipts and quotes.",
+      "You start with the base subscription and add only the managers you need."
     ],
     "faq": [
       [
-        "What does HanFlow Bot cost?",
-        "On 21 Nov 2026 the required Base plan was $10/mo or $90/year. Optional manager add-ons started at $2/mo or $18/year. A first subscription includes an extra free month after the paid period."
+        "Is the phone app a separate charge?",
+        "No. The pricing page says the phone app comes at no extra cost and works with the bot on your computer."
       ],
       [
-        "Does it run on a phone?",
-        "The phone app is free and can continue a session, but the bot itself runs on the computer. Checkout is on account.hanflowbot.com."
-      ],
-      [
-        "Is there a Mac version?",
-        "The pricing page is aimed at Windows. The homepage also mentions Mac; check the official site for current system support."
+        "What does the first subscription include?",
+        "An extra free month after the paid period ends, on top of the base plan."
       ]
     ]
   },
@@ -34586,35 +34641,30 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-11-23",
+    "updated": "2026-12-03",
     "sources": [
       "https://openany.si/",
       "https://openany.si/pricing"
     ],
     "long": [
-      "OpenAny is a B2A marketplace where agents can discover and buy models, APIs, skills, data and services. You can connect through the MCP server at https://mcp.openany.si, or with an API key. Sign-in alone does not authorize spending; review pricing and set a task budget first.",
-      "On 23 Nov 2026 the pricing page described pay-as-you-go billing per call with no OpenAny subscription required. A free account does not include free calls. Eligible new accounts can receive $0.50 in signup credits. Balance top-ups can use a card, USDC or x402."
+      "Text models are priced per million tokens, with separate input and output rates. Images, video, audio and other APIs use the unit printed on that listing, such as per image, per second or per call.",
+      "Sign-in alone does not authorize spending. The pricing page says you should check the grant and the balance before a paid call."
     ],
-    "who": "Developers and coding agents that need a pay-as-you-go marketplace of APIs, models, skills and data, including an MCP connection.",
+    "who": "Developers and coding agents that need a single balance for many model and API providers, including an MCP connection.",
     "features": [
-      "B2A marketplace for models, APIs, skills, data and services, with an MCP server at https://mcp.openany.si",
-      "Pay-as-you-go per call; no OpenAny subscription required (openany.si/pricing, 23 Nov 2026)",
-      "Eligible new accounts can receive $0.50 in signup credits; a free account does not include free calls",
-      "Sign-in alone does not authorize spending; set a task budget before paid actions",
-      "Balance top-ups via card, USDC or x402"
+      "The MCP connection sits next to an ordinary API key.",
+      "A calculator on the pricing page estimates a bill and does not charge you.",
+      "Direct x402 payment is only on listings that show it.",
+      "Seller-run skills execute in the seller's environment and bill per call."
     ],
     "faq": [
       [
-        "Is there a free plan?",
-        "There is no subscription. Eligible new accounts can receive $0.50 in signup credits, but a free account does not include free calls."
+        "Is there a subscription?",
+        "No. The pricing page says standard access is pay as you go, with no OpenAny subscription."
       ],
       [
-        "How does pricing work?",
-        "Calls are billed pay-as-you-go at each resource's published rate. You can fund a balance with a card, USDC or x402."
-      ],
-      [
-        "How do I connect MCP?",
-        "Add https://mcp.openany.si in your MCP client. Review pricing and authorize a task budget before paid actions."
+        "Do new accounts get credits?",
+        "New email accounts receive $0.10 after verification, once per account, subject to the campaign. That grant does not by itself authorize spending."
       ]
     ]
   },
@@ -34622,7 +34672,7 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-11-24",
+    "updated": "2026-12-03",
     "sources": [
       "https://www.hifrank.ai/",
       "https://www.hifrank.ai/pricing",
@@ -34630,24 +34680,24 @@
       "https://github.com/nar-vardanyan/frank-mcp"
     ],
     "long": [
-      "Frank AI Researcher runs AI-moderated voice interviews with customers a team already has. The MCP README says ChatGPT, Claude and other remote clients can create a study, publish an interviewer link and read transcripts. Frank does not recruit participants, and it does not run video, WhatsApp or chat interviews from this server. The endpoint is https://api.hifrank.ai/mcp.",
-      "On 24 Nov 2026 the pricing page listed a free plan with 60 voice minutes a month and no card. Paid yearly totals were Starter $590 (120 minutes), Growth $1,990 (450 minutes) and Business $3,750 (950 minutes). The monthly toggle next to those totals showed $59, $199 and $375. The README says MCP is included on every plan, including Free."
+      "The pricing page also lists video interviews, WhatsApp chat and web chat, and it says unused credits roll over for 30 days on Growth and above. Students can verify their status for half off.",
+      "A connected assistant is limited to the same public API a key holder would have, and disconnecting it takes effect on the next request."
     ],
-    "who": "Product and research teams who want interview transcripts from their own customers, including from an MCP client they already use.",
+    "who": "Product and research teams who already have people to interview and want Claude, Codex or a similar assistant to help run the study.",
     "features": [
-      "Hosted MCP at https://api.hifrank.ai/mcp for studies, interviewer links and transcripts",
-      "Free plan: 60 voice minutes a month, no card (pricing page, 24 Nov 2026)",
-      "Starter $590/year (120 min), Growth $1,990/year (450 min), Business $3,750/year (950 min)",
-      "You supply the customers. Frank does not recruit"
+      "Free interviews are capped at 10 minutes, which is about four sessions a month.",
+      "Starter raises the cap to 20 minutes and adds 50 chat conversations.",
+      "Business interviews can run up to 30 minutes, with 950 voice minutes in the pool.",
+      "An enterprise option is listed for teams that need more than 950 minutes."
     ],
     "faq": [
       [
-        "Does the free plan include MCP?",
-        "The project README says MCP is included on every plan, including Free."
+        "Does the free plan need a card?",
+        "No. The pricing page says the free plan does not require a credit card, and paid plans also start with a 14-day trial and no card."
       ],
       [
-        "What did paid plans cost on 24 Nov 2026?",
-        "Yearly totals were $590, $1,990 and $3,750. The monthly toggle showed $59, $199 and $375."
+        "How do I connect an assistant?",
+        "You approve the MCP server once in the browser. There is no key to copy."
       ]
     ],
     "facts": {
@@ -34986,31 +35036,31 @@
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
-    "updated": "2026-11-26",
+    "updated": "2026-12-03",
     "sources": [
       "https://github.com/infobip/mcp",
       "https://github.com/infobip/mcp/blob/main/README.md",
       "https://www.infobip.com/docs/mcp"
     ],
     "long": [
-      "Infobip publishes remote MCP servers so an agent can use Infobip's messaging and account APIs. The README's base URL is https://mcp.infobip.com. Named endpoints include SMS, WhatsApp, Viber, RCS, email, voice, mobile app messaging, 2FA, People and a documentation search server.",
-      "Clients use streamable HTTP. The README also says appending /sse keeps an SSE transport. Sign-in is OAuth 2.1 or an API key. An Infobip account is required, and the README says a free trial is available. GitHub recorded MIT, 36 stars and 8 forks on 26 Nov 2026. There was no latest release. The README does not list a per-message price."
+      "If a client still needs the older event stream, the README says you can append an SSE path to the same server. Most clients should use the streamable-HTTP address as published.",
+      "Account tools can read balances, free-message counts and audit logs, so an agent can check the account as well as send."
     ],
-    "who": "Teams that already send SMS, WhatsApp or other Infobip channels and want an agent to send or look up those messages.",
+    "who": "Teams that already send SMS, WhatsApp or other Infobip channels and want an agent to send or look those messages up.",
     "features": [
-      "Remote servers under https://mcp.infobip.com for messaging, 2FA and People",
-      "OAuth 2.1 or an API key",
-      "README says a free Infobip trial is available",
-      "MIT. 36 GitHub stars and 8 forks on 26 Nov 2026"
+      "Each channel is its own remote MCP server rather than one mixed toolbox.",
+      "OAuth 2.1 can start the sign-in from the client, or you can pass an API key.",
+      "A free Infobip trial is the way to start, according to the README.",
+      "The docs repository is MIT and had no latest release tag on the day it was checked."
     ],
     "faq": [
       [
-        "What license is it under?",
-        "GitHub records MIT for infobip/mcp. Checked 26 Nov 2026."
+        "What licence is the docs repo under?",
+        "MIT. Checked 3 Dec 2026."
       ],
       [
-        "Is there a hosted URL?",
-        "The README lists https://mcp.infobip.com and per-channel paths such as /sms and /whatsapp."
+        "Is there a per-message price in the README?",
+        "No. The README says you need an Infobip account and that a free trial is available."
       ]
     ],
     "facts": {
@@ -38542,5 +38592,369 @@
       ]
     ],
     "updated": "2026-12-02"
-  }
+  },
+  "unorouter": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "Free models in the built-in chat can be used with no account, according to the homepage. An API key is for calling the same router from your own code or agent.",
+        "This listing does not repeat a live model count. The homepage total moves, and the :free suffix is the stable rule for what costs nothing."
+      ],
+      "who": "People running coding agents or character chats who want one key for both free and paid models.",
+      "features": [
+        "The key speaks the OpenAI chat API, so existing clients can point at it.",
+        "Free models are marked by a :free suffix on the name.",
+        "Paid credit is described as never expiring.",
+        "A $1 top-up is the smallest paid start the homepage names."
+      ],
+      "faq": [
+        [
+          "Is there a monthly fee?",
+          "The homepage describes pay as you go. Free models cost nothing within about one request a minute, and paid credit does not expire."
+        ],
+        [
+          "Which clients does it name?",
+          "Coding agents such as Claude Code, and OpenAI-compatible chat clients such as SillyTavern."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "surprise-buddy": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "The same site publishes a skill file, an OpenAPI description and a discovery manifest so a non-MCP client can call the catalog too. Those files are described as public.",
+        "Each hit is meant to be shown as a card. The referral on the product link is the project's, and the page says to pass the link through as-is."
+      ],
+      "who": "People building a shopping or gifting assistant who need real products for a specific country, not generated suggestions.",
+      "features": [
+        "Tools cover gift search plus the supported countries, occasions, interests and colors.",
+        "No sign-in is required for the public server.",
+        "Output includes why the gift fits, so the agent can explain the pick.",
+        "The agents page states the service is free to use."
+      ],
+      "faq": [
+        [
+          "Does it cost anything?",
+          "The agents page says the MCP server is free to use and needs no authentication."
+        ],
+        [
+          "Are the products real?",
+          "The page says every result is a verified product page on a real marketplace, rechecked on a weekly cycle."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "tradingagents": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "The README's quick start is an API key from Tauric, then a local install, then a question in the terminal. Figures in an answer are marked with their sources.",
+        "If you use another model, the docs say a Tauric key is still how you pull filings, statements and news."
+      ],
+      "who": "Researchers and developers who want multi-agent market research they can run locally, with a hosted data API when they need it.",
+      "features": [
+        "The open-source framework and the hosted API are described as one product family.",
+        "An MCP server is how hosted assistants reach the same data.",
+        "Self-hosted models are listed next to the major model vendors.",
+        "No public rate card was on the homepage checked on 3 Dec 2026."
+      ],
+      "faq": [
+        [
+          "Is the code open source?",
+          "Yes. The repository is Apache-2.0."
+        ],
+        [
+          "What does the hosted API cost?",
+          "The homepage checked on 3 Dec 2026 did not publish a rate card, so no hosted price is stated here."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "univer-workspace": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "The same server holds storage and permissions. A browser, an agent and a command-line client all talk to that server, so a team and an agent share one set of documents.",
+        "Login options named in the README include a password, GitHub, Discord or an application sign-in you already run."
+      ],
+      "who": "Teams who want sheets, docs and slides in one workspace where an agent can propose edits and a person still approves the merge.",
+      "features": [
+        "Sheets, docs, slides, bases and boards are in the same runtime.",
+        "Agents do not edit the trunk directly. They use a worktree.",
+        "A local install can start on the bundled development licence.",
+        "The workspace code is Apache-2.0, separate from the SDK licence for a public host."
+      ],
+      "faq": [
+        [
+          "Is the workspace code open source?",
+          "Yes. The repository is Apache-2.0."
+        ],
+        [
+          "Is hosting it on my own domain free?",
+          "The README says a hostname other than local needs a Univer Office SDK licence. Prices for that licence are on the maker's pricing page and are not copied here."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "idol-max": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "The browser viewer and the spinning turntable export do not spend credits, and you can try those tools without an account. Generating a model asks you to sign in so the credits stay with you.",
+        "The site says it is an independent tool. Your image is sent onward to build the mesh and is not stored by the site itself."
+      ],
+      "who": "Indie developers, product teams and hobbyists who want a downloadable mesh from one picture without learning a 3D package.",
+      "features": [
+        "Both passes return a mesh of about 30,000 triangles, UVs, a 2K texture and a normal map.",
+        "A rig can add a skeleton plus walk, run, jump and idle clips when the shape supports them.",
+        "You can export a looping GIF, MP4 or WebM from the browser.",
+        "Finished models are kept for 30 days, or 365 days after you buy credits."
+      ],
+      "faq": [
+        [
+          "Do unused credits expire?",
+          "The pricing block says you buy credits once and they never expire."
+        ],
+        [
+          "Can I preview a model for free?",
+          "Yes. The GLB viewer and the turntable export do not spend credits."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "toon": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "The site describes TOON as human-readable, not a binary blob, so a person can still inspect the prompt. A playground and a syntax cheatsheet sit next to the spec.",
+        "This listing does not repeat a specific accuracy percentage from the benchmark. Open the project's benchmark page for the current table, because those figures move."
+      ],
+      "who": "Engineers who send structured data to a model and want a smaller prompt without leaving the JSON data model.",
+      "features": [
+        "The data model matches JSON, so objects and arrays still round-trip.",
+        "A command-line tool is included for converting payloads.",
+        "Implementations are published for more than one language.",
+        "The format itself is MIT."
+      ],
+      "faq": [
+        [
+          "Is TOON a new database?",
+          "No. It is a prompt encoding of the JSON data model, aimed at using fewer tokens."
+        ],
+        [
+          "What does it cost?",
+          "MIT. No paid plan for the format was listed on 3 Dec 2026."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "my-faceless-reels": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "The video counts assume stock-footage renders. AI images and AI video clips draw more credits, and the studio shows the cost before you confirm.",
+        "You can target 30 or 60 seconds, then check captions, pronunciation and music in the finished file before you download it."
+      ],
+      "who": "People who want a faceless series of explainers or short stories without filming themselves.",
+      "features": [
+        "You can generate a script from a topic or paste your own narration.",
+        "Voices can be previewed before the render.",
+        "Captions and background music are set in the same studio.",
+        "Downloading a file is the available way to publish while automatic posting is still being tested."
+      ],
+      "faq": [
+        [
+          "Is there a free plan?",
+          "The pricing block checked on 3 Dec 2026 did not show a $0 plan. Starter starts at $20 a month."
+        ],
+        [
+          "Can it post for me?",
+          "Automatic publishing was described as still in integration testing. You can download the file and post it yourself."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "professionalheadshot-io": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "Each price is printed as a pair, so the page is showing a current figure beside a second figure. This listing reports both numbers rather than guessing which one the checkout will charge.",
+        "The smallest pack is aimed at a LinkedIn-style set of looks, and the largest unlocks the full scene list."
+      ],
+      "who": "Job seekers, founders and actors who want a set of polished headshots from photos they already have.",
+      "features": [
+        "The 40-photo pack includes four looks.",
+        "The 70-photo pack includes eight looks.",
+        "The 100-photo pack opens every listed scene.",
+        "The comparison on the page starts at $29 against a studio session of $200 to $500."
+      ],
+      "faq": [
+        [
+          "Is this a subscription?",
+          "The packs on the homepage are marked one-time, not monthly."
+        ],
+        [
+          "How long does it take?",
+          "The comparison table says 15 to 30 minutes, against 2 to 5 days for a traditional session."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "map-animation-studio": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "You edit scenes and actions yourself, and you can also start from a generated draft. The studio keeps the project so you can change a scene and export again.",
+        "The FAQ and the plan card do not agree about a free-plan watermark, so this listing does not state whether the free export carries one. Check the live plan card before you publish."
+      ],
+      "who": "Travel writers, teachers and marketers who want a short map video without a desktop animation suite.",
+      "features": [
+        "The timeline is visual, so a route plays as a sequence of scenes.",
+        "MP4 is the preferred export, with WebM as a fallback.",
+        "The free plan includes 1080p and several map styles.",
+        "Commercial use still depends on the licences for the map data and images you add."
+      ],
+      "faq": [
+        [
+          "How many free exports do I get?",
+          "The page says 3 exports a month, up to 30 seconds each."
+        ],
+        [
+          "What does the paid plan cost?",
+          "A paid plan is listed, and the monthly figure was still loading in the page source on 3 Dec 2026, so no dollar price is stated here."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "social-fetch": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "The pricing page says some routes cost more than one credit, and the API reference lists those routes. Included monthly credits refill, and a spent balance can auto-refill from a pack.",
+        "Monitors, extra seats and a shared Slack channel are add-ons on the higher plans, with prices printed next to them on the same page."
+      ],
+      "who": "Developers who want an agent in Cursor or Claude to read public social data without maintaining their own scrapers.",
+      "features": [
+        "The first request is described as ready in about two minutes after you start.",
+        "Pay-as-you-go credits do not expire and do not require a subscription.",
+        "Starter, Growth and Scale add a monthly credit allowance and a lower rate.",
+        "The company says it uses public data and not your social password."
+      ],
+      "faq": [
+        [
+          "Is there a free start?",
+          "Yes. The pricing page offers 100 free credits and says no card is required to start."
+        ],
+        [
+          "What are the monthly plans?",
+          "Starter $29, Growth $79 and Scale $225 a month on 3 Dec 2026. Yearly billing saves 10 percent."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "transita-mcp": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "A free preview of the checklist shows the lead time, an extra cost and the first section. The rest of the multi-section checklist is the paid plan.",
+        "The page says results link back to official sources, and that tracking a chosen route happens on the Transita website rather than inside the tool call."
+      ],
+      "who": "People and the assistants they use who want a first pass at visa options across countries before they read the official pages.",
+      "features": [
+        "Matching, comparison and country overviews are read-only.",
+        "No account is required for the MCP tools.",
+        "EU freedom-of-movement cases are called out as a special path.",
+        "The $9 plan is the long checklist and the 30-day action plan, not the tool calls."
+      ],
+      "faq": [
+        [
+          "Are the MCP tools free?",
+          "Yes. The page says the tools, resources and guided prompts are free and need no authentication."
+        ],
+        [
+          "What is the $9 charge?",
+          "A document checklist plus a 30-day action plan on the website, with a 30-day money-back. It is not a charge for the tool calls."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "microsoft-agent-skills": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "Skills cover language SDKs and a language-agnostic Foundry set, including projects, models, hosted agents and knowledge bases. A template file shows an agent how to behave in your own repository.",
+        "The catalog table heading on the same README says 174 skills, while the explorer link says 175, so the count can move. This listing follows the explorer line."
+      ],
+      "who": "Developers using a coding agent to build on Azure or Microsoft AI Foundry who want the agent to follow the current SDK patterns.",
+      "features": [
+        "One command adds the skill pack into the agent you already use.",
+        "AGENTS.md templates are included for project rules.",
+        "MCP configuration is part of the same repository.",
+        "There is no charge for the skills themselves."
+      ],
+      "faq": [
+        [
+          "Do the skills cost anything?",
+          "The repository is MIT and the README does not list a price. Azure and Foundry usage is billed by Microsoft."
+        ],
+        [
+          "How many skills are listed?",
+          "The explorer link in the README says 175. The catalog heading on the same page says 174."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "the-engine": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "Plans differ in monthly credits and phone numbers: Basic has 1,600 credits and one number, Growth 3,500 credits and two numbers, and Scale 7,000 credits and three numbers. The trial credits work across all three engines.",
+        "The pricing page also lists connections to a CRM and a payment processor, and 24/6 human support, on every plan."
+      ],
+      "who": "Service businesses that want one product to make the ad, run the campaign and have a voice agent book the lead.",
+      "features": [
+        "Content, marketing and the Jessica sales agent are on every paid plan.",
+        "You choose a plan only after the trial, and the trial does not auto-charge.",
+        "Phone numbers scale with the plan, from one to three.",
+        "Enterprise is a conversation, not a listed dollar price."
+      ],
+      "faq": [
+        [
+          "Is the trial a card-up-front offer?",
+          "No. The page says 300 credits, no card, and no automatic charge when the 7 days end."
+        ],
+        [
+          "Can I pay yearly?",
+          "The pricing page says there are no annual prices and no discount of that kind. Plans are monthly."
+        ]
+      ],
+      "updated": "2026-12-03"
+    },
+  "valmera": {
+      "kind": "lite",
+      "src_kind": "site",
+      "long": [
+        "Credits refresh every month, and the pricing page says unused monthly credits do not roll over. Annual plans stay on the tier you picked.",
+        "Plus covers cuts, captions, reframing, music and a website recording. Pro and Max add the more advanced edit tools and a larger credit pool. MCP access is listed on these plans."
+      ],
+      "who": "Podcasters, founders and marketers who want a short cut from a long recording, and who may want Claude or ChatGPT to drive the edit.",
+      "features": [
+        "You upload a video and say what the short should do.",
+        "Preview, revise and export happen in one studio.",
+        "A hosted MCP connection is part of the paid plans, not a separate product.",
+        "Enterprise is a custom edit in 4K, priced from your volume."
+      ],
+      "faq": [
+        [
+          "Does the MCP connection need its own plan?",
+          "The pricing page includes MCP on Plus, Pro and Max. It is not a separate line item."
+        ],
+        [
+          "Do unused credits roll over?",
+          "No. The page says credits refresh monthly and unused monthly credits do not roll over."
+        ]
+      ],
+      "updated": "2026-12-03"
+    }
 }
