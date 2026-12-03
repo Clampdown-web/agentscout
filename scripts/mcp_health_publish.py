@@ -7,10 +7,12 @@ health files, restamps the pages that read them, and pushes a new branch.
 Older open bot/mcp-health pull requests are closed so only one stays open.
 
 A pull request created with GITHUB_TOKEN does not start pull_request
-workflows. workflow_dispatch does run, and it reports the guardrails check
-on the head commit. That is the check the ruleset requires. When
-MCP_HEALTH_PR_TOKEN is set, the pull request is opened with that token and
-DISPATCH_CI=0 so the normal pull_request workflows start instead.
+workflows. workflow_dispatch does run. This job dispatches guardrails,
+security, gitleaks, and codeql on the head commit and waits on those run
+ids. A successful workflow_dispatch is enough for that check. Pull request
+runs parked at action_required, or waiting for approval, are ignored.
+When MCP_HEALTH_PR_TOKEN is set, the pull request is opened with that token
+and DISPATCH_CI=0 so the normal pull_request workflows start instead.
 """
 
 from __future__ import annotations
@@ -46,6 +48,15 @@ _MONTH_LOG = re.compile(r"data/mcp-health/(\d{4})-(0[1-9]|1[0-2])\.jsonl")
 # only requires guardrails, so enabling auto-merge earlier would merge first.
 CHECK_TIMEOUT_SECONDS = 35 * 60
 CHECK_POLL_SECONDS = 20
+# A failed `gh run list` or `gh api` is logged and retried. It is then an
+# error. It is never treated as "still pending", which used to burn the
+# whole timeout with no message (2 Dec 2026, run 46927403332).
+GH_ATTEMPTS = 4
+GH_RETRY_SECONDS = 2
+# Successful lists that still show no dispatched run, before that check is
+# reported missing. Long enough for GitHub to register workflow_dispatch,
+# and far short of the overall timeout.
+MISSING_POLLS = 3
 
 
 def git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -323,14 +334,182 @@ def list_open_health_prs(slug: str, run=None) -> list[dict]:
     return select_health_prs(rows)
 
 
-def _listed_runs(result: subprocess.CompletedProcess[str]) -> list[dict]:
-    if result.returncode != 0 or not (result.stdout or "").strip():
-        return []
+def _clip(text: str, limit: int = 400) -> str:
+    collapsed = " ".join((text or "").split())
+    if len(collapsed) <= limit:
+        return collapsed
+    return collapsed[: limit - 3] + "..."
+
+
+def _gh_label(argv: list[str]) -> str:
+    if len(argv) >= 3 and argv[0] == "gh" and argv[1] == "run":
+        return f"gh run {argv[2]}"
+    if len(argv) >= 2 and argv[0] == "gh" and argv[1] == "api":
+        return "gh api"
+    return "gh"
+
+
+def _gh_failure_text(result) -> str | None:
+    """None when gh returned a body. Otherwise a one-line reason, stderr first."""
+    if result.returncode != 0:
+        detail = _clip(result.stderr or result.stdout or "gh failed")
+        return detail or "gh failed"
+    if not (result.stdout or "").strip():
+        detail = _clip(result.stderr or "gh returned an empty response")
+        return detail or "gh returned an empty response"
+    return None
+
+
+def _gh_json(run, argv: list[str], pause, attempts: int, retry_seconds: float, expect: str):
+    """Run gh, parse JSON, and retry a failed call. Returns (payload, error).
+
+    Every failure is logged with stderr. After the attempts are used up the
+    error is returned to the caller. It is not reported as a pending check.
+    """
+    label = _gh_label(argv)
+    detail = "gh failed"
+    for attempt in range(1, attempts + 1):
+        result = run(argv)
+        err = _gh_failure_text(result)
+        if err is None:
+            try:
+                payload = json.loads(result.stdout)
+            except json.JSONDecodeError as exc:
+                err = f"invalid JSON: {exc}"
+            else:
+                if expect == "list" and isinstance(payload, list):
+                    return payload, None
+                if expect == "object" and isinstance(payload, dict):
+                    return payload, None
+                err = "unexpected gh JSON"
+        detail = err or "gh failed"
+        print(f"{label} failed: {detail}", file=sys.stderr, flush=True)
+        if attempt < attempts:
+            pause(retry_seconds)
+    return None, detail
+
+
+def _list_runs_argv(slug: str, workflow: str, branch: str) -> list[str]:
+    return [
+        "gh", "run", "list", "--repo", slug, "--workflow", workflow,
+        "--branch", branch, "--limit", "20",
+        "--json", "databaseId,headSha,status,conclusion,event,createdAt",
+    ]
+
+
+def _run_api_argv(slug: str, run_id: int) -> list[str]:
+    return ["gh", "api", f"repos/{slug}/actions/runs/{run_id}"]
+
+
+def _normalize_api_run(payload: dict) -> dict:
+    return {
+        "databaseId": payload.get("id", payload.get("databaseId")),
+        "headSha": payload.get("head_sha", payload.get("headSha")),
+        "status": payload.get("status"),
+        "conclusion": payload.get("conclusion"),
+        "event": payload.get("event"),
+        "createdAt": payload.get("created_at", payload.get("createdAt")),
+    }
+
+
+def _run_id_of(row: dict) -> int | None:
+    value = row.get("databaseId")
+    if value is None or value == "":
+        return None
     try:
-        payload = json.loads(result.stdout)
-    except json.JSONDecodeError:
-        return []
-    return payload if isinstance(payload, list) else []
+        return int(value)
+    except (TypeError, ValueError):
+        return None
+
+
+def _approval_gated(row: dict) -> bool:
+    """True for a pull_request run parked until a maintainer approves.
+
+    GitHub reports that gate as status or conclusion action_required, or as
+    status waiting. The run never executes and is not a result. A
+    workflow_dispatch run is the check this job started, so it is kept.
+    """
+    event = str(row.get("event") or "")
+    if event == "workflow_dispatch":
+        return False
+    if event not in ("", "pull_request", "pull_request_target"):
+        return False
+    status = str(row.get("status") or "").lower()
+    conclusion = str(row.get("conclusion") or "").lower()
+    parked = {"action_required", "waiting"}
+    return status in parked or conclusion in parked
+
+
+def _is_success(row: dict) -> bool:
+    return row.get("status") == "completed" and row.get("conclusion") == "success"
+
+
+def _is_dispatch_candidate(row: dict) -> bool:
+    # event is missing in older list payloads and in the unit fixtures.
+    # Those rows are the dispatched check, not a pull_request run.
+    return row.get("event") in (None, "", "workflow_dispatch")
+
+
+def _newest(rows: list[dict]) -> dict:
+    return sorted(rows, key=lambda row: str(row.get("createdAt") or ""), reverse=True)[0]
+
+
+def _judge_one(row: dict) -> tuple[str, str | None]:
+    if row.get("status") != "completed":
+        return "pending", None
+    conclusion = str(row.get("conclusion") or "completed")
+    if conclusion == "success":
+        return "success", "success"
+    return "failed", conclusion
+
+
+def _judge_runs(rows: list[dict], head: str, tracked_id: int | None) -> tuple[str, int | None, str | None]:
+    """Decide one workflow from the runs on head.
+
+    Once a dispatched run id is known, only that run counts. Otherwise a
+    successful workflow_dispatch on head is enough, even when a later
+    pull_request run is still open. Approval-gated pull_request runs are
+    ignored. With no dispatch (DISPATCH_CI=0), a real pull_request run counts.
+    """
+    relevant = [
+        row for row in rows
+        if isinstance(row, dict) and row.get("headSha") == head and not _approval_gated(row)
+    ]
+    if tracked_id is not None:
+        matched = [row for row in relevant if _run_id_of(row) == tracked_id]
+        if not matched:
+            return "pending", tracked_id, None
+        outcome, detail = _judge_one(matched[0])
+        return outcome, tracked_id, detail
+    successes = [row for row in relevant if _is_dispatch_candidate(row) and _is_success(row)]
+    if successes:
+        return "success", _run_id_of(_newest(successes)), "success"
+    pool = [row for row in relevant if _is_dispatch_candidate(row)]
+    if not pool:
+        pool = [
+            row for row in relevant
+            if row.get("event") in ("pull_request", "pull_request_target")
+        ]
+    if not pool:
+        return "absent", None, None
+    chosen = _newest(pool)
+    outcome, detail = _judge_one(chosen)
+    # Pin only the dispatched run. A pull_request run can be queued for a
+    # moment and only later show action_required. Leaving it unpinned lets
+    # the next list pick up the workflow_dispatch this job started.
+    if _is_dispatch_candidate(chosen):
+        return outcome, _run_id_of(chosen), detail
+    return outcome, None, detail
+
+
+def _report(failed: list[str]) -> list[str]:
+    if failed:
+        print(
+            "required checks did not succeed: " + ", ".join(failed),
+            file=sys.stderr,
+            flush=True,
+        )
+    return failed
 
 
 def wait_for_checks(
@@ -343,51 +522,78 @@ def wait_for_checks(
     clock=None,
     timeout: float = CHECK_TIMEOUT_SECONDS,
     poll: float = CHECK_POLL_SECONDS,
+    attempts: int = GH_ATTEMPTS,
+    missing_polls: int = MISSING_POLLS,
 ) -> list[str]:
-    """Poll the four CI workflows on head until each has concluded success.
+    """Wait until each required workflow has a successful run on head.
 
-    Returns the workflows that failed or were still unfinished at the timeout.
-    An empty list means all four succeeded.
+    The run id is the workflow_dispatch this job started for that workflow
+    on the head commit. Later polls read that run and no other. A successful
+    workflow_dispatch is enough for the check. Approval-gated pull_request
+    runs are ignored.
+
+    Returns the checks that failed, were missing, or were still unfinished
+    when the overall timeout was reached. An empty list means all four
+    succeeded. gh failures are logged and retried, then returned as errors.
+    They do not stay pending for the whole timeout.
     """
     run = run or run_cmd
     pause = sleep or time.sleep
     now = clock or time.monotonic
     started = now()
     pending = list(CI_WORKFLOWS)
-    failed: list[str] = []
+    tracked: dict[str, int] = {}
+    absent_polls = {workflow: 0 for workflow in CI_WORKFLOWS}
     while pending:
         still: list[str] = []
+        failed: list[str] = []
         for workflow in pending:
-            listed = run(
-                [
-                    "gh", "run", "list", "--repo", slug, "--workflow", workflow,
-                    "--branch", branch, "--limit", "20",
-                    "--json", "databaseId,headSha,status,conclusion,createdAt",
-                ]
-            )
-            # A pull request opened with GITHUB_TOKEN gets pull_request runs that
-            # GitHub parks at action_required (waiting for maintainer approval).
-            # They never run and report no check on the commit, so they are not a
-            # result. The dispatched runs on the same head are what count.
-            matches = [
-                row for row in _listed_runs(listed)
-                if row.get("headSha") == head and row.get("conclusion") != "action_required"
-            ]
-            matches.sort(key=lambda row: str(row.get("createdAt") or ""), reverse=True)
-            if not matches or matches[0].get("status") != "completed":
+            tracked_id = tracked.get(workflow)
+            if tracked_id is None:
+                payload, err = _gh_json(
+                    run, _list_runs_argv(slug, workflow, branch), pause, attempts, GH_RETRY_SECONDS, "list",
+                )
+                if err:
+                    failed.append(f"{workflow} gh run list failed: {err}")
+                    continue
+                rows = payload
+            else:
+                payload, err = _gh_json(
+                    run, _run_api_argv(slug, tracked_id), pause, attempts, GH_RETRY_SECONDS, "object",
+                )
+                if err:
+                    failed.append(f"{workflow} gh api failed: {err}")
+                    continue
+                rows = [_normalize_api_run(payload)]
+            outcome, run_id, detail = _judge_runs(rows, head, tracked_id)
+            if outcome == "pending" and run_id is not None and tracked.get(workflow) != run_id:
+                print(f"waiting on {workflow} run {run_id}", flush=True)
+            if run_id is not None:
+                tracked[workflow] = run_id
+            if outcome == "success":
+                continue
+            if outcome == "failed":
+                failed.append(f"{workflow} {detail or 'completed'}")
+                continue
+            if outcome == "pending":
+                absent_polls[workflow] = 0
                 still.append(workflow)
                 continue
-            conclusion = matches[0].get("conclusion")
-            if conclusion != "success":
-                failed.append(f"{workflow} {conclusion or 'completed'}")
+            absent_polls[workflow] += 1
+            if absent_polls[workflow] >= missing_polls:
+                failed.append(f"{workflow} missing")
+            else:
+                still.append(workflow)
+        if failed:
+            return _report(failed)
         pending = still
-        if not pending or failed:
-            return failed
+        if not pending:
+            return []
         if now() - started >= timeout:
-            return failed + pending
+            return _report([f"{workflow} timed out" for workflow in pending])
         print("waiting for " + ", ".join(pending), flush=True)
         pause(poll)
-    return failed
+    return []
 
 
 def fetch_main(repo: Path) -> str:

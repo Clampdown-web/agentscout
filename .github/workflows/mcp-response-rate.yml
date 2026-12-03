@@ -10,8 +10,10 @@ name: mcp response rate
 # A pull request opened with GITHUB_TOKEN does not start pull_request workflows.
 # The ruleset requires the guardrails check on the head commit. This job
 # dispatches guardrails, security, gitleaks, and codeql (workflow_dispatch is
-# allowed for GITHUB_TOKEN) so that check is reported, then waits until all
-# four have succeeded on the head commit before enabling squash auto-merge.
+# allowed for GITHUB_TOKEN), records those run ids, and waits on them. A
+# successful workflow_dispatch on the head commit satisfies that check.
+# Approval-gated pull_request runs (action_required, or waiting for approval)
+# are not a result. After all four succeed, the job enables squash auto-merge.
 # No new secret is
 # required. If the repository already has MCP_HEALTH_PR_TOKEN, the pull
 # request is opened with it and the pull_request workflows run on their own.
