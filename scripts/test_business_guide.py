@@ -123,6 +123,12 @@ class BusinessGuideTests(unittest.TestCase):
         hrefs = set(re.findall(r'href="\.\./tools/([a-z0-9-]+)\.html"', self.page))
         self.assertTrue(hrefs)
         self.assertTrue(hrefs <= ALLOWED_TOOLS, f"unenriched tool links: {hrefs - ALLOWED_TOOLS}")
+        anchors = re.findall(r'<a\b[^>]*href="\.\./tools/[a-z0-9-]+\.html"[^>]*>.*?</a>', self.page)
+        self.assertGreaterEqual(len(anchors), 20)
+        for anchor in anchors:
+            slug = re.search(r'href="\.\./tools/([a-z0-9-]+)\.html"', anchor).group(1)
+            self.assertIn(f'src="../assets/logos/{slug}.png"', anchor, slug)
+            self.assertTrue((ROOT / "assets" / "logos" / f"{slug}.png").is_file(), slug)
         for slug in hrefs:
             url = f"https://agentscouthq.com/tools/{slug}.html"
             page = (ROOT / "tools" / f"{slug}.html").read_text(encoding="utf-8", errors="ignore")

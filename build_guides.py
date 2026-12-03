@@ -491,7 +491,14 @@ HUB_DESC = "How-to guides from AgentScout: choosing AI agents for your business,
 
 
 def _a(slug, name):
-    return f'<a href="../tools/{slug}.html">{e(name)}</a>'
+    """Tool name in a sentence. The local logo sits in the link, same mark as a listing row."""
+    link = _tool_link(slug, name)
+    # Listing rows are 44px tall. In a sentence the mark stays the 24px logo and aligns with the text.
+    return link.replace(
+        'class="icol"',
+        'class="icol" style="min-height:0;vertical-align:-6px;gap:5px"',
+        1,
+    )
 
 
 def _ol(items):
