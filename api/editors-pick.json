@@ -1,12 +1,12 @@
 {
- "date": "2026-12-02",
- "slug": "koma",
- "name": "KOMA",
- "why": "A standout film & TV production tool for everyday users: KOMA, from Alchemint, turns a line, a script or reference media into a storyboard and a video, and the homepage also describes a CLI that tells a local AI which shots to move or generate.",
- "category": "film & TV production",
- "description": "KOMA, from Alchemint, turns a line, a script or reference media into a storyboard and a video, and the homepage also describes a CLI that tells a local AI which shots to move or generate. The homepage on 27 Nov 2026 listed a one-time pack at US$10 for 1,000 credits, and monthly plans from US$10 a month. Lite includes 1,000 credits each month plus 100 image-01 images. The page says each generation spends credits based on the model and settings. Named models on the page included Seedance 2.5 and MiniMax H3. The page did not show a $0 plan.",
- "logo": "https://agentscouthq.com/assets/logos/koma.png",
- "page": "https://agentscouthq.com/tools/koma.html",
+ "date": "2026-12-03",
+ "slug": "harbor-gethrbr",
+ "name": "Harbor (gethrbr)",
+ "why": "A standout MCP servers tool for builders: team memory for coding agents: rules you approve, served to every agent, and which ones it cited.",
+ "category": "MCP servers",
+ "description": "Team memory for coding agents: rules you approve, served to every agent, and which ones it cited.",
+ "logo": "https://agentscouthq.com/assets/logos/harbor-gethrbr.png",
+ "page": "https://agentscouthq.com/tools/harbor-gethrbr.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -179,6 +179,10 @@
   {
    "date": "2026-12-02",
    "slug": "koma"
+  },
+  {
+   "date": "2026-12-03",
+   "slug": "harbor-gethrbr"
   }
  ]
 }

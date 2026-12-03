@@ -46,6 +46,7 @@
 "stem-separation"
 ],
 "github-agentic-workflows-gh-aw": [
+"guardrails",
 "workflow-automation",
 "terminal-agents"
 ],
@@ -54,11 +55,11 @@
 "terminal-agents"
 ],
 "nvidia-openshell": [
+"planning-tasks",
 "sandboxes",
 "guardrails",
 "agent-auth",
-"terminal-agents",
-"stem-separation"
+"terminal-agents"
 ],
 "nvidia-open-agent-safety-platform": [
 "guardrails",
@@ -94,7 +95,8 @@
 "mcp-servers"
 ],
 "nanomuse": [
-"voice-phone"
+"voice-phone",
+"personal-assistants"
 ],
 "openpilot": [
 "computer-use",
@@ -255,7 +257,6 @@
 "agent-frameworks"
 ],
 "pydantic-ai": [
-"trading-agents",
 "voice-phone",
 "agent-frameworks",
 "terminal-agents",
@@ -1079,6 +1080,7 @@
 ],
 "openchamber": [],
 "apify-mcp-server": [
+"planning-tasks",
 "marketing-agents",
 "web-scraping",
 "mcp-servers"
@@ -2446,7 +2448,6 @@
 "ppt-master": [
 "vector-rag",
 "video-editing",
-"ai-dubbing-voices",
 "mastering"
 ],
 "mempalace": [
@@ -2472,15 +2473,8 @@
 "rules-config"
 ],
 "deeptutor": [
-"agent-memory",
-"notebooks",
-"voice-phone",
 "computer-use",
-"terminal-agents",
-"dialogue-cleanup",
-"mastering",
-"video",
-"rules-config"
+"terminal-agents"
 ],
 "novu": [
 "chat-app-agents",
@@ -2529,8 +2523,7 @@
 "browser-automation"
 ],
 "framelink-figma-mcp": [
-"mcp-servers",
-"images-design"
+"mcp-servers"
 ],
 "midscene-js": [
 "testing-qa",
@@ -2595,6 +2588,7 @@
 "local-models"
 ],
 "mcp-registry": [
+"agent-auth",
 "mcp-gateways",
 "vfx-compositing"
 ],
@@ -2623,7 +2617,7 @@
 "rules-config"
 ],
 "21st-magic-mcp": [
-"mcp-gateways"
+"planning-tasks"
 ],
 "apache-maka": [
 "evals",
@@ -2932,7 +2926,7 @@
 "agent-frameworks"
 ],
 "webclaw": [
-"web-scraping",
+"planning-tasks",
 "mcp-servers",
 "terminal-agents"
 ],
@@ -3063,10 +3057,7 @@
 "evals"
 ],
 "ollama": [
-"agent-frameworks",
-"local-models",
-"terminal-agents",
-"images-design"
+"local-models"
 ],
 "markitdown": [
 "vector-rag",
@@ -3201,7 +3192,6 @@
 "terminal-agents"
 ],
 "manifest": [
-"token-costs",
 "voice-phone",
 "mcp-gateways",
 "local-models"
@@ -3272,7 +3262,8 @@
 "agent-auth"
 ],
 "compozy": [
-"agent-memory",
+"parallel-orchestration",
+"local-models",
 "terminal-agents"
 ],
 "notte": [
@@ -3954,6 +3945,7 @@
 "whimsical-mcp": [
 "planning-tasks",
 "video-editing",
+"stem-separation",
 "images-design"
 ],
 "automox-mcp": [
@@ -3991,10 +3983,7 @@
 "terminal-agents"
 ],
 "omniroute": [
-"token-costs",
-"observability",
-"mcp-gateways",
-"local-models"
+"mcp-gateways"
 ],
 "tyk-gateway": [
 "agent-auth",
@@ -4010,6 +3999,8 @@
 "dialogue-cleanup"
 ],
 "cloakbrowser": [
+"planning-tasks",
+"email-agents",
 "browser-automation"
 ],
 "moxo": [
@@ -4054,7 +4045,9 @@
 "search-apis"
 ],
 "fabi-ai": [
-"text-to-sql"
+"text-to-sql",
+"marketing-agents",
+"observability"
 ],
 "ask-ai": [
 "no-code-apps"
@@ -4181,8 +4174,6 @@
 ],
 "kilo-code": [
 "planning-tasks",
-"mcp-gateways",
-"local-models",
 "terminal-agents",
 "ide-agents",
 "video-editing"
@@ -5770,6 +5761,7 @@
 "planning-tasks",
 "browser-automation",
 "computer-use",
+"agent-frameworks",
 "terminal-agents",
 "stem-separation"
 ],
@@ -9760,9 +9752,7 @@
 "images-design"
 ],
 "archify": [
-"codebase-context",
 "planning-tasks",
-"terminal-agents",
 "images-design"
 ],
 "kortix-companyos": [
@@ -13938,8 +13928,6 @@
 "agent-payments",
 "token-costs",
 "voice-phone",
-"guardrails",
-"local-models",
 "terminal-agents"
 ],
 "meigen-ai-design-mcp": [
@@ -21080,9 +21068,9 @@
 "vector-rag"
 ],
 "alsona": [
+"planning-tasks",
 "email-agents",
-"sales-agents",
-"mcp-servers"
+"sales-agents"
 ],
 "anyforge": [
 "code-review",
@@ -21208,7 +21196,9 @@
 "video-editing",
 "video"
 ],
-"telo": [],
+"telo": [
+"voice-phone"
+],
 "ai-room-makeover": [
 "images-design"
 ],
@@ -21400,7 +21390,6 @@
 "subtitles-transcripts"
 ],
 "dailytube-digest": [
-"planning-tasks",
 "chat-app-agents",
 "email-agents",
 "browser-automation"
@@ -21468,7 +21457,7 @@
 "agent-wallets",
 "agent-payments",
 "planning-tasks",
-"local-models"
+"voice-phone"
 ],
 "vezur-ai": [
 "planning-tasks",
@@ -21489,10 +21478,7 @@
 "no-code-apps"
 ],
 "token-verdict": [
-"agent-payments",
-"vfx-compositing",
-"stem-separation",
-"mastering"
+"agent-payments"
 ],
 "evercall": [
 "planning-tasks",
@@ -21501,8 +21487,7 @@
 "open-agent-api": [
 "agent-memory",
 "guardrails",
-"local-models",
-"terminal-agents"
+"local-models"
 ],
 "ugcfy-ai": [
 "marketing-agents",
@@ -21687,7 +21672,7 @@
 "rules-config"
 ],
 "blendcanvas": [
-"vector-rag",
+"planning-tasks",
 "video",
 "images-design"
 ],

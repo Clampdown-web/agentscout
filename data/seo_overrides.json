@@ -117,7 +117,7 @@
  ],
  "tools/pydantic-ai.html": [
   "Pydantic AI: free open-source Python agent framework · AgentScout",
-  "Pydantic AI is the Pydantic team's type-safe Python framework for building AI agents. Free and open source, 20K+ GitHub stars. Features and alternatives."
+  "Pydantic AI is the Pydantic team's free, MIT-licensed Python framework for typed AI agents. You can swap models without rewriting the agent."
  ],
  "news/2026/10/index.html": [
   "AI agent & coding agent news, October 2026 · AgentScout",
@@ -474,5 +474,129 @@
  "tools/openmausbot.html": [
   "MausBot (OpenMausBot): what it does, pricing and alternatives",
   "MausBot (OpenMausBot) is a free, open-source desktop app for running a team of AI bots on your own computer. Optional MausBot Cloud is $15, $49 or $99 a month, and model use is billed by your own provider."
+ ],
+ "tools/vapi-network.html": [
+  "vAPI Network: what it does, pricing and alternatives · AgentScout",
+  "vAPI Network is an Apache-2.0 client for finding and paying x402 APIs in USDC on Base. Keys stay on your device, and the client takes no fee."
+ ],
+ "tools/webclaw.html": [
+  "webclaw: what it does, pricing and alternatives · AgentScout",
+  "webclaw turns sites into Markdown or JSON for agents, as a CLI, an MCP server, and a hosted API. Self-hosting is free. Hosted plans start at $19 a month."
+ ],
+ "tools/21st-magic-mcp.html": [
+  "21st Magic MCP: pricing and alternatives · AgentScout",
+  "21st Magic MCP keeps older Magic setups working with the current 21st MCP. 21st lists a free plan at $0 and Builder at $6 a month when billed yearly."
+ ],
+ "tools/bitpont.html": [
+  "Bitpont: what it does, pricing and alternatives · AgentScout",
+  "Bitpont handles swaps, bridges, derivatives, and earn positions onchain, with an MCP connection for agents. No API key is needed. The agent's wallet signs the trade."
+ ],
+ "tools/deeptutor.html": [
+  "DeepTutor: what it does, pricing and alternatives · AgentScout",
+  "DeepTutor is an Apache-2.0 tutoring agent from HKU that turns your study materials into explanations, practice, and a learning record. It is free to run yourself."
+ ],
+ "tools/github-agentic-workflows-gh-aw.html": [
+  "GitHub Agentic Workflows (gh-aw): alternatives · AgentScout",
+  "GitHub Agentic Workflows lets you write repository automation in Markdown and run it, with guardrails, inside GitHub Actions. The project is open source under MIT."
+ ],
+ "tools/glm-5.html": [
+  "GLM-5: what it does, pricing and alternatives · AgentScout",
+  "Z AI's GLM-5 family covers coding and agent work, including GLM-5.1, GLM-5.2, and GLM-5.3. Weights are Apache-2.0. The API is $1 per million input tokens."
+ ],
+ "tools/kilo-code.html": [
+  "Kilo Code: what it does, pricing and alternatives · AgentScout",
+  "Kilo Code is an open-source AI coding agent for VS Code, JetBrains, and the command line. Individuals start free, with no markup. Teams is $15 a user a month."
+ ],
+ "tools/manifest.html": [
+  "Manifest: what it does, pricing and alternatives · AgentScout",
+  "Manifest is an open-source gateway with one OpenAI-compatible endpoint across many model providers. Self-hosting is free. Manifest Cloud is $19 a month."
+ ],
+ "tools/mcp-registry.html": [
+  "MCP Registry: what it does, pricing and alternatives · AgentScout",
+  "The MCP Registry lists Model Context Protocol servers and offers a public API clients can build on. It is free to use. The license is moving from MIT to Apache-2.0."
+ ],
+ "tools/movoa.html": [
+  "Movoa: what it does, pricing and alternatives · AgentScout",
+  "Movoa makes AI video clips with sound. The first clip is free with no account. Paid plans start at $14.90 a month, and MiniMax H3 is uncapped on those plans."
+ ],
+ "tools/nanomuse.html": [
+  "NanoMuse: what it does, pricing and alternatives · AgentScout",
+  "NanoMuse is an open-source personal agent for phone and computer, under the GPL. Sign-in includes a free model allowance, then your own key or a self-hosted relay."
+ ],
+ "tools/nvidia-openshell.html": [
+  "NVIDIA OpenShell: pricing and alternatives · AgentScout",
+  "NVIDIA OpenShell is an Apache-2.0 runtime that sandboxes each agent and limits what it can touch. It is now part of the CNCF, and no paid plan is listed."
+ ],
+ "tools/ollama.html": [
+  "Ollama: what it does, pricing and alternatives · AgentScout",
+  "Ollama runs open models such as MiniMax, Qwen, and Gemma locally and can hand them to coding agents. The app is free under MIT. Cloud Pro is $20 a month."
+ ],
+ "tools/omniroute.html": [
+  "OmniRoute: what it does, pricing and alternatives · AgentScout",
+  "OmniRoute is a free gateway you host so Claude Code, Codex, and Cursor share one endpoint. Connect your own provider accounts and pay those providers. MIT licensed."
+ ],
+ "tools/open-agent-api.html": [
+  "Open Agent API: pricing and alternatives · AgentScout",
+  "Open Agent API is a self-hosted Apache-2.0 server that runs one agent task per request, with tools, memory, and permission limits. No hosted price is listed."
+ ],
+ "tools/ppt-master.html": [
+  "PPT Master: what it does, pricing and alternatives · AgentScout",
+  "PPT Master turns a document or a topic into an editable PowerPoint file with real shapes and charts. It is free under the MIT license."
+ ],
+ "tools/telo.html": [
+  "Telo: what it does, pricing and alternatives · AgentScout",
+  "Telo is an AI health coach that reads sleep, heart-rate variability, and workouts from Apple Health and shows daily readiness. The site does not list a public price."
+ ],
+ "tools/token-verdict.html": [
+  "Token Verdict: pricing and alternatives · AgentScout",
+  "Token Verdict grades a token A to F on Base, Ethereum, BNB Smart Chain, Robinhood Chain, and Solana. Flash $0.005, Quick $0.01, Deep $0.05 via x402. No free tier."
+ ],
+ "tools/whimsical-mcp.html": [
+  "Whimsical MCP: pricing and alternatives · AgentScout",
+  "Whimsical MCP lets an assistant create and edit Whimsical boards, flowcharts, and wireframes. The free plan covers 50 objects a month. Paid plans remove that cap."
+ ],
+ "tools/a13n.html": [
+  "a13n: what it does, pricing and alternatives · AgentScout",
+  "a13n is an Apache-2.0 runtime for agents on your own machines, with a console, a web API, and SDKs. Bring your own model keys. The site lists no dollar price."
+ ],
+ "tools/alsona.html": [
+  "Alsona: what it does, pricing and alternatives · AgentScout",
+  "Alsona scores prospects on buying signals and drafts LinkedIn and email outreach. A 7-day trial is free. Starter is $99 a month, Pro is $149, and Ultra is $499."
+ ],
+ "tools/apify-mcp-server.html": [
+  "Apify MCP Server: pricing and alternatives · AgentScout",
+  "Apify's MCP server connects agents to scrapers for social media, search, and maps. Free to connect, with $5 of usage. Paid plans from $19 a month. In MCP servers."
+ ],
+ "tools/archify.html": [
+  "Archify: what it does, pricing and alternatives · AgentScout",
+  "Archify is an Apache-2.0 skill for Claude Code, Codex, and Cursor that turns a description or a repository into an interactive HTML diagram. The project is free."
+ ],
+ "tools/blendcanvas.html": [
+  "BlendCanvas: what it does, pricing and alternatives · AgentScout",
+  "BlendCanvas is an infinite canvas for AI images, video, music, and text. New accounts get 10 credits. Plans start at $12 a month. Paid plans are not open yet."
+ ],
+ "tools/brainiac-software.html": [
+  "BRAINIAC.software: pricing and alternatives · AgentScout",
+  "BRAINIAC sells agent data APIs for sanctions, wage, and wallet checks. Free is 10 requests a month. Pro is $19 a month. x402 starts at $0.001 a call."
+ ],
+ "tools/cloakbrowser.html": [
+  "CloakBrowser: what it does, pricing and alternatives · AgentScout",
+  "CloakBrowser is a Chromium build agents can drive instead of Playwright or Puppeteer. A free email key covers one session, no card. Paid plans start at $19 a month."
+ ],
+ "tools/compozy.html": [
+  "Compozy: what it does, pricing and alternatives · AgentScout",
+  "Compozy runs Claude Code, Codex, and Cursor as durable sessions you can steer. The local runtime is free under MIT. Pro adds remote computers for $79.99 a year."
+ ],
+ "tools/dailytube-digest.html": [
+  "DailyTube Digest: pricing and alternatives · AgentScout",
+  "DailyTube Digest folds YouTube, X, and Reddit into one daily brief. Free, no card. Founding Pro is $6.99 a month for 12 months, and MCP works with Claude Code."
+ ],
+ "tools/fabi-ai.html": [
+  "Fabi.ai: what it does, pricing and alternatives · AgentScout",
+  "Fabi was an AI data analysis platform for SQL and Python. The app shows a shutdown notice, updated June 2026, and the team has joined Omni. It is no longer for sale."
+ ],
+ "tools/framelink-figma-mcp.html": [
+  "Framelink Figma MCP: pricing and alternatives · AgentScout",
+  "Framelink's MCP server gives Cursor and other coding agents simplified Figma layout data. It is free, MIT licensed, and you can host it yourself."
  ]
 }
