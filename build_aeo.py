@@ -7,6 +7,7 @@ Idempotent; runs after build_fresh and before build_listlogos so table tool name
 import glob, html, json, os, re, datetime, collections
 import build_api
 import build_extras as X  # TASK-18: sponsored_badge for the ranked comparison rows
+import build_list_copy as LC
 
 e = html.escape
 B = "https://agentscouthq.com/"
@@ -111,7 +112,7 @@ def _slice_summary(all_items):
     joined = ", ".join(parts[:-1]) + " and " + parts[-1] if len(parts) > 1 else parts[0]
     return f"{joined} across {n:,} link-checked tools"
 
-def block(rows, all_items, date, ranked_by_stars=True):
+def block(rows, all_items, date, ranked_by_stars=True, path=""):
     total = len(all_items)
     top = rows[:3]
     links = [f'<a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>' for x in top]
@@ -119,14 +120,18 @@ def block(rows, all_items, date, ranked_by_stars=True):
     how = "ranked by GitHub stars and listing maturity" if ranked_by_stars else "from our link-checked directory"
     of = f", out of {total:,} tools listed below" if total > len(top) else ""
     glance = _slice_summary(all_items)
-    qa = (
-        f'<p class="qa"><b>Quick answer:</b> the top picks on this list, {how}, are {lst}{of}. '
-        f'<b>At a glance:</b> {e(glance)} (last verified <time datetime="{date}">{_fmt(date)}</time>).</p>'
-    )
+    # The MCP category already answers above the lede. A second stars lead would name the wrong servers.
+    if path == "categories/mcp-servers.html":
+        qa = ""
+    else:
+        qa = (
+            f'<p class="qa"><b>Quick answer:</b> the top picks on this list, {how}, are {lst}{of}. '
+            f'<b>At a glance:</b> {e(glance)} (last verified <time datetime="{date}">{_fmt(date)}</time>).</p>'
+        )
     ver = f'<p class="muted" style="font-size:13px;margin:0 0 14px">Verified on <time datetime="{date}">{_fmt(date)}</time>: every tool link on this page was checked by our daily link check. {"Some links are affiliate links; we may earn a commission. It does not change the order." if any(x["slug"] in X.sponsored_slugs() for x in rows) else "No paid placements."}</p>'
     trs = "".join(
         f'<tr><td>{i}</td><th scope="row"><a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>{X.sponsored_badge(x["slug"])}</th>'
-        f'<td>{e(x["pricing"])}</td><td>{e(", ".join(x.get("use_cases", [])[:2]) or x["category"])}</td>'
+        f'<td>{e(x["pricing"])}</td><td>{e(LC.best_for_label(x))}</td>'
         f'<td>{"Yes" if x["pricing"] in OS else "No"}</td>'
         f'<td>{e(locality_label(x))}</td>'
         f'<td>{f"{x['github_stars']:,}" if x.get("github_stars") else ""}</td></tr>'
@@ -219,8 +224,9 @@ def mcp_best_answer(by):
         text = " ".join(text.split())
     return text
 
-def best_block(path, rows, all_items, date, ranked_by_stars, by):
-    """Quick answer, dated ranked table, How we rank, and Sources checked (the link-check date; the page's own Updated line comes from build_fresh) for /best/ pages."""
+def best_block(path, rows, all_items, date, ranked_by_stars, by, skip_faq=False):
+    """Quick answer, how to choose, dated ranked table, and FAQ for /best/ pages.
+    The table stays in star or maturity order. The quick answer names jobs from the listings."""
     if not date or not re.fullmatch(r"\d{4}-\d{2}-\d{2}", str(date)[:10]):
         date = ""
         pretty = "not yet checked"
@@ -232,49 +238,44 @@ def best_block(path, rows, all_items, date, ranked_by_stars, by):
         pretty = f"{months[int(m)]} {int(d)}, {y}"
         dt = date
     how = "GitHub stars on each listing" if ranked_by_stars else "listing maturity, then GitHub stars"
-    names = [x["name"] for x in rows[:3]]
-    if path == "s/best-mcp-servers.html":
-        plain = mcp_best_answer(by)
-    else:
-        plain = ""
-    if not plain:
-        if not names:
-            plain = ""
-        else:
-            if len(names) == 1:
-                lead = f"The top pick on this list is {names[0]}."
-            else:
-                lead = f"The top picks on this list are {_join_names(names)}."
-            n = len(all_items) or len(rows)
-            src = f"Sources checked {pretty}." if dt else "Sources checked: not yet checked."
-            plain = _fit_answer(lead, {
-                "lead_n": f"They lead {n:,} matching tools, ranked by {how}.",
-                "price": "Pricing is what each maker states.",
-                "read": "Read each listing before you choose.",
-                "sources": src,
-                "paid": "No vendor paid for a position.",
-            })
-    if plain and not 40 <= _words(plain) <= 60:
+    rows = LC.exclude_self(path, rows)
+    stats = ""
+    total = None
+    if path in ("s/best-mcp-servers.html", "best/best-mcp-servers-2026.html"):
+        import build_aicite as bac
+        st = bac.mcp_reachability()
+        total = st.get("total") or 0
+        stats = bac.reach_sentence(st)
+    plain = LC.quick_plain(path, rows, ranked_by_stars, total=total, stats_sentence=stats) if rows or path in LC._CURATED_QA or path in ("s/best-mcp-servers.html", "best/best-mcp-servers-2026.html") else ""
+    if plain and not 40 <= _words(plain) <= 70 and path not in ("s/best-mcp-servers.html", "best/best-mcp-servers-2026.html"):
         print(f"aeo: quick answer word count {_words(plain)} on {path}")
-    linked = plain
-    for x in sorted(rows, key=lambda z: len(z["name"]), reverse=True):
-        if x["name"] and x["name"] in linked:
-            linked = linked.replace(x["name"], f'<a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>', 1)
-    # Names in the MCP install line may sit outside this page's ranked rows (Playwright MCP is another category).
-    for slug in ("context7", "github-mcp-server", "playwright-mcp"):
+    for problem in LC.check_copy(plain, path):
+        print("aeo copy:", problem)
+    pool = list(rows)
+    have = {x.get("slug") for x in pool}
+    for slug in (
+        "vapi", "retell-ai", "synthflow", "bland-ai", "voiceflow", "pipecat", "livekit-agents",
+        "n8n", "make", "gumloop", "lindy", "relevance-ai", "dify", "langflow",
+        "langfuse", "langsmith", "arize-phoenix", "helicone", "braintrust", "mlflow", "opik",
+        "windsurf", "github-copilot", "claude-code", "cline", "zed",
+        "filesystem-mcp-server", "playwright-mcp", "github-mcp-server", "mcp-toolbox-for-databases",
+        "brave-search-mcp", "context7", "codebase-memory-mcp",
+    ):
         tool = by.get(slug)
-        if tool and tool["name"] in linked and f'tools/{slug}.html' not in linked:
-            linked = linked.replace(tool["name"], f'<a href="../tools/{slug}.html">{e(tool["name"])}</a>', 1)
+        if tool and slug not in have:
+            pool.append(tool)
+    linked = LC.link_tool_names(plain, pool) if plain else ""
     qa = f'<p class="qa"><b>Quick answer:</b> {linked}</p>' if plain else ""
+    extras, faq = LC.page_extras(path, rows, ranked_by_stars, by, skip_faq=skip_faq)
     time = f'<time datetime="{dt}">{e(pretty)}</time>' if dt else e(pretty)
     trs = "".join(
         f'<tr><td>{i}</td><th scope="row"><a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>{X.sponsored_badge(x["slug"])}</th>'
-        f'<td>{e(x["pricing"])}</td><td>{e(", ".join(x.get("use_cases", [])[:2]) or x["category"])}</td>'
+        f'<td>{e(x["pricing"])}</td><td>{e(LC.best_for_label(x))}</td>'
         f'<td>{"Yes" if x["pricing"] in OS else "No"}</td>'
         f'<td>{e(locality_label(x))}</td>'
         f'<td>{x["github_stars"]:,}</td></tr>' if x.get("github_stars") else
         f'<tr><td>{i}</td><th scope="row"><a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>{X.sponsored_badge(x["slug"])}</th>'
-        f'<td>{e(x["pricing"])}</td><td>{e(", ".join(x.get("use_cases", [])[:2]) or x["category"])}</td>'
+        f'<td>{e(x["pricing"])}</td><td>{e(LC.best_for_label(x))}</td>'
         f'<td>{"Yes" if x["pricing"] in OS else "No"}</td>'
         f'<td>{e(locality_label(x))}</td><td></td></tr>'
         for i, x in enumerate(rows[:10], 1)
@@ -292,11 +293,51 @@ def best_block(path, rows, all_items, date, ranked_by_stars, by):
         f'Stars and maturity come from each AgentScout listing. {"Some links are affiliate links; we may earn a commission. It does not change the order." if any(x["slug"] in X.sponsored_slugs() for x in rows) else "No vendor paid for a position."}</p>'
     )
     updated = f'<p class="srcchecked" style="margin:0 0 14px">Sources checked {time}.</p>'
-    return f"<!--ci:aeo-->{qa}{tbl}{rank}{updated}<!--/ci:aeo-->", plain
+    return f"<!--ci:aeo-->{qa}{extras}{tbl}{rank}{updated}<!--/ci:aeo-->", plain, faq
+
+def _merge_faq(s, faq):
+    """Add FAQPage JSON-LD whose text is the visible FAQ, word for word."""
+    if not faq:
+        return s
+    ents = [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]
+    done = {"n": 0}
+
+    def fix(m):
+        if done["n"]:
+            return m.group(0)
+        try:
+            data = json.loads(m.group(1))
+        except Exception:
+            return m.group(0)
+        if not isinstance(data, dict):
+            return m.group(0)
+        graph = data.get("@graph")
+        if not isinstance(graph, list):
+            return m.group(0)
+        if graph and isinstance(graph[0], dict) and graph[0].get("@type") == "Organization" and "logo" in graph[0]:
+            return m.group(0)
+        if not any(isinstance(n, dict) and n.get("@type") in ("CollectionPage", "ItemList", "WebPage") for n in graph):
+            return m.group(0)
+        fq = next((n for n in graph if isinstance(n, dict) and n.get("@type") == "FAQPage"), None)
+        if fq is None:
+            graph.append({"@type": "FAQPage", "mainEntity": ents})
+        else:
+            have = fq.setdefault("mainEntity", [])
+            by_q = {q.get("name"): q for q in have if isinstance(q, dict)}
+            for ent in ents:
+                if ent["name"] in by_q:
+                    by_q[ent["name"]]["acceptedAnswer"] = ent["acceptedAnswer"]
+                else:
+                    have.append(ent)
+        done["n"] = 1
+        return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
+
+    return re.sub(r'<script type="application/ld\+json">(.*?)</script>', fix, s, flags=re.S)
 
 def _place_best_block(s, block):
     s = re.sub(r"<!--ci:aeo-->.*?<!--/ci:aeo-->", "", s, count=1, flags=re.S)
     s = re.sub(r"<!--xl:cmp-->.*?<!--/xl:cmp-->", "", s, flags=re.S)
+    s = re.sub(r'<p class="qa"(?![^>]*\bid="mcp-reach")[^>]*>.*?</p>', "", s, flags=re.S)
     m = re.search(r"<h1\b[^>]*>.*?</h1>(\s*<div class=\"shareacts\">.*?</div>)?", s, flags=re.S)
     if not m:
         return s
@@ -575,7 +616,7 @@ def write_llms_full(t):
             lic = ax.get("license") or repo_facts.get(x["slug"], {}).get("license") or ""
             loc = locality_label(x)
             stars = f"{x['github_stars']:,}" if x.get("github_stars") else ""
-            best_for = ", ".join(x.get("use_cases", [])[:2]) or x["category"]
+            best_for = LC.best_for_label(x)
             prim = x.get("website") or x.get("url") or x.get("github") or ""
             L.append(
                 f"| {i} | {_md_clean(x['name'])} | {_md_clean(x.get('pricing_detail') or x['pricing'])} | "
@@ -605,7 +646,7 @@ def write_llms_full(t):
         import build_aicite as _bac
         _st_lbl, _st_det = _bac.lstat(mcp_status.get(x["slug"], {}))
         st_str = f"{_st_lbl} ({_st_det})" if _st_det else _st_lbl
-        best_for = ", ".join(x.get("use_cases", [])[:2]) or "MCP server"
+        best_for = LC.best_for_label(x)
         prim = x.get("website") or x.get("url") or x.get("github") or ""
         L.append(
             f"| {i} | {_md_clean(x['name'])} | {_md_clean(x.get('pricing_detail') or x['pricing'])} | "
@@ -660,12 +701,14 @@ def run(t):
         if f.startswith("best/") and "rank by the maturity stated on each listing" in s:
             ranked = False  # maturity-ranked best pages (build_best "maturity"): say so in the Quick answer (Oct 29 2026)
         if is_best:
-            b, plain = best_block(f, rows, all_items, d, ranked, by)
+            outside = re.sub(r"<!--ci:aeo-->.*?<!--/ci:aeo-->", "", s, count=1, flags=re.S)
+            skip_faq = ">FAQ<" in outside or '"@type": "FAQPage"' in outside or '"@type":"FAQPage"' in outside
+            b, plain, faq = best_block(f, rows, all_items, d, ranked, by, skip_faq=skip_faq)
             if plain:
                 answers.append((f, plain))
-            s2 = _place_best_block(s, b)
+            s2 = _merge_faq(_place_best_block(s, b), faq)
         else:
-            b = block(rows, all_items, d, ranked)
+            b = block(rows, all_items, d, ranked, f)
             if "<!--ci:aeo-->" in s:
                 s2 = re.sub(r"<!--ci:aeo-->.*?<!--/ci:aeo-->", lambda _: b, s, count=1, flags=re.S)
                 s2 = re.sub(r"<!--xl:cmp-->.*?<!--/xl:cmp-->", "", s2, flags=re.S)
@@ -681,6 +724,8 @@ def run(t):
     sync_entity_schema()
     sync_robots()
     write_llms_full(t)
+    changed = LC.corrections()
+    print(f"aeo: best-for tags corrected on {len(changed)} tools")
     print(f"aeo: {n}/{len(files)} best/mcp/s/categories pages updated with quick answer + ranked table + verified date")
 
 if __name__ == "__main__":

@@ -45,7 +45,11 @@ ART_XLINK_UC={"canva-mcp":["design graphics","social posts & ads"],"figma-mcp-se
 # its site says it does not claim MCP or A2A support, so the MCP & infra category default ("connect tools via MCP") would be wrong.
 APP_CAT={"krea":"MultimediaApplication"}  # Oct 23 PT: per-tool JSON-LD applicationCategory overrides
 LD_KW={"krea":["video generation","text to video","image to video"]}  # Oct 23 PT: extra JSON-LD keywords (Krea video refresh)
-UC_SET={"disconfirmai":["research the web"],  # Nov 14 2026: maker correction. "account" in the approved description matched sales & support; this is a research workspace, not sales or support.
+UC_SET={"opik":["monitor & evaluate agents"],  # Dec 3 2026: "LLM calls" matched voice. Opik traces and scores agents.
+"storybook":["connect tools via MCP"],  # Dec 3 2026: "the site calls Storybook" matched voice, and "repository" matched write code.
+"kandev":["write code"],  # Dec 3 2026: "does not phone home" matched voice. It is a board for coding agents.
+"sozoro":["write code"],  # Dec 3 2026: "the phone is a first-class screen" matched voice. It is a coding-agent workspace.
+"disconfirmai":["research the web"],  # Nov 14 2026: maker correction. "account" in the approved description matched sales & support; this is a research workspace, not sales or support.
 "priorivo":["research the web","connect tools via MCP"],  # Nov 15 2026: maker correction. Read-only technical SEO/indexability checks; "control a computer" was a keyword guess.
 "morphic":["business agents","automate workflows"],  # Nov 15 2026: maker correction. AI assistant for Airbnb hosts, not a helpdesk/chat app.
 "kling-ai":["video generation","connect tools via MCP"],  # Nov 13 2026: listing-edit. Hosted MCP for image/video workflows; MEDIA_RULES would drop the MCP tag and leave only the category fallback.
