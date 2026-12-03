@@ -163,7 +163,7 @@ from zoneinfo import ZoneInfo as _Z
 _c=(_dt.datetime.now(_Z("America/Los_Angeles")).date()-_dt.timedelta(days=13)).isoformat()
 # Slugs that must not follow the display name (Nov 8 2026): MagenticLite keeps its indexed magentic-ui URL (PR #70 renamed the tool);
 # names with accents keep a readable ASCII slug.
-SLUG_PIN={"Grok Build (formerly Cursor)":"cursor","MagenticLite":"magentic-ui","Está no Ir for Bots":"esta-no-ir-for-bots","Sandstorm (formerly forkd)":"forkd","MachGTM":"mach","MausBot (OpenMausBot)":"openmausbot","1Lookup MCP":"1lookup"}  # Nov 15 2026: keep /tools/openmausbot.html after the MausBot rename. Nov 19 2026: 1Lookup MCP keeps /tools/1lookup.html. Nov 30 2026: Grok Build (formerly Cursor) keeps /tools/cursor.html.
+SLUG_PIN={"Grok Build (formerly Cursor)":"cursor","MagenticLite":"magentic-ui","Está no Ir for Bots":"esta-no-ir-for-bots","Sandstorm (formerly forkd)":"forkd","MachGTM":"mach","MausBot (OpenMausBot)":"openmausbot","1Lookup MCP":"1lookup","NWO Robotics MCP Server":"srv-d7aoqmh5pdvs7391dcqg"}  # Nov 15 2026: keep /tools/openmausbot.html after the MausBot rename. Nov 19 2026: 1Lookup MCP keeps /tools/1lookup.html. Nov 30 2026: Grok Build (formerly Cursor) keeps /tools/cursor.html. Dec 2 2026: NWO Robotics keeps its indexed slug and logo (PR #279).
 GH=json.load(open("data/github.json")) if os.path.exists("data/github.json") else {}
 for x in t:
     x["new"]=(not x.get("seed")) and x.get("added","")>=_c and "discontinued" not in x.get("maturity","").lower()  # seed = starting catalog (launch Oct 14 + bulk import Oct 16), never "new"
@@ -226,6 +226,10 @@ for x in t:
     uc="".join(f'<a class="b uc" rel="nofollow" href="../?uc={e(u)}#directory">{e(u)}</a>' for u in x["use_cases"])
     uc+="".join(f'<a class="b uc" href="../categories/{build_extras.catslug(c)}.html">Also see: {e(c)}</a>' for c in build_extras.media_xlink_cats(x["slug"]))
     prim=build_extras.su(x.get("website") or x["url"])
+    # link_status "dead" keeps the stored URL so one field can bring the button back,
+    # and stops this build from publishing that URL. An empty or non-http target does too.
+    _dead=str(x.get("link_status") or "").strip().lower()=="dead"
+    _link="" if _dead or not str(prim).startswith("http") else prim
     host=re.sub(r"^https?://(www\.)?","",prim).split("/")[0]
     gh=build_extras.su(x.get("github","")) if x.get("github") else ""
     ghb=f' <a class="btn" href="{e(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' if gh and gh!=prim else ""
@@ -236,17 +240,30 @@ for x in t:
     maker_cta='<p class="quiet-feature"><a href="../sponsor.html">Get featured</a></p>'
     botstore=""
     out=tpl.replace("{{META}}",e(build_extras.meta(x))).replace("{{MAKER_CTA}}",maker_cta).replace("{{ABOUT}}",about).replace("{{BOTSTORE}}",botstore).replace("{{CATSLUG}}",build_extras.catslug(x["category"]))
-    for k,v in {"ICO":build_extras.ico(x,"../","lg"),"NAME":e(x["name"]),"DESC":e(x["description"]),"URL":e(build_extras.utm(x.get("visit_url") or prim,x)),"HOST":e(host),"GHBTN":ghb,"FACTS":fh,"UC":uc,"REL":relh,"SLUG":x["slug"],"CAT":e(x["category"]),"PRICE":e(x["pricing"]),"BADGE":build_extras.badge_html(x),"MCPCHECK":build_extras.mcp_check_html(x),"CMP":build_extras.cmp_links(x,t),"NEW":(('<span class="b new">New</span>' if x["new"] else "")+(f'<span class="b added">Added {_dt.date.fromisoformat(x["added"]).strftime("%b %-d, %Y")}</span>' if x.get("added") else ""))}.items():
+    for k,v in {"ICO":build_extras.ico(x,"../","lg"),"NAME":e(x["name"]),"DESC":e(x["description"]),"URL":e(build_extras.utm(x.get("visit_url") or prim,x)) if _link else "","HOST":e(host) if _link else "","GHBTN":ghb,"FACTS":fh,"UC":uc,"REL":relh,"SLUG":x["slug"],"CAT":e(x["category"]),"PRICE":e(x["pricing"]),"BADGE":build_extras.badge_html(x),"MCPCHECK":build_extras.mcp_check_html(x),"CMP":build_extras.cmp_links(x,t),"NEW":(('<span class="b new">New</span>' if x["new"] else "")+(f'<span class="b added">Added {_dt.date.fromisoformat(x["added"]).strftime("%b %-d, %Y")}</span>' if x.get("added") else ""))}.items():
         out=out.replace("{{"+k+"}}",v)
+    if not _link:
+        out=re.sub(r'<a class="btn primary" href="[^"]*" target="_blank" rel="[^"]*">Visit [^<]*↗</a>','',out,count=1)
     # Archived GitHub repo label (tools.json "repo_archived": true, owner-approved Oct 22 2026)
     if x.get("repo_archived"):
         out=out.replace('<div class="badges">','<div class="badges"><span class="b warn" title="The GitHub repository is archived (read-only) and no longer updated.">Archived repo</span>',1)
-    # Visible status note for archived or stale listings (tools.json "status_note", owner-approved Oct 18 2026)
-    if x.get("status_note"):
+    # Visible status note for archived or stale listings (tools.json "status_note", owner-approved Oct 18 2026).
+    # A dead link_status shows one plain sentence and hides that note again when the field is cleared.
+    # Maker text stays escaped with e(); the dead-link sentence is escaped the same way.
+    _raw_note=x.get("status_note") or ""
+    _note=e(x["status_note"]) if _raw_note else ""
+    if _dead:
+        _raw=str(x.get("checked") or "")[:10]
+        try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
+        except Exception: _when="Dec 2, 2026"
+        _note=e(f"The maker's site is no longer reachable (last checked {_when}).")
+    elif re.fullmatch(r"The maker's site is no longer reachable \(last checked [^)]+\)\.", _raw_note):
+        _note=""
+    if _note:
         _arch=x.get("maturity","").lower().startswith(("archived","discontinued"))
-        if _arch or not x.get("repo_archived"):
+        if _arch or (not x.get("repo_archived") and not _dead):
             out=out.replace('<div class="badges">','<div class="badges"><span class="b warn">'+(("Discontinued" if "discontinued" in x.get("maturity","").lower() else "Archived") if _arch else "No recent updates")+'</span>',1)
-        out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+e(x["status_note"])+'</p>',1)
+        out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+_note+'</p>',1)
     # Maker-submitted listings (tools.json "maker_submitted": true + "submitted": YYYY-MM-DD, Pacific): small badge by the name (standing perk, Oct 18 2026)
     if x.get("maker_submitted"):
         out=re.sub(r'(<div class="badges">.*?)(</div>\s*<h1 class="icoh")',lambda m:m.group(1)+_maker_badge(x)+m.group(2),out,count=1,flags=re.S)
@@ -256,15 +273,16 @@ for x in t:
         out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="fundsnote" role="note"><b>⚠ Moves funds.</b> This tool can sign or send crypto transactions from a connected wallet. Give it a separate wallet with only what it needs, set spend limits, and keep human approval on for large amounts. Not financial advice.</p>',1)
     out=out.replace('<h2 style="font-size:16px;margin-bottom:10px">Use cases</h2>',soc_row(x)+demo_row(x)+'<h2 style="font-size:16px;margin-bottom:10px">Use cases</h2>',1)
     B="https://agentscouthq.com/";pg=f"{B}tools/{x['slug']}.html"
-    out,_rich=build_rich.apply(out,x,t,build_extras.catslug,prim,B)
+    out,_rich=build_rich.apply(out,x,t,build_extras.catslug,_link,B)
     if _rich: out=out.replace(about,(about+_rich[0]) if _rich[4:]==("lite",) else _rich[0],1)  # lite entries keep the About paragraph (additive)
     ld={"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":pg,"url":pg,"name":f"{x['name']}: what it does, pricing and alternatives","dateModified":x["verified"],"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B},
-        "about":{"@type":"SoftwareApplication","name":x["name"],"description":x["description"],"url":prim,**({"sameAs":([gh] if gh and gh!=prim else [])+[u for u in x.get("socials") or [] if soc_lab(u)]} if (gh and gh!=prim) or x.get("socials") else {}),**({"codeRepository":gh} if gh else {}),"applicationCategory":APP_CAT.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"keywords":", ".join(dict.fromkeys([x["category"]]+x["use_cases"]+LD_KW.get(x["slug"],[])))}},
+        "about":{"@type":"SoftwareApplication","name":x["name"],"description":x["description"],**({"url":_link} if _link else {}),**({"sameAs":([gh] if gh and gh!=prim else [])+[u for u in x.get("socials") or [] if soc_lab(u)]} if (gh and gh!=prim) or x.get("socials") else {}),**({"codeRepository":gh} if gh else {}),"applicationCategory":APP_CAT.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"keywords":", ".join(dict.fromkeys([x["category"]]+x["use_cases"]+LD_KW.get(x["slug"],[])))}},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":x["category"],"item":f"{B}categories/{build_extras.catslug(x['category'])}.html"},{"@type":"ListItem","position":3,"name":x["name"],"item":pg}]}]}
     if _rich:
         ld["@graph"][0]["name"]=_rich[3]; ld["@graph"][0]["about"]={**ld["@graph"][0]["about"],**_rich[1]}; ld["@graph"].append(_rich[2])
     import build_api as _ba
     _ab=ld["@graph"][0]["about"]
+    if not str(_ab.get("url") or "").startswith("http"): _ab.pop("url", None)
     if "operatingSystem" not in _ab: _ab["operatingSystem"]=", ".join(_ba.platforms(x))
     _pt=_ba.tag(x["pricing"])
     _ofs=_ab.get("offers")
@@ -361,7 +379,7 @@ def _sync_index_counts():
         i = s.rfind("<footer"); s = s[:i] + "</main>\n" + s[i:]
     open("index.html", "w").write(s)
 def _stamp_reviewed_count(s=None, nrev=None):
-    """Homepage 'full review pages' uses sitemap tool URLs, after the thin-page prune."""
+    """Homepage 'full review pages' uses the tool URLs in the final sitemap."""
     import build_counts as _bc
     write = s is None
     if nrev is None:
@@ -434,159 +452,30 @@ build_sponsor.page(t)
 build_tasks.sitewide(t)  # sponsor.html was just rewritten; put the shared scripts back
 if _sp.run([_sys.executable,"scripts/check_relevance.py","--strict","--write"]).returncode: print("BUILD FAILED: relevance check (see data/relevance_report.json)"); _sys.exit(1)
 
-# Thin tool pages and the daily index cap. Runs after the exit hooks that rewrite HTML and sitemap
-# (featured, GA, lastmod) and before Pagefind, which only indexes sitemap URLs that are not noindex.
-ENRICH_FIELDS=("long","who","features","pros","cons","setup","faq","pricing","pricing_v","mcp")
-THIN_WORDS=80
-NEW_TOOL_CAP=3  # three new indexable tool URLs per Pacific day
-def _tool_rich():
-    import build_rich
-    return build_rich.R
-def _unique_words(x,rich):
-    """Words of the listing plus enrichment prose. Boilerplate FAQ from the auto layer is not included."""
-    parts=[x.get("description") or ""]
-    r=rich.get(x["slug"]) or {}
-    parts+=[p for p in (r.get("long") or []) if isinstance(p,str)]
-    if isinstance(r.get("who"),str): parts.append(r["who"])
-    for key in ("features","pros","cons","setup"):
-        parts+=[p for p in (r.get(key) or []) if isinstance(p,str)]
-    for q in r.get("faq") or []:
-        if isinstance(q,(list,tuple)): parts+=[str(p) for p in q]
-    return len(re.findall(r"[A-Za-z0-9']+"," ".join(parts)))
-def _has_enrichment(x,rich):
-    r=rich.get(x["slug"]) or {}
-    if any(r.get(k) for k in ENRICH_FIELDS): return True
-    # First-party MCP probe (Nov 18 2026, indexing content): a server that responded
-    # to our own handshake counts as enriched. The daily new-page cap still gates
-    # admission in apply_thin_page_rule; this only changes the enriched signal.
-    return build_extras.mcp_responded(x["slug"])
-def _is_thin_tool(x,rich):
-    """Short or boilerplate tool copy with no enrichment fields. Enriched pages are not thin."""
-    if _has_enrichment(x,rich): return False
-    return _unique_words(x,rich)<THIN_WORDS
-def _well_filled(x,rich):
-    """A full indexable page needs a real description, features, use cases and a logo."""
-    if len(re.findall(r"[A-Za-z0-9']+", x.get("description") or ""))<12: return False
-    if not any(str(u).strip() for u in (x.get("use_cases") or [])): return False
-    feats=(rich.get(x["slug"]) or {}).get("features") or []
-    if not any(isinstance(p,str) and p.strip() for p in feats): return False
-    logo=x.get("logo") or ""
-    return logo==f"assets/logos/{x['slug']}.png" and os.path.isfile(logo)
-def apply_thin_page_rule(tools):
-    """Tool pages under 80 unique words and with no enrichment fields get noindex,follow and leave sitemap.xml.
-    They still render and stay linked. The daily build admits at most NEW_TOOL_CAP new full tool URLs. A new
-    full page, including a catalog_only row promoted by dropping that flag, needs a real description, features,
-    use cases and a logo, and it takes one of those slots. Thin pages stay noindex. catalog_only listings are
-    always noindex and never take a slot, even when the blurb is long. Returns counts for the build log."""
-    import datetime as _d
-    from zoneinfo import ZoneInfo as _Zi
-    rich=_tool_rich()
-    today=_d.datetime.now(_Zi("America/Los_Angeles")).date().isoformat()
-    state_path="data/index_admit.json"
-    try: state=json.load(open(state_path))
-    except Exception: state={}
-    admitted=dict(state.get("admitted") or {})
-    slots=list((state.get("slots") or {}).get(today) or [])
-    by={x["slug"]:x for x in tools}
-    if not state.get("seeded"):
-        for x in tools:
-            if x.get("catalog_only"): continue
-            if (x.get("added") or "")<today and not _is_thin_tool(x,rich):
-                admitted.setdefault(x["slug"], x.get("added") or "1970-01-01")
-        state["seeded"]=True
-    import index_hold as _ih
-    try: _hold=json.load(open("data/index_hold.json"))
-    except Exception: _hold={}
-    # Dated batches stay noindex until that LA date, one batch of NEW_TOOL_CAP per day.
-    held=_ih.held_slugs(today, _hold, state, NEW_TOOL_CAP)
-    # Slots are today's new full pages. A promoted catalog_only row stays in the count
-    # after it is enriched, so a second build the same day does not open another batch.
-    slots=[s for s in slots if s in by and s not in held and not by[s].get("catalog_only") and _well_filled(by[s],rich) and not _is_thin_tool(by[s],rich)]
-    noindex=[]; queued=[]; indexed=[]
-    for x in sorted(tools, key=lambda z:((z.get("added") or ""), z["slug"])):
-        slug=x["slug"]
-        if x.get("catalog_only"):
-            noindex.append(slug); continue
-        enr=_has_enrichment(x,rich) and slug not in held; thin=_is_thin_tool(x,rich) or slug in held
-        grandfather=admitted.get(slug,"") not in ("", today) and admitted.get(slug,"")<today
-        filled=_well_filled(x, rich)
-        if enr or (not thin and (grandfather or slug in slots)):
-            # Pages admitted on an earlier day stay. A new full page, including one
-            # promoted out of catalog_only, has to be well-filled and takes a slot.
-            if not grandfather:
-                if not filled or (slug not in slots and len(slots)>=NEW_TOOL_CAP):
-                    noindex.append(slug)
-                    if filled and not thin: queued.append(slug)
-                    continue
-                if slug not in slots: slots.append(slug)
-            admitted.setdefault(slug, today if enr and slug not in admitted else admitted.get(slug, today))
-            indexed.append(slug); continue
-        if thin or not filled:
-            noindex.append(slug); continue
-        if len(slots)<NEW_TOOL_CAP:
-            slots.append(slug); admitted[slug]=today; indexed.append(slug)
-        else:
-            noindex.append(slug); queued.append(slug)
-    state["admitted"]=admitted
-    state.setdefault("slots",{})[today]=slots
-    state["queued"]=queued
-    json.dump(state, open(state_path,"w"), indent=1)
-    B="https://agentscouthq.com/"
-    drop={f"{B}tools/{s}.html" for s in noindex}
-    robots='<meta name="robots" content="noindex,follow">'
-    for slug in noindex:
-        path=f"tools/{slug}.html"
-        if not os.path.exists(path): continue
-        html_s=open(path,encoding="utf-8").read()
-        if 'name="robots" content="noindex' in html_s: continue
-        if re.search(r'<meta name="robots" content="[^"]*">', html_s):
-            html_s=re.sub(r'<meta name="robots" content="[^"]*">', robots, html_s, count=1)
-        else:
-            html_s=html_s.replace("<head>", "<head>\n"+robots, 1)
-        open(path,"w",encoding="utf-8").write(html_s)
-    for fn in os.listdir("tools"):
-        if fn.endswith(".html") and 'name="robots" content="noindex' in open(f"tools/{fn}",encoding="utf-8").read(2500):
-            drop.add(f"{B}tools/{fn}")
-    import build_noindex_list as _nl
-    _nl.apply()  # owner-approved gentle cut (Dec 2 2026): data/noindex_list.json pages stay live, noindex,follow, out of the sitemaps
-    sm=open("sitemap.xml",encoding="utf-8").read(); kept=[]; skip=False
-    for line in sm.splitlines(True):
-        if skip:
-            if "</url>" in line: skip=False
-            continue
-        m=re.search(r"<loc>([^<]+)</loc>", line)
-        if m and m.group(1) in drop:
-            if "</url>" not in line: skip=True
-            continue
-        kept.append(line)
-    open("sitemap.xml","w",encoding="utf-8").write("".join(kept))
-    urls=open("sitemap.xml",encoding="utf-8").read().count("<loc>")
-    import build_counts as _bc
-    _bc.refresh_pages()
+# Tool pages stay indexable. Kagi Search (tool id 5699) stays noindex,follow
+# and out of the sitemap. The Nov 4 thin-page rule, the daily new-page cap,
+# and data/index_hold.json / data/index_admit.json are not applied. The Dec 2
+# noindex list is not applied. Sponsor and other non-tool pages are untouched.
+def publish_indexable_tools(tools):
+    """Index every tool page except Kagi Search. See build_extras.publish_tool_pages."""
+    result = build_extras.publish_tool_pages(tools)
     if any(_blocked_tool(x) for x in tools):
         raise SystemExit("A takedown listing is still in the catalog")
-    print(f"thin-page rule: noindex {len(noindex)} tool pages ({len(queued)} queued by the {NEW_TOOL_CAP}/day cap); sitemap {urls} urls; indexed tools {len(indexed)}")
-    # Core sitemap (Nov 18 2026, indexing hygiene): after the prune, so every core
-    # URL is also in the final sitemap.xml and indexable.
-    build_extras.write_core_sitemap(tools)
-    return {"noindex":len(noindex),"queued":queued,"sitemap":urls,"indexed_tools":len(indexed)}
+    return result
 import atexit as _axq, build_extras as _bxq
 def _quality_finish():
     _bxq._apply_featured()
-    apply_thin_page_rule(t)
+    publish_indexable_tools(t)
     import build_aeo as _baeo_after
     _baeo_after.write_llms_full(t)
     import build_openapi as _bapi_after
     _bapi_after.build_commerce_files(json.load(open("api/tools.json", encoding="utf-8")))
     build_tasks.sitewide(t)
-    apply_thin_page_rule(t)
+    publish_indexable_tools(t)
     build_sponsor.page(t)
     build_tasks.submit_page(t)
     import build_quality
     build_quality.inject(t)
-    import build_noindex_list as _nl_end; _nl_end.apply(quiet=True)  # last: nothing after this may re-open a listed page
-    _nl_bad=_nl_end.check()
-    if _nl_bad: print("BUILD FAILED: noindex list pages still indexable or in a sitemap:", _nl_bad[:5]); _sys.exit(1)
     # Those two generators run after sitewide and write the pre-bump script tags.
     # Put the shared scripts and the current cache-bust back before the build exits.
     for f in ("sponsor.html", "submit.html"):
@@ -609,8 +498,8 @@ def _quality_finish():
     # miss later chrome links (MCP test report, AI visibility check).
     import build_seo_new as _bsn_nav
     _bsn_nav.unify_all_nav_and_footer()
-    # Sitemap is final here, after catalog_only pages have left it. Animation
-    # frames and the cache buster have to use that page total, not the pre-thin one.
+    # Sitemap is final here, with catalog tool pages included. Animation
+    # frames and the cache buster have to use that page total.
     import build_seo_new as _bsn_final
     _bsn_final.sync_animations(t)
     # Later passes rebuild compare/best rows and a few heads. Logos and charset
@@ -621,16 +510,15 @@ def _quality_finish():
     _bsn_final.charset_first()
     import build_og as _bog
     _bog.stamp_share_tags()  # submit/sponsor are rewritten from the template after the image pass
-    # answer_blocks runs before catalog-only URLs leave the sitemap, so the
+    # answer_blocks runs before the final sitemap, so the
     # "full review pages" count has to be rewritten from the final sitemap.
     _stamp_reviewed_count()
-    # Count check runs after catalog-only rows leave the sitemap. Checking earlier
-    # fails the build on those URLs before the thin-page rule can drop them.
+    # Count check runs after tool pages are in the sitemap.
     if _sp.run([_sys.executable,"scripts/check_counts.py"]).returncode:
         print("BUILD FAILED: count check (see scripts/check_counts.py)")
         _sys.exit(1)
 _axq.unregister(_bxq._apply_featured)
 _axq.register(_quality_finish)
-# The thin-page filter is also the last step of the main process. An atexit hook that
-# calls sys.exit (pagefind) must not be the only pass that drops catalog_only URLs.
-apply_thin_page_rule(t)
+# Index tool pages in the main process as well as the atexit hook. An atexit hook that
+# calls sys.exit (pagefind) must not be the only pass that lists them.
+publish_indexable_tools(t)

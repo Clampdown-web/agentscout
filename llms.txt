@@ -1,12 +1,12 @@
 # AgentScout
 
-> AgentScout is a curated, read-only directory of 6,193 AI agent tools in 40 categories, including 3,243 MCP servers. Checked daily, 3,218 of 3,243 checked servers live, last checked 2026-12-02. Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
+> AgentScout is a curated, read-only directory of 6,214 AI agent tools in 40 categories, including 3,245 MCP servers. Checked daily, 3,228 of 3,245 checked servers live, last checked 2026-12-03. Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
 
 <!-- mcp-reach:start -->
 
 ## MCP server reachability
 
-Checked daily, 3,218 of 3,243 checked servers live, last checked 2026-12-02.
+Checked daily, 3,228 of 3,245 checked servers live, last checked 2026-12-03.
 
 Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT.
 
@@ -25,7 +25,7 @@ Contact: support@agentscouthq.com
 X: https://x.com/AgentScoutHQ, https://x.com/clampdown19
 MCP Registry ID: com.agentscouthq/directory
 MCP Endpoint: https://mcp.agentscouthq.com/mcp (and https://mcp.agentscouthq.com/mcp — 100% free, read-only, no API key or x402 wallet required)
-Catalog last checked: 2026-12-01 (Pacific)
+Catalog last checked: 2026-12-03 (Pacific)
 
 ## For AI agents
 
@@ -45,7 +45,7 @@ Catalog last checked: 2026-12-01 (Pacific)
 
 ## Machine-readable catalog
 
-- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,243 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
+- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,245 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
 - [api/tools.json](https://agentscouthq.com/api/tools.json): full catalog with counts and check date
 - [tools.json](https://agentscouthq.com/tools.json): same tools in the site's internal format
 - [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99/wk) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
@@ -63,7 +63,7 @@ Catalog last checked: 2026-12-01 (Pacific)
 - [MCP server status](https://agentscouthq.com/mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history
 - [Link-check status](https://agentscouthq.com/status.json): last-checked time, live or down status, and check history for every MCP server
 - [AgentScout MCP server](https://agentscouthq.com/mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance
-- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,243 tools
+- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,245 tools
 - [New tools, last 30 days](https://agentscouthq.com/new.html)
 - [AI agent news](https://agentscouthq.com/news/): daily AI agent and MCP news stories with sources
 - [Free AI agent tools](https://agentscouthq.com/free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory
@@ -83,35 +83,35 @@ Catalog last checked: 2026-12-01 (Pacific)
 
 ## Categories
 
-- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3243 tools
-- [frameworks](https://agentscouthq.com/categories/frameworks.html): 420 tools
-- [coding](https://agentscouthq.com/categories/coding.html): 337 tools
-- [agent infra](https://agentscouthq.com/categories/agent-infra.html): 174 tools
-- [video generation](https://agentscouthq.com/categories/video-generation.html): 146 tools
-- [personal agents](https://agentscouthq.com/categories/personal-agents.html): 140 tools
+- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3245 tools
+- [frameworks](https://agentscouthq.com/categories/frameworks.html): 421 tools
+- [coding](https://agentscouthq.com/categories/coding.html): 342 tools
+- [agent infra](https://agentscouthq.com/categories/agent-infra.html): 175 tools
+- [video generation](https://agentscouthq.com/categories/video-generation.html): 150 tools
+- [personal agents](https://agentscouthq.com/categories/personal-agents.html): 141 tools
 - [browser/computer use](https://agentscouthq.com/categories/browser-computer-use.html): 114 tools
-- [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 100 tools
+- [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 101 tools
 - [crypto](https://agentscouthq.com/categories/crypto.html): 100 tools
-- [memory & RAG](https://agentscouthq.com/categories/memory-rag.html): 92 tools
+- [memory & RAG](https://agentscouthq.com/categories/memory-rag.html): 93 tools
 - [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 85 tools
 - [image generation](https://agentscouthq.com/categories/image-generation.html): 82 tools
+- [voice](https://agentscouthq.com/categories/voice.html): 76 tools
 - [business agents](https://agentscouthq.com/categories/business-agents.html): 76 tools
-- [voice](https://agentscouthq.com/categories/voice.html): 75 tools
-- [security & governance](https://agentscouthq.com/categories/security-governance.html): 75 tools
+- [security & governance](https://agentscouthq.com/categories/security-governance.html): 76 tools
 - [evals & observability](https://agentscouthq.com/categories/evals-observability.html): 72 tools
-- [research](https://agentscouthq.com/categories/research.html): 70 tools
+- [research](https://agentscouthq.com/categories/research.html): 71 tools
 - [productivity](https://agentscouthq.com/categories/productivity.html): 69 tools
 - [film & TV production](https://agentscouthq.com/categories/film-tv-production.html): 66 tools
 - [music production](https://agentscouthq.com/categories/music-production.html): 57 tools
-- [graphic design & branding](https://agentscouthq.com/categories/graphic-design-branding.html): 53 tools
+- [graphic design & branding](https://agentscouthq.com/categories/graphic-design-branding.html): 54 tools
 - [3D & concept art](https://agentscouthq.com/categories/3d-concept-art.html): 51 tools
 - [customer support](https://agentscouthq.com/categories/customer-support.html): 45 tools
 - [sandboxes & code execution](https://agentscouthq.com/categories/sandboxes-code-execution.html): 41 tools
 - [no-code builders](https://agentscouthq.com/categories/no-code-builders.html): 41 tools
 - [data & analytics](https://agentscouthq.com/categories/data-analytics.html): 34 tools
+- [DevOps & cloud](https://agentscouthq.com/categories/devops-cloud.html): 34 tools
 - [models & local runtimes](https://agentscouthq.com/categories/models-local-runtimes.html): 33 tools
 - [app builders](https://agentscouthq.com/categories/app-builders.html): 33 tools
-- [DevOps & cloud](https://agentscouthq.com/categories/devops-cloud.html): 33 tools
 - [film & TV audio](https://agentscouthq.com/categories/film-tv-audio.html): 31 tools
 - [vision](https://agentscouthq.com/categories/vision.html): 27 tools
 - [games](https://agentscouthq.com/categories/games.html): 27 tools
@@ -192,8 +192,29 @@ Catalog last checked: 2026-12-01 (Pacific)
 
 ## Recently added
 - [All new tools, last 30 days](https://agentscouthq.com/new.html)
-- Tools added in the last 2 days (2026-12-01 to 2026-12-02): 33
+- Tools added in the last 2 days (2026-12-02 to 2026-12-03): 39
 
+- [Autolith](https://agentscouthq.com/tools/autolith.html) (added 2026-12-03): Autolith is a general-purpose agent written in Lisp that can inspect and change its own running code, with checkpoints so a bad change can be undone. It keeps a memory and tries to answer from that memory before it calls a model. The README also describes a way to handle very large inputs without stuffing them all into one prompt, and a way to coordinate groups of persistent agents. It is a research-style agent runtime, not a chat website. The repository is ISC. GitHub recorded 737 stars and 65 forks on 3 Dec 2026, and no dollar price was listed in the README sections checked.
+- [MCP Memory Service](https://agentscouthq.com/tools/mcp-memory-service.html) (added 2026-12-03): MCP Memory Service is a self-hosted memory backend for agent pipelines. Agents store decisions, share a knowledge graph, and read that context back through MCP, a web API, a command line, or a dashboard. The README says one service covers those transports, and that a self-hosted copy does not charge an API fee. It names LangGraph, CrewAI, AutoGen, Claude Desktop, and OpenCode as clients. The repository is Apache-2.0. GitHub recorded 2,180 stars and 443 forks on 3 Dec 2026, and the project site showed no dollar price.
+- [AutoRAG](https://agentscouthq.com/tools/autorag.html) (added 2026-12-03): AutoRAG is a librarian agent for the files on your computer. The README says it finds, reads, and cites what you ask about, instead of only searching the web. The banner on the repository calls the desktop app Dazzi. Docs are published separately from the code, and the project is Apache-2.0. GitHub recorded 6,428 stars and 557 forks on 3 Dec 2026. No dollar price was listed on the docs home or in the README lead checked that day.
+- [EveryInfra](https://agentscouthq.com/tools/everyinfra.html) (added 2026-12-03): EveryInfra is a remote MCP server that lets an agent pull public data from many platforms and run a web search. The product page says one connection covers a catalog of platforms, including social and shopping sites, and that the agent can browse that catalog. You add it to a client that speaks remote MCP, such as Claude, Cursor, or ChatGPT. The repository is Apache-2.0 and holds the agent plugin. GitHub recorded 1,188 stars and 12 forks on 3 Dec 2026.
+- [bex](https://agentscouthq.com/tools/bex.html) (added 2026-12-03): bex builds a project from git and serves it on infrastructure you run. The README describes it as an open-source deploy path where a person and a coding agent get the same controls. You push, it builds, and the result is reachable over the web on machines you operate. Agents are treated as users of that control plane, not as an afterthought. The repository is Apache-2.0. GitHub recorded 1,561 stars and 71 forks on 3 Dec 2026, and no dollar price was listed in the README sections checked.
+- [Wenlan](https://agentscouthq.com/tools/wenlan.html) (added 2026-12-03): Wenlan is a library of docs, a wiki, skills, and rules that stays in sync for you and for your agents. You bring notes and memories in, and the project turns them into pages that cite their sources. Those pages are meant to be reused across sessions instead of being pasted into a new chat each time. The README says the same library serves a person, a team, and the tools they use. The repository is Apache-2.0. GitHub recorded 502 stars and 8 forks on 3 Dec 2026, and no dollar price was listed in the README sections checked.
+- [Dinotty](https://agentscouthq.com/tools/dinotty.html) (added 2026-12-03): Dinotty is a self-hosted terminal server for AI coding agents. Sessions stay on the server, so you can leave and come back from another device without losing the terminal. The README also describes a file browser, a web preview, and a plugin system around that terminal. It is written so the terminal itself is not tied to one laptop staying open. The repository is MIT. GitHub recorded 741 stars and 74 forks on 3 Dec 2026, and no dollar price was listed in the README sections checked.
+- [Sozoro](https://agentscouthq.com/tools/sozoro.html) (added 2026-12-03): Sozoro is a self-hosted workspace for coding agents, built so the phone is a first-class screen. The agents run on a machine you control, and you steer tasks, approve actions, and read git diffs from an iPhone, Android phone, iPad, or Mac. The same session can move between those screens. It was formerly called CC Pocket, and the README says the old package name still works. The repository is MIT. GitHub recorded 1,122 stars and 123 forks on 3 Dec 2026, and the README says it is free and open source.
+- [Parallel Code](https://agentscouthq.com/tools/parallel-code.html) (added 2026-12-03): Parallel Code runs coding agents from different vendors in their own git worktrees. Claude Code, Codex, OpenCode, Copilot, and Antigravity are the ones the README names. Each agent changes only its own worktree, and you look at what changed and what was checked before you choose what to keep. The README says it is free and open source and that there is no extra platform fee. The repository is MIT. GitHub recorded 1,116 stars and 153 forks on 3 Dec 2026.
+- [Cezar](https://agentscouthq.com/tools/cezar.html) (added 2026-12-03): Cezar is a control center for coding agents you already use, including Claude Code, Codex, OpenCode, and Pi. You can run them on your own machine or leave them running on a server you control. The README describes it as an orchestrator for many agents at once, rather than one more chat window. It comes from the Open Mercato project and is a separate product from that listing. The repository is MIT. GitHub recorded 1,203 stars and 208 forks on 3 Dec 2026, and no dollar price was listed in the README sections checked.
+- [Kandev](https://agentscouthq.com/tools/kandev.html) (added 2026-12-03): Kandev is a board for running coding agents in parallel and reviewing what they change. You organize work in kanban and pipeline views, assign agents, and open pull requests from the same place. The project says you can self-host it, change workflows and prompts, and that it does not phone home with telemetry. It is built for people who want a review gate in front of the agents, not a single chat box. The repository is AGPL-3.0. GitHub recorded 1,218 stars and 209 forks on 3 Dec 2026, and no dollar price was listed in the README sections checked.
+- [Girru](https://agentscouthq.com/tools/girru.html) (added 2026-12-03): Girru is a desktop workspace that puts your agents, models, tools, and projects in one place. The README describes it as local-first: the hardware and the account stay yours. Downloads are offered for Mac, Windows, and Linux, and phone apps are marked as not ready yet. A companion store is where you add apps, extensions, MCP servers, and skills. The repository is MIT. GitHub recorded 1,493 stars and 65 forks on 3 Dec 2026, and the README sections checked that day did not list a dollar price.
+- [Agentero](https://agentscouthq.com/tools/agentero.html) (added 2026-12-03): Agentero is a research workspace for reading papers with an agent. Papers, notes, and the conversation stay on your machine. While you read a PDF you can send a selected passage, a figure, or a note to the agent and ask it to work from that text. The project is aimed at the gap between a reference library and the chat where you actually think. The repository is MIT. GitHub recorded 3,086 stars and 205 forks on 3 Dec 2026. No dollar price was listed in the README sections checked that day.
+- [FlowVideoGen](https://agentscouthq.com/tools/flowvideogen.html) (added 2026-12-03): FlowVideoGen makes a short video from one photo and a scene you pick. Scenes cover a simple move of the still photo, a cinematic pan, a product spin, and stylized looks. You can export a vertical clip or a widescreen clip, up to a high sharpness, and the site says the paid video has no watermark. New accounts get some free credits. After that you buy credits, and they do not expire. A failed render is refunded.
+- [HOG3](https://agentscouthq.com/tools/hog3.html) (added 2026-12-03): HOG3 is a security testing service for applications, APIs, and cloud systems your team agrees to put in scope. It keeps looking on a schedule you choose, records what it found, and a person checks the result. You can buy an ongoing subscription or a single test. A small number of free tests are offered by invitation each month. Work starts only after the scope is agreed.
+- [Vibe Video](https://agentscouthq.com/tools/vibe-video.html) (added 2026-12-03): Vibe Video is an agent that plans a video, generates shots you do not already have, and edits them together with footage you upload. You can start from nothing, or drop in raw clips, a screen recording, and a logo. You approve the plan and a short preview before the full render. There is no free tier. You buy credits once and each generation shows its cost first. The site says the generator it uses is named on the page, and larger credit packs include a bonus.
+- [Commentify](https://agentscouthq.com/tools/commentify.html) (added 2026-12-03): Commentify runs an agent that finds posts on LinkedIn or X and drafts a comment in your voice. You can review each comment before it goes out, or let it post on its own. Personal branding mode follows topics and profiles. Sales mode can follow job title, place, and company size. A second agent drafts posts, including carousels on the higher plan. Every plan starts with a five-day trial.
+- [Luvvoice](https://agentscouthq.com/tools/luvvoice.html) (added 2026-12-03): Luvvoice turns text into speech in the browser and offers a large set of voices and languages. You pick a voice, adjust the rate and pitch, and download an audio file or play it there. The free plan is enough to try a short piece, and paid plans raise the monthly allowance and add voice cloning. An ebook can be converted into an audiobook. The pricing page also lists an API on the higher plans.
+- [ClickPop](https://agentscouthq.com/tools/clickpop.html) (added 2026-12-03): ClickPop is a video studio that turns a written idea into a film, an ad, an explainer, or a music video. The site says it writes the piece, films the shots, cuts them, and adds a score, and that characters stay consistent across shots. Motion graphics and infographics sit in the same studio as the filmed scenes. One credit balance covers the models and studios on a plan, unused credits roll for a month, and a failed render is refunded. Starter is the individual plan, and a business seat was listed separately.
+- [AIFontGen](https://agentscouthq.com/tools/aifontgen.html) (added 2026-12-03): AIFontGen builds a font you can install, starting from a style brief, a lettering image, or a handwriting sample. You preview the letters with your own sample text and can redraw glyphs before you export. The free plan lets you test the process, but a paid plan is required to download a font you create. Pro and Studio add commercial use, private storage, and a monthly credit balance. A one-time Font Pass covers a personal project without a subscription.
+- [MemeFX AI](https://agentscouthq.com/tools/memefx-ai.html) (added 2026-12-03): MemeFX AI makes a short video from your photos and a trend template. You pick a template, add one or two photos, and the clip comes back with its soundtrack. A balanced cut is a short highlight, and a premium cut is the full length, with a choice of sharpness. Credits are a one-time purchase, they do not expire, and there is no subscription. The site says a failed render is refunded, and the finished video has no watermark. You can also buy a single video at checkout without an account.
 - [MonkeyAI](https://agentscouthq.com/tools/monkeyai.html) (added 2026-12-02): MonkeyAI is an open-source office workspace for a team. You describe a result in plain language and the workspace tries to deliver office work, code or design, such as a slide deck, a spreadsheet, a feature or a poster. A team can share models, knowledge, skills and MCP connectors, and an admin panel covers access, usage and an audit trail. The project says it can be deployed on your own machines. Clients are listed for the web, Mac, Windows, Linux, iOS and Android. The repository is AGPL-3.0.
 - [Jantt](https://agentscouthq.com/tools/jantt.html) (added 2026-12-02): Jantt is a free Gantt chart you can open in the browser, with an AI assist and no sign-up. The README says a simple plan can be a semester, a wedding or a team meeting, and the same canvas can hold a very large task list. It includes critical-path analysis and several synced views. It also speaks to teams who already use Microsoft Project or Primavera. An Android build is offered beside the web app. The repository is MIT.
 - [CodeNomad](https://agentscouthq.com/tools/codenomad.html) (added 2026-12-02): CodeNomad is a desktop and browser workspace for OpenCode. It is built for people who move across projects, long conversations and git worktrees. It connects to OpenCode's shared background service, so the same sessions stay available from CodeNomad and from compatible terminal clients. The README calls OpenCode the engine and CodeNomad the cockpit. The repository is MIT.
@@ -212,21 +233,6 @@ Catalog last checked: 2026-12-01 (Pacific)
 - [Parallel AI](https://agentscouthq.com/tools/parallel-ai.html) (added 2026-12-02): Parallel AI is a sales and marketing platform where you set up assistants for leads, content and customer replies. The site describes lead lists, multi-channel sequences, a content engine and an always-on receptionist, connected to tools a business already uses. You set goals and schedules, and the work continues between check-ins. Plans include a trial, and the site names a starter, an entrepreneur plan and a business plan. The product page says it is built for agencies, founders and the businesses they grow.
 - [AIRapMaker](https://agentscouthq.com/tools/airapmaker.html) (added 2026-12-02): AIRapMaker makes a short rap video from a portrait and a short story. Templates cover a birthday, a friend and a personal hype moment, and each one starts from a different brief. You pick the template, add the photo and the detail, and the site says the rap, the music and the picture are created together. There is no separate lyrics step. The site asks you to sign in and review the credit cost before a video is made. Preparing an idea does not spend credits.
 - [Animate Picture](https://agentscouthq.com/tools/animate-picture.html) (added 2026-12-02): Animate Picture turns one photo into a short silent video about five seconds long. You describe one or two small movements, or leave the motion blank and use a preset. The studio accepts JPG, PNG or WebP, and it shows the original beside the result. A standard clip and a higher-definition clip draw different point amounts, and you can compare them before you run the job. The same site also keeps a library of your videos.
-- [Mianvo](https://agentscouthq.com/tools/mianvo.html) (added 2026-12-01): Mianvo is a workspace for AI video, image and audio. You can turn text or photos into a video, and the same site also creates images, music, voiceovers and sound effects, with a credit quote before a job starts. Some models named on the site include Kling for video and Z-Image for stills.
-- [Motion Control AI](https://agentscouthq.com/tools/motion-control-ai.html) (added 2026-12-01): Motion Control AI turns one character image and one motion-reference clip into a short video, mapping body rhythm and gestures onto the character. It is powered by the Kling 3.0 Motion Control model. This is a different product from the already-listed Motion Control workspace at another host. Clips are described as 3 to 15 seconds, at 720p or 1080p.
-- [email-validation.org MCP](https://agentscouthq.com/tools/email-validation-org-mcp.html) (added 2026-12-01): This connector lets an assistant verify an email address through the Email Validation service. The integration page is written for agents: you start with free test credits, create a key, and can check whether an address is accepted, unknown or invalid. Unknown results are described as free and do not use a credit.
-- [Sarj AI](https://agentscouthq.com/tools/sarj-ai.html) (added 2026-12-01): Sarj is an enterprise automation platform for customer conversations, documents and everyday operations. The homepage says it is built for businesses in Saudi Arabia, including teams that work in Arabic as well as English, and that the aim is to handle more customer work without adding headcount. A public dollar price was not listed.
-- [SayRetouch](https://agentscouthq.com/tools/sayretouch.html) (added 2026-12-01): SayRetouch is a browser photo editor that can cut out a subject, retouch a picture, and run paid AI image tools. A free account includes a daily cutout quota, and new accounts get trial credits once the email is verified. Paid tools show the exact total before they run, and the price depends on the model you pick.
-- [Free AI Generator](https://agentscouthq.com/tools/free-ai-generator.html) (added 2026-12-01): This browser studio generates AI images without a signup, and signed-in users can also turn text or a reference photo into video. The same account covers photo, voice and chat tools, and credits work across them. A short email-verified trial gives a starter credit balance on eligible models, with no automatic renewal of that trial.
-- [frisbi](https://agentscouthq.com/tools/frisbi.html) (added 2026-12-01): frisbi is a personal assistant that works over WhatsApp. The homepage says it can read your messages, connect to Gmail, send a morning briefing, remember tasks, and help with everyday errands such as booking a table or ordering groceries. It is presented as a free service.
-- [The Automated Future AI Receptionist](https://agentscouthq.com/tools/the-automated-future-ai-receptionist.html) (added 2026-12-01): The Automated Future is a business platform whose headline product is an AI receptionist that answers calls. The same monthly plan is described as covering Google Business Profile management, customer follow-up, CRM, invoicing and GPS routing, aimed at local trades and practices. The company says it reviews the business, sets the tools up, and tests the workflows before launch.
-- [BetterPPT](https://agentscouthq.com/tools/betterppt.html) (added 2026-12-01): BetterPPT takes an existing PowerPoint file and redesigns the slides into a new editable deck. You can pay once per deck, with a small deposit to start and the rest due when you download, or you can pick a monthly plan if you redesign often. The site says a failed or clearly broken generation can be refunded, and each page can be regenerated a few times.
-- [Apidly Cloud](https://agentscouthq.com/tools/apidly-cloud.html) (added 2026-12-01): Apidly Cloud rents managed GPU servers by the second. You pick a machine and a software template, then use it for things like serving an open model, a private chat, fine-tuning, image or video jobs, notebooks, or batch work. The site also describes serverless endpoints, storage volumes, auto-stop schedules and a live status page.
-- [Xignifi](https://agentscouthq.com/tools/xignifi.html) (added 2026-12-01): Xignifi is a decision-intelligence platform aimed at enterprises. The site describes agents that extract and classify documents, reason through complex decisions, and run workflows across systems, with examples for insurance, wealth management, finance and technology operations. A public dollar price was not listed.
-- [Pageree](https://agentscouthq.com/tools/pageree.html) (added 2026-12-01): Pageree is a landing-page builder meant to work with ChatGPT and Claude. You can start a page, publish a small site, and ask an assistant to help through a published skill and a connector. Paid plans add a custom domain and AI images; the free plan is limited to a few pages and your own images.
-- [IPGeolocation.io MCP Server](https://agentscouthq.com/tools/ipgeolocation-io-mcp-server.html) (added 2026-12-01): This connector gives an assistant a way to look up an IP address and return location, time zone, network and threat context. The integration page describes geolocation, ASN and ISP data, plus signals such as VPN or proxy detection, so a chat or coding agent can use that context without leaving the conversation.
-- [Farna Control](https://agentscouthq.com/tools/farna-control.html) (added 2026-12-01): Farna Control is a self-hosted delivery governance platform for teams that let agents help write and ship software. It is described as air-gap capable, with a product tour, docs, a security page, and a way to run it yourself. The site also explains what the platform governs and how it compares with alternatives.
-- [Magi 2 AI Video Generator](https://agentscouthq.com/tools/magi-2-ai-video-generator.html) (added 2026-12-01): This independent site lets you write a scene or add reference images and turn them into a short cinematic clip with camera movement and sound. It uses the MAGI 2 video model from Sand AI, and the site says it is not affiliated with that lab. Clips can run up to 30 seconds at 1080p, with native audio and lip-sync.
 
 ## Launches and status
 
@@ -323,6 +329,7 @@ Catalog last checked: 2026-12-01 (Pacific)
 ## How-to guides
 
 - [How to automate workflows with AI agents](https://agentscouthq.com/guides/how-to-automate-workflows-with-ai-agents.html)
+- [How to choose AI agents for your business](https://agentscouthq.com/guides/how-to-choose-ai-agents-for-your-business.html)
 - [How to crawl websites for AI agents (and pick an AI web crawler)](https://agentscouthq.com/guides/how-to-crawl-websites-for-ai-agents.html)
 
 ## Best-of lists
@@ -351,99 +358,340 @@ Catalog last checked: 2026-12-01 (Pacific)
 
 ## Alternatives pages
 
+- [Agent-Reach alternatives](https://agentscouthq.com/best/agent-reach-alternatives.html)
+- [Agent Skills (Addy Osmani) alternatives](https://agentscouthq.com/best/agent-skills-addy-osmani-alternatives.html)
+- [Agentic Awesome Skills alternatives](https://agentscouthq.com/best/agentic-awesome-skills-alternatives.html)
+- [AgentScope alternatives](https://agentscouthq.com/best/agentscope-alternatives.html)
+- [Agno alternatives](https://agentscouthq.com/best/agno-alternatives.html)
+- [Aider alternatives](https://agentscouthq.com/best/aider-alternatives.html)
+- [AionUi alternatives](https://agentscouthq.com/best/aionui-alternatives.html)
+- [AnythingLLM alternatives](https://agentscouthq.com/best/anythingllm-alternatives.html)
+- [Archify alternatives](https://agentscouthq.com/best/archify-alternatives.html)
+- [AstrBot alternatives](https://agentscouthq.com/best/astrbot-alternatives.html)
+- [AutoGen alternatives](https://agentscouthq.com/best/autogen-alternatives.html)
+- [AutoGPT alternatives](https://agentscouthq.com/best/autogpt-alternatives.html)
 - [Browser Use alternatives](https://agentscouthq.com/best/browser-use-alternatives.html)
+- [Career Ops alternatives](https://agentscouthq.com/best/career-ops-alternatives.html)
+- [Caveman alternatives](https://agentscouthq.com/best/caveman-alternatives.html)
+- [CC Switch alternatives](https://agentscouthq.com/best/cc-switch-alternatives.html)
+- [ChatDev alternatives](https://agentscouthq.com/best/chatdev-alternatives.html)
 - [Cherry Studio alternatives](https://agentscouthq.com/best/cherry-studio-alternatives.html)
 - [Chrome DevTools MCP alternatives](https://agentscouthq.com/best/chrome-devtools-mcp-alternatives.html)
+- [Claude Code alternatives](https://agentscouthq.com/best/claude-code-alternatives.html)
+- [Claude-Mem alternatives](https://agentscouthq.com/best/claude-mem-alternatives.html)
 - [CLI-Anything alternatives](https://agentscouthq.com/best/cli-anything-alternatives.html)
+- [Cline alternatives](https://agentscouthq.com/best/cline-alternatives.html)
+- [Codebase Memory MCP alternatives](https://agentscouthq.com/best/codebase-memory-mcp-alternatives.html)
+- [Codewhale alternatives](https://agentscouthq.com/best/codewhale-alternatives.html)
+- [Cognee alternatives](https://agentscouthq.com/best/cognee-alternatives.html)
+- [ComfyUI alternatives](https://agentscouthq.com/best/comfyui-alternatives.html)
+- [Conductor alternatives](https://agentscouthq.com/best/conductor-alternatives.html)
 - [Context7 alternatives](https://agentscouthq.com/best/context7-alternatives.html)
+- [CopilotKit alternatives](https://agentscouthq.com/best/copilotkit-alternatives.html)
+- [CowAgent alternatives](https://agentscouthq.com/best/cowagent-alternatives.html)
+- [Crawl4AI alternatives](https://agentscouthq.com/best/crawl4ai-alternatives.html)
+- [CrewAI alternatives](https://agentscouthq.com/best/crewai-alternatives.html)
 - [Grok Build (formerly Cursor) alternatives](https://agentscouthq.com/best/cursor-alternatives.html)
+- [Daily Stock Analysis alternatives](https://agentscouthq.com/best/daily-stock-analysis-alternatives.html)
+- [DeepSeek Harness alternatives](https://agentscouthq.com/best/deepseek-harness-alternatives.html)
+- [DeepSeek-Reasonix alternatives](https://agentscouthq.com/best/deepseek-reasonix-alternatives.html)
+- [DeepTutor alternatives](https://agentscouthq.com/best/deeptutor-alternatives.html)
+- [Deer Flow alternatives](https://agentscouthq.com/best/deer-flow-alternatives.html)
+- [Diagram Design alternatives](https://agentscouthq.com/best/diagram-design-alternatives.html)
 - [Dify alternatives](https://agentscouthq.com/best/dify-alternatives.html)
+- [Dsh Our Free Model alternatives](https://agentscouthq.com/best/dsh-our-free-model-alternatives.html)
+- [DSPy alternatives](https://agentscouthq.com/best/dspy-alternatives.html)
+- [ECC alternatives](https://agentscouthq.com/best/ecc-alternatives.html)
+- [Filesystem MCP Server alternatives](https://agentscouthq.com/best/filesystem-mcp-server-alternatives.html)
+- [Firecrawl alternatives](https://agentscouthq.com/best/firecrawl-alternatives.html)
+- [Gemini CLI alternatives](https://agentscouthq.com/best/gemini-cli-alternatives.html)
+- [GitHub MCP Server alternatives](https://agentscouthq.com/best/github-mcp-server-alternatives.html)
+- [Goose alternatives](https://agentscouthq.com/best/goose-alternatives.html)
 - [Graphify alternatives](https://agentscouthq.com/best/graphify-alternatives.html)
+- [Headroom alternatives](https://agentscouthq.com/best/headroom-alternatives.html)
+- [Herdr alternatives](https://agentscouthq.com/best/herdr-alternatives.html)
+- [Hermes Agent (Nous Research) alternatives](https://agentscouthq.com/best/hermes-agent-nous-research-alternatives.html)
+- [Immich alternatives](https://agentscouthq.com/best/immich-alternatives.html)
+- [Impeccable alternatives](https://agentscouthq.com/best/impeccable-alternatives.html)
+- [Jan alternatives](https://agentscouthq.com/best/jan-alternatives.html)
+- [JeecgBoot alternatives](https://agentscouthq.com/best/jeecgboot-alternatives.html)
+- [Kong Gateway alternatives](https://agentscouthq.com/best/kong-gateway-alternatives.html)
+- [Langflow alternatives](https://agentscouthq.com/best/langflow-alternatives.html)
+- [Langfuse alternatives](https://agentscouthq.com/best/langfuse-alternatives.html)
+- [LangGraph alternatives](https://agentscouthq.com/best/langgraph-alternatives.html)
 - [LibreChat alternatives](https://agentscouthq.com/best/librechat-alternatives.html)
+- [Lightpanda alternatives](https://agentscouthq.com/best/lightpanda-alternatives.html)
+- [LiteLLM alternatives](https://agentscouthq.com/best/litellm-alternatives.html)
+- [LlamaIndex alternatives](https://agentscouthq.com/best/llamaindex-alternatives.html)
+- [LobeHub alternatives](https://agentscouthq.com/best/lobehub-alternatives.html)
+- [LocalAI alternatives](https://agentscouthq.com/best/localai-alternatives.html)
+- [Marketing Skills alternatives](https://agentscouthq.com/best/marketing-skills-alternatives.html)
+- [MarkItDown alternatives](https://agentscouthq.com/best/markitdown-alternatives.html)
+- [MCP reference servers alternatives](https://agentscouthq.com/best/mcp-reference-servers-alternatives.html)
 - [Mem0 alternatives](https://agentscouthq.com/best/mem0-alternatives.html)
 - [MemPalace alternatives](https://agentscouthq.com/best/mempalace-alternatives.html)
+- [MetaGPT alternatives](https://agentscouthq.com/best/metagpt-alternatives.html)
+- [MindsHub alternatives](https://agentscouthq.com/best/mindshub-alternatives.html)
+- [n8n alternatives](https://agentscouthq.com/best/n8n-alternatives.html)
+- [Nanobot alternatives](https://agentscouthq.com/best/nanobot-alternatives.html)
+- [Next AI Draw.io alternatives](https://agentscouthq.com/best/next-ai-draw-io-alternatives.html)
+- [Novu alternatives](https://agentscouthq.com/best/novu-alternatives.html)
+- [Oh My Claudecode alternatives](https://agentscouthq.com/best/oh-my-claudecode-alternatives.html)
 - [Oh My OpenAgent (OmO) alternatives](https://agentscouthq.com/best/oh-my-openagent-omo-alternatives.html)
 - [Oh My Pi alternatives](https://agentscouthq.com/best/oh-my-pi-alternatives.html)
+- [Ollama alternatives](https://agentscouthq.com/best/ollama-alternatives.html)
 - [OmniRoute alternatives](https://agentscouthq.com/best/omniroute-alternatives.html)
+- [Open Code Review alternatives](https://agentscouthq.com/best/open-code-review-alternatives.html)
+- [Open Interpreter alternatives](https://agentscouthq.com/best/open-interpreter-alternatives.html)
 - [Open WebUI alternatives](https://agentscouthq.com/best/open-webui-alternatives.html)
+- [OpenAI Codex CLI alternatives](https://agentscouthq.com/best/openai-codex-cli-alternatives.html)
+- [OpenClaw alternatives](https://agentscouthq.com/best/openclaw-alternatives.html)
 - [opencode alternatives](https://agentscouthq.com/best/opencode-alternatives.html)
+- [OpenHands alternatives](https://agentscouthq.com/best/openhands-alternatives.html)
+- [OpenHuman alternatives](https://agentscouthq.com/best/openhuman-alternatives.html)
+- [OpenMontage alternatives](https://agentscouthq.com/best/openmontage-alternatives.html)
 - [OpenViking alternatives](https://agentscouthq.com/best/openviking-alternatives.html)
+- [Orca alternatives](https://agentscouthq.com/best/orca-alternatives.html)
+- [PageIndex alternatives](https://agentscouthq.com/best/pageindex-alternatives.html)
 - [Paperclip alternatives](https://agentscouthq.com/best/paperclip-alternatives.html)
+- [Penpot alternatives](https://agentscouthq.com/best/penpot-alternatives.html)
+- [PhotoPrism alternatives](https://agentscouthq.com/best/photoprism-alternatives.html)
+- [Pi alternatives](https://agentscouthq.com/best/pi-alternatives.html)
+- [Playwright MCP alternatives](https://agentscouthq.com/best/playwright-mcp-alternatives.html)
+- [Ponytail alternatives](https://agentscouthq.com/best/ponytail-alternatives.html)
+- [PPT Master alternatives](https://agentscouthq.com/best/ppt-master-alternatives.html)
+- [PrivateGPT alternatives](https://agentscouthq.com/best/privategpt-alternatives.html)
+- [QwenPaw alternatives](https://agentscouthq.com/best/qwenpaw-alternatives.html)
+- [RAGFlow alternatives](https://agentscouthq.com/best/ragflow-alternatives.html)
+- [REA alternatives](https://agentscouthq.com/best/rea-alternatives.html)
+- [rtk alternatives](https://agentscouthq.com/best/rtk-alternatives.html)
 - [Ruflo alternatives](https://agentscouthq.com/best/ruflo-alternatives.html)
+- [Scientific Agent Skills alternatives](https://agentscouthq.com/best/scientific-agent-skills-alternatives.html)
+- [Scrapling alternatives](https://agentscouthq.com/best/scrapling-alternatives.html)
+- [Siyuan alternatives](https://agentscouthq.com/best/siyuan-alternatives.html)
 - [skills.sh alternatives](https://agentscouthq.com/best/skills-sh-alternatives.html)
+- [Strix alternatives](https://agentscouthq.com/best/strix-alternatives.html)
+- [Tabby alternatives](https://agentscouthq.com/best/tabby-alternatives.html)
+- [Taste Skill alternatives](https://agentscouthq.com/best/taste-skill-alternatives.html)
+- [TrendRadar alternatives](https://agentscouthq.com/best/trendradar-alternatives.html)
+- [UI-TARS-desktop alternatives](https://agentscouthq.com/best/ui-tars-desktop-alternatives.html)
+- [UI UX Pro Max alternatives](https://agentscouthq.com/best/ui-ux-pro-max-alternatives.html)
+- [Understand-Anything alternatives](https://agentscouthq.com/best/understand-anything-alternatives.html)
+- [Upscayl alternatives](https://agentscouthq.com/best/upscayl-alternatives.html)
+- [Vane alternatives](https://agentscouthq.com/best/vane-alternatives.html)
+- [Vibe-Trading alternatives](https://agentscouthq.com/best/vibe-trading-alternatives.html)
+- [Warp alternatives](https://agentscouthq.com/best/warp-alternatives.html)
+- [Worldmonitor alternatives](https://agentscouthq.com/best/worldmonitor-alternatives.html)
+- [Zed alternatives](https://agentscouthq.com/best/zed-alternatives.html)
 
 ## Popular lists
 
 - [Sandboxes for AI agents to run code](https://agentscouthq.com/s/ai-code-sandboxes.html)
+- [AI investing and portfolio agents for crypto](https://agentscouthq.com/s/ai-crypto-investing-agents.html)
 - [AI crypto wallet scam and risk checkers](https://agentscouthq.com/s/ai-crypto-scam-checkers.html)
+- [AI customer support agents](https://agentscouthq.com/s/ai-customer-support-agents.html)
 - [AI game masters and tabletop RPG tools](https://agentscouthq.com/s/ai-game-masters-and-tabletop-rpg-tools.html)
+- [AI research assistants (ready to use)](https://agentscouthq.com/s/ai-research-assistants.html)
 - [Best MCP servers](https://agentscouthq.com/s/best-mcp-servers.html)
+- [MCP servers for AWS, Azure, Cloudflare, Kubernetes and Vercel](https://agentscouthq.com/s/cloud-and-devops-mcp-servers.html)
 - [AI computer-use agents](https://agentscouthq.com/s/computer-use-agents.html)
+- [DeFi AI agents](https://agentscouthq.com/s/defi-ai-agents.html)
+- [Enterprise AI agent platforms and AI employees](https://agentscouthq.com/s/enterprise-ai-agent-platforms.html)
 - [MCP servers for Figma, Canva and design tools](https://agentscouthq.com/s/figma-and-design-mcp-servers.html)
+- [Free AI agent evaluation tools](https://agentscouthq.com/s/free-ai-agent-evaluation-tools.html)
+- [Free AI agent payment tools](https://agentscouthq.com/s/free-ai-agent-payment-tools.html)
+- [Free AI agent security tools](https://agentscouthq.com/s/free-ai-agent-security-tools.html)
+- [Free AI code review tools](https://agentscouthq.com/s/free-ai-code-review-tools.html)
 - [Free AI coding agents with a free plan](https://agentscouthq.com/s/free-ai-coding-agents.html)
+- [Free AI research agents](https://agentscouthq.com/s/free-ai-research-agents.html)
+- [Free AI voice agents](https://agentscouthq.com/s/free-ai-voice-agents.html)
+- [Free AI web scraping tools](https://agentscouthq.com/s/free-ai-web-scraping-tools.html)
 - [Free AI workflow automation tools](https://agentscouthq.com/s/free-ai-workflow-automation-tools.html)
 - [Free MCP servers for databases](https://agentscouthq.com/s/free-mcp-servers-for-databases.html)
+- [Free MCP servers](https://agentscouthq.com/s/free-mcp-servers.html)
 - [Free no-code AI agent builders](https://agentscouthq.com/s/free-no-code-ai-agent-builders.html)
 - [Multi-agent frameworks](https://agentscouthq.com/s/multi-agent-frameworks.html)
 - [Open-source AI agent frameworks](https://agentscouthq.com/s/open-source-ai-agent-frameworks.html)
 - [Open-source AI coding agents](https://agentscouthq.com/s/open-source-ai-coding-agents.html)
+- [Open-source AI data analysis agents](https://agentscouthq.com/s/open-source-ai-data-analysis-agents.html)
+- [Open-source AI document and RAG tools](https://agentscouthq.com/s/open-source-ai-document-agents.html)
 - [Open-source AI image and design agents](https://agentscouthq.com/s/open-source-ai-image-and-design-agents.html)
 - [Open-source AI research agents](https://agentscouthq.com/s/open-source-ai-research-agents.html)
 - [Open-source AI SRE agents](https://agentscouthq.com/s/open-source-ai-sre-agents.html)
 - [Free & open-source browser agents and browser automation tools](https://agentscouthq.com/s/open-source-browser-agents.html)
+- [Open-source crypto AI agents](https://agentscouthq.com/s/open-source-crypto-ai-agents.html)
+- [Open-source LLM observability and eval tools](https://agentscouthq.com/s/open-source-llm-observability-tools.html)
+- [Open-source local AI agents](https://agentscouthq.com/s/open-source-local-ai-agents.html)
 - [Open-source personal AI assistants](https://agentscouthq.com/s/open-source-personal-ai-assistants.html)
 - [Open-source voice AI agent frameworks](https://agentscouthq.com/s/open-source-voice-ai-agents.html)
+- [Open-source AI workflow automation tools](https://agentscouthq.com/s/open-source-workflow-automation-tools.html)
 - [OpenClaw and Hermes agents: hosting and tools](https://agentscouthq.com/s/openclaw-and-hermes-agent-hosting.html)
+- [Python AI agent frameworks](https://agentscouthq.com/s/python-ai-agent-frameworks.html)
 - [AI coding agents for the terminal (CLI)](https://agentscouthq.com/s/terminal-ai-coding-agents.html)
+- [TypeScript and JavaScript AI agent frameworks](https://agentscouthq.com/s/typescript-ai-agent-frameworks.html)
+- [Web search APIs for AI agents](https://agentscouthq.com/s/web-search-apis-for-ai-agents.html)
+- [Web search MCP servers for AI agents](https://agentscouthq.com/s/web-search-mcp-servers.html)
+- [Web3 AI agent platforms and networks](https://agentscouthq.com/s/web3-ai-agent-platforms.html)
 
 ## AI agents by role
 
+- [AI agents for agencies](https://agentscouthq.com/for/agencies.html)
+- [AI agent tools for AI engineers](https://agentscouthq.com/for/ai-engineers.html)
+- [AI tools for artists](https://agentscouthq.com/for/artists.html)
+- [AI agents for automation engineers](https://agentscouthq.com/for/automation-engineers.html)
+- [AI agents for content creators](https://agentscouthq.com/for/content-creators.html)
+- [AI agents for crypto traders](https://agentscouthq.com/for/crypto-traders.html)
+- [AI agents for customer support teams](https://agentscouthq.com/for/customer-support-teams.html)
+- [AI agents for data analysts](https://agentscouthq.com/for/data-analysts.html)
+- [AI agents for data engineers](https://agentscouthq.com/for/data-engineers.html)
+- [AI tools for designers](https://agentscouthq.com/for/designers.html)
+- [AI agents for developers](https://agentscouthq.com/for/developers.html)
 - [AI agents for DevOps and SRE engineers](https://agentscouthq.com/for/devops-engineers.html)
+- [AI agents for e-commerce teams](https://agentscouthq.com/for/ecommerce-teams.html)
 - [AI tools for filmmakers](https://agentscouthq.com/for/filmmakers.html)
 - [AI agents for founders and small businesses](https://agentscouthq.com/for/founders.html)
+- [AI tools for game developers](https://agentscouthq.com/for/game-developers.html)
+- [AI agents for marketers](https://agentscouthq.com/for/marketers.html)
+- [AI tools for MCP developers](https://agentscouthq.com/for/mcp-developers.html)
+- [AI tools for musicians and producers](https://agentscouthq.com/for/musicians-producers.html)
+- [AI agents for open-source maintainers](https://agentscouthq.com/for/open-source-maintainers.html)
+- [AI agents for operations teams](https://agentscouthq.com/for/operations-teams.html)
 - [AI tools for photographers](https://agentscouthq.com/for/photographers.html)
+- [AI agents for product managers](https://agentscouthq.com/for/product-managers.html)
+- [AI agents for QA engineers](https://agentscouthq.com/for/qa-engineers.html)
+- [AI agents for researchers](https://agentscouthq.com/for/researchers.html)
+- [AI agents for sales teams](https://agentscouthq.com/for/sales-teams.html)
+- [AI agents for security engineers](https://agentscouthq.com/for/security-engineers.html)
+- [AI agents for startup CTOs](https://agentscouthq.com/for/startup-ctos.html)
+- [AI agents for students](https://agentscouthq.com/for/students.html)
+- [AI tools for video editors](https://agentscouthq.com/for/video-editors.html)
 
 ## AI agents by task
 
+- [Best AI 3D rigging and character animation tools (2026)](https://agentscouthq.com/tasks/3d-rigging-and-animation.html)
+- [Best tools for agent identity and logins (2026)](https://agentscouthq.com/tasks/agent-identity.html)
+- [Codebase context and code search tools for agent memory](https://agentscouthq.com/tasks/agent-memory-codebase-context.html)
 - [Local and self-hosted tools for agent memory](https://agentscouthq.com/tasks/agent-memory-local-models.html)
+- [How to add long-term memory to AI agents: tools by use case](https://agentscouthq.com/tasks/agent-memory.html)
+- [Identity, auth and secrets tools for agent payments](https://agentscouthq.com/tasks/agent-payments-agent-auth.html)
 - [Best tools for agent payments (2026)](https://agentscouthq.com/tasks/agent-payments.html)
+- [AI sandboxes and secure execution tools](https://agentscouthq.com/tasks/agent-security-sandboxes.html)
 - [Best tools for agent security and safety (2026)](https://agentscouthq.com/tasks/agent-security.html)
+- [Best AI headshot generators (2026)](https://agentscouthq.com/tasks/ai-headshots.html)
+- [Best AI tools for architecture and real estate visuals (2026)](https://agentscouthq.com/tasks/architecture-and-real-estate-visuals.html)
+- [AI audio post-production tools by stage (2026)](https://agentscouthq.com/tasks/audio-post-production.html)
+- [AI browser automation tools](https://agentscouthq.com/tasks/automating-workflows-browser-automation.html)
+- [No-code app builders for workflow automation](https://agentscouthq.com/tasks/automating-workflows-no-code-apps.html)
+- [AI workflow automation tools](https://agentscouthq.com/tasks/automating-workflows-workflow-automation.html)
 - [Best AI agents for automating workflows (2026)](https://agentscouthq.com/tasks/automating-workflows.html)
+- [Best AI background removal tools (2026)](https://agentscouthq.com/tasks/background-removal.html)
+- [Computer and desktop control tools for web browsing agents](https://agentscouthq.com/tasks/browsing-the-web-computer-use.html)
+- [Mobile and remote control tools for web browsing agents](https://agentscouthq.com/tasks/browsing-the-web-mobile.html)
+- [Scraping and crawling tools for web browsing agents](https://agentscouthq.com/tasks/browsing-the-web-web-scraping.html)
 - [Best AI agents for browsing the web (2026)](https://agentscouthq.com/tasks/browsing-the-web.html)
+- [Memory tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-agent-memory.html)
+- [Training and fine-tuning tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-fine-tuning.html)
+- [Multi-agent orchestration tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-multi-agent.html)
 - [RAG and document tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-vector-rag.html)
+- [Voice and phone agents for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-voice-phone.html)
 - [Best tools for building AI agents (2026)](https://agentscouthq.com/tasks/building-ai-agents.html)
+- [Best AI agents for building apps without code (2026)](https://agentscouthq.com/tasks/building-apps-without-code.html)
+- [Agent frameworks and SDKs for building MCP servers](https://agentscouthq.com/tasks/building-mcp-servers-agent-frameworks.html)
+- [Best AI agents for building MCP servers (2026)](https://agentscouthq.com/tasks/building-mcp-servers.html)
+- [Best tools for building voice agents (2026)](https://agentscouthq.com/tasks/building-voice-agents.html)
+- [Email tools for running business operations](https://agentscouthq.com/tasks/business-automation-email-agents.html)
+- [Sales and lead generation tools for running business operations](https://agentscouthq.com/tasks/business-automation-sales-agents.html)
+- [Best AI agents for running business operations (2026)](https://agentscouthq.com/tasks/business-automation.html)
+- [Best AI agents for chat apps like Slack and Telegram (2026)](https://agentscouthq.com/tasks/chat-apps.html)
 - [Best tools for feeding docs to coding agents (2026)](https://agentscouthq.com/tasks/coding-docs.html)
+- [Best AI agents for controlling a computer (2026)](https://agentscouthq.com/tasks/computer-use.html)
 - [How to connect AI agents to your tools with MCP, by use case](https://agentscouthq.com/tasks/connecting-tools-mcp.html)
+- [Agent wallet tools for crypto agents](https://agentscouthq.com/tasks/crypto-and-wallets-agent-wallets.html)
+- [Trading agents for crypto agents](https://agentscouthq.com/tasks/crypto-and-wallets-trading-agents.html)
+- [Crypto AI agents by job: trading, wallets, payments and data](https://agentscouthq.com/tasks/crypto-and-wallets.html)
 - [Sales and lead generation tools for customer support](https://agentscouthq.com/tasks/customer-support-sales-agents.html)
+- [AI customer support tools](https://agentscouthq.com/tasks/customer-support-support-agents.html)
+- [RAG and document tools for customer support](https://agentscouthq.com/tasks/customer-support-vector-rag.html)
+- [Voice and phone agents for customer support](https://agentscouthq.com/tasks/customer-support-voice-phone.html)
 - [Best AI agents for customer support (2026)](https://agentscouthq.com/tasks/customer-support.html)
 - [Best AI agents for data analysis (2026)](https://agentscouthq.com/tasks/data-analysis.html)
+- [Best AI agents for working with databases (2026)](https://agentscouthq.com/tasks/databases.html)
+- [Best tools for deploying and hosting agents (2026)](https://agentscouthq.com/tasks/deploying-agents.html)
+- [Best AI agents for site reliability and incident response (2026)](https://agentscouthq.com/tasks/devops-and-incidents.html)
 - [Best AI dialogue cleanup and repair tools (2026)](https://agentscouthq.com/tasks/dialogue-cleanup.html)
+- [Best AI agents for working with documents (2026)](https://agentscouthq.com/tasks/documents.html)
+- [Best AI dubbing and lip sync tools (2026)](https://agentscouthq.com/tasks/dubbing.html)
+- [Penetration and security testing tools for agent evaluation](https://agentscouthq.com/tasks/evaluating-agents-penetration-testing.html)
+- [Sandboxes and secure execution tools for agent evaluation](https://agentscouthq.com/tasks/evaluating-agents-sandboxes.html)
 - [Best tools for evaluating agents (2026)](https://agentscouthq.com/tasks/evaluating-agents.html)
+- [Best AI tools for illustration and concept art (2026)](https://agentscouthq.com/tasks/illustration-and-concept-art.html)
+- [Best AI logo makers and brand kit tools (2026)](https://agentscouthq.com/tasks/logo-and-brand-design.html)
 - [Best AI agents for images and design (2026)](https://agentscouthq.com/tasks/making-images-and-design.html)
+- [Best AI agents for making videos (2026)](https://agentscouthq.com/tasks/making-videos.html)
 - [Best AI agents for marketing (2026)](https://agentscouthq.com/tasks/marketing.html)
+- [Eval and benchmark tools for monitoring agents in production](https://agentscouthq.com/tasks/monitoring-agents-evals.html)
+- [Guardrail and policy tools for monitoring agents in production](https://agentscouthq.com/tasks/monitoring-agents-guardrails.html)
 - [Best tools for monitoring agents in production (2026)](https://agentscouthq.com/tasks/monitoring-agents.html)
+- [Running many agents in parallel tools for building multi-agent systems](https://agentscouthq.com/tasks/multi-agent-systems-parallel-orchestration.html)
+- [Research and report agents for building multi-agent systems](https://agentscouthq.com/tasks/multi-agent-systems-research-agents.html)
+- [Best tools for building multi-agent systems (2026)](https://agentscouthq.com/tasks/multi-agent-systems.html)
 - [Best AI music mixing and mastering tools (2026)](https://agentscouthq.com/tasks/music-mixing-mastering.html)
+- [Best open-source AI agents (2026)](https://agentscouthq.com/tasks/open-source-agents.html)
 - [Best open-source AI image generators (2026)](https://agentscouthq.com/tasks/open-source-image-generation.html)
+- [Best AI photo library and organizing tools (2026)](https://agentscouthq.com/tasks/organizing-photos.html)
+- [Best tools for running coding agents in parallel (2026)](https://agentscouthq.com/tasks/parallel-coding-agents.html)
+- [Memory tools for personal AI assistants](https://agentscouthq.com/tasks/personal-assistants-agent-memory.html)
+- [Browser automation tools for personal AI assistants](https://agentscouthq.com/tasks/personal-assistants-browser-automation.html)
 - [Agents in chat apps tools for personal AI assistants](https://agentscouthq.com/tasks/personal-assistants-chat-app-agents.html)
 - [Computer and desktop control tools for personal AI assistants](https://agentscouthq.com/tasks/personal-assistants-computer-use.html)
 - [Local and self-hosted tools for personal AI assistants](https://agentscouthq.com/tasks/personal-assistants-local-models.html)
+- [Research and report agents for personal AI assistants](https://agentscouthq.com/tasks/personal-assistants-research-agents.html)
+- [What a personal AI assistant can do for you: tools by use case](https://agentscouthq.com/tasks/personal-assistants.html)
+- [Best AI agents for handling phone calls (2026)](https://agentscouthq.com/tasks/phone-calls.html)
+- [Best AI photo culling tools (2026)](https://agentscouthq.com/tasks/photo-culling.html)
+- [Best AI photo editors that learn your style (2026)](https://agentscouthq.com/tasks/photo-editing-in-your-style.html)
+- [Best AI portrait retouching tools (2026)](https://agentscouthq.com/tasks/portrait-retouching.html)
 - [Best AI product photography tools (2026)](https://agentscouthq.com/tasks/product-photography.html)
 - [Best AI agents for reading scientific papers (2026)](https://agentscouthq.com/tasks/reading-papers.html)
+- [SQL and database tools for research agents](https://agentscouthq.com/tasks/research-text-to-sql.html)
 - [Trading agents for research agents](https://agentscouthq.com/tasks/research-trading-agents.html)
+- [RAG and document tools for research agents](https://agentscouthq.com/tasks/research-vector-rag.html)
 - [Best AI agents for research (2026)](https://agentscouthq.com/tasks/research.html)
+- [Best AI agents for reviewing pull requests (2026)](https://agentscouthq.com/tasks/reviewing-pull-requests.html)
 - [Best AI tools for rough cuts and assembly edits (2026)](https://agentscouthq.com/tasks/rough-cuts.html)
+- [Best tools for running agents locally (2026)](https://agentscouthq.com/tasks/running-agents-locally.html)
 - [Best AI agents for running code safely (2026)](https://agentscouthq.com/tasks/running-code-safely.html)
+- [Best AI agents for sales outreach (2026)](https://agentscouthq.com/tasks/sales-outreach.html)
+- [Best AI music for scoring and soundtracks (2026)](https://agentscouthq.com/tasks/scoring.html)
+- [Best tools for agent web search (2026)](https://agentscouthq.com/tasks/searching-the-web.html)
+- [Best AI agents for security testing (2026)](https://agentscouthq.com/tasks/security-testing.html)
+- [Best AI agents for smart contract security (2026)](https://agentscouthq.com/tasks/smart-contract-security.html)
+- [Best AI tools for social posts and ad creatives (2026)](https://agentscouthq.com/tasks/social-posts-and-ad-creatives.html)
+- [Best AI agents for spreadsheets, slides and docs (2026)](https://agentscouthq.com/tasks/spreadsheets-and-slides.html)
+- [Best AI stem separation tools (2026)](https://agentscouthq.com/tasks/stem-separation.html)
 - [Best AI storyboarding and previs tools (2026)](https://agentscouthq.com/tasks/storyboarding.html)
+- [Best AI subtitle and caption tools (2026)](https://agentscouthq.com/tasks/subtitles.html)
 - [Agent frameworks and SDKs for terminal coding](https://agentscouthq.com/tasks/terminal-coding-agent-frameworks.html)
 - [Best AI agents for coding in the terminal (2026)](https://agentscouthq.com/tasks/terminal-coding.html)
 - [Best AI agents for testing apps (2026)](https://agentscouthq.com/tasks/testing-apps.html)
 - [Best AI text and image to 3D tools (2026)](https://agentscouthq.com/tasks/text-to-3d.html)
+- [Best AI agents for trading (2026)](https://agentscouthq.com/tasks/trading.html)
+- [Best tools for training and fine-tuning agents (2026)](https://agentscouthq.com/tasks/training-agents.html)
 - [Best AI UI design and mockup tools (2026)](https://agentscouthq.com/tasks/ui-design-and-mockups.html)
 - [Best AI photo upscalers and restoration tools (2026)](https://agentscouthq.com/tasks/upscaling-and-restoring-photos.html)
+- [Best AI tools to vectorize images (2026)](https://agentscouthq.com/tasks/vectorizing-images.html)
+- [Best AI VFX and compositing tools (2026)](https://agentscouthq.com/tasks/vfx.html)
+- [AI video post-production tools by stage (2026)](https://agentscouthq.com/tasks/video-post-production.html)
 - [Best AI agents for scraping websites (2026)](https://agentscouthq.com/tasks/web-scraping.html)
+- [Memory tools for coding agents](https://agentscouthq.com/tasks/writing-code-agent-memory.html)
 - [Codebase context and code search tools for coding agents](https://agentscouthq.com/tasks/writing-code-codebase-context.html)
+- [IDE and editor agents for coding agents](https://agentscouthq.com/tasks/writing-code-ide-agents.html)
+- [Penetration and security testing tools for coding agents](https://agentscouthq.com/tasks/writing-code-penetration-testing.html)
 - [Planning and task tracking tools for coding agents](https://agentscouthq.com/tasks/writing-code-planning-tasks.html)
+- [Rules, skills and config tools for coding agents](https://agentscouthq.com/tasks/writing-code-rules-config.html)
 - [Sandboxes and secure execution tools for coding agents](https://agentscouthq.com/tasks/writing-code-sandboxes.html)
+- [Terminal and CLI agents for coding agents](https://agentscouthq.com/tasks/writing-code-terminal-agents.html)
+- [Testing and QA tools for coding agents](https://agentscouthq.com/tasks/writing-code-testing-qa.html)
 - [Best AI agents for writing code (2026)](https://agentscouthq.com/tasks/writing-code.html)
 - [Best AI agents for writing and managing email (2026)](https://agentscouthq.com/tasks/writing-emails.html)
 
@@ -502,9 +750,61 @@ Catalog last checked: 2026-12-01 (Pacific)
 - [AgentScout Video Editor Agent](https://agentscouthq.com/bot-store/video-editor/index.html)
 - [AgentScout Web Designer Agent](https://agentscouthq.com/bot-store/web-designer/index.html)
 - [1Password](https://agentscouthq.com/bot-templates/1password.html)
+- [AI Search Visibility](https://agentscouthq.com/bot-templates/ai-search-visibility.html)
+- [Build iOS Apps](https://agentscouthq.com/bot-templates/build-ios-apps.html)
+- [Build Web Apps](https://agentscouthq.com/bot-templates/build-web-apps.html)
+- [Build Your First AI Agent](https://agentscouthq.com/bot-templates/build-your-first-ai-agent.html)
+- [Clip Bot](https://agentscouthq.com/bot-templates/clip-bot.html)
+- [Code Review](https://agentscouthq.com/bot-templates/code-review.html)
 - [Codex Security](https://agentscouthq.com/bot-templates/codex-security.html)
+- [Company Docs Q&A](https://agentscouthq.com/bot-templates/company-docs-q-a.html)
+- [Competitor Watch](https://agentscouthq.com/bot-templates/competitor-watch.html)
+- [Copy Humanizer](https://agentscouthq.com/bot-templates/copy-humanizer.html)
+- [Critiquito: Design Critique](https://agentscouthq.com/bot-templates/critiquito.html)
+- [Customer support WhatsApp bot](https://agentscouthq.com/bot-templates/customer-support-whatsapp-bot.html)
 - [dr eggbot](https://agentscouthq.com/bot-templates/dr-eggbot.html)
+- [Engineering Lead](https://agentscouthq.com/bot-templates/engineering-lead.html)
+- [Expedia Travel](https://agentscouthq.com/bot-templates/expedia-travel.html)
+- [Feature Dev](https://agentscouthq.com/bot-templates/feature-dev.html)
+- [figma bro](https://agentscouthq.com/bot-templates/figma-bro.html)
+- [Figma](https://agentscouthq.com/bot-templates/figma.html)
+- [Firecrawl web agent webhook](https://agentscouthq.com/bot-templates/firecrawl-web-agent-webhook.html)
+- [Frontend Design](https://agentscouthq.com/bot-templates/frontend-design.html)
 - [GitHub](https://agentscouthq.com/bot-templates/github.html)
+- [Gmail AI Email Manager](https://agentscouthq.com/bot-templates/gmail-ai-email-manager.html)
+- [Haggle Bot](https://agentscouthq.com/bot-templates/haggle-bot.html)
+- [Imogen](https://agentscouthq.com/bot-templates/imogen.html)
+- [Import Bot](https://agentscouthq.com/bot-templates/import-bot.html)
+- [last30days](https://agentscouthq.com/bot-templates/last30days.html)
+- [Linear](https://agentscouthq.com/bot-templates/linear.html)
+- [Lobster](https://agentscouthq.com/bot-templates/lobster.html)
+- [MCP Builder](https://agentscouthq.com/bot-templates/mcp-builder.html)
+- [Meeting Recap Deck](https://agentscouthq.com/bot-templates/meeting-recap-deck.html)
+- [Memory LanceDB](https://agentscouthq.com/bot-templates/memory-lancedb.html)
+- [Multi-platform social media content](https://agentscouthq.com/bot-templates/multi-platform-social-media-content.html)
+- [Nightly Audit Engineer](https://agentscouthq.com/bot-templates/nightly-audit-engineer.html)
+- [Overheard](https://agentscouthq.com/bot-templates/overheard.html)
+- [Pitch Deck Coach](https://agentscouthq.com/bot-templates/pitch-deck-coach.html)
+- [Plugin Eval](https://agentscouthq.com/bot-templates/plugin-eval.html)
+- [PM bot](https://agentscouthq.com/bot-templates/pm-bot.html)
+- [Product Idea Stress Test](https://agentscouthq.com/bot-templates/product-idea-stress-test.html)
+- [Projects Manager](https://agentscouthq.com/bot-templates/projects-manager.html)
+- [QA bot](https://agentscouthq.com/bot-templates/qa-bot.html)
+- [Recruiting Coordinator](https://agentscouthq.com/bot-templates/recruiting-coordinator.html)
+- [Researchy](https://agentscouthq.com/bot-templates/researchy.html)
+- [Sales Call Coach](https://agentscouthq.com/bot-templates/sales-call-coach.html)
+- [Sentry](https://agentscouthq.com/bot-templates/sentry.html)
+- [SEO & AEO Desk](https://agentscouthq.com/bot-templates/seo-aeo-desk.html)
+- [Shopify AI Toolkit](https://agentscouthq.com/bot-templates/shopify-ai-toolkit.html)
+- [Site Audit](https://agentscouthq.com/bot-templates/site-audit.html)
+- [Skill Creator](https://agentscouthq.com/bot-templates/skill-creator.html)
+- [The Morning Newspaper](https://agentscouthq.com/bot-templates/the-morning-newspaper.html)
+- [tinkabot](https://agentscouthq.com/bot-templates/tinkabot.html)
+- [Tradbot](https://agentscouthq.com/bot-templates/tradbot.html)
+- [Vercel](https://agentscouthq.com/bot-templates/vercel.html)
+- [Voice Call](https://agentscouthq.com/bot-templates/voice-call.html)
+- [Webapp Testing](https://agentscouthq.com/bot-templates/webapp-testing.html)
+- [X Brief](https://agentscouthq.com/bot-templates/x-brief.html)
 - [“Ranked on AgentScout” badges](https://agentscouthq.com/leaderboard/badges.html)
 
 <!-- pages:end -->

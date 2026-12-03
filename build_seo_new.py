@@ -118,7 +118,7 @@ def answer_blocks(t):
              + f'<h2 style="font-size:20px;margin:0 0 10px">The AI agent directory, at a glance</h2>'
              f'<p style="margin:0 0 10px">AgentScout tracks <b data-live-tools>{n:,}</b> AI agent tools across <b data-live-cats>{nc}</b> categories, including <a href="categories/mcp-servers.html"><span data-live-mcp>{nmcp:,}</span> MCP servers</a>, coding agents, browser agents, voice agents and no-code builders. Of those, <b data-live-reviewed>{nrev:,}</b> have full review pages. We check every link daily, describe each tool from its official site or README, show pricing as the maker states it, and never sell rankings (featured slots are clearly labeled and sit above the list; rankings are never paid). <span class="muted">Last checked {d}.</span></p>'
              f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;max-width:100%"><a class="btn primary" href="videos/" style="white-space:normal;height:auto;min-height:42px;padding:8px 12px;text-align:center">🎬 Quick-Start Guides (8) →</a><a class="btn" href="bot-templates/#bt-featured" style="white-space:normal;height:auto;min-height:42px;padding:8px 12px;text-align:center">📚 {__import__("build_bot_templates").live_bot_template_count()} Free Bot Templates →</a></div><p style="margin:0 0 16px">Free tools: <a href="free-tools/mcp-config-builder.html">MCP config generator for Claude Desktop, Cursor &amp; VS Code</a> · <a href="free-tools/agent-run-cost-estimator.html">AI agent cost calculator</a> · <a href="s/best-mcp-servers.html">Best MCP servers</a></p>'
-             f'<h3 style="font-size:16px;margin:0 0 8px">FAQ</h3>{_faq_html(faq)}</div></section>{_faq_ld(faq)}{home_vid_ld}<!--/sn:home-->')
+             f'<h3 style="font-size:16px;margin:0 0 8px">More questions</h3>{_faq_html(faq)}</div></section>{_faq_ld(faq)}{home_vid_ld}<!--/sn:home-->')
         anchor="<!--/dir:top-->" if "<!--/dir:top-->" in s else "</header>"
         s=s.replace(anchor,anchor+blk,1); open(f,"w").write(s)  # about copy stays below the directory
     f="bot-templates/index.html"
@@ -295,8 +295,8 @@ def dedupe_menu_labels(html):
         new,
     )
     new = re.sub(
-        r'(class="msee" href="(?:\.\./|/)*best/">)See all(</a>)',
-        r"\1See all guides\2",
+        r'(class="msee" href="(?:\.\./|/)*best/">)(?:See all guides|See all)(</a>)',
+        r"\1All best-of lists\2",
         new,
     )
     if new == nav:
@@ -325,7 +325,8 @@ def ensure_video_guides_menu(html):
     The Guides dropdown keeps a link to the same page, renamed from
     Quick-start guides so both controls use one label: Video guides.
     Idempotent. The row is a relative videos/ link so unify_all_nav_and_footer
-    can prefix it. Footer markup is left alone.
+    can prefix it. Footer markup is left alone. The dropdown link is renamed
+    wherever it sits in the panel, so written guides can stay above it.
     """
     html = html.replace(_VIDEO_GUIDES_MENU_ROW, "")
     needle = '<span>Prompts</span></a>'
@@ -335,7 +336,7 @@ def ensure_video_guides_menu(html):
     at += len(needle)
     html = html[:at] + _VIDEO_GUIDES_MENU_ROW + html[at:]
     html, n = re.subn(
-        r'(<div class="navpanel"><a href="videos/">)'
+        r'(<a href="videos/">)'
         r'(?:Quick-start guides|Quick-Start Guides \(8\)|🎬 Guides|Videos|Video guides)'
         r'(</a>)',
         r'\1Video guides\2',
@@ -344,6 +345,47 @@ def ensure_video_guides_menu(html):
     )
     if n != 1:
         raise SystemExit("Guides menu is missing the videos link to rename")
+    return html
+
+
+# How-to hub, then the three written guides, in the Guides dropdown.
+# Plain <a> items, same shape as Video guides and the other panel links.
+_WRITTEN_GUIDE_ITEMS = (
+    ("guides/", "How-to guides"),
+    ("guides/how-to-automate-workflows-with-ai-agents.html", "How to automate workflows with AI agents"),
+    ("guides/how-to-crawl-websites-for-ai-agents.html", "How to crawl websites for AI agents"),
+    ("guides/how-to-choose-ai-agents-for-your-business.html", "How to choose AI agents for your business"),
+)
+
+
+def _written_guide_links():
+    return "".join(f'<a href="{href}">{label}</a>' for href, label in _WRITTEN_GUIDE_ITEMS)
+
+
+def ensure_written_guides_menu(html):
+    """Put the how-to hub first in the Guides dropdown, then each written guide.
+
+    The panel is an open stack of links, the same shape as Categories, so the
+    three guide pages sit under the hub. The best/ closer is renamed from
+    See all guides to All best-of lists. Links stay relative (guides/) so
+    unify_all_nav_and_footer can prefix them on nested pages. The footer
+    Guides link, which points at videos/, is left alone. Idempotent.
+    """
+    links = _written_guide_links()
+    html = html.replace(links, "")
+    needle = '<a href="videos/">Video guides</a>'
+    at = html.find(needle)
+    if at < 0:
+        raise SystemExit("Guides menu is missing the Video guides item; written guides cannot be placed")
+    html = html[:at] + links + html[at:]
+    html, n = re.subn(
+        r'(class="msee" href="best/">)(?:See all guides|See all|All best-of lists)(</a>)',
+        r"\1All best-of lists\2",
+        html,
+        count=1,
+    )
+    if n != 1:
+        raise SystemExit("Guides menu is missing the best-of lists link to rename")
     return html
 
 
@@ -366,7 +408,7 @@ def canonical_index_html(idx_s=None):
     # Bot Store is a neon pill inside the footer cluster. Only a footer that has no Bot Store link at all gets the plain fallback.
     if foot and 'bot-store/' not in foot.group(0):
         idx_s = idx_s.replace('<a href="bot-templates/">AI bot templates</a> · ', '<a href="bot-templates/">AI bot templates</a> · <a href="bot-store/">Bot Store</a> · ')
-    return dedupe_menu_labels(ensure_video_guides_menu(ensure_prompts_menu_row(idx_s)))
+    return dedupe_menu_labels(ensure_written_guides_menu(ensure_video_guides_menu(ensure_prompts_menu_row(idx_s))))
 
 
 def footer_for(root_foot, rel, depth_prefix):

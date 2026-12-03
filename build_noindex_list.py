@@ -10,8 +10,8 @@ rebuild re-applies it. Idempotent.
   python3 build_noindex_list.py --revert   undo it: restore the pages and sitemap entries (using the lastmod
                                            saved in the list), then empty the list
 
-build_site.py calls apply() as the last step of apply_thin_page_rule and of _quality_finish, after every
-pass that rewrites page heads or sitemap.xml.
+The build does not call apply(). data/noindex_list.json stays empty, so a rebuild cannot
+put those pages back to noindex. --revert undoes a list that is still filled.
 """
 import json, os, re, sys
 

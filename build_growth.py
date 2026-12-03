@@ -366,7 +366,12 @@ def launch_page(tools, start, end, wid, current):
         ]}
         page = X.shell("../", title, desc, canon, body, ld)
         extra = ""
-        if not indexable:
+        # A week with a real list is index, follow and canonical to itself.
+        # A closed week under 10 tools stays noindex. build_seo_follow must not
+        # point the real pages back at the launches hub.
+        if indexable:
+            extra += '<meta name="robots" content="index, follow">'
+        else:
             extra += '<meta name="robots" content="noindex,follow">'
         if current and n == 2:
             extra += f'<link rel="prev" href="{B}launches/">'

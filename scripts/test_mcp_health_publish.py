@@ -3,6 +3,8 @@
 
 from __future__ import annotations
 
+import contextlib
+import io
 import json
 import shutil
 import sys
@@ -328,25 +330,387 @@ class CheckWaitTests(unittest.TestCase):
         )
         self.assertEqual(failed, [])
 
-    def test_only_approval_gated_runs_means_still_waiting(self):
-        now = {"t": 0}
+    def test_only_approval_gated_runs_are_missing(self):
+        # No dispatched run ever appears. Say so. Do not sit until the timeout.
+        sleeps = {"n": 0}
 
-        def sleep(seconds):
-            now["t"] += seconds
+        def sleep(_seconds):
+            sleeps["n"] += 1
 
         def rows_for(_workflow):
             return [{
+                "databaseId": 99,
+                "event": "pull_request",
                 "headSha": "abc",
                 "status": "completed",
                 "conclusion": "action_required",
                 "createdAt": "2026-11-27T00:06:30Z",
             }]
 
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            failed = publish.wait_for_checks(
+                "owner/repo", "branch", "abc",
+                run=self._run(rows_for), sleep=sleep, clock=lambda: 0,
+                timeout=35 * 60, poll=15,
+            )
+        self.assertEqual(
+            sorted(failed),
+            sorted(f"{name} missing" for name in publish.CI_WORKFLOWS),
+        )
+        self.assertEqual(sleeps["n"], publish.MISSING_POLLS - 1)
+        self.assertIn("required checks did not succeed:", buf.getvalue())
+        self.assertIn("guardrails.yml missing", buf.getvalue())
+
+    def test_action_required_status_does_not_hide_a_dispatched_success(self):
+        # 2 Dec 2026: the later pull_request run was the newest row. Its
+        # status was the approval gate and its conclusion was not the string
+        # the old filter required, so the older successful dispatch was ignored.
+        def rows_for(_workflow):
+            return [
+                {
+                    "databaseId": 99,
+                    "event": "pull_request",
+                    "headSha": "abc",
+                    "status": "action_required",
+                    "conclusion": None,
+                    "createdAt": "2026-12-02T17:03:24Z",
+                },
+                {
+                    "databaseId": 42,
+                    "event": "workflow_dispatch",
+                    "headSha": "abc",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "createdAt": "2026-12-02T16:53:40Z",
+                },
+            ]
+
         failed = publish.wait_for_checks(
             "owner/repo", "branch", "abc",
-            run=self._run(rows_for), sleep=sleep, clock=lambda: now["t"], timeout=30, poll=15,
+            run=self._run(rows_for),
+            sleep=lambda _seconds: (_ for _ in ()).throw(AssertionError("should not poll again")),
+            clock=lambda: 0, timeout=35 * 60, poll=15,
         )
-        self.assertEqual(sorted(failed), sorted(publish.CI_WORKFLOWS))
+        self.assertEqual(failed, [])
+
+    def test_waiting_for_approval_does_not_hide_a_dispatched_success(self):
+        def rows_for(_workflow):
+            return [
+                {
+                    "databaseId": 99,
+                    "event": "pull_request",
+                    "headSha": "abc",
+                    "status": "waiting",
+                    "conclusion": "",
+                    "createdAt": "2026-12-02T17:03:24Z",
+                },
+                {
+                    "databaseId": 42,
+                    "event": "workflow_dispatch",
+                    "headSha": "abc",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "createdAt": "2026-12-02T16:53:40Z",
+                },
+            ]
+
+        failed = publish.wait_for_checks(
+            "owner/repo", "branch", "abc",
+            run=self._run(rows_for), sleep=lambda _seconds: None, clock=lambda: 0, timeout=30, poll=15,
+        )
+        self.assertEqual(failed, [])
+
+    def test_a_failed_dispatch_is_not_hidden_by_a_later_approval_run(self):
+        def rows_for(workflow):
+            conclusion = "failure" if workflow == "gitleaks.yml" else "success"
+            return [
+                {
+                    "databaseId": 99,
+                    "event": "pull_request",
+                    "headSha": "abc",
+                    "status": "action_required",
+                    "conclusion": None,
+                    "createdAt": "2026-12-02T17:03:24Z",
+                },
+                {
+                    "databaseId": 42,
+                    "event": "workflow_dispatch",
+                    "headSha": "abc",
+                    "status": "completed",
+                    "conclusion": conclusion,
+                    "createdAt": "2026-12-02T16:53:40Z",
+                },
+            ]
+
+        failed = publish.wait_for_checks(
+            "owner/repo", "branch", "abc",
+            run=self._run(rows_for),
+            sleep=lambda _seconds: (_ for _ in ()).throw(AssertionError("should not poll again")),
+            clock=lambda: 0, timeout=35 * 60, poll=15,
+        )
+        self.assertEqual(failed, ["gitleaks.yml failure"])
+
+    def test_waits_only_on_the_dispatched_run_id(self):
+        calls = []
+
+        def run(argv, **_kwargs):
+            calls.append(list(argv))
+
+            class Result:
+                returncode = 0
+                stdout = ""
+                stderr = ""
+
+            result = Result()
+            if argv[1] == "api":
+                result.stdout = json.dumps({
+                    "id": 42,
+                    "head_sha": "abc",
+                    "event": "workflow_dispatch",
+                    "status": "completed",
+                    "conclusion": "success",
+                    "created_at": "2026-12-02T16:53:40Z",
+                })
+                return result
+            result.stdout = json.dumps([
+                {
+                    "databaseId": 99,
+                    "event": "pull_request",
+                    "headSha": "abc",
+                    "status": "in_progress",
+                    "conclusion": None,
+                    "createdAt": "2026-12-02T17:03:24Z",
+                },
+                {
+                    "databaseId": 42,
+                    "event": "workflow_dispatch",
+                    "headSha": "abc",
+                    "status": "in_progress",
+                    "conclusion": None,
+                    "createdAt": "2026-12-02T16:53:40Z",
+                },
+            ])
+            return result
+
+        failed = publish.wait_for_checks(
+            "owner/repo", "branch", "abc",
+            run=run, sleep=lambda _seconds: None, clock=lambda: 0, timeout=35 * 60, poll=15,
+        )
+        self.assertEqual(failed, [])
+        api_calls = [argv for argv in calls if argv[1] == "api"]
+        self.assertEqual(len(api_calls), len(publish.CI_WORKFLOWS))
+        self.assertTrue(all(argv[2].endswith("/actions/runs/42") for argv in api_calls))
+        listed = [argv for argv in calls if argv[1:3] == ["run", "list"]]
+        self.assertEqual(len(listed), len(publish.CI_WORKFLOWS))
+
+    def test_gh_run_list_failure_is_logged_and_not_left_pending(self):
+        calls = {"n": 0}
+        slept = []
+
+        def run(argv, **_kwargs):
+            calls["n"] += 1
+
+            class Result:
+                returncode = 1
+                stdout = ""
+                stderr = "HTTP 502: bad gateway\n"
+
+            return Result()
+
+        def sleep(seconds):
+            slept.append(seconds)
+
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            failed = publish.wait_for_checks(
+                "owner/repo", "branch", "abc",
+                run=run, sleep=sleep, clock=lambda: 0, timeout=35 * 60, poll=20,
+            )
+        log = buf.getvalue()
+        self.assertIn("gh run list failed: HTTP 502: bad gateway", log)
+        self.assertIn("required checks did not succeed:", log)
+        self.assertEqual(calls["n"], publish.GH_ATTEMPTS * len(publish.CI_WORKFLOWS))
+        self.assertEqual(slept, [publish.GH_RETRY_SECONDS] * ((publish.GH_ATTEMPTS - 1) * len(publish.CI_WORKFLOWS)))
+        self.assertEqual(
+            failed,
+            [f"{name} gh run list failed: HTTP 502: bad gateway" for name in publish.CI_WORKFLOWS],
+        )
+        self.assertFalse(any("timed out" in item for item in failed))
+
+    def test_a_gh_run_list_failure_is_retried_then_succeeds(self):
+        calls = {"n": 0}
+
+        def run(argv, **_kwargs):
+            calls["n"] += 1
+
+            class Result:
+                returncode = 0
+                stdout = ""
+                stderr = ""
+
+            result = Result()
+            if calls["n"] == 1:
+                result.returncode = 1
+                result.stderr = "temporary error"
+                return result
+            result.stdout = json.dumps([{
+                "databaseId": 42,
+                "event": "workflow_dispatch",
+                "headSha": "abc",
+                "status": "completed",
+                "conclusion": "success",
+                "createdAt": "2026-12-02T16:53:40Z",
+            }])
+            return result
+
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            failed = publish.wait_for_checks(
+                "owner/repo", "branch", "abc",
+                run=run, sleep=lambda _seconds: None, clock=lambda: 0, timeout=35 * 60, poll=20,
+            )
+        self.assertEqual(failed, [])
+        self.assertIn("gh run list failed: temporary error", buf.getvalue())
+        self.assertEqual(calls["n"], len(publish.CI_WORKFLOWS) + 1)
+
+    def test_gh_api_failure_is_logged(self):
+        def run(argv, **_kwargs):
+            class Result:
+                returncode = 0
+                stdout = ""
+                stderr = ""
+
+            result = Result()
+            if argv[1] == "api":
+                result.returncode = 1
+                result.stderr = "API rate limit exceeded"
+                return result
+            result.stdout = json.dumps([{
+                "databaseId": 42,
+                "event": "workflow_dispatch",
+                "headSha": "abc",
+                "status": "queued",
+                "conclusion": None,
+                "createdAt": "2026-12-02T16:53:40Z",
+            }])
+            return result
+
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            failed = publish.wait_for_checks(
+                "owner/repo", "branch", "abc",
+                run=run, sleep=lambda _seconds: None, clock=lambda: 0, timeout=35 * 60, poll=20,
+            )
+        self.assertIn("gh api failed: API rate limit exceeded", buf.getvalue())
+        self.assertEqual(
+            failed,
+            [f"{name} gh api failed: API rate limit exceeded" for name in publish.CI_WORKFLOWS],
+        )
+
+    def test_in_progress_dispatched_run_keeps_the_overall_timeout(self):
+        now = {"t": 0}
+
+        def sleep(seconds):
+            now["t"] += seconds
+
+        def run(argv, **_kwargs):
+            class Result:
+                returncode = 0
+                stdout = ""
+                stderr = ""
+
+            result = Result()
+            if argv[1] == "api":
+                result.stdout = json.dumps({
+                    "id": 7,
+                    "head_sha": "abc",
+                    "event": "workflow_dispatch",
+                    "status": "in_progress",
+                    "conclusion": None,
+                    "created_at": "2026-12-02T16:53:40Z",
+                })
+                return result
+            result.stdout = json.dumps([{
+                "databaseId": 7,
+                "event": "workflow_dispatch",
+                "headSha": "abc",
+                "status": "in_progress",
+                "conclusion": None,
+                "createdAt": "2026-12-02T16:53:40Z",
+            }])
+            return result
+
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            failed = publish.wait_for_checks(
+                "owner/repo", "branch", "abc",
+                run=run, sleep=sleep, clock=lambda: now["t"], timeout=30, poll=15,
+            )
+        self.assertEqual(failed, [f"{name} timed out" for name in publish.CI_WORKFLOWS])
+        self.assertIn("required checks did not succeed:", buf.getvalue())
+        self.assertIn("guardrails.yml timed out", buf.getvalue())
+
+    def test_an_early_pull_request_run_is_not_pinned(self):
+        # The pull_request run can be listed before workflow_dispatch is.
+        # It must not become the id we wait on, or the dispatched success is hidden.
+        calls = {"n": 0}
+        seen = []
+
+        def run(argv, **_kwargs):
+            calls["n"] += 1
+            seen.append(list(argv))
+
+            class Result:
+                returncode = 0
+                stdout = ""
+                stderr = ""
+
+            result = Result()
+            if calls["n"] <= len(publish.CI_WORKFLOWS):
+                result.stdout = json.dumps([{
+                    "databaseId": 99,
+                    "event": "pull_request",
+                    "headSha": "abc",
+                    "status": "in_progress",
+                    "conclusion": None,
+                    "createdAt": "2026-12-02T16:53:30Z",
+                }])
+                return result
+            result.stdout = json.dumps([{
+                "databaseId": 42,
+                "event": "workflow_dispatch",
+                "headSha": "abc",
+                "status": "completed",
+                "conclusion": "success",
+                "createdAt": "2026-12-02T16:53:40Z",
+            }])
+            return result
+
+        failed = publish.wait_for_checks(
+            "owner/repo", "branch", "abc",
+            run=run, sleep=lambda _seconds: None, clock=lambda: 0, timeout=35 * 60, poll=15,
+        )
+        self.assertEqual(failed, [])
+        self.assertTrue(all(argv[1] != "api" for argv in seen))
+        self.assertGreater(calls["n"], len(publish.CI_WORKFLOWS))
+
+    def test_a_real_pull_request_run_counts_when_nothing_was_dispatched(self):
+        def rows_for(_workflow):
+            return [{
+                "databaseId": 5,
+                "event": "pull_request",
+                "headSha": "abc",
+                "status": "completed",
+                "conclusion": "success",
+                "createdAt": "2026-12-02T16:53:40Z",
+            }]
+
+        failed = publish.wait_for_checks(
+            "owner/repo", "branch", "abc",
+            run=self._run(rows_for), sleep=lambda _seconds: None, clock=lambda: 0, timeout=30, poll=15,
+        )
+        self.assertEqual(failed, [])
 
     def test_timeout_leaves_the_unfinished_workflows(self):
         now = {"t": 0}
@@ -372,14 +736,17 @@ class CheckWaitTests(unittest.TestCase):
                 "createdAt": "2026-11-25T00:00:00Z",
             }]
 
-        failed = publish.wait_for_checks(
-            "owner/repo", "branch", "abc",
-            run=self._run(rows_for), sleep=sleep, clock=clock, timeout=30, poll=15,
-        )
-        self.assertIn("security.yml", failed)
-        self.assertIn("gitleaks.yml", failed)
-        self.assertIn("codeql.yml", failed)
-        self.assertNotIn("guardrails.yml", failed)
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            failed = publish.wait_for_checks(
+                "owner/repo", "branch", "abc",
+                run=self._run(rows_for), sleep=sleep, clock=clock, timeout=30, poll=15,
+            )
+        self.assertIn("security.yml timed out", failed)
+        self.assertIn("gitleaks.yml timed out", failed)
+        self.assertIn("codeql.yml timed out", failed)
+        self.assertNotIn("guardrails.yml timed out", failed)
+        self.assertIn("security.yml timed out", buf.getvalue())
 
 
 if __name__ == "__main__":

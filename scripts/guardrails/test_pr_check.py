@@ -361,9 +361,10 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.write("sitemap.xml", current)
         self.repo.commit("two new guides", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertTrue(any("daily free cap of 2" in item for item in failures), failures)
-        self.assertTrue(any("guides/alpha.html" in item for item in failures))
-        self.assertTrue(any(f"{SITE}/tools/one.html" in item for item in failures))
+        # Owner decision, 2 Dec 2026: the daily page count does not fail the check.
+        self.assertFalse(any("daily free cap" in item for item in failures), failures)
+        self.assertFalse(any("daily paid cap" in item for item in failures), failures)
+        self.assertEqual(failures, [], failures)
 
     def test_two_new_urls_across_main_and_the_pr_pass(self) -> None:
         self.repo.write("sitemap.xml", sitemap([]))
@@ -396,7 +397,8 @@ class PullRequestDiffTest(unittest.TestCase):
         )
         self.repo.commit("two guides", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertTrue(any("daily free cap of 2" in item for item in failures), failures)
+        self.assertFalse(any("daily free cap" in item for item in failures), failures)
+        self.assertEqual(failures, [], failures)
 
     def test_yesterdays_sitemap_urls_do_not_count(self) -> None:
         urls = [f"{SITE}/tools/{i}.html" for i in range(5)]
@@ -505,8 +507,9 @@ class PullRequestDiffTest(unittest.TestCase):
         )
         self.repo.commit("third paid", TODAY_STAMP)
         failures = pr_check.evaluate(self.repo.path, "main", "HEAD", REASON, "main", TODAY)
-        self.assertTrue(any("daily paid cap of 2" in item for item in failures), failures)
+        self.assertFalse(any("daily paid cap" in item for item in failures), failures)
         self.assertFalse(any("daily free cap" in item for item in failures), failures)
+        self.assertEqual(failures, [], failures)
 
     def test_three_free_and_two_paid_pass(self) -> None:
         self.repo.write("sitemap.xml", sitemap([]))

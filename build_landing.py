@@ -267,9 +267,12 @@ BROWSER=lambda x,k:x["category"]=="browser/computer use" or k("browsing-the-web"
 # slug -> list of filters; the page shows the union of the top 25 of each (ranked), so both old lists survive the merge
 MERGED={"open-source-browser-agents":[lambda x,k:BROWSER(x,k) and x["pricing"] in OS,lambda x,k:BROWSER(x,k) and isfree(x)]}
 # Search pages that stay noindex,follow and out of the sitemap until they are
-# deliberately promoted. 2026-11-28: open-source-local-ai-agents replaced
-# s/self-hosted-local-ai-agents and would have been a third free indexable page.
-NOINDEX_SEARCH={"open-source-local-ai-agents"}
+# deliberately promoted. 2026-11-28 held open-source-local-ai-agents because it
+# would have been a third new free page that day. Owner, 2 Dec 2026: that list
+# and the modifier page open-source-ai-sre-agents are real lists, so both are
+# index, follow with their own canonical and both go in the sitemap.
+NOINDEX_SEARCH=set()
+INDEX_SEARCH={"open-source-local-ai-agents","open-source-ai-sre-agents"}
 def site_stats(t):
     """Directory-wide numbers for stat callouts, computed from tools.json at build time (never hand-written)."""
     return {"total":len(t),"categories":len({x["category"] for x in t})}
@@ -362,6 +365,7 @@ def search_pages(t,m,asof):
             body=body.replace('<p class="disclose">',f'<p style="margin-top:20px">Browser agents are one corner of AgentScout. <a href="../#directory">Browse all {ST["total"]:,} tools across {ST["categories"]} categories</a> to find the rest of your agent stack.</p><p class="disclose">',1)
         page=X.shell("../",title,desc,canon,body,ld)
         if s in NOINDEX_SEARCH: page=X.add_noindex(page)
+        elif s in INDEX_SEARCH: page=page.replace("<head>","<head>\n"+'<meta name="robots" content="index, follow">',1)
         open(f"s/{s}.html","w").write(page)
     canon=B+"s/"; title="Popular AI Agent Tool Lists (2026) · AgentScout"
     desc=f"{len(made)} focused lists of AI agent tools: free coding agents, open-source browser agents, Python frameworks, MCP servers, voice and more."[:158]
@@ -397,8 +401,10 @@ def role_pages(t,m,made):
         ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B},"audience":{"@type":"Audience","audienceType":who}},
             {"@type":"ItemList","numberOfItems":len(allitems),"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(allitems)]},
             {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"By role","item":B+"for/"},{"@type":"ListItem","position":3,"name":h,"item":canon}]}]}
+        founder_note=('<p>Before you open every card, read <a href="../guides/how-to-choose-ai-agents-for-your-business.html">how to choose AI agents for your business</a>: one job, one number for success, and a person on anything that sends or pays.</p>' if s=="founders" else "")
         body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">By role</a> / {e(CAP(who))}</div><section class="calm"><h1 style="text-align:left;margin-left:0">{e(h)} (2026)</h1>'
               f'<p class="lede" style="margin-left:0;text-align:left">{e(intro)} We picked the top tools for {len(secs)} jobs {e(who)} do every day: {n:,} tools in all, {free_n:,} of them free or with a free tier.</p>'
+              f'{founder_note}'
               f'<p style="font-size:14px">Jump to: {jump}</p>'
               +(f'<p style="font-size:14px">Free tools from AgentScout for {e(who)}: {ft}</p>' if ft else "")+
               f'<p class="muted" style="margin:0 0 6px;font-size:13.5px"><strong>How we picked:</strong> each section takes the tools matched to that task in our directory, putting tools whose category and stated use cases fit the task first, then ordering by tracked GitHub stars. No paid placements.</p>'

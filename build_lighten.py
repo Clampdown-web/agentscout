@@ -267,10 +267,36 @@ def run(t):
 _PAGE=re.compile(r"-p\d+\.html$")
 def _pager_targets(text, base):
     return {f"categories/{base}-p{n}.html" for n in re.findall(rf'href="(?:\.\./|/)*{re.escape(base)}-p(\d+)\.html"', text)}
+def _real_category_page(rel):
+    """A follow-on category page that still lists tools is a real page.
+
+    The series can shrink and stop linking the last pages. Those pages keep
+    their own canonical and stay index, follow. A refresh stub is not a list.
+    Owner, 2 Dec 2026: mcp-servers pages 19-21 and frameworks pages 2-4.
+    """
+    if not os.path.exists(rel):
+        return False
+    text = open(rel, encoding="utf-8").read()
+    if 'http-equiv="refresh"' in text[:4000]:
+        return False
+    return 'class="catmore"' in text and "../tools/" in text
+
+
+def _index_follow(text):
+    tag = '<meta name="robots" content="index, follow">'
+    if 'name="robots" content="noindex' in text[:4000]:
+        text = re.sub(r'<meta name="robots" content="noindex[^"]*">', tag, text, count=1)
+    elif 'name="robots"' not in text[:4000]:
+        text = text.replace("<head>", "<head>\n" + tag, 1)
+    return text
+
+
 def sync_category_pages():
-    """Indexable paginated category pages stay in the sitemap. A page the current
-    category no longer links (the series shrank) is noindex and leaves the sitemap.
-    Does not add a new HTML page.
+    """Indexable paginated category pages stay in the sitemap.
+
+    A follow-on page the current category no longer links stays indexable when
+    it still lists tools. An empty leftover, or a refresh stub, is noindex and
+    leaves the sitemap. Does not add a new HTML page.
     """
     import build_extras as X
     current=set()
@@ -291,10 +317,13 @@ def sync_category_pages():
             if nxt not in current and os.path.exists(nxt):
                 current.add(nxt); stack.append(nxt)
     stale=[]
+    real=[]
     for path in glob.glob("categories/*-p*.html"):
         rel=path.replace("\\","/")
         if not _PAGE.search(rel): continue
-        if rel not in current: stale.append(rel)
+        if rel in current: continue
+        if _real_category_page(rel): real.append(rel)
+        else: stale.append(rel)
     sm_path="sitemap.xml"
     sm=open(sm_path, encoding="utf-8").read() if os.path.exists(sm_path) else ""
     original=sm
@@ -310,16 +339,20 @@ def sync_category_pages():
     added=0
     import build_seo_follow as seo
     rows=[]
-    for rel in sorted(current):
+    for rel in sorted(set(current)|set(real)):
         if not os.path.exists(rel): continue
         text=open(rel, encoding="utf-8").read()
-        new=X.strip_noindex(text)
+        if rel in real:
+            new=_index_follow(text)
+        else:
+            new=X.strip_noindex(text)
         if new!=text:
             open(rel,"w",encoding="utf-8").write(new); text=new
+            if rel in real: changed+=1
         loc=X.B+rel
         if loc in sm: continue
         if 'name="robots" content="noindex' in text[:4000]: continue
-        day=seo._git_day(rel) or seo.TODAY
+        day=seo._content_day(rel) or seo._git_day(rel) or seo.TODAY
         rows.append(f"  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>")
         added+=1
     if rows and "</urlset>" in sm:

@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-02 04:44",
+ "checked": "2026-12-03 04:39",
  "tz": "America/Los_Angeles",
  "includes_catalog_only": true,
  "results": {
@@ -292,10 +292,10 @@
    "url": 200
   },
   "agent-rescue-desk-production-triage": {
-   "url": 404
+   "url": 0
   },
   "agent-surface": {
-   "url": 200,
+   "url": 429,
    "github": 200
   },
   "agent-tools": {
@@ -355,7 +355,7 @@
    "github": 200
   },
   "agentkey": {
-   "url": 0,
+   "url": 200,
    "github": 200
   },
   "agentlinkops": {
@@ -1401,7 +1401,7 @@
    "url": 200
   },
   "berthtime": {
-   "url": 503
+   "url": 200
   },
   "besidka": {
    "url": 200,
@@ -2436,10 +2436,10 @@
    "github": 200
   },
   "cofferline": {
-   "url": 200
+   "url": 403
   },
   "coin-ira-crypto-calculators": {
-   "url": 200
+   "url": 403
   },
   "coin-railz": {
    "url": 200
@@ -3302,7 +3302,7 @@
    "url": 200
   },
   "drapecut": {
-   "url": 404
+   "url": 200
   },
   "dream-trip": {
    "url": 200
@@ -3588,8 +3588,7 @@
    "url": 200
   },
   "esg-hub-mcp-server": {
-   "url": 0,
-   "github": 200
+   "url": 200
   },
   "esta-no-ir-for-bots": {
    "url": 200
@@ -3625,6 +3624,10 @@
   },
   "everyai": {
    "url": 200
+  },
+  "everyinfra": {
+   "url": 200,
+   "github": 200
   },
   "everything-search": {
    "url": 200,
@@ -3935,7 +3938,7 @@
    "url": 200
   },
   "firmenwatch-swiss-company-register": {
-   "url": 404
+   "url": 0
   },
   "firmsapi": {
    "url": 200
@@ -6144,7 +6147,7 @@
    "url": 200
   },
   "leviathan-systems-public-content": {
-   "url": 200
+   "url": 0
   },
   "levirge-search": {
    "url": 200,
@@ -6601,8 +6604,7 @@
    "github": 200
   },
   "manylives-paid-tools": {
-   "url": 0,
-   "github": 200
+   "url": 200
   },
   "mapbox-mcp": {
    "url": 200,
@@ -6814,6 +6816,10 @@
   },
   "mcp-massive": {
    "url": 200
+  },
+  "mcp-memory-service": {
+   "url": 200,
+   "github": 200
   },
   "mcp-nixos": {
    "url": 200,
@@ -7270,7 +7276,7 @@
    "url": 200
   },
   "moovtips-digital-agency": {
-   "url": 402
+   "url": 200
   },
   "more-ai-chatgpt-claude-mcp-fortnox": {
    "url": 200
@@ -7555,7 +7561,7 @@
    "url": 200
   },
   "newdesk": {
-   "url": 200
+   "url": 403
   },
   "newsmcp": {
    "url": 200
@@ -8672,7 +8678,7 @@
    "github": 200
   },
   "plendio-price-comparison": {
-   "url": 200
+   "url": 403
   },
   "plixlab": {
    "url": 200
@@ -9015,7 +9021,7 @@
   },
   "proxyllm-mcp": {
    "url": 200,
-   "github": 200
+   "note": "github_404"
   },
   "proxyrange": {
    "url": 200
@@ -9207,14 +9213,13 @@
    "url": 200
   },
   "quizoffice": {
-   "url": 0
+   "url": 200
   },
   "quorumz-sense": {
    "url": 200
   },
   "quran-reels-mcp": {
-   "url": 402,
-   "github": 200
+   "url": 200
   },
   "qveris": {
    "url": 200,
@@ -10785,7 +10790,7 @@
    "github": 200
   },
   "wolfram-mcp": {
-   "url": 0
+   "url": 200
   },
   "woopsocial-social-media-mcp": {
    "url": 200,

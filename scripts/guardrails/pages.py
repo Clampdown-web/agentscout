@@ -15,8 +15,12 @@ from html import unescape
 from urllib.parse import urlparse
 
 SITE = "https://agentscouthq.com"
-DAILY_CAP = 2  # free new indexable pages per PT day (owner, 28 Nov 2026)
-PAID_DAILY_CAP = 2  # paid indexable pages allowed the same day, outside the free cap
+# These caps count a newly added HTML file only (git status A). Opening an existing
+# tool page, including a catalog_only page, does not count. The Nov 4 build cap
+# (NEW_TOOL_CAP) is gone and must not noindex a page. Owner, 28 Nov 2026, for a
+# new HTML document; confirmed still the new-file cap on 2 Dec 2026.
+DAILY_CAP = 2  # free new HTML documents per PT day
+PAID_DAILY_CAP = 2  # paid new HTML documents allowed the same day, outside the free cap
 PAID_TIERS = frozenset({"fast_track", "category_pin", "featured_49", "sponsor", "weekly_sponsor"})
 HEURISTIC = (
     "This check does not rebuild the site in CI. build_site.py calls the network, "

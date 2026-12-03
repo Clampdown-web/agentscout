@@ -90,14 +90,13 @@ def pages(t):
         # Never delete a published alternatives page (Oct 20 2026): the word-count gate above flips with data changes, which used to
         # remove pages like best/cognee-alternatives.html that are indexed. Pages not rebuilt this run keep their last good version.
         if b!="cursor-alternatives" and b not in keep: print("alternatives: kept existing (not rebuilt this run):",f)
-    # TASK-18: only the keep-list alternatives pages stay indexable. Every other
-    # *-alternatives page on disk (including stale pages not rebuilt this run) gets
-    # noindex,follow; kept pages have any noindex meta stripped. The sitemap filter
-    # in build_extras drops the same set, so the two stay in sync.
+    # Alternatives pages are indexable (owner, Dec 2 2026, 1:26 PM PT), including
+    # pages that are not on data/index_keep_alternatives.json. A redirect stub
+    # (meta refresh) is left alone. The keep list no longer decides noindex.
     for f in glob.glob("best/*-alternatives.html"):
-        b=os.path.basename(f)[:-5]
         s=open(f,encoding="utf-8").read()
-        new=X.add_noindex(s) if b not in X.kept_alternatives() else X.strip_noindex(s)
+        if 'http-equiv="refresh"' in s[:4000]: continue
+        new=X.strip_noindex(s)
         if new!=s: open(f,"w",encoding="utf-8").write(new)
     # tool page link (one line, no repeated list)
     for x,sl,k in made:

@@ -6,7 +6,8 @@ guide keeps the output it had when it shipped; a new guide adds one entry.
 
 Facts in the workflow guide were checked against vendor docs and pricing pages on 2026-11-16.
 Facts in the crawl guide were checked against vendor docs and pricing pages on 2026-11-18.
-A claim that could not be checked is left out of the page.
+Facts in the business guide were copied from AgentScout listings on 2026-12-02.
+A claim that could not be checked is left out of the page. A price that is not in a listing is left out too.
 """
 import json, os, re
 import build_extras as X
@@ -475,11 +476,338 @@ def _crawl_ld():
     }
 
 
+BIZ_GUIDE = "guides/how-to-choose-ai-agents-for-your-business.html"
+BIZ_SLUG = "how-to-choose-ai-agents-for-your-business"
+BIZ_CANON = B + BIZ_GUIDE
+BIZ_QUERY = "ai agents for your business"
+# 54 chars with the site brand. The owner rule (Dec 1 2026) keeps " · AgentScout".
+BIZ_TITLE = "How to Choose AI Agents for Your Business · AgentScout"
+BIZ_DESC = "A plain guide to picking AI agents for your business: which jobs to hand off first, what they cost, and how to test one safely before you commit."
+BIZ_H1 = "How to choose AI agents for your business"
+BIZ_CHECKED = "2026-12-02"
+BIZ_CHECKED_LABEL = "December 2, 2026"
+BIZ_HREF = "../" + BIZ_GUIDE
+HUB_DESC = "How-to guides from AgentScout: choosing AI agents for your business, automating workflows, and crawling websites for AI agents."
+
+
+def _a(slug, name):
+    """Tool name in a sentence. The local logo sits in the link, same mark as a listing row."""
+    link = _tool_link(slug, name)
+    # Listing rows are 44px tall. In a sentence the mark stays the 24px logo and aligns with the text.
+    return link.replace(
+        'class="icol"',
+        'class="icol" style="min-height:0;vertical-align:-6px;gap:5px"',
+        1,
+    )
+
+
+def _ol(items):
+    """items are (name, plain text, optional HTML that follows the plain text)."""
+    lis = []
+    for name, text, extra in items:
+        lis.append(
+            f'<li style="margin:0 0 12px"><strong>{e(name)}.</strong> {e(text)}{extra}</li>'
+        )
+    return '<ol style="margin:0 0 8px;padding-left:1.3em;line-height:1.55;max-width:68ch">' + "".join(lis) + "</ol>"
+
+
+# Plain step text is what the HowTo schema repeats. Tool links sit in the extra HTML
+# so the schema sentence stays contiguous in the page. Prices are copied from listings.
+BIZ_JOBS = [
+    ("Support",
+     "Hand off the questions you already answer the same way every week. The agent drafts the reply from your help articles and passes the ticket to a person when the answer is not there.",
+     " For example, " + _a("aichat-md", "aichat.md") + " answers customer messages on a website and on chat channels, and the listing says the Pro plan adds handover to a person."),
+    ("Sales",
+     "Hand off the follow-up you would write the same way for every new lead. The agent drafts the email and waits for you to send it.",
+     " " + _a("openoutreach", "OpenOutreach") + " finds people who match your market and emails them from your own mailbox. Start with one mailbox."),
+    ("Operations",
+     "Hand off inbox triage and scheduling, where the rules are stable and a wrong draft is easy to catch.",
+     " " + _a("kiwi", "KIWI") + " includes an assistant on the free plan that triages email, schedules calendar events, and updates a built-in CRM. The listing says outbound email, quotes, and posts wait for a person."),
+    ("Marketing",
+     "Hand off the first draft of posts you already publish on a schedule. Nothing goes live until you approve it.",
+     " " + _a("kwern", "Kwern") + " drafts posts, replies, and ads for one product, and the listing says nothing publishes until you approve it."),
+    ("Finance",
+     "Hand off the paperwork you repeat: time logs, invoice drafts, and payment reminders. A person still sends the invoice and moves the money.",
+     " " + _a("accordio-ai", "Accordio") + " adds time tracking, contracts, invoices, and payments, and the listing includes a free plan."),
+]
+BIZ_CHOOSE = [
+    ("Pricing model",
+     "Read the meter before the feature list. Listings show free tiers, per-seat plans, monthly plans sized by conversations or credits, minute bundles, and per-lead fees. The model is often a separate bill.",
+     ""),
+    ("Integrations",
+     "The agent has to reach the apps the job already uses. Look for a CRM, email, a calendar, and MCP support when you want another assistant to call the tool. A tool that cannot see the record will invent one.",
+     " " + _a("kiwi", "KIWI") + " covers CRM, email, and calendar on the free plan. " + _a("accordio-ai", "Accordio") + " is an MCP connector for time tracking and invoices."),
+    ("Data handling",
+     "Ask where customer data is stored, who can delete it, and whether the vendor trains on it. If the listing does not say, treat that as an open question.",
+     " " + _a("kiwi", "KIWI") + " says client names and contact details are pseudonymized before a model call."),
+    ("Human review",
+     "A person approves anything that sends, pays, deletes, or changes a customer record. A sentence in the instructions is not the gate.",
+     " " + _a("kiwi", "KIWI") + " waits on outbound email, quotes, and posts. " + _a("aichat-md", "aichat.md") + " adds handover to a person on the Pro plan."),
+    ("Setup time",
+     "Some tools are a free account the same day. Others take a day or two of setup. Plan the trial around the real setup, not around a demo.",
+     " " + _a("aichat-md", "aichat.md") + " says setup takes 24 to 48 hours."),
+]
+BIZ_TRIAL = [
+    ("One job",
+     "Pick a single job you already do every week. Drafting replies to the ten questions that repeat, or booking the calls that come in after hours, is one job. Support and sales follow-up are two.",
+     ""),
+    ("One success measure",
+     "Write one number before you start. Of 20 drafts, how many would you send with no rewrite. Or, of the missed calls that week, how many got a booked time without you.",
+     ""),
+    ("A review step",
+     "Put a named person on the calendar for day 7. Keep the agent on that job only if the misses are ones you can accept. Turn that job off if it invented a policy, emailed the wrong person, or booked a time you would not have offered.",
+     ""),
+]
+BIZ_FAQ = [
+    ("What is an AI agent for business?",
+     "An AI agent for business takes a job you name, decides the next step from the tools you allow, and stops for a person when the step sends, pays, deletes, or changes a customer record. A chatbot mostly answers in a conversation. An automation tool runs a sequence you already wrote."),
+    ("How much do AI agents for business cost?",
+     "It depends on the meter, and these figures are what the AgentScout listings record. KIWI has a free plan at $0 a month, with 30 credits plus CRM, email, and calendar, and Premium at $35 a month. Lindy shows a free start with $50 in credits and paid plans from $49.99 per user a month. aichat.md lists Starter at $49 a month, Pro at $150, and Scale at $490. CallEez Essential is £19 a month and includes 50 minutes. OpenOutreach hosted service is 10 leads free, then $2 a lead. The model is often a separate bill. Prices change, so read the tool page and the vendor page before you buy."),
+    ("Are AI agents safe with customer data?",
+     "Not by default. Ask where the data is stored, who can delete it, and whether the vendor trains on it. KIWI says client names and contact details are pseudonymized before a model call. Give the agent a login that can do the job and nothing adjacent, and keep a person on anything that sends or changes a customer record."),
+    ("Can a small business use an AI agent without a developer?",
+     "Yes. KIWI, Kwern, aichat.md, CallEez, and no-code tools such as Zapier Agents, Lindy, and n8n are built for people who are not writing an agent from scratch. You still have to name the job, connect the apps, and review the work. A code framework is the path only when the agent needs your own runtime."),
+    ("What is the difference between an AI agent and a chatbot?",
+     "A chatbot answers inside a conversation, usually from a script or a knowledge base. An AI agent chooses a next action and can use other tools, such as email, a CRM, or a calendar. Many products do both. Botpress is a platform for chatbots and agents. Use a chatbot when the job is answering the same questions. Use an agent when the job continues in another app. Use an automation tool when the steps should never vary."),
+]
+BIZ_STEPS = [(n, t) for n, t, _x in BIZ_JOBS + BIZ_CHOOSE + BIZ_TRIAL]
+
+
+def _biz_table():
+    rows = [
+        ("What it does",
+         "Works toward a job you name, and chooses the next action from tools you allow.",
+         "Answers a person in a chat, usually from articles or a script.",
+         "Runs a fixed sequence when a trigger fires."),
+        ("Who picks the next step",
+         "The agent, inside rules you set.",
+         "The conversation path you designed.",
+         "You, when you built the flow."),
+        ("A person still needed",
+         "Before anything that sends, pays, deletes, or changes a customer record.",
+         "When the question is outside the articles.",
+         "When a step is irreversible."),
+        ("Good first job",
+         "Repeat work with a few judgment calls, and a low cost if the draft is wrong.",
+         "The same questions, over and over.",
+         "A trigger plus the same app steps every time."),
+        ("How listings tend to charge",
+         "Free tier, per seat, per month, per minute, or per lead.",
+         "Often per conversation or per seat.",
+         "Often per run or per task, or free to run yourself."),
+    ]
+    body = "".join(
+        "<tr>"
+        f'<th scope="row">{e(label)}</th>'
+        f"<td>{e(agent)}</td><td>{e(chat)}</td><td>{e(auto)}</td>"
+        "</tr>"
+        for label, agent, chat, auto in rows
+    )
+    return (
+        '<div class="cmpwrap"><div class="cmpscroll"><table class="cmptbl">'
+        f'<caption class="muted" style="caption-side:bottom;text-align:left;padding:8px 10px;font-size:12.5px">Three kinds of tool. Pricing shapes are the ones AgentScout listings use, as of <time datetime="{BIZ_CHECKED}">{BIZ_CHECKED_LABEL}</time>.</caption>'
+        "<thead><tr>"
+        '<th scope="col">Compare</th><th scope="col">AI agent</th><th scope="col">Chatbot</th><th scope="col">Automation tool</th>'
+        "</tr></thead><tbody>"
+        + body + "</tbody></table></div></div>"
+    )
+
+
+def _biz_cta(heading):
+    return (
+        f'<h2 style="font-size:18px;margin:28px 0 8px">{e(heading)}</h2>'
+        '<ul class="guide-list">'
+        '<li><a href="../categories/business-agents.html">Browse the business agents category</a></li>'
+        '<li><a href="../best/ai-business-agents.html">Best AI agents for business teams</a></li>'
+        '<li><a href="../submit.html">Submit a tool</a></li>'
+        '<li><a href="../newsletter.html">Newsletter, every Wednesday</a></li>'
+        "</ul>"
+    )
+
+
+def _biz_body():
+    answer = (
+        '<p class="lede" style="margin-left:0;text-align:left;max-width:68ch">'
+        "AI agents for business take one repetitive job and carry it through: they read the input, pick the next step, and use the tools you connect. "
+        "Before you pick one, name the job, name what a person still has to approve, and name the number that will tell you the week worked."
+        "</p>"
+    )
+    costs = (
+        '<h2 id="cost" style="font-size:18px;margin:28px 0 8px">What you should expect to pay</h2>'
+        '<p style="margin:0 0 12px;max-width:68ch">These figures are copied from AgentScout listings, not from a fresh visit to each vendor. Prices change. Read the tool page, then the vendor page, before you buy.</p>'
+        '<ul style="margin:0 0 8px;padding-left:1.2em;line-height:1.55;max-width:68ch">'
+        f'<li style="margin:0 0 8px"><strong>Free tier.</strong> {_a("kiwi", "KIWI")} lists a $0 plan with 30 credits a month, plus CRM, email, and calendar, and Premium at $35 a month. {_a("merrows", "Merrows")} lists 100 web chat and email conversations at $0.</li>'
+        f'<li style="margin:0 0 8px"><strong>Per seat.</strong> {_a("lindy", "Lindy")} shows a free start with $50 in credits, then paid plans from $49.99 per user a month.</li>'
+        f'<li style="margin:0 0 8px"><strong>Per month, by volume.</strong> {_a("aichat-md", "aichat.md")} lists Starter at $49 a month, Pro at $150, and Scale at $490.</li>'
+        f'<li style="margin:0 0 8px"><strong>Per minute.</strong> {_a("calleez", "CallEez")} Essential is £19 a month and includes 50 minutes. Pro is £99 a month for 250 minutes.</li>'
+        f'<li style="margin:0 0 8px"><strong>Per lead.</strong> {_a("openoutreach", "OpenOutreach")} hosted service is 10 leads free, then $2 a lead. The self-hosted tool is open source.</li>'
+        f'<li style="margin:0 0 8px"><strong>Self-host, or a separate model bill.</strong> {_a("n8n", "n8n")} says self-hosting is free, with paid cloud plans at $20 a month and $50 a month, billed annually. {_a("kwern", "Kwern")} runs on your own model key, so the model is billed by that provider. {_a("zapier-agents", "Zapier Agents")} lists a free plan and paid account plans from $19.99 a month.</li>'
+        "</ul>"
+    )
+    checklist = (
+        '<h2 id="checklist" style="font-size:18px;margin:28px 0 8px">Checklist</h2>'
+        '<ul style="margin:0;padding-left:1.2em;line-height:1.55;max-width:68ch">'
+        "<li style=\"margin:0 0 8px\">One job, and it is repetitive, rules-based, and low risk.</li>"
+        "<li style=\"margin:0 0 8px\">One success measure, written down before the trial.</li>"
+        "<li style=\"margin:0 0 8px\">Anything that sends, pays, deletes, or changes a customer record waits for a named person.</li>"
+        "<li style=\"margin:0 0 8px\">Each connected app uses a limited login, not an admin key.</li>"
+        "<li style=\"margin:0 0 8px\">You know where customer data goes, and how to delete it, or you have written that down as an open question.</li>"
+        "<li style=\"margin:0 0 8px\">A review is on the calendar for day 7.</li>"
+        "</ul>"
+    )
+    faq = '<h2 id="faq" style="font-size:18px;margin:28px 0 8px">FAQ</h2>' + "".join(
+        f'<details style="margin:0 0 10px;max-width:68ch"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">{e(q)}</summary>'
+        f'<p style="margin:8px 0 0">{e(a)}</p></details>' for q, a in BIZ_FAQ
+    )
+    more = (
+        '<h2 style="font-size:18px;margin:28px 0 8px">Where to browse</h2>'
+        '<ul class="guide-list">'
+        '<li><a href="../for/founders.html">AI agents for founders and small businesses</a></li>'
+        '<li><a href="../categories/customer-support.html">Customer support category</a></li>'
+        '<li><a href="../best/ai-customer-support-agents.html">Best AI customer support agents</a></li>'
+        '<li><a href="../tasks/customer-support.html">Customer support tools by task</a></li>'
+        '<li><a href="../best/ai-voice-agent-platforms.html">Best AI voice agent platforms</a></li>'
+        '<li><a href="../categories/sales-marketing.html">Sales and marketing category</a></li>'
+        '<li><a href="../categories/finance-accounting.html">Finance and accounting category</a></li>'
+        '<li><a href="../guides/how-to-automate-workflows-with-ai-agents.html">How to automate workflows with AI agents</a></li>'
+        f'<li>{_tool_link("kiwi", "KIWI")}</li>'
+        f'<li>{_tool_link("aichat-md", "aichat.md")}</li>'
+        f'<li>{_tool_link("calleez", "CallEez")}</li>'
+        f'<li>{_tool_link("botpress", "Botpress")}</li>'
+        "</ul>"
+    )
+    phone = (
+        '<p style="margin:0 0 12px;max-width:68ch">Phone calls fit the same test when the job is repetitive. '
+        + _a("calleez", "CallEez")
+        + ' answers missed calls and can book a job, and the listing prices it as a bundle of minutes. See the '
+        '<a href="../best/ai-voice-agent-platforms.html">voice agent platforms list</a> for more.</p>'
+    )
+    return (
+        f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Guides</a> / {e(BIZ_H1)}</div>'
+        '<section class="calm">'
+        f'<h1 style="text-align:left" data-pagefind-weight="10">{e(BIZ_H1)}</h1>'
+        + answer
+        + '<h2 style="font-size:18px;margin:8px 0">Which jobs to hand off first</h2>'
+        + '<p style="margin:0 0 12px;max-width:68ch">Start with work that is repetitive, rules-based, and low risk. A wrong draft is annoying. A wrong payment is not.</p>'
+        + _ol(BIZ_JOBS)
+        + phone
+        + '<h2 id="compare" style="font-size:18px;margin:28px 0 8px">Agent, chatbot, or automation tool</h2>'
+        + '<p style="margin:0 0 12px;max-width:68ch">The names get used for each other. The split that matters is who picks the next step.</p>'
+        + _biz_table()
+        + '<h2 style="font-size:18px;margin:28px 0 8px">How to choose</h2>'
+        + _ol(BIZ_CHOOSE)
+        + costs
+        + '<h2 style="font-size:18px;margin:28px 0 8px">Try one job for a week</h2>'
+        + _ol(BIZ_TRIAL)
+        + _biz_cta("Browse, submit, or subscribe")
+        + checklist + faq + more
+        + _biz_cta("When you are ready")
+        + f'<p class="disclose">Prices and product details were copied from AgentScout listings on <time datetime="{BIZ_CHECKED}">{BIZ_CHECKED_LABEL}</time>. The date on each tool page is when that price was recorded. No vendor paid for a mention.</p>'
+        + "</section>"
+        + '<span id="pfm" hidden><span data-pagefind-filter="type:Pages"></span>'
+        + f'<span data-pagefind-sort="date:{BIZ_CHECKED}"></span><span data-pagefind-meta="type:Pages"></span></span>'
+    )
+
+
+def _biz_ld():
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "HowTo",
+                "name": BIZ_H1,
+                "description": BIZ_DESC,
+                "url": BIZ_CANON,
+                "datePublished": BIZ_CHECKED,
+                "dateModified": BIZ_CHECKED,
+                "step": [
+                    {"@type": "HowToStep", "position": i, "name": name, "text": text}
+                    for i, (name, text) in enumerate(BIZ_STEPS, 1)
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in BIZ_FAQ
+                ],
+            },
+            {
+                "@type": "Article",
+                "headline": BIZ_H1,
+                "description": BIZ_DESC,
+                "url": BIZ_CANON,
+                "datePublished": BIZ_CHECKED,
+                "dateModified": BIZ_CHECKED,
+                "author": {"@type": "Organization", "name": "AgentScout", "url": B},
+                "publisher": {"@type": "Organization", "name": "AgentScout", "url": B},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "AgentScout", "item": B},
+                    {"@type": "ListItem", "position": 2, "name": "Guides", "item": HUB_CANON},
+                    {"@type": "ListItem", "position": 3, "name": BIZ_H1, "item": BIZ_CANON},
+                ],
+            },
+        ],
+    }
+
+
+def _biz_link_existing():
+    note_cat = (
+        '<p>The cards are the shelf. '
+        f'<a href="{BIZ_HREF}">How to choose AI agents for your business</a> '
+        "covers which job to hand off first, what the pricing models look like, and how to test one for a week.</p>"
+    )
+    note_support = (
+        "<p>Answering repeat tickets is the usual first job for an agent. "
+        f'<a href="{BIZ_HREF}">How to choose AI agents for your business</a> '
+        "walks through that choice, the cost, and a one-week test.</p>"
+    )
+    note_founders = (
+        "<p>Before you open every card, read "
+        f'<a href="{BIZ_HREF}">how to choose AI agents for your business</a>: '
+        "one job, one number for success, and a person on anything that sends or pays.</p>"
+    )
+    li = f'<li><a href="{BIZ_HREF}">How to choose AI agents for your business</a></li>'
+    _ensure(
+        "best/ai-business-agents.html",
+        li,
+        '<li><a href="../categories/sales-marketing.html">Sales &amp; marketing category</a></li>',
+        BIZ_SLUG,
+    )
+    _ensure(
+        "best/ai-customer-support-agents.html",
+        li,
+        '<li><a href="ai-business-agents.html">AI agents for business teams</a></li>',
+        BIZ_SLUG,
+    )
+    _ensure(
+        "categories/business-agents.html",
+        note_cat,
+        '<p class="updated">Updated <time datetime="2026-12-02">December 2, 2026</time></p>',
+        BIZ_SLUG,
+    )
+    _ensure(
+        "categories/customer-support.html",
+        note_support,
+        '<p class="updated">Updated <time datetime="2026-12-01">December 1, 2026</time></p>',
+        BIZ_SLUG,
+    )
+    _ensure(
+        "for/founders.html",
+        note_founders,
+        "27 of them free or with a free tier.</p>",
+        BIZ_SLUG,
+    )
+
+
 def _hub_body():
     return (
         '<div class="crumb"><a href="../">AgentScout</a> / Guides</div>'
         '<section class="calm">'
-        '<h1 style="text-align:left">How-to guides</h1>'
+        '<h1 style="text-align:left" data-pagefind-weight="10">How-to guides</h1>'
         '<p class="lede" style="margin-left:0;text-align:left">Short guides for choosing and running AI agent tools. Each one says what was checked and what was left out.</p>'
         '<ul class="guide-list">'
         + "".join(f'<li><a href="{g["slug"]}.html">{e(g["h1"])}</a></li>' for g in GUIDES)
@@ -491,6 +819,8 @@ def _hub_body():
         '<li><a href="../s/">Popular lists</a></li>'
         '</ul>'
         "</section>"
+        '<span id="pfm" hidden><span data-pagefind-filter="type:Pages"></span>'
+        '<span data-pagefind-sort="date:2026-12-02"></span><span data-pagefind-meta="type:Pages"></span></span>'
     )
 
 
@@ -501,7 +831,7 @@ def _hub_ld():
             {
                 "@type": "CollectionPage",
                 "name": "How-to guides · AgentScout",
-                "description": "How-to guides from AgentScout: automating workflows with AI agents, and crawling websites for AI agents.",
+                "description": HUB_DESC,
                 "url": HUB_CANON,
                 "isPartOf": {"@type": "WebSite", "name": "AgentScout", "url": B},
                 "hasPart": [{"@type": "HowTo", "name": g["h1"], "url": g["canon"]} for g in GUIDES],
@@ -665,6 +995,17 @@ def _sitemap(urls):
             block += f"  <url><loc>{u}</loc><lastmod>{lastmod}</lastmod></url>\n"
     if block:
         sm = sm.replace("</urlset>", block + "</urlset>")
+    # The guides index changes when a guide is added. Keep its lastmod on that day.
+    hub_day = max(day for _u, day in urls)
+    sm2, n = re.subn(
+        rf"(<loc>{re.escape(HUB_CANON)}</loc><lastmod>)[^<]*(</lastmod>)",
+        rf"\g<1>{hub_day}\2",
+        sm,
+        count=1,
+    )
+    if n:
+        sm = sm2
+    if sm != open(path, encoding="utf-8").read():
         open(path, "w", encoding="utf-8").write(sm)
 
 
@@ -674,6 +1015,9 @@ GUIDES = [
     {"slug": CRAWL_SLUG, "guide": CRAWL_GUIDE, "canon": CRAWL_CANON, "title": CRAWL_TITLE,
      "desc": CRAWL_DESC, "h1": CRAWL_H1, "query": CRAWL_QUERY, "checked": CRAWL_CHECKED,
      "body": _crawl_body, "ld": _crawl_ld, "links": _crawl_link_existing, "max_title": 65},
+    {"slug": BIZ_SLUG, "guide": BIZ_GUIDE, "canon": BIZ_CANON, "title": BIZ_TITLE,
+     "desc": BIZ_DESC, "h1": BIZ_H1, "query": BIZ_QUERY, "checked": BIZ_CHECKED,
+     "body": _biz_body, "ld": _biz_ld, "links": _biz_link_existing, "max_title": 65},
 ]
 
 
@@ -683,7 +1027,7 @@ def pages():
         _check_lengths(g["title"], g["desc"], g["h1"], g["query"], max_title=g.get("max_title", 60))
     os.makedirs("guides", exist_ok=True)
     hub_title = "How-to guides · AgentScout"
-    hub_desc = "How-to guides from AgentScout: automating workflows with AI agents, and crawling websites for AI agents."
+    hub_desc = HUB_DESC
     urls = []
     for g in GUIDES:
         html = _finish(X.shell("../", g["title"], g["desc"], g["canon"], g["body"](), g["ld"]()), g["guide"])

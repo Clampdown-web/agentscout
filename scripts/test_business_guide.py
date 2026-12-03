@@ -1,0 +1,171 @@
+#!/usr/bin/env python3
+"""The business-agent how-to stays indexable, linked, and tied to real listings."""
+from __future__ import annotations
+
+import json
+import re
+import unittest
+from html import unescape
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+GUIDE = ROOT / "guides" / "how-to-choose-ai-agents-for-your-business.html"
+HUB = ROOT / "guides" / "index.html"
+CANON = "https://agentscouthq.com/guides/how-to-choose-ai-agents-for-your-business.html"
+TITLE = "How to Choose AI Agents for Your Business · AgentScout"
+DESC = (
+    "A plain guide to picking AI agents for your business: which jobs to hand off first, "
+    "what they cost, and how to test one safely before you commit."
+)
+ALLOWED_TOOLS = {
+    "aichat-md", "openoutreach", "kiwi", "kwern", "accordio-ai",
+    "merrows", "lindy", "calleez", "n8n", "zapier-agents", "botpress",
+}
+LINKED = [
+    "best/ai-business-agents.html",
+    "categories/business-agents.html",
+    "for/founders.html",
+    "best/ai-customer-support-agents.html",
+    "categories/customer-support.html",
+]
+LIST_HREFS = [
+    "../best/ai-business-agents.html",
+    "../categories/business-agents.html",
+    "../for/founders.html",
+    "../categories/customer-support.html",
+    "../best/ai-customer-support-agents.html",
+    "../tasks/customer-support.html",
+    "../best/ai-voice-agent-platforms.html",
+    "../categories/sales-marketing.html",
+    "../categories/finance-accounting.html",
+]
+
+
+def _visible(html: str) -> str:
+    main = re.search(r"<main\b[^>]*>(.*)</main>", html, re.S)
+    body = main.group(1) if main else html
+    # Case-insensitive, and the closing tag may carry whitespace. A case-sensitive
+    # <script> filter misses <SCRIPT> and is the CodeQL bad-tag-filter alert.
+    body = re.sub(r"(?is)<script\b[^>]*>.*?</script\b[^>]*>", " ", body)
+    body = re.sub(r"<[^>]+>", " ", body)
+    return unescape(re.sub(r"\s+", " ", body))
+
+
+class BusinessGuideTests(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        cls.page = GUIDE.read_text(encoding="utf-8")
+        cls.plain = _visible(cls.page)
+        cls.hub = HUB.read_text(encoding="utf-8")
+        cls.sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        cls.llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
+        cls.noindex = {
+            item["url"]
+            for item in json.loads((ROOT / "data" / "noindex_list.json").read_text())["pages"]
+        }
+
+    def test_query_metadata_and_indexability(self):
+        title = re.search(r"<title>(.*?)</title>", self.page, re.S).group(1)
+        desc = re.search(r'<meta name="description" content="([^"]*)"', self.page).group(1)
+        h1 = unescape(re.search(r"<h1[^>]*>(.*?)</h1>", self.page, re.S).group(1))
+        self.assertEqual(title, TITLE)
+        self.assertEqual(desc, DESC)
+        self.assertIn("ai agents", h1.lower())
+        self.assertIn("business", h1.lower())
+        self.assertLessEqual(len(title), 65)
+        self.assertLessEqual(len(desc), 156)
+        self.assertIn("ai agents for business", self.plain.lower())
+        self.assertIn(f'<link rel="canonical" href="{CANON}">', self.page)
+        self.assertIn('name="robots" content="index, follow"', self.page)
+        self.assertNotIn("noindex", self.page.lower())
+        self.assertIn('property="og:title"', self.page)
+        self.assertIn('property="og:description"', self.page)
+        self.assertIn('property="og:url"', self.page)
+        self.assertIn(f"<loc>{CANON}</loc><lastmod>2026-12-02</lastmod>", self.sitemap)
+        self.assertIn(CANON, self.llms)
+        self.assertIn('href="how-to-choose-ai-agents-for-your-business.html"', self.hub)
+
+    def test_answer_is_first_and_short(self):
+        answer = "AI agents for business take one repetitive job and carry it through"
+        self.assertIn(answer, self.plain)
+        self.assertLess(self.plain.index(answer), self.plain.index("Which jobs to hand off first"))
+        words = self.plain.split("Which jobs to hand off first")[0]
+        # The lede is the first paragraph. Keep it in the brief's range.
+        lede = re.search(r'class="lede"[^>]*>(.*?)</p>', self.page, re.S).group(1)
+        self.assertGreaterEqual(len(unescape(re.sub(r"<[^>]+>", " ", lede)).split()), 40)
+        self.assertLessEqual(len(unescape(re.sub(r"<[^>]+>", " ", lede)).split()), 60)
+        self.assertTrue(words)  # answer sits above the first heading
+
+    def test_jsonld_matches_the_visible_faq_and_steps(self):
+        blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page)
+        graph = json.loads(blocks[-1])["@graph"]
+        types = {node["@type"] for node in graph}
+        self.assertEqual(types, {"HowTo", "FAQPage", "Article", "BreadcrumbList"})
+        howto = next(node for node in graph if node["@type"] == "HowTo")
+        article = next(node for node in graph if node["@type"] == "Article")
+        self.assertEqual(article["dateModified"], "2026-12-02")
+        self.assertEqual(howto["dateModified"], "2026-12-02")
+        self.assertGreaterEqual(len(howto["step"]), 8)
+        for step in howto["step"]:
+            self.assertIn(step["name"], self.plain)
+            self.assertIn(step["text"], self.plain)
+        faq = next(node for node in graph if node["@type"] == "FAQPage")
+        self.assertGreaterEqual(len(faq["mainEntity"]), 4)
+        self.assertLessEqual(len(faq["mainEntity"]), 5)
+        for q in faq["mainEntity"]:
+            self.assertIn(q["name"], self.plain)
+            self.assertIn(q["acceptedAnswer"]["text"], self.plain)
+        self.assertIn("AI agent", self.page)
+        self.assertIn("Chatbot", self.page)
+        self.assertIn("Automation tool", self.page)
+
+    def test_tool_and_list_links_are_indexable(self):
+        hrefs = set(re.findall(r'href="\.\./tools/([a-z0-9-]+)\.html"', self.page))
+        self.assertTrue(hrefs)
+        self.assertTrue(hrefs <= ALLOWED_TOOLS, f"unenriched tool links: {hrefs - ALLOWED_TOOLS}")
+        anchors = re.findall(r'<a\b[^>]*href="\.\./tools/[a-z0-9-]+\.html"[^>]*>.*?</a>', self.page)
+        self.assertGreaterEqual(len(anchors), 20)
+        for anchor in anchors:
+            slug = re.search(r'href="\.\./tools/([a-z0-9-]+)\.html"', anchor).group(1)
+            self.assertIn(f'src="../assets/logos/{slug}.png"', anchor, slug)
+            self.assertTrue((ROOT / "assets" / "logos" / f"{slug}.png").is_file(), slug)
+        for slug in hrefs:
+            url = f"https://agentscouthq.com/tools/{slug}.html"
+            page = (ROOT / "tools" / f"{slug}.html").read_text(encoding="utf-8", errors="ignore")
+            self.assertNotIn(url, self.noindex, slug)
+            self.assertNotIn("noindex", page.lower(), slug)
+            self.assertIn(url, self.sitemap, slug)
+            self.assertIn("FAQPage", page, slug)
+        for href in LIST_HREFS:
+            self.assertIn(href, self.page, href)
+            rel = href[3:]
+            url = "https://agentscouthq.com/" + rel
+            text = (ROOT / rel).read_text(encoding="utf-8", errors="ignore")
+            self.assertNotIn(url, self.noindex, rel)
+            self.assertNotIn('content="noindex', text, rel)
+            self.assertIn(url, self.sitemap, rel)
+
+    def test_prices_are_listing_figures_and_prose_stays_plain(self):
+        self.assertIn("$49.99", self.plain)
+        self.assertIn("$35", self.plain)
+        self.assertIn("£19", self.plain)
+        self.assertIn("$2 a lead", self.plain)
+        self.assertNotIn("http://", self.plain.lower())
+        self.assertNotIn("https://", self.plain.lower())
+        self.assertNotRegex(self.plain, r"\b(?:GET|POST|PUT|PATCH|DELETE)\b")
+        self.assertNotRegex(self.plain, r"\bv\d+\.\d+")
+
+    def test_generators_and_contextual_links(self):
+        source = (ROOT / "build_guides.py").read_text(encoding="utf-8")
+        self.assertIn("BIZ_GUIDE", source)
+        self.assertIn("build_guides.pages()", (ROOT / "build_extras.py").read_text(encoding="utf-8"))
+        self.assertIn(CANON.split("agentscouthq.com/")[1], (ROOT / "build_best.py").read_text(encoding="utf-8"))
+        self.assertIn(CANON.split("agentscouthq.com/")[1], (ROOT / "build_landing.py").read_text(encoding="utf-8"))
+        for rel in LINKED:
+            text = (ROOT / rel).read_text(encoding="utf-8")
+            self.assertIn("guides/how-to-choose-ai-agents-for-your-business.html", text, rel)
+        self.assertIn('content="index, follow"', self.hub)
+
+
+if __name__ == "__main__":
+    unittest.main()

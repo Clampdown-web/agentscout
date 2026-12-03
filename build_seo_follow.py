@@ -5,7 +5,8 @@ Fixes shipped HTML in place and is safe to re-run:
 - category ItemList entries for every tool the page actually links
 - ItemList on guide pages that list tools but had none
 - guide and category titles (<=60) and descriptions (<=156)
-- thin new tool pages stay noindex (the daily index cap), launch slices and outreach drafts noindex
+- thin new tool pages stay noindex (the daily index cap), and outreach drafts stay noindex
+- a launch week page that lists tools is index, follow with its own canonical; a thin closed week stays noindex
 - sitemap gains only indexable canonical URLs that were missing, with a git lastmod
 - one redirect chain flattened
 - rank-badge and poster dimensions for layout stability
@@ -18,7 +19,8 @@ from zoneinfo import ZoneInfo
 B = "https://agentscouthq.com/"
 TODAY = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 GUIDE_GLOBS = ("best/*.html", "mcp/*.html", "mcp/status/index.html", "s/*.html", "for/*.html", "tasks/*.html", "categories/*.html")
-THIN_NOINDEX = ("tools/1zheai.html", "tools/popnow.html")  # under 80 words, no enrichment record, not admitted
+# Owner, 2 Dec 2026: every tool page is indexable except Kagi Search. Do not noindex a thin tool.
+THIN_NOINDEX = ()
 
 
 def _read(path):
@@ -84,18 +86,29 @@ def _linked_tools(text):
     return slugs
 
 
-def _itemlist_slugs(data):
-    nodes = data.get("@graph") if isinstance(data, dict) and isinstance(data.get("@graph"), list) else []
+def _itemlist_node(data):
+    if not isinstance(data, dict):
+        return None
+    if data.get("@type") == "ItemList":
+        return data
+    nodes = data.get("@graph") if isinstance(data.get("@graph"), list) else []
     for n in nodes:
         if isinstance(n, dict) and n.get("@type") == "ItemList":
-            out = []
-            for item in n.get("itemListElement") or []:
-                url = item.get("url") or ""
-                m = re.search(r"/tools/([a-z0-9-]+)\.html", url)
-                if m:
-                    out.append(m.group(1))
-            return out, n.get("numberOfItems")
-    return None, None
+            return n
+    return None
+
+
+def _itemlist_slugs(data):
+    n = _itemlist_node(data)
+    if n is None:
+        return None, None
+    out = []
+    for item in n.get("itemListElement") or []:
+        url = item.get("url") or ""
+        m = re.search(r"/tools/([a-z0-9-]+)\.html", url)
+        if m:
+            out.append(m.group(1))
+    return out, n.get("numberOfItems")
 
 
 def _set_itemlist(text, slugs, names, list_name):
@@ -138,6 +151,20 @@ def _set_itemlist(text, slugs, names, list_name):
         return '<script type="application/ld+json">' + _dump(data) + "</script>"
 
     text2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, text, flags=re.S)
+    if not found:
+        def repl_top(m):
+            nonlocal found
+            if found:
+                return m.group(0)
+            try:
+                data = json.loads(m.group(1))
+            except Exception:
+                return m.group(0)
+            if not isinstance(data, dict) or data.get("@type") != "ItemList" or isinstance(data.get("@graph"), list):
+                return m.group(0)
+            found = True
+            return '<script type="application/ld+json">' + _dump({"@context": "https://schema.org", **node}) + "</script>"
+        text2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl_top, text2, flags=re.S)
     if not found:
         block = '<script type="application/ld+json">' + _dump({"@context": "https://schema.org", **node}) + "</script>"
         text2 = text2.replace("</head>", block + "</head>", 1)
@@ -270,6 +297,61 @@ def fit_guide_meta():
     return n
 
 
+INDEX_FOLLOW = '<meta name="robots" content="index, follow">'
+
+
+def _content_day(path):
+    """A date the page itself states. Used for sitemap lastmod when data/lastmod.json has no row."""
+    text = _read(path)
+    for pat in (
+        r'data-added="(\d{4}-\d{2}-\d{2})"',
+        r'data-pagefind-sort="date:(\d{4}-\d{2}-\d{2})"',
+        r'"dateModified"\s*:\s*"(\d{4}-\d{2}-\d{2})"',
+        r'datetime="(\d{4}-\d{2}-\d{2})"',
+    ):
+        found = re.findall(pat, text)
+        if found:
+            return max(found)
+    return _git_day(path)
+
+
+def _launch_indexable(path):
+    """A week archive with a real list stays indexable. A closed week under 10 tools does not.
+
+    build_growth marks a week indexable when it is the current week or it has at least 10 tools.
+    The follow-up used to noindex every launch file except the hub and point the canonical at
+    /launches/. Owner, 2 Dec 2026: the real week pages stay indexable with their own canonical.
+    """
+    text = _read(path)
+    if 'http-equiv="refresh"' in text[:4000]:
+        return False
+    if text.count("lb-card") >= 10:
+        return True
+    h1 = re.search(r"<h1[^>]*>(.*?)</h1>", text, flags=re.S)
+    title = re.sub(r"<[^>]+>", "", h1.group(1)) if h1 else ""
+    return "this week" in title.lower()
+
+
+def _index_self(path, loc):
+    """index, follow, and a canonical that is this page. Idempotent."""
+    p = Path(path)
+    text = p.read_text(encoding="utf-8")
+    orig = text
+    if 'name="robots" content="noindex' in text[:4000]:
+        text = re.sub(r'<meta name="robots" content="noindex[^"]*">', INDEX_FOLLOW, text, count=1)
+    elif 'name="robots"' not in text[:4000]:
+        text = text.replace("<head>", "<head>\n" + INDEX_FOLLOW, 1)
+    if 'rel="canonical"' in text:
+        text = re.sub(r'<link rel="canonical" href="[^"]*">', f'<link rel="canonical" href="{loc}">', text, count=1)
+    else:
+        text = text.replace("<head>", f'<head>\n<link rel="canonical" href="{loc}">', 1)
+    text = re.sub(r'(<meta property="og:url" content=")[^"]*', lambda m: m.group(1) + loc, text, count=1)
+    if text != orig:
+        p.write_text(text, encoding="utf-8")
+        return True
+    return False
+
+
 def _noindex(path, canonical=None):
     p = Path(path)
     if not p.exists():
@@ -346,7 +428,7 @@ def _sitemap_add(urls):
         canon = re.search(r'<link rel="canonical" href="([^"]+)"', text)
         if canon and canon.group(1).rstrip("/") != loc.rstrip("/"):
             continue
-        day = _git_day(rel)
+        day = _content_day(rel) or _git_day(rel)
         if not day or day > TODAY:
             continue
         rows.append(f"  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>")
@@ -417,10 +499,16 @@ def crawl():
     for rel in THIN_NOINDEX:
         n += _noindex(rel)
     hub = B + "launches/"
-    for path in Path("launches").glob("*.html"):
+    launch_urls = []
+    for path in sorted(Path("launches").glob("*.html")):
         if path.name == "index.html":
             continue
-        n += _noindex(path, hub)
+        loc = B + "launches/" + path.name
+        if _launch_indexable(path):
+            n += _index_self(path, loc)
+            launch_urls.append((str(path).replace("\\", "/"), loc))
+        else:
+            n += _noindex(path, hub)
     for path in Path("data/outreach").glob("*.html"):
         n += _noindex(path)
     _flatten_redirects()
@@ -428,7 +516,7 @@ def crawl():
     added = _sitemap_add([
         ("free-tools/ai-tool-launch-day-checklist.html", B + "free-tools/ai-tool-launch-day-checklist.html"),
         ("free-tools/roast-my-ai-tool-listing.html", B + "free-tools/roast-my-ai-tool-listing.html"),
-    ])
+    ] + launch_urls)
     dropped = _sitemap_drop_unindexable()
     return {"noindex": n, "sitemap_added": added, "sitemap_dropped": dropped}
 

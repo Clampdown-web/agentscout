@@ -1,18 +1,18 @@
 #!/usr/bin/env python3
-"""Block thin new listings and thin noindex-to-index flips.
+"""Block thin new listings. An existing page that becomes indexable is report-only.
 
 Reads docs/LISTING_RULES.md thresholds from data/listing_rules.json.
 
-Blocks (exit 1) apply only to a new listing, or to a page that flips from
-noindex to indexable, when the description is under the floor or the page
-is one repeated sentence. A flip also needs enriched content. Edits to a
-listing already on main are report-only.
+Blocks (exit 1) apply only to a new listing that misses the new-listing
+minimum. A page that is already on main, including one that flips from
+noindex to indexable, is report-only. The Nov 4 thin-page rule no longer
+blocks that flip.
 
-A row with copy_source of directory or research is held until CEO Grok or
-the SEO bot sets copy_reviewed, but only when that listing is not yet
-published. A hold ships noindex and does not fail the run. A listing that is
-already indexable stays indexable: the directory flag, a short description,
-and a repeated sentence are report-only. maker_submitted is not the hold key.
+A row with copy_source of directory or research is reported until CEO Grok or
+the SEO bot sets copy_reviewed. That flag does not noindex the page and does
+not fail the run. A listing that is already indexable stays indexable: the
+directory flag, a short description, and a repeated sentence are report-only.
+maker_submitted is not the hold key.
 
 Paid Fast-Track listings are enriched by enrich_fast_track_before_flip
 before a flip is judged. The gate does not fail the run for those listings.
@@ -382,10 +382,11 @@ def held_slugs(
     rules: dict | None = None,
     published: set[str] | None = None,
 ) -> list[str]:
-    """Slugs the build keeps noindex.
+    """Unpublished directory or research slugs, for the report.
 
-    published is the set of listings that already have an indexable page.
-    Those stay up. A directory or research flag on a live page is report-only.
+    The build does not noindex these slugs. published is the set of listings
+    that already have an indexable page. Those are left out of this list.
+    A directory or research flag on a live page is report-only.
     """
     rules = rules or load_rules()
     live = published or set()
@@ -757,7 +758,7 @@ def classify_listing(
             )
         message = (
             f"Held {_label(tool)}: copy_source is {source} and copy_reviewed has not been set "
-            f"by CEO Grok or the SEO bot. This listing is not yet published. It ships noindex and is left out of this run. "
+            f"by CEO Grok or the SEO bot. This listing is not yet published. It is not kept out of the index. "
             f"It does not fail the build or the pull request."
         )
         return "hold", message
@@ -796,10 +797,14 @@ def classify_listing(
         )
         return "report", message
 
+    if flip and not new:
+        return "report", (
+            f"Report only, {_label(tool)}: the page flips from noindex to indexable; {_join(reasons)}. "
+            f"The thin-page rule no longer blocks an existing page. It does not fail the build or the pull request."
+        )
+
     if flip and new:
         lead = "this new listing flips from noindex to indexable"
-    elif flip:
-        lead = "the page flips from noindex to indexable"
     else:
         lead = "this new listing"
     return "block", f"Blocked {_label(tool)}: {lead}; {_join(reasons)}."
@@ -956,9 +961,9 @@ def render_report(result: Result, rules: dict) -> str:
     cap = rules.get("daily_free_indexable_cap")
     return (
         "# Listing quality report\n\n"
-        "Existing listings that are already indexable are report-only. A block applies to a new listing or to a "
-        "noindex-to-indexable flip. A copy_source hold ships noindex only for a listing that is not yet published, "
-        "and it does not fail the run. An already indexable page stays in the index.\n\n"
+        "Existing listings are report-only, including a noindex-to-indexable flip. A block applies to a new listing "
+        "that misses the new-listing minimum. A copy_source note does not noindex a page and does not fail the run. "
+        "An already indexable page stays in the index.\n\n"
         f"Daily free indexable page cap recorded in the rules: {cap}.\n\n"
         "## Blocked\n\n"
         f"{blocked}\n\n"

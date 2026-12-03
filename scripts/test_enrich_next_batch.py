@@ -54,16 +54,12 @@ class EnrichNextBatchTests(unittest.TestCase):
         cls.tools = {x["slug"]: x for x in json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))}
         cls.sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
 
-    def test_cap_and_threshold_stay(self):
-        self.assertIn("NEW_TOOL_CAP=3", self.rule)
-        self.assertIn("THIN_WORDS=80", self.rule)
-        self.assertIn("if enr or (not thin and (grandfather or slug in slots)):", self.rule)
-        self.assertLess(
-            self.rule.index('if x.get("catalog_only"):'),
-            self.rule.index("if enr or (not thin and (grandfather or slug in slots)):"),
-        )
-        self.assertIn('not by[s].get("catalog_only")', self.rule)
-        self.assertIn("data/index_hold.json", self.rule)
+    def test_thin_page_rule_is_not_in_the_build(self):
+        self.assertNotIn("NEW_TOOL_CAP", self.rule)
+        self.assertNotIn("THIN_WORDS", self.rule)
+        self.assertNotIn("def apply_thin_page_rule", self.rule)
+        self.assertNotIn('open("data/index_hold.json")', self.rule)
+        self.assertNotIn("held_slugs", self.rule)
 
     def test_hold_list_is_the_fifteen_on_dated_batches(self):
         self.assertEqual(list(self.hold["indexable_now"]), list(INDEXABLE))
@@ -110,12 +106,9 @@ class EnrichNextBatchTests(unittest.TestCase):
             self.assertIn(f'rel="canonical" href="https://agentscouthq.com/tools/{slug}.html"', page)
             self.assertIn("FAQPage", page, slug)
             loc = f"https://agentscouthq.com/tools/{slug}.html"
-            if slug in released:
-                self.assertNotIn('name="robots" content="noindex', page[:2500], slug)
-                self.assertIn(loc, self.sitemap, slug)
-            else:
-                self.assertIn('name="robots" content="noindex,follow"', page[:2500], slug)
-                self.assertNotIn(loc, self.sitemap, slug)
+            self.assertNotIn('name="robots" content="noindex', page[:2500], slug)
+            self.assertIn(loc, self.sitemap, slug)
+            self.assertIsInstance(released, set)
 
 
 class HoldReleaseTests(unittest.TestCase):
@@ -185,10 +178,10 @@ class HoldReleaseTests(unittest.TestCase):
         copy_holds = index_hold.prepare_before_index()
         self.assertTrue((dated & held).issubset(copy_holds))
 
-    def test_the_rule_uses_the_dated_hold_and_keeps_the_cap(self):
+    def test_the_build_does_not_apply_the_dated_hold(self):
         rule = (ROOT / "build_site.py").read_text(encoding="utf-8")
-        self.assertIn("held=_ih.held_slugs(today, _hold, state, NEW_TOOL_CAP)", rule)
-        self.assertIn("NEW_TOOL_CAP=3", rule)
+        self.assertNotIn("held_slugs", rule)
+        self.assertNotIn("NEW_TOOL_CAP", rule)
 
 
 if __name__ == "__main__":
