@@ -90,9 +90,17 @@ class SeoFollowTests(unittest.TestCase):
         for path in Path("launches").glob("*.html"):
             if path.name == "index.html":
                 continue
-            head = path.read_text(encoding="utf-8")[:2500]
-            self.assertIn("noindex", head, path.name)
-            self.assertNotIn(f"https://agentscouthq.com/launches/{path.name}", sm)
+            text = path.read_text(encoding="utf-8")
+            head = text[:2500]
+            loc = f"https://agentscouthq.com/launches/{path.name}"
+            if seo._launch_indexable(path):
+                self.assertIn('content="index, follow"', head, path.name)
+                self.assertNotIn("noindex", head, path.name)
+                self.assertIn(f'<link rel="canonical" href="{loc}">', text, path.name)
+                self.assertIn(loc, sm, path.name)
+            else:
+                self.assertIn("noindex", head, path.name)
+                self.assertNotIn(loc, sm, path.name)
         redirects = json.loads(Path("redirects.json").read_text(encoding="utf-8"))
         self.assertEqual(redirects["tasks/evaluating-agents-guardrails.html"], "tasks/agent-security.html")
         page = Path("tasks/evaluating-agents-guardrails.html").read_text(encoding="utf-8")

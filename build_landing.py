@@ -267,9 +267,12 @@ BROWSER=lambda x,k:x["category"]=="browser/computer use" or k("browsing-the-web"
 # slug -> list of filters; the page shows the union of the top 25 of each (ranked), so both old lists survive the merge
 MERGED={"open-source-browser-agents":[lambda x,k:BROWSER(x,k) and x["pricing"] in OS,lambda x,k:BROWSER(x,k) and isfree(x)]}
 # Search pages that stay noindex,follow and out of the sitemap until they are
-# deliberately promoted. 2026-11-28: open-source-local-ai-agents replaced
-# s/self-hosted-local-ai-agents and would have been a third free indexable page.
-NOINDEX_SEARCH={"open-source-local-ai-agents"}
+# deliberately promoted. 2026-11-28 held open-source-local-ai-agents because it
+# would have been a third new free page that day. Owner, 2 Dec 2026: that list
+# and the modifier page open-source-ai-sre-agents are real lists, so both are
+# index, follow with their own canonical and both go in the sitemap.
+NOINDEX_SEARCH=set()
+INDEX_SEARCH={"open-source-local-ai-agents","open-source-ai-sre-agents"}
 def site_stats(t):
     """Directory-wide numbers for stat callouts, computed from tools.json at build time (never hand-written)."""
     return {"total":len(t),"categories":len({x["category"] for x in t})}
@@ -362,6 +365,7 @@ def search_pages(t,m,asof):
             body=body.replace('<p class="disclose">',f'<p style="margin-top:20px">Browser agents are one corner of AgentScout. <a href="../#directory">Browse all {ST["total"]:,} tools across {ST["categories"]} categories</a> to find the rest of your agent stack.</p><p class="disclose">',1)
         page=X.shell("../",title,desc,canon,body,ld)
         if s in NOINDEX_SEARCH: page=X.add_noindex(page)
+        elif s in INDEX_SEARCH: page=page.replace("<head>","<head>\n"+'<meta name="robots" content="index, follow">',1)
         open(f"s/{s}.html","w").write(page)
     canon=B+"s/"; title="Popular AI Agent Tool Lists (2026) · AgentScout"
     desc=f"{len(made)} focused lists of AI agent tools: free coding agents, open-source browser agents, Python frameworks, MCP servers, voice and more."[:158]
