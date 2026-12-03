@@ -68,7 +68,7 @@ def refresh_free_listing():
     blk=(f'<h3 style="font-size:16px;margin:0 0 8px">Get listed free</h3>{cmp_table()}'
          '<p style="margin:0 0 16px"><a href="submit.html#free-form">Submit your tool free ($0) →</a> · '
          '<a href="sponsor.html#packages">Compare all 4 packages ($0 / $15 / $49 / $99) →</a></p>')
-    s=place_block(open("index.html",encoding="utf-8").read(),"free",blk,'<h3 style="font-size:16px;margin:0 0 8px">FAQ</h3>',after=False)
+    s=place_block(open("index.html",encoding="utf-8").read(),"free",blk,'<h3 style="font-size:16px;margin:0 0 8px">More questions</h3>',after=False)
     open("index.html","w",encoding="utf-8").write(s)
     u=open("submit.html",encoding="utf-8").read()
     if "<!--/xl:submit-->" in u:

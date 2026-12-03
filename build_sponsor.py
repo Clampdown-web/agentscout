@@ -229,8 +229,8 @@ def build(t):
       <div class="rstat"><b data-live-tools>{fmt(total)}</b><span>Tools indexed (daily link check)</span></div>
       <div class="rstat"><b data-live-mcp>{fmt(mcp_cnt)}</b><span>MCP servers tracked</span></div>
       <div class="rstat"><b data-live-pages>{fmt(pages)}+</b><span>Sitemap pages</span></div>
-      <div class="rstat"><b data-live-pv30>{fmt(pv30)}+</b><span>30d pageviews (<span data-live-pv7>{fmt(pv7)}+</span>/wk)</span></div>
-      <div class="rstat"><b data-live-x-followers>{fmt(comb_f)}+</b><span>X reach (@clampdown19 + @AgentScoutHQ)</span></div>
+      <div class="rstat"><b data-live-pv30>{fmt(pv30)}+</b><span>30-day pageviews</span></div>
+      <div class="rstat"><b data-live-x-followers>{fmt(comb_f)}+</b><span>X reach (2 accounts)</span></div>
     </div>
 
     {cards_html}
