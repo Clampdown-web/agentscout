@@ -311,29 +311,6 @@ def _health_at(repo: Path, rev: str) -> dict[str, str]:
     return files
 
 
-def _gh_json(argv: list[str], run) -> list:
-    result = run(argv)
-    if result.returncode != 0:
-        detail = (result.stderr or result.stdout or "gh failed").strip()
-        raise RuntimeError(detail)
-    payload = json.loads(result.stdout or "[]")
-    if not isinstance(payload, list):
-        raise RuntimeError("unexpected gh JSON")
-    return payload
-
-
-def list_open_health_prs(slug: str, run=None) -> list[dict]:
-    run = run or run_cmd
-    rows = _gh_json(
-        [
-            "gh", "pr", "list", "--repo", slug, "--state", "open", "--limit", "100",
-            "--json", "number,headRefName,updatedAt,isCrossRepository",
-        ],
-        run,
-    )
-    return select_health_prs(rows)
-
-
 def _clip(text: str, limit: int = 400) -> str:
     collapsed = " ".join((text or "").split())
     if len(collapsed) <= limit:
@@ -344,6 +321,8 @@ def _clip(text: str, limit: int = 400) -> str:
 def _gh_label(argv: list[str]) -> str:
     if len(argv) >= 3 and argv[0] == "gh" and argv[1] == "run":
         return f"gh run {argv[2]}"
+    if len(argv) >= 3 and argv[0] == "gh" and argv[1] == "pr":
+        return f"gh pr {argv[2]}"
     if len(argv) >= 2 and argv[0] == "gh" and argv[1] == "api":
         return "gh api"
     return "gh"
@@ -387,6 +366,38 @@ def _gh_json(run, argv: list[str], pause, attempts: int, retry_seconds: float, e
         if attempt < attempts:
             pause(retry_seconds)
     return None, detail
+
+
+def list_open_health_prs(
+    slug: str,
+    run=None,
+    *,
+    sleep=None,
+    attempts: int = GH_ATTEMPTS,
+    retry_seconds: float = GH_RETRY_SECONDS,
+) -> list[dict]:
+    """List open bot/mcp-health pull requests.
+
+    A failed `gh pr list` is retried, then raised. An empty list means GitHub
+    reported no open pull requests. Carry must not treat a failed list as
+    nothing to carry, or an unmerged handshake day is dropped.
+    """
+    run = run or run_cmd
+    pause = sleep or time.sleep
+    payload, err = _gh_json(
+        run,
+        [
+            "gh", "pr", "list", "--repo", slug, "--state", "open", "--limit", "100",
+            "--json", "number,headRefName,updatedAt,isCrossRepository",
+        ],
+        pause,
+        attempts,
+        retry_seconds,
+        "list",
+    )
+    if err:
+        raise RuntimeError(f"gh pr list failed: {err}")
+    return select_health_prs(payload)
 
 
 def _list_runs_argv(slug: str, workflow: str, branch: str) -> list[str]:

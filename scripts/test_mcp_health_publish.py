@@ -749,5 +749,118 @@ class CheckWaitTests(unittest.TestCase):
         self.assertIn("security.yml timed out", buf.getvalue())
 
 
+class OpenHealthPrTests(unittest.TestCase):
+    """The carry step lists open bot/mcp-health pull requests through _gh_json.
+
+    The 3 Dec 2026 run crashed here: a leftover 2-arg _gh_json was shadowed by
+    the retry helper, so list_open_health_prs raised TypeError before any probe.
+    """
+
+    def _result(self, returncode=0, stdout="", stderr=""):
+        class Result:
+            pass
+
+        result = Result()
+        result.returncode = returncode
+        result.stdout = stdout
+        result.stderr = stderr
+        return result
+
+    def test_lists_open_bot_pull_requests(self):
+        calls = []
+
+        def run(argv, **_kwargs):
+            calls.append(list(argv))
+            return self._result(stdout=json.dumps([
+                {
+                    "number": 267,
+                    "headRefName": "bot/mcp-health-2026-12-02-46927403332",
+                    "updatedAt": "2026-12-02T00:00:00Z",
+                },
+                {
+                    "number": 1,
+                    "headRefName": "feature",
+                    "updatedAt": "2026-12-03T00:00:00Z",
+                },
+            ]))
+
+        rows = publish.list_open_health_prs(
+            "Clampdown-web/agentscout", run, sleep=lambda _seconds: None,
+        )
+        self.assertEqual([row["number"] for row in rows], [267])
+        self.assertEqual(calls[0][:4], ["gh", "pr", "list", "--repo"])
+        self.assertIn("Clampdown-web/agentscout", calls[0])
+        self.assertEqual(len(calls), 1)
+
+    def test_a_failed_pr_list_is_retried_then_raises(self):
+        calls = {"n": 0}
+        slept = []
+
+        def run(_argv, **_kwargs):
+            calls["n"] += 1
+            return self._result(returncode=1, stderr="HTTP 502: bad gateway\n")
+
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            with self.assertRaises(RuntimeError) as caught:
+                publish.list_open_health_prs(
+                    "Clampdown-web/agentscout",
+                    run,
+                    sleep=lambda seconds: slept.append(seconds),
+                )
+        self.assertIn("gh pr list failed: HTTP 502: bad gateway", str(caught.exception))
+        self.assertIn("gh pr list failed: HTTP 502: bad gateway", buf.getvalue())
+        self.assertEqual(calls["n"], publish.GH_ATTEMPTS)
+        self.assertEqual(slept, [publish.GH_RETRY_SECONDS] * (publish.GH_ATTEMPTS - 1))
+
+    def test_a_failed_pr_list_is_retried_then_succeeds(self):
+        calls = {"n": 0}
+
+        def run(_argv, **_kwargs):
+            calls["n"] += 1
+            if calls["n"] == 1:
+                return self._result(returncode=1, stderr="temporary error")
+            return self._result(stdout=json.dumps([{
+                "number": 267,
+                "headRefName": "bot/mcp-health-2026-12-02-46927403332",
+                "updatedAt": "2026-12-02T00:00:00Z",
+            }]))
+
+        buf = io.StringIO()
+        with contextlib.redirect_stderr(buf):
+            rows = publish.list_open_health_prs(
+                "Clampdown-web/agentscout", run, sleep=lambda _seconds: None,
+            )
+        self.assertEqual([row["number"] for row in rows], [267])
+        self.assertIn("gh pr list failed: temporary error", buf.getvalue())
+        self.assertEqual(calls["n"], 2)
+
+    def test_unexpected_pr_list_json_is_not_treated_as_empty(self):
+        def run(_argv, **_kwargs):
+            return self._result(stdout='{"message":"nope"}')
+
+        with contextlib.redirect_stderr(io.StringIO()):
+            with self.assertRaises(RuntimeError) as caught:
+                publish.list_open_health_prs(
+                    "Clampdown-web/agentscout",
+                    run,
+                    sleep=lambda _seconds: None,
+                    attempts=1,
+                )
+        self.assertIn("unexpected gh JSON", str(caught.exception))
+
+    def test_one_gh_json_helper(self):
+        import inspect
+
+        defs = [
+            line.strip()
+            for line in inspect.getsource(publish).splitlines()
+            if line.startswith("def _gh_json(")
+        ]
+        self.assertEqual(defs, [
+            "def _gh_json(run, argv: list[str], pause, attempts: int, retry_seconds: float, expect: str):",
+        ])
+
+
 if __name__ == "__main__":
     unittest.main()
