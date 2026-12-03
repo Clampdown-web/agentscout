@@ -19,7 +19,8 @@ from zoneinfo import ZoneInfo
 B = "https://agentscouthq.com/"
 TODAY = datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 GUIDE_GLOBS = ("best/*.html", "mcp/*.html", "mcp/status/index.html", "s/*.html", "for/*.html", "tasks/*.html", "categories/*.html")
-THIN_NOINDEX = ("tools/1zheai.html", "tools/popnow.html")  # under 80 words, no enrichment record, not admitted
+# Owner, 2 Dec 2026: every tool page is indexable except Kagi Search. Do not noindex a thin tool.
+THIN_NOINDEX = ()
 
 
 def _read(path):
@@ -85,18 +86,29 @@ def _linked_tools(text):
     return slugs
 
 
-def _itemlist_slugs(data):
-    nodes = data.get("@graph") if isinstance(data, dict) and isinstance(data.get("@graph"), list) else []
+def _itemlist_node(data):
+    if not isinstance(data, dict):
+        return None
+    if data.get("@type") == "ItemList":
+        return data
+    nodes = data.get("@graph") if isinstance(data.get("@graph"), list) else []
     for n in nodes:
         if isinstance(n, dict) and n.get("@type") == "ItemList":
-            out = []
-            for item in n.get("itemListElement") or []:
-                url = item.get("url") or ""
-                m = re.search(r"/tools/([a-z0-9-]+)\.html", url)
-                if m:
-                    out.append(m.group(1))
-            return out, n.get("numberOfItems")
-    return None, None
+            return n
+    return None
+
+
+def _itemlist_slugs(data):
+    n = _itemlist_node(data)
+    if n is None:
+        return None, None
+    out = []
+    for item in n.get("itemListElement") or []:
+        url = item.get("url") or ""
+        m = re.search(r"/tools/([a-z0-9-]+)\.html", url)
+        if m:
+            out.append(m.group(1))
+    return out, n.get("numberOfItems")
 
 
 def _set_itemlist(text, slugs, names, list_name):
@@ -139,6 +151,20 @@ def _set_itemlist(text, slugs, names, list_name):
         return '<script type="application/ld+json">' + _dump(data) + "</script>"
 
     text2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, text, flags=re.S)
+    if not found:
+        def repl_top(m):
+            nonlocal found
+            if found:
+                return m.group(0)
+            try:
+                data = json.loads(m.group(1))
+            except Exception:
+                return m.group(0)
+            if not isinstance(data, dict) or data.get("@type") != "ItemList" or isinstance(data.get("@graph"), list):
+                return m.group(0)
+            found = True
+            return '<script type="application/ld+json">' + _dump({"@context": "https://schema.org", **node}) + "</script>"
+        text2 = re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl_top, text2, flags=re.S)
     if not found:
         block = '<script type="application/ld+json">' + _dump({"@context": "https://schema.org", **node}) + "</script>"
         text2 = text2.replace("</head>", block + "</head>", 1)

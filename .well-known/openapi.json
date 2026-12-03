@@ -378,6 +378,12 @@
         },
         "submitted": {
          "type": "string"
+        },
+        "link_status": {
+         "type": "string"
+        },
+        "checked": {
+         "type": "string"
         }
        },
        "required": [
@@ -1244,7 +1250,10 @@
          "type": "string"
         },
         "tool": {
-         "type": "null"
+         "type": [
+          "null",
+          "string"
+         ]
         },
         "summary": {
          "type": "string"

@@ -74,12 +74,14 @@ class SeoFollowTests(unittest.TestCase):
                 self.assertGreaterEqual(len(title), 12, path)
                 self.assertGreaterEqual(len(desc), 40, path)
 
-    def test_thin_tools_stay_out_of_the_sitemap(self):
+    def test_thin_tools_stay_in_the_sitemap(self):
+        """Owner, 2 Dec 2026: a short tool page stays indexable. Kagi Search is the exception."""
         sm = Path("sitemap.xml").read_text(encoding="utf-8")
-        for rel in seo.THIN_NOINDEX:
+        self.assertEqual(seo.THIN_NOINDEX, ())
+        for rel in ("tools/1zheai.html", "tools/popnow.html"):
             text = Path(rel).read_text(encoding="utf-8")[:2500]
-            self.assertIn('content="noindex,follow"', text, rel)
-            self.assertNotIn(f"https://agentscouthq.com/{rel}", sm, rel)
+            self.assertNotIn('content="noindex', text, rel)
+            self.assertIn(f"https://agentscouthq.com/{rel}", sm, rel)
 
     def test_crawl_targets(self):
         sm = Path("sitemap.xml").read_text(encoding="utf-8")

@@ -9836,6 +9836,7 @@
 "images-design"
 ],
 "netdata": [
+"planning-tasks",
 "observability",
 "mcp-servers"
 ],
@@ -10017,6 +10018,7 @@
 "mcp-servers"
 ],
 "learn-claude-code": [
+"fine-tuning",
 "agent-frameworks"
 ],
 "openclaude": [],
@@ -10048,7 +10050,9 @@
 "images-design"
 ],
 "team9": [],
-"nano-banana-pro-prompts-recommend-skill": [],
+"nano-banana-pro-prompts-recommend-skill": [
+"agent-frameworks"
+],
 "opengui": [
 "planning-tasks",
 "voice-phone",
@@ -10539,7 +10543,9 @@
 ],
 "storybook": [
 "vector-rag",
-"mcp-servers"
+"voice-phone",
+"mcp-servers",
+"rules-config"
 ],
 "swe-agent": [],
 "continue": [
@@ -13877,8 +13883,7 @@
 "mobile"
 ],
 "trendradar": [
-"chat-app-agents",
-"email-agents",
+"observability",
 "mcp-servers",
 "local-models"
 ],
@@ -19731,9 +19736,8 @@
 ],
 "scientific-agent-skills": [
 "text-to-sql",
-"computer-use",
+"sales-agents",
 "agent-frameworks",
-"local-models",
 "rules-config"
 ],
 "skillopt": [
@@ -19889,6 +19893,7 @@
 "images-design"
 ],
 "t3-code": [
+"agent-payments",
 "parallel-orchestration",
 "computer-use",
 "local-models",
@@ -22271,5 +22276,118 @@
 "images-design",
 "mobile",
 "rules-config"
+],
+"memefx-ai": [
+"agent-payments",
+"video-editing",
+"video"
+],
+"aifontgen": [
+"planning-tasks",
+"images-design"
+],
+"clickpop": [
+"planning-tasks",
+"marketing-agents",
+"stem-separation",
+"video",
+"mobile"
+],
+"luvvoice": [
+"planning-tasks",
+"voice-phone",
+"browser-automation",
+"dialogue-cleanup",
+"ai-dubbing-voices",
+"vocal-tuning"
+],
+"commentify": [
+"planning-tasks",
+"voice-phone",
+"sales-agents"
+],
+"vibe-video": [
+"planning-tasks",
+"computer-use",
+"video-editing",
+"video"
+],
+"hog3": [],
+"flowvideogen": [
+"video-editing",
+"video"
+],
+"agentero": [
+"vector-rag",
+"research-agents",
+"agent-frameworks"
+],
+"girru": [
+"voice-phone",
+"computer-use",
+"mcp-servers",
+"local-models",
+"mobile",
+"rules-config"
+],
+"kandev": [
+"code-review",
+"parallel-orchestration",
+"planning-tasks",
+"voice-phone",
+"workflow-automation"
+],
+"cezar": [
+"parallel-orchestration",
+"multi-agent",
+"local-models",
+"stem-separation"
+],
+"parallel-code": [
+"parallel-orchestration"
+],
+"sozoro": [
+"code-review",
+"voice-phone",
+"computer-use",
+"local-models",
+"mobile"
+],
+"dinotty": [
+"browser-automation",
+"local-models",
+"terminal-agents"
+],
+"wenlan": [
+"agent-memory",
+"agent-frameworks",
+"rules-config"
+],
+"bex": [
+"parallel-orchestration"
+],
+"everyinfra": [
+"search-apis",
+"mcp-servers"
+],
+"autorag": [
+"voice-phone",
+"sales-agents",
+"computer-use",
+"stem-separation"
+],
+"mcp-memory-service": [
+"codebase-context",
+"agent-memory",
+"computer-use",
+"observability",
+"multi-agent",
+"local-models",
+"terminal-agents"
+],
+"autolith": [
+"agent-memory",
+"voice-phone",
+"research-agents"
 ]
 }
