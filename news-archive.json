@@ -1,7 +1,52 @@
 {
- "updated": "2026-12-02T04:32:22Z",
+ "updated": "2026-12-03T04:28:54Z",
  "days": 30,
  "items": [
+  {
+   "title": "Salesforce says a personal agent is included and a company agent will be metered",
+   "source": "Salesforce",
+   "url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/",
+   "date": "2026-12-02T21:05:00Z",
+   "tool": null,
+   "summary": "Salesforce says a person can connect their own agent to their account on current editions at no extra charge, because that agent can do only what the person can already do. Each licensed user adds a monthly pool of agent actions, 200 on the starter editions and 12,500 on the top editions, shared across the company and reset every month. Salesforce says a typical user in its test stayed under 200. Agents that run for the whole company, with no person attached, will be metered from the first action. A simple change to one record is priced at one cent, and work that crosses records or sets off an automated process is priced at ten cents. Nothing is billed yet. Metering starts only after at least 30 days of written notice, and every agent has to register under its own name. Personal agents are set to become generally available on December 8.",
+   "page": "news/2026/12/salesforce-says-a-personal-agent-is-included-and-a-company-agent-will.html"
+  },
+  {
+   "title": "Superhuman lets a team build agents that work inside a shared document",
+   "source": "Superhuman",
+   "url": "https://blog.superhuman.com/introducing-agents-in-superhuman-docs/",
+   "date": "2026-12-02T16:34:36Z",
+   "tool": null,
+   "summary": "Superhuman says agents can now work inside Docs, in beta, for Pro and Team plans. A person describes the agent in plain language, names the tools it should use, and sets what wakes it up. Mentioning the agent in a comment, on the page, or on a card hands it the task, and it answers in the same thread. An agent can also wake when a page is added or a table changes, even if nobody has the document open. Access works like a teammate's. Share a document with the agent, or let it run as you, and taking it off the document stops it. Every edit names the agent and the person who allowed the change. Enterprise plans are not included yet.",
+   "page": "news/2026/12/superhuman-lets-a-team-build-agents-that-work-inside-a-shared-document.html"
+  },
+  {
+   "title": "Yandex opens its personal agent to every Alice subscriber",
+   "source": "Yandex",
+   "url": "https://yandex.com/company/news/2026-12-02",
+   "date": "2026-12-02T15:49:55Z",
+   "tool": null,
+   "summary": "Yandex says its personal agent, Do it, is now open to every Alice subscriber, after a beta. A person describes the task in the chat, and the agent chooses the services, browses, places calls, and brings the results back into the same conversation. People pick which plugins to connect from an open catalog. The agent can repeat a task on a schedule, such as a weekday morning note of the calendar and the mail that needs a reply, and it can write a small program the person can download. Purchases and bookings still wait for approval, and each person gets a separate virtual computer. During the beta, more than 9,000 people sent over 600,000 requests. For the next two weeks subscribers get a higher task limit, and someone new can start a 30-day trial.",
+   "page": "news/2026/12/yandex-opens-its-personal-agent-to-every-alice-subscriber.html"
+  },
+  {
+   "title": "OpenAI brings its proactive assistant to ChatGPT Plus worldwide",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
+   "date": "2026-12-02T14:35:00Z",
+   "tool": null,
+   "summary": "TechCrunch reports that OpenAI is bringing dots, its proactive assistant, to the ChatGPT Plus plan worldwide, including the European Economic Area, the United Kingdom, and Switzerland. The assistant is also reaching the business and premium plans. It keeps a virtual computer, remembers earlier chats, and can use more than 10,000 connected apps to book a table, order groceries, or draft a message. It can watch a page for a price drop or a schedule change. A person can open a view of what it is doing and stop a task. With approval, it can sign in through a password manager, and Plus subscribers in the United States can pay through a wallet. Texting the assistant is still limited to some Pro users in the United States, Canada, and Mexico.",
+   "page": "news/2026/12/openai-brings-its-proactive-assistant-to-chatgpt-plus-worldwide.html"
+  },
+  {
+   "title": "Ora raises 75 million dollars to make websites ready for agents",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
+   "date": "2026-12-02T13:00:00Z",
+   "tool": "make",
+   "summary": "TechCrunch reports that Ora has come out of stealth with 75 million dollars, a seed round led by Sequoia and Index Ventures and a later round led by Bessemer. After the investment the company is valued at 435 million dollars. Ora wants a business to serve agents without rebuilding its site. Founder Assaf Elovic says an agent that has to click through a site built for people can use 45 times as many tokens as one that gets a cleaner path, and he calls that gap an agent tax. A business can submit its address and get a score for how well agents can use the site. Ora says dozens of customers pay, including MongoDB and Vercel, and more than 160,000 businesses have run the score more than once. Elovic says the company is also talking with Google, Anthropic, and OpenAI about how agents should use online services.",
+   "page": "news/2026/12/ora-raises-75-million-dollars-to-make-websites-ready-for-agents.html"
+  },
   {
    "title": "Sones raises about 1 million dollars for a personal agent that can book and call",
    "source": "EU-Startups",
@@ -10,6 +55,24 @@
    "tool": null,
    "summary": "EU-Startups reports that London-based Sones raised a pre-seed round of 920,600 euros, about 1 million dollars, led by Future Present. The agent can be reached by text or a phone call, and it works across email, calendars, and chat. Sones says it can book, negotiate, cancel, and follow up, and that it phones its owner when a decision cannot wait. A shared mode lets one person's agent coordinate with another's, but only after a check of what each owner allowed to be shared. The company says the agent is free and that the new money will go to the product and the team.",
    "page": "news/2026/12/sones-raises-about-1-million-dollars-for-a-personal-agent-that-can.html"
+  },
+  {
+   "title": "Allen Institute releases open agents that browse by looking at the page",
+   "source": "Allen Institute for AI",
+   "url": "https://allenai.org/blog/molmoweb2",
+   "date": "2026-12-02T08:56:54Z",
+   "tool": null,
+   "summary": "The Allen Institute for AI says it has released MolmoWeb 2, a set of open agents that use a web page the way a person does, by seeing it and choosing what to click. The release includes the weights, the training data, the training code, and a written report, in three sizes. On a test of tasks across live sites, the institute says practice with a judge scoring each attempt raised the largest model's success from 64.8 percent to 75.3 percent. A smaller set of examples taught it to refuse harmful requests, and that refusal rate held at 95.5 percent after the later training. The scores are the institute's own. This is separate from the research agent the institute released the day before.",
+   "page": "news/2026/12/allen-institute-releases-open-agents-that-browse-by-looking-at-the.html"
+  },
+  {
+   "title": "OpenAI and Salesforce bring customer workflows into ChatGPT",
+   "source": "OpenAI",
+   "url": "https://openai.com/index/expanding-our-salesforce-partnership",
+   "date": "2026-12-02T01:05:00Z",
+   "tool": null,
+   "summary": "OpenAI says it is expanding its work with Salesforce so sales, marketing, and revenue teams can use Salesforce workflows inside ChatGPT. The updated plugin is in beta. A person can talk through an account by voice, and a dot can keep a briefing current and flag a change in Slack. The new skills cover the sales pipeline, campaign prep, and quotes that still go through Salesforce's own approvals. Salesforce will also give its developers and knowledge workers ChatGPT's business plan and its coding assistant. Admins decide who may use the plugin and whether it may write, and Salesforce still applies the person's existing permissions. A separate data plugin for charts is available now, with more features planned.",
+   "page": "news/2026/12/openai-and-salesforce-bring-customer-workflows-into-chatgpt.html"
   },
   {
    "title": "Octopus lets a coding assistant sign in without an API key",
@@ -1238,22 +1301,6 @@
    "date": "2026-11-03T09:03:38Z",
    "tool": "make",
    "page": "news/2026/11/before-you-buy-an-ai-agent-make-it-pass-an-exit-test.html"
-  },
-  {
-   "title": "'Rogue' AI agent went haywire at tech company. The CEO is still 'bullish' on the…",
-   "source": "Breaking News, Latest News and Videos",
-   "url": "https://news.google.com/rss/articles/CBMimwFBVV95cUxOZFFmb1kzMDlmOVBhcXh6aWJtd3c0WDdxaDFfQ05tdVJBZHJNRlFLSG1RYTRnb0N1a1d2SlQxbFJjYkRkQWJMUGhDYktmemhTVGFCSzQ3bHZURmZwMmpCbHI1MkhhQ3AwS3BKcE9mblhBVnNfWDRnVVBIX0tmMkJ6MVVOcnR1cXJmZWJJWThwSElKZUI4SmpLUnJLSdIBoAFBVV95cUxPMXFLMjFFOWJkUzlyTmJILWZ3UjhfdEZ2OXlzbGJEZVJwaklnc3dRZzQ4SV9lUDJBc0YxdjY0Z2xTaXNCV1VEcE85Q3BMVVY4Y2lFXzU5Wks0ZXB4c19rVG9TaTZNLUxqSkF2a002akx6ejFHbXVVOGRzc1c0UDZraXNaTzgtWmRzamFldi1zYU02ay1zRUN2X19qS005enZm?oc=5",
-   "date": "2026-11-02T21:43:26Z",
-   "tool": "rogue",
-   "page": "news/2026/11/rogue-ai-agent-went-haywire-at-tech-company-the-ceo-is-still-bullish.html"
-  },
-  {
-   "title": "Uber Builds MCP Gateway to Govern Access to 800+ Servers and 5,000+ AI Agent Tools",
-   "source": "infoq.com",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTFAwYTRmTzZjT1YyVjRJMnpNcGQxMjRKZFZJN0tXYTlscmRub0pGdDVuMmxfVm5BaE0yV3ZTQjVBay1TZmVkYlhuUmhTaVJYX3NFTlE2VDVYNTJjUWFUX2x1QUt2b3piN0xRYjMwbDlvUQ?oc=5",
-   "date": "2026-11-02T13:53:31Z",
-   "tool": "mcp-gateway",
-   "page": "news/2026/11/uber-builds-mcp-gateway-to-govern-access-to-800-servers-and-5-000-ai.html"
   }
  ]
 }

@@ -435,7 +435,7 @@
   "pricing": "See site"
  },
  "agent-rescue-desk-production-triage": {
-  "link": "Error",
+  "link": "Not responding",
   "name": "Agent Rescue Desk Production Triage",
   "pricing": "See site"
  },
@@ -525,7 +525,7 @@
   "pricing": "See site"
  },
  "agentkey": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "AgentKey",
   "pricing": "Paid"
  },
@@ -2095,7 +2095,7 @@
   "pricing": "See site"
  },
  "berthtime": {
-  "link": "Error",
+  "link": "OK",
   "name": "BerthTime",
   "pricing": "See site"
  },
@@ -4975,7 +4975,7 @@
   "pricing": "See site"
  },
  "drapecut": {
-  "link": "Error",
+  "link": "OK",
   "name": "DrapeCut",
   "pricing": "See site"
  },
@@ -5415,7 +5415,7 @@
   "pricing": "See site"
  },
  "esg-hub-mcp-server": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "ESG Hub MCP Server",
   "pricing": "See site"
  },
@@ -5473,6 +5473,11 @@
   "link": "OK",
   "name": "EveryAI",
   "pricing": "See site"
+ },
+ "everyinfra": {
+  "link": "OK",
+  "name": "EveryInfra",
+  "pricing": "Usage-based"
  },
  "everything-search": {
   "link": "OK",
@@ -5930,7 +5935,7 @@
   "pricing": "See site"
  },
  "firmenwatch-swiss-company-register": {
-  "link": "Error",
+  "link": "Not responding",
   "name": "Firmenwatch \u2014 Swiss Company Register",
   "pricing": "See site"
  },
@@ -9270,7 +9275,7 @@
   "pricing": "See site"
  },
  "leviathan-systems-public-content": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Leviathan Systems Public Content",
   "pricing": "See site"
  },
@@ -9965,7 +9970,7 @@
   "pricing": "See site"
  },
  "manylives-paid-tools": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "ManyLives paid tools",
   "pricing": "Open source"
  },
@@ -10262,6 +10267,11 @@
  "mcp-massive": {
   "link": "OK",
   "name": "Mcp_Massive",
+  "pricing": "Open source"
+ },
+ "mcp-memory-service": {
+  "link": "OK",
+  "name": "MCP Memory Service",
   "pricing": "Open source"
  },
  "mcp-nixos": {
@@ -10910,7 +10920,7 @@
   "pricing": "See site"
  },
  "moovtips-digital-agency": {
-  "link": "Error",
+  "link": "OK",
   "name": "Moovtips \u2014 digital agency",
   "pricing": "See site"
  },
@@ -13825,7 +13835,7 @@
   "pricing": "See site"
  },
  "quizoffice": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "QuizOffice",
   "pricing": "See site"
  },
@@ -13835,7 +13845,7 @@
   "pricing": "See site"
  },
  "quran-reels-mcp": {
-  "link": "Error",
+  "link": "OK",
   "name": "Quran Reels MCP",
   "pricing": "See site"
  },
@@ -16045,7 +16055,7 @@
   "pricing": "Open source"
  },
  "wolfram-mcp": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Wolfram MCP",
   "pricing": "Paid"
  },

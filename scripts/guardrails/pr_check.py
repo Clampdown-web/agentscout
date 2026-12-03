@@ -2,12 +2,11 @@
 """Fail a pull request that publishes pages without the matching build output.
 
 Reads the diff of BASE_SHA...HEAD_SHA and the pull-request body in PR_BODY.
-MAIN_REF is the branch already on main (origin/main in CI). The daily free cap
-(DAILY_CAP) and paid sub-cap (PAID_DAILY_CAP) count newly added HTML files only.
-A tool page that already exists, including one that loses noindex and joins the
-sitemap, is not a new page and does not count. The caps use main's history,
-tools.json on main and the PR head, and the America/Los_Angeles committer date.
-Paid listings are excluded from the free cap.
+MAIN_REF is the branch already on main (origin/main in CI). A tool page
+that already exists, including one that loses noindex and joins the sitemap,
+is not a new page. Owner decision, 2 Dec 2026: there is no daily cap on new
+indexable pages, free or paid. The count is reported in the pull request and
+does not fail this check.
 
 It also runs scripts/lint_listing_copy.py on listing fields added or
 changed in the PR (description, pricing_detail, long, features, FAQ answers),
@@ -39,11 +38,8 @@ if str(GUARDS) not in sys.path:
 import listing_quality_gate
 
 from pages import (
-    DAILY_CAP,
     HEURISTIC,
-    PAID_DAILY_CAP,
     canonical_problem,
-    classify_indexable,
     describe_outputs,
     is_noindex,
     is_published_html,
@@ -51,7 +47,6 @@ from pages import (
     normalize_url,
     output_satisfies,
     page_public_url,
-    paid_slugs_from_tools_json,
     reason_problem,
     sitemap_locs,
     source_outputs,
@@ -151,13 +146,6 @@ def additions_today(repo: Path, main_ref: str, today: date) -> tuple[list[str], 
     return added, None
 
 
-def _format_list(items: list[str], limit: int = 12) -> str:
-    if len(items) <= limit:
-        return ", ".join(items) if items else "(none)"
-    rest = len(items) - limit
-    return ", ".join(items[:limit]) + f", and {rest} more"
-
-
 def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: date) -> list[str]:
     rows, diff_error = _name_status(repo, base, head)
     if diff_error:
@@ -234,57 +222,17 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
     if reason:
         failures.append(reason)
 
-    capped_labels: list[str] = []
-    pr_norms: set[str] = set()
-    for path, url, noindex in new_pages:
-        norm = normalize_url(url)
-        if noindex or norm not in added_norms:
+    # Owner decision, 2 Dec 2026: new indexable pages are not capped. A short
+    # main history still fails, because the sitemap diff would be incomplete.
+    new_indexable = False
+    for _path, url, noindex in new_pages:
+        if noindex or normalize_url(url) not in added_norms:
             continue
-        pr_norms.add(norm)
-        capped_labels.append(f"{path} ({url})")
-
-    already, history_error = additions_today(repo, main_ref, today)
-    if capped_labels and history_error:
+        new_indexable = True
+        break
+    _already, history_error = additions_today(repo, main_ref, today)
+    if new_indexable and history_error:
         failures.append(history_error)
-    elif capped_labels:
-        already_norms = {normalize_url(url) for url in already}
-        paid_slugs = paid_slugs_from_tools_json(_blob(repo, head, "tools.json") or "")
-        paid_slugs |= paid_slugs_from_tools_json(_blob(repo, main_ref, "tools.json") or "")
-        paid_slugs |= paid_slugs_from_tools_json(_blob(repo, sitemap_base, "tools.json") or "")
-        already_list = list(already_norms)
-        pr_list = list(pr_norms)
-        already_free, already_paid = classify_indexable(already_list, paid_slugs)
-        pr_free, pr_paid = classify_indexable(pr_list, paid_slugs)
-        # URLs in both the PR and main today should not be double-counted.
-        already_free = [u for u in already_free if u not in pr_norms]
-        already_paid = [u for u in already_paid if u not in pr_norms]
-        free_combined = set(pr_free) | set(already_free)
-        paid_combined = set(pr_paid) | set(already_paid)
-        if len(free_combined) > DAILY_CAP:
-            failures.append(
-                f"This PR adds {len(pr_free)} new free indexable "
-                f"{'page' if len(pr_free) == 1 else 'pages'} that sitemap.xml newly lists, "
-                f"and main already added {len(already_free)} free sitemap "
-                f"{'URL' if len(already_free) == 1 else 'URLs'} on {today.isoformat()} "
-                f"(America/Los_Angeles). Together that is {len(free_combined)} distinct free "
-                f"{'URL' if len(free_combined) == 1 else 'URLs'}, which is over the daily free cap of {DAILY_CAP}. "
-                f"Paid listings are excluded from this count. "
-                f"This PR: {_format_list(capped_labels)}. "
-                f"Already merged to main today: {_format_list(already)}."
-            )
-        if len(paid_combined) > PAID_DAILY_CAP:
-            failures.append(
-                f"This PR adds {len(pr_paid)} new paid indexable "
-                f"{'page' if len(pr_paid) == 1 else 'pages'} that sitemap.xml newly lists, "
-                f"and main already added {len(already_paid)} paid sitemap "
-                f"{'URL' if len(already_paid) == 1 else 'URLs'} on {today.isoformat()} "
-                f"(America/Los_Angeles). Together that is {len(paid_combined)} distinct paid "
-                f"{'URL' if len(paid_combined) == 1 else 'URLs'}, which is over the daily paid cap of {PAID_DAILY_CAP}. "
-                f"Ship extra paid pages as noindex/out of the sitemap; the next morning build "
-                f"will promote them first, ahead of free listings. "
-                f"This PR: {_format_list(capped_labels)}. "
-                f"Already merged to main today: {_format_list(already)}."
-            )
     failures.extend(lint_listing_copy.failures(repo, base, head))
     failures.extend(lint_seo_terms.failures(repo, base, head))
     failures.extend(listing_quality_gate.blocking_messages(repo, base, head))

@@ -251,6 +251,10 @@ components:
                 type: "boolean"
               submitted:
                 type: "string"
+              link_status:
+                type: "string"
+              checked:
+                type: "string"
             required:
               - "name"
               - "slug"
@@ -874,7 +878,9 @@ components:
               date:
                 type: "string"
               tool:
-                type: "null"
+                type:
+                  - "null"
+                  - "string"
               summary:
                 type: "string"
               page:
