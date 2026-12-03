@@ -60695,7 +60695,7 @@
   },
   {
     "name": "TikTokAPI.io MCP Server",
-    "url": "https://tiktokapi.io/mcp",
+    "url": "",
     "description": "TikTokAPI.io MCP Server is the official TikTok MCP for Claude, ChatGPT, Cursor and Windsurf, with 1-click OAuth and pay-per-call pricing plus free starter credits.",
     "category": "MCP servers",
     "pricing": "Usage-based",
@@ -60712,7 +60712,7 @@
       "voice & phone calls",
       "connect tools via MCP"
     ],
-    "website": "https://tiktokapi.io/mcp",
+    "website": "",
     "github": "",
     "id": 2259,
     "slug": "tiktokapi-io-mcp-server",
@@ -85354,11 +85354,11 @@
   },
   {
     "name": "ManyLives paid tools",
-    "url": "https://manylives.me/trading",
+    "url": "https://github.com/manylives-me/agent-kit",
     "description": "ManyLives paid tools is an MCP server that gives agents a way to handle 140+ pay-per-call agent tools: verifiable strategy track records, token verdicts, web, crypto.",
     "category": "MCP servers",
     "pricing": "Open source",
-    "maturity": "Active",
+    "maturity": "Discontinued (site has no DNS; checked Dec 2, 2026)",
     "audience": "builders",
     "featured": false,
     "new": false,
@@ -85372,14 +85372,15 @@
       "connect tools via MCP",
       "monitor & evaluate agents"
     ],
-    "website": "https://manylives.me/trading",
+    "website": "",
     "github": "https://github.com/manylives-me/agent-kit",
     "catalog_only": true,
     "repo": "manylives-me/agent-kit",
     "github_stars": 0,
     "slug": "manylives-paid-tools",
     "id": 3164,
-    "logo": "assets/logos/manylives-paid-tools.png"
+    "logo": "assets/logos/manylives-paid-tools.png",
+    "status_note": "Discontinued: manylives.me has no DNS, including /trading. Checked Dec 2, 2026 (PT)."
   },
   {
     "name": "Remember Me",
@@ -90636,11 +90637,11 @@
   },
   {
     "name": "Quran Reels MCP",
-    "url": "https://quran-reels-tau.vercel.app/developers/mcp/",
+    "url": "https://github.com/Ansygroup/quran-reels",
     "description": "Quran Reels MCP is an MCP server that gives agents a way to handle browser-based Quran video maker: vertical reels with 47 reciters and 8 translation.",
     "category": "MCP servers",
     "pricing": "See site",
-    "maturity": "Active",
+    "maturity": "Discontinued (site returned HTTP 402; checked Dec 2, 2026)",
     "audience": "builders",
     "featured": false,
     "new": false,
@@ -90653,14 +90654,15 @@
       "automate the browser",
       "connect tools via MCP"
     ],
-    "website": "https://quran-reels-tau.vercel.app/developers/mcp/",
+    "website": "",
     "github": "https://github.com/Ansygroup/quran-reels",
     "catalog_only": true,
     "repo": "Ansygroup/quran-reels",
     "github_stars": 2,
     "slug": "quran-reels-mcp",
     "id": 3356,
-    "logo": "assets/logos/quran-reels-mcp.png"
+    "logo": "assets/logos/quran-reels-mcp.png",
+    "status_note": "Discontinued: quran-reels-tau.vercel.app returns HTTP 402 on all paths, including /developers/mcp/. Checked Dec 2, 2026 (PT)."
   },
   {
     "name": "Bykaranteli Mcp",
@@ -97976,11 +97978,11 @@
   },
   {
     "name": "Agent Rescue Desk Production Triage",
-    "url": "https://agent-rescue-desk.netlify.app/mcp-server",
+    "url": "",
     "description": "Read-only triage for n8n, MCP, webhook, and AI agent workflow production failures.",
     "category": "MCP servers",
     "pricing": "See site",
-    "maturity": "Active",
+    "maturity": "Discontinued (site returned HTTP 404; checked Dec 2, 2026)",
     "audience": "builders",
     "featured": false,
     "new": false,
@@ -97993,12 +97995,13 @@
       "automate workflows",
       "connect tools via MCP"
     ],
-    "website": "https://agent-rescue-desk.netlify.app/mcp-server",
+    "website": "",
     "github": "",
     "catalog_only": true,
     "slug": "agent-rescue-desk-production-triage",
     "id": 3630,
-    "logo": "assets/logos/agent-rescue-desk-production-triage.png"
+    "logo": "assets/logos/agent-rescue-desk-production-triage.png",
+    "status_note": "Discontinued: agent-rescue-desk.netlify.app returns HTTP 404, including /mcp-server and the site root. Checked Dec 2, 2026 (PT)."
   },
   {
     "name": "AgentCV",
@@ -103036,7 +103039,7 @@
   },
   {
     "name": "BitcoinYield",
-    "url": "https://bitcoinyield.co/",
+    "url": "",
     "description": "Live crypto yields for BTC, stablecoins and ETH across DeFi and CeFi, with A-D risk grades.",
     "category": "MCP servers",
     "pricing": "See site",
@@ -103052,7 +103055,7 @@
     "use_cases": [
       "connect tools via MCP"
     ],
-    "website": "https://bitcoinyield.co/",
+    "website": "",
     "github": "",
     "catalog_only": true,
     "slug": "bitcoinyield",
@@ -112542,7 +112545,7 @@
   },
   {
     "name": "DrapeCut",
-    "url": "https://drapecut.com/docs/mcp",
+    "url": "https://drapecut.com/",
     "description": "Simulate composite fabric draping on CAD surfaces; compare fibre angles and export DXF/PDF patterns.",
     "category": "MCP servers",
     "pricing": "See site",
@@ -112558,7 +112561,7 @@
     "use_cases": [
       "connect tools via MCP"
     ],
-    "website": "https://drapecut.com/docs/mcp",
+    "website": "https://drapecut.com/",
     "github": "",
     "catalog_only": true,
     "slug": "drapecut",
@@ -113056,7 +113059,7 @@
   },
   {
     "name": "ESG Hub MCP Server",
-    "url": "https://esg-hub.ascent.partners/",
+    "url": "https://github.com/simonmak-ascent/esg-hub",
     "description": "ESG knowledge base for AI agents: hybrid search, glossary, frameworks, industries, graph traversal.",
     "category": "MCP servers",
     "pricing": "See site",
@@ -113074,7 +113077,7 @@
       "research the web",
       "connect tools via MCP"
     ],
-    "website": "https://esg-hub.ascent.partners/",
+    "website": "https://github.com/simonmak-ascent/esg-hub",
     "github": "https://github.com/simonmak-ascent/esg-hub",
     "catalog_only": true,
     "repo": "simonmak-ascent/esg-hub",
@@ -116007,11 +116010,11 @@
   },
   {
     "name": "Firmenwatch — Swiss Company Register",
-    "url": "https://firmenwatch.ch/mcp",
+    "url": "",
     "description": "Search and verify Swiss companies, UID status and register changes with dated official sources.",
     "category": "MCP servers",
     "pricing": "See site",
-    "maturity": "Active",
+    "maturity": "Discontinued (site returned HTTP 404; checked Dec 2, 2026)",
     "audience": "builders",
     "featured": false,
     "new": false,
@@ -116023,12 +116026,13 @@
     "use_cases": [
       "connect tools via MCP"
     ],
-    "website": "https://firmenwatch.ch/mcp",
+    "website": "",
     "github": "",
     "catalog_only": true,
     "slug": "firmenwatch-swiss-company-register",
     "id": 4334,
-    "logo": "assets/logos/firmenwatch-swiss-company-register.png"
+    "logo": "assets/logos/firmenwatch-swiss-company-register.png",
+    "status_note": "Discontinued: firmenwatch.ch returns HTTP 404, including /mcp and the site root. Checked Dec 2, 2026 (PT)."
   },
   {
     "name": "Fit Card",
@@ -123017,7 +123021,7 @@
   },
   {
     "name": "Intelligence Pick",
-    "url": "https://intelligencepick.com/developers",
+    "url": "",
     "description": "AI picks for every product category: the product an AI model would buy, why, and who should skip it.",
     "category": "MCP servers",
     "pricing": "See site",
@@ -123033,7 +123037,7 @@
     "use_cases": [
       "connect tools via MCP"
     ],
-    "website": "https://intelligencepick.com/developers",
+    "website": "",
     "github": "",
     "catalog_only": true,
     "slug": "intelligence-pick",
@@ -142165,11 +142169,11 @@
   },
   {
     "name": "Repolode",
-    "url": "https://repolode.com/en/mcp",
+    "url": "",
     "description": "Search curated open-source GitHub projects: write-ups, alternatives, trending, collections.",
     "category": "MCP servers",
     "pricing": "See site",
-    "maturity": "Active",
+    "maturity": "Discontinued (site has no DNS; checked Dec 2, 2026)",
     "audience": "builders",
     "featured": false,
     "new": false,
@@ -142181,12 +142185,13 @@
     "use_cases": [
       "connect tools via MCP"
     ],
-    "website": "https://repolode.com/en/mcp",
+    "website": "",
     "github": "",
     "catalog_only": true,
     "slug": "repolode",
     "id": 5348,
-    "logo": "assets/logos/repolode.png"
+    "logo": "assets/logos/repolode.png",
+    "status_note": "Discontinued: repolode.com has no DNS, including /en/mcp. Checked Dec 2, 2026 (PT)."
   },
   {
     "name": "Repondea Page Monitor",
@@ -146577,7 +146582,7 @@
     "logo": "assets/logos/spacemolt.png"
   },
   {
-    "name": "Srv D7Aoqmh5Pdvs7391Dcqg",
+    "name": "NWO Robotics MCP Server",
     "url": "https://cpater-nwo-capital.static.hf.space/index.html",
     "description": "NWO Robotics MCP Server Control real robots, IoT devices, and autonomous agent swarms through natural language — powered by the NWO Robotics API. --- What This Server Does This MCP server exposes the full NWO Robotics API as 64 ready-to-use tools. Any MCP-compatible AI agent (Claude, ChatGPT, Cursor, etc.) can use it to: - Send natural language instructions to physical robots - Run Visual-Language-Action (VLA)",
     "category": "MCP servers",
