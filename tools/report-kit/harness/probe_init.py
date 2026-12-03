@@ -21,7 +21,6 @@ ENDPOINTS = [
     ("toolspad", "https://toolspad.com/mcp"),
     ("crakseo", "https://crakseo.com/mcp"),
     ("anonli", "https://anon.li/mcp"),
-    ("tiktokapi", "https://tiktokapi.io/mcp"),
 ]
 
 INIT = {
