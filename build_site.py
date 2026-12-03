@@ -249,19 +249,21 @@ for x in t:
         out=out.replace('<div class="badges">','<div class="badges"><span class="b warn" title="The GitHub repository is archived (read-only) and no longer updated.">Archived repo</span>',1)
     # Visible status note for archived or stale listings (tools.json "status_note", owner-approved Oct 18 2026).
     # A dead link_status shows one plain sentence and hides that note again when the field is cleared.
-    _note=x.get("status_note") or ""
+    # Maker text stays escaped with e(); the dead-link sentence is escaped the same way.
+    _raw_note=x.get("status_note") or ""
+    _note=e(x["status_note"]) if _raw_note else ""
     if _dead:
         _raw=str(x.get("checked") or "")[:10]
         try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
         except Exception: _when="Dec 2, 2026"
-        _note=f"The maker's site is no longer reachable (last checked {_when})."
-    elif re.fullmatch(r"The maker's site is no longer reachable \(last checked [^)]+\)\.", _note):
+        _note=e(f"The maker's site is no longer reachable (last checked {_when}).")
+    elif re.fullmatch(r"The maker's site is no longer reachable \(last checked [^)]+\)\.", _raw_note):
         _note=""
     if _note:
         _arch=x.get("maturity","").lower().startswith(("archived","discontinued"))
         if _arch or (not x.get("repo_archived") and not _dead):
             out=out.replace('<div class="badges">','<div class="badges"><span class="b warn">'+(("Discontinued" if "discontinued" in x.get("maturity","").lower() else "Archived") if _arch else "No recent updates")+'</span>',1)
-        out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+e(_note)+'</p>',1)
+        out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+_note+'</p>',1)
     # Maker-submitted listings (tools.json "maker_submitted": true + "submitted": YYYY-MM-DD, Pacific): small badge by the name (standing perk, Oct 18 2026)
     if x.get("maker_submitted"):
         out=re.sub(r'(<div class="badges">.*?)(</div>\s*<h1 class="icoh")',lambda m:m.group(1)+_maker_badge(x)+m.group(2),out,count=1,flags=re.S)
