@@ -63,14 +63,22 @@
       "combined_followers": 2155,
       "source": "live_fetch",
       "fetched_at": "2026-12-02T04:32:22-0800"
+    },
+    {
+      "date": "2026-12-03",
+      "clampdown19_followers": 2137,
+      "agentscouthq_followers": 18,
+      "combined_followers": 2155,
+      "source": "live_fetch",
+      "fetched_at": "2026-12-03T04:28:46-0800"
     }
   ],
   "current": {
-    "x_followers_fetched_at": "2026-12-02T04:32:22-0800",
+    "x_followers_fetched_at": "2026-12-03T04:28:46-0800",
     "clampdown19_followers": 2137,
     "agentscouthq_followers": 18,
     "combined_followers": 2155,
-    "as_of": "2026-12-02",
+    "as_of": "2026-12-03",
     "source": "live_fetch"
   }
 }
