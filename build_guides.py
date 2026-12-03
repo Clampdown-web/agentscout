@@ -7,6 +7,7 @@ guide keeps the output it had when it shipped; a new guide adds one entry.
 Facts in the workflow guide were checked against vendor docs and pricing pages on 2026-11-16.
 Facts in the crawl guide were checked against vendor docs and pricing pages on 2026-11-18.
 Facts in the business guide were copied from AgentScout listings on 2026-12-02.
+Facts in the browser guide were copied from AgentScout listings on 2026-12-03.
 A claim that could not be checked is left out of the page. A price that is not in a listing is left out too.
 """
 import json, os, re
@@ -408,6 +409,7 @@ def _crawl_body():
         '<li><a href="../s/free-ai-web-scraping-tools.html">Free AI web scraping tools</a></li>'
         '<li><a href="../mcp/web-search-and-scraping-mcp-servers.html">Best MCP servers for web search and scraping</a></li>'
         '<li><a href="../guides/how-to-automate-workflows-with-ai-agents.html">How to automate workflows with AI agents</a></li>'
+        '<li><a href="../guides/how-to-choose-a-browser-for-ai-agents.html">How to choose a browser for AI agents</a></li>'
         f'<li>{_tool_link("scout-outcrawl", "Scout (Outcrawl)")}</li>'
         f'<li>{_tool_link("n8n", "n8n")}</li>'
         "</ul>"
@@ -487,7 +489,7 @@ BIZ_H1 = "How to choose AI agents for your business"
 BIZ_CHECKED = "2026-12-02"
 BIZ_CHECKED_LABEL = "December 2, 2026"
 BIZ_HREF = "../" + BIZ_GUIDE
-HUB_DESC = "How-to guides from AgentScout: choosing AI agents for your business, automating workflows, and crawling websites for AI agents."
+HUB_DESC = "How-to guides from AgentScout: choosing a browser for AI agents, choosing AI agents for your business, automating workflows, and crawling websites."
 
 
 def _a(slug, name):
@@ -803,6 +805,427 @@ def _biz_link_existing():
     )
 
 
+BR_GUIDE = "guides/how-to-choose-a-browser-for-ai-agents.html"
+BR_SLUG = "how-to-choose-a-browser-for-ai-agents"
+BR_CANON = B + BR_GUIDE
+BR_QUERY = "browser for ai agents"
+# 53 chars with the site brand. The owner rule (Dec 1 2026) keeps " · AgentScout".
+BR_TITLE = "How to Choose a Browser for AI Agents · AgentScout"
+BR_DESC = "A plain guide to a browser for AI agents: when you need one, local versus cloud, browser MCP servers, what they cost, and how to keep logins safe."
+BR_H1 = "How to choose a browser for AI agents"
+BR_CHECKED = "2026-12-03"
+BR_CHECKED_LABEL = "December 3, 2026"
+BR_HREF = "../" + BR_GUIDE
+
+# Plain step text is what the HowTo schema repeats. Prices are copied from listings.
+BR_NEED = [
+    ("Browser, crawler, or API",
+     "Use a browser when the page needs a click, a login, or a script to show the content. Use a crawler when you want clean text from pages you already know. Use the site's own API when it offers one.",
+     " The crawl guide covers the text path. This page is the live-browser path."),
+]
+BR_RUN = [
+    ("Where it runs",
+     "A local browser is the one on your machine. A cloud browser is a hosted session you rent by the hour, by a monthly plan plus extra hours, or by credits. Local is faster to start and keeps logins on your computer. Cloud is how you run many sessions at once.",
+     ""),
+]
+BR_CONNECT = [
+    ("Browser MCP server",
+     "A browser MCP server is a small program an assistant such as Claude Code or Cursor can call. It opens a browser, clicks, and reads the page. You do not write the browser code yourself.",
+     " " + _a("playwright-mcp", "Playwright MCP") + " and " + _a("chrome-devtools-mcp", "Chrome DevTools MCP") + " are two listings that work this way."),
+    ("Agent framework",
+     "An agent framework is a library your own program uses to drive a browser. The agent decides the next click. You still choose whether that browser is local or hosted.",
+     " " + _a("browser-use", "Browser Use") + " and " + _a("stagehand", "Stagehand") + " are the two frameworks this page uses as examples."),
+    ("Computer-use agent",
+     "A computer-use agent looks at the screen and uses the mouse and keyboard, the way a person would. It can drive a browser, a desktop app, or both. Watch it, because it can click anything it can see.",
+     " " + _a("skyvern", "Skyvern") + " is a browser workflow tool that uses computer vision. " + _a("magentic-ui", "MagenticLite") + " is a local agent that checks in before a critical action."),
+]
+BR_CHOOSE = [
+    ("Pricing model",
+     "Read the meter before the feature list. Listings show a free self-hosted library, a free hour, a monthly plan plus extra browser hours, or a credit pack. The model is often a separate bill.",
+     ""),
+    ("Stealth and proxies",
+     "A normal browser is enough for sites you are allowed to use while signed in. Reach for a stealth browser or a proxy only when the listing says the tool provides one, and only for work the site allows.",
+     " " + _a("browser-use", "Browser Use") + " Cloud's listing mentions stealth browsers, captcha handling, and residential proxies. " + _a("skyvern", "Skyvern") + "'s hosted listing mentions proxies, captcha solving, and two-factor handling."),
+    ("Session recording",
+     "You need a way to see what the agent did. Some tools let you watch the tab live or replay it. If the listing does not mention a recording, plan to watch the first runs yourself.",
+     " " + _a("browseros", "BrowserOS") + " says you can watch agents in parallel tabs live or on a replay."),
+    ("Logins",
+     "Prefer a browser that is already signed in, or a saved session for one account, over pasting a password into a prompt. Keep that login scoped to the job.",
+     " " + _a("playwriter", "Playwriter") + " connects to the Chrome you already use, so the logins are the ones in that browser. " + _a("browseros", "BrowserOS") + " says you can import Chrome logins."),
+]
+BR_SAFE = [
+    ("Review before it acts",
+     "A person looks at the screen before a purchase, a send, a post, or a delete. A sentence in the instructions is not the review.",
+     " " + _a("magentic-ui", "MagenticLite") + " says it checks in before critical actions, and that the browser session runs in a sandbox. The same listing calls it a research prototype."),
+]
+BR_FAQ = [
+    ("What is the best browser for AI agents?",
+     "There is no single best browser for AI agents. Use a local browser such as BrowserOS, Playwright MCP, or Chrome DevTools MCP when the work is on your machine and you want to watch it. Use a cloud browser such as Browserbase, Steel, or Browser Use Cloud when you need many sessions, a proxy, or captcha handling. Use a crawler instead when you only need the text of public pages."),
+    ("Do AI agents need a browser?",
+     "Not for every job. An agent needs a browser when the page requires a click, a login, or a script before the content appears. A crawler or a site's own API is the better tool when you want text or structured data and the page does not depend on a live session."),
+    ("What is a browser MCP server?",
+     "A browser MCP server lets an assistant such as Claude Code or Cursor open a browser, click, type, and read the page. Playwright MCP and Chrome DevTools MCP are two listings that do this. The server is the connection. The browser can still be the one on your computer or a hosted session."),
+    ("Is a cloud browser better than running one locally?",
+     "It is better only when you need scale, a fresh machine for each run, or the proxies and captcha handling a hosted plan lists. A local browser is faster to start, keeps logins on your computer, and has no browser-hour meter. You still pay for the model either way."),
+    ("Is browser automation with AI safe?",
+     "Not by default. Keep the login scoped to the job, put a person on anything that buys, sends, posts, or deletes, and follow the site's rules. MagenticLite's listing says it checks in before critical actions and runs the browser session in a sandbox. A sentence in the instructions is not that check."),
+]
+BR_STEPS = [(n, t) for n, t, _x in BR_NEED + BR_RUN + BR_CONNECT + BR_CHOOSE + BR_SAFE]
+
+
+def _br_compare():
+    rows = [
+        ("What it does",
+         "Clicks, types, and signs in on a live page, including pages that stay blank until a script runs.",
+         "Fetches pages and returns clean text or structured data for an agent to read.",
+         "Returns the data the site already publishes for programs."),
+        ("When to pick it",
+         "Logins, forms, and pages that need a click before the content appears.",
+         "Many public pages you already know, turned into text.",
+         "The site offers a documented feed or data interface."),
+        ("Speed and cost",
+         "Slowest, and a hosted browser often bills hours or credits. A local browser still uses your machine and the model.",
+         "Faster and cheaper for bulk reading. A headless browser is the exception, not the default.",
+         "Usually the cheapest path, with a rate limit the site sets."),
+        ("What you watch",
+         "The screen, before anything is bought, sent, or posted.",
+         "The text that comes back, because page text can try to instruct the agent.",
+         "The fields you asked for, and nothing the interface did not return."),
+    ]
+    body = "".join(
+        "<tr>"
+        f'<th scope="row">{e(label)}</th>'
+        f"<td>{e(browser)}</td><td>{e(crawler)}</td><td>{e(api)}</td>"
+        "</tr>"
+        for label, browser, crawler, api in rows
+    )
+    return (
+        '<div class="cmpwrap"><div class="cmpscroll"><table class="cmptbl">'
+        f'<caption class="muted" style="caption-side:bottom;text-align:left;padding:8px 10px;font-size:12.5px">Three ways to read the web. As of <time datetime="{BR_CHECKED}">{BR_CHECKED_LABEL}</time>.</caption>'
+        "<thead><tr>"
+        '<th scope="col">Compare</th><th scope="col">Browser</th><th scope="col">Crawler</th><th scope="col">API</th>'
+        "</tr></thead><tbody>"
+        + body + "</tbody></table></div></div>"
+    )
+
+
+def _br_tools():
+    # Price and license cells are copied from AgentScout tool pages. A dollar figure
+    # that is not on that page is left out.
+    rows = [
+        ([("browser-use", "Browser Use")],
+         "Local library, or a hosted cloud.",
+         "Agent library. The cloud listing adds stealth browsers.",
+         "The open-source library is free. Cloud browsers from about $0.02 per browser-hour.",
+         "MIT."),
+        ([("browserbase", "Browserbase")],
+         "Cloud.",
+         "Hosted browsers for agents.",
+         "Free is $0 a month for 1 browser hour, with 15-minute sessions. Developer is $20 a month, then $0.12 per extra browser hour. Startup is $99 a month, then $0.10 per extra browser hour.",
+         "Hosted. The listing does not call it open source."),
+        ([("steel", "Steel")],
+         "Your own machine, or a hosted cloud.",
+         "Browser API for agents.",
+         "Launch is $0 a month plus usage, with $30 of one-time credits and 10 concurrent sessions. Scale is $250 a month plus usage, with $100 of credits a month and 100 concurrent sessions.",
+         "Open source, plus a hosted cloud. The listing does not name the license."),
+        ([("skyvern", "Skyvern")],
+         "Your own machine, or a hosted cloud.",
+         "Workflow agent that uses computer vision.",
+         "Free is $0 a month for 5,000 credits. Hobby is $29 a month for 30,000 credits. Pro is $149 a month for 150,000 credits.",
+         "AGPL-3.0. The listing says the open-source version can be self-hosted."),
+        ([("stagehand", "Stagehand")],
+         "Local browser, or Browserbase's cloud.",
+         "Agent framework.",
+         "Open source. The listing does not state a dollar price.",
+         "MIT."),
+        ([("playwright-mcp", "Playwright MCP")],
+         "Local browser.",
+         "Browser MCP server.",
+         "Open source. The listing does not state a dollar price.",
+         "Apache-2.0."),
+        ([("browseros", "BrowserOS")],
+         "On your machine.",
+         "Agentic browser, plus MCP.",
+         "Open source. The listing prices it as free to run locally.",
+         "Open source. The listing does not name the license."),
+        ([("chrome-devtools-mcp", "Chrome DevTools MCP")],
+         "Your live Chrome.",
+         "Browser MCP server.",
+         "Open source. The listing does not state a dollar price.",
+         "Open source. The listing does not name the license."),
+    ]
+    body = "".join(
+        "<tr>"
+        f"<th scope=\"row\">{_links(tools)}</th>"
+        f"<td>{e(where)}</td><td>{e(how)}</td><td>{e(price)}</td><td>{e(lic)}</td>"
+        "</tr>"
+        for tools, where, how, price, lic in rows
+    )
+    return (
+        '<div class="cmpwrap"><div class="cmpscroll"><table class="cmptbl">'
+        f'<caption class="muted" style="caption-side:bottom;text-align:left;padding:8px 10px;font-size:12.5px">Copied from AgentScout listings on <time datetime="{BR_CHECKED}">{BR_CHECKED_LABEL}</time>. Browserbase, Steel, and Skyvern record an official pricing page checked October 18, 2026. Browser Use states the cloud rate in its price line.</caption>'
+        "<thead><tr>"
+        '<th scope="col">Tool</th><th scope="col">Where it runs</th><th scope="col">How you connect</th>'
+        '<th scope="col">Price the listing records</th><th scope="col">License</th>'
+        "</tr></thead><tbody>"
+        + body + "</tbody></table></div></div>"
+    )
+
+
+def _br_cta(heading):
+    return (
+        f'<h2 style="font-size:18px;margin:28px 0 8px">{e(heading)}</h2>'
+        '<ul class="guide-list">'
+        '<li><a href="../tasks/browsing-the-web.html">Browse the browser automation task page</a></li>'
+        '<li><a href="../best/open-source-browser-automation-agents.html">Open-source browser automation agents</a></li>'
+        '<li><a href="../submit.html">Submit a tool</a></li>'
+        '<li><a href="../newsletter.html">Newsletter, every Wednesday</a></li>'
+        "</ul>"
+    )
+
+
+def _br_body():
+    answer = (
+        '<p class="lede" style="margin-left:0;text-align:left;max-width:68ch">'
+        "A browser for AI agents is a real browser the agent can open, click, type, and sign in with, when a plain fetch or a crawl would miss the page. "
+        "Three questions decide the pick: where that browser runs, how the agent connects to it, and how you watch what it does before it sends, pays, or posts."
+        "</p>"
+    )
+    need_more = (
+        '<p style="margin:0 0 12px;max-width:68ch">Most pages an agent is asked to read do not need a browser. '
+        "A product page, a docs site, or a blog can be fetched and turned into text. "
+        "That is a crawl. "
+        '<a href="../guides/how-to-crawl-websites-for-ai-agents.html">How to crawl websites for AI agents</a> '
+        "is the guide for that job, and the "
+        '<a href="../tasks/web-scraping.html">web scraping task page</a> '
+        "is the list. A browser is the slow, expensive tool you pick when the crawl comes back empty, or when the task is to do something on the page rather than read it.</p>"
+        '<p style="margin:0 0 12px;max-width:68ch">Use the site\'s own API when one exists. An order, a ticket, or a search result that the company already publishes for programs should not be clicked through a window. '
+        "The browser is for the gap: a login wall, a form, a date picker, a page that stays blank until a script runs, or a checkout you still want a person to confirm.</p>"
+    )
+    local = (
+        '<p style="margin:0 0 12px;max-width:68ch">Start local when you are the only person running the agent, the sites are ones you already use, and you want to see the tab. '
+        + _a("browseros", "BrowserOS")
+        + " is a free open-source browser that runs on your machine. The listing says you can import Chrome logins, connect Claude Code, Codex, or any MCP agent, and watch agents in parallel tabs live or on a replay. "
+        + _a("playwright-mcp", "Playwright MCP")
+        + " is Microsoft's Apache-2.0 MCP server. It drives a local browser through structured accessibility snapshots, so a vision model is not required, and the listing says it connects to Claude, Cursor, VS Code, and Codex. "
+        + _a("chrome-devtools-mcp", "Chrome DevTools MCP")
+        + " lets a coding agent control and inspect the Chrome already on your computer, which fits debugging more than a long unattended run. "
+        + _a("playwriter", "Playwriter")
+        + " is MIT-licensed and attaches to the Chrome you already have open, so the logins, extensions, and cookies are the ones in that browser.</p>"
+        '<p style="margin:0 0 12px;max-width:68ch">'
+        + _a("lightpanda", "Lightpanda")
+        + " is a different kind of local browser: an AGPL-3.0 headless browser written for agents, not a Chromium fork. The listing says existing Playwright and Puppeteer scripts can connect, quotes the maker's benchmark of lower peak memory than headless Chrome, and also lists a hosted cloud. That cloud has no dollar price on the listing, so none is repeated here. "
+        "A local browser is cheap to start because there is no browser-hour bill. You still pay for the computer, and for the model whenever the agent calls one. "
+        "It does not grow by itself. Ten parallel checkouts means ten browsers on a machine you operate.</p>"
+        '<p style="margin:0 0 12px;max-width:68ch">Move to a cloud browser when the job is many sessions, a fresh machine each time, or a network that is not your home connection. '
+        + _a("browserbase", "Browserbase")
+        + " is hosted headless browsers for agents. The listing's pricing table, checked October 18, 2026, shows Free at $0 a month for 1 browser hour with 15-minute sessions, Developer at $20 a month and then $0.12 per extra browser hour, and Startup at $99 a month and then $0.10 per extra browser hour. "
+        + _a("steel", "Steel")
+        + " is an open-source browser API with a hosted cloud. Its table from the same day shows Launch at $0 a month plus usage, with $30 of one-time credits and 10 concurrent sessions, and Scale at $250 a month plus usage, with $100 of credits a month and 100 concurrent sessions. "
+        + _a("browser-use", "Browser Use")
+        + " can run the library on your machine, or use its cloud. The price line says the library is free and cloud browsers start at about $0.02 per browser-hour. The same listing says the cloud adds stealth browsers, captcha handling, and residential proxies.</p>"
+        '<p style="margin:0 0 12px;max-width:68ch">Captchas and proxies are a cloud feature only when the listing says so. Do not assume every hosted browser includes them. '
+        "Sessions are the other split. A local browser can keep the login you already have. A cloud session often starts blank, and the free Browserbase plan caps a session at 15 minutes, so a long task has to save state or sign in again. "
+        "Scale follows the meter: Steel states concurrent sessions, Browserbase states extra browser hours, and a local laptop states whatever that laptop can hold.</p>"
+    )
+    connect = (
+        '<p style="margin:0 0 12px;max-width:68ch">The connection is separate from where the browser runs. The same cloud browser can sit behind an MCP server, a library, or a computer-use agent. Pick the connection from the tool you already use to talk to the agent.</p>'
+        '<p style="margin:0 0 12px;max-width:68ch">A browser MCP server is the path for Claude Code, Cursor, and similar assistants. You add the server, and the assistant can open pages without you shipping a browser program. '
+        "See the "
+        '<a href="../mcp/browser-automation-mcp-servers.html">browser automation MCP servers list</a> '
+        "for the ones AgentScout ranks. Playwright MCP is the general one: it clicks and reads through the page's accessibility tree. Chrome DevTools MCP is the one for inspecting a live Chrome session, including performance. "
+        "BrowserOS is the whole browser, and its listing says an MCP agent can connect to it.</p>"
+        '<p style="margin:0 0 12px;max-width:68ch">An agent framework is the path when you are writing the agent. '
+        + _a("stagehand", "Stagehand")
+        + " is Browserbase's MIT-licensed framework. The listing says it runs a local browser or Browserbase's cloud, mixes ordinary browser steps with natural-language actions, and can sign in once and keep the session. "
+        "Browser Use is the other common library: an MIT-licensed agent that runs locally with any model, with the cloud as an add-on. "
+        "Neither framework removes the need to watch the first runs.</p>"
+        '<p style="margin:0 0 12px;max-width:68ch">A computer-use agent does not have to be a browser product. It sees the screen and moves the pointer. That can drive a browser, a desktop app, or both, which is useful when the work leaves the browser and dangerous when the agent can click a window you did not intend. '
+        + _a("skyvern", "Skyvern")
+        + " stays in the browser: the listing describes language models and computer vision for workflows on sites it has not seen, a hosted cloud with proxies, captcha solving, and two-factor handling, and an open-source version you can self-host under AGPL-3.0. "
+        "MagenticLite is the local computer-use example on this page, because the listing is explicit about a check-in before critical actions.</p>"
+    )
+    choose = (
+        '<p style="margin:0 0 12px;max-width:68ch">These figures are copied from AgentScout listings, not from a fresh visit to each vendor. Prices change. Read the tool page, then the vendor page, before you buy.</p>'
+        '<ul style="margin:0 0 8px;padding-left:1.2em;line-height:1.55;max-width:68ch">'
+        f'<li style="margin:0 0 8px"><strong>Per browser hour.</strong> {_a("browser-use", "Browser Use")} states cloud browsers from about $0.02 per browser-hour, with the library free. {_a("browserbase", "Browserbase")} includes 1 browser hour on the free plan, then bills extra hours at $0.12 on Developer and $0.10 on Startup.</li>'
+        f'<li style="margin:0 0 8px"><strong>Monthly plan plus usage.</strong> {_a("steel", "Steel")} Launch is $0 a month plus usage. Scale is $250 a month plus usage. The credits and the concurrent-session caps are in the table below.</li>'
+        f'<li style="margin:0 0 8px"><strong>Credits.</strong> {_a("skyvern", "Skyvern")} lists 5,000 credits on the free plan, 30,000 on Hobby at $29 a month, and 150,000 on Pro at $149 a month. {_a("anchor-action-index", "Anchor Action Index")} records Anchor Browser plans: Free with 5 credits a month, and Starter at $50 a month for 50 credits, then $1.00 per credit. Those Anchor figures were checked October 18, 2026.</li>'
+        f'<li style="margin:0 0 8px"><strong>Free to run yourself.</strong> {_a("stagehand", "Stagehand")}, {_a("playwright-mcp", "Playwright MCP")}, {_a("browseros", "BrowserOS")}, {_a("playwriter", "Playwriter")}, and {_a("chrome-devtools-mcp", "Chrome DevTools MCP")} do not state a dollar price. You pay for the machine and, where the agent calls one, the model. Lightpanda\'s hosted cloud is listed and not priced.</li>'
+        "</ul>"
+        '<p style="margin:0 0 12px;max-width:68ch">No listing copied for this page states a per-minute browser rate, so that meter is left out. If a vendor page shows one later, trust that page over this guide.</p>'
+        '<p style="margin:0 0 12px;max-width:68ch">Stealth and proxies are not a default. Browser Use Cloud and Skyvern\'s hosted plan are the two listings here that say they handle captchas, and both mention proxies. Use them for work the site allows. A stealth browser pointed at a site that forbids automation is still a broken rule, just a harder one to notice.</p>'
+        '<p style="margin:0 0 12px;max-width:68ch">Session recording and saved logins solve different problems. A recording lets you see what the agent clicked after the run. BrowserOS is the listing that says you can watch live or replay. A saved session lets the agent skip the password next time. Stagehand\'s listing describes signing in once and keeping the session. Playwriter and BrowserOS can use logins that already exist in a browser you control. A saved session for a shared admin account is the wrong scope: make a login that can do the job and nothing adjacent.</p>'
+    )
+    safety = (
+        '<p style="margin:0 0 12px;max-width:68ch">A browser agent can do anything the signed-in person can do. That is the point, and it is the risk. Scope the account before you connect it. A mailbox that can read one folder is a different login from one that can send as the company. A store account that can view orders is a different login from one that can buy.</p>'
+        '<p style="margin:0 0 12px;max-width:68ch">Put a person on the step that spends money, sends a message, posts in public, or deletes a record. Watch the screen, or the replay, for that step. MagenticLite is one listing that builds the pause in: it checks in before critical actions, and the browser session sits in a sandbox so the agent does not reach the rest of the machine unless you allow it. The same page calls the project a research prototype, so treat the pause as a pattern to copy, not as a guarantee.</p>'
+        '<p style="margin:0 0 12px;max-width:68ch">Respect the site. Read its terms and its robots file before you automate it. A login you were given for your own account is not permission to scrape the whole product, create accounts, or hammer a form. If the site offers an API, use that. If you are unsure whether the automation is allowed, do not run it.</p>'
+    )
+    checklist = (
+        '<h2 id="checklist" style="font-size:18px;margin:28px 0 8px">Checklist</h2>'
+        '<ul style="margin:0;padding-left:1.2em;line-height:1.55;max-width:68ch">'
+        "<li style=\"margin:0 0 8px\">The job needs a click, a login, or a script. Otherwise use a crawler or an API.</li>"
+        "<li style=\"margin:0 0 8px\">Local or cloud is chosen, and you know which meter applies.</li>"
+        "<li style=\"margin:0 0 8px\">The connection matches the agent you already use: an MCP server, a framework, or a computer-use agent.</li>"
+        "<li style=\"margin:0 0 8px\">You can watch the run, live or on a replay, before it buys, sends, or posts.</li>"
+        "<li style=\"margin:0 0 8px\">The login can do the job and nothing adjacent.</li>"
+        "<li style=\"margin:0 0 8px\">The site's rules allow the automation, or you are not running it.</li>"
+        "</ul>"
+    )
+    faq = '<h2 id="faq" style="font-size:18px;margin:28px 0 8px">FAQ</h2>' + "".join(
+        f'<details style="margin:0 0 10px;max-width:68ch"><summary style="cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center">{e(q)}</summary>'
+        f'<p style="margin:8px 0 0">{e(a)}</p></details>' for q, a in BR_FAQ
+    )
+    more = (
+        '<h2 style="font-size:18px;margin:28px 0 8px">Where to browse</h2>'
+        '<ul class="guide-list">'
+        '<li><a href="../tasks/browsing-the-web.html">AI agents for browsing the web</a></li>'
+        '<li><a href="../best/ai-browser-agents.html">Best AI browser agents</a></li>'
+        '<li><a href="../best/open-source-browser-automation-agents.html">Best open-source browser automation agents</a></li>'
+        '<li><a href="../s/open-source-browser-agents.html">Free and open-source browser agents</a></li>'
+        '<li><a href="../categories/browser-computer-use.html">Browser and computer-use category</a></li>'
+        '<li><a href="../mcp/browser-automation-mcp-servers.html">Browser automation MCP servers</a></li>'
+        '<li><a href="../guides/how-to-crawl-websites-for-ai-agents.html">How to crawl websites for AI agents</a></li>'
+        '<li><a href="../tasks/web-scraping.html">Web scraping tools by task</a></li>'
+        f'<li>{_tool_link("browser-use", "Browser Use")}</li>'
+        f'<li>{_tool_link("browserbase", "Browserbase")}</li>'
+        f'<li>{_tool_link("playwright-mcp", "Playwright MCP")}</li>'
+        f'<li>{_tool_link("browseros", "BrowserOS")}</li>'
+        "</ul>"
+    )
+    return (
+        f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Guides</a> / {e(BR_H1)}</div>'
+        '<section class="calm">'
+        f'<h1 style="text-align:left" data-pagefind-weight="10">{e(BR_H1)}</h1>'
+        + answer
+        + '<h2 style="font-size:18px;margin:8px 0">Do you need a browser at all</h2>'
+        + need_more
+        + _ol(BR_NEED)
+        + _br_compare()
+        + '<h2 style="font-size:18px;margin:28px 0 8px">Local browser or cloud browser</h2>'
+        + local
+        + _ol(BR_RUN)
+        + '<h2 style="font-size:18px;margin:28px 0 8px">How the agent connects</h2>'
+        + connect
+        + _ol(BR_CONNECT)
+        + _br_cta("Browse the lists, or send us a tool")
+        + '<h2 style="font-size:18px;margin:28px 0 8px">How to choose</h2>'
+        + choose
+        + _ol(BR_CHOOSE)
+        + '<h2 style="font-size:18px;margin:28px 0 8px">Keep it safe</h2>'
+        + safety
+        + _ol(BR_SAFE)
+        + checklist
+        + '<h2 id="compare" style="font-size:18px;margin:28px 0 8px">A short comparison</h2>'
+        + '<p style="margin:0 0 12px;max-width:68ch">Eight tools with enriched AgentScout pages. The price column is the listing, not a ranking.</p>'
+        + _br_tools()
+        + faq
+        + more
+        + _br_cta("When you are ready")
+        + f'<p class="disclose">Prices and product details were copied from AgentScout listings on <time datetime="{BR_CHECKED}">{BR_CHECKED_LABEL}</time>. Browserbase, Steel, Skyvern, and Anchor record a pricing page checked October 18, 2026. No vendor paid for a mention.</p>'
+        + "</section>"
+        + '<span id="pfm" hidden><span data-pagefind-filter="type:Pages"></span>'
+        + f'<span data-pagefind-sort="date:{BR_CHECKED}"></span><span data-pagefind-meta="type:Pages"></span></span>'
+    )
+
+
+def _br_ld():
+    return {
+        "@context": "https://schema.org",
+        "@graph": [
+            {
+                "@type": "HowTo",
+                "name": BR_H1,
+                "description": BR_DESC,
+                "url": BR_CANON,
+                "datePublished": BR_CHECKED,
+                "dateModified": BR_CHECKED,
+                "step": [
+                    {"@type": "HowToStep", "position": i, "name": name, "text": text}
+                    for i, (name, text) in enumerate(BR_STEPS, 1)
+                ],
+            },
+            {
+                "@type": "FAQPage",
+                "mainEntity": [
+                    {"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}}
+                    for q, a in BR_FAQ
+                ],
+            },
+            {
+                "@type": "Article",
+                "headline": BR_H1,
+                "description": BR_DESC,
+                "url": BR_CANON,
+                "datePublished": BR_CHECKED,
+                "dateModified": BR_CHECKED,
+                "author": {"@type": "Organization", "name": "AgentScout", "url": B},
+                "publisher": {"@type": "Organization", "name": "AgentScout", "url": B},
+            },
+            {
+                "@type": "BreadcrumbList",
+                "itemListElement": [
+                    {"@type": "ListItem", "position": 1, "name": "AgentScout", "item": B},
+                    {"@type": "ListItem", "position": 2, "name": "Guides", "item": HUB_CANON},
+                    {"@type": "ListItem", "position": 3, "name": BR_H1, "item": BR_CANON},
+                ],
+            },
+        ],
+    }
+
+
+def _br_link_existing():
+    note_task = (
+        '<p>The list is the shelf. '
+        f'<a href="{BR_HREF}">How to choose a browser for AI agents</a> '
+        "covers when you need a real browser, local versus cloud, and how a browser MCP server connects.</p>"
+    )
+    note_os = (
+        '<p>Free and open source is one part of the choice. '
+        f'<a href="{BR_HREF}">How to choose a browser for AI agents</a> '
+        "covers local versus cloud browsers, browser MCP servers, and how to keep logins safe.</p>"
+    )
+    note_mcp = (
+        '<p>A browser MCP server is one way to connect. '
+        f'<a href="{BR_HREF}">How to choose a browser for AI agents</a> '
+        "also covers when you need a browser at all, and local versus cloud.</p>"
+    )
+    li = f'<li><a href="{BR_HREF}">How to choose a browser for AI agents</a></li>'
+    _ensure(
+        "tasks/browsing-the-web.html",
+        note_task,
+        '<p class="tcount"',
+        BR_SLUG,
+        before=True,
+    )
+    _ensure(
+        "best/ai-browser-agents.html",
+        li,
+        '<li><a href="../tasks/computer-use.html">Controlling a computer</a></li>',
+        BR_SLUG,
+    )
+    _ensure(
+        "best/open-source-browser-automation-agents.html",
+        li,
+        '<li><a href="../tasks/computer-use.html">Controlling a computer</a></li>',
+        BR_SLUG,
+    )
+    _ensure(
+        "s/open-source-browser-agents.html",
+        note_os,
+        '<h2 style="font-size:18px;margin:28px 0 6px">What browser agents are for</h2>',
+        BR_SLUG,
+        before=True,
+    )
+    _ensure(
+        "mcp/browser-automation-mcp-servers.html",
+        note_mcp,
+        "ranked.</p>",
+        BR_SLUG,
+    )
+
+
 def _hub_body():
     return (
         '<div class="crumb"><a href="../">AgentScout</a> / Guides</div>'
@@ -820,7 +1243,7 @@ def _hub_body():
         '</ul>'
         "</section>"
         '<span id="pfm" hidden><span data-pagefind-filter="type:Pages"></span>'
-        '<span data-pagefind-sort="date:2026-12-02"></span><span data-pagefind-meta="type:Pages"></span></span>'
+        '<span data-pagefind-sort="date:2026-12-03"></span><span data-pagefind-meta="type:Pages"></span></span>'
     )
 
 
@@ -1018,6 +1441,9 @@ GUIDES = [
     {"slug": BIZ_SLUG, "guide": BIZ_GUIDE, "canon": BIZ_CANON, "title": BIZ_TITLE,
      "desc": BIZ_DESC, "h1": BIZ_H1, "query": BIZ_QUERY, "checked": BIZ_CHECKED,
      "body": _biz_body, "ld": _biz_ld, "links": _biz_link_existing, "max_title": 65},
+    {"slug": BR_SLUG, "guide": BR_GUIDE, "canon": BR_CANON, "title": BR_TITLE,
+     "desc": BR_DESC, "h1": BR_H1, "query": BR_QUERY, "checked": BR_CHECKED,
+     "body": _br_body, "ld": _br_ld, "links": _br_link_existing, "max_title": 65},
 ]
 
 
