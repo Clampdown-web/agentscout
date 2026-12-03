@@ -33,3 +33,16 @@ test("an empty fetch is not a catalog", () => {
   const view = catalogFromApi({ tools: [] });
   assert.equal(view.count, 0);
 });
+
+test("a row with a missing slug is not listed", () => {
+  const view = catalogFromApi({
+    tools: [
+      { name: "Missing", slug: null, description: "x" },
+      { name: "Blank", slug: "", description: "x" },
+      { name: "Ok", slug: "ok-tool", description: "x", category: "coding", page: "https://agentscouthq.com/tools/ok-tool.html" },
+    ],
+  });
+  assert.equal(view.count, 1);
+  assert.equal(view.bySlug.has("null"), false);
+  assert.equal(view.bySlug.get("ok-tool").page, "https://agentscouthq.com/tools/ok-tool.html");
+});

@@ -392,7 +392,7 @@ function card(tool) {
     open_source: !!tool.open_source,
     github_stars: tool.github_stars ?? null,
     website: tool.website || null,
-    agentscout_url: tool.page || `https://agentscouthq.com/tools/${tool.slug}.html`,
+    agentscout_url: tool.page || (typeof tool.slug === "string" && /^[a-z0-9][a-z0-9-]{0,80}$/.test(tool.slug) ? `https://agentscouthq.com/tools/${tool.slug}.html` : ""),
     data_locality: loc,
     data_locality_note: localityNote(loc),
   };
