@@ -226,6 +226,10 @@ for x in t:
     uc="".join(f'<a class="b uc" rel="nofollow" href="../?uc={e(u)}#directory">{e(u)}</a>' for u in x["use_cases"])
     uc+="".join(f'<a class="b uc" href="../categories/{build_extras.catslug(c)}.html">Also see: {e(c)}</a>' for c in build_extras.media_xlink_cats(x["slug"]))
     prim=build_extras.su(x.get("website") or x["url"])
+    # link_status "dead" keeps the stored URL so one field can bring the button back,
+    # and stops this build from publishing that URL. An empty or non-http target does too.
+    _dead=str(x.get("link_status") or "").strip().lower()=="dead"
+    _link="" if _dead or not str(prim).startswith("http") else prim
     host=re.sub(r"^https?://(www\.)?","",prim).split("/")[0]
     gh=build_extras.su(x.get("github","")) if x.get("github") else ""
     ghb=f' <a class="btn" href="{e(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' if gh and gh!=prim else ""
@@ -236,17 +240,30 @@ for x in t:
     maker_cta='<p class="quiet-feature"><a href="../sponsor.html">Get featured</a></p>'
     botstore=""
     out=tpl.replace("{{META}}",e(build_extras.meta(x))).replace("{{MAKER_CTA}}",maker_cta).replace("{{ABOUT}}",about).replace("{{BOTSTORE}}",botstore).replace("{{CATSLUG}}",build_extras.catslug(x["category"]))
-    for k,v in {"ICO":build_extras.ico(x,"../","lg"),"NAME":e(x["name"]),"DESC":e(x["description"]),"URL":e(build_extras.utm(x.get("visit_url") or prim,x)),"HOST":e(host),"GHBTN":ghb,"FACTS":fh,"UC":uc,"REL":relh,"SLUG":x["slug"],"CAT":e(x["category"]),"PRICE":e(x["pricing"]),"BADGE":build_extras.badge_html(x),"MCPCHECK":build_extras.mcp_check_html(x),"CMP":build_extras.cmp_links(x,t),"NEW":(('<span class="b new">New</span>' if x["new"] else "")+(f'<span class="b added">Added {_dt.date.fromisoformat(x["added"]).strftime("%b %-d, %Y")}</span>' if x.get("added") else ""))}.items():
+    for k,v in {"ICO":build_extras.ico(x,"../","lg"),"NAME":e(x["name"]),"DESC":e(x["description"]),"URL":e(build_extras.utm(x.get("visit_url") or prim,x)) if _link else "","HOST":e(host) if _link else "","GHBTN":ghb,"FACTS":fh,"UC":uc,"REL":relh,"SLUG":x["slug"],"CAT":e(x["category"]),"PRICE":e(x["pricing"]),"BADGE":build_extras.badge_html(x),"MCPCHECK":build_extras.mcp_check_html(x),"CMP":build_extras.cmp_links(x,t),"NEW":(('<span class="b new">New</span>' if x["new"] else "")+(f'<span class="b added">Added {_dt.date.fromisoformat(x["added"]).strftime("%b %-d, %Y")}</span>' if x.get("added") else ""))}.items():
         out=out.replace("{{"+k+"}}",v)
+    if not _link:
+        out=re.sub(r'<a class="btn primary" href="[^"]*" target="_blank" rel="[^"]*">Visit [^<]*↗</a>','',out,count=1)
     # Archived GitHub repo label (tools.json "repo_archived": true, owner-approved Oct 22 2026)
     if x.get("repo_archived"):
         out=out.replace('<div class="badges">','<div class="badges"><span class="b warn" title="The GitHub repository is archived (read-only) and no longer updated.">Archived repo</span>',1)
-    # Visible status note for archived or stale listings (tools.json "status_note", owner-approved Oct 18 2026)
-    if x.get("status_note"):
+    # Visible status note for archived or stale listings (tools.json "status_note", owner-approved Oct 18 2026).
+    # A dead link_status shows one plain sentence and hides that note again when the field is cleared.
+    # Maker text stays escaped with e(); the dead-link sentence is escaped the same way.
+    _raw_note=x.get("status_note") or ""
+    _note=e(x["status_note"]) if _raw_note else ""
+    if _dead:
+        _raw=str(x.get("checked") or "")[:10]
+        try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
+        except Exception: _when="Dec 2, 2026"
+        _note=e(f"The maker's site is no longer reachable (last checked {_when}).")
+    elif re.fullmatch(r"The maker's site is no longer reachable \(last checked [^)]+\)\.", _raw_note):
+        _note=""
+    if _note:
         _arch=x.get("maturity","").lower().startswith(("archived","discontinued"))
-        if _arch or not x.get("repo_archived"):
+        if _arch or (not x.get("repo_archived") and not _dead):
             out=out.replace('<div class="badges">','<div class="badges"><span class="b warn">'+(("Discontinued" if "discontinued" in x.get("maturity","").lower() else "Archived") if _arch else "No recent updates")+'</span>',1)
-        out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+e(x["status_note"])+'</p>',1)
+        out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+_note+'</p>',1)
     # Maker-submitted listings (tools.json "maker_submitted": true + "submitted": YYYY-MM-DD, Pacific): small badge by the name (standing perk, Oct 18 2026)
     if x.get("maker_submitted"):
         out=re.sub(r'(<div class="badges">.*?)(</div>\s*<h1 class="icoh")',lambda m:m.group(1)+_maker_badge(x)+m.group(2),out,count=1,flags=re.S)
@@ -256,15 +273,16 @@ for x in t:
         out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="fundsnote" role="note"><b>⚠ Moves funds.</b> This tool can sign or send crypto transactions from a connected wallet. Give it a separate wallet with only what it needs, set spend limits, and keep human approval on for large amounts. Not financial advice.</p>',1)
     out=out.replace('<h2 style="font-size:16px;margin-bottom:10px">Use cases</h2>',soc_row(x)+demo_row(x)+'<h2 style="font-size:16px;margin-bottom:10px">Use cases</h2>',1)
     B="https://agentscouthq.com/";pg=f"{B}tools/{x['slug']}.html"
-    out,_rich=build_rich.apply(out,x,t,build_extras.catslug,prim,B)
+    out,_rich=build_rich.apply(out,x,t,build_extras.catslug,_link,B)
     if _rich: out=out.replace(about,(about+_rich[0]) if _rich[4:]==("lite",) else _rich[0],1)  # lite entries keep the About paragraph (additive)
     ld={"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":pg,"url":pg,"name":f"{x['name']}: what it does, pricing and alternatives","dateModified":x["verified"],"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B},
-        "about":{"@type":"SoftwareApplication","name":x["name"],"description":x["description"],"url":prim,**({"sameAs":([gh] if gh and gh!=prim else [])+[u for u in x.get("socials") or [] if soc_lab(u)]} if (gh and gh!=prim) or x.get("socials") else {}),**({"codeRepository":gh} if gh else {}),"applicationCategory":APP_CAT.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"keywords":", ".join(dict.fromkeys([x["category"]]+x["use_cases"]+LD_KW.get(x["slug"],[])))}},
+        "about":{"@type":"SoftwareApplication","name":x["name"],"description":x["description"],**({"url":_link} if _link else {}),**({"sameAs":([gh] if gh and gh!=prim else [])+[u for u in x.get("socials") or [] if soc_lab(u)]} if (gh and gh!=prim) or x.get("socials") else {}),**({"codeRepository":gh} if gh else {}),"applicationCategory":APP_CAT.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"keywords":", ".join(dict.fromkeys([x["category"]]+x["use_cases"]+LD_KW.get(x["slug"],[])))}},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":x["category"],"item":f"{B}categories/{build_extras.catslug(x['category'])}.html"},{"@type":"ListItem","position":3,"name":x["name"],"item":pg}]}]}
     if _rich:
         ld["@graph"][0]["name"]=_rich[3]; ld["@graph"][0]["about"]={**ld["@graph"][0]["about"],**_rich[1]}; ld["@graph"].append(_rich[2])
     import build_api as _ba
     _ab=ld["@graph"][0]["about"]
+    if not str(_ab.get("url") or "").startswith("http"): _ab.pop("url", None)
     if "operatingSystem" not in _ab: _ab["operatingSystem"]=", ".join(_ba.platforms(x))
     _pt=_ba.tag(x["pricing"])
     _ofs=_ab.get("offers")

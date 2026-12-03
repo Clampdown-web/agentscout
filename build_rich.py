@@ -97,7 +97,7 @@ def apply(out,x,t,catslug,prim,B):
     faq=[q for q in faq if q[1]]
     faq=_dedupe(faq)
     sec=(f'{H2}What is {e(n)}?</h2>'+"".join(f'<p style="margin:0 0 12px">{e(s)}</p>' for s in longs)
-      +f'<p class="muted" style="margin:0 0 28px;overflow-wrap:anywhere">Listed in our <a href="../categories/{cs}.html">{e(cat)}</a> category. Official site: <a href="{e(prim)}" target="_blank" rel="noopener noreferrer">{e(re.sub(r"^https?://(www\.)?","",prim).rstrip("/"))}</a>.</p>'
+      +f'<p class="muted" style="margin:0 0 28px;overflow-wrap:anywhere">Listed in our <a href="../categories/{cs}.html">{e(cat)}</a> category.'+(f' Official site: <a href="{e(prim)}" target="_blank" rel="noopener noreferrer">{e(re.sub(r"^https?://(www\.)?","",prim).rstrip("/"))}</a>.' if str(prim).startswith("http") else "")+'</p>'
       +f'{H2}Key features</h2><ul style="margin:0 0 28px;padding-left:20px;line-height:1.7">'+"".join(f"<li>{e(f)}</li>" for f in r["features"])+"</ul>"
       +f'{H2}{e(n)} pricing</h2><p style="margin:0 0 8px">{"Free plan available. " if p["free"] else ""}Paid plans from ${p["start"]:g}/month{(". "+e(p["trial"][0].upper()+p["trial"][1:])) if p["trial"] else ""}.</p><ul style="margin:0 0 8px;padding-left:20px;line-height:1.7">{tiers}</ul><p class="muted" style="margin:0 0 28px;overflow-wrap:anywhere">{e(p.get("note",""))} Prices as of Oct 2026, from the <a href="{e(p["src"])}" target="_blank" rel="noopener noreferrer">official pricing page</a>.</p>'
       +f'{H2}{e(n)} alternatives</h2><p style="margin:0 0 28px">Similar {e(cat)} tools: {altl}. <a href="../categories/{cs}.html">Browse all {e(cat)} tools →</a></p>'
@@ -105,6 +105,7 @@ def apply(out,x,t,catslug,prim,B):
     offers=[{"@type":"Offer","name":f"{n} {a}","price":re.match(r"\$([\d.]+)",b).group(1) if re.match(r"\$[\d.]+",b) else None,"priceCurrency":"USD","url":p["src"]} for a,b,c in p["tiers"]]
     offers=[o for o in offers if o["price"] is not None]
     app={"@type":"SoftwareApplication","name":n,"url":prim,"description":schema_text(r["meta"]),"applicationCategory":{"krea":"MultimediaApplication"}.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"operatingSystem":"macOS" if x["slug"]=="coddo" else "Web","offers":offers}
+    if not str(prim).startswith("http"): app.pop("url", None)
     fq={"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":schema_text(a)}} for q,a in faq]}
     return stamp_tool_badge(out,x),(sec,app,fq,title)
 
@@ -187,7 +188,7 @@ def lite(out,x,t,catslug,prim,B,r):
     hst=re.sub(r"^https?://(www\.)?","",prim).rstrip("/")
     faq=_dedupe(faq)
     sec=(f'{H2}What is {e(n)}?</h2>'+"".join(f'<p style="margin:0 0 12px">{e(p)}</p>' for p in longs)
-      +(f'<p class="muted" style="margin:0 0 28px;overflow-wrap:anywhere">Sources: '+", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(re.sub(r"^https?://(www\.)?","",u).rstrip("/")[:70])}</a>' for u in r["sources"])+f' and our directory listing, checked {e(r.get("updated",""))}.</p>' if r.get("cite") else f'<p class="muted" style="margin:0 0 28px;overflow-wrap:anywhere">Sources: the official {"README" if r.get("src_kind")=="README" else "site"} and our directory listing, checked {e(r.get("updated",""))}. Official site: <a href="{e(prim)}" target="_blank" rel="noopener noreferrer">{e(hst)}</a>.</p>')
+      +(f'<p class="muted" style="margin:0 0 28px;overflow-wrap:anywhere">Sources: '+", ".join(f'<a href="{e(u)}" target="_blank" rel="noopener noreferrer">{e(re.sub(r"^https?://(www\.)?","",u).rstrip("/")[:70])}</a>' for u in r["sources"])+f' and our directory listing, checked {e(r.get("updated",""))}.</p>' if r.get("cite") else f'<p class="muted" style="margin:0 0 28px;overflow-wrap:anywhere">Sources: the official {"README" if r.get("src_kind")=="README" else "site"} and our directory listing, checked {e(r.get("updated",""))}.'+(f' Official site: <a href="{e(prim)}" target="_blank" rel="noopener noreferrer">{e(hst)}</a>.' if str(prim).startswith("http") else "")+'</p>')
       +(('<p style="margin:-12px 0 28px">If you are choosing n8n against Zapier, Make, or a code runtime, read <a href="../guides/how-to-automate-workflows-with-ai-agents.html">how to automate workflows with AI agents</a>.</p>') if x["slug"]=="n8n" else "")
       +f'{H2}Who is {e(n)} for?</h2><p style="margin:0 0 28px">{e(r["who"])}</p>'
       +(f'{H2}Pros and cons</h2>'
@@ -200,6 +201,7 @@ def lite(out,x,t,catslug,prim,B,r):
       +(f'{H2}{e(n)} alternatives</h2><p style="margin:0 0 28px">Similar {e(cat)} tools: {altl}. <a href="../categories/{cs}.html">Browse all {e(cat)} tools →</a></p>' if r.get("show_alts") and altl else "")
       +f'{H2}{e(n)} FAQ</h2>'+"".join(f'<details style="margin:0 0 10px"><summary style="cursor:pointer;font-weight:600">{e(q)}</summary><p style="margin:8px 0 0">{e(a)}</p></details>' for q,a in faq)+'<div style="margin-bottom:28px"></div>')
     app={"@type":"SoftwareApplication","name":n,"url":prim,"description":schema_text(" ".join(longs))[:500],"applicationCategory":{"krea":"MultimediaApplication"}.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"applicationSubCategory":cat}
+    if not str(prim).startswith("http"): app.pop("url", None)
     # Offer only when the price is verified: official pricing page tiers, or a verified OSI open-source licence (free to use)
     F=r.get("facts") or {}
     if offers: app["offers"]=offers
@@ -235,11 +237,11 @@ def auto(out,x,t,catslug,prim,B):
     if g.get("release_tag"): li.append(("Latest release",e((g["release_tag"] if len(g["release_tag"])<=40 else g["release_tag"][:39]+"…")+", "+_mdy(g.get("release_date")))))
     if g.get("pushed"): li.append(("Last commit",e(_mdy(g["pushed"]))))
     if g.get("archived"): li.append(("Status","Archived: the GitHub repository is read-only"))
-    li.append(("Official site",f'<a href="{e(prim)}" target="_blank" rel="noopener noreferrer">{e(hst)}</a>'))
+    if str(prim).startswith("http"): li.append(("Official site",f'<a href="{e(prim)}" target="_blank" rel="noopener noreferrer">{e(hst)}</a>'))
     if x.get("added"): li.append(("Listed on AgentScout",e(_mdy(x["added"]))))
     alts=sorted([y for y in t if y is not x and y["category"]==cat and "discontinu" not in (y.get("maturity","")+y["description"]).lower()],key=lambda y:(-(y.get("github_stars") or 0),y["name"].lower()))[:5]
     altp=", ".join(y["name"] for y in alts)
-    if unk: cost=f"AgentScout hasn't verified {n}'s pricing yet, so we don't list a price. Check the official site ({hst}) for current plans."
+    if unk: cost=f"AgentScout hasn't verified {n}'s pricing yet, so we don't list a price."+(f" Check the official site ({hst}) for current plans." if hst else " Check the maker for current plans.")
     else: cost=f"{n}'s pricing, as the maker states it: {pd}."+(" Open-source tools are free to use, though you may still pay for model API usage or a hosted plan." if re.match(r"(?i)(free, )?open[- ]?(source|weights)",pd) else "")+" Check the official site for current plans."
     faq=[(f"What is {n}?",x["description"]),(f"How much does {n} cost?",cost)]
     if lic and osi: faq.append((f"Is {n} open source?",f"Yes. {n}'s GitHub repository is published under {lic}, according to the licence file in the repo."))
@@ -252,6 +254,7 @@ def auto(out,x,t,catslug,prim,B):
       +f'{H2}{e(n)} FAQ</h2>'+"".join(f'<details style="margin:0 0 10px"><summary style="cursor:pointer;font-weight:600">{e(q)}</summary><p style="margin:8px 0 0">{e(a)}</p></details>' for q,a in faq)
       +f'<p class="muted" style="margin:10px 0 28px">Facts from our link-checked listing{", the GitHub repository" if repo else ""} and the official site. See something wrong? <a href="../submit.html?type=update&amp;tool={x["slug"]}" rel="nofollow">Suggest an edit</a>.</p>')
     app={"@type":"SoftwareApplication","name":n,"url":prim,"description":schema_text(x["description"]),"applicationCategory":{"krea":"MultimediaApplication"}.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"applicationSubCategory":cat}
+    if not str(prim).startswith("http"): app.pop("url", None)
     if osi and lic and not g.get("archived"): app["offers"]={"@type":"Offer","price":"0","priceCurrency":"USD","description":"Open source ("+re.sub(r"^the ","",lic)+")"}
     if repo: app["sameAs"]=repo
     if g.get("release_tag") and len(g["release_tag"])<=40: app["softwareVersion"]=g["release_tag"]
