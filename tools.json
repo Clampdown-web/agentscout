@@ -39633,7 +39633,7 @@
   {
     "name": "ZCode",
     "url": "https://zcode.z.ai/en",
-    "description": "ZCode is an open-source coding workspace with a desktop app, a browser interface and a terminal agent. It is built to run several agents on a long job, and the site also describes control from chat apps. The download itself showed no separate fee. Coding-model plans are sold separately from the open-source app. A release was published on 23 Nov 2026. GitHub recorded Apache-2.0, 9,020 stars and 2,828 forks on 2 Dec 2026.",
+    "description": "ZCode is an open-source coding workspace and harness for GLM-5.3, with a desktop app, a browser interface and a terminal agent. It is built to run several agents on a long job, and the site also describes control from chat apps. The download itself showed no separate fee. Coding-model plans are sold separately from the open-source app. A release was published on 23 Nov 2026. GitHub recorded Apache-2.0, 9,020 stars and 2,828 forks on 2 Dec 2026.",
     "category": "coding",
     "pricing": "Open source",
     "maturity": "Mature",
@@ -51880,7 +51880,7 @@
   {
     "name": "Video Shotcraft",
     "url": "https://vincentwei1021.github.io/video-shotcraft/",
-    "description": "Video Shotcraft is a skill a coding agent uses to build product videos from a library of shot recipes and motion previews. You describe the piece, and the agent picks shots, motion and a template. The project site presents it as a Remotion shot library, with groups for openings, type, camera, data, transitions and rhythm. It is meant for product films that should look directed, not like a single generated clip. A showcase release was published on 1 Sep 2026. GitHub recorded Apache-2.0, 24,176 stars and 2,178 forks on 2 Dec 2026.",
+    "description": "Video Shotcraft is a skill for Claude Code and Codex that builds product videos from a library of shot recipes and motion previews. You describe the piece, and the agent picks shots, motion and a template. The project site presents it as a Remotion shot library, with groups for openings, type, camera, data, transitions and rhythm. It is meant for product films that should look directed, not like a single generated clip. A showcase release was published on 1 Sep 2026. GitHub recorded Apache-2.0, 24,176 stars and 2,178 forks on 2 Dec 2026.",
     "category": "frameworks",
     "pricing": "Open source",
     "maturity": "Mature",
