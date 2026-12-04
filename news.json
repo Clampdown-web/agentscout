@@ -1,84 +1,85 @@
 {
- "updated": "2026-12-03T04:28:54Z",
+ "updated": "2026-12-04T04:36:35Z",
  "sources": [
   "TechCrunch",
   "The Verge",
+  "Hacker News",
   "Google News",
   "Hugging Face",
   "X"
  ],
  "items": [
   {
-   "title": "Salesforce says a personal agent is included and a company agent will be metered",
+   "title": "South Korea opens a public marketplace for AI agents",
+   "source": "Seoul Economic Daily",
+   "url": "https://en.sedaily.com/business/2026/12/04/korea-launches-ai-agent-marketplace-with-travel-assistant",
+   "date": "2026-12-04T05:14:00Z",
+   "tool": null,
+   "summary": "Seoul Economic Daily reports that South Korea's science ministry is opening a public marketplace for AI agents on December 4, with the National Information Society Agency. A Kakao group that includes Kakao and Kakao Enterprise built the platform, and agents, connection tools, and reusable skills can be listed and found in one place. A person can ask for an agent that summarizes a meeting and handles the follow-up, try it before using it, and then request access or a key to use it with other AI tools. Companies and developers can build and test an agent in the marketplace's builder, then list it after a review. The ministry also opened a travel agent, built with NOL Universe, that plans a trip in one conversation, compares flights, lodging, and tours, and links to the booking page. Someone who already has a flight can ask for an itinerary that fits those times.",
+   "page": "news/2026/12/south-korea-opens-a-public-marketplace-for-ai-agents.html"
+  },
+  {
+   "title": "Chrome brings its browsing agent to a cheaper Google AI plan",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/tech/1050195/chromes-ai-powered-auto-browse-tool-is-now-more-affordable",
+   "date": "2026-12-04T01:11:59Z",
+   "tool": null,
+   "summary": "The Verge reports that Chrome's auto browse feature is reaching Google's lower-priced AI Plus plan, which costs 4.99 dollars a month. The feature launched earlier this year for the Pro and Ultra plans. Jacob Bank, Google's vice president of product for Chrome, said subscribers in the United States and India can now have Gemini carry out multi-step tasks in Chrome. His example is filling out a long form that spans several pages.",
+   "page": "news/2026/12/chrome-brings-its-browsing-agent-to-a-cheaper-google-ai-plan.html"
+  },
+  {
+   "title": "Emergent launches an agent that creates and runs Google Ads",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
+   "date": "2026-12-03T22:22:38Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Emergent, a site-building startup that counts Google among its early investors, has launched an agent that creates, runs, and tunes Google Ads campaigns. For now it is only for customers who built their site or app on Emergent. Co-founder Mukund Jha said the company wants to be an operating system for small businesses, and that it will charge for running the campaigns and for the model use the agent spends while it studies results. He said Emergent will not share that ad revenue with Google at the start, and that opening the tool to other businesses could come as early as the first quarter of 2027. Pricing is still being tested. Jha said the risk of promoting low-quality sites is real. Emergent scans sites for phishing and impersonation before they go live, but he did not say how the ad tool would refuse a spammy site. Ad researcher Augustine Fou told TechCrunch that automating ad buying without better signals just automates wasted spend. Google and Replit, which opened a similar ads path last month, did not comment.",
+   "page": "news/2026/12/emergent-launches-an-agent-that-creates-and-runs-google-ads.html"
+  },
+  {
+   "title": "Cognition raises over 3 billion dollars for its coding agent Devin",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+   "date": "2026-12-03T21:43:28Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Cognition, the San Francisco company behind the coding agent Devin, has raised more than 3 billion dollars at a valuation of 78 billion dollars. Founders Fund, General Catalyst, Lightspeed, Khosla Ventures, and Avenir joined the round. The company says the jump is tied to revenue: its annualized run rate grew from nearly 900 million dollars in September to more than 1.4 billion dollars. The new round comes three months after Cognition raised 2 billion dollars at a 48 billion dollar valuation, a round led by Andreessen Horowitz and Accel. That September deal itself came four months after a 1 billion dollar raise at a 26 billion dollar valuation in May. TechCrunch adds those rounds up to more than 6 billion dollars raised, and a valuation that has tripled in about half a year. The company was founded in 2023.",
+   "page": "news/2026/12/cognition-raises-over-3-billion-dollars-for-its-coding-agent-devin.html"
+  },
+  {
+   "title": "GitHub lets Copilot connect to 17 more work tools",
+   "source": "GitHub",
+   "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+   "date": "2026-12-03T20:05:47Z",
+   "tool": null,
+   "summary": "GitHub says Copilot can now connect to 17 more services through GitHub-verified MCP servers, in public preview, on top of more than 30 it already offers, including Slack, Figma, and Sentry. The new set includes Azure DevOps, Trello, Cypress, ClickHouse, and Todoist, plus tools for search, notes, and meetings. A person connects a service once, in the Copilot app, the command line, Visual Studio Code, or on GitHub, and can then use it across Copilot. GitHub's examples include asking Copilot to carry out an Azure DevOps work item, or to look up a failed Cypress test and change the code in the same session. The connectors are available on every Copilot plan. On business and enterprise plans, an admin has to turn on editor preview features, and an allow list that names connectors one by one has to include the new ones. Some services add their own requirement, such as a Microsoft work account for Azure DevOps.",
+   "page": "news/2026/12/github-lets-copilot-connect-to-17-more-work-tools.html"
+  },
+  {
+   "title": "Dew launches a browser with agents that can use the web",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+   "date": "2026-12-03T15:17:42Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Dew, a new browser from Mahyad Ghassemibouyaghchi, is pitched as an alternative to Arc, which The Browser Company plans to shut down later this month. Dew has a sidebar, pinned sites, workspaces, split view, and a command bar that can find a tab from something the person read. It also has agents. One can research and use the browser on the person's behalf, and a person can send the current page to an agent. The browser has its own command-line tool and an MCP connection for those agents. It is free to try with 500 AI credits a month, and paid plans start at 20 dollars a month for 2,000 credits. A person can turn the AI features off, or bring their own model. It runs on Macs with Apple silicon for now. Windows and Linux are on the roadmap, and the company says it plans to open-source the browser. Ghassemibouyaghchi previously co-founded the SigmaOS browser, which stopped development at the end of 2024.",
+   "page": "news/2026/12/dew-launches-a-browser-with-agents-that-can-use-the-web.html"
+  },
+  {
+   "title": "Automattic buys Miles, an AI design agent for WordPress",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/",
+   "date": "2026-12-03T14:20:33Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Automattic, the company behind the hosted WordPress service, has acquired Miles, an AI design agent for WordPress. Miles was built by Andy Peatling, whose earlier startup BuddyPress Automattic bought in 2008. He left in 2025 to start Miles. A person can begin from a written prompt, an existing site, or a document. The agent drafts a design direction, suggests themes, tone, images, and layout, and the person keeps revising until the design is right. The result can be exported as a block theme for WordPress and edited further. Chief executive Matt Mullenweg said Peatling will keep building Miles and will also work on other Automattic products. The deal comes while Automattic has been dealing with executive departures and layoffs, and after it released a tool earlier this month for deploying sites and apps built with any AI agent.",
+   "page": "news/2026/12/automattic-buys-miles-an-ai-design-agent-for-wordpress.html"
+  },
+  {
+   "title": "Salesforce gives agents their own identity and a shared memory",
    "source": "Salesforce",
-   "url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/",
-   "date": "2026-12-02T21:05:00Z",
+   "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/",
+   "date": "2026-12-03T13:00:00Z",
    "tool": null,
-   "summary": "Salesforce says a person can connect their own agent to their account on current editions at no extra charge, because that agent can do only what the person can already do. Each licensed user adds a monthly pool of agent actions, 200 on the starter editions and 12,500 on the top editions, shared across the company and reset every month. Salesforce says a typical user in its test stayed under 200. Agents that run for the whole company, with no person attached, will be metered from the first action. A simple change to one record is priced at one cent, and work that crosses records or sets off an automated process is priced at ten cents. Nothing is billed yet. Metering starts only after at least 30 days of written notice, and every agent has to register under its own name. Personal agents are set to become generally available on December 8.",
-   "page": "news/2026/12/salesforce-says-a-personal-agent-is-included-and-a-company-agent-will.html"
-  },
-  {
-   "title": "Superhuman lets a team build agents that work inside a shared document",
-   "source": "Superhuman",
-   "url": "https://blog.superhuman.com/introducing-agents-in-superhuman-docs/",
-   "date": "2026-12-02T16:34:36Z",
-   "tool": null,
-   "summary": "Superhuman says agents can now work inside Docs, in beta, for Pro and Team plans. A person describes the agent in plain language, names the tools it should use, and sets what wakes it up. Mentioning the agent in a comment, on the page, or on a card hands it the task, and it answers in the same thread. An agent can also wake when a page is added or a table changes, even if nobody has the document open. Access works like a teammate's. Share a document with the agent, or let it run as you, and taking it off the document stops it. Every edit names the agent and the person who allowed the change. Enterprise plans are not included yet.",
-   "page": "news/2026/12/superhuman-lets-a-team-build-agents-that-work-inside-a-shared-document.html"
-  },
-  {
-   "title": "Yandex opens its personal agent to every Alice subscriber",
-   "source": "Yandex",
-   "url": "https://yandex.com/company/news/2026-12-02",
-   "date": "2026-12-02T15:49:55Z",
-   "tool": null,
-   "summary": "Yandex says its personal agent, Do it, is now open to every Alice subscriber, after a beta. A person describes the task in the chat, and the agent chooses the services, browses, places calls, and brings the results back into the same conversation. People pick which plugins to connect from an open catalog. The agent can repeat a task on a schedule, such as a weekday morning note of the calendar and the mail that needs a reply, and it can write a small program the person can download. Purchases and bookings still wait for approval, and each person gets a separate virtual computer. During the beta, more than 9,000 people sent over 600,000 requests. For the next two weeks subscribers get a higher task limit, and someone new can start a 30-day trial.",
-   "page": "news/2026/12/yandex-opens-its-personal-agent-to-every-alice-subscriber.html"
-  },
-  {
-   "title": "OpenAI brings its proactive assistant to ChatGPT Plus worldwide",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/02/openai-rolls-out-dots-agent-to-chatgpt-plus/",
-   "date": "2026-12-02T14:35:00Z",
-   "tool": null,
-   "summary": "TechCrunch reports that OpenAI is bringing dots, its proactive assistant, to the ChatGPT Plus plan worldwide, including the European Economic Area, the United Kingdom, and Switzerland. The assistant is also reaching the business and premium plans. It keeps a virtual computer, remembers earlier chats, and can use more than 10,000 connected apps to book a table, order groceries, or draft a message. It can watch a page for a price drop or a schedule change. A person can open a view of what it is doing and stop a task. With approval, it can sign in through a password manager, and Plus subscribers in the United States can pay through a wallet. Texting the assistant is still limited to some Pro users in the United States, Canada, and Mexico.",
-   "page": "news/2026/12/openai-brings-its-proactive-assistant-to-chatgpt-plus-worldwide.html"
-  },
-  {
-   "title": "Ora raises 75 million dollars to make websites ready for agents",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/02/sequoia-index-and-bessemer-back-oras-75m-bet-to-make-the-web-ready-for-ai-agents/",
-   "date": "2026-12-02T13:00:00Z",
-   "tool": "make",
-   "summary": "TechCrunch reports that Ora has come out of stealth with 75 million dollars, a seed round led by Sequoia and Index Ventures and a later round led by Bessemer. After the investment the company is valued at 435 million dollars. Ora wants a business to serve agents without rebuilding its site. Founder Assaf Elovic says an agent that has to click through a site built for people can use 45 times as many tokens as one that gets a cleaner path, and he calls that gap an agent tax. A business can submit its address and get a score for how well agents can use the site. Ora says dozens of customers pay, including MongoDB and Vercel, and more than 160,000 businesses have run the score more than once. Elovic says the company is also talking with Google, Anthropic, and OpenAI about how agents should use online services.",
-   "page": "news/2026/12/ora-raises-75-million-dollars-to-make-websites-ready-for-agents.html"
-  },
-  {
-   "title": "Sones raises about 1 million dollars for a personal agent that can book and call",
-   "source": "EU-Startups",
-   "url": "https://www.eu-startups.com/2026/12/exclusive-londons-sones-raises-e920-6k-and-launches-multiplayer-personal-ai-agent-that-acts-on-users-behalf/",
-   "date": "2026-12-02T09:30:36Z",
-   "tool": null,
-   "summary": "EU-Startups reports that London-based Sones raised a pre-seed round of 920,600 euros, about 1 million dollars, led by Future Present. The agent can be reached by text or a phone call, and it works across email, calendars, and chat. Sones says it can book, negotiate, cancel, and follow up, and that it phones its owner when a decision cannot wait. A shared mode lets one person's agent coordinate with another's, but only after a check of what each owner allowed to be shared. The company says the agent is free and that the new money will go to the product and the team.",
-   "page": "news/2026/12/sones-raises-about-1-million-dollars-for-a-personal-agent-that-can.html"
-  },
-  {
-   "title": "Allen Institute releases open agents that browse by looking at the page",
-   "source": "Allen Institute for AI",
-   "url": "https://allenai.org/blog/molmoweb2",
-   "date": "2026-12-02T08:56:54Z",
-   "tool": null,
-   "summary": "The Allen Institute for AI says it has released MolmoWeb 2, a set of open agents that use a web page the way a person does, by seeing it and choosing what to click. The release includes the weights, the training data, the training code, and a written report, in three sizes. On a test of tasks across live sites, the institute says practice with a judge scoring each attempt raised the largest model's success from 64.8 percent to 75.3 percent. A smaller set of examples taught it to refuse harmful requests, and that refusal rate held at 95.5 percent after the later training. The scores are the institute's own. This is separate from the research agent the institute released the day before.",
-   "page": "news/2026/12/allen-institute-releases-open-agents-that-browse-by-looking-at-the.html"
-  },
-  {
-   "title": "OpenAI and Salesforce bring customer workflows into ChatGPT",
-   "source": "OpenAI",
-   "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-   "date": "2026-12-02T01:05:00Z",
-   "tool": null,
-   "summary": "OpenAI says it is expanding its work with Salesforce so sales, marketing, and revenue teams can use Salesforce workflows inside ChatGPT. The updated plugin is in beta. A person can talk through an account by voice, and a dot can keep a briefing current and flag a change in Slack. The new skills cover the sales pipeline, campaign prep, and quotes that still go through Salesforce's own approvals. Salesforce will also give its developers and knowledge workers ChatGPT's business plan and its coding assistant. Admins decide who may use the plugin and whether it may write, and Salesforce still applies the person's existing permissions. A separate data plugin for charts is available now, with more features planned.",
-   "page": "news/2026/12/openai-and-salesforce-bring-customer-workflows-into-chatgpt.html"
+   "summary": "Salesforce says it has introduced Agent Identity and Agent Memory, infrastructure for agents that work across different models. Agent Identity gives each agent its own name in the system, and Scoped Access sets what that agent may see and do. An agent acting for an employee cannot exceed that person's permissions, and its actions can be told apart from the employee's. Agent Memory, generally available now, is a shared store of facts the company governs, plus a map of how those facts relate, built on Data 360. It can draw on customer data, Salesforce's own setup, documents, and what agents learn as they work, including data that stays in Snowflake, Databricks, AWS, or Microsoft. The same memory can serve Agentforce, a company's own agents, and assistants such as Claude, ChatGPT, Copilot, and Gemini. Salesforce says that in its own tests, supplying this memory raised task success by 32 percent and cut cost by 22 percent. Agent Identity for third-party agents that act for one employee is set for December 8. Agents that act for the whole organization are described as early 2027 work. This is separate from the pricing change Salesforce announced the day before.",
+   "page": "news/2026/12/salesforce-gives-agents-their-own-identity-and-a-shared-memory.html"
   }
  ]
 }
