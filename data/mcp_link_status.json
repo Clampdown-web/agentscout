@@ -1,5 +1,5 @@
 {
- "checked": "2026-12-03 04:39",
+ "checked": "2026-12-04 04:48",
  "tz": "America/Los_Angeles",
  "includes_catalog_only": true,
  "results": {
@@ -264,6 +264,9 @@
    "github": 200
   },
   "agent-field-kit": {
+   "url": 200
+  },
+  "agent-flights": {
    "url": 200
   },
   "agent-guild": {
@@ -1058,7 +1061,7 @@
    "url": 200
   },
   "aster-national-insurance-group": {
-   "url": 200
+   "url": 0
   },
   "astravue-mcp": {
    "url": 200
@@ -2369,7 +2372,7 @@
    "url": 200
   },
   "clodou": {
-   "url": 200
+   "url": 0
   },
   "clonvo": {
    "url": 200,
@@ -2439,7 +2442,7 @@
    "url": 403
   },
   "coin-ira-crypto-calculators": {
-   "url": 403
+   "url": 200
   },
   "coin-railz": {
    "url": 200
@@ -3327,7 +3330,7 @@
    "github": 200
   },
   "dropagent": {
-   "url": 200
+   "url": 404
   },
   "droppy-docs": {
    "url": 200
@@ -6147,7 +6150,7 @@
    "url": 200
   },
   "leviathan-systems-public-content": {
-   "url": 0
+   "url": 200
   },
   "levirge-search": {
    "url": 200,
@@ -7314,7 +7317,7 @@
    "url": 200
   },
   "movesurge": {
-   "url": 200
+   "url": 404
   },
   "movie-scene-map": {
    "url": 200,
@@ -7561,7 +7564,7 @@
    "url": 200
   },
   "newdesk": {
-   "url": 403
+   "url": 200
   },
   "newsmcp": {
    "url": 200
@@ -7829,7 +7832,7 @@
    "github": 200
   },
   "octagon": {
-   "url": 429,
+   "url": 200,
    "github": 200
   },
   "octagon-cards": {
@@ -9030,7 +9033,7 @@
    "url": 200
   },
   "psilocybin-research-mcp-papers-trials-and-research-data": {
-   "url": 0
+   "url": 200
   },
   "ptally": {
    "url": 200
@@ -9213,7 +9216,7 @@
    "url": 200
   },
   "quizoffice": {
-   "url": 200
+   "url": 0
   },
   "quorumz-sense": {
    "url": 200

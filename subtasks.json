@@ -22374,5 +22374,100 @@
 "agent-memory",
 "voice-phone",
 "research-agents"
+],
+"ombak": [
+"video-editing",
+"video",
+"images-design"
+],
+"domer-ai": [
+"planning-tasks",
+"video-editing",
+"video",
+"images-design"
+],
+"hazana-ai": [
+"planning-tasks",
+"research-agents",
+"stem-separation"
+],
+"mumbleflow": [
+"voice-phone",
+"local-models",
+"subtitles-transcripts",
+"dialogue-cleanup"
+],
+"bento": [
+"planning-tasks",
+"voice-phone",
+"email-agents",
+"research-agents",
+"local-models",
+"video-editing"
+],
+"airmusic": [
+"planning-tasks",
+"voice-phone",
+"video"
+],
+"23step": [
+"code-review",
+"browser-automation",
+"local-models"
+],
+"ringkit": [
+"agent-payments",
+"voice-phone"
+],
+"pixelrope": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"agent-flights": [
+"token-costs"
+],
+"makefont": [
+"browser-automation",
+"images-design"
+],
+"hum-to-search": [
+"browser-automation",
+"video-editing",
+"stem-separation"
+],
+"cleanbleep": [
+"planning-tasks",
+"video-editing",
+"video"
+],
+"serapeum-professional": [
+"planning-tasks",
+"agent-auth"
+],
+"obsidian-skills": [
+"rules-config"
+],
+"openmotion": [
+"video-editing",
+"video"
+],
+"clipy": [
+"voice-phone",
+"browser-automation",
+"computer-use",
+"video-editing",
+"mobile"
+],
+"pgbot": [
+"text-to-sql",
+"stem-separation"
+],
+"i-have-adhd": [
+"sales-agents",
+"dialogue-cleanup"
+],
+"im-not-ai": [
+"terminal-agents"
 ]
 }

@@ -1,12 +1,12 @@
 {
   "name": "AgentScout",
-  "description": "AgentScout is a read-only directory of 6,214 AI agent tools, including 3,245 MCP servers, with link checks and pricing as makers state it. It has no chat or task endpoint; read the static JSON feeds below or use the read-only MCP server (https://mcp.agentscouthq.com/mcp).",
+  "description": "AgentScout is a read-only directory of 6,234 AI agent tools, including 3,246 MCP servers, with link checks and pricing as makers state it. It has no chat or task endpoint; read the static JSON feeds below or use the read-only MCP server (https://mcp.agentscouthq.com/mcp).",
   "url": "https://agentscouthq.com/",
   "provider": {
     "organization": "AgentScout",
     "url": "https://agentscouthq.com/"
   },
-  "version": "2026-12-03",
+  "version": "2026-12-04",
   "documentationUrl": "https://agentscouthq.com/llms.txt",
   "contact": "support@agentscouthq.com",
   "capabilities": {

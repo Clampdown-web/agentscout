@@ -1,6 +1,78 @@
 {
  "items": [
   {
+   "url": "https://en.sedaily.com/business/2026/12/04/korea-launches-ai-agent-marketplace-with-travel-assistant",
+   "page": "news/2026/12/south-korea-opens-a-public-marketplace-for-ai-agents.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "South Korea opens a public marketplace for AI agents",
+   "source": "Seoul Economic Daily",
+   "date": "2026-12-04T05:14:00Z",
+   "summary": "Seoul Economic Daily reports that South Korea's science ministry is opening a public marketplace for AI agents on December 4, with the National Information Society Agency. A Kakao group that includes Kakao and Kakao Enterprise built the platform, and agents, connection tools, and reusable skills can be listed and found in one place. A person can ask for an agent that summarizes a meeting and handles the follow-up, try it before using it, and then request access or a key to use it with other AI tools. Companies and developers can build and test an agent in the marketplace's builder, then list it after a review. The ministry also opened a travel agent, built with NOL Universe, that plans a trip in one conversation, compares flights, lodging, and tours, and links to the booking page. Someone who already has a flight can ask for an itinerary that fits those times."
+  },
+  {
+   "url": "https://www.theverge.com/tech/1050195/chromes-ai-powered-auto-browse-tool-is-now-more-affordable",
+   "page": "news/2026/12/chrome-brings-its-browsing-agent-to-a-cheaper-google-ai-plan.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "Chrome brings its browsing agent to a cheaper Google AI plan",
+   "source": "The Verge",
+   "date": "2026-12-04T01:11:59Z",
+   "summary": "The Verge reports that Chrome's auto browse feature is reaching Google's lower-priced AI Plus plan, which costs 4.99 dollars a month. The feature launched earlier this year for the Pro and Ultra plans. Jacob Bank, Google's vice president of product for Chrome, said subscribers in the United States and India can now have Gemini carry out multi-step tasks in Chrome. His example is filling out a long form that spans several pages."
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
+   "page": "news/2026/12/emergent-launches-an-agent-that-creates-and-runs-google-ads.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "Emergent launches an agent that creates and runs Google Ads",
+   "source": "TechCrunch",
+   "date": "2026-12-03T22:22:38Z",
+   "summary": "TechCrunch reports that Emergent, a site-building startup that counts Google among its early investors, has launched an agent that creates, runs, and tunes Google Ads campaigns. For now it is only for customers who built their site or app on Emergent. Co-founder Mukund Jha said the company wants to be an operating system for small businesses, and that it will charge for running the campaigns and for the model use the agent spends while it studies results. He said Emergent will not share that ad revenue with Google at the start, and that opening the tool to other businesses could come as early as the first quarter of 2027. Pricing is still being tested. Jha said the risk of promoting low-quality sites is real. Emergent scans sites for phishing and impersonation before they go live, but he did not say how the ad tool would refuse a spammy site. Ad researcher Augustine Fou told TechCrunch that automating ad buying without better signals just automates wasted spend. Google and Replit, which opened a similar ads path last month, did not comment."
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+   "page": "news/2026/12/cognition-raises-over-3-billion-dollars-for-its-coding-agent-devin.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "Cognition raises over 3 billion dollars for its coding agent Devin",
+   "source": "TechCrunch",
+   "date": "2026-12-03T21:43:28Z",
+   "summary": "TechCrunch reports that Cognition, the San Francisco company behind the coding agent Devin, has raised more than 3 billion dollars at a valuation of 78 billion dollars. Founders Fund, General Catalyst, Lightspeed, Khosla Ventures, and Avenir joined the round. The company says the jump is tied to revenue: its annualized run rate grew from nearly 900 million dollars in September to more than 1.4 billion dollars. The new round comes three months after Cognition raised 2 billion dollars at a 48 billion dollar valuation, a round led by Andreessen Horowitz and Accel. That September deal itself came four months after a 1 billion dollar raise at a 26 billion dollar valuation in May. TechCrunch adds those rounds up to more than 6 billion dollars raised, and a valuation that has tripled in about half a year. The company was founded in 2023."
+  },
+  {
+   "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+   "page": "news/2026/12/github-lets-copilot-connect-to-17-more-work-tools.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "GitHub lets Copilot connect to 17 more work tools",
+   "source": "GitHub",
+   "date": "2026-12-03T20:05:47Z",
+   "summary": "GitHub says Copilot can now connect to 17 more services through GitHub-verified MCP servers, in public preview, on top of more than 30 it already offers, including Slack, Figma, and Sentry. The new set includes Azure DevOps, Trello, Cypress, ClickHouse, and Todoist, plus tools for search, notes, and meetings. A person connects a service once, in the Copilot app, the command line, Visual Studio Code, or on GitHub, and can then use it across Copilot. GitHub's examples include asking Copilot to carry out an Azure DevOps work item, or to look up a failed Cypress test and change the code in the same session. The connectors are available on every Copilot plan. On business and enterprise plans, an admin has to turn on editor preview features, and an allow list that names connectors one by one has to include the new ones. Some services add their own requirement, such as a Microsoft work account for Azure DevOps."
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+   "page": "news/2026/12/dew-launches-a-browser-with-agents-that-can-use-the-web.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "Dew launches a browser with agents that can use the web",
+   "source": "TechCrunch",
+   "date": "2026-12-03T15:17:42Z",
+   "summary": "TechCrunch reports that Dew, a new browser from Mahyad Ghassemibouyaghchi, is pitched as an alternative to Arc, which The Browser Company plans to shut down later this month. Dew has a sidebar, pinned sites, workspaces, split view, and a command bar that can find a tab from something the person read. It also has agents. One can research and use the browser on the person's behalf, and a person can send the current page to an agent. The browser has its own command-line tool and an MCP connection for those agents. It is free to try with 500 AI credits a month, and paid plans start at 20 dollars a month for 2,000 credits. A person can turn the AI features off, or bring their own model. It runs on Macs with Apple silicon for now. Windows and Linux are on the roadmap, and the company says it plans to open-source the browser. Ghassemibouyaghchi previously co-founded the SigmaOS browser, which stopped development at the end of 2024."
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/",
+   "page": "news/2026/12/automattic-buys-miles-an-ai-design-agent-for-wordpress.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "Automattic buys Miles, an AI design agent for WordPress",
+   "source": "TechCrunch",
+   "date": "2026-12-03T14:20:33Z",
+   "summary": "TechCrunch reports that Automattic, the company behind the hosted WordPress service, has acquired Miles, an AI design agent for WordPress. Miles was built by Andy Peatling, whose earlier startup BuddyPress Automattic bought in 2008. He left in 2025 to start Miles. A person can begin from a written prompt, an existing site, or a document. The agent drafts a design direction, suggests themes, tone, images, and layout, and the person keeps revising until the design is right. The result can be exported as a block theme for WordPress and edited further. Chief executive Matt Mullenweg said Peatling will keep building Miles and will also work on other Automattic products. The deal comes while Automattic has been dealing with executive departures and layoffs, and after it released a tool earlier this month for deploying sites and apps built with any AI agent."
+  },
+  {
+   "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/",
+   "page": "news/2026/12/salesforce-gives-agents-their-own-identity-and-a-shared-memory.html",
+   "first_seen": "2026-12-04T04:50:50-08:00",
+   "title": "Salesforce gives agents their own identity and a shared memory",
+   "source": "Salesforce",
+   "date": "2026-12-03T13:00:00Z",
+   "summary": "Salesforce says it has introduced Agent Identity and Agent Memory, infrastructure for agents that work across different models. Agent Identity gives each agent its own name in the system, and Scoped Access sets what that agent may see and do. An agent acting for an employee cannot exceed that person's permissions, and its actions can be told apart from the employee's. Agent Memory, generally available now, is a shared store of facts the company governs, plus a map of how those facts relate, built on Data 360. It can draw on customer data, Salesforce's own setup, documents, and what agents learn as they work, including data that stays in Snowflake, Databricks, AWS, or Microsoft. The same memory can serve Agentforce, a company's own agents, and assistants such as Claude, ChatGPT, Copilot, and Gemini. Salesforce says that in its own tests, supplying this memory raised task success by 32 percent and cut cost by 22 percent. Agent Identity for third-party agents that act for one employee is set for December 8. Agents that act for the whole organization are described as early 2027 work. This is separate from the pricing change Salesforce announced the day before."
+  },
+  {
    "url": "https://www.salesforce.com/news/stories/agents-pricing-packaging-update/",
    "page": "news/2026/12/salesforce-says-a-personal-agent-is-included-and-a-company-agent-will.html",
    "first_seen": "2026-12-03T04:46:23-08:00",

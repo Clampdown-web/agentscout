@@ -3449,5 +3449,18 @@
    "Wolfram MCP link status changed from Not responding to OK.",
    "Removed NWO Robotics MCP Server."
   ]
+ },
+ {
+  "date": "2026-12-04",
+  "changes": [
+   "Added Agent Flights (pricing: Free).",
+   "Aster National Insurance Group link status changed from OK to Not responding.",
+   "Clodou link status changed from OK to Not responding.",
+   "DropAgent link status changed from OK to Error.",
+   "Leviathan Systems Public Content link status changed from Not responding to OK.",
+   "MoveSurge link status changed from OK to Error.",
+   "Psilocybin Research MCP \u2014 Papers, Trials and Research Data link status changed from Not responding to OK.",
+   "QuizOffice link status changed from OK to Not responding."
+  ]
  }
 ]
