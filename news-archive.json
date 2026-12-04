@@ -1,7 +1,71 @@
 {
- "updated": "2026-12-03T04:28:54Z",
+ "updated": "2026-12-04T04:36:35Z",
  "days": 30,
  "items": [
+  {
+   "title": "South Korea opens a public marketplace for AI agents",
+   "source": "Seoul Economic Daily",
+   "url": "https://en.sedaily.com/business/2026/12/04/korea-launches-ai-agent-marketplace-with-travel-assistant",
+   "date": "2026-12-04T05:14:00Z",
+   "tool": null,
+   "summary": "Seoul Economic Daily reports that South Korea's science ministry is opening a public marketplace for AI agents on December 4, with the National Information Society Agency. A Kakao group that includes Kakao and Kakao Enterprise built the platform, and agents, connection tools, and reusable skills can be listed and found in one place. A person can ask for an agent that summarizes a meeting and handles the follow-up, try it before using it, and then request access or a key to use it with other AI tools. Companies and developers can build and test an agent in the marketplace's builder, then list it after a review. The ministry also opened a travel agent, built with NOL Universe, that plans a trip in one conversation, compares flights, lodging, and tours, and links to the booking page. Someone who already has a flight can ask for an itinerary that fits those times."
+  },
+  {
+   "title": "Chrome brings its browsing agent to a cheaper Google AI plan",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/tech/1050195/chromes-ai-powered-auto-browse-tool-is-now-more-affordable",
+   "date": "2026-12-04T01:11:59Z",
+   "tool": null,
+   "summary": "The Verge reports that Chrome's auto browse feature is reaching Google's lower-priced AI Plus plan, which costs 4.99 dollars a month. The feature launched earlier this year for the Pro and Ultra plans. Jacob Bank, Google's vice president of product for Chrome, said subscribers in the United States and India can now have Gemini carry out multi-step tasks in Chrome. His example is filling out a long form that spans several pages."
+  },
+  {
+   "title": "Emergent launches an agent that creates and runs Google Ads",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/vibe-coding-startups-look-to-advertising-for-growth-but-spam-risks-loom/",
+   "date": "2026-12-03T22:22:38Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Emergent, a site-building startup that counts Google among its early investors, has launched an agent that creates, runs, and tunes Google Ads campaigns. For now it is only for customers who built their site or app on Emergent. Co-founder Mukund Jha said the company wants to be an operating system for small businesses, and that it will charge for running the campaigns and for the model use the agent spends while it studies results. He said Emergent will not share that ad revenue with Google at the start, and that opening the tool to other businesses could come as early as the first quarter of 2027. Pricing is still being tested. Jha said the risk of promoting low-quality sites is real. Emergent scans sites for phishing and impersonation before they go live, but he did not say how the ad tool would refuse a spammy site. Ad researcher Augustine Fou told TechCrunch that automating ad buying without better signals just automates wasted spend. Google and Replit, which opened a similar ads path last month, did not comment."
+  },
+  {
+   "title": "Cognition raises over 3 billion dollars for its coding agent Devin",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/cognition-reaches-78b-valuation-just-3-months-after-hitting-48b/",
+   "date": "2026-12-03T21:43:28Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Cognition, the San Francisco company behind the coding agent Devin, has raised more than 3 billion dollars at a valuation of 78 billion dollars. Founders Fund, General Catalyst, Lightspeed, Khosla Ventures, and Avenir joined the round. The company says the jump is tied to revenue: its annualized run rate grew from nearly 900 million dollars in September to more than 1.4 billion dollars. The new round comes three months after Cognition raised 2 billion dollars at a 48 billion dollar valuation, a round led by Andreessen Horowitz and Accel. That September deal itself came four months after a 1 billion dollar raise at a 26 billion dollar valuation in May. TechCrunch adds those rounds up to more than 6 billion dollars raised, and a valuation that has tripled in about half a year. The company was founded in 2023."
+  },
+  {
+   "title": "GitHub lets Copilot connect to 17 more work tools",
+   "source": "GitHub",
+   "url": "https://blog.github.com/changelog/2026-12-03-connect-azure-devops-trello-cypress-and-more-to-copilot/",
+   "date": "2026-12-03T20:05:47Z",
+   "tool": null,
+   "summary": "GitHub says Copilot can now connect to 17 more services through GitHub-verified MCP servers, in public preview, on top of more than 30 it already offers, including Slack, Figma, and Sentry. The new set includes Azure DevOps, Trello, Cypress, ClickHouse, and Todoist, plus tools for search, notes, and meetings. A person connects a service once, in the Copilot app, the command line, Visual Studio Code, or on GitHub, and can then use it across Copilot. GitHub's examples include asking Copilot to carry out an Azure DevOps work item, or to look up a failed Cypress test and change the code in the same session. The connectors are available on every Copilot plan. On business and enterprise plans, an admin has to turn on editor preview features, and an allow list that names connectors one by one has to include the new ones. Some services add their own requirement, such as a Microsoft work account for Azure DevOps."
+  },
+  {
+   "title": "Dew launches a browser with agents that can use the web",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/dews-new-web-browser-is-an-arc-alternative-featuring-ai-agents/",
+   "date": "2026-12-03T15:17:42Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Dew, a new browser from Mahyad Ghassemibouyaghchi, is pitched as an alternative to Arc, which The Browser Company plans to shut down later this month. Dew has a sidebar, pinned sites, workspaces, split view, and a command bar that can find a tab from something the person read. It also has agents. One can research and use the browser on the person's behalf, and a person can send the current page to an agent. The browser has its own command-line tool and an MCP connection for those agents. It is free to try with 500 AI credits a month, and paid plans start at 20 dollars a month for 2,000 credits. A person can turn the AI features off, or bring their own model. It runs on Macs with Apple silicon for now. Windows and Linux are on the roadmap, and the company says it plans to open-source the browser. Ghassemibouyaghchi previously co-founded the SigmaOS browser, which stopped development at the end of 2024."
+  },
+  {
+   "title": "Automattic buys Miles, an AI design agent for WordPress",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/03/amid-reorganization-automattic-buys-an-ai-design-tool-for-wordpress/",
+   "date": "2026-12-03T14:20:33Z",
+   "tool": null,
+   "summary": "TechCrunch reports that Automattic, the company behind the hosted WordPress service, has acquired Miles, an AI design agent for WordPress. Miles was built by Andy Peatling, whose earlier startup BuddyPress Automattic bought in 2008. He left in 2025 to start Miles. A person can begin from a written prompt, an existing site, or a document. The agent drafts a design direction, suggests themes, tone, images, and layout, and the person keeps revising until the design is right. The result can be exported as a block theme for WordPress and edited further. Chief executive Matt Mullenweg said Peatling will keep building Miles and will also work on other Automattic products. The deal comes while Automattic has been dealing with executive departures and layoffs, and after it released a tool earlier this month for deploying sites and apps built with any AI agent."
+  },
+  {
+   "title": "Salesforce gives agents their own identity and a shared memory",
+   "source": "Salesforce",
+   "url": "https://www.salesforce.com/news/stories/agent-identity-business-context/",
+   "date": "2026-12-03T13:00:00Z",
+   "tool": null,
+   "summary": "Salesforce says it has introduced Agent Identity and Agent Memory, infrastructure for agents that work across different models. Agent Identity gives each agent its own name in the system, and Scoped Access sets what that agent may see and do. An agent acting for an employee cannot exceed that person's permissions, and its actions can be told apart from the employee's. Agent Memory, generally available now, is a shared store of facts the company governs, plus a map of how those facts relate, built on Data 360. It can draw on customer data, Salesforce's own setup, documents, and what agents learn as they work, including data that stays in Snowflake, Databricks, AWS, or Microsoft. The same memory can serve Agentforce, a company's own agents, and assistants such as Claude, ChatGPT, Copilot, and Gemini. Salesforce says that in its own tests, supplying this memory raised task success by 32 percent and cut cost by 22 percent. Agent Identity for third-party agents that act for one employee is set for December 8. Agents that act for the whole organization are described as early 2027 work. This is separate from the pricing change Salesforce announced the day before."
+  },
   {
    "title": "Salesforce says a personal agent is included and a company agent will be metered",
    "source": "Salesforce",
@@ -1253,54 +1317,6 @@
    "date": "2026-11-04T08:00:07Z",
    "tool": "layer",
    "page": "news/2026/11/why-your-ai-agent-cant-read-the-web-and-how-to-build-a-fetch-layer.html"
-  },
-  {
-   "title": "CrowdStrike Launches AI Agent 'Kill Switch,' Plans to Acquire Fiddler AI",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQakdHM1hZN19fcVNoUnQ4bnZ6Q1U0YU43WjRzYW1zNjRTVXNlX1I1bFlmaUR0T21OSU5uMUVwNzNVYWRhbEdON2tNX1NVLVk5OHZIMzBJZUNob2d6bGg4bWo5bU5yUmpTVXdkRjVtWXNuTGlQSGU3QVlsemJIb1Y1RnJfcXh6MGl0LWJCc1VkMEhnQjNZRmFiMTY3UTdhN2M?oc=5",
-   "date": "2026-11-03T21:16:03Z",
-   "tool": "switch",
-   "page": "news/2026/11/crowdstrike-launches-ai-agent-kill-switch-plans-to-acquire-fiddler-ai.html"
-  },
-  {
-   "title": "Factory's Nikhil Harithas: Your AI Agent Shouldn't Need Your Password — Or Your…",
-   "source": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMiW0FVX3lxTFBJdXpaaVVCclJ0Ymw2aFpxcUtTOTZCRGFLcEZQalBzTWhfZUlpTDQ0bXRZOXdfQ2FLYTQzbUg5eGhRU1ZYRzVyMFdIa1BlYVdrcmxGVnk3YjNnaTg?oc=5",
-   "date": "2026-11-03T20:08:00Z",
-   "tool": "factory",
-   "page": "news/2026/11/factorys-nikhil-harithas-your-ai-agent-shouldnt-need-your-password-or.html"
-  },
-  {
-   "title": "Microsoft named a Leader in the 2026 Gartner® Magic Quadrant™ for AI Agent Management…",
-   "source": "Microsoft",
-   "url": "https://news.google.com/rss/articles/CBMi5gFBVV95cUxOMWNYckRDajBENmNPX1dNTzlzNEJ0ZkZQUExHbzlDT0g2R0lZd0JiSW9HQ0ZXbXRJWU1nTlVKQVNPQ0s4aDctZ3RuM0pMOEVrSy1JYkMwMjE3eEJkem4wYmkydkpKcklzNXh4ZDNOdFIydllWTFM1NU5nSUdyNl9XSHlxREZXN2RHNVQ0a1hzQ2o5T1BCYXZTcDRIZTVZTGJQa3doVjJiRzJNUE12NWlzbUdCcnBHM09ab3l0RE5ETkNNWnZ6UUxBX0VCTW5xc3hKQUFORkpxMUx4VU03VFRUMW13NWlpdw?oc=5",
-   "date": "2026-11-03T17:00:00Z",
-   "tool": "magic",
-   "page": "news/2026/11/microsoft-named-a-leader-in-the-2026-gartner-magic-quadrant-for-ai.html"
-  },
-  {
-   "title": "CrowdStrike Adds AI Agent Kill Switch to Expanded Portfolio",
-   "source": "Security Boulevard",
-   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxOUDEzZVhkLUhOM2VVNndMUW1qN2NWcTdXRHA2RWFFRjJLVkthb0ZtUzI0THhmNnp1SVFyWnphb3B0R19nYlBiM1FFYXUwYWI0UnF2UXk3VGppbjU5S1Y3T2dmNDI3QVIySVRVUWNSSUhnU211TWpiTGotS0Y0MmN6MFNtM1dHd3poVWFDMEtzWmktejNHM0lkV1hYdG0wWVk?oc=5",
-   "date": "2026-11-03T16:29:57Z",
-   "tool": "switch",
-   "page": "news/2026/11/crowdstrike-adds-ai-agent-kill-switch-to-expanded-portfolio.html"
-  },
-  {
-   "title": "How Uber uses MCP Gateway to manage 5,000 AI agent tools",
-   "source": "Developer Tech News",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9NXzB2SlR3Q1dtNl9DRGwwRWM2Y2cwbWd3TWs4X1F3MEFWTFhlcDUyV2dEMkoySTJpWlZMdG4tOWFXR2xkNmxZamV4Y2ZPWWtaS3R6dnVDdmFlcXc5TlBsalNHcjBySEJ0Nlo1T2dwd3NkNl9hZDJJ?oc=5",
-   "date": "2026-11-03T10:02:18Z",
-   "tool": "mcp-gateway",
-   "page": "news/2026/11/how-uber-uses-mcp-gateway-to-manage-5-000-ai-agent-tools.html"
-  },
-  {
-   "title": "Before you buy an AI agent, make it pass an exit test",
-   "source": "InfoWorld",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNb1lZa1NMUUJ4eWl1MDR0QzRkLTFVVER3RlZuRmJhZjBUbXBQYXNyUjExek44cVdadnk1Z09QMnBaX0lLdE1OMWVGUUFnbmdYXy1DR3RfNnRCSVZUbU5HdkhES1RXUkpCd0RHSHNoMVpObV9TUXNhVkR0cVZlREZqYkk3UlppVVlXOFdlYUdJbmZ5Y0loaU1aU2VnSXdtZ09D?oc=5",
-   "date": "2026-11-03T09:03:38Z",
-   "tool": "make",
-   "page": "news/2026/11/before-you-buy-an-ai-agent-make-it-pass-an-exit-test.html"
   }
  ]
 }
