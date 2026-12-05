@@ -298,9 +298,8 @@ _TASKS_BROWSE_ROW = (
     '</svg></span><span>Tasks</span></a>'
 )
 
-# Envelope. Next to Newsletter archive in the Guides panel. ./#nlblock so nested
-# pages get ../#nlblock (homepage signup) via prefix_rel_links.
-_NEWSLETTER_MENU_LINK = '<a href="./#nlblock">Newsletter</a>'
+# Envelope. Next to Newsletter archive in the Guides panel. Same-tab Beehiiv signup.
+_NEWSLETTER_MENU_LINK = '<a href="https://agentscout.beehiiv.com/subscribe?utm_source=agentscout&amp;utm_medium=website&amp;utm_campaign=nav">Newsletter</a>'
 
 # Info circle. Near the end of the main list, after Saved.
 _ABOUT_MENU_ROW = (
@@ -438,8 +437,9 @@ def ensure_tasks_browse_row(html):
 def ensure_newsletter_menu_link(html):
     """Put Newsletter (signup) next to Newsletter archive in the Guides panel.
 
-    Uses ./#nlblock so prefix_rel_links rewrites nested pages to ../#nlblock
-    (homepage signup). Idempotent. Footer markup is left alone.
+    Absolute Beehiiv signup URL (same tab, utm_campaign=nav). prefix_rel_links
+    leaves https hrefs alone, so every depth gets the same link. Idempotent.
+    Footer markup is left alone.
     """
     html = html.replace(_NEWSLETTER_MENU_LINK, "")
     needle = '<a href="newsletter.html">Newsletter archive</a>'

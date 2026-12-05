@@ -174,7 +174,7 @@ class RedirectNavTest(unittest.TestCase):
         self.assertIn('href="../tasks/"><span class="mico"', nested)
         self.assertIn('href="../bot-templates/"><span class="mico"', nested)
         self.assertIn('href="../mcp/connect.html"><span class="mico"', nested)
-        self.assertIn('href="../#nlblock">Newsletter</a>', nested)
+        self.assertIn(build_seo_new._NEWSLETTER_MENU_LINK, nested)
         self.assertIn('href="../about.html"><span class="mico"', nested)
         again = build_seo_new.canonical_index_html(clean)
         self.assertEqual(again, clean)
