@@ -116,7 +116,8 @@ class RedirectNavTest(unittest.TestCase):
         self.assertIn('class="msee" href="best/">All best-of lists</a>', panel)
         self.assertNotIn("See all guides", nav)
         self.assertNotIn('<span>How-to guides</span>', nav)
-        self.assertIn('href="videos/">Guides</a>', foot)
+        self.assertIn('href="guides/">Guides</a>', foot)
+        self.assertIn('href="videos/">Video guides</a>', foot)
         nested, _foot = build_seo_new.chrome_for("../")
         self.assertIn('href="../guides/">How-to guides</a>', nested)
         self.assertIn(
@@ -124,6 +125,57 @@ class RedirectNavTest(unittest.TestCase):
             nested,
         )
         self.assertIn('href="../best/">All best-of lists</a>', nested)
+        again = build_seo_new.canonical_index_html(clean)
+        self.assertEqual(again, clean)
+
+    def test_five_new_menu_rows_land_in_place(self):
+        clean = build_seo_new.canonical_index_html()
+        nav = re.search(r"<nav[^>]*>.*?</nav>", clean, re.S).group(0)
+        # Main list: MCP servers, Connect…, … Bot Store, AI bot templates, Prompts…
+        self.assertIn(
+            '<span>MCP servers</span></a>'
+            + build_seo_new._CONNECT_MCP_MENU_ROW,
+            nav,
+        )
+        self.assertIn(
+            '<span>Bot Store</span></a>'
+            + build_seo_new._BOT_TEMPLATES_MENU_ROW
+            + build_seo_new._PROMPTS_MENU_ROW,
+            nav,
+        )
+        self.assertIn(
+            'Saved (<span data-saved-count>0</span>)</a>'
+            + build_seo_new._ABOUT_MENU_ROW,
+            nav,
+        )
+        # Browse card: Categories, Tasks, Guides
+        browse = re.search(
+            r'<p class="mbrowse">Browse</p><div class="mcard">(.*?)</div><p class="mbrowse">Services</p>',
+            nav,
+            re.S,
+        ).group(1)
+        self.assertRegex(
+            browse,
+            r'<span>Categories</span></summary>.*?</details>'
+            + re.escape(build_seo_new._TASKS_BROWSE_ROW)
+            + r'<details class="navgroup">.*?<span>Guides</span></summary>',
+            browse,
+        )
+        guides = re.search(
+            r'<span>Guides</span></summary><div class="navpanel">(.*?)</div>',
+            nav,
+        ).group(1)
+        self.assertIn(
+            build_seo_new._NEWSLETTER_MENU_LINK
+            + '<a href="newsletter.html">Newsletter archive</a>',
+            guides,
+        )
+        nested, _foot = build_seo_new.chrome_for("../")
+        self.assertIn('href="../tasks/"><span class="mico"', nested)
+        self.assertIn('href="../bot-templates/"><span class="mico"', nested)
+        self.assertIn('href="../mcp/connect.html"><span class="mico"', nested)
+        self.assertIn('href="../#nlblock">Newsletter</a>', nested)
+        self.assertIn('href="../about.html"><span class="mico"', nested)
         again = build_seo_new.canonical_index_html(clean)
         self.assertEqual(again, clean)
 
