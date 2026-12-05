@@ -274,7 +274,8 @@ return '<a class="card tile" href="'+(slug?"tools/"+slug+".html":"#")+'">'+(extr
 AS.fixImgs=function(root){root.querySelectorAll(".ico img").forEach(function(i){i.addEventListener("error",function(){i.remove()})})};
 /* On-site newsletter. Posts to Beehiiv's public subscribe action (the same /create
    form as agentscout.beehiiv.com/subscribe). No API key. utm_source=agentscout.
-   A plain .nl-fallback link is the only off-site signup. */
+   Off-site Beehiiv hrefs on a[data-nl] navigate in the same tab;
+   in-page data-nl links still focus the on-site form. */
 (function(){
 if(window.__asNl)return;window.__asNl=1;
 var EMAIL=/^[^\s@]+@[^\s@]+\.[^\s@]+$/;
@@ -321,6 +322,8 @@ function wire(form){
 document.addEventListener("click",function(e){
   var a=e.target.closest("a[data-nl]");
   if(!a||a.classList.contains("nl-fallback"))return;
+  var href=a.getAttribute("href")||"";
+  if(/^(https?:)?\/\//i.test(href))return;
   if(document.querySelector("form[data-nlform]")){e.preventDefault();focusForm()}
 });
 function init(){document.querySelectorAll("form[data-nlform]").forEach(wire)}
