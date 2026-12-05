@@ -4,6 +4,8 @@ Data: featured.json (list). Each entry:
 scope: "homepage" and/or category slugs (as in categories/<slug>.html). Omit scope = homepage + the tool's own category.
 expires: optional ISO date (Pacific); the entry stops showing after that day. A paid Fast-Track keeps that full window.
 paid: true makes outbound links rel="sponsored nofollow noopener noreferrer" and the label reads "Sponsored".
+label: false hides that card's badge (no "Sponsored" and no "Featured"). Omit label and the badge stays.
+If every entry shown on the page has label false, the "placements are labeled" note is left off.
 reason: why it's featured: "badge_backlink" (maker shows our AgentScout badge or a link; check with scripts/check_badge.py),
 "editorial" or "paid". Add/remove entries with scripts/feature_tool.py. Not shown on the page; kept for our records.
 Homepage: one bold card (latest "since"), then a compact row of up to 4 more. Anything past that
@@ -33,15 +35,26 @@ def load():
 def _ord(items):
     # Latest since first. A missing since sorts last. Slug breaks a same-day tie.
     return sorted(items, key=lambda a: ((a[1].get("since") or ""), a[0].get("slug") or ""), reverse=True)
+def _lab(f):
+    # label:false is an opt-out for a sample card. A missing label keeps Sponsored or Featured.
+    if f.get("label") is False: return ""
+    return "Sponsored" if f.get("paid") else "Featured"
+def _badge(f, cls):
+    lab=_lab(f)
+    return f'<span class="{cls}">{lab}</span>' if lab else ""
+def _note(items):
+    if items and all(f.get("label") is False for _,f,_ in items): return ""
+    paid=any(f.get("paid") for _,f,_ in items)
+    text="Sponsored and featured placements are labeled. They don't affect our listings or ratings." if paid else "Featured placements are labeled and don't affect our listings or ratings."
+    return f'<p class="fnote">{text}</p>'
 def card(x,f,d):
-    paid=bool(f.get("paid")); lab="Sponsored" if paid else "Featured"
+    paid=bool(f.get("paid"))
     rel="sponsored nofollow noopener noreferrer" if paid else "noopener noreferrer"; url=x.get("website") or x.get("url") or ""
     out=f'<a class="fvisit" href="{e(url)}" target="_blank" rel="{rel}">Visit site<span class="sr-only"> for {e(x["name"])} (opens in new tab)</span> ↗</a>' if url else ""
     href=f'{d}tools/{x["slug"]}.html'
     return (f'<li class="card fcard"><a class="stretch" href="{href}" aria-label="{e(x["name"])} on AgentScout"></a>'
-            f'<span class="flabel">{lab}</span><div class="ct">{build_extras.ico(x,d)}<div class="tn"><h3>{e(x["name"])}</h3>'
+            f'{_badge(f,"flabel")}<div class="ct">{build_extras.ico(x,d)}<div class="tn"><h3>{e(x["name"])}</h3>'
             f'<div class="badges"><span class="b cat">{e(x["category"])}</span><span class="b">{e(x["pricing"])}</span></div></div></div><p class="hook">{e(x["description"])}</p>{out}</li>')
-def _lab(f): return "Sponsored" if f.get("paid") else "Featured"
 # Compact row + the See all list. Injected with the block so a cached styles.css still lays them out.
 # Dark neon matches the rest of the site: #0d1222 tray, #070a14 cards. The bold .fcard rules stay in styles.css.
 STYLE=('''<style>
@@ -69,37 +82,33 @@ def mini(x,f,d):
     href=f'{d}tools/{x["slug"]}.html'
     return (f'<li class="fmini"><a class="fmini-a" href="{href}">'
             f'{build_extras.ico(x,d)}<span class="fmini-body"><span class="fmini-top">'
-            f'<span class="fmini-name">{e(x["name"])}</span><span class="fbadge">{_lab(f)}</span></span>'
+            f'<span class="fmini-name">{e(x["name"])}</span>{_badge(f,"fbadge")}</span>'
             f'<span class="fmini-blurb">{e(x["description"])}</span></span></a></li>')
 def all_list(items,d):
     lis="".join(
         f'<li><a href="{d}tools/{x["slug"]}.html">{build_extras.ico(x,d,"sm")}'
-        f'<span class="fall-name">{e(x["name"])}</span><span class="fbadge">{_lab(f)}</span>'
+        f'<span class="fall-name">{e(x["name"])}</span>{_badge(f,"fbadge")}'
         f'<span class="fmini-blurb">{e(x["description"])}</span></a></li>'
         for x,f,_ in items)
     return (f'<div id="fast-tracks" class="fall" tabindex="-1">'
             f'<h3 class="fall-h">All active Fast-Tracks</h3><ul class="fall-list">{lis}</ul></div>')
 def block(items,d):
     """Category pages keep one equal grid of the existing bold cards."""
-    paid=any(f.get("paid") for _,f,_ in items)
-    note="Sponsored and featured placements are labeled. They don't affect our listings or ratings." if paid else "Featured placements are labeled and don't affect our listings or ratings."
     inner=(f'<h2 id="feat-h" class="feat-h">Featured</h2>'
-           f'<ul class="fgrid">{"".join(card(x,f,d) for x,f,_ in items)}</ul><p class="fnote">{note}</p>')
+           f'<ul class="fgrid">{"".join(card(x,f,d) for x,f,_ in items)}</ul>{_note(items)}')
     return f'{S}<section id="featlist" aria-labelledby="feat-h"><div class="wrap">{inner}</div></section>{E}'
 def home_stack(home,d=""):
     """One bold card (latest since), then up to ROW compact cards. Past that, a See all anchor."""
     ordered=_ord(home)
     if not ordered: return ""
     lead,rest=ordered[0],ordered[1:1+ROW]
-    paid=any(f.get("paid") for _,f,_ in ordered)
-    note="Sponsored and featured placements are labeled. They don't affect our listings or ratings." if paid else "Featured placements are labeled and don't affect our listings or ratings."
     row=f'<ul class="frow">{"".join(mini(x,f,d) for x,f,_ in rest)}</ul>' if rest else ""
     more=""
     if len(ordered)>1+ROW:
         more=f'<p class="fmore"><a href="#fast-tracks">See all Fast-Tracks</a></p>{all_list(ordered,d)}'
     x,f,_=lead
     inner=(f'{STYLE}<h2 id="feat-h" class="feat-h">Featured</h2>'
-           f'<ul class="fgrid flead">{card(x,f,d)}</ul>{row}{more}<p class="fnote">{note}</p>')
+           f'<ul class="fgrid flead">{card(x,f,d)}</ul>{row}{more}{_note(ordered)}')
     return f'{S}<section id="featlist" class="hsec" aria-labelledby="feat-h">{inner}</section>{E}'
 def put(path,html_,anchor,before=True):
     s=open(path).read(); s0=s
