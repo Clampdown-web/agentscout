@@ -1,12 +1,12 @@
 {
- "date": "2026-12-03",
- "slug": "harbor-gethrbr",
- "name": "Harbor (gethrbr)",
- "why": "A standout MCP servers tool for builders: team memory for coding agents: rules you approve, served to every agent, and which ones it cited.",
+ "date": "2026-12-05",
+ "slug": "dockito",
+ "name": "Dockito",
+ "why": "A standout MCP servers tool for builders: one home for docs, live sheets, Slides, boards, API docs and DB designs, made by Humans and AI.",
  "category": "MCP servers",
- "description": "Team memory for coding agents: rules you approve, served to every agent, and which ones it cited.",
- "logo": "https://agentscouthq.com/assets/logos/harbor-gethrbr.png",
- "page": "https://agentscouthq.com/tools/harbor-gethrbr.html",
+ "description": "One home for docs, live sheets, Slides, boards, API docs and DB designs, made by Humans and AI.",
+ "logo": "https://agentscouthq.com/assets/logos/dockito.png",
+ "page": "https://agentscouthq.com/tools/dockito.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -183,6 +183,10 @@
   {
    "date": "2026-12-03",
    "slug": "harbor-gethrbr"
+  },
+  {
+   "date": "2026-12-05",
+   "slug": "dockito"
   }
  ]
 }
