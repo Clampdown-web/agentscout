@@ -128,6 +128,15 @@ def indexable_extra_urls():
         head=open(rel,encoding="utf-8").read(4000)
         if 'name="robots" content="noindex' in head or 'http-equiv="refresh"' in head: continue
         out.append(B+rel)
+    # A full sitemap rewrite used to drop the week archives. A closed week with
+    # at least 10 tools stays indexable and keeps its own canonical (owner, 2 Dec 2026).
+    import build_seo_follow as _seo
+    if os.path.isdir("launches"):
+        for name in sorted(os.listdir("launches")):
+            if not name.endswith(".html") or name == "index.html": continue
+            rel = "launches/" + name
+            if _seo._launch_indexable(rel):
+                out.append(B + rel)
     return out
 def sitemap_drop(u):
     """True when a URL must not appear in sitemap.xml: sponsor.html.
@@ -586,7 +595,15 @@ def build(t):
     import build_videos; urls+=build_videos.pages(t)
     import build_bot_store; urls+=build_bot_store.pages(t)  # /videos/ How-To Video Guides & Pro Tips Hub (Oct 28 2026)  # MCP pricing + link-status tables, agent cards (Oct 22 2026)
     import os as _os2
-    import glob as _g; urls+=[B+"bot-templates/"]+[B+"bot-templates/"+_os2.path.basename(x) for x in sorted(_g.glob("bot-templates/*.html")) if not x.endswith("/index.html")]  # Bot templates (launched Oct 19 2026 PT)
+    import glob as _g
+    _bot_urls=[B+"bot-templates/"]
+    for _bx in sorted(_g.glob("bot-templates/*.html")):
+        if _bx.endswith("/index.html"): continue
+        _bhead=open(_bx,encoding="utf-8").read(4000)
+        # Redirect stubs such as bot-templates/null.html stay noindex and out of the sitemap.
+        if 'http-equiv="refresh"' in _bhead or 'name="robots" content="noindex' in _bhead: continue
+        _bot_urls.append(B+"bot-templates/"+_os2.path.basename(_bx))
+    urls+=_bot_urls  # Bot templates (launched Oct 19 2026 PT)
     _have=set(urls); urls+=[B+x for x in sorted(_g.glob("best/*-alternatives.html")) if B+x not in _have and 'http-equiv="refresh"' not in open(x).read(4000)]  # kept alternatives pages stay in the sitemap (Oct 20 2026)
     import build_guides; urls+=build_guides.pages()
     urls=[u for u in urls if not sitemap_drop(u)]  # sponsor.html leaves the sitemap; stories and alternatives stay

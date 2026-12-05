@@ -343,6 +343,17 @@ def _sync_index_counts():
         s,
         count=1,
     )
+    try:
+        _fol = int((_j.load(open("data/site_counts.json")).get("followers") or {}).get("combined") or 0)
+    except Exception:
+        _fol = 0
+    if _fol:
+        s = re.sub(
+            r'(<a href="https://x.com/clampdown19"[^>]*><b>)\d[\d,]*',
+            lambda m: m.group(1) + f"{_fol:,}",
+            s,
+            count=1,
+        )
     # homepage JS re-renders the counts from tools.json: keep thousands separators (Oct 18 2026)
     s = s.replace('$("s-total").textContent=d.length;$("s-eyebrow").textContent=$("s-eyebrow").textContent.replace(/^\\d+/,d.length)','$("s-total").textContent=d.length.toLocaleString("en-US");$("s-eyebrow").textContent=$("s-eyebrow").textContent.replace(/^[\\d,]+/,d.length.toLocaleString("en-US"))')
     s = s.replace('fetch("tools.json",{cache:"no-cache"})', 'fetch("tools.json")')

@@ -1,7 +1,9 @@
 """Duplicate check for tools.json by normalized name, domain and GitHub repo. Exit 1 on duplicates."""
 import json,re,sys,collections
 from urllib.parse import urlparse
-SHARED={"huggingface.co","docs.nvidia.com","open-design.ai","developer.nvidia.com","github.com","devin.ai","langchain.com","modelcontextprotocol.io","izotope.com","borisfx.com","waves.com","adobe.com","figma.com","topazlabs.com","apple.com","3d.hunyuan.tencent.com","microsoft.com","claude.com","developers.cloudflare.com","arize.com","imagera.ai","scriptmasterlabs.com","autonomous.ai","agent-browser.dev","conecto.chat"}  # hosts shared by legitimately distinct tools (agent-browser CLI vs Agent Desktop; Conecto vs Conecto Bookkeeping)
+SHARED={"huggingface.co","docs.nvidia.com","open-design.ai","developer.nvidia.com","github.com","devin.ai","langchain.com","docs.langchain.com","modelcontextprotocol.io","izotope.com","borisfx.com","waves.com","adobe.com","figma.com","topazlabs.com","apple.com","3d.hunyuan.tencent.com","microsoft.com","claude.com","developers.cloudflare.com","arize.com","imagera.ai","scriptmasterlabs.com","autonomous.ai","agent-browser.dev","conecto.chat"}  # hosts shared by legitimately distinct tools (agent-browser CLI vs Agent Desktop; Conecto vs Conecto Bookkeeping; LangChain framework vs Deep Agents on docs.langchain.com)
+# Different products whose names match only after a parenthetical is removed.
+NAME_OK={frozenset({"agent-skills","agent-skills-addy-osmani"})}
 def norm(s): return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)','',s or '').lower())
 def dom(u):
   if not u: return ''
@@ -26,6 +28,12 @@ def keys(t):
 if __name__=="__main__":
   t=json.load(open(sys.argv[1] if len(sys.argv)>1 else 'tools.json')); bad=False
   for k,f in [("name",lambda x:{norm(x['name'])}),("domain",lambda x:{dom(u) for u in (x.get('url'),x.get('website'))}-{''}),("repo",repo_of),("slug",lambda x:{x['slug']}),("id",lambda x:{x['id']})]:
-    c=collections.Counter(v for x in t for v in f(x)); d=[v for v,n in c.items() if n>1]
+    if k=="name":
+      groups=collections.defaultdict(list)
+      for x in t:
+        for v in f(x): groups[v].append(x["slug"])
+      d=[v for v,slugs in groups.items() if len(slugs)>1 and frozenset(slugs) not in NAME_OK]
+    else:
+      c=collections.Counter(v for x in t for v in f(x)); d=[v for v,n in c.items() if n>1]
     print(k,"duplicates:",d); bad|=bool(d)
   sys.exit(1 if bad else 0)

@@ -22469,5 +22469,117 @@
 ],
 "im-not-ai": [
 "terminal-agents"
-]
+],
+"cut-ai": [
+"planning-tasks",
+"marketing-agents",
+"video-editing",
+"video",
+"images-design"
+],
+"dramafork": [
+"video",
+"images-design",
+"games"
+],
+"floorai": [
+"planning-tasks",
+"ide-agents",
+"video-editing",
+"video"
+],
+"archybase": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"makefacelessvideo": [
+"planning-tasks",
+"voice-phone",
+"subtitles-transcripts",
+"video"
+],
+"personalized-song-gifts": [
+"agent-memory",
+"video-editing"
+],
+"zeroclip": [
+"voice-phone",
+"subtitles-transcripts",
+"video-editing",
+"dialogue-cleanup",
+"video"
+],
+"loopixel": [
+"testing-qa",
+"token-costs",
+"games"
+],
+"videoeditor-ai": [
+"planning-tasks",
+"token-costs",
+"ide-agents",
+"video-editing",
+"video",
+"images-design"
+],
+"interiorstage": [
+"planning-tasks",
+"images-design"
+],
+"vidlantern": [
+"video"
+],
+"spitnova": [
+"planning-tasks",
+"video-editing",
+"video"
+],
+"sum": [
+"planning-tasks",
+"agent-frameworks",
+"subtitles-transcripts",
+"stem-separation",
+"video"
+],
+"bruny": [
+"agent-payments"
+],
+"langchain": [
+"trading-agents",
+"voice-phone",
+"workflow-automation",
+"agent-frameworks",
+"stem-separation"
+],
+"agents-md": [
+"code-review"
+],
+"agent-skills": [
+"vector-rag",
+"rules-config"
+],
+"mcp-for-unity": [
+"computer-use",
+"ide-agents",
+"vfx-compositing",
+"video-editing"
+],
+"browser4": [
+"browser-automation",
+"sandboxes",
+"terminal-agents"
+],
+"freehand": [
+"sandboxes",
+"guardrails",
+"agent-frameworks",
+"terminal-agents",
+"rules-config"
+],
+"gstack": [
+"code-review",
+"browser-automation"
+],
+"time-regulator-mcp": []
 }

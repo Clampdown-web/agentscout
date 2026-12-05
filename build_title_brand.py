@@ -182,9 +182,14 @@ def run(check_only=False, verbose=False):
         t = _title(s)
         if t is None:
             continue
-        if has_brand(t) and (len(t) <= max(_cap_for(f), CAP_TOOLS) or not re.search(r"(?:·|\||-|–|—)\s*AgentScout$", t)):
-            continue  # branded and short enough, or the brand is at the front (kept as is)
         slug = f[6:-5] if f.startswith("tools/") and f.endswith(".html") else None
+        nm = names.get(slug) if slug else None
+        branded_ok = has_brand(t) and (len(t) <= max(_cap_for(f), CAP_TOOLS) or not re.search(r"(?:·|\||-|–|—)\s*AgentScout$", t))
+        # A short branded title can still have lost the catalog name when an earlier
+        # trim cut at the first colon. Those pages are not done.
+        name_missing = bool(nm) and nm.lower() not in html.unescape(t).lower()
+        if branded_ok and not name_missing:
+            continue  # branded and short enough, or the brand is at the front (kept as is)
         src = t
         ell = f.startswith("news/")
         if ell and t.endswith("…"):
@@ -192,9 +197,11 @@ def run(check_only=False, verbose=False):
             if h and h.startswith(t[:-1].rstrip()[:30]): src = h
         nm = names.get(slug) if slug else None
         new = brand_title(src, _cap_for(f), nm, ellipsis=ell)
-        if nm and nm.lower() in src.lower() and nm.lower() not in new.lower():
-            # Repo rule (scripts/lint_seo_terms.py): a listing's full product name stays in its title.
-            # When the name alone plus the brand is over the cap, the name wins over the cap; the brand stays.
+        if nm and nm.lower() not in new.lower():
+            # A prior trim can already have replaced the clause after the first colon
+            # with "pricing and alternatives", so the incoming title no longer contains
+            # the catalog name. The full product name stays in the title even when that
+            # makes the title longer than the cap. The brand stays.
             new = nm + BRAND
         if new == t:
             continue

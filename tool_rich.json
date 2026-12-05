@@ -39646,5 +39646,587 @@
       "repo": "https://github.com/browser-use/video-use",
       "checked": "2026-12-04"
     }
+  },
+"toon": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/toon-format/toon",
+      "https://toonformat.dev/"
+    ],
+    "long": [
+      "TOON is a compact way to write the same data JSON can hold, so a prompt spends fewer tokens on structure. Nested objects use indentation, and rows that share the same fields can sit in a table. The README treats it as a lossless stand-in you encode for the model and keep as JSON everywhere else.",
+      "A release was published on 8 Oct 2026. GitHub recorded MIT, 25,683 stars and 1,125 forks on 5 Dec 2026. No dollar price was listed in the README sections checked."
+    ],
+    "who": "People who pass structured data into a model and want the shape kept without spending as many tokens on punctuation.",
+    "features": [
+      "Encodes the JSON data model, with indentation for nested objects",
+      "Uniform rows can be written as a table",
+      "Ships a spec and a command line",
+      "MIT. 25,683 GitHub stars and 1,125 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed in the README sections checked. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 25683,
+      "forks": 1125,
+      "repo": "https://github.com/toon-format/toon",
+      "checked": "2026-12-05",
+      "release_date": "2026-10-08"
+    }
+  },
+  "concat": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/jub0t/Concat"
+    ],
+    "long": [
+      "Concat is a free video editor for macOS, Windows, Linux, and Android. It covers captions, voice isolation, text to speech, background removal, keyframes, effects, and multi-track edits, and it exports up to 4K. The README says there is no watermark, no account, no subscription, and no upload of your footage.",
+      "A release was published on 27 Nov 2026. GitHub recorded AGPL-3.0, 24,778 stars and 3,056 forks on 5 Dec 2026."
+    ],
+    "who": "Editors who want a desktop video editor they can run on their own machine, without an account or a watermark.",
+    "features": [
+      "Captions, voice isolation, text to speech, and background removal",
+      "Multi-track edits and export up to 4K",
+      "No watermark, no account, and no subscription, according to the README",
+      "AGPL-3.0. 24,778 GitHub stars and 3,056 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "AGPL-3.0. The README says there is no subscription. No dollar price was listed. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records AGPL-3.0. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "AGPL-3.0",
+      "osi": true,
+      "stars": 24778,
+      "forks": 3056,
+      "repo": "https://github.com/jub0t/Concat",
+      "checked": "2026-12-05",
+      "release_date": "2026-11-27"
+    }
+  },
+  "swe-agent": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/SWE-agent/SWE-agent",
+      "https://swe-agent.com/"
+    ],
+    "long": [
+      "SWE-agent lets a language model use tools to fix an issue in a real repository. The README says the project is built by researchers at Princeton and Stanford, and that most current development has moved to a smaller successor that has superseded this one.",
+      "A release was published on 22 May 2025. GitHub recorded MIT, 20,920 stars and 2,293 forks on 5 Dec 2026. No dollar price was listed in the README sections checked."
+    ],
+    "who": "Researchers and developers who want a model to attempt a repository issue, and who have read that a smaller successor is where new work is going.",
+    "features": [
+      "A model uses tools to work on a repository issue",
+      "The README says a smaller successor has superseded the current development effort",
+      "Maintained by researchers at Princeton and Stanford",
+      "MIT. 20,920 GitHub stars and 2,293 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed in the README sections checked. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 20920,
+      "forks": 2293,
+      "repo": "https://github.com/SWE-agent/SWE-agent",
+      "checked": "2026-12-05",
+      "release_date": "2025-05-22"
+    }
+  },
+  "semgrep": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/semgrep/semgrep",
+      "https://semgrep.dev/pricing/"
+    ],
+    "long": [
+      "Semgrep scans source code for bugs and for rules a team wants enforced. The README calls it a semantic search: a rule looks like the code you already write, and it can run in an editor, before a commit, or in continuous integration. It says the scanner supports more than 30 languages.",
+      "On 5 Dec 2026 the pricing page showed a free tier at 0 dollars per contributor per month for code scanning and supply chain, and Teams starting at 30 dollars per contributor per month. A secrets product was listed at 15 dollars per contributor per month. Enterprise is custom. A release was published on 2 Dec 2026. GitHub recorded LGPL-2.1, 18,203 stars and 1,242 forks the same day."
+    ],
+    "who": "Developers and security teams who want code rules that look like the code itself, in an editor or in continuous integration.",
+    "features": [
+      "Static checks for bugs and for team rules",
+      "Rules are written in a form close to the code",
+      "Runs in an editor, before a commit, or in continuous integration",
+      "LGPL-2.1. 18,203 GitHub stars and 1,242 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "The pricing page showed code scanning and supply chain at 0 dollars per contributor per month on the free tier, and Teams starting at 30 dollars per contributor per month. Secrets was listed at 15 dollars per contributor per month. Enterprise is custom. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records LGPL-2.1. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "LGPL-2.1",
+      "osi": true,
+      "stars": 18203,
+      "forks": 1242,
+      "repo": "https://github.com/semgrep/semgrep",
+      "checked": "2026-12-05",
+      "release_date": "2026-12-02"
+    },
+    "pricing_v": {
+      "free": true,
+      "tiers": [
+        [
+          "Free",
+          "$0 per contributor / month",
+          "Code scanning and supply chain were listed at 0 dollars"
+        ],
+        [
+          "Teams",
+          "From $30 per contributor / month",
+          "Starting price shown for the paid team tier"
+        ],
+        [
+          "Secrets",
+          "$15 per contributor / month",
+          "Listed as its own line on the pricing page"
+        ],
+        [
+          "Enterprise",
+          "Custom",
+          "Contact sales"
+        ]
+      ]
+    }
+  },
+  "apisix": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/apache/apisix"
+    ],
+    "long": [
+      "Apache APISIX is an API gateway. The README says it is built for routing that can change without a restart, and for plugins that can be loaded while it is running, which suits API management when a system is split into many services.",
+      "A release was published on 19 Nov 2026. GitHub recorded Apache-2.0, 17,402 stars and 3,028 forks on 5 Dec 2026. No dollar price was listed in the README sections checked."
+    ],
+    "who": "Teams running many services who want one gateway for routing and plugins they can change without a restart.",
+    "features": [
+      "API gateway with routing that can change without a restart",
+      "Plugins can be loaded while it is running",
+      "Aimed at API management across many services",
+      "Apache-2.0. 17,402 GitHub stars and 3,028 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "Apache-2.0. No dollar price was listed in the README sections checked. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records Apache-2.0. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "Apache-2.0",
+      "osi": true,
+      "stars": 17402,
+      "forks": 3028,
+      "repo": "https://github.com/apache/apisix",
+      "checked": "2026-12-05",
+      "release_date": "2026-11-19"
+    }
+  },
+  "paradev": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://paradev.com/pricing",
+      "https://github.com/ParadevAI/Paradev"
+    ],
+    "long": [
+      "Paradev is a desktop workspace for running several coding agents at once. Each task gets its own worktree, and the README says it runs the command-line agents you already pay for, including Claude Code and Codex. It was previously named Superset, and the README says that name is unrelated to the business-intelligence project of the same word.",
+      "On 5 Dec 2026 the pricing page listed Free at 0 dollars, Pro at 20 dollars per user a month or 16 dollars billed yearly, Team at 60 dollars per user a month or 54 dollars billed yearly, and Ultra at 200 dollars per user a month. Extra capacity was 0.06 dollars per GB-hour. A release was published on 4 Dec 2026. GitHub recorded MIT, 17,168 stars and 1,555 forks."
+    ],
+    "who": "Developers who already use a coding agent and want several of them working in one repo, each on its own worktree.",
+    "features": [
+      "Several coding agents in one desktop app",
+      "Each task gets its own worktree",
+      "Uses the command-line agents and accounts you already have",
+      "MIT. 17,168 GitHub stars and 1,555 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "Free is 0 dollars. Pro is 20 dollars per user a month, or 16 dollars billed yearly. Team is 60 dollars per user a month, or 54 dollars billed yearly. Ultra is 200 dollars per user a month. Extra capacity is 0.06 dollars per GB-hour. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 17168,
+      "forks": 1555,
+      "repo": "https://github.com/ParadevAI/Paradev",
+      "checked": "2026-12-05",
+      "release_date": "2026-12-04"
+    },
+    "pricing_v": {
+      "free": true,
+      "tiers": [
+        [
+          "Free",
+          "$0",
+          "1 user, local workspaces, no card"
+        ],
+        [
+          "Pro",
+          "$20 per user / month",
+          "$16 per user billed yearly, $192 a year"
+        ],
+        [
+          "Team",
+          "$60 per user / month",
+          "$54 per user billed yearly, $648 a year"
+        ],
+        [
+          "Ultra",
+          "$200 per user / month",
+          "Billed monthly"
+        ]
+      ]
+    }
+  },
+  "plandex": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/plandex-ai/plandex"
+    ],
+    "long": [
+      "Plandex is a terminal coding agent for large tasks that touch many files. It can plan a change, carry it out, and run commands, and the README says generated edits stay in a review area until you accept them, so a bad change is easier to undo. It can draw on more than one model provider in the same workflow.",
+      "A release was published on 16 Jul 2025. GitHub recorded MIT, 15,937 stars and 1,193 forks on 5 Dec 2026. No dollar price was listed in the README sections checked."
+    ],
+    "who": "Developers who want a terminal agent for a large change, with the edits held aside until they accept them.",
+    "features": [
+      "Plans and carries out coding tasks that span many files",
+      "Edits stay in a review area until you accept them",
+      "Can combine models from more than one provider",
+      "MIT. 15,937 GitHub stars and 1,193 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed in the README sections checked. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 15937,
+      "forks": 1193,
+      "repo": "https://github.com/plandex-ai/plandex",
+      "checked": "2026-12-05",
+      "release_date": "2025-07-16"
+    }
+  },
+  "skill-seekers": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/yusufkaraaslan/Skill_Seekers",
+      "https://skillseekersweb.com/"
+    ],
+    "long": [
+      "Skill Seekers turns documentation sites, repositories, PDFs, videos, notebooks, and wikis into a structured pack an agent can use. The README says it covers 18 kinds of source and can export the result for more than one agent and for retrieval setups. You point it at a source, then package the result.",
+      "A release was published on 27 Nov 2026. GitHub recorded MIT, 15,409 stars and 1,582 forks on 5 Dec 2026. No dollar price was listed in the README sections checked."
+    ],
+    "who": "People who want a coding agent to learn a documentation set or a repository without pasting it in by hand.",
+    "features": [
+      "Builds a knowledge pack from docs, repositories, PDFs, videos, and wikis",
+      "The README says 18 source types",
+      "The pack can be exported for more than one agent",
+      "MIT. 15,409 GitHub stars and 1,582 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed in the README sections checked. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 15409,
+      "forks": 1582,
+      "repo": "https://github.com/yusufkaraaslan/Skill_Seekers",
+      "checked": "2026-12-05",
+      "release_date": "2026-11-27"
+    }
+  },
+  "freebuff": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://freebuff.com/plans",
+      "https://github.com/CodebuffAI/freebuff"
+    ],
+    "long": [
+      "Freebuff is a coding agent for the desktop, the terminal, the browser, and the phone. The README says the included models are paid for by ads inside the app, so there is no subscription, card, or key required for that catalog. You can also attach a coding agent or a key you already pay for, and those sit apart from the included models.",
+      "On 5 Dec 2026 the plans page listed Free at 0 dollars with 30 hours refilled daily, Starter at 8 dollars a month or 75 dollars a year, Plus at 25 dollars a month or 235 dollars a year, and Pro at 60 dollars a month or 560 dollars a year. Yearly billing was marked as 22 percent off. Paid plans are optional and add hours plus extra models. GitHub recorded Apache-2.0, 14,461 stars and 1,572 forks. No latest release was published."
+    ],
+    "who": "Developers who want a coding agent with included models and no required subscription, and who can accept ads in the free app.",
+    "features": [
+      "Desktop, terminal, browser, and phone",
+      "Included models are funded by ads, with no required subscription or key",
+      "Optional paid plans add hours and extra models",
+      "Apache-2.0. 14,461 GitHub stars and 1,572 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "Free is 0 dollars with 30 hours refilled daily and no card. Starter is 8 dollars a month or 75 dollars a year. Plus is 25 dollars a month or 235 dollars a year. Pro is 60 dollars a month or 560 dollars a year. Paid plans are optional. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records Apache-2.0. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "Apache-2.0",
+      "osi": true,
+      "stars": 14461,
+      "forks": 1572,
+      "repo": "https://github.com/CodebuffAI/freebuff",
+      "checked": "2026-12-05"
+    },
+    "pricing_v": {
+      "free": true,
+      "tiers": [
+        [
+          "Free",
+          "$0 / month",
+          "30 hours refilled daily, no card"
+        ],
+        [
+          "Starter",
+          "$8 / month",
+          "$75 a year"
+        ],
+        [
+          "Plus",
+          "$25 / month",
+          "$235 a year"
+        ],
+        [
+          "Pro",
+          "$60 / month",
+          "$560 a year"
+        ]
+      ]
+    }
+  },
+  "open-seo-mcp-skills": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "https://www.get-ryze.ai/"
+    ],
+    "long": [
+      "Open SEO MCP Skills is a set of MIT-licensed skills for search work inside a coding agent: audits, keywords, rankings, and how often AI answers send people to a site. The README says the skills can run on a search-console export you already have, without a hosted connector. Connecting the maker's hosted connector is what pulls live reports from a linked account, and changes ask for approval.",
+      "GitHub recorded MIT, 11,388 stars and 414 forks on 5 Dec 2026. The repository now resolves to a renamed project path. No dollar price was listed in the README sections checked, and no latest release was published."
+    ],
+    "who": "People who want search audits and keyword work inside a coding agent, starting from an export they already downloaded.",
+    "features": [
+      "Skills for audits, keywords, rankings, and AI referral review",
+      "Can run on a search export without a hosted connector",
+      "A hosted connector can pull live account reports, and changes ask for approval",
+      "MIT. 11,388 GitHub stars and 414 forks on 5 Dec 2026"
+    ],
+    "faq": [
+      [
+        "What does it cost?",
+        "MIT. No dollar price was listed in the README sections checked. Checked 5 Dec 2026."
+      ],
+      [
+        "What license is it under?",
+        "GitHub records MIT. Checked 5 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "license": "MIT",
+      "osi": true,
+      "stars": 11388,
+      "forks": 414,
+      "repo": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
+      "checked": "2026-12-05"
+    }
+  },
+  "agents-md": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://agents.md",
+      "https://github.com/agentsmd/agents.md"
+    ],
+    "who": "Maintainers who want a coding agent to learn a repository from one file instead of from scattered chat notes.",
+    "features": [
+      "The file is meant to sit beside the human documentation, not replace it."
+    ]
+  },
+  "agent-skills": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://agentskills.io",
+      "https://github.com/agentskills/agentskills"
+    ],
+    "who": "People who want an agent to pull in a task's full instructions only when that task shows up.",
+    "features": [
+      "A skill can carry scripts, references, and templates along with the instructions."
+    ]
+  },
+  "browser4": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://browser4.io",
+      "https://github.com/platonai/Browser4"
+    ],
+    "who": "Operators who need browsing at a large scale and a console that shows every click.",
+    "features": [
+      "You can drive the same engine from a terminal session.",
+      "A separate programming side scaffolds work in a sandbox."
+    ]
+  },
+  "freehand": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://microsoft.github.io/FreeHand/",
+      "https://github.com/microsoft/FreeHand"
+    ],
+    "who": "Developers who will wrap untrusted commands in their own container, because this harness does not add one.",
+    "features": [
+      "The model is given one shell and a short note about the runtime.",
+      "Windows support is described as not ready yet. It runs on macOS and Linux."
+    ]
+  },
+  "langchain": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://docs.langchain.com/langchain/",
+      "https://github.com/langchain-ai/langchain"
+    ],
+    "who": "Developers who want the model in an application to be replaceable without a rewrite.",
+    "features": [
+      "The same group ships a lower-level workflow library and a hosted debugger as separate products."
+    ]
+  },
+  "spitnova": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://spitnova.com/"
+    ],
+    "who": "People who want a short rap clip of themselves, or of adults who agreed to appear, from a photo.",
+    "features": [
+      "A failed video returns the credits, and the price is shown before you generate."
+    ]
+  },
+  "time-regulator-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://appliedhorology.com/time-regulator-mcp"
+    ],
+    "who": "Agents that need a clock, a business-day move, or a market-hours answer without an account.",
+    "features": [
+      "It can say whether a named market is open and when it opens next.",
+      "A timestamp can be checked against a freshness limit you set."
+    ]
+  },
+  "gstack": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-05",
+    "sources": [
+      "https://github.com/garrytan/gstack"
+    ],
+    "who": "People who run a coding agent and want a review, a browser pass, and a record of what was checked before a change ships.",
+    "features": [
+      "The README says checks that do not help are removed."
+    ]
   }
 }

@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-04T04:57:58-08:00",
- "updated": "2026-12-04T04:57:58-08:00",
- "last_checked": "2026-12-04",
- "count": 6234,
- "total_tools": 6234,
+ "generated": "2026-12-05T05:19:04-08:00",
+ "updated": "2026-12-05T05:19:04-08:00",
+ "last_checked": "2026-12-05",
+ "count": 6256,
+ "total_tools": 6256,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -75837,7 +75837,7 @@
    "slug": "open-seo-mcp-skills",
    "url": "https://www.get-ryze.ai/",
    "website": "https://www.get-ryze.ai/",
-   "github": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-skills",
+   "github": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
    "category": "sales & marketing",
    "description": "Free SEO MCP server plus MIT-licensed SEO and GEO skills for Claude: keyword research, rank tracking, audits, and AI visibility on your own Search Console data.",
    "key_features": [
@@ -75864,7 +75864,7 @@
    "new": false,
    "seed": false,
    "new_this_week": false,
-   "repo": "Ryze-AI-Adgent/open-seo-mcp-skills",
+   "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
    "github_stars": 10784,
    "open_source": true,
    "license": "MIT",
@@ -252482,7 +252482,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252526,7 +252526,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252569,7 +252569,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252612,7 +252612,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252653,7 +252653,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252692,7 +252692,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252732,7 +252732,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252774,7 +252774,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252816,7 +252816,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252857,7 +252857,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252897,7 +252897,7 @@
    "goals": [],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252939,7 +252939,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -252979,7 +252979,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -253019,7 +253019,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -258247,7 +258247,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258290,7 +258290,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258335,7 +258335,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258375,7 +258375,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258416,7 +258416,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258458,7 +258458,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258503,7 +258503,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258544,7 +258544,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258586,7 +258586,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258629,7 +258629,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258672,7 +258672,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258712,7 +258712,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -258755,7 +258755,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "nexu-io/open-design",
    "github_stars": 110757,
    "open_source": true,
@@ -258801,7 +258801,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "vercel-labs/agent-browser",
    "github_stars": 55162,
    "open_source": true,
@@ -258847,7 +258847,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "browser-use/video-use",
    "github_stars": 31865,
    "open_source": true,
@@ -258891,7 +258891,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "multica-ai/multica",
    "github_stars": 58849,
    "open_source": false,
@@ -258933,7 +258933,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "ifixai-ai/iFixAi",
    "github_stars": 47610,
    "open_source": true,
@@ -258978,7 +258978,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "ToolJet/ToolJet",
    "github_stars": 41348,
    "open_source": true,
@@ -259024,7 +259024,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "perplexityai/modelcontextprotocol",
    "github_stars": 2674,
    "open_source": true,
@@ -259068,7 +259068,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "colbymchenry/codegraph",
    "github_stars": 79435,
    "open_source": true,
@@ -259111,7 +259111,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "mutonby/openshorts",
    "github_stars": 10189,
    "open_source": true,
@@ -259155,7 +259155,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "XinaTian/MROffice",
    "github_stars": 4986,
    "open_source": true,
@@ -259199,7 +259199,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "JCodesMore/ai-website-cloner-template",
    "github_stars": 40339,
    "open_source": true,
@@ -259243,7 +259243,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "supercorp-ai/supergateway",
    "github_stars": 3001,
    "open_source": true,
@@ -259288,7 +259288,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "Pimzino/spec-workflow-mcp",
    "github_stars": 4304,
    "open_source": true,
@@ -259334,7 +259334,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "zcaceres/markdownify-mcp",
    "github_stars": 3007,
    "open_source": true,
@@ -259378,7 +259378,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "BeehiveInnovations/pal-mcp-server",
    "github_stars": 11871,
    "open_source": false,
@@ -263755,7 +263755,13 @@
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/serapeum-professional.png",
-   "page": "https://agentscouthq.com/tools/serapeum-professional.html"
+   "page": "https://agentscouthq.com/tools/serapeum-professional.html",
+   "rating": {
+    "average": 5,
+    "count": 1,
+    "approved_reviews": 0,
+    "reviews_api": "https://api.agentscouthq.com/reviews?tool=serapeum-professional"
+   }
   },
   {
    "name": "Obsidian Skills",
@@ -264015,6 +264021,929 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/im-not-ai.png",
    "page": "https://agentscouthq.com/tools/im-not-ai.html"
+  },
+  {
+   "name": "Cut AI",
+   "slug": "cut-ai",
+   "url": "https://cutai.ai/",
+   "website": "https://cutai.ai/",
+   "github": "",
+   "category": "video generation",
+   "description": "Cut AI is a studio for short videos, ads, and still images. You describe a scene or start from a clip, and the paid plans add motion graphics, a short-form clone, and a long video cut into clips. New accounts get 10 credits for image and video tools, while the multi-scene studio, motion graphics, and short clone ask for a paid plan or a credit pack. Paid plans are watermark-free, include commercial use, and include a connector for agents.",
+   "key_features": [
+    "New accounts get 10 credits for image and video tools. Lite is 19 dollars a month, or 99 dollars a year, for 7,000 credits. Basic is 29 dollars a month, or 199 dollars a year, for 17,000 credits. Pro is 59 dollars a month, or 299 dollars a year, for 30,000 credits. Ultra is 99 dollars a month, or 499 dollars a year, for 60,000 credits. Yearly credits are granted up front and last 365 days. Checked 5 Dec 2026.",
+    "Active",
+    "Edit video"
+   ],
+   "pricing": "New accounts get 10 credits for image and video tools. Lite is 19 dollars a month, or 99 dollars a year, for 7,000 credits. Basic is 29 dollars a month, or 199 dollars a year, for 17,000 credits. Pro is 59 dollars a month, or 299 dollars a year, for 30,000 credits. Ultra is 99 dollars a month, or 499 dollars a year, for 60,000 credits. Yearly credits are granted up front and last 365 days. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/cut-ai.png",
+   "page": "https://agentscouthq.com/tools/cut-ai.html"
+  },
+  {
+   "name": "DramaFork",
+   "slug": "dramafork",
+   "url": "https://dramafork.com/",
+   "website": "https://dramafork.com/",
+   "github": "",
+   "category": "games",
+   "description": "DramaFork turns a story into a playable scene with branching scripts, characters, and shots. You can shape an interactive film or a text game, then try a first version people can play. The gallery has films, text games, and character work you can open before you start your own. Credits cover text, images, and short video, and the pricing page also mentions free credits.",
+   "key_features": [
+    "The pricing page calls the monthly plans proposed and says to ask about a plan. It shows Starter at 9.99 dollars a month for 1,200 credits, Pro starting at 19.99 dollars a month for 3,200 credits, and Ultra starting at 79.99 dollars a month for 15,000 credits, with higher allowances on the same page. Free credits are listed separately. Checked 5 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The pricing page calls the monthly plans proposed and says to ask about a plan. It shows Starter at 9.99 dollars a month for 1,200 credits, Pro starting at 19.99 dollars a month for 3,200 credits, and Ultra starting at 79.99 dollars a month for 15,000 credits, with higher allowances on the same page. Free credits are listed separately. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "games"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/dramafork.png",
+   "page": "https://agentscouthq.com/tools/dramafork.html"
+  },
+  {
+   "name": "FloorAI",
+   "slug": "floorai",
+   "url": "https://www.floorai.ai/",
+   "website": "https://www.floorai.ai/",
+   "github": "",
+   "category": "3D & concept art",
+   "description": "FloorAI turns a description, a sketch, a photo, or an old plan into a labelled floor plan you can still edit. You can redraw walls, rename rooms, and switch the same layout into a 3D view or a short fly-through. A free floor plan maker sits beside the generator, and trying a plan does not ask for a card. Paid plans add more generations, a video render, and the fuller editor.",
+   "key_features": [
+    "Free includes 4 floor plan generations. Starter is 9.99 dollars a month, 119.94 dollars billed yearly, with 100 generations. Plus is 24.99 dollars a month, 299.94 dollars billed yearly, with 400 generations. Professional is 49.99 dollars a month, 599.94 dollars billed yearly, with 1,000 generations. Checked 5 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Free includes 4 floor plan generations. Starter is 9.99 dollars a month, 119.94 dollars billed yearly, with 100 generations. Plus is 24.99 dollars a month, 299.94 dollars billed yearly, with 400 generations. Professional is 49.99 dollars a month, 599.94 dollars billed yearly, with 1,000 generations. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "3D & concept art"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/floorai.png",
+   "page": "https://agentscouthq.com/tools/floorai.html"
+  },
+  {
+   "name": "ArchyBase",
+   "slug": "archybase",
+   "url": "https://www.archybase.com/",
+   "website": "https://www.archybase.com/",
+   "github": "",
+   "category": "3D & concept art",
+   "description": "ArchyBase makes interior, exterior, garden, and floor plan images from a room photo, a house photo, or a sketch. The render is meant to keep the walls, windows, and layout you already have, and you can restyle a room or turn a flat plan into a 3D view. A free start covers a few generations and is marked for personal use. Paid plans raise the number of generations and add a video render.",
+   "key_features": [
+    "Free includes 4 design generations and is marked for personal use. On the yearly offer, Starter is 15.92 dollars a month, 191.04 dollars billed yearly, with 100 generations. Plus is 31.92 dollars a month, 383.04 dollars billed yearly, with 300 generations. Professional is 71.99 dollars a month, 863.90 dollars billed yearly, with 2,000 generations. The page marks yearly billing as 20 percent off. Checked 5 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Free includes 4 design generations and is marked for personal use. On the yearly offer, Starter is 15.92 dollars a month, 191.04 dollars billed yearly, with 100 generations. Plus is 31.92 dollars a month, 383.04 dollars billed yearly, with 300 generations. Professional is 71.99 dollars a month, 863.90 dollars billed yearly, with 2,000 generations. The page marks yearly billing as 20 percent off. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "3D & concept art"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/archybase.png",
+   "page": "https://agentscouthq.com/tools/archybase.html"
+  },
+  {
+   "name": "MakeFacelessVideo",
+   "slug": "makefacelessvideo",
+   "url": "https://makefacelessvideo.com/",
+   "website": "https://makefacelessvideo.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "MakeFacelessVideo writes a short video from a topic, with pictures, a voice, and captions, and it can post that video on a schedule. You can preview the script before it generates, and paid plans add longer videos, more than one series, and a download without a watermark. A free account gets one short watermarked video each month, and no card is required for that. Paid plans run from a small channel up to a much higher number of videos a month.",
+   "key_features": [
+    "Free is 1 short video a month, up to 30 seconds, with a watermark, and no card. Hobby is 19 dollars a month, with 29 dollars shown as the list price, for 12 videos. Daily is 39 dollars a month, with 49 dollars shown as the list price, for 30 videos. Pro is 79 dollars a month, with 89 dollars shown as the list price, for 70 videos. The page says yearly billing saves about 4 months. Checked 5 Dec 2026.",
+    "Active",
+    "Subtitles & transcripts"
+   ],
+   "pricing": "Free is 1 short video a month, up to 30 seconds, with a watermark, and no card. Hobby is 19 dollars a month, with 29 dollars shown as the list price, for 12 videos. Daily is 39 dollars a month, with 49 dollars shown as the list price, for 30 videos. Pro is 79 dollars a month, with 89 dollars shown as the list price, for 70 videos. The page says yearly billing saves about 4 months. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "subtitles & transcripts"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/makefacelessvideo.png",
+   "page": "https://agentscouthq.com/tools/makefacelessvideo.html"
+  },
+  {
+   "name": "Personalized Song Gifts",
+   "slug": "personalized-song-gifts",
+   "url": "https://personalizedsonggifts.com/",
+   "website": "https://personalizedsonggifts.com/",
+   "github": "",
+   "category": "music production",
+   "description": "Personalized Song Gifts writes a birthday song that sings someone's name and a memory you supply. You read and edit the lyrics first, then hear a free 60-second preview in two versions before you pay. The unlocked song is a full track of about two and a half minutes, with an MP3, a cover, and a page you can send. It is a one-time purchase, not a subscription, and the music and vocals are generated.",
+   "key_features": [
+    "The preview is free: up to 5 previews per email and no more than 2 a day. Unlocking one full song is 19.99 dollars. A pack of 3 songs is 44.99 dollars, and a pack of 5 is 64.99 dollars. There is no subscription. Checked 5 Dec 2026.",
+    "Active",
+    "Edit video",
+    "Make music"
+   ],
+   "pricing": "The preview is free: up to 5 previews per email and no more than 2 a day. Unlocking one full song is 19.99 dollars. A pack of 3 songs is 44.99 dollars, and a pack of 5 is 64.99 dollars. There is no subscription. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "make music"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/personalized-song-gifts.png",
+   "page": "https://agentscouthq.com/tools/personalized-song-gifts.html"
+  },
+  {
+   "name": "ZeroClip",
+   "slug": "zeroclip",
+   "url": "https://zeroclip.app/",
+   "website": "https://zeroclip.app/",
+   "github": "",
+   "category": "video generation",
+   "description": "ZeroClip turns a long video into vertical clips with captions and no watermark, including the free export. You can upload a file or paste a public video link, and it tracks one speaker or two and snaps cuts to pauses in the speech. A guest can make one short clip a day without an account, and a signed-in account gets a longer free run each day. Paid credit packs raise the length and add a filter that looks for one person's face.",
+   "key_features": [
+    "A guest gets 1 watermark-free clip a day on a video up to 3 minutes. A signed-in account can clip up to 15 minutes free each day. Credit packs do not expire. Trial is 3.90 dollars for 50 credits, Starter is 9.90 dollars for 150 credits, Creator is 19.90 dollars for 350 credits, and Agency is 49.90 dollars for 1,000 credits. Checked 5 Dec 2026.",
+    "Active",
+    "Edit video",
+    "Subtitles & transcripts"
+   ],
+   "pricing": "A guest gets 1 watermark-free clip a day on a video up to 3 minutes. A signed-in account can clip up to 15 minutes free each day. Credit packs do not expire. Trial is 3.90 dollars for 50 credits, Starter is 9.90 dollars for 150 credits, Creator is 19.90 dollars for 350 credits, and Agency is 49.90 dollars for 1,000 credits. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "subtitles & transcripts"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/zeroclip.png",
+   "page": "https://agentscouthq.com/tools/zeroclip.html"
+  },
+  {
+   "name": "Loopixel",
+   "slug": "loopixel",
+   "url": "https://loopixel.com/",
+   "website": "https://loopixel.com/",
+   "github": "",
+   "category": "games",
+   "description": "Loopixel turns a picture into a looping pixel-art sprite sheet, for one action or for a walk in four directions. You can download a still sheet, an animation, or a zip, and the site is aimed at people building a game. There is no subscription: you buy a credit pack once and spend it on sheets. A small pack is there to test your own character before you buy a larger one.",
+   "key_features": [
+    "Try is 2.99 dollars once for 3 credits. Indie is 9.99 dollars once for 20 credits. Studio is 24.99 dollars once for 60 credits. There is no subscription. Checked 5 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Try is 2.99 dollars once for 3 credits. Indie is 9.99 dollars once for 20 credits. Studio is 24.99 dollars once for 60 credits. There is no subscription. Checked 5 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "games"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/loopixel.png",
+   "page": "https://agentscouthq.com/tools/loopixel.html"
+  },
+  {
+   "name": "VideoEditor AI",
+   "slug": "videoeditor-ai",
+   "url": "https://videoeditorai.app/",
+   "website": "https://videoeditorai.app/",
+   "github": "",
+   "category": "video generation",
+   "description": "VideoEditor AI edits a clip you already have by a written instruction, such as a change to the background, the light, or the color. A free start gives a small credit grant, enough for a very short low-resolution take, and you can see the credit estimate before you submit. Paid plans add a yearly pool of credits you can spend on images and video. The site describes itself as an independent editor, and finished clips stay in your account to download.",
+   "key_features": [
+    "Signup includes 20 credits. The page says a 3-second edit at the lowest settings uses 12 credits. Starter is 22.90 dollars a month, or 218.90 dollars billed yearly, with 10,080 credits a year. Creator is 48.90 dollars a month, or 410.90 dollars billed yearly, with 21,600 credits a year. Studio is 98.90 dollars a month, or 593.40 dollars billed yearly, with 43,800 credits a year. Checked 5 Dec 2026.",
+    "Active",
+    "Edit video",
+    "Visual effects"
+   ],
+   "pricing": "Signup includes 20 credits. The page says a 3-second edit at the lowest settings uses 12 credits. Starter is 22.90 dollars a month, or 218.90 dollars billed yearly, with 10,080 credits a year. Creator is 48.90 dollars a month, or 410.90 dollars billed yearly, with 21,600 credits a year. Studio is 98.90 dollars a month, or 593.40 dollars billed yearly, with 43,800 credits a year. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "visual effects"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/videoeditor-ai.png",
+   "page": "https://agentscouthq.com/tools/videoeditor-ai.html"
+  },
+  {
+   "name": "InteriorStage",
+   "slug": "interiorstage",
+   "url": "https://interiorstage.com/",
+   "website": "https://interiorstage.com/",
+   "github": "",
+   "category": "image generation",
+   "description": "InteriorStage shows furniture and decor in a photo of an empty room so you can try a style before you buy. You upload a clear photo, pick a direction, and get stills you can use while you plan a move or a refresh. A one-time pack covers a single room, and the monthly plans cover more images. The homepage says you can start free, and the priced downloads are described as having no watermark.",
+   "key_features": [
+    "The homepage says you can start free, and it did not state a free image count. Room Pack is 12 dollars once for 30 images, to use within 30 days. Monthly is 19 dollars a month for 150 images. Pro is 49 dollars a month for 400 images. The priced packs say there is no watermark. Checked 5 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The homepage says you can start free, and it did not state a free image count. Room Pack is 12 dollars once for 30 images, to use within 30 days. Monthly is 19 dollars a month for 150 images. Pro is 49 dollars a month for 400 images. The priced packs say there is no watermark. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "image generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/interiorstage.png",
+   "page": "https://agentscouthq.com/tools/interiorstage.html"
+  },
+  {
+   "name": "Vidlantern",
+   "slug": "vidlantern",
+   "url": "https://vidlantern.com/",
+   "website": "https://vidlantern.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "Vidlantern turns one or two photos into a short video from a template, such as a duo dance or a set piece, without writing a prompt. The price for that template shows before you generate, and a failed generation is refunded. Credits are a one-time purchase, they do not expire, and there is no subscription. New accounts get a few credits, which the page says is not enough on its own for the longer template.",
+   "key_features": [
+    "New accounts get 5 credits. Packs are one-time and do not expire: 5.90 dollars for 20 credits, 10.90 dollars for 40 credits, 14.90 dollars for 45 credits, and 27.90 dollars for 120 credits. There is no subscription. The page says the longer dance templates cost 45 credits for a 15-second clip at the lower quality. Checked 5 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "New accounts get 5 credits. Packs are one-time and do not expire: 5.90 dollars for 20 credits, 10.90 dollars for 40 credits, 14.90 dollars for 45 credits, and 27.90 dollars for 120 credits. There is no subscription. The page says the longer dance templates cost 45 credits for a 15-second clip at the lower quality. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/vidlantern.png",
+   "page": "https://agentscouthq.com/tools/vidlantern.html"
+  },
+  {
+   "name": "Spitnova",
+   "slug": "spitnova",
+   "url": "https://spitnova.com/",
+   "website": "https://spitnova.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "Spitnova turns one or two photos into a 15-second rap video with sound, using a template that already sets the set and the camera. You see the price before you generate, and a failed video returns the credits. You can go solo or as a duo, and the site asks you to confirm the photos are of you or of adults who agreed to be in the clip. A launch discount was showing on both the monthly plan and the one-time pack.",
+   "key_features": [
+    "A 15-second video is 20 credits in the standard quality and 35 credits in the higher quality. On 5 Dec 2026 a launch discount showed subscriptions starting at 13.90 dollars a month, marked down from 19.90, for 60 credits, and 20 credits once at 6.90 dollars, marked down from 9.90. Checked 5 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "A 15-second video is 20 credits in the standard quality and 35 credits in the higher quality. On 5 Dec 2026 a launch discount showed subscriptions starting at 13.90 dollars a month, marked down from 19.90, for 60 credits, and 20 credits once at 6.90 dollars, marked down from 9.90. Checked 5 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/spitnova.png",
+   "page": "https://agentscouthq.com/tools/spitnova.html"
+  },
+  {
+   "name": "Sum",
+   "slug": "sum",
+   "url": "https://sumtranscribe.com/",
+   "website": "https://sumtranscribe.com/",
+   "github": "",
+   "category": "voice",
+   "description": "Sum transcribes audio or video into text with speaker labels, timestamps, and a short summary. You can start with one file a day and no account, and the free file has a length cap. Paid plans raise the monthly hours, the file size, and how many files you can send at once. The web plan and the app plan are separate, each with its own hours and its own library.",
+   "key_features": [
+    "Free is 1 file a day, up to 30 minutes, with no account. Pro is 9.99 dollars a month, or 79.99 dollars a year, with 100 hours a month, batches of 10 files, and files up to 5 GB and 5 hours. Unused hours do not carry over. The web subscription and the app subscription are separate. Checked 5 Dec 2026.",
+    "Active",
+    "Build an agent",
+    "Voice & phone calls",
+    "Sales & support"
+   ],
+   "pricing": "Free is 1 file a day, up to 30 minutes, with no account. Pro is 9.99 dollars a month, or 79.99 dollars a year, with 100 hours a month, batches of 10 files, and files up to 5 GB and 5 hours. Unused hours do not carry over. The web subscription and the app subscription are separate. Checked 5 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "build an agent",
+    "voice & phone calls",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/sum.png",
+   "page": "https://agentscouthq.com/tools/sum.html"
+  },
+  {
+   "name": "Bruny",
+   "slug": "bruny",
+   "url": "https://bruny.dev/",
+   "website": "https://bruny.dev/",
+   "github": "",
+   "category": "sandboxes & code execution",
+   "description": "Bruny gives each agent its own small Linux computer, so the agent can install, delete, and retry without touching your laptop or your other machines. You choose what that computer can reach, keys are handed over for one task and taken back, and a log records commands, file changes, and blocked requests. An idle computer sleeps with its files and can be picked up later. You can start with a little credit and no card, and you pay for the time a machine is actually in use.",
+   "key_features": [
+    "The live price block shows 5 dollars of starting credit and no card, and a 20 dollar monthly plan that includes 25 dollars of usage, with more time billed by the minute. Machine time is 0.022, 0.033, 0.072, and 0.168 dollars an hour for the four sizes that have a price. The largest size did not list a price. The page says a starting setup can run up to 3 agent computers at once. Checked 5 Dec 2026.",
+    "Active",
+    "Write code",
+    "Run code safely"
+   ],
+   "pricing": "The live price block shows 5 dollars of starting credit and no card, and a 20 dollar monthly plan that includes 25 dollars of usage, with more time billed by the minute. Machine time is 0.022, 0.033, 0.072, and 0.168 dollars an hour for the four sizes that have a price. The largest size did not list a price. The page says a starting setup can run up to 3 agent computers at once. Checked 5 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "run code safely"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/bruny.png",
+   "page": "https://agentscouthq.com/tools/bruny.html"
+  },
+  {
+   "name": "LangChain",
+   "slug": "langchain",
+   "url": "https://docs.langchain.com/langchain/",
+   "website": "https://docs.langchain.com/langchain/",
+   "github": "https://github.com/langchain-ai/langchain",
+   "category": "frameworks",
+   "description": "LangChain is a framework for building agents and applications that call a language model. You chain interchangeable parts, including models and tools, and you can swap a model without rewriting the whole app. The same group also publishes a lower-level workflow library and a hosted debugger, which are separate products. The repository is MIT. GitHub recorded 150,411 stars and 25,235 forks on 5 Dec 2026, and a release was published on 4 Dec 2026. No dollar price was listed for the framework itself.",
+   "key_features": [
+    "MIT. No dollar price was listed for the framework in the README sections checked. A release was published on 4 Dec 2026. Checked 5 Dec 2026.",
+    "Mature",
+    "150,411 GitHub stars",
+    "Write code",
+    "Build an agent",
+    "Voice & phone calls"
+   ],
+   "pricing": "MIT. No dollar price was listed for the framework in the README sections checked. A release was published on 4 Dec 2026. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "GitHub",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "langchain-ai/langchain",
+   "github_stars": 150411,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code",
+    "build an agent",
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/langchain.png",
+   "page": "https://agentscouthq.com/tools/langchain.html"
+  },
+  {
+   "name": "AGENTS.md",
+   "slug": "agents-md",
+   "url": "https://agents.md",
+   "website": "https://agents.md",
+   "github": "https://github.com/agentsmd/agents.md",
+   "category": "coding",
+   "description": "AGENTS.md is an open format for a file that tells a coding agent how to work in a repository. It is meant to sit beside the human readme, with the environment, the tests, and the pull request habits in a predictable place. The repository also includes a small site that explains the format and shows examples. The repository is MIT. GitHub recorded 25,867 stars and 2,017 forks on 5 Dec 2026. No dollar price was listed, and no release was published.",
+   "key_features": [
+    "MIT. No dollar price was listed in the README sections checked. No release was published. Checked 5 Dec 2026.",
+    "Mature",
+    "25,867 GitHub stars",
+    "Write code"
+   ],
+   "pricing": "MIT. No dollar price was listed in the README sections checked. No release was published. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "GitHub",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "agentsmd/agents.md",
+   "github_stars": 25867,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agents-md.png",
+   "page": "https://agentscouthq.com/tools/agents-md.html"
+  },
+  {
+   "name": "Agent Skills",
+   "slug": "agent-skills",
+   "url": "https://agentskills.io",
+   "website": "https://agentskills.io",
+   "github": "https://github.com/agentskills/agentskills",
+   "category": "agent infra",
+   "description": "Agent Skills is an open format for giving an agent a task it can load when the work matches. A skill is a folder of instructions, and it can also hold scripts, references, and templates. The agent starts with only the name and the short description, then reads the full instructions when a task needs them. The format was first developed by Anthropic and is now an open standard. Code in the repository is Apache-2.0, and the documentation uses a Creative Commons attribution license. GitHub recorded 27,889 stars and 2,119 forks on 5 Dec 2026. No dollar price was listed.",
+   "key_features": [
+    "Apache-2.0 for code. Documentation uses a Creative Commons attribution license. No dollar price was listed. Checked 5 Dec 2026.",
+    "Mature",
+    "27,889 GitHub stars",
+    "Write code"
+   ],
+   "pricing": "Apache-2.0 for code. Documentation uses a Creative Commons attribution license. No dollar price was listed. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "GitHub",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "agentskills/agentskills",
+   "github_stars": 27889,
+   "open_source": true,
+   "license": "Apache-2.0",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agent-skills.png",
+   "page": "https://agentscouthq.com/tools/agent-skills.html"
+  },
+  {
+   "name": "MCP for Unity",
+   "slug": "mcp-for-unity",
+   "url": "https://coplaydev.github.io/unity-mcp/",
+   "website": "https://coplaydev.github.io/unity-mcp/",
+   "github": "https://github.com/CoplayDev/unity-mcp",
+   "category": "MCP servers",
+   "description": "MCP for Unity lets a coding agent work inside the Unity editor, including scenes, objects, scripts, assets, and tests, in ordinary language. It speaks the model context protocol, so the same bridge can sit behind several desktop agents. The README says the tool list is about 50 entry points, and that the project is free. Coplay maintains it. The repository is MIT. GitHub recorded 16,453 stars and 1,669 forks on 5 Dec 2026, and a release was published on 4 Oct 2026.",
+   "key_features": [
+    "MIT. The README says the project is free. No dollar price was listed. A release was published on 4 Oct 2026. Checked 5 Dec 2026.",
+    "Mature",
+    "16,453 GitHub stars",
+    "Write code",
+    "Control a computer",
+    "Connect tools via mcp"
+   ],
+   "pricing": "MIT. The README says the project is free. No dollar price was listed. A release was published on 4 Oct 2026. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "GitHub",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "CoplayDev/unity-mcp",
+   "github_stars": 16453,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code",
+    "control a computer",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mcp-for-unity.png",
+   "page": "https://agentscouthq.com/tools/mcp-for-unity.html"
+  },
+  {
+   "name": "Browser4",
+   "slug": "browser4",
+   "url": "https://browser4.io",
+   "website": "https://browser4.io",
+   "github": "https://github.com/platonai/Browser4",
+   "category": "browser/computer use",
+   "description": "Browser4 is a browser engine for agents that need to open pages, click, fill forms, and pull data out at a large scale. You can drive it from a web console that shows each step, or from a terminal session, and the README also describes a connector for agents. A programming side can scaffold and check work in a sandbox. The repository is Apache-2.0. GitHub recorded 1,196 stars and 155 forks on 5 Dec 2026, and a release was published on 4 Dec 2026. No dollar price was listed in the README sections checked.",
+   "key_features": [
+    "Apache-2.0. No dollar price was listed in the README sections checked. A release was published on 4 Dec 2026. Checked 5 Dec 2026.",
+    "Active",
+    "1,196 GitHub stars",
+    "Write code",
+    "Automate the browser",
+    "Run code safely"
+   ],
+   "pricing": "Apache-2.0. No dollar price was listed in the README sections checked. A release was published on 4 Dec 2026. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "GitHub",
+   "goals": [
+    "automation",
+    "research"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "platonai/Browser4",
+   "github_stars": 1196,
+   "open_source": true,
+   "license": "Apache-2.0",
+   "tags": [
+    "write code",
+    "automate the browser",
+    "run code safely"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/browser4.png",
+   "page": "https://agentscouthq.com/tools/browser4.html"
+  },
+  {
+   "name": "FreeHand",
+   "slug": "freehand",
+   "url": "https://microsoft.github.io/FreeHand/",
+   "website": "https://microsoft.github.io/FreeHand/",
+   "github": "https://github.com/microsoft/FreeHand",
+   "category": "coding",
+   "description": "FreeHand is an agent harness from Microsoft that gives a model a short description of its runtime, one shell tool, and control of its own context. It does not add a sandbox: commands run with your permissions, and the README says to use a container or a virtual machine for code you do not trust. It runs on macOS and Linux, with Windows support described as not ready yet. The repository is MIT. GitHub recorded 2,018 stars and 168 forks on 5 Dec 2026. No dollar price was listed. The README says that, in the settings they ran, it scored highest and cost least among the harnesses they compared.",
+   "key_features": [
+    "MIT. No dollar price was listed in the README sections checked. Checked 5 Dec 2026.",
+    "Active",
+    "2,018 GitHub stars",
+    "Write code",
+    "Build an agent",
+    "Run code safely"
+   ],
+   "pricing": "MIT. No dollar price was listed in the README sections checked. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "GitHub",
+   "goals": [
+    "coding",
+    "support"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "microsoft/FreeHand",
+   "github_stars": 2018,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code",
+    "build an agent",
+    "run code safely"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/freehand.png",
+   "page": "https://agentscouthq.com/tools/freehand.html"
+  },
+  {
+   "name": "gstack",
+   "slug": "gstack",
+   "url": "https://github.com/garrytan/gstack",
+   "website": "",
+   "github": "https://github.com/garrytan/gstack",
+   "category": "coding",
+   "description": "gstack is a set of checks a coding agent runs before it ships: a reviewer for blocking bugs, a browser pass, a guard on destructive commands, and a pull request that records what was checked. It is aimed at Claude Code and other coding agents, and the README says checks that do not help are removed. The repository is MIT. GitHub recorded 142,562 stars and 21,229 forks on 5 Dec 2026, and a release was published on 3 Dec 2026. No dollar price was listed.",
+   "key_features": [
+    "MIT. No dollar price was listed in the README sections checked. A release was published on 3 Dec 2026. Checked 5 Dec 2026.",
+    "Mature",
+    "142,562 GitHub stars",
+    "Write code",
+    "Automate the browser"
+   ],
+   "pricing": "MIT. No dollar price was listed in the README sections checked. A release was published on 3 Dec 2026. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "GitHub",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "garrytan/gstack",
+   "github_stars": 142562,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code",
+    "automate the browser"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/gstack.png",
+   "page": "https://agentscouthq.com/tools/gstack.html"
+  },
+  {
+   "name": "Time Regulator MCP",
+   "slug": "time-regulator-mcp",
+   "url": "https://appliedhorology.com/time-regulator-mcp",
+   "website": "https://appliedhorology.com/time-regulator-mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Time Regulator MCP answers time questions for an agent: the current time in a timezone, a conversion, whether a date is a business day, and how to move a date by business days. It also says whether a named market is open, when it opens next, and whether a timestamp is older than a limit you set. Each answer names the rule it used and whether the result is confirmed or only projected. The hosted copy does not ask for a sign-in or a key.",
+   "key_features": [
+    "The hosted beta does not ask for a sign-in or a key, and the page did not list a dollar price. Checked 5 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The hosted beta does not ask for a sign-in or a key, and the page did not list a dollar price. Checked 5 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-05",
+   "added": "2026-12-05",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/time-regulator-mcp.png",
+   "page": "https://agentscouthq.com/tools/time-regulator-mcp.html"
   }
  ]
 }
