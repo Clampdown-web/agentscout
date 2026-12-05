@@ -253,7 +253,7 @@ def redirect_stub(html):
 
 
 # Hamburger drawer row. Same markup as the other menu rows. Chat bubble, same stroke style.
-# Placed directly after Bot Store. Not a top bar and not a footer link.
+# Placed directly after AI bot templates (which sits after Bot Store). Not a top bar and not a footer link.
 _PROMPTS_MENU_ROW = (
     '<a class="mrow" href="prompts/">'
     '<span class="mico" aria-hidden="true">'
@@ -269,6 +269,46 @@ _VIDEO_GUIDES_MENU_ROW = (
     '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
     '<circle cx="12" cy="12" r="9"/><polygon points="10 8.5 16 12 10 15.5 10 8.5"/>'
     '</svg></span><span>Video guides</span></a>'
+)
+
+# Stacked sheets. Placed directly after Bot Store.
+_BOT_TEMPLATES_MENU_ROW = (
+    '<a class="mrow" href="bot-templates/">'
+    '<span class="mico" aria-hidden="true">'
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M8 13h8M8 17h5"/>'
+    '</svg></span><span>AI bot templates</span></a>'
+)
+
+# Plug. Placed directly after the top-level MCP servers row.
+_CONNECT_MCP_MENU_ROW = (
+    '<a class="mrow" href="mcp/connect.html">'
+    '<span class="mico" aria-hidden="true">'
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M9 2v5M15 2v5M6 7h12v4a6 6 0 0 1-12 0zM12 17v5"/>'
+    '</svg></span><span>Connect our MCP server</span></a>'
+)
+
+# Checklist. Inside the Browse card, directly between Categories and Guides.
+_TASKS_BROWSE_ROW = (
+    '<a class="mrow" href="tasks/">'
+    '<span class="mico" aria-hidden="true">'
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/>'
+    '</svg></span><span>Tasks</span></a>'
+)
+
+# Envelope. Next to Newsletter archive in the Guides panel. ./#nlblock so nested
+# pages get ../#nlblock (homepage signup) via prefix_rel_links.
+_NEWSLETTER_MENU_LINK = '<a href="./#nlblock">Newsletter</a>'
+
+# Info circle. Near the end of the main list, after Saved.
+_ABOUT_MENU_ROW = (
+    '<a class="mrow" href="about.html">'
+    '<span class="mico" aria-hidden="true">'
+    '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">'
+    '<circle cx="12" cy="12" r="9"/><path d="M12 10v6M12 7h.01"/>'
+    '</svg></span><span>About</span></a>'
 )
 
 
@@ -304,17 +344,32 @@ def dedupe_menu_labels(html):
     return html[:m.start()] + new + html[m.end():]
 
 
+def ensure_bot_templates_menu_row(html):
+    """Put AI bot templates in the Menu drawer, directly after Bot Store.
+
+    Idempotent. Relative bot-templates/ link so unify_all_nav_and_footer can
+    prefix it. Footer markup is left alone.
+    """
+    html = html.replace(_BOT_TEMPLATES_MENU_ROW, "")
+    needle = '<span>Bot Store</span></a>'
+    at = html.find(needle)
+    if at < 0:
+        raise SystemExit("menu is missing the Bot Store row; AI bot templates cannot be placed")
+    at += len(needle)
+    return html[:at] + _BOT_TEMPLATES_MENU_ROW + html[at:]
+
+
 def ensure_prompts_menu_row(html):
-    """Put the Prompts row in the existing Menu drawer, directly after Bot Store.
+    """Put the Prompts row in the existing Menu drawer, directly after AI bot templates.
 
     Idempotent. The row is a relative prompts/ link so unify_all_nav_and_footer
     can prefix it (../prompts/ from a subfolder). Footer markup is left alone.
     """
     html = html.replace(_PROMPTS_MENU_ROW, "")
-    needle = '<span>Bot Store</span></a>'
+    needle = '<span>AI bot templates</span></a>'
     at = html.find(needle)
     if at < 0:
-        raise SystemExit("menu is missing the Bot Store row; Prompts cannot be placed")
+        raise SystemExit("menu is missing the AI bot templates row; Prompts cannot be placed")
     at += len(needle)
     return html[:at] + _PROMPTS_MENU_ROW + html[at:]
 
@@ -346,6 +401,67 @@ def ensure_video_guides_menu(html):
     if n != 1:
         raise SystemExit("Guides menu is missing the videos link to rename")
     return html
+
+
+def ensure_connect_mcp_menu_row(html):
+    """Put Connect our MCP server directly after the top-level MCP servers row.
+
+    Idempotent. Relative mcp/connect.html link so unify_all_nav_and_footer can
+    prefix it. Footer markup is left alone.
+    """
+    html = html.replace(_CONNECT_MCP_MENU_ROW, "")
+    needle = '<span>MCP servers</span></a>'
+    at = html.find(needle)
+    if at < 0:
+        raise SystemExit("menu is missing the MCP servers row; Connect our MCP server cannot be placed")
+    at += len(needle)
+    return html[:at] + _CONNECT_MCP_MENU_ROW + html[at:]
+
+
+def ensure_tasks_browse_row(html):
+    """Put Tasks inside the Browse card, directly between Categories and Guides.
+
+    Same .mrow icon+label style as the other drawer rows. Idempotent. Relative
+    tasks/ link so unify_all_nav_and_footer can prefix it. Anchors after the
+    Categories closer so Browse reads Categories, Tasks, Guides.
+    """
+    html = html.replace(_TASKS_BROWSE_ROW, "")
+    m = re.search(
+        r'class="msee" href="(?:\./)?categories/">See all categories</a></div></details>',
+        html,
+    )
+    if not m:
+        raise SystemExit("Browse menu is missing the Categories group; Tasks cannot be placed")
+    return html[:m.end()] + _TASKS_BROWSE_ROW + html[m.end():]
+
+
+def ensure_newsletter_menu_link(html):
+    """Put Newsletter (signup) next to Newsletter archive in the Guides panel.
+
+    Uses ./#nlblock so prefix_rel_links rewrites nested pages to ../#nlblock
+    (homepage signup). Idempotent. Footer markup is left alone.
+    """
+    html = html.replace(_NEWSLETTER_MENU_LINK, "")
+    needle = '<a href="newsletter.html">Newsletter archive</a>'
+    at = html.find(needle)
+    if at < 0:
+        raise SystemExit("Guides menu is missing Newsletter archive; Newsletter cannot be placed")
+    return html[:at] + _NEWSLETTER_MENU_LINK + html[at:]
+
+
+def ensure_about_menu_row(html):
+    """Put About near the end of the main list, directly after Saved.
+
+    Idempotent. Relative about.html link so unify_all_nav_and_footer can
+    prefix it. Footer markup is left alone.
+    """
+    html = html.replace(_ABOUT_MENU_ROW, "")
+    needle = 'Saved (<span data-saved-count>0</span>)</a>'
+    at = html.find(needle)
+    if at < 0:
+        raise SystemExit("menu is missing the Saved row; About cannot be placed")
+    at += len(needle)
+    return html[:at] + _ABOUT_MENU_ROW + html[at:]
 
 
 # How-to hub, then the three written guides, in the Guides dropdown.
@@ -389,6 +505,19 @@ def ensure_written_guides_menu(html):
     return html
 
 
+def _with_menu_rows(html):
+    """Canonical Menu drawer rows in placement order. Idempotent as a chain."""
+    html = ensure_bot_templates_menu_row(html)
+    html = ensure_prompts_menu_row(html)
+    html = ensure_video_guides_menu(html)
+    html = ensure_connect_mcp_menu_row(html)
+    html = ensure_tasks_browse_row(html)
+    html = ensure_newsletter_menu_link(html)
+    html = ensure_about_menu_row(html)
+    html = ensure_written_guides_menu(html)
+    return dedupe_menu_labels(html)
+
+
 def canonical_index_html(idx_s=None):
     """index.html with the nav and footer reduced to the sitewide chrome.
 
@@ -408,7 +537,7 @@ def canonical_index_html(idx_s=None):
     # Bot Store is a neon pill inside the footer cluster. Only a footer that has no Bot Store link at all gets the plain fallback.
     if foot and 'bot-store/' not in foot.group(0):
         idx_s = idx_s.replace('<a href="bot-templates/">AI bot templates</a> · ', '<a href="bot-templates/">AI bot templates</a> · <a href="bot-store/">Bot Store</a> · ')
-    return dedupe_menu_labels(ensure_written_guides_menu(ensure_video_guides_menu(ensure_prompts_menu_row(idx_s))))
+    return _with_menu_rows(idx_s)
 
 
 def footer_for(root_foot, rel, depth_prefix):
