@@ -23,6 +23,7 @@
       --blue:#0ea5e9;
       --indigo:#6366f1;
       --pink:#ec4899;
+      --accent:#7dd3fc;
     }
     *{box-sizing:border-box}
     html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
@@ -79,11 +80,24 @@
     footer.site nav{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0}
     .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
     .pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:3px 8px}
+
+    .as-bar{position:relative;left:auto;right:auto;bottom:auto;transform:none;z-index:1;width:calc(100% - 32px);max-width:1120px;margin:8px auto;box-sizing:border-box;background:var(--card);color:var(--text);border:1px solid var(--line);border-radius:12px;box-shadow:0 4px 18px rgba(0,0,0,.14);padding:10px 14px;font-size:13px;line-height:1.45;display:flex;align-items:center;gap:12px}
+    .as-bar p{margin:0;color:var(--muted);flex:1;min-width:0}
+    .as-bar p b{color:var(--text)}
+    .as-bar .as-row{display:flex;flex-wrap:nowrap;gap:6px;flex:none}
+    .as-bar .btn{height:44px;padding:0 12px;font-size:13px}
+    .as-bar a{color:var(--accent);text-decoration:underline;text-underline-offset:2px}
+    @media(max-width:640px){
+      .as-bar{flex-wrap:wrap;gap:8px;width:calc(100% - 16px);padding:9px 12px}
+      .as-bar .as-row{width:100%}
+      .as-bar .as-row .btn{flex:1}
+    }
   </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com/", "logo": "https://agentscouthq.com/logo-square.png", "sameAs": ["https://x.com/clampdown19", "https://x.com/AgentScoutHQ", "https://agentscout.beehiiv.com/", "https://github.com/Clampdown-web/agentscout"], "contactPoint": {"@type": "ContactPoint", "contactType": "submissions and support", "email": "support@agentscouthq.com"}}</script>
   <script type="application/ld+json">{"@context": "https://schema.org", "@graph": [{"@type": "WebPage", "name": "Sponsor & Get Featured on AgentScout: AI Agent Launch Packages", "url": "https://agentscouthq.com/sponsor.html", "description": "List your AI agent or MCP server free, fast-track it ($15), pin it 30 days ($49), or sponsor AgentScout sitewide from $99 a week.", "mainEntity": {"@type": "OfferCatalog", "name": "AgentScout Maker & Sponsor Packages", "itemListElement": [{"@type": "Offer", "name": "Free Community Listing", "price": "0", "priceCurrency": "USD", "url": "https://agentscouthq.com/submit.html#free-form", "description": "Standard review, usually about five days. A permanent tool page in the directory, included in public lists for AI tools, with free edits anytime."}, {"@type": "Offer", "name": "Fast-Track + 7-Day Launch Boost", "price": "15", "priceCurrency": "USD", "url": "https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "description": "Same-day priority review, a 7-day featured pin on new tools and in your category, and a launch post on @AgentScoutHQ."}, {"@type": "Offer", "name": "30-Day Category Pin", "price": "49", "priceCurrency": "USD", "url": "https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "description": "Everything in Fast-Track, with a 30-day category pin. A clearly labeled featured placement, not a paid rank. Spotlight posts on @clampdown19 and @AgentScoutHQ."}, {"@type": "Offer", "name": "Weekly Sitewide Sponsor", "price": "99", "priceCurrency": "USD", "url": "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01", "description": "The exclusive sponsored banner across the site for 7 days, a mention in the weekly email, posts on @AgentScoutHQ and @clampdown19, and submissions to about 25 other AI directories."}, {"@type": "Offer", "name": "Monthly Sitewide Sponsor", "price": "349", "priceCurrency": "USD", "url": "https://agentscouthq.com/sponsor.html#monthly", "description": "Four weeks of the exclusive sitewide sponsored banner, plus a mention in each weekly email that month. Booked by email; no checkout yet."}, {"@type": "Offer", "name": "Sponsored Guide or Task Mention", "price": "149", "priceCurrency": "USD", "url": "https://agentscouthq.com/sponsor.html#guide", "description": "A labeled sponsored mention in one agreed guide or task page, with rel=sponsored. No change to rankings or review scores. Booked by email; no checkout yet."}, {"@type": "Offer", "name": "Launch Month Bundle", "price": "499", "priceCurrency": "USD", "url": "https://agentscouthq.com/sponsor.html#bundle", "description": "Everything in the monthly sitewide sponsor, plus one sponsored guide or task-page mention and scheduled posts on both X accounts. Booked by email; no checkout yet."}]}}, {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "Do paid placements change rankings?", "acceptedAnswer": {"@type": "Answer", "text": "No. Rankings and review scores are never paid. Featured listing pins and sponsorships sit in clearly labeled slots. Sponsored links use rel=sponsored."}}, {"@type": "Question", "name": "How much traffic and audience should a sponsor expect?", "acceptedAnswer": {"@type": "Answer", "text": "As of Dec 4, 2026, Cloudflare shows about 300 visits a day, with a 7-day average of about 318. Google Analytics shows fewer people, about 24 to 31 a day. The newsletter has 7 active subscribers. Combined X followers are 2,153, almost all on @clampdown19 (2,135); @AgentScoutHQ has 18. That day, almost all visits were direct, and none came from Google."}}, {"@type": "Question", "name": "How do I list a tool for free?", "acceptedAnswer": {"@type": "Answer", "text": "Use the Submit a tool form. The free form is at /submit.html#free-form."}}]}]}</script>
 </head>
 <body>
+<div class="as-bar" role="region" aria-labelledby="as-bt"><p><b id="as-bt">Privacy choices:</b> we'd like to measure visits anonymously (our own cookie-free counter plus Google Analytics, which sets its own cookies; no ads) and load Beehiiv's newsletter sign-up, which may set its own cookies. Nothing optional runs until you choose. <a href="privacy.html">Privacy policy</a></p><div class="as-row"><button type="button" class="btn" data-a="all">Accept all</button><button type="button" class="btn" data-a="none">Reject all</button><button type="button" class="btn" data-a="custom">Customize</button></div></div>
   <div class="wrap">
     <header class="top">
       <a class="brand" href="https://agentscouthq.com/">
@@ -259,5 +273,6 @@
       </nav>
     </footer>
   </div>
+<script src="app.js?v=202612042356"></script><script defer src="consent.js?v=202612042356"></script><script defer src="track.js?v=202612042356"></script>
 </body>
 </html>
