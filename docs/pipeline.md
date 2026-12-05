@@ -51,3 +51,17 @@ PIPELINE FAILED: <step>: <reason>
 Recheck stops at its first failing check as well. Later pipeline steps do not run, and nothing is pushed.
 
 Only the live audit is retried. It is the network fetch. On failure the pipeline appends one `RETRY` line to `data/discovery-note.txt`, waits 300 seconds, and runs that step once more. The stamp on that line is Pacific time. A network error from the live fetch is a failed response, so the retry runs. Recheck, predeploy, the local audit, and the tests are not retried.
+
+## Sponsor page stats bar
+
+`sponsor.html` is hand-written and frozen. `build_sponsor.build()` returns early, and `build_site.py` saves the page's exact bytes before any pass runs and writes them back when the process exits (an exit hook registered before every other one), so no sitewide pass (GA snippet, nav, footer, meta, cache-bust) changes it. To change the page body, edit the file by hand in a pull request. The one exception is `build_sponsor_stats.py`, run by that exit hook after the bytes are restored (and from the early return in `build_sponsor.build()`). It rewrites only the five boxes marked `<div class="metric" data-stat="…">` and the date in `<span data-stat="asof">`. A source that is missing keeps its last value and date (kept in `data/sponsor_page_stats.json`); nothing is estimated.
+
+| Box | Source | How it refreshes |
+|---|---|---|
+| visits a day | Cloudflare Web Analytics, 7-day visit total | Not fetched by the build (no Cloudflare token on the box). The daily traffic pull runs `python3 scripts/sponsor_stats.py --visits-7d <total visits over 7 full days> --as-of <last full day>`, which writes `/workspace/data/sponsor-visits.json`. |
+| combined X followers | `/workspace/data/30-day-sprint-tracker.json`, written by `scripts/sync_x_followers.py` in the morning build | Automatic, when the tracker row is newer than the stored one. |
+| tools in the directory | `tools.json` and the `/tools/*.html` URLs in `sitemap.xml` | Automatic, every build. |
+| MCP servers tracked / live | `tools.json` and `status.json` (daily link check) | Automatic, every build. |
+| pages in the sitemap | `sitemap.xml` | Automatic, every build. |
+
+`python3 scripts/test_sponsor_stats.py` checks that only the marked boxes change and that a second run changes nothing.

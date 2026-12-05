@@ -1,5 +1,19 @@
 """Generates use-case tags, slugs and static detail pages from tools.json."""
 import subprocess as _sp,sys as _sys; _sp.run([_sys.executable,'scripts/update_latest_issue.py'])  # newsletter Latest issue (Oct 20 2026)
+import os
+# TASK-26 (Dec 5 2026): sponsor.html is hand-written and frozen. Snapshot it before any pass runs, and put the exact bytes back when the
+# process exits (registered before build_extras is imported, so it runs after every other exit hook), then refresh only its marked stat boxes.
+import atexit as _atx_sp
+_SP_BYTES = open("sponsor.html", "rb").read() if os.path.exists("sponsor.html") else None
+def _restore_sponsor():
+    if _SP_BYTES is None or os.environ.get("SPONSOR_REBUILD") == "1":
+        return
+    open("sponsor.html", "wb").write(_SP_BYTES)
+    try:
+        import build_sponsor_stats; build_sponsor_stats.refresh()
+    except Exception as _e:
+        print("sponsor stats refresh skipped:", _e)
+_atx_sp.register(_restore_sponsor)
 import json,re,html,os,build_extras,build_rich,build_related
 t=json.load(open("tools.json"))
 _sys.path.insert(0,"scripts")

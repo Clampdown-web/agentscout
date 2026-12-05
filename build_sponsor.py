@@ -209,6 +209,13 @@ def build(t):
     # the relaunch. api/metrics.json is unaffected: build_tasks.submit_page
     # calls load_metrics directly.)
     if os.path.exists("sponsor.html") and os.environ.get("SPONSOR_REBUILD") != "1":
+        # TASK-26 (Dec 5 2026): the page body stays frozen. Only the five marked stat boxes and
+        # their date are refreshed, from real sources (build_sponsor_stats.py). Never fails the build.
+        try:
+            import build_sponsor_stats
+            build_sponsor_stats.refresh(t)
+        except Exception as e:
+            print("sponsor stats refresh skipped:", e)
         return
     from build_tasks import shell
     m = load_metrics(t)
