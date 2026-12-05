@@ -35,6 +35,8 @@ TEST_SCRIPTS = (
     "scripts/test_publish_gate.py",
     "scripts/test_morning_audit.py",
     "scripts/test_listing_quality_gate.py",
+    "scripts/test_fast_track_publish.py",
+    "scripts/test_fasttrack_autopublish.py",
 )
 
 

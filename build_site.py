@@ -13,6 +13,18 @@ for _x in t:
 if _dropped:
     print(f"takedown blocklist dropped {_dropped} listing(s) before build")
 t=_kept
+# Fast-Track auto-publish (TASK-25 draft): paid Fast-Track submissions in
+# data/fasttrack-paid.json that clear the same validation free listings get
+# are appended to the catalog here, so this build writes their pages. The
+# sweep is a no-op when the records file is absent and never fails the
+# build: a held or failed record is reported, not raised. Hold switch:
+# data/fast_track_hold.json ("paused": true pauses). See
+# scripts/fasttrack_autopublish.py and docs/fasttrack-auto-publish.md.
+try:
+    import fasttrack_autopublish as _fta
+    _fta.run_morning_sweep(t)
+except Exception as _fta_exc:  # never fail the morning build on auto-publish
+    print(f"fasttrack auto-publish sweep skipped ({_fta_exc})")
 import build_logocheck; build_logocheck.run(t)  # stop the build if any tool lacks a valid local logo (Oct 18 2026)
 # Sponsor bar on every page (build_sponsor.py). OFF until a sponsor is booked: set True and fill data/sponsor_bar.json, then rebuild.
 SPONSOR_ENABLED = False
