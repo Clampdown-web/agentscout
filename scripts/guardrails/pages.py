@@ -88,7 +88,9 @@ SOURCE_OUTPUTS = {
     "featured.json": ("index.html", "sitemap.xml"),
     "reviews.json": ("tools/", "sitemap.xml"),
     "compare_new.json": ("compare/", "sitemap.xml"),
-    "redirects.json": ("r/", "sitemap.xml"),
+    # build_redirects.py writes noindex stubs at the from-paths in redirects.json
+    # (tools/, best/, tasks/, etc.). r/ is unrelated short report links.
+    "redirects.json": ("tools/", "categories/", "tasks/", "s/", "best/", "news/", "compare/", "bot-templates/", "r/", "sitemap.xml"),
     "subtasks.json": ("tasks/", "sitemap.xml"),
     "status.json": ("mcp/", "tools/", "sitemap.xml"),
     "news.json": ("news/", "news.html", "sitemap.xml"),
@@ -131,7 +133,7 @@ SOURCE_OUTPUTS = {
     "build_leaderboard.py": ("leaderboard/", "sitemap.xml"),
     "build_search.py": ("search/", "sitemap.xml"),
     "build_sponsor.py": ("sponsor.html",),
-    "build_redirects.py": ("r/", "sitemap.xml"),
+    "build_redirects.py": ("tools/", "categories/", "tasks/", "s/", "best/", "news/", "compare/", "bot-templates/", "r/", "sitemap.xml"),
     "build_status.py": ("mcp/", "sitemap.xml"),
     "build_landing.py": ("s/", "for/", "sitemap.xml"),
     "build_recent.py": ("index.html", "new.html", "sitemap.xml"),
