@@ -5,8 +5,8 @@ from zoneinfo import ZoneInfo
 import build_extras
 B=build_extras.B; e=html.escape
 def today():
-    # Pick day rolls over at 8 AM Pacific (before 8 AM it is still the previous day's pick)
-    return (datetime.datetime.now(ZoneInfo("America/Los_Angeles"))-datetime.timedelta(hours=8)).date()
+    # Pick day rolls over at midnight Pacific
+    return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date()
 def quality(x):
     return bool(x.get("logo")) and os.path.exists(x["logo"]) and bool(x.get("verified")) and bool(x.get("website") or x.get("url")) and len(x.get("description",""))>=40
 def why(x):
