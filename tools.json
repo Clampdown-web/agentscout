@@ -43673,14 +43673,14 @@
     "website": "https://concat.standalones.org/",
     "github": "https://github.com/jub0t/Concat",
     "repo": "jub0t/Concat",
-    "github_stars": 24778,
+    "github_stars": 24158,
     "id": 1634,
     "slug": "concat",
     "logo": "assets/logos/concat.png",
     "socials": [
       "https://discord.gg/DVuPfpXfqP"
     ],
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "AGPL-3.0"
   },
   {
@@ -48725,13 +48725,13 @@
     "website": "https://www.get-ryze.ai/",
     "github": "https://github.com/Ryze-AI-Adgent/open-seo-mcp-claude-skills",
     "repo": "Ryze-AI-Adgent/open-seo-mcp-claude-skills",
-    "github_stars": 11388,
+    "github_stars": 10784,
     "id": 1808,
     "slug": "open-seo-mcp-skills",
     "logo": "assets/logos/open-seo-mcp-skills.png",
     "good_for": "running keyword research, rank tracking, site audits, backlink and competitor-gap checks, and AI-visibility reports in Claude on your own Search Console and GA4 data",
     "socials": [],
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "MIT"
   },
   {
@@ -61447,11 +61447,11 @@
     "website": "https://paradev.com/",
     "github": "https://github.com/ParadevAI/Paradev",
     "repo": "ParadevAI/Paradev",
-    "github_stars": 17168,
+    "github_stars": 17085,
     "id": 2287,
     "slug": "paradev",
     "logo": "assets/logos/paradev.png",
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "MIT"
   },
   {
@@ -61476,11 +61476,11 @@
     "website": "https://skillseekersweb.com/",
     "github": "https://github.com/yusufkaraaslan/Skill_Seekers",
     "repo": "yusufkaraaslan/Skill_Seekers",
-    "github_stars": 15409,
+    "github_stars": 15403,
     "id": 2288,
     "slug": "skill-seekers",
     "logo": "assets/logos/skill-seekers.png",
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "MIT"
   },
   {
@@ -71622,11 +71622,11 @@
     "github": "https://github.com/SWE-agent/SWE-agent",
     "catalog_only": true,
     "repo": "SWE-agent/SWE-agent",
-    "github_stars": 20920,
+    "github_stars": 20911,
     "slug": "swe-agent",
     "id": 2654,
     "logo": "assets/logos/swe-agent.png",
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "MIT"
   },
   {
@@ -71680,11 +71680,11 @@
     "github": "https://github.com/semgrep/semgrep",
     "catalog_only": true,
     "repo": "semgrep/semgrep",
-    "github_stars": 18203,
+    "github_stars": 18152,
     "slug": "semgrep",
     "id": 2656,
     "logo": "assets/logos/semgrep.png",
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "LGPL-2.1"
   },
   {
@@ -71737,11 +71737,11 @@
     "github": "https://github.com/apache/apisix",
     "catalog_only": true,
     "repo": "apache/apisix",
-    "github_stars": 17402,
+    "github_stars": 17394,
     "slug": "apisix",
     "id": 2658,
     "logo": "assets/logos/apisix.png",
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "Apache-2.0"
   },
   {
@@ -151464,7 +151464,7 @@
     "slug": "plandex",
     "id": 5641,
     "logo": "assets/logos/plandex.png",
-    "stars_checked": "2026-12-05",
+    "stars_checked": "2026-12-02",
     "license": "MIT"
   },
   {
@@ -161395,8 +161395,8 @@
     "slug": "toon",
     "catalog_only": true,
     "repo": "toon-format/toon",
-    "github_stars": 25683,
-    "stars_checked": "2026-12-05",
+    "github_stars": 25682,
+    "stars_checked": "2026-12-02",
     "license": "MIT",
     "id": 6010,
     "logo": "assets/logos/toon.png"
@@ -161748,7 +161748,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Maker submission",
@@ -161776,7 +161776,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -161801,7 +161801,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Maker submission",
@@ -161829,7 +161829,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -161854,7 +161854,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -161879,7 +161879,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -161904,7 +161904,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -161929,7 +161929,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -161956,7 +161956,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -161981,7 +161981,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -162009,7 +162009,7 @@
     "maturity": "Active",
     "audience": "builders",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -162036,7 +162036,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -162061,7 +162061,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -162086,7 +162086,7 @@
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-21",
     "source": "Reviewed submission",
@@ -165276,8 +165276,8 @@
     "catalog_only": true,
     "description": "Freebuff is an Apache-2.0 coding agent from Codebuff. The README says there is no subscription, no credits and no API key, and that text ads pay for the included models. It names four products: a desktop app that runs agents locally, a CLI, a web builder for full-stack apps, and a cloud runner for GitHub repositories. GitHub CodebuffAI/freebuff showed 14,336 stars and 1,551 forks on 27 Nov 2026.",
     "repo": "CodebuffAI/freebuff",
-    "github_stars": 14461,
-    "stars_checked": "2026-12-05",
+    "github_stars": 14424,
+    "stars_checked": "2026-12-02",
     "license": "Apache-2.0",
     "logo": "assets/logos/freebuff.png"
   },
@@ -169286,7 +169286,7 @@
     "license": "MIT",
     "id": 6297
   },
-{
+  {
     "maturity": "Active",
     "featured": false,
     "new": true,
@@ -169294,8 +169294,7 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "video generation",
-      "image generation"
+      "edit video"
     ],
     "source": "Reviewed submission",
     "copy_source": "maker",
@@ -169320,8 +169319,7 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "games",
-      "video generation"
+      "games"
     ],
     "source": "Reviewed submission",
     "copy_source": "maker",
@@ -169346,7 +169344,6 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "image generation",
       "3D & concept art"
     ],
     "source": "Reviewed submission",
@@ -169372,7 +169369,6 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "image generation",
       "3D & concept art"
     ],
     "source": "Reviewed submission",
@@ -169398,7 +169394,7 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "video generation"
+      "subtitles & transcripts"
     ],
     "source": "Reviewed submission",
     "copy_source": "maker",
@@ -169423,6 +169419,7 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
+      "edit video",
       "make music"
     ],
     "source": "Reviewed submission",
@@ -169448,7 +169445,8 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "video generation"
+      "edit video",
+      "subtitles & transcripts"
     ],
     "source": "Reviewed submission",
     "copy_source": "maker",
@@ -169473,7 +169471,6 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "image generation",
       "games"
     ],
     "source": "Reviewed submission",
@@ -169499,7 +169496,8 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "video generation"
+      "edit video",
+      "visual effects"
     ],
     "source": "Reviewed submission",
     "copy_source": "maker",
@@ -169599,7 +169597,9 @@
     "added": "2026-12-05",
     "github": "",
     "use_cases": [
-      "voice & phone calls"
+      "build an agent",
+      "voice & phone calls",
+      "sales & support"
     ],
     "source": "Reviewed submission",
     "copy_source": "maker",
@@ -169625,7 +169625,7 @@
     "github": "",
     "use_cases": [
       "write code",
-      "sandboxes & code execution"
+      "run code safely"
     ],
     "source": "Reviewed submission",
     "copy_source": "maker",
@@ -169651,8 +169651,9 @@
     "audience": "builders",
     "github": "https://github.com/langchain-ai/langchain",
     "use_cases": [
+      "write code",
       "build an agent",
-      "write code"
+      "voice & phone calls"
     ],
     "name": "LangChain",
     "slug": "langchain",
@@ -169708,7 +169709,6 @@
     "audience": "builders",
     "github": "https://github.com/agentskills/agentskills",
     "use_cases": [
-      "build an agent",
       "write code"
     ],
     "name": "Agent Skills",
@@ -169738,8 +169738,8 @@
     "github": "https://github.com/CoplayDev/unity-mcp",
     "use_cases": [
       "write code",
-      "connect tools via MCP",
-      "games"
+      "control a computer",
+      "connect tools via MCP"
     ],
     "name": "MCP for Unity",
     "slug": "mcp-for-unity",
@@ -169767,8 +169767,9 @@
     "audience": "builders",
     "github": "https://github.com/platonai/Browser4",
     "use_cases": [
-      "research the web",
-      "browser/computer use"
+      "write code",
+      "automate the browser",
+      "run code safely"
     ],
     "name": "Browser4",
     "slug": "browser4",
@@ -169797,7 +169798,8 @@
     "github": "https://github.com/microsoft/FreeHand",
     "use_cases": [
       "write code",
-      "build an agent"
+      "build an agent",
+      "run code safely"
     ],
     "name": "FreeHand",
     "slug": "freehand",
@@ -169825,7 +169827,8 @@
     "audience": "builders",
     "github": "https://github.com/garrytan/gstack",
     "use_cases": [
-      "write code"
+      "write code",
+      "automate the browser"
     ],
     "name": "gstack",
     "slug": "gstack",
@@ -169844,7 +169847,7 @@
     "license": "MIT",
     "id": 6318
   },
-{
+  {
     "maturity": "Active",
     "featured": false,
     "new": true,
