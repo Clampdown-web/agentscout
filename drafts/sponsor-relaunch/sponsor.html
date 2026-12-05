@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="robots" content="noindex,follow">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#070a14">
+  <title>Sponsor AgentScout (draft for next-week relaunch — not live)</title>
+  <meta name="description" content="Draft only. Suggested sponsorships for AgentScout, kept separate from free and paid listings. Not published.">
+  <link rel="canonical" href="https://agentscouthq.com/sponsor.html">
+  <style>
+    :root{
+      --bg:#070a14;
+      --card:#0d1222;
+      --line:#1c2744;
+      --text:#e8eefc;
+      --muted:#9aa8c2;
+      --teal:#14b8a6;
+      --blue:#0ea5e9;
+      --indigo:#6366f1;
+      --pink:#ec4899;
+    }
+    *{box-sizing:border-box}
+    html,body{margin:0;padding:0;background:var(--bg);color:var(--text);font:16px/1.55 Inter,system-ui,-apple-system,Segoe UI,sans-serif}
+    img,video{max-width:100%;height:auto}
+    a{color:#7dd3fc}
+    a:hover{color:#bae6fd}
+    .wrap{width:min(1100px,calc(100% - 32px));margin:0 auto}
+    .draftbar{background:#3f1d2e;color:#fce7f3;text-align:center;padding:10px 16px;font-weight:600;font-size:14px;border-bottom:1px solid var(--pink)}
+    header.top{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;padding:16px 0;border-bottom:1px solid var(--line)}
+    .brand{display:flex;align-items:center;gap:10px;color:var(--text);text-decoration:none;font-weight:700}
+    .brand img{width:48px;height:48px;border-radius:12px}
+    .top-acts{display:flex;flex-wrap:wrap;gap:8px}
+    .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--text);background:var(--card);white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.3;min-height:44px}
+    .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
+    .btn.pink{background:var(--pink);border-color:var(--pink);color:#070a14}
+    .btn.indigo{background:var(--indigo);border-color:var(--indigo);color:#fff}
+    .btn.blue{background:var(--blue);border-color:var(--blue);color:#070a14}
+    .btn.teal{background:var(--teal);border-color:var(--teal);color:#070a14}
+    .btn.ghost{background:transparent}
+    .hero{padding:36px 0 12px}
+    .kicker{display:inline-block;color:var(--teal);font-size:13px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:0 0 10px}
+    h1{font-size:clamp(28px,6vw,48px);line-height:1.15;margin:0 0 14px}
+    .lede{font-size:18px;color:var(--muted);max-width:42rem;margin:0 0 18px}
+    .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:10px;margin:22px 0 8px}
+    .metric{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px}
+    .metric b{display:block;font-size:22px;line-height:1.2}
+    .metric span{display:block;color:var(--muted);font-size:13px;margin-top:4px}
+    .source{font-size:13px;color:var(--muted);margin:8px 0 0}
+    h2{font-size:clamp(22px,4vw,30px);margin:36px 0 8px}
+    h3{font-size:20px;margin:0 0 6px}
+    .note{color:var(--muted);margin:0 0 18px}
+    .grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+    @media(max-width:700px){.grid{grid-template-columns:1fr}}
+    .card{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px;display:flex;flex-direction:column;gap:10px;min-width:0}
+    .card.teal{box-shadow:0 0 0 1px rgba(20,184,166,.35),0 0 24px rgba(20,184,166,.18)}
+    .card.blue{box-shadow:0 0 0 1px rgba(14,165,233,.35),0 0 24px rgba(14,165,233,.18)}
+    .card.indigo{box-shadow:0 0 0 1px rgba(99,102,241,.4),0 0 24px rgba(99,102,241,.2)}
+    .card.pink{box-shadow:0 0 0 1px rgba(236,72,153,.4),0 0 24px rgba(236,72,153,.2)}
+    .price{font-size:32px;font-weight:800;margin:0}
+    .price span{font-size:15px;font-weight:600;color:var(--muted)}
+    .card ul{margin:0;padding:0 0 0 18px}
+    .card li{margin:0 0 6px}
+    .suggest{font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);margin:0}
+    .card.teal .suggest{color:var(--teal)}
+    .card.blue .suggest{color:var(--blue)}
+    .card.indigo .suggest{color:var(--indigo)}
+    .card.pink .suggest{color:var(--pink)}
+    .reason{font-size:14px;color:var(--muted);margin:0}
+    .art{border-radius:14px;border:1px solid var(--line);background:#070a14}
+    .warning{background:#1a1408;border:1px solid #a16207;color:#fde68a;border-radius:12px;padding:12px 14px;font-size:14px}
+    .ok{background:#08201c;border:1px solid var(--teal);color:#99f6e4;border-radius:12px;padding:12px 14px;font-size:14px}
+    .faq details{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 14px;margin:0 0 8px}
+    .faq summary{font-weight:700;cursor:pointer}
+    footer.site{margin-top:48px;padding:24px 0 48px;border-top:1px solid var(--line);color:var(--muted)}
+    footer.site nav{display:flex;flex-wrap:wrap;gap:10px 16px;margin:12px 0}
+    .acts{display:flex;flex-wrap:wrap;gap:8px;margin-top:auto}
+    .pill{display:inline-block;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;border:1px solid currentColor;border-radius:999px;padding:3px 8px}
+  </style>
+</head>
+<body>
+  <div class="draftbar">Draft only — not published, not on the live site, and not added to the sitemap. Suggested prices are for review.</div>
+  <div class="wrap">
+    <header class="top">
+      <a class="brand" href="https://agentscouthq.com/">
+        <img src="assets/agentscout-logo.png" width="1024" height="1024" alt="AgentScout magnifying-glass logo">
+        AgentScout
+      </a>
+      <div class="top-acts">
+        <a class="btn primary" href="/submit.html">Submit a tool</a>
+        <a class="btn ghost" href="/submit.html#free-form">Free listing form</a>
+      </div>
+    </header>
+
+    <section class="hero">
+      <p class="kicker">For makers and sponsors</p>
+      <h1>Get listed for free, or sponsor a clearly marked placement.</h1>
+      <p class="lede">AgentScout is a directory of AI agent tools and MCP servers. A basic listing is free. Paid listing boosts and sponsorships are optional, and they never change organic rankings or review scores. Sponsorships are labeled Sponsored, and paid links use rel=&quot;sponsored&quot;.</p>
+      <div class="metrics">
+        <div class="metric"><b>About 300</b><span>visits a day (Cloudflare). 7-day average about 318, as of Dec 4, 2026.</span></div>
+        <div class="metric"><b>24–31</b><span>people a day in Google Analytics, which counts a smaller group than Cloudflare.</span></div>
+        <div class="metric"><b>7</b><span>active newsletter subscribers (Beehiiv, Dec 4, 2026).</span></div>
+        <div class="metric"><b>2,153</b><span>combined X followers: @clampdown19 2,135 and @AgentScoutHQ 18, as of Dec 4, 2026, 9:16 PM PT.</span></div>
+        <div class="metric"><b>6,234</b><span>tools in the directory (6,233 tool pages in the sitemap).</span></div>
+        <div class="metric"><b>3,246</b><span>MCP servers tracked; 3,226 were live on Dec 4, 2026.</span></div>
+        <div class="metric"><b>7,015</b><span>pages in the sitemap, not “6,000+”.</span></div>
+      </div>
+      <p class="source">These figures are dated Dec 4, 2026. On that day, almost all of the visits were direct, and none came from Google. We do not sell traffic we cannot show.</p>
+    </section>
+
+    <h2 id="listings">List your tool</h2>
+    <p class="note">These are the current listing offers, not new sponsorships. Checkout links below are the ones already on the live site. Bot Store prices are separate and are not sold here.</p>
+    <div class="grid">
+      <article class="card teal">
+        <p class="suggest"><span class="pill">Teal</span> Free community listing</p>
+        <h3>Free listing</h3>
+        <p class="price">$0 <span>forever, no card needed</span></p>
+        <ul>
+          <li>Standard review, usually about five days</li>
+          <li>A permanent tool page in the directory</li>
+          <li>Included in our public lists for AI tools, with free edits anytime</li>
+        </ul>
+        <div class="acts"><a class="btn primary" href="/submit.html#free-form">Submit a tool</a></div>
+      </article>
+      <article class="card blue">
+        <p class="suggest"><span class="pill">Blue</span> Fast-track</p>
+        <h3>Fast-Track + 7-day launch boost</h3>
+        <p class="price">$15 <span>one-time, current live price</span></p>
+        <ul>
+          <li>Same-day priority review</li>
+          <li>A 7-day featured pin on new tools and in your category</li>
+          <li>A launch post on @AgentScoutHQ</li>
+        </ul>
+        <div class="acts">
+          <a class="btn blue" href="https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e" rel="noopener noreferrer">Pay $15 with Stripe</a>
+          <a class="btn ghost" href="/submit.html">Submit a tool</a>
+        </div>
+      </article>
+      <article class="card indigo">
+        <p class="suggest"><span class="pill">Indigo</span> Category pin</p>
+        <h3>30-day category pin</h3>
+        <p class="price">$49 <span>one-time, current live price</span></p>
+        <ul>
+          <li>Everything in Fast-Track, with a 30-day category pin</li>
+          <li>A clearly labeled featured placement, not a paid rank</li>
+          <li>Spotlight posts on @clampdown19 and @AgentScoutHQ</li>
+        </ul>
+        <div class="acts">
+          <a class="btn indigo" href="https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00" rel="noopener noreferrer">Pay $49 with Stripe</a>
+          <a class="btn ghost" href="/submit.html">Submit a tool</a>
+        </div>
+      </article>
+    </div>
+    <p class="source">You can also pay the same amounts with X Money to <a href="https://x.com/clampdown19" rel="noopener noreferrer">@clampdown19</a>, then email support@agentscouthq.com with your tool link. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. See the <a href="/refunds.html">refund policy</a>.</p>
+
+    <h2 id="sponsors">Sponsor AgentScout</h2>
+    <p class="note">The three new prices below are suggestions only, for a site with about 300 visits a day and a newsletter of 7 people. They do not undercut the live $49 pin or the $99-a-week banner. Checkout for the new tiers has not been created, and nothing here is live. The $99-a-week option keeps its current checkout link.</p>
+    <p class="ok">Every sponsored placement will be labeled Sponsored. Paid links will use rel=&quot;sponsored&quot;. Rankings and review scores are never paid.</p>
+
+    <div class="grid">
+      <article class="card pink" id="weekly">
+        <img class="art" src="assets/card-weekly-sitewide-99.png" width="1080" height="1080" alt="Weekly Sitewide Sponsor, $99 per week">
+        <p class="suggest">Weekly sitewide sponsor · live price</p>
+        <h3>Weekly sitewide sponsor</h3>
+        <p class="price">$99 <span>a week, current live price</span></p>
+        <ul>
+          <li>The exclusive sponsored banner across the site for 7 days</li>
+          <li>A mention in the weekly email. That list has 7 active subscribers as of Dec 4, 2026, so this is a small bonus, not a large audience.</li>
+          <li>Posts on @AgentScoutHQ and @clampdown19</li>
+          <li>The current weekly plan also includes submissions to about 25 other AI directories, with a report of the links.</li>
+        </ul>
+        <p class="reason">Why this price: it is already the live sponsor rate. At about 300 visits a day, that is roughly 2,100 visits in a week for an exclusive, clearly marked banner — and it stays separate from the $49 listing pin.</p>
+        <div class="acts">
+          <a class="btn pink" href="https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01" rel="sponsored noopener noreferrer">Pay $99 a week with Stripe</a>
+        </div>
+      </article>
+
+      <article class="card indigo" id="monthly">
+        <img class="art" src="assets/card-monthly-sitewide-349.png" width="1080" height="1080" alt="Monthly Sitewide Sponsor, suggested $349 a month">
+        <p class="suggest">Monthly sitewide sponsor · suggestion only</p>
+        <h3>Monthly sitewide sponsor</h3>
+        <p class="price">$349 <span>a month, suggested</span></p>
+        <ul>
+          <li>Four weeks of the exclusive sitewide sponsored banner</li>
+          <li>A mention in each weekly email that month (still a 7-person list today)</li>
+          <li>Clearly labeled Sponsored, with sponsored links</li>
+        </ul>
+        <p class="reason">Why this price: it is a little less than four separate $99 weeks ($396), so a month is easier to book without undercutting the weekly rate.</p>
+        <div class="acts">
+          <a class="btn indigo" href="mailto:support@agentscouthq.com?subject=Monthly%20sitewide%20sponsor%20inquiry">Email to book (no checkout yet)</a>
+        </div>
+      </article>
+
+      <article class="card blue" id="guide">
+        <img class="art" src="assets/card-guide-mention-149.png" width="1080" height="1080" alt="Sponsored Guide Mention, suggested $149 one-time">
+        <p class="suggest">Sponsored guide mention · suggestion only</p>
+        <h3>Sponsored guide or task mention</h3>
+        <p class="price">$149 <span>one-time, suggested</span></p>
+        <ul>
+          <li>A labeled sponsored mention in one agreed guide or task page</li>
+          <li>Your logo, a short blurb, and a link marked rel=&quot;sponsored&quot;</li>
+          <li>No change to rankings or review scores</li>
+        </ul>
+        <p class="reason">Why this price: an evergreen mention should cost more than the $49 pin and more than one $99 week, so it is not a cheaper substitute for the banner.</p>
+        <div class="acts">
+          <a class="btn blue" href="mailto:support@agentscouthq.com?subject=Sponsored%20guide%20mention%20inquiry">Email to book (no checkout yet)</a>
+        </div>
+      </article>
+
+      <article class="card teal" id="bundle">
+        <img class="art" src="assets/card-launch-bundle-499.png" width="1080" height="1080" alt="Launch Month Bundle, suggested $499">
+        <p class="suggest">Launch month bundle · suggestion only</p>
+        <h3>Launch month bundle</h3>
+        <p class="price">$499 <span>for the month, suggested</span></p>
+        <ul>
+          <li>Everything in the monthly sitewide sponsor</li>
+          <li>One sponsored guide or task-page mention</li>
+          <li>Scheduled posts on both X accounts</li>
+        </ul>
+        <p class="reason">Why this price: it is a premium launch package, clearly above the weekly and monthly banners, and it does not use Bot Store prices.</p>
+        <div class="acts">
+          <a class="btn teal" href="mailto:support@agentscouthq.com?subject=Launch%20month%20bundle%20inquiry">Email to book (no checkout yet)</a>
+        </div>
+      </article>
+    </div>
+
+    <p class="warning" style="margin-top:18px">The $49 Directory Launch Pack is not on the live sponsor page today. Submissions to about 25 other directories currently ship with the $99-a-week plan. This draft does not bring the pack back as a $49 sponsor tier, because that would collide with the $49 category pin.</p>
+
+    <h2>Questions</h2>
+    <div class="faq">
+      <details open>
+        <summary>Do paid placements change rankings?</summary>
+        <p>No. Rankings and review scores are never paid. Featured listing pins and sponsorships sit in clearly labeled slots. Sponsored links use rel=&quot;sponsored&quot;.</p>
+      </details>
+      <details>
+        <summary>How much traffic and email reach should a sponsor expect?</summary>
+        <p>As of Dec 4, 2026, Cloudflare shows about 300 visits a day, with a 7-day average of about 318. Google Analytics shows fewer people, about 24 to 31 a day. The newsletter has 7 active subscribers. Combined X followers are 2,153, almost all on @clampdown19 (2,135); @AgentScoutHQ has 18. That day, almost all visits were direct, and none came from Google.</p>
+      </details>
+      <details>
+        <summary>How do I list a tool for free?</summary>
+        <p>Use the <a href="/submit.html">Submit a tool</a> form. The free form is at <a href="/submit.html#free-form">/submit.html#free-form</a>.</p>
+      </details>
+      <details>
+        <summary>Is this page live?</summary>
+        <p>This file is a draft for a planned relaunch. It is not published and should stay hidden until it is approved.</p>
+      </details>
+    </div>
+
+    <footer class="site">
+      <p><strong>AgentScout</strong> · Draft sponsor page for review</p>
+      <nav>
+        <a href="/submit.html">Submit a tool</a>
+        <a href="/refunds.html">Refunds</a>
+        <a href="/about.html">About</a>
+        <a href="/privacy.html">Privacy</a>
+        <a href="https://x.com/AgentScoutHQ" rel="noopener noreferrer">@AgentScoutHQ</a>
+        <a href="https://x.com/clampdown19" rel="noopener noreferrer">@clampdown19</a>
+        <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>
