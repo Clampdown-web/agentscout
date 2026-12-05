@@ -201,6 +201,15 @@ def live_metrics_script(d="", catalog=True):
     )
 
 def build(t):
+    # TASK-24 (Dec 5 2026): sponsor.html is frozen — the relaunch page is
+    # hand-maintained from drafts/sponsor-relaunch, not regenerated from this
+    # builder. Rebuild only when the file is missing or SPONSOR_REBUILD=1.
+    # (The Oct 20 2026 freeze note in build_site.py was never implemented in
+    # code; without this, the next daily build regenerates the old page over
+    # the relaunch. api/metrics.json is unaffected: build_tasks.submit_page
+    # calls load_metrics directly.)
+    if os.path.exists("sponsor.html") and os.environ.get("SPONSOR_REBUILD") != "1":
+        return
     from build_tasks import shell
     m = load_metrics(t)
     total = m["tools_count"]
