@@ -54,7 +54,7 @@ Only the live audit is retried. It is the network fetch. On failure the pipeline
 
 ## Sponsor page stats bar
 
-`sponsor.html` is hand-written and frozen. `build_sponsor.build()` returns early, and `build_site.py` saves the page's exact bytes before any pass runs and writes them back when the process exits (an exit hook registered before every other one), so no sitewide pass (GA snippet, nav, footer, meta, cache-bust) changes it. To change the page body, edit the file by hand in a pull request. The one exception is `build_sponsor_stats.py`, run by that exit hook after the bytes are restored (and from the early return in `build_sponsor.build()`). It rewrites only the five boxes marked `<div class="metric" data-stat="…">` and the date in `<span data-stat="asof">`. A source that is missing keeps its last value and date (kept in `data/sponsor_page_stats.json`); nothing is estimated.
+`sponsor.html` is hand-written and frozen. `build_sponsor.build()` returns early, and `build_site.py` saves the page's exact bytes before any pass runs and writes them back when the process exits (an exit hook registered before every other one), so no sitewide pass (GA snippet, nav, footer, meta, cache-bust) changes it. To change the page body, edit the file by hand in a pull request. The one exception is `build_sponsor_stats.py`, run by that exit hook after the bytes are restored (and from the early return in `build_sponsor.build()`). It rewrites only the five boxes marked `<div class="metric" data-stat="…">` and the date in `<span data-stat="asof">`. A source that is missing keeps its last value and date (kept in `sponsor_page_stats.json`); nothing is estimated.
 
 | Box | Source | How it refreshes |
 |---|---|---|

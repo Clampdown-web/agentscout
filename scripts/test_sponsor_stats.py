@@ -16,9 +16,9 @@ STATE = {"followers": {"clampdown19": 10, "agentscouthq": 2, "as_of": "2026-12-0
          "mcp_live": {"count": 5, "as_of": "2026-12-01"}, "visits": {"avg7": 400, "as_of": "2026-12-01"}}
 
 def run():
-    d = tempfile.mkdtemp(); os.chdir(d); os.makedirs("data")
+    d = tempfile.mkdtemp(); os.chdir(d); os.makedirs("data", exist_ok=True)
     open("sponsor.html", "w").write(PAGE)
-    json.dump(STATE, open("data/sponsor_page_stats.json", "w"))
+    json.dump(STATE, open("sponsor_page_stats.json", "w"))
     open("sitemap.xml", "w").write("<urlset>" + "".join(f"<url><loc>https://x/tools/t{i}.html</loc></url>" for i in range(4)) + "<url><loc>https://x/</loc></url></urlset>")
     json.dump({"catalog": {"live": 3, "mcp_last_checked": "2026-12-02 04:00"}}, open("status.json", "w"))
     tools = [{"category": "MCP servers"}, {"category": "MCP servers"}, {"category": "x"}, {"category": "x"}]
@@ -37,9 +37,9 @@ def run():
     b.refresh(tools); s = open("sponsor.html").read()
     assert "About 300" in s and "average about 327, as of Dec 4, 2026" in s and 'data-stat="asof">Dec 4, 2026<' in s
     # 3. idempotent
-    before = open("sponsor.html").read(), open("data/sponsor_page_stats.json").read()
+    before = open("sponsor.html").read(), open("sponsor_page_stats.json").read()
     assert b.refresh(tools) is False
-    assert before == (open("sponsor.html").read(), open("data/sponsor_page_stats.json").read())
+    assert before == (open("sponsor.html").read(), open("sponsor_page_stats.json").read())
     # 4. an older feed never overwrites a newer value; a bad feed is ignored
     json.dump({"visits_7d_total": 1, "as_of": "2026-11-01"}, open(b.FEED, "w")); b.refresh(tools)
     json.dump({"visits_7d_total": "x", "as_of": "bad"}, open(b.FEED, "w")); b.refresh(tools)

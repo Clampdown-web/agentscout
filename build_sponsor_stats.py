@@ -13,13 +13,13 @@ Sources (a stat whose source is missing or unreadable keeps its last value and i
   tools      len(tools.json) and the /tools/*.html URLs in sitemap.xml, counted at build time.
   mcp        tools.json MCP category count; "live" and its date from the daily link check (status.json, written by build_status from data/mcp_link_status.json).
   pages      <loc> count in sitemap.xml.
-The last values and dates are kept in data/sponsor_page_stats.json."""
+The last values and dates are kept in sponsor_page_stats.json."""
 import json, os, re
 from datetime import datetime
 from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
-STATE = "data/sponsor_page_stats.json"
+STATE = "sponsor_page_stats.json"
 PAGE = "sponsor.html"
 FEED = os.environ.get("SPONSOR_VISITS_FEED", "/workspace/data/sponsor-visits.json")
 TRACKERS = ("/workspace/data/30-day-sprint-tracker.json", "data/30-day-sprint-tracker.json")
