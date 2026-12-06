@@ -19,7 +19,6 @@ Exit 1 prints every failure. Exit 0 means the pull request passed.
 
 from __future__ import annotations
 
-import json
 import os
 import re
 import subprocess
@@ -59,43 +58,121 @@ from pages import (
 PT = ZoneInfo("America/Los_Angeles")
 HISTORY_LIMIT = 400
 
-# The three builders behind the paid-placement Featured blocks and the
-# Sponsored tool-page badge. Only these sources can be waived (see below).
-PAID_BUILDERS = ("build_featured.py", "build_extras.py", "build_site.py")
+# Proof-based source_outputs waiver (Dec 6 2026). When builder sources
+# change but no generated files do, run the builders on the PR head and
+# waive a group ONLY if the regenerated output is byte-identical to what is
+# committed (git diff --exit-code after the build). If the build changes
+# anything, or errors, or times out, the failure stands. No builder is
+# waived on trust: a source with no entry here is never waived, and the
+# table names the exact output paths each builder regenerates -- never a
+# full-site rebuild. A full rebuild is not provable: build_site.py takes
+# about 17 minutes against this job's 20-minute timeout, and its "New"
+# badge flips daily as tools are added, so a fresh full build would fail
+# spuriously. The narrow commands below are the only ones proven fast and
+# timestamp-stable. {base} / {head} are filled in from the PR at runtime.
+# Keep this table in sync with what the builders actually generate.
+PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
+    # build_featured.py regenerates the homepage featured block and the
+    # category featured blocks. run() covers the whole file, so no extra
+    # confinement check is needed. It runs through run_builder.py (under
+    # scripts/) so build_extras' atexit search-index hook stays off; the
+    # proof regenerates only this builder's own outputs.
+    "build_featured.py": (
+        ["python3", "scripts/guardrails/run_builder.py", "build_featured"],
+        ["index.html", "categories"],
+    ),
+    # build_site.py / build_extras.py have no narrow entry point (the full
+    # build is out, see above). The badge driver re-applies ONLY the
+    # Sponsored-badge insertion -- the one builder change in PR #308 -- to
+    # every tool page, and refuses (exit 1) unless the PR's diff to both
+    # files is confined to that badge code. Anything else fails closed.
+    "build_site.py": (
+        ["python3", "scripts/guardrails/proof_badges.py", "{base}", "{head}"],
+        ["tools"],
+    ),
+    "build_extras.py": (
+        ["python3", "scripts/guardrails/proof_badges.py", "{base}", "{head}"],
+        ["tools"],
+    ),
+}
+PROOF_TIMEOUT_SECONDS = 300
 
 
-def _active_paid_entries(repo: Path, head: str, today: date) -> list[str] | None:
-    """Slugs with a live paid featured entry in featured.json at head.
+def attempt_proof(
+    repo: Path,
+    grouped: dict[tuple[str, ...], list[str]],
+    base: str,
+    head: str,
+) -> set[tuple[str, ...]]:
+    """Try to waive source_outputs groups by rebuilding and diffing.
 
-    Returns None when featured.json is missing or unreadable, so the caller
-    fails closed. An entry is live when paid is true and its expiry is today
-    or later (America/Los_Angeles); an entry without an expiry is live,
-    mirroring build_featured.load(), which only drops entries whose expires
-    is before today.
+    Returns the set of output-tuples proven byte-identical. Every other
+    group keeps its failure. Prints one line per group tried, so the CI
+    log shows exactly what was waived and why anything else was kept.
     """
-    raw = _blob(repo, head, "featured.json")
-    if raw is None:
-        return None
-    try:
-        entries = json.loads(raw)
-    except Exception:
-        return None
-    if not isinstance(entries, list):
-        return None
-    active: list[str] = []
-    for entry in entries:
-        if not isinstance(entry, dict) or not entry.get("paid"):
+    waived: set[tuple[str, ...]] = set()
+    if not grouped:
+        return waived
+    status = _git(repo, "status", "--porcelain", "--untracked-files=no", check=False)
+    if status.returncode != 0 or (status.stdout or "").strip():
+        print("proof: skipped, working tree has uncommitted changes to tracked files (or git status failed)")
+        return waived
+    for outputs, sources in grouped.items():
+        label = describe_outputs(outputs)
+        missing = [path for path in sources if path not in PROOF_COMMANDS]
+        if missing:
+            print(f"proof: kept {label} - no proof command for {', '.join(missing)}")
             continue
-        expires = entry.get("expires")
-        if expires:
+        commands: list[list[str]] = []
+        diff_paths: list[str] = []
+        for path in sources:
+            argv, paths = PROOF_COMMANDS[path]
+            formatted = [arg.format(base=base, head=head) for arg in argv]
+            if formatted not in commands:
+                commands.append(formatted)
+            for diff_path in paths:
+                if diff_path not in diff_paths:
+                    diff_paths.append(diff_path)
+        failed = False
+        for argv in commands:
+            script = argv[1] if len(argv) >= 2 and argv[0] in ("python3", "python") else ""
+            if script and not (repo / script).is_file():
+                print(f"proof: kept {label} - proof script {script} not present in this checkout")
+                failed = True
+                break
             try:
-                expiry = date.fromisoformat(str(expires))
-            except ValueError:
-                return None
-            if expiry < today:
-                continue
-        active.append(str(entry.get("slug") or ""))
-    return active
+                result = subprocess.run(
+                    argv,
+                    cwd=str(repo),
+                    capture_output=True,
+                    text=True,
+                    timeout=PROOF_TIMEOUT_SECONDS,
+                )
+            except subprocess.TimeoutExpired:
+                print(f"proof: kept {label} - {' '.join(argv)} timed out after {PROOF_TIMEOUT_SECONDS}s")
+                failed = True
+                break
+            except OSError as exc:
+                print(f"proof: kept {label} - could not run {' '.join(argv)}: {exc}")
+                failed = True
+                break
+            if result.returncode != 0:
+                detail = (result.stderr or result.stdout or "").strip().splitlines()
+                tail = detail[-1] if detail else f"exit {result.returncode}"
+                print(f"proof: kept {label} - {' '.join(argv)} failed: {tail}")
+                failed = True
+                break
+        if failed:
+            continue
+        diff = _git(repo, "diff", "--exit-code", "HEAD", "--", *diff_paths, check=False)
+        if diff.returncode == 0:
+            print(f"proof: waived {label} - regenerated output byte-identical to committed")
+            waived.add(outputs)
+            continue
+        changed = _git(repo, "diff", "--name-only", "HEAD", "--", *diff_paths, check=False)
+        names = ", ".join((changed.stdout or "").split()) or "(unknown files)"
+        print(f"proof: kept {label} - rebuild changed {names}")
+    return waived
 
 
 def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -286,23 +363,13 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
         if any(output_satisfies(other, outputs) for other in changed):
             continue
         grouped.setdefault(outputs, []).append(path)
-    # Paid-placement builders only: when no paid featured entries are live,
-    # the builders produce byte-identical output, so there is no generated
-    # page to commit. Waive the source_outputs failures only when every
-    # failing source is one of the three builders and featured.json at HEAD
-    # has no live paid entry. Any other source, or a live paid entry, keeps
-    # the rule exactly as before.
-    if grouped:
-        failing_sources = [path for sources in grouped.values() for path in sources]
-        if all(path in PAID_BUILDERS for path in failing_sources):
-            if _active_paid_entries(repo, head, today) == []:
-                print(
-                    "source_outputs waived: no paid featured entries live "
-                    "(featured.json at HEAD has no paid entry with expiry "
-                    "today or later, America/Los_Angeles)."
-                )
-                grouped = {}
+    # Proof-based waiver: when builder sources change but no generated
+    # files do, attempt_proof rebuilds on the PR head and waives only the
+    # groups proven byte-identical. Every other group keeps its failure.
+    waived = attempt_proof(repo, grouped, base, head)
     for outputs, sources in grouped.items():
+        if outputs in waived:
+            continue
         names = ", ".join(sources)
         noun = "file" if len(sources) == 1 else "those files"
         failures.append(

@@ -553,65 +553,113 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.commit("tooling only", TODAY_STAMP)
         self.assertEqual(self._failures(), [])
 
-    def _seed_featured(self, expires: str) -> None:
+
+FIXTURE_BUILDER_V1 = '''#!/usr/bin/env python3
+"""Fixture builder: regenerates out/fixture.html from data/fixture.json."""
+import json
+from pathlib import Path
+
+data = json.loads(Path("data/fixture.json").read_text(encoding="utf-8"))
+Path("out").mkdir(exist_ok=True)
+Path("out/fixture.html").write_text(
+    "<!doctype html><html><body><p>" + data["text"] + "</p></body></html>\\n",
+    encoding="utf-8",
+)
+'''
+
+# Same output as V1, refactored into a helper: the proof must waive this.
+FIXTURE_BUILDER_V2_SAME = '''#!/usr/bin/env python3
+"""Fixture builder: regenerates out/fixture.html from data/fixture.json."""
+import json
+from pathlib import Path
+
+
+def page(text: str) -> str:
+    return "<!doctype html><html><body><p>" + text + "</p></body></html>\\n"
+
+
+data = json.loads(Path("data/fixture.json").read_text(encoding="utf-8"))
+Path("out").mkdir(exist_ok=True)
+Path("out/fixture.html").write_text(page(data["text"]), encoding="utf-8")
+'''
+
+# Different output from V1: the proof must keep the failure.
+FIXTURE_BUILDER_V2_CHANGED = '''#!/usr/bin/env python3
+"""Fixture builder: regenerates out/fixture.html from data/fixture.json."""
+import json
+from pathlib import Path
+
+data = json.loads(Path("data/fixture.json").read_text(encoding="utf-8"))
+Path("out").mkdir(exist_ok=True)
+Path("out/fixture.html").write_text(
+    "<!doctype html><html><body><p>" + data["text"] + " (v2)</p></body></html>\\n",
+    encoding="utf-8",
+)
+'''
+
+
+class ProofWaiverTest(unittest.TestCase):
+    """Proof-based waiver: a builder change whose rebuild is byte-identical
+    passes, a rebuild that changes output still fails, and a non-builder
+    source is never waived."""
+
+    def setUp(self) -> None:
+        self.repo = Repo()
+
+    def tearDown(self) -> None:
+        self.repo.close()
+
+    def _seed_fixture(self) -> None:
+        self.repo.write("README.md", "seed\n")
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.write("data/fixture.json", '{"text": "Hello"}\n')
+        self.repo.write("build_fixture.py", FIXTURE_BUILDER_V1)
         self.repo.write(
-            "featured.json",
-            f'[{{"slug": "kurodyne", "paid": true, "expires": "{expires}", '
-            '"scope": ["homepage"]}]\n',
+            "out/fixture.html",
+            "<!doctype html><html><body><p>Hello</p></body></html>\n",
         )
-        self.repo.commit("seed featured entry", YESTERDAY_STAMP)
+        self.repo.commit("seed fixture", YESTERDAY_STAMP)
 
-    def _change_paid_builders(self) -> None:
-        for path in ("build_featured.py", "build_extras.py", "build_site.py"):
-            self.repo.write(path, "# paid-placement change\n")
-        self.repo.commit("paid builders only", TODAY_STAMP)
+    def _failures(self, body: str = "", today: date = TODAY) -> list[str]:
+        return pr_check.evaluate(self.repo.path, "main", "HEAD", body, "main", today)
 
-    def test_paid_builders_without_live_paid_entries_waived(self) -> None:
-        # Kurodyne expired 2026-11-17, before TODAY (2026-11-18): zero live
-        # paid entries, so the builders' output is byte-identical and the
-        # source_outputs failures are waived.
-        self._seed_main()
-        self._seed_featured("2026-11-17")
-        self._start_pr()
-        self._change_paid_builders()
+    def _register_fixture_proof(self) -> None:
+        pr_check.PROOF_COMMANDS["build_fixture.py"] = (
+            ["python3", "build_fixture.py"],
+            ["out/fixture.html"],
+        )
+        self.addCleanup(pr_check.PROOF_COMMANDS.pop, "build_fixture.py", None)
+
+    def test_identical_rebuild_passes(self) -> None:
+        self._seed_fixture()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("build_fixture.py", FIXTURE_BUILDER_V2_SAME)
+        self.repo.commit("refactor builder, same output", TODAY_STAMP)
+        self._register_fixture_proof()
         self.assertEqual(self._failures(), [])
 
-    def test_paid_builders_with_live_paid_entry_still_fails(self) -> None:
-        # Kurodyne expires 2026-12-04, after TODAY: a live paid entry means
-        # the builders' output would change, so the rule still fires.
-        self._seed_main()
-        self._seed_featured("2026-12-04")
-        self._start_pr()
-        self._change_paid_builders()
+    def test_changed_rebuild_fails(self) -> None:
+        self._seed_fixture()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("build_fixture.py", FIXTURE_BUILDER_V2_CHANGED)
+        self.repo.commit("builder now writes different output", TODAY_STAMP)
+        self._register_fixture_proof()
         failures = self._failures()
-        self.assertEqual(len(failures), 2, failures)
-        self.assertTrue(any("build_featured.py" in item for item in failures))
-        self.assertTrue(
-            any("build_extras.py" in item and "build_site.py" in item for item in failures)
-        )
+        self.assertEqual(len(failures), 1)
+        self.assertIn("build_fixture.py", failures[0])
+        self.assertIn("does not update the pages", failures[0])
 
-    def test_paid_builders_with_non_builder_source_still_fails(self) -> None:
-        # Zero live paid entries, but the diff also changes data/prompts.json,
-        # which is not a paid builder: the exception does not apply at all.
-        self._seed_main()
-        self._seed_featured("2026-11-17")
-        self._start_pr()
-        self.repo.write("build_featured.py", "# paid-placement change\n")
-        self.repo.write("data/prompts.json", '{"prompts": ["new"]}\n')
-        self.repo.commit("paid builder plus prompts data", TODAY_STAMP)
+    def test_non_builder_source_still_fails(self) -> None:
+        self.repo.write("README.md", "seed\n")
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.commit("seed", YESTERDAY_STAMP)
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("data/mcp-health/summary.json", '{"servers": {}}\n')
+        self.repo.commit("health data only", TODAY_STAMP)
         failures = self._failures()
-        self.assertEqual(len(failures), 2, failures)
-        self.assertTrue(any("data/prompts.json" in item for item in failures), failures)
-        self.assertTrue(any("build_featured.py" in item for item in failures), failures)
-
-    def test_paid_builders_without_featured_json_still_fails(self) -> None:
-        # No featured.json anywhere: the waiver cannot be proven, so it fails
-        # closed and the rule fires.
-        self._seed_main()
-        self._start_pr()
-        self._change_paid_builders()
-        failures = self._failures()
-        self.assertEqual(len(failures), 2, failures)
+        self.assertEqual(len(failures), 1)
+        self.assertIn("data/mcp-health/summary.json", failures[0])
+        self.assertIn("does not update the pages", failures[0])
 
 
 class LiveCheckTest(unittest.TestCase):
