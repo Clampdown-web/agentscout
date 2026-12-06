@@ -79,6 +79,25 @@ def paid_rel_slugs():
         except Exception: pass
         _PAID_REL=out
     return _PAID_REL
+_PAID_FEATURED=None
+def paid_featured_slugs():
+    """Slugs with an active paid featured.json placement (a paid Fast-Track or Category Pin).
+
+    Same source the Featured blocks use: featured.json entries with paid:true that have
+    not expired. The visible Sponsored badge follows this set only, so the badge and the
+    homepage/category card always agree, and the badge drops when the entry expires.
+    Affiliate slugs (data/sponsored_links.json) and tools.json-only paid flags keep
+    their sponsored rel but get no visible badge here."""
+    global _PAID_FEATURED
+    if _PAID_FEATURED is None:
+        out=set()
+        try:
+            today=datetime.datetime.now(__import__("zoneinfo").ZoneInfo("America/Los_Angeles")).date().isoformat()
+            for f in json.load(open("featured.json")):
+                if isinstance(f,dict) and f.get("paid") and f.get("slug") and not (f.get("expires") and f["expires"]<today): out.add(f["slug"])
+        except Exception: pass
+        _PAID_FEATURED=out
+    return _PAID_FEATURED
 def _host_of(u):
     h=re.sub(r"^https?://","",str(u or "")).split("/")[0].split("?")[0].lower()
     return h[4:] if h.startswith("www.") else h
@@ -107,6 +126,10 @@ def visit_rel(slug):
 def sponsored_badge(slug):
     """Visible affiliate label. Same span on best, compare, category, leaderboard, and status rows."""
     return ' <span class="b">Affiliate link</span>' if slug in sponsored_slugs() else ""
+def paid_badge(slug):
+    """Visible Sponsored badge for a tool with an active paid placement. Same label as the
+    homepage/category card; tool-page badge styling (class "b", the existing badge span)."""
+    return '<span class="b">Sponsored</span>' if slug in paid_featured_slugs() else ""
 # The keep list in data/index_keep_alternatives.json no longer decides indexability.
 # Alternatives pages stay in the sitemap (owner, Dec 2 2026, 1:26 PM PT).
 _KEPT_ALTS=None

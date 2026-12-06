@@ -554,6 +554,114 @@ class PullRequestDiffTest(unittest.TestCase):
         self.assertEqual(self._failures(), [])
 
 
+FIXTURE_BUILDER_V1 = '''#!/usr/bin/env python3
+"""Fixture builder: regenerates out/fixture.html from data/fixture.json."""
+import json
+from pathlib import Path
+
+data = json.loads(Path("data/fixture.json").read_text(encoding="utf-8"))
+Path("out").mkdir(exist_ok=True)
+Path("out/fixture.html").write_text(
+    "<!doctype html><html><body><p>" + data["text"] + "</p></body></html>\\n",
+    encoding="utf-8",
+)
+'''
+
+# Same output as V1, refactored into a helper: the proof must waive this.
+FIXTURE_BUILDER_V2_SAME = '''#!/usr/bin/env python3
+"""Fixture builder: regenerates out/fixture.html from data/fixture.json."""
+import json
+from pathlib import Path
+
+
+def page(text: str) -> str:
+    return "<!doctype html><html><body><p>" + text + "</p></body></html>\\n"
+
+
+data = json.loads(Path("data/fixture.json").read_text(encoding="utf-8"))
+Path("out").mkdir(exist_ok=True)
+Path("out/fixture.html").write_text(page(data["text"]), encoding="utf-8")
+'''
+
+# Different output from V1: the proof must keep the failure.
+FIXTURE_BUILDER_V2_CHANGED = '''#!/usr/bin/env python3
+"""Fixture builder: regenerates out/fixture.html from data/fixture.json."""
+import json
+from pathlib import Path
+
+data = json.loads(Path("data/fixture.json").read_text(encoding="utf-8"))
+Path("out").mkdir(exist_ok=True)
+Path("out/fixture.html").write_text(
+    "<!doctype html><html><body><p>" + data["text"] + " (v2)</p></body></html>\\n",
+    encoding="utf-8",
+)
+'''
+
+
+class ProofWaiverTest(unittest.TestCase):
+    """Proof-based waiver: a builder change whose rebuild is byte-identical
+    passes, a rebuild that changes output still fails, and a non-builder
+    source is never waived."""
+
+    def setUp(self) -> None:
+        self.repo = Repo()
+
+    def tearDown(self) -> None:
+        self.repo.close()
+
+    def _seed_fixture(self) -> None:
+        self.repo.write("README.md", "seed\n")
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.write("data/fixture.json", '{"text": "Hello"}\n')
+        self.repo.write("build_fixture.py", FIXTURE_BUILDER_V1)
+        self.repo.write(
+            "out/fixture.html",
+            "<!doctype html><html><body><p>Hello</p></body></html>\n",
+        )
+        self.repo.commit("seed fixture", YESTERDAY_STAMP)
+
+    def _failures(self, body: str = "", today: date = TODAY) -> list[str]:
+        return pr_check.evaluate(self.repo.path, "main", "HEAD", body, "main", today)
+
+    def _register_fixture_proof(self) -> None:
+        pr_check.PROOF_COMMANDS["build_fixture.py"] = (
+            ["python3", "build_fixture.py"],
+            ["out/fixture.html"],
+        )
+        self.addCleanup(pr_check.PROOF_COMMANDS.pop, "build_fixture.py", None)
+
+    def test_identical_rebuild_passes(self) -> None:
+        self._seed_fixture()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("build_fixture.py", FIXTURE_BUILDER_V2_SAME)
+        self.repo.commit("refactor builder, same output", TODAY_STAMP)
+        self._register_fixture_proof()
+        self.assertEqual(self._failures(), [])
+
+    def test_changed_rebuild_fails(self) -> None:
+        self._seed_fixture()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("build_fixture.py", FIXTURE_BUILDER_V2_CHANGED)
+        self.repo.commit("builder now writes different output", TODAY_STAMP)
+        self._register_fixture_proof()
+        failures = self._failures()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("build_fixture.py", failures[0])
+        self.assertIn("does not update the pages", failures[0])
+
+    def test_non_builder_source_still_fails(self) -> None:
+        self.repo.write("README.md", "seed\n")
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.commit("seed", YESTERDAY_STAMP)
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("data/mcp-health/summary.json", '{"servers": {}}\n')
+        self.repo.commit("health data only", TODAY_STAMP)
+        failures = self._failures()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("data/mcp-health/summary.json", failures[0])
+        self.assertIn("does not update the pages", failures[0])
+
+
 class LiveCheckTest(unittest.TestCase):
     def setUp(self) -> None:
         self.repo = Repo()
