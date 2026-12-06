@@ -19,6 +19,7 @@ Exit 1 prints every failure. Exit 0 means the pull request passed.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -57,6 +58,44 @@ from pages import (
 
 PT = ZoneInfo("America/Los_Angeles")
 HISTORY_LIMIT = 400
+
+# The three builders behind the paid-placement Featured blocks and the
+# Sponsored tool-page badge. Only these sources can be waived (see below).
+PAID_BUILDERS = ("build_featured.py", "build_extras.py", "build_site.py")
+
+
+def _active_paid_entries(repo: Path, head: str, today: date) -> list[str] | None:
+    """Slugs with a live paid featured entry in featured.json at head.
+
+    Returns None when featured.json is missing or unreadable, so the caller
+    fails closed. An entry is live when paid is true and its expiry is today
+    or later (America/Los_Angeles); an entry without an expiry is live,
+    mirroring build_featured.load(), which only drops entries whose expires
+    is before today.
+    """
+    raw = _blob(repo, head, "featured.json")
+    if raw is None:
+        return None
+    try:
+        entries = json.loads(raw)
+    except Exception:
+        return None
+    if not isinstance(entries, list):
+        return None
+    active: list[str] = []
+    for entry in entries:
+        if not isinstance(entry, dict) or not entry.get("paid"):
+            continue
+        expires = entry.get("expires")
+        if expires:
+            try:
+                expiry = date.fromisoformat(str(expires))
+            except ValueError:
+                return None
+            if expiry < today:
+                continue
+        active.append(str(entry.get("slug") or ""))
+    return active
 
 
 def _git(repo: Path, *args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
@@ -247,6 +286,22 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
         if any(output_satisfies(other, outputs) for other in changed):
             continue
         grouped.setdefault(outputs, []).append(path)
+    # Paid-placement builders only: when no paid featured entries are live,
+    # the builders produce byte-identical output, so there is no generated
+    # page to commit. Waive the source_outputs failures only when every
+    # failing source is one of the three builders and featured.json at HEAD
+    # has no live paid entry. Any other source, or a live paid entry, keeps
+    # the rule exactly as before.
+    if grouped:
+        failing_sources = [path for sources in grouped.values() for path in sources]
+        if all(path in PAID_BUILDERS for path in failing_sources):
+            if _active_paid_entries(repo, head, today) == []:
+                print(
+                    "source_outputs waived: no paid featured entries live "
+                    "(featured.json at HEAD has no paid entry with expiry "
+                    "today or later, America/Los_Angeles)."
+                )
+                grouped = {}
     for outputs, sources in grouped.items():
         names = ", ".join(sources)
         noun = "file" if len(sources) == 1 else "those files"

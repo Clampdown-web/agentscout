@@ -553,6 +553,66 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.commit("tooling only", TODAY_STAMP)
         self.assertEqual(self._failures(), [])
 
+    def _seed_featured(self, expires: str) -> None:
+        self.repo.write(
+            "featured.json",
+            f'[{{"slug": "kurodyne", "paid": true, "expires": "{expires}", '
+            '"scope": ["homepage"]}]\n',
+        )
+        self.repo.commit("seed featured entry", YESTERDAY_STAMP)
+
+    def _change_paid_builders(self) -> None:
+        for path in ("build_featured.py", "build_extras.py", "build_site.py"):
+            self.repo.write(path, "# paid-placement change\n")
+        self.repo.commit("paid builders only", TODAY_STAMP)
+
+    def test_paid_builders_without_live_paid_entries_waived(self) -> None:
+        # Kurodyne expired 2026-11-17, before TODAY (2026-11-18): zero live
+        # paid entries, so the builders' output is byte-identical and the
+        # source_outputs failures are waived.
+        self._seed_main()
+        self._seed_featured("2026-11-17")
+        self._start_pr()
+        self._change_paid_builders()
+        self.assertEqual(self._failures(), [])
+
+    def test_paid_builders_with_live_paid_entry_still_fails(self) -> None:
+        # Kurodyne expires 2026-12-04, after TODAY: a live paid entry means
+        # the builders' output would change, so the rule still fires.
+        self._seed_main()
+        self._seed_featured("2026-12-04")
+        self._start_pr()
+        self._change_paid_builders()
+        failures = self._failures()
+        self.assertEqual(len(failures), 2, failures)
+        self.assertTrue(any("build_featured.py" in item for item in failures))
+        self.assertTrue(
+            any("build_extras.py" in item and "build_site.py" in item for item in failures)
+        )
+
+    def test_paid_builders_with_non_builder_source_still_fails(self) -> None:
+        # Zero live paid entries, but the diff also changes data/prompts.json,
+        # which is not a paid builder: the exception does not apply at all.
+        self._seed_main()
+        self._seed_featured("2026-11-17")
+        self._start_pr()
+        self.repo.write("build_featured.py", "# paid-placement change\n")
+        self.repo.write("data/prompts.json", '{"prompts": ["new"]}\n')
+        self.repo.commit("paid builder plus prompts data", TODAY_STAMP)
+        failures = self._failures()
+        self.assertEqual(len(failures), 2, failures)
+        self.assertTrue(any("data/prompts.json" in item for item in failures), failures)
+        self.assertTrue(any("build_featured.py" in item for item in failures), failures)
+
+    def test_paid_builders_without_featured_json_still_fails(self) -> None:
+        # No featured.json anywhere: the waiver cannot be proven, so it fails
+        # closed and the rule fires.
+        self._seed_main()
+        self._start_pr()
+        self._change_paid_builders()
+        failures = self._failures()
+        self.assertEqual(len(failures), 2, failures)
+
 
 class LiveCheckTest(unittest.TestCase):
     def setUp(self) -> None:
