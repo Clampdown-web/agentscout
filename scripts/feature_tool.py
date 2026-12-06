@@ -1,8 +1,10 @@
 """Mark or unmark a tool as featured (featured.json), then re-apply the Featured blocks.
-  python3 scripts/feature_tool.py add <slug> --reason=badge_backlink [--expires=YYYY-MM-DD] [--scope=homepage,coding] [--note=...]
+  python3 scripts/feature_tool.py add <slug> --reason=badge_backlink [--expires=YYYY-MM-DD] [--scope=homepage,coding] [--note=...] [--amount=15]
   python3 scripts/feature_tool.py remove <slug>
   python3 scripts/feature_tool.py list
 Reasons: badge_backlink (maker shows our badge/link; verify with scripts/check_badge.py first), editorial, paid (sets "paid": true -> "Sponsored").
+--amount is the dollars paid for the placement; the homepage block orders paid placements by amount,
+highest first, and sizes the card by it. Omit it and the builder counts a paid entry as $15 (Fast-Track).
 Nothing shows publicly until featured.json has an active entry."""
 import json,sys,os,subprocess,datetime
 from zoneinfo import ZoneInfo
@@ -21,6 +23,7 @@ def main(a):
         if kw.get("expires"): e["expires"]=kw["expires"]
         if kw.get("scope"): e["scope"]=kw["scope"].split(",")
         if kw.get("note"): e["note"]=kw["note"]
+        if kw.get("amount"): e["amount"]=int(kw["amount"])
         F.append(e)
     json.dump(F,open("featured.json","w"),indent=1,ensure_ascii=False)
     subprocess.run([sys.executable,"build_featured.py"],check=False)

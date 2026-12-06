@@ -1,25 +1,34 @@
-"""Featured listings -> pinned 'Featured' block on the homepage and category pages.
+"""Featured listings -> pinned paid-placement block on the homepage and category pages.
 Data: featured.json (list). Each entry:
-  {"slug":"tool-slug", "scope":["homepage","crypto"], "expires":"2026-12-31", "paid":false, "note":"optional"}
+  {"slug":"tool-slug", "scope":["homepage","crypto"], "expires":"2026-12-31", "paid":false, "note":"optional",
+   "amount":15}
 scope: "homepage" and/or category slugs (as in categories/<slug>.html). Omit scope = homepage + the tool's own category.
 expires: optional ISO date (Pacific); the entry stops showing after that day. A paid Fast-Track keeps that full window.
 paid: true makes outbound links rel="sponsored nofollow noopener noreferrer" and the label reads "Sponsored".
+amount: dollars paid for the placement. Generic, no hard-coded tier list: the homepage block sorts
+  whatever paid placements exist by amount, highest first. A paid entry without an amount counts as $15
+  (the Fast-Track default); an unpaid entry counts as $0. Set it with scripts/feature_tool.py add --amount=N.
 label: false hides that card's badge (no "Sponsored" and no "Featured"). Omit label and the badge stays.
 If every entry shown on the page has label false, the "placements are labeled" note is left off.
 reason: why it's featured: "badge_backlink" (maker shows our AgentScout badge or a link; check with scripts/check_badge.py),
 "editorial" or "paid". Add/remove entries with scripts/feature_tool.py. Not shown on the page; kept for our records.
-Homepage: one bold card (latest "since"), then a compact row of up to 4 more. Anything past that
-is listed under "See all Fast-Tracks" (#fast-tracks) in the same block. The block stays at the top of the
-tool list, under the hero and the sitewide sponsor banner. It does not move or resize that banner or the stats bar.
-With no active entries for a page, the block (and its markers) is removed entirely: no empty box.
-One active homepage entry renders only the bold card.
+Homepage: ONE block, paid placements only, highest price first. The sitewide sponsor
+  (data/sponsor_bar.json, when SPONSOR_ENABLED is True in build_site.py and the record has
+  name + pitch + url) renders as a full-width sponsor card in
+  its price spot in the block (above the featured row when it paid at least as much as the top
+  featured entry, below it when it paid less); the floating sponsor pill is removed from the
+  homepage when that card renders (other pages keep the pill). Paid featured entries render as compact cards in one row (up to ROW),
+  ordered by amount, then by latest "since". Anything past that is listed under "See all Fast-Tracks"
+  (#fast-tracks) in the same block. With no paid placement and no sponsor, the block renders nothing.
+  There is no bold lead card on the homepage any more: a single Fast-Track is one compact card, smaller
+  than the sponsor card. Category pages keep one equal grid of the existing bold cards.
 Run after the other generators (idempotent). FEATURED_JSON overrides the data path for a local fixture.
 """
 import json,os,re,glob,html,datetime
 from zoneinfo import ZoneInfo
 import build_extras
 e=html.escape; S,E="<!--FEAT-START-->","<!--FEAT-END-->"
-ROW=4  # compact cards in the row under the bold card; the rest go to See all Fast-Tracks
+ROW=4  # compact cards in the row under the sponsor card; the rest go to See all Fast-Tracks
 def today(): return datetime.datetime.now(ZoneInfo("America/Los_Angeles")).date().isoformat()
 def load():
     path=os.environ.get("FEATURED_JSON") or "featured.json"
@@ -32,9 +41,41 @@ def load():
         sc=f_.get("scope") or ["homepage",build_extras.catslug(x["category"])]
         out.append((x,f_,set(sc)))
     return out
+def _amount(f):
+    """Dollars paid for a featured entry. Generic: read from the entry, no hard-coded tier list.
+    A paid entry without an amount is the $15 Fast-Track; an unpaid entry is $0."""
+    try: a=int(f.get("amount") or 0)
+    except (TypeError, ValueError): a=0
+    if a: return a
+    return 15 if f.get("paid") else 0
 def _ord(items):
-    # Latest since first. A missing since sorts last. Slug breaks a same-day tie.
-    return sorted(items, key=lambda a: ((a[1].get("since") or ""), a[0].get("slug") or ""), reverse=True)
+    # Highest amount first, then latest since. A missing since sorts last. Slug breaks a same-day tie.
+    return sorted(items, key=lambda a: (_amount(a[1]), (a[1].get("since") or ""), (a[0].get("slug") or "")), reverse=True)
+def _sponsor_enabled():
+    """Mirror of build_site.SPONSOR_ENABLED, read from source (no import: build_site.py runs
+    the whole build at import time). Same pattern as build_prompts._asset_v(). Unreadable or
+    unset means off, so the card stays hidden."""
+    try:
+        m=re.search(r'SPONSOR_ENABLED\s*=\s*(True|False)',open("build_site.py",encoding="utf-8").read())
+    except Exception:
+        return False
+    return bool(m) and m.group(1)=="True"
+def load_sponsor():
+    """The active sitewide sponsor (data/sponsor_bar.json), or None when nothing is booked.
+    Same readiness rule as build_sponsor.apply_bar: enabled AND name + pitch + url present.
+    When SPONSOR_ENABLED is False in build_site.py the card stays hidden even if the record
+    is complete."""
+    if not _sponsor_enabled(): return None
+    try: sp=json.load(open("data/sponsor_bar.json"))
+    except Exception: return None
+    if not isinstance(sp,dict) or not all(sp.get(k) for k in ("name","pitch","url")): return None
+    return sp
+def _spon_amount(sp):
+    """Dollars paid for the sitewide sponsor. Generic: read from the record, no hard-coded tier list.
+    A record without an amount is the $99 weekly rate."""
+    try: a=int(sp.get("amount") or 0)
+    except (TypeError, ValueError): a=0
+    return a or 99
 def _lab(f):
     # label:false is an opt-out for a sample card. A missing label keeps Sponsored or Featured.
     if f.get("label") is False: return ""
@@ -60,30 +101,63 @@ def card(x,f,d):
 STYLE=('''<style>
 #featlist{max-width:100%;min-width:0;overflow-x:clip}
 .frow{list-style:none;margin:12px 0 0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;width:100%;max-width:100%;min-width:0}
+.frow-1,.frow-2,.frow-3{justify-content:center}
+.frow-1{grid-template-columns:minmax(0,280px)}
+.frow-2{grid-template-columns:repeat(2,minmax(0,280px))}
+.frow-3{grid-template-columns:repeat(3,minmax(0,280px))}
 .fmini{min-width:0;border:1px solid var(--line);border-radius:14px;background:var(--card);overflow:hidden}
-.fmini-a{display:flex;align-items:flex-start;gap:10px;min-width:0;max-width:100%;padding:10px 12px;color:inherit;text-decoration:none}
+.fmini-a{display:flex;align-items:flex-start;gap:10px;min-width:0;max-width:100%;min-height:44px;padding:10px 12px;color:inherit;text-decoration:none}
 .fmini-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
 .fmini-top{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
-.fmini-name,.fall-name{font-weight:700;font-size:14px;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmini-name,.fall-name{font-weight:700;font-size:14px;line-height:1.25;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
 .fbadge{flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;padding:2px 6px;border-radius:999px;background:#5B5BF7;color:#fff}
 .fmini-blurb{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .fmore{margin:12px 0 0;font-size:14px}.fmore a{font-weight:700}
 .fall{margin-top:14px;min-width:0;max-width:100%;scroll-margin-top:84px}
 .fall-h{margin:0 0 8px;font-size:15px;font-weight:700}
 .fall-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px;min-width:0;max-width:100%}
-.fall-list a{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%;box-sizing:border-box;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}
+.fall-list a{display:flex;flex-wrap:wrap;align-items:center;gap:8px;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border-radius:12px;border:1px solid var(--line);background:var(--card);color:inherit;text-decoration:none}
 .fall-list .fmini-blurb{flex:1 1 140px}
+.spon{display:flex;align-items:center;gap:12px;min-width:0;max-width:100%;box-sizing:border-box;min-height:44px;padding:16px 18px;border:1px solid var(--line);border-radius:14px;background:var(--card);color:inherit;text-decoration:none}
+.spon img{flex:none;width:48px;height:48px;border-radius:10px;object-fit:cover}
+.spon-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
+.spon-top{display:flex;align-items:center;gap:8px;min-width:0;max-width:100%}
+.spon-name{font-weight:700;font-size:16px;line-height:1.3;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.spon-pitch{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:13px;line-height:1.4;color:var(--muted)}
 @media(max-width:900px){.frow{grid-template-columns:repeat(2,minmax(0,1fr))}}
-@media(max-width:520px){.frow{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:520px){.frow{grid-template-columns:minmax(0,1fr)}.spon{padding:12px 14px}.spon img{width:40px;height:40px}.spon-name{font-size:14px}}
+/* Size scales with price. Variants sit after the media queries so the ladder holds on mobile too. */
+.fmini-lg .fmini-a{padding:12px 14px;min-height:48px}.fmini-lg .fmini-name{font-size:15px}
+.spon-lg{padding:18px 20px}.spon-lg img{width:56px;height:56px}.spon-lg .spon-name{font-size:17px}
+.spon-xl{padding:20px 22px}.spon-xl img{width:64px;height:64px}.spon-xl .spon-name{font-size:18px}
 html[data-theme=dark] body.home #featlist.hsec{background:#0d1222;border-color:rgba(147,147,255,.5)}
-html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a{background:#070a14;border-color:rgba(56,189,248,.4)}
+html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:#070a14;border-color:rgba(56,189,248,.4)}
 </style>''')
 def mini(x,f,d):
+    # Size scales with price: a $49 pin is a slightly larger compact card than a $15 Fast-Track
+    # (bigger icon, roomier padding). Same card design, same row.
+    big=_amount(f)>=49
+    cls="fmini fmini-lg" if big else "fmini"
+    ico=build_extras.ico(x,d,"lg") if big else build_extras.ico(x,d)
     href=f'{d}tools/{x["slug"]}.html'
-    return (f'<li class="fmini"><a class="fmini-a" href="{href}">'
-            f'{build_extras.ico(x,d)}<span class="fmini-body"><span class="fmini-top">'
+    return (f'<li class="{cls}"><a class="fmini-a" href="{href}">'
+            f'{ico}<span class="fmini-body"><span class="fmini-top">'
             f'<span class="fmini-name">{e(x["name"])}</span>{_badge(f,"fbadge")}</span>'
             f'<span class="fmini-blurb">{e(x["description"])}</span></span></a></li>')
+def spon_card(sp,d=""):
+    """The sitewide sponsor as a static card in the block: the pill's content (logo, name, pitch, link)
+    in the same card language as the compact row, not fixed to the bottom of the screen. No close
+    button: a placement is page content, not a dismissible overlay (and the pill's 24px button is
+    below the 44px tap minimum). The whole card is the link, so the tap target is the full card.
+    Size scales with price: the biggest card for the biggest payment, down to the base card."""
+    amt=_spon_amount(sp)
+    sz=" spon-xl" if amt>=499 else (" spon-lg" if amt>=349 else "")
+    logo=f'<img src="{e(sp["logo"])}" alt="" width="48" height="48">' if sp.get("logo") else ""
+    return (f'<a class="spon{sz}" href="{e(sp["url"])}" target="_blank" rel="sponsored nofollow noopener noreferrer" '
+            f'aria-label="{e(sp["name"])} (sponsored, opens in new tab)">{logo}'
+            f'<span class="spon-body"><span class="spon-top"><span class="spon-name">{e(sp["name"])}</span>'
+            f'<span class="fbadge">Sponsored</span></span>'
+            f'<span class="spon-pitch">{e(sp["pitch"])}</span></span></a>')
 def all_list(items,d):
     lis="".join(
         f'<li><a href="{d}tools/{x["slug"]}.html">{build_extras.ico(x,d,"sm")}'
@@ -97,19 +171,48 @@ def block(items,d):
     inner=(f'<h2 id="feat-h" class="feat-h">Featured</h2>'
            f'<ul class="fgrid">{"".join(card(x,f,d) for x,f,_ in items)}</ul>{_note(items)}')
     return f'{S}<section id="featlist" aria-labelledby="feat-h"><div class="wrap">{inner}</div></section>{E}'
-def home_stack(home,d=""):
-    """One bold card (latest since), then up to ROW compact cards. Past that, a See all anchor."""
-    ordered=_ord(home)
-    if not ordered: return ""
-    lead,rest=ordered[0],ordered[1:1+ROW]
-    row=f'<ul class="frow">{"".join(mini(x,f,d) for x,f,_ in rest)}</ul>' if rest else ""
+def home_stack(home,d="",sp=None):
+    """Homepage block: paid placements only, highest amount first, card size scaling with price.
+    The sitewide sponsor (when booked) is placed by its own amount against the featured entries:
+    above the row when it paid at least as much as the top featured entry (the real case — the
+    bar's weekly/monthly/bundle rates sit above the $49 pin, the most a featured entry can cost),
+    below the row when it paid less. Featured entries among themselves are sorted by their own
+    amount, highest first, and the $49 pin renders a slightly larger compact card than the $15.
+    A single paid entry is one compact card, smaller than the sponsor card. Nothing renders
+    when there is no paid placement and no sponsor."""
+    ordered=_ord([a for a in home if a[1].get("paid")])
+    if not ordered and not sp: return ""
+    row_items=ordered[:ROW]
+    n=len(row_items)
+    rcls="frow" if n>=4 or n==0 else f"frow frow-{n}"
+    row=f'<ul class="{rcls}">{"".join(mini(x,f,d) for x,f,_ in row_items)}</ul>' if row_items else ""
     more=""
-    if len(ordered)>1+ROW:
+    if len(ordered)>ROW:
         more=f'<p class="fmore"><a href="#fast-tracks">See all Fast-Tracks</a></p>{all_list(ordered,d)}'
-    x,f,_=lead
+    spon=spon_card(sp,d) if sp else ""
+    # Price order across both kinds: the banner goes above the row when the sponsor paid at least
+    # as much as the top featured entry, below it when it paid less.
+    spon_first=not sp or not ordered or _spon_amount(sp)>=_amount(ordered[0][1])
+    top=(spon+row) if spon_first else (row+spon)
+    if ordered and all(f.get("label") is False for _,f,_ in ordered) and not sp: note=""
+    elif ordered or sp: note='<p class="fnote">Sponsored and featured placements are labeled. They don\'t affect our listings or ratings.</p>'
+    else: note=""
     inner=(f'{STYLE}<h2 id="feat-h" class="feat-h">Featured</h2>'
-           f'<ul class="fgrid flead">{card(x,f,d)}</ul>{row}{more}{_note(ordered)}')
+           f'{top}{more}{note}')
     return f'{S}<section id="featlist" class="hsec" aria-labelledby="feat-h">{inner}</section>{E}'
+BAR_RX=re.compile(re.escape("<!--SPONSORBAR-START-->")+".*?"+re.escape("<!--SPONSORBAR-END-->"),re.S)
+STALE_COMMENT="<!-- featured Fast-Track cards render here, at the top of the tool list, when featured.json has an active homepage entry -->"
+def _drop_stale_comment(path):
+    """The old marker comment before #mcp-home now points at the wrong place (the block moved
+    above Services), so drop it. The FEAT-START/END markers identify the block."""
+    s=open(path).read()
+    if STALE_COMMENT in s: open(path,"w").write(s.replace(STALE_COMMENT,"",1))
+def strip_bar(path):
+    """Remove the floating sponsor pill from the homepage. It only runs when the sponsor card
+    renders in the block, so the sponsor shows once, in the block, in price order. Other pages
+    keep the pill (build_sponsor.apply_bar still injects it there). Same markers as apply_bar."""
+    s=open(path).read(); s2=BAR_RX.sub("",s)
+    if s2!=s: open(path,"w").write(s2)
 def put(path,html_,anchor,before=True):
     s=open(path).read(); s0=s
     s=re.sub(re.escape(S)+".*?"+re.escape(E),"",s,flags=re.S)
@@ -122,13 +225,18 @@ def put(path,html_,anchor,before=True):
 def run():
     A=load()
     home=[a for a in A if "homepage" in a[2]]
-    # Same anchor as before: top of the tool list, below the hero and the sitewide sponsor banner.
-    put("index.html",home_stack(home,"") if home else "",'<section id="mcp-home"',before=True)
+    sp=load_sponsor()
+    paid_home=[a for a in home if a[1].get("paid")]
+    # Directly under the hero, above Services: a buyer sees their paid placement within a
+    # second or two of scrolling, never buried under Services or the tool list.
+    put("index.html",home_stack(home,"",sp) if (paid_home or sp) else "",'<section id="services"',before=True)
+    _drop_stale_comment("index.html")
+    if sp: strip_bar("index.html")
     for p in glob.glob("categories/*.html"):
         slug=os.path.basename(p)[:-5]
         if slug=="index": continue
         it=[a for a in A if slug in a[2]]
         # above the main category list (#cgrid), not a later related-tools grid
         put(p,block(it,"../").replace('<div class="wrap">','<div>',1) if it else "",'<div class="grid" id="cgrid')
-    print("featured active:",len(A))
+    print("featured active:",len(A),"paid homepage:",len(paid_home),"sponsor:",bool(sp))
 if __name__=="__main__": run()
