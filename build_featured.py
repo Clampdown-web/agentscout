@@ -13,7 +13,8 @@ If every entry shown on the page has label false, the "placements are labeled" n
 reason: why it's featured: "badge_backlink" (maker shows our AgentScout badge or a link; check with scripts/check_badge.py),
 "editorial" or "paid". Add/remove entries with scripts/feature_tool.py. Not shown on the page; kept for our records.
 Homepage: ONE block, paid placements only, highest price first. The sitewide sponsor
-  (data/sponsor_bar.json, when it has name + pitch + url) renders as a full-width sponsor card in
+  (data/sponsor_bar.json, when SPONSOR_ENABLED is True in build_site.py and the record has
+  name + pitch + url) renders as a full-width sponsor card in
   its price spot in the block (above the featured row when it paid at least as much as the top
   featured entry, below it when it paid less); the floating sponsor pill is removed from the
   homepage when that card renders (other pages keep the pill). Paid featured entries render as compact cards in one row (up to ROW),
@@ -50,9 +51,21 @@ def _amount(f):
 def _ord(items):
     # Highest amount first, then latest since. A missing since sorts last. Slug breaks a same-day tie.
     return sorted(items, key=lambda a: (_amount(a[1]), (a[1].get("since") or ""), (a[0].get("slug") or "")), reverse=True)
+def _sponsor_enabled():
+    """Mirror of build_site.SPONSOR_ENABLED, read from source (no import: build_site.py runs
+    the whole build at import time). Same pattern as build_prompts._asset_v(). Unreadable or
+    unset means off, so the card stays hidden."""
+    try:
+        m=re.search(r'SPONSOR_ENABLED\s*=\s*(True|False)',open("build_site.py",encoding="utf-8").read())
+    except Exception:
+        return False
+    return bool(m) and m.group(1)=="True"
 def load_sponsor():
     """The active sitewide sponsor (data/sponsor_bar.json), or None when nothing is booked.
-    Same readiness rule as build_sponsor.apply_bar: name + pitch + url must all be present."""
+    Same readiness rule as build_sponsor.apply_bar: enabled AND name + pitch + url present.
+    When SPONSOR_ENABLED is False in build_site.py the card stays hidden even if the record
+    is complete."""
+    if not _sponsor_enabled(): return None
     try: sp=json.load(open("data/sponsor_bar.json"))
     except Exception: return None
     if not isinstance(sp,dict) or not all(sp.get(k) for k in ("name","pitch","url")): return None
@@ -96,7 +109,7 @@ STYLE=('''<style>
 .fmini-a{display:flex;align-items:flex-start;gap:10px;min-width:0;max-width:100%;min-height:44px;padding:10px 12px;color:inherit;text-decoration:none}
 .fmini-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
 .fmini-top{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
-.fmini-name,.fall-name{font-weight:700;font-size:14px;line-height:1.25;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.fmini-name,.fall-name{font-weight:700;font-size:14px;line-height:1.25;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
 .fbadge{flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;padding:2px 6px;border-radius:999px;background:#5B5BF7;color:#fff}
 .fmini-blurb{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .fmore{margin:12px 0 0;font-size:14px}.fmore a{font-weight:700}
