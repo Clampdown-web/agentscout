@@ -36424,7 +36424,7 @@
       "docs": "https://vertov.app/docs/mcp"
     }
   },
-"next-js-devtools-mcp": {
+  "next-js-devtools-mcp": {
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
@@ -39647,7 +39647,7 @@
       "checked": "2026-12-04"
     }
   },
-"toon": {
+  "toon": {
     "kind": "lite",
     "src_kind": "README",
     "cite": true,
@@ -40228,5 +40228,244 @@
     "features": [
       "The README says checks that do not help are removed."
     ]
+  },
+  "extension-downloader-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-06",
+    "sources": [
+      "https://extensiondownloader.com/mcp",
+      "https://extensiondownloader.com/pricing"
+    ],
+    "long": [
+      "Extension Downloader MCP is a remote MCP server that gives an AI coding agent live Chrome Web Store data. Ask for the extensions with the most users, the fastest growth over 30 days, or recurring complaints in the reviews, and the answer comes from collected store records.",
+      "The server is read-only and exposes 16 tools. Basic extension details and the two top-10 lists work without a key, at 10 requests a minute and 100 a day per source. A signed-in Pro key raises that to 5,000 requests a day and 60 a minute, shared across REST and MCP."
+    ],
+    "who": "Developers and extension researchers who work in Claude Code, Codex, or Cursor and want store data without opening the Web Store.",
+    "features": [
+      "16 read-only MCP tools for extension search, comparison, trends, and reviews",
+      "Key-free preview of extension details and two top-10 lists",
+      "Permission analysis and security signals on extension pages",
+      "Optional Skill with research workflows for comparisons and reviews"
+    ],
+    "faq": [
+      [
+        "Do I need an API key?",
+        "No for the basic preview: extension details and the two top-10 lists work without one. All other tools need a key, which comes with the Pro plan."
+      ],
+      [
+        "Which clients does it work with?",
+        "Any client that supports a remote Streamable HTTP server, including Claude Code, Codex, Cursor, ChatGPT, Claude, Gemini CLI, and GitHub Copilot."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-06"
+    }
+  },
+  "winly": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-06",
+    "sources": [
+      "https://getwinly.ai/mcp/",
+      "https://getwinly.ai/pricing"
+    ],
+    "long": [
+      "Winly is an MCP server for Instagram and Facebook messaging. It connects a professional Instagram account or a Facebook Page through Meta's official API, then lets Claude, ChatGPT, or Cursor read the inbox, draft replies, and move leads through a pipeline.",
+      "The AI lists who went quiet with their last message and stage, writes replies for approval, and can send them when asked. It also pulls reports on reply rates and drop-off, reads comments, and switches comment-to-DM workflows on or off. Sends stay inside Meta's messaging window."
+    ],
+    "who": "Sellers and sales teams who run their pipeline in Instagram and Facebook DMs.",
+    "features": [
+      "MCP access on every plan, Free included",
+      "Lists quiet leads with last message and stage",
+      "Drafts replies in your voice for approval",
+      "Pipeline tags, stages, owners, and notes updated by chat",
+      "Sales reports on reply rates and drop-off"
+    ],
+    "faq": [
+      [
+        "Does Winly work with my AI app?",
+        "Yes, if it supports a remote MCP server. The site lists Claude, ChatGPT, Cursor, Grok, VS Code, and more, with setup guides for each."
+      ],
+      [
+        "How do credits work?",
+        "Getting a message is free. Sending one in the app costs 1 credit, and sending through your AI costs 2. The Free plan includes 300 one-time credits."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-06"
+    }
+  },
+  "videobyprompt": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-06",
+    "sources": [
+      "https://videobyprompt.com/"
+    ],
+    "long": [
+      "VideoByPrompt turns a prompt or a photo into a short AI video clip, up to 30 seconds at 1080p, in vertical, landscape, or square. The site's own advice is to generate several short takes, keep the best, and cut them together in an editor.",
+      "Studios on the site cover video creation, still images, photo swaps, explainers, edits, and captions burned in with an SRT file. One clip usually takes about a minute to generate, and there is no account to create."
+    ],
+    "who": "Creators, small businesses, and teachers making short-form video from a prompt or a photo.",
+    "features": [
+      "Free video generation with no sign-up and 1 free video a day",
+      "Clips from 4 to 30 seconds at up to 1080p",
+      "Studios for video, images, swaps, explainers, edits, and captions",
+      "No watermark added by the site"
+    ],
+    "faq": [
+      [
+        "How long does a finished video take?",
+        "One clip usually takes about a minute. The site's worked example makes four shots, so a 20-second video means roughly a dozen generations plus editing time."
+      ],
+      [
+        "Can I use the clips commercially?",
+        "The site says to check its Terms first and to use only photos, videos, and other inputs you have the rights to."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-06"
+    }
+  },
+  "detect-ai-video": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-06",
+    "sources": [
+      "https://detectaivideo.app/"
+    ],
+    "long": [
+      "Detect AI Video scores a video frame by frame for signs of AI generation. The browser samples one frame every 2 seconds from a video up to 60 seconds long, and the detection provider, Sightengine, scores each one. The page shows the average, the highest frame, and a timeline.",
+      "Scores of 70 percent or more read as likely AI-generated, 30 percent or less as likely not, and anything between as unsure. The provider lists Sora, Veo, Kling, Seedance, Runway, and Pika among the generators it covers. The site states plainly that compression and editing can mislead any detector."
+    ],
+    "who": "People who need a quick, stated-limits check on whether a video was AI-generated.",
+    "features": [
+      "Frame-by-frame scores with a timeline, not just one number",
+      "Covers Sora, Veo, Kling, Seedance, Runway, Pika, and more",
+      "Video stays on your device; only sampled frames are sent",
+      "One-time credit packs from 99 cents, no subscription",
+      "Failed checks refunded; repeat checks free"
+    ],
+    "faq": [
+      [
+        "How much does a check cost?",
+        "One credit covers up to 16 seconds, so a 60-second video uses 4 credits. Packs start at 3 credits for 99 cents, and credits last 365 days."
+      ],
+      [
+        "What happens to my video?",
+        "It never leaves your device. Your browser samples the frames and only those images go to the detection provider, Sightengine."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-06"
+    }
+  },
+  "ai-christmas-pics": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-06",
+    "sources": [
+      "https://aichristmaspics.com/"
+    ],
+    "long": [
+      "AI Christmas Pics turns a photo of people or pets into a Christmas photo that still looks like the people in it. Sixteen preset scenes cover matching pajamas, photo cards, Santa visits, and pet outfits, and the prompts lock faces, ages, glasses, and beards.",
+      "A photo takes about one to four minutes, and a finished photo can be animated into a 5 or 10 second video with Kling 4.0 and AI-generated sound. Sign-in and credits are required, and there is no free trial. Photos are sent to AI providers only to make the result and deleted from storage after 30 days."
+    ],
+    "who": "Families and pet owners who want a Christmas photo or video from their own pictures.",
+    "features": [
+      "16 tested Christmas scenes, including five for pets",
+      "Face-locking prompts keep the people you uploaded recognizable",
+      "Photo to video with Kling 4.0 and sound",
+      "One-time credit packs, no subscription",
+      "Family-friendly preset scenes with no free-text prompt"
+    ],
+    "faq": [
+      [
+        "How do credits work?",
+        "Buy a one-time pack; there is no subscription. A photo costs 5 credits, a 5-second video 40, and a 10-second video 80. Credits last 365 days."
+      ],
+      [
+        "Can I upload photos of my children?",
+        "Only if you are their parent or legal guardian. Outfits and scenes are preset and family-friendly, and misuse leads to account removal."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-06"
+    }
+  },
+  "lobbyclip": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-06",
+    "sources": [
+      "https://www.lobbyclip.com/"
+    ],
+    "long": [
+      "LobbyClip makes a Hotel Lobby AI video from two photos, one per performer. The look is two people facing the camera with a hanging microphone, and seven scenes range from an orange mic session to animal duos with cats and dogs.",
+      "Videos run 1 to 15 seconds in 480p or 720p MP4, in 9:16, 16:9, or 1:1. A supplied reference video guides the scene and performance, and most templates include AI-generated audio. Photos are sent to the video provider for processing, and video task records are kept for up to 14 days."
+    ],
+    "who": "Creators who want a two-person performance video from two photos.",
+    "features": [
+      "Two-photo duo videos with a separate reference per performer",
+      "Seven scenes for people and animals",
+      "1 to 15 second clips in 480p or 720p MP4",
+      "One free 3-second trial per Google account",
+      "One-time pricing from 4.99 dollars, no subscription"
+    ],
+    "faq": [
+      [
+        "How much does a video cost?",
+        "One 480p video costs 4.99 dollars, or 8.99 dollars for 720p. Paid videos support 1 to 15 seconds, with no subscription."
+      ],
+      [
+        "What does Hotel Lobby AI mean here?",
+        "It is the two-person performance look: an orange studio, a hanging microphone, and a duo facing the camera. The tool focuses on that scene rather than hotel interiors."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-06"
+    }
+  },
+  "importly": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-06",
+    "sources": [
+      "https://www.importly.io/",
+      "https://www.importly.io/pricing"
+    ],
+    "long": [
+      "Importly takes a video or audio link and returns the file, a transcript, and metadata. It covers YouTube, TikTok, X, Instagram, Vimeo, SoundCloud, podcasts, and more than 1,000 other sites, including links that get blocked from cloud servers and agent sandboxes.",
+      "Pricing is one list for everyone: top up a balance and each successful job deducts its price. Downloads are priced by size at about 2.05 dollars per GB, transcripts cost 0.3 cents from captions or 1 cent a minute for speech-to-text, and failed downloads cost nothing. The MCP server uses the same key and the same prices."
+    ],
+    "who": "Developers and AI agents that need video and audio files, transcripts, and metadata from a link.",
+    "features": [
+      "One API for video and audio from 1,000+ sites",
+      "Transcripts from captions or speech-to-text",
+      "Files to your own S3, R2, or B2 bucket, or a hosted link",
+      "Webhook when a job finishes",
+      "MCP server at the same prices as the REST API"
+    ],
+    "faq": [
+      [
+        "Is there a monthly fee?",
+        "No. You top up a balance and each successful job deducts its price. If you stop making calls, nothing is charged."
+      ],
+      [
+        "Do I need a credit card to try it?",
+        "No. New accounts get 3 dollars in credit, no card required."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-06"
+    }
   }
 }

@@ -565,7 +565,7 @@
   "pricing": "See site"
  },
  "agentproof": {
-  "link": "OK",
+  "link": "Error",
   "name": "AgentProof",
   "pricing": "See site"
  },
@@ -670,7 +670,7 @@
   "pricing": "See site"
  },
  "ai-alt-finder": {
-  "link": "OK",
+  "link": "Error",
   "name": "AI Alt Finder",
   "pricing": "See site"
  },
@@ -730,7 +730,7 @@
   "pricing": "See site"
  },
  "ai-setups-that-work": {
-  "link": "OK",
+  "link": "Error",
   "name": "AI Setups That Work",
   "pricing": "See site"
  },
@@ -990,7 +990,7 @@
   "pricing": "See site"
  },
  "alternativas-ia": {
-  "link": "OK",
+  "link": "Error",
   "name": "Alternativas IA",
   "pricing": "See site"
  },
@@ -1025,7 +1025,7 @@
   "pricing": "See site"
  },
  "amalgix-document-intelligence": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Amalgix Document Intelligence",
   "pricing": "See site"
  },
@@ -1140,7 +1140,7 @@
   "pricing": "See site"
  },
  "annas-mcp": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Annas MCP",
   "pricing": "Open source + cloud"
  },
@@ -2125,7 +2125,7 @@
   "pricing": "See site"
  },
  "beste-ki-tools": {
-  "link": "OK",
+  "link": "Error",
   "name": "Beste KI Tools",
   "pricing": "See site"
  },
@@ -2335,7 +2335,7 @@
   "pricing": "Open source"
  },
  "blender-bridge": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Blender Bridge",
   "pricing": "See site"
  },
@@ -3150,7 +3150,7 @@
   "pricing": "See site"
  },
  "cellionaire": {
-  "link": "OK",
+  "link": "Error",
   "name": "Cellionaire",
   "pricing": "See site"
  },
@@ -3170,7 +3170,7 @@
   "pricing": "See site"
  },
  "certarc": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "CertArc",
   "pricing": "See site"
  },
@@ -3575,7 +3575,7 @@
   "pricing": "See site"
  },
  "clodou": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Clodou",
   "pricing": "See site"
  },
@@ -4240,7 +4240,7 @@
   "pricing": "See site"
  },
  "crustapi-google-linkedin-data": {
-  "link": "OK",
+  "link": "Error",
   "name": "CrustAPI Google + LinkedIn Data",
   "pricing": "Open source"
  },
@@ -4590,7 +4590,7 @@
   "pricing": "See site"
  },
  "deepcounterfeit": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "DeepCounterfeit",
   "pricing": "See site"
  },
@@ -5569,6 +5569,11 @@
   "name": "Exstruct",
   "pricing": "Open source"
  },
+ "extension-downloader-mcp": {
+  "link": "OK",
+  "name": "Extension Downloader MCP",
+  "pricing": "Freemium"
+ },
  "exviv-competitive-intelligence": {
   "link": "OK",
   "name": "EXVIV Competitive Intelligence",
@@ -6310,7 +6315,7 @@
   "pricing": "See site"
  },
  "fracta": {
-  "link": "OK",
+  "link": "Error",
   "name": "Fracta",
   "pricing": "See site"
  },
@@ -7810,7 +7815,7 @@
   "pricing": "See site"
  },
  "ia-selecta": {
-  "link": "OK",
+  "link": "Error",
   "name": "IA Selecta",
   "pricing": "See site"
  },
@@ -7870,7 +7875,7 @@
   "pricing": "See site"
  },
  "ifttt-mcp": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "IFTTT MCP",
   "pricing": "Freemium"
  },
@@ -7933,6 +7938,11 @@
   "link": "OK",
   "name": "Immopix",
   "pricing": "See site"
+ },
+ "importly": {
+  "link": "OK",
+  "name": "Importly",
+  "pricing": "Freemium"
  },
  "inbin-agent-email": {
   "link": "OK",
@@ -8240,7 +8250,7 @@
   "pricing": "See site"
  },
  "january-ai-nutrition": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "January AI Nutrition",
   "pricing": "See site"
  },
@@ -8665,12 +8675,12 @@
   "pricing": "See site"
  },
  "ki-alternativen": {
-  "link": "OK",
+  "link": "Error",
   "name": "KI Alternativen",
   "pricing": "See site"
  },
  "ki-tools-heute": {
-  "link": "OK",
+  "link": "Error",
   "name": "KI Tools Heute",
   "pricing": "See site"
  },
@@ -9050,7 +9060,7 @@
   "pricing": "See site"
  },
  "lanzamientos-ia": {
-  "link": "OK",
+  "link": "Error",
   "name": "Lanzamientos IA",
   "pricing": "See site"
  },
@@ -9880,7 +9890,7 @@
   "pricing": "See site"
  },
  "mailcuck": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "MailCuck",
   "pricing": "See site"
  },
@@ -11205,7 +11215,7 @@
   "pricing": "See site"
  },
  "nc-keys-northern-cyprus-property": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "NC Keys \u2014 Northern Cyprus property",
   "pricing": "See site"
  },
@@ -11560,7 +11570,7 @@
   "pricing": "Open source"
  },
  "notebooklm-mcp": {
-  "link": "Error",
+  "link": "OK",
   "name": "NotebookLM MCP",
   "pricing": "Open source"
  },
@@ -12005,7 +12015,7 @@
   "pricing": "Open source"
  },
  "open-source": {
-  "link": "OK",
+  "link": "Error",
   "name": "Open Source",
   "pricing": "Open source"
  },
@@ -14160,7 +14170,7 @@
   "pricing": "See site"
  },
  "reglayer-instant-decision-briefs": {
-  "link": "OK",
+  "link": "Error",
   "name": "RegLayer Instant Decision Briefs",
   "pricing": "See site"
  },
@@ -15855,7 +15865,7 @@
   "pricing": "Open source"
  },
  "vercel-mcp": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Vercel MCP",
   "pricing": "Freemium"
  },
@@ -16080,7 +16090,7 @@
   "pricing": "Open source"
  },
  "wordradar": {
-  "link": "Error",
+  "link": "OK",
   "name": "WordRadar",
   "pricing": "Paid"
  },
