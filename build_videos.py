@@ -164,7 +164,7 @@ def pages(t):
             "h": 560,
             "duration": "PT20S",
             "steps": [
-                "Submit your tool free at /submit.html#free-form ($0 forever, standard review queue, permanent /tools/<slug>.html page + MCP indexing).",
+                "Submit your tool free at /submit.html#free-form ($0 forever, 10-day review, permanent /tools/<slug>.html page + MCP indexing).",
                 "Need same-day review + 7-day /new.html pin? Choose the $15 Fast-Track Launch Boost via Stripe or X Money (@clampdown19).",
                 "Want 30-day category top pin + permanent /best/ & /compare/ placement + X spotlight? Pick the $49 Most Popular tier or $99/wk Sitewide Sponsor."
             ],
