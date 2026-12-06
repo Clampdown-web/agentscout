@@ -468,6 +468,10 @@ class PullRequestDiffTest(unittest.TestCase):
         url = f"{SITE}/{path}"
         self.repo.write(path, document(url))
         self._write_tools([{"slug": "kurodyne", "name": "Kurodyne", "fast_track": True}])
+        # Auto-publish is live in this fixture, so the Fast-Track hold
+        # rule must not fire: the test folder needs a hold file that
+        # says paused is false (a missing file means paused).
+        self.repo.write("data/fast_track_hold.json", '{"paused": false}\n')
         self.repo.write(
             "sitemap.xml",
             sitemap([
@@ -501,6 +505,10 @@ class PullRequestDiffTest(unittest.TestCase):
             {"slug": "sponsor-a", "listing_tier": "weekly_sponsor"},
             {"slug": "kurodyne", "fast_track": True},
         ])
+        # Auto-publish is live in this fixture, so the Fast-Track hold
+        # rule must not fire: the test folder needs a hold file that
+        # says paused is false (a missing file means paused).
+        self.repo.write("data/fast_track_hold.json", '{"paused": false}\n')
         self.repo.write(
             "sitemap.xml",
             sitemap([f"{SITE}/tools/pin-a.html", f"{SITE}/tools/sponsor-a.html", url]),

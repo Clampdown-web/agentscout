@@ -20,6 +20,7 @@ Exit 1 prints every failure. Exit 0 means the pull request passed.
 from __future__ import annotations
 
 import os
+import re
 import subprocess
 import sys
 from datetime import date, datetime
@@ -29,6 +30,7 @@ from zoneinfo import ZoneInfo
 SCRIPTS = Path(__file__).resolve().parents[1]
 if str(SCRIPTS) not in sys.path:
     sys.path.insert(0, str(SCRIPTS))
+import fasttrack_hold
 import lint_listing_copy
 import lint_seo_terms
 
@@ -146,6 +148,75 @@ def additions_today(repo: Path, main_ref: str, today: date) -> tuple[list[str], 
     return added, None
 
 
+def fast_track_rows_in_diff(diff_text: str) -> list[dict]:
+    """Added tools.json rows that carry fast_track: true.
+
+    tools.json rows may be one JSON object per line or pretty-printed
+    across lines, so the scan reads the added lines of the diff and
+    attaches the nearest slug / payment_id in the same hunk to each
+    fast_track line. Each row is {"slug", "payment_id", "line"} with
+    empty strings when the key is not in the hunk.
+    """
+    added: list[str] = []
+    for line in (diff_text or "").splitlines():
+        if line.startswith("+") and not line.startswith("+++"):
+            added.append(line[1:])
+    rows: list[dict] = []
+    for index, line in enumerate(added):
+        if '"fast_track"' not in line or "true" not in line:
+            continue
+        window = added[max(0, index - 40):index + 41]
+        slug = ""
+        payment_id = ""
+        for candidate in window:
+            slug_match = re.search(r'"slug"\s*:\s*"([^"]+)"', candidate)
+            if slug_match and not slug:
+                slug = slug_match.group(1)
+            pay_match = re.search(r'"payment_id"\s*:\s*"([^"]+)"', candidate)
+            if pay_match and not payment_id:
+                payment_id = pay_match.group(1)
+        rows.append({"slug": slug, "payment_id": payment_id, "line": line.strip()})
+    return rows
+
+
+def check_fast_track_hold(rows: list[dict], hold: dict) -> list[str]:
+    """Fail a PR that adds a Fast-Track row while auto-publish is
+    paused, or while that row's slug or payment id is held. Empty when
+    the hold file says live and no key matches."""
+    failures: list[str] = []
+    if not rows:
+        return failures
+    if fasttrack_hold.is_paused(hold):
+        names = ", ".join(row["slug"] or "(no slug)" for row in rows)
+        failures.append(
+            "Fast-Track auto-publish is paused (data/fast_track_hold.json): "
+            f"this pull request adds a Fast-Track row for {names}. "
+            "Flip \"paused\" to false in data/fast_track_hold.json first, "
+            "or remove the row."
+        )
+        return failures
+    for row in rows:
+        for key in (row.get("slug") or "", row.get("payment_id") or ""):
+            if key and fasttrack_hold.matches_hold(key, hold):
+                failures.append(
+                    f"This pull request adds a Fast-Track row for {row['slug'] or key}, "
+                    f"but {key} is on the hold list in data/fast_track_hold.json."
+                )
+    return failures
+
+
+def fast_track_hold_failures(repo: Path, base: str, head: str) -> list[str]:
+    """The Fast-Track hold rule for a pull request: read the hold file
+    from the checkout and fail any added Fast-Track row it forbids. A
+    diff that cannot be read reports nothing here; the other checks
+    report diff problems."""
+    hold = fasttrack_hold.load_hold(repo / "data" / "fast_track_hold.json")
+    result = _git(repo, "diff", f"{base}...{head}", "--", "tools.json", check=False)
+    if result.returncode != 0:
+        return []
+    return check_fast_track_hold(fast_track_rows_in_diff(result.stdout or ""), hold)
+
+
 def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: date) -> list[str]:
     rows, diff_error = _name_status(repo, base, head)
     if diff_error:
@@ -236,6 +307,7 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
     failures.extend(lint_listing_copy.failures(repo, base, head))
     failures.extend(lint_seo_terms.failures(repo, base, head))
     failures.extend(listing_quality_gate.blocking_messages(repo, base, head))
+    failures.extend(fast_track_hold_failures(repo, base, head))
     return failures
 
 

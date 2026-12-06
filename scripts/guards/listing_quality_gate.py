@@ -917,6 +917,151 @@ def blocks_for_new_listing(tool: dict, rich: dict | None = None, rules: dict | N
     return []
 
 
+def fast_track_precheck(
+    tool: dict,
+    rich: dict | None = None,
+    rules: dict | None = None,
+    *,
+    logo_problem=None,
+    check_link=None,
+    takedown_blocked=None,
+    decision_problem=None,
+    payment: dict | None = None,
+) -> list[str]:
+    """The same validation free listings get, run explicitly for one paid
+    Fast-Track row before it publishes.
+
+    Why this exists: classify_listing() treats a Fast-Track row that is
+    not new as report-only (paid enrichment runs before the index flip),
+    so a Fast-Track publish that only runs the gate would slip past the
+    new-listing minimum, the enrichment bar, the logo gate, and the link
+    check. The publish path (scripts/fast_track_publish.py, and the
+    morning sweep in scripts/fasttrack_autopublish.py) must call this
+    directly instead of relying on the gate.
+
+    Checks, in order (all from the audit of origin/main 79f839a0fd3):
+    new-listing minimum (new_listing_problems), enrichment gaps
+    (enrichment_gaps), logo (build_logocheck.problem), link
+    (check_mcp_links.check_link / check_tool_links.py), takedown
+    blocklist (data/takedown_blocklist.json), decision guard
+    (decision_guard.py), and the payment itself ($15, livemode, a
+    payment id). Returns a list of problem strings; empty means the row
+    may publish.
+
+    The repo checkers are injected as callables so the publish path can
+    pass the real ones and the tests can pass stubs:
+    - logo_problem(tool) -> str | None
+    - check_link(url) -> str | None (a problem string, or None/False)
+    - takedown_blocked(name=, url=, website=, slug=, repo=) -> bool
+    - decision_problem(tool, rich) -> str | None
+    When a checker is not injected, it is lazy-imported by the audit's
+    name; when the import fails the check is reported as a problem
+    (fail closed: a paid row never publishes unchecked). The payment
+    check runs only when a payment dict is passed.
+    """
+    rules = rules or load_rules()
+    rich = rich or {}
+    problems: list[str] = []
+    if not is_listing(tool):
+        return ["not a listing row (missing slug or description)"]
+    problems.extend(new_listing_problems(tool, rich, rules))
+    problems.extend(enrichment_gaps(tool, rich, rules))
+
+    if logo_problem is None:
+        try:
+            from build_logocheck import problem as _logo_problem
+
+            logo_problem = _logo_problem
+        except Exception:
+            problems.append("logo check (build_logocheck.problem) is not available in this checkout")
+            logo_problem = None
+    if logo_problem is not None:
+        try:
+            found = logo_problem(tool)
+        except Exception as exc:
+            problems.append(f"logo check failed ({type(exc).__name__}: {exc})")
+        else:
+            if found:
+                problems.append(str(found))
+
+    url = str(tool.get("website") or tool.get("url") or "").strip()
+    if check_link is None:
+        try:
+            from check_mcp_links import check_link as _check_link
+
+            check_link = _check_link
+        except Exception:
+            problems.append("link check (check_mcp_links.check_link) is not available in this checkout")
+            check_link = None
+    if check_link is not None:
+        if not url:
+            problems.append("no website URL to link-check")
+        else:
+            try:
+                found = check_link(url)
+            except Exception as exc:
+                problems.append(f"link check failed ({type(exc).__name__}: {exc})")
+            else:
+                if found:
+                    problems.append(str(found))
+
+    if takedown_blocked is None:
+        try:
+            from takedown_blocklist import blocked as _blocked
+
+            takedown_blocked = _blocked
+        except Exception:
+            problems.append("takedown blocklist (data/takedown_blocklist.json) is not available in this checkout")
+            takedown_blocked = None
+    if takedown_blocked is not None:
+        try:
+            blocked = takedown_blocked(
+                name=str(tool.get("name") or ""),
+                url=url,
+                website=url,
+                slug=str(tool.get("slug") or ""),
+                repo=str(tool.get("repo") or tool.get("github") or ""),
+            )
+        except Exception as exc:
+            problems.append(f"takedown blocklist check failed ({type(exc).__name__}: {exc})")
+        else:
+            if blocked:
+                problems.append("takedown blocklist")
+
+    if decision_problem is None:
+        try:
+            import decision_guard as _dg
+
+            if hasattr(_dg, "problem"):
+                decision_problem = _dg.problem
+            elif hasattr(_dg, "check"):
+                decision_problem = _dg.check
+            else:
+                decision_problem = None
+        except Exception:
+            decision_problem = None
+        if decision_problem is None:
+            problems.append("decision guard (decision_guard.py) is not available in this checkout")
+    if decision_problem is not None:
+        try:
+            found = decision_problem(tool, rich)
+        except Exception as exc:
+            problems.append(f"decision guard failed ({type(exc).__name__}: {exc})")
+        else:
+            if found:
+                problems.append(str(found))
+
+    if payment is not None:
+        amount = payment.get("amount_cents", payment.get("amount"))
+        if amount is not None and int(amount) != 1500:
+            problems.append(f"payment is not $15 (amount_cents={amount!r})")
+        if not payment.get("livemode", True):
+            problems.append("payment is not livemode")
+        if not str(payment.get("payment_id") or payment.get("id") or "").strip():
+            problems.append("payment id is missing")
+    return problems
+
+
 def blocking_messages(repo: Path, base: str, head: str) -> list[str]:
     """Plain-English block lines for the pull-request guard. Holds are omitted."""
     try:
