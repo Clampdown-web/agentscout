@@ -290,6 +290,13 @@ for x in t:
         if _arch or (not x.get("repo_archived") and not _dead):
             out=out.replace('<div class="badges">','<div class="badges"><span class="b warn">'+(("Discontinued" if "discontinued" in x.get("maturity","").lower() else "Archived") if _arch else "No recent updates")+'</span>',1)
         out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+_note+'</p>',1)
+    # Paid placement (Dec 5 2026, category/tool PR): a tool with an active paid Fast-Track or
+    # Category Pin shows the same Sponsored badge it gets in the Featured block. The badge follows
+    # featured.json paid entries that have not expired, so it drops when the entry expires.
+    # Unpaid featured tools get no badge. The sponsored rel on outbound links already follows
+    # paid placements via build_extras.paid_rel_slugs (sponsored_rel pass below).
+    if x["slug"] in build_extras.paid_featured_slugs():
+        out=re.sub(r'(<div class="badges">.*?)(</div>\s*<h1 class="icoh">)',lambda m:m.group(1)+build_extras.paid_badge(x["slug"])+m.group(2),out,count=1,flags=re.S)
     # Maker-submitted listings (tools.json "maker_submitted": true + "submitted": YYYY-MM-DD, Pacific): small badge by the name (standing perk, Oct 18 2026)
     if x.get("maker_submitted"):
         out=re.sub(r'(<div class="badges">.*?)(</div>\s*<h1 class="icoh")',lambda m:m.group(1)+_maker_badge(x)+m.group(2),out,count=1,flags=re.S)

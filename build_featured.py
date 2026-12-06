@@ -21,7 +21,8 @@ Homepage: ONE block, paid placements only, highest price first. The sitewide spo
   ordered by amount, then by latest "since". Anything past that is listed under "See all Fast-Tracks"
   (#fast-tracks) in the same block. With no paid placement and no sponsor, the block renders nothing.
   There is no bold lead card on the homepage any more: a single Fast-Track is one compact card, smaller
-  than the sponsor card. Category pages keep one equal grid of the existing bold cards.
+  than the sponsor card. Category pages use the same compact minis (no bold cards): paid entries first,
+  highest amount first, unpaid or editorial entries below in add order, newest first.
 Run after the other generators (idempotent). FEATURED_JSON overrides the data path for a local fixture.
 """
 import json,os,re,glob,html,datetime
@@ -158,18 +159,39 @@ def spon_card(sp,d=""):
             f'<span class="spon-body"><span class="spon-top"><span class="spon-name">{e(sp["name"])}</span>'
             f'<span class="fbadge">Sponsored</span></span>'
             f'<span class="spon-pitch">{e(sp["pitch"])}</span></span></a>')
-def all_list(items,d):
+def all_list(items,d,heading="All active Fast-Tracks"):
     lis="".join(
         f'<li><a href="{d}tools/{x["slug"]}.html">{build_extras.ico(x,d,"sm")}'
         f'<span class="fall-name">{e(x["name"])}</span>{_badge(f,"fbadge")}'
         f'<span class="fmini-blurb">{e(x["description"])}</span></a></li>'
         for x,f,_ in items)
     return (f'<div id="fast-tracks" class="fall" tabindex="-1">'
-            f'<h3 class="fall-h">All active Fast-Tracks</h3><ul class="fall-list">{lis}</ul></div>')
+            f'<h3 class="fall-h">{heading}</h3><ul class="fall-list">{lis}</ul></div>')
+def _row(ordered,d,more_link="See all Fast-Tracks",more_heading="All active Fast-Tracks"):
+    """Compact mini row (up to ROW) and the overflow list, as (row, more). Shared by the
+    homepage block and the category block so both keep the same look: no bold card, card
+    size scaling with price, every paid card labeled Sponsored."""
+    row_items=ordered[:ROW]
+    n=len(row_items)
+    rcls="frow" if n>=4 or n==0 else f"frow frow-{n}"
+    row=f'<ul class="{rcls}">{"".join(mini(x,f,d) for x,f,_ in row_items)}</ul>' if row_items else ""
+    more=""
+    if len(ordered)>ROW:
+        more=f'<p class="fmore"><a href="#fast-tracks">{more_link}</a></p>{all_list(ordered,d,more_heading)}'
+    return row,more
 def block(items,d):
-    """Category pages keep one equal grid of the existing bold cards."""
-    inner=(f'<h2 id="feat-h" class="feat-h">Featured</h2>'
-           f'<ul class="fgrid">{"".join(card(x,f,d) for x,f,_ in items)}</ul>{_note(items)}')
+    """Category pages: paid entries first (highest amount first, the same rule as the
+    homepage), unpaid or editorial entries below in add order, newest first. Same compact
+    minis as the homepage — no bold cards. A $49 pin renders a slightly larger mini than
+    a $15 Fast-Track, and every paid card is labeled Sponsored. Entries drop off after
+    their end date (load()); with no active entries the block is not rendered (run())."""
+    paid=_ord([a for a in items if a[1].get("paid")])
+    unpaid=sorted([a for a in items if not a[1].get("paid")],
+                  key=lambda a: ((a[1].get("since") or ""), (a[0].get("slug") or "")), reverse=True)
+    ordered=paid+unpaid
+    row,more=_row(ordered,d,"See all featured","All featured tools")
+    inner=(f'{STYLE}<h2 id="feat-h" class="feat-h">Featured</h2>'
+           f'{row}{more}{_note(items)}')
     return f'{S}<section id="featlist" aria-labelledby="feat-h"><div class="wrap">{inner}</div></section>{E}'
 def home_stack(home,d="",sp=None):
     """Homepage block: paid placements only, highest amount first, card size scaling with price.
@@ -182,13 +204,7 @@ def home_stack(home,d="",sp=None):
     when there is no paid placement and no sponsor."""
     ordered=_ord([a for a in home if a[1].get("paid")])
     if not ordered and not sp: return ""
-    row_items=ordered[:ROW]
-    n=len(row_items)
-    rcls="frow" if n>=4 or n==0 else f"frow frow-{n}"
-    row=f'<ul class="{rcls}">{"".join(mini(x,f,d) for x,f,_ in row_items)}</ul>' if row_items else ""
-    more=""
-    if len(ordered)>ROW:
-        more=f'<p class="fmore"><a href="#fast-tracks">See all Fast-Tracks</a></p>{all_list(ordered,d)}'
+    row,more=_row(ordered,d)
     spon=spon_card(sp,d) if sp else ""
     # Price order across both kinds: the banner goes above the row when the sponsor paid at least
     # as much as the top featured entry, below it when it paid less.
