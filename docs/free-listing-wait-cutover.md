@@ -1,35 +1,37 @@
-# Free listing wait: 5 days to 10 days — cutover rule (TASK-25)
+# Free listing wait: 5 days to a 10-day review — cutover rule (TASK-25)
 
 This is the single source of truth for the cutover. Do not encode the rule
 anywhere else.
 
 ## The change
 
-- Free Community Listing wait: **5 days to 10 days**. Fast-Track stays $15
+- Free Community Listing wait: **5 days to a 10-day review**. Fast-Track stays $15
   and same-day.
-- Effective at the cutover moment below. The site copy, the email renderer
-  default, and the API catalog all say 10 days from this change on.
+- Effective tonight, Dec 5, 2026 (evening PT). The site copy, the email renderer
+  default, and the API catalog all say '10-day review' from this change on.
 
 ## Cutover moment
 
-- **CUTOVER = the time this change goes live** (when the TASK-25 PR merges
-  and the site rebuilds). The person merging records the exact timestamp
-  here: **CUTOVER: _to be set at merge (expected Dec 5–6, 2026)_**.
-- A submission's **received date** decides: received **before** the cutover
-  keeps the **5-day** wait; received **on or after** the cutover gets the
-  **10-day** wait.
+- **Effective tonight, Dec 5, 2026 (evening PT)** — when the TASK-25 PR
+  merges and the site rebuilds. Not Dec 8.
+- The dividing line is the **Dec 5, 2026 morning batch (8:23-8:25 AM PT)**:
+  any free submission that got the **5-day in-review email** in that batch
+  keeps its **5-day** date. Every other free submission — received later
+  today, tonight, in tomorrow morning's (Dec 6) maker review, and after —
+  gets a **10-day** wait.
 
 ## Grandfathering (the queue)
 
 - The wait is stored per listing as `publish_after` (submitted date + wait
   days). **Never rewrite an existing `publish_after` value.**
-- Only new intakes received on or after the cutover get submitted + 10 days.
+- The morning-batch items keep the 5-day `publish_after` from their
+  Dec 5 in-review email. Do not touch them.
+- Only new intakes received after the morning batch (Dec 5, 2026 08:25 AM
+  PT) get submitted + 10 days.
 - If `publish_after` is missing for a queued item: submitted date (`date_pt`)
-  + 5 days if submitted before the cutover, else + 10 days.
+  + 5 days if submitted before the morning batch, else + 10 days.
 - Items already past their `publish_after` go out on the next morning build
   after release. No new 10-day wait is applied to them.
-- The **112 items queued at cutover (due Dec 6–10, 2026) keep their 5-day
-  `publish_after` values**. Do not touch them.
 
 ## Where the queue lives
 
@@ -42,6 +44,8 @@ anywhere else.
   must apply this rule there; this document is the in-repo record of it.
   Resolved Dec 5: the queue, maker emails and account log are on CEO
   Grok's computer — Grok verifies them, nothing further for this PR.
+  The email side already follows this same rule via the shared rule file
+  `/workspace/notes/rules/free-listing-wait.md` (on the owner's machine).
 
 ## Files carrying the 10-day copy (in this repo)
 

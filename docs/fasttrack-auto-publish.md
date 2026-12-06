@@ -8,7 +8,7 @@ trigger on the Stripe payment-succeeded event, so a paid Fast-Track
 goes live right away; the morning build stays as a fallback sweep.
 Refund line is "not listed within 2 days of payment" everywhere (the
 2-day call supersedes the 1-day call and the 24-hours question). Free
-listing wait stays 10 days. Draft only: nothing pushed, merged, or
+listing wait stays a 10-day review. Draft only: nothing pushed, merged, or
 deployed.
 
 ## The three features

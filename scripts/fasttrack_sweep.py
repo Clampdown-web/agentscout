@@ -62,9 +62,11 @@ FASTTRACK_NOTIFY_TO = "support@agentscouthq.com"
 def publish_after_for(submitted_ts: int, cutover_ts: int) -> int:
     """The cutover rule in one place (docs/free-listing-wait-cutover.md).
 
-    Received before the cutover keeps the 5-day wait; on or after it
-    gets 10 days. Fast-Track submissions do not use this: the webhook
-    sets publish_after = paid time directly.
+    The cutover is the end of the Dec 5, 2026 morning batch (08:25 AM PT):
+    submissions that got the 5-day in-review email in that batch keep the
+    5-day wait; everything received after it gets a 10-day review.
+    Fast-Track submissions do not use this: the webhook sets
+    publish_after = paid time directly.
     """
     wait = FREE_WAIT_DAYS_BEFORE_CUTOVER if submitted_ts < cutover_ts else FREE_WAIT_DAYS_AFTER_CUTOVER
     return submitted_ts + wait * DAY_SECONDS
