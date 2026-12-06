@@ -126,7 +126,7 @@ SOURCE_OUTPUTS = {
     "build_videos.py": ("videos/", "sitemap.xml"),
     "build_bot_store.py": ("bot-store/", "sitemap.xml"),
     "build_bot_templates.py": ("bot-templates/", "sitemap.xml"),
-    "build_tasks.py": ("tasks/", "submit.html", "sitemap.xml", "index.html"),
+    "build_tasks.py": ("tasks/", "submit.html", "sitemap.xml", "index.html", "refunds.html"),
     "build_subtasks.py": ("tasks/", "sitemap.xml"),
     "build_mcp_tasks.py": ("mcp/", "sitemap.xml"),
     "build_free_tools.py": ("free-tools/", "free-tools.html", "free-tools-rest.html", "sitemap.xml"),
