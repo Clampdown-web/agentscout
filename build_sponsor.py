@@ -100,7 +100,7 @@ def packages_grid(t, m=None, on_submit=False):
         <div class="pkg-price"><span class="pkg-amt">$0</span><span class="pkg-per">forever · no card required</span></div>
         <p class="pkg-sub">Get your AI agent tool or MCP server indexed in the public AgentScout directory at zero cost.</p>
         <ul class="pkg-list">
-          <li><span class="pkg-chk">✓</span><span><b>Standard review queue (10-day review):</b> Every link and description verified by our editorial team</span></li>
+          <li><span class="pkg-chk">✓</span><span><b>10-day review:</b> Every link and description verified by our editorial team</span></li>
           <li><span class="pkg-chk">✓</span><span><b>Permanent <code style="font-size:12.5px">/tools/&lt;slug&gt;.html</code> page</b> with full <code style="font-size:12.5px">SoftwareApplication</code> JSON-LD schema, submitted to Google via our sitemap, and pinged to Bing and IndexNow.</span></li>
           <li><span class="pkg-chk">✓</span><span><b>AI &amp; MCP discovery:</b> Listed in <code style="font-size:12.5px">llms.txt</code> and searchable via our MCP server (<code style="font-size:12.5px">com.agentscouthq/directory</code>)</span></li>
           <li><span class="pkg-chk">✓</span><span><b><code style="font-size:12.5px">✓ Submitted by maker</code> badge:</b> Plus free embeddable README / website badge &amp; free edits anytime</span></li>
@@ -287,7 +287,7 @@ def build(t):
       <tbody>
         <tr><th>Permanent tool profile (<code style="font-size:12.5px">/tools/&lt;slug&gt;.html</code>)</th><td>✓ Included forever</td><td>✓ Included forever</td><td>✓ Included forever</td><td>✓ Included forever</td></tr>
         <tr><th>Listed in <code style="font-size:12.5px">llms.txt</code> &amp; MCP server (<code style="font-size:12.5px">com.agentscouthq/directory</code>)</th><td>✓ Standard listing</td><td>✓ Standard listing</td><td><b>✓ Priority weight in <code style="font-size:12.5px">llms-full.txt</code> &amp; MCP search</b></td><td><b>✓ Priority weight in <code style="font-size:12.5px">llms-full.txt</code> &amp; MCP search</b></td></tr>
-        <tr><th>Review turnaround</th><td>Standard queue (10-day review)</td><td><b>⚡ Same-day priority review</b></td><td><b>⚡ Same-day priority review</b></td><td><b>⚡ Immediate same-day setup</b></td></tr>
+        <tr><th>Review turnaround</th><td>10-day review</td><td><b>⚡ Same-day priority review</b></td><td><b>⚡ Same-day priority review</b></td><td><b>⚡ Immediate same-day setup</b></td></tr>
         <tr><th>Search engine submission</th><td>—</td><td><b>{FAST_TRACK_INDEX_LINE}</b></td><td>Included with Fast-Track benefits</td><td>Included with Fast-Track benefits</td></tr>
         <tr><th>Profile enrichment (FAQ Page schema + pros/cons)</th><td>Standard overview</td><td><b>✓ Full FAQ Page + pros/cons</b></td><td><b>✓ Full FAQ Page + pros/cons</b></td><td><b>✓ Full FAQ Page + pros/cons</b></td></tr>
         <tr><th>Featured pin duration</th><td>—</td><td><b>7-day pin</b> on <code style="font-size:12.5px">/new.html</code> &amp; category New &amp; Featured row</td><td><b>30-day #1 category top pin</b> + homepage Makers strip (4x+ longer!)</td><td><b>30-day #1 category top pin</b> + homepage <code style="font-size:12.5px">#makers</code> showcase</td></tr>
@@ -342,7 +342,7 @@ def build(t):
                     "price": "0",
                     "priceCurrency": "USD",
                     "url": "https://agentscouthq.com/submit.html#free-form",
-                    "description": "Standard review queue (10-day review), permanent indexed /tools/<slug>.html page + SoftwareApplication schema, and listing in llms.txt & MCP server (com.agentscouthq/directory)."
+                    "description": "10-day review, permanent indexed /tools/<slug>.html page + SoftwareApplication schema, and listing in llms.txt & MCP server (com.agentscouthq/directory)."
                 },
                 {
                     "@type": "Offer",
