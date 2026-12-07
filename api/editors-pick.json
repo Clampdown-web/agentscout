@@ -1,12 +1,12 @@
 {
- "date": "2026-12-05",
- "slug": "dockito",
- "name": "Dockito",
- "why": "A standout MCP servers tool for builders: one home for docs, live sheets, Slides, boards, API docs and DB designs, made by Humans and AI.",
- "category": "MCP servers",
- "description": "One home for docs, live sheets, Slides, boards, API docs and DB designs, made by Humans and AI.",
- "logo": "https://agentscouthq.com/assets/logos/dockito.png",
- "page": "https://agentscouthq.com/tools/dockito.html",
+ "date": "2026-12-06",
+ "slug": "html2mp4",
+ "name": "Html2MP4",
+ "why": "A standout video generation tool for everyday users: html2MP4 converts HTML, CSS and GSAP animations or a text prompt into downloadable MP4 videos for launches, product showcases and social stories, with editable templates, brand kits, a website-to-video mode and an MCP server for agents; new accounts start with 3 free credits.",
+ "category": "video generation",
+ "description": "Html2MP4 converts HTML, CSS and GSAP animations or a text prompt into downloadable MP4 videos for launches, product showcases and social stories, with editable templates, brand kits, a website-to-video mode and an MCP server for agents; new accounts start with 3 free credits.",
+ "logo": "https://agentscouthq.com/assets/logos/html2mp4.png",
+ "page": "https://agentscouthq.com/tools/html2mp4.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -187,6 +187,10 @@
   {
    "date": "2026-12-05",
    "slug": "dockito"
+  },
+  {
+   "date": "2026-12-06",
+   "slug": "html2mp4"
   }
  ]
 }

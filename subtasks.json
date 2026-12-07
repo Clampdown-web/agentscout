@@ -22581,5 +22581,41 @@
 "code-review",
 "browser-automation"
 ],
-"time-regulator-mcp": []
+"time-regulator-mcp": [],
+"extension-downloader-mcp": [
+"parallel-orchestration",
+"research-agents",
+"guardrails",
+"workflow-automation"
+],
+"winly": [
+"planning-tasks",
+"voice-phone",
+"email-agents",
+"sales-agents"
+],
+"videobyprompt": [
+"trading-agents",
+"subtitles-transcripts",
+"video-editing",
+"stem-separation",
+"video",
+"mobile"
+],
+"detect-ai-video": [
+"browser-automation",
+"video"
+],
+"ai-christmas-pics": [
+"video"
+],
+"lobbyclip": [
+"video-editing",
+"video"
+],
+"importly": [
+"sandboxes",
+"subtitles-transcripts",
+"video"
+]
 }
