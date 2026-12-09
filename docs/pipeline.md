@@ -65,3 +65,5 @@ Only the live audit is retried. It is the network fetch. On failure the pipeline
 | pages in the sitemap | `sitemap.xml` | Automatic, every build. |
 
 `python3 scripts/test_sponsor_stats.py` checks that only the marked boxes change and that a second run changes nothing.
+
+The pre-publish audit does not skip `sponsor.html`. Its header links and footer links (href and text) are stored in `data/frozen_nav_snapshots.json`, and any difference fails the audit. Body wording is not part of that snapshot.

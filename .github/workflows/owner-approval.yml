@@ -1,0 +1,55 @@
+name: owner-approval
+
+# Fails when a pull request changes a guard file unless GitHub user
+# Clampdown-web has added the owner-approved label. The actor is read from
+# the issue events API with GITHUB_TOKEN. A pull request that does not change
+# a guard file passes. This workflow does not deploy and does not write.
+on:
+  pull_request:
+    branches: [main]
+    types: [opened, synchronize, labeled, unlabeled]
+
+permissions:
+  contents: read
+  pull-requests: read
+  issues: read
+
+concurrency:
+  group: owner-approval-${{ github.event.pull_request.number }}
+  cancel-in-progress: true
+
+jobs:
+  owner-approval:
+    name: owner-approval
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - name: Checkout
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+          fetch-depth: 1
+
+      - name: Fetch the pull request commits
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+        run: |
+          set -euo pipefail
+          git fetch --no-tags --depth=200 origin "${HEAD_SHA}"
+          git fetch --no-tags --depth=500 origin "+refs/heads/main:refs/remotes/origin/main"
+          if ! git cat-file -e "${BASE_SHA}^{commit}" 2>/dev/null; then
+            git fetch --no-tags --depth=200 origin "${BASE_SHA}"
+          fi
+
+      - name: Unit tests
+        run: python3 scripts/guards/test_owner_approval.py
+
+      - name: Require owner approval for guard files
+        env:
+          GITHUB_TOKEN: ${{ github.token }}
+          GITHUB_REPOSITORY: ${{ github.repository }}
+          PR_NUMBER: ${{ github.event.pull_request.number }}
+          BASE_SHA: ${{ github.event.pull_request.base.sha }}
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: python3 scripts/guards/owner_approval.py
