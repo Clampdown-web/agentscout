@@ -11,7 +11,7 @@ Behaviour (all in the inline snippet below):
   (strict regions: after "Accept"; elsewhere: by default, unless the visitor opted out). Turning analytics off later
   sets consent denied + ga-disable. Pages without consent.js load it with the defaults above.
 - gtag.js is injected async after the window load event, so it never blocks rendering or delays onload.
-Skipped files: meta-refresh redirect stubs, preview/ drafts, og.html, outreach-tracker.html, app/ and node_modules/."""
+Skipped files: meta-refresh redirect stubs, preview/ drafts, og.html, outreach-tracker.html, sponsor.html (hand-frozen; only its marked stat boxes refresh), app/ and node_modules/."""
 import re, glob, os
 ID = "G-TGDXK5F13D"
 START, END = "<!-- ga4 -->", "<!-- /ga4 -->"
@@ -36,7 +36,7 @@ SNIPPET = (START + '<script>(function(){var ID="' + ID + '",off=false,LOC=locati
 _BLOCK = re.compile(re.escape(START) + r".*?" + re.escape(END), re.S)
 def skip(path, s):
     p = path.replace("\\", "/").lstrip("./")
-    if os.path.basename(p) in {"og.html", "outreach-tracker.html", "stats.js.html"}: return True
+    if os.path.basename(p) in {"og.html", "outreach-tracker.html", "stats.js.html", "sponsor.html"}: return True
     if p.startswith(("app/", "node_modules/", "preview/", ".git/")): return True
     if re.search(r'<meta http-equiv="refresh"', s, re.I): return True   # redirect stubs: no analytics (same as track.js)
     return "</head>" not in s
