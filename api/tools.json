@@ -203984,7 +203984,7 @@
    "website": "https://msg91.com/us",
    "github": "https://github.com/walkover-mcp/msg91",
    "category": "MCP servers",
-   "description": "Find and call the right MSG91 API for SMS, OTP, WhatsApp, Email and Voice.",
+   "description": "MSG91 is a cloud communication platform for businesses that covers SMS, OTP, WhatsApp, email and voice. Its MCP server lets an agent find and call the right MSG91 API for each channel.",
    "key_features": [
     "See site",
     "Active",
@@ -248655,14 +248655,14 @@
    "website": "https://offloop.org/",
    "github": "",
    "category": "productivity",
-   "description": "Offloop is an AI-native Slack alternative where people and AI agents work in the same channels. You mention an agent in a conversation and it uses the context your team already shared, asks for access when it needs it and posts updates in the thread, with files, schedules and connectors for Gmail, Slack, GitHub and more. New accounts get 200,000 free credits once; Individual is $99 a month and Team $999 a month, with no per-seat fees.",
+   "description": "Offloop is an AI-native Slack alternative where people and AI agents work in the same channels. You mention an agent in a conversation and it uses the context your team already shared, asks for access when it needs it and posts updates in the thread, with files, schedules and connectors for Gmail, Slack, GitHub and more. Individual is $99 a month (20,000 credits/month) and Team is $999 a month (200,000 credits/month), with no per-seat fees. Enterprise is custom.",
    "key_features": [
-    "Freemium",
+    "Paid",
     "Active",
     "Sales & support"
    ],
-   "pricing": "Freemium",
-   "price_tag": "freemium",
+   "pricing": "Paid",
+   "price_tag": "paid",
    "platforms": [
     "Web"
    ],
