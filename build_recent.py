@@ -65,6 +65,8 @@ def build(t):
     import sys
     sys.path.insert(0,"scripts")
     from maker_flag import check as _maker_check
+    import build_extras
+    t=build_extras.listed_tools(t)
     _maker_check(t)
     top=(newest(fresh(listed(t)))+[x for x in newest(listed(t)) if x.get("seed")])[:12]
     nw=sum(1 for x in t if is_week(x))
@@ -83,6 +85,8 @@ def build(t):
     write_home(t)
     return B+"new.html"
 def _new_body(t):
+    import build_extras
+    t=build_extras.listed_tools(t)
     cut=(pt_today()-datetime.timedelta(days=29)).isoformat()
     rows=newest(fresh(t))
     full=[x for x in rows if (x.get("added") or "")>=cut and not x.get("catalog_only")]
