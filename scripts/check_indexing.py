@@ -70,17 +70,16 @@ def check_a2_homepage():
     title_ok = bool(title) and not re.search(r"\d[\d,]*\+?\s+AI Agents", title.group(1))
     tools = json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))
     n_tools = len(tools)
-    n_mcp = sum(1 for x in tools if x.get("category") == "MCP servers")
-    def _hfloor(v):
-        v = int(v or 0)
-        f = (v // 100) * 100
-        return f if f else v
-    want = f"({_hfloor(n_tools):,}+ AI agent tools & {_hfloor(n_mcp):,}+ MCP servers)"
-    vo_ok = want in s and f"({n_tools:,}+ AI Agents" not in s and "5,962" not in s
+    vo_ok = (
+        '"@type": "VideoObject"' not in s
+        and '"@type":"VideoObject"' not in s
+        and f"({n_tools:,}+ AI Agents" not in s
+        and "5,962" not in s
+    )
     nrev = len(re.findall(r"/tools/[^/<]+\.html", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
     reviewed_ok = f"data-live-reviewed>{nrev:,}" in s
     note(title_ok and vo_ok and reviewed_ok,
-         f"homepage counts: title has no catalog total; VideoObject uses {_hfloor(n_tools):,}+ / {_hfloor(n_mcp):,}+; {nrev:,} with full review pages"
+         f"homepage counts: title has no catalog total; no VideoObject JSON-LD; {nrev:,} with full review pages"
          + ("" if title_ok and vo_ok and reviewed_ok else "; title, VideoObject, or review-pages line mismatch"))
 
 
