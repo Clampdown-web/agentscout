@@ -8851,10 +8851,9 @@
 "images-design"
 ],
 "floowed": [
+"agent-memory",
 "vector-rag",
-"chat-app-agents",
-"email-agents",
-"vfx-compositing",
+"workflow-automation",
 "rules-config"
 ],
 "grigora-mcp": [],
@@ -16980,7 +16979,9 @@
 "liftchat": [],
 "lifttrack": [],
 "lightning-ai-visibility-data": [],
-"liliphant": [],
+"liliphant": [
+"agent-memory"
+],
 "limewire-agent-files": [],
 "limitguard-lead-verification": [
 "email-agents",
@@ -17149,7 +17150,8 @@
 "msg91": [
 "voice-phone",
 "chat-app-agents",
-"email-agents"
+"email-agents",
+"mcp-servers"
 ],
 "mx-verdict": [
 "email-agents"
@@ -18421,7 +18423,7 @@
 "sales-agents"
 ],
 "revenuebase": [
-"email-agents"
+"mcp-servers"
 ],
 "reversa": [
 "research-agents"

@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-09T01:16:40-08:00",
- "updated": "2026-12-09T01:16:40-08:00",
+ "generated": "2026-12-09T02:51:45-08:00",
+ "updated": "2026-12-09T02:51:45-08:00",
  "last_checked": "2026-12-09",
  "count": 6322,
  "total_tools": 6322,
@@ -92606,7 +92606,9 @@
    "description": "Floowed is the operations platform for solo operators and growing teams. AI agents are good at single tasks, but they get fragile once real volume hits. Floowed runs the whole operation instead. Every case stays open from start to finish: it gathers what's needed, reads messy documents, chases people until they reply, decides with your own rules, and writes the result back into your tools. Governed Brains give each workflow its own scoped memory, so it learns from past cases without everything seeing everything. Your rules decide, your people handle the exceptions, and every step is on record.",
    "key_features": [
     "Trial is free: 10,000 credits that expire after 30 days, no card needed. Core is $100, $175 or $249 a month (55,000 to 150,000 credits). Scale is $499 or $999 a month (325,000 or 700,000 credits) and adds single sign-on and role-based access. Annual billing saves 20%. Custom plans on request. Checked on the maker site 2 Dec 2026",
-    "Active"
+    "Active",
+    "Automate workflows",
+    "Give agents memory"
    ],
    "pricing": "Trial is free: 10,000 credits that expire after 30 days, no card needed. Core is $100, $175 or $249 a month (55,000 to 150,000 credits). Scale is $499 or $999 a month (325,000 or 700,000 credits) and adds single sign-on and role-based access. Annual billing saves 20%. Custom plans on request. Checked on the maker site 2 Dec 2026",
    "price_tag": "freemium",
@@ -92630,7 +92632,8 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "business agents"
+    "automate workflows",
+    "give agents memory"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/floowed.png",
@@ -224784,11 +224787,13 @@
    "category": "MCP servers",
    "description": "RevenueBase is a B2B data company. Its hosted MCP server lets compatible assistants search, enrich and verify business data with an account, and its public Company Lists page lets anyone browse market examples without signing in.",
    "key_features": [
-    "Freemium",
+    "Free to start with 500 free credits; pay-as-you-go credits and Unlimited plans.",
     "Active",
-    "Connect tools via mcp"
+    "Research the web",
+    "Connect tools via mcp",
+    "Sales & support"
    ],
-   "pricing": "Freemium",
+   "pricing": "Free to start with 500 free credits; pay-as-you-go credits and Unlimited plans.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -224809,7 +224814,9 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "connect tools via MCP"
+    "research the web",
+    "connect tools via MCP",
+    "sales & support"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/revenuebase.png",
@@ -248657,11 +248664,10 @@
    "category": "productivity",
    "description": "Offloop is an AI-native Slack alternative where people and AI agents work in the same channels. You mention an agent in a conversation and it uses the context your team already shared, asks for access when it needs it and posts updates in the thread, with files, schedules and connectors for Gmail, Slack, GitHub and more. Individual is $99 a month (20,000 credits/month) and Team is $999 a month (200,000 credits/month), with no per-seat fees. Enterprise is custom.",
    "key_features": [
-    "Paid",
-    "Active",
-    "Sales & support"
+    "Individual: $99 a month (20,000 credits each month). Team: $999 a month (200,000 credits each month), no per-seat fees. Enterprise: custom. Checked on the maker's pricing page 8 Dec 2026",
+    "Active"
    ],
-   "pricing": "Paid",
+   "pricing": "Individual: $99 a month (20,000 credits each month). Team: $999 a month (200,000 credits each month), no per-seat fees. Enterprise: custom. Checked on the maker's pricing page 8 Dec 2026",
    "price_tag": "paid",
    "platforms": [
     "Web"
@@ -248682,7 +248688,7 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "sales & support"
+    "productivity"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/offloop.png",
