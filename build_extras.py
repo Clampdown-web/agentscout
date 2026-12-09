@@ -731,10 +731,19 @@ CAT_INTRO={  # hand-written intros for categories added Oct 18, 2026 (others use
 }
 def catslug(c): return re.sub(r"[^a-z0-9]+","-",c.lower()).strip("-")
 def meta(x,n=155):
-    s=f'{x["name"]}: {x["description"].rstrip(".")}. {x["category"]} tool; pricing: {(x.get("pricing_detail") or x["pricing"])}.'
+    cat=f'{x["category"]} tool'
+    s=f'{x["name"]}: {x["description"].rstrip(".")}. {cat}; pricing: {(x.get("pricing_detail") or x["pricing"])}.'
     if len(s)<120: s+=" Alternatives and facts on AgentScout."
-    if len(s)>n: s=s[:n-1].rsplit(" ",1)[0].rstrip(",;:")+"…"
-    return s
+    if len(s)<=n: return s
+    # The category is a protected search term. A word-cut of the whole sentence
+    # drops it once the description is long, which fails the SEO lint on the next build.
+    suffix=f" {cat}."
+    head=f'{x["name"]}: {x["description"].rstrip(".")}.'
+    cut=head[:max(n-len(suffix)-1,0)].rsplit(" ",1)[0].rstrip(",;:.")
+    out=(cut+"…"+suffix) if cut else suffix.strip()
+    if len(out)>n:
+        out=out[:n-1].rsplit(" ",1)[0].rstrip(",;:")+"…"
+    return out
 import datetime as _dt
 from zoneinfo import ZoneInfo as _Z
 def week_new(x): return (not x.get("seed")) and x.get("added","")>=(_dt.datetime.now(_Z("America/Los_Angeles")).date()-_dt.timedelta(days=6)).isoformat()
