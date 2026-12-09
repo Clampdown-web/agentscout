@@ -158,6 +158,8 @@ def detect(m):
 
 # GitHub Pages ignores _redirects. These paths are real HTML forwarders and must not be deleted or rewritten.
 HTML_FORWARDERS = {"mcp/link-status.html"}
+# Cloudflare already 301s this path. A file here would shadow that redirect.
+CF_ONLY = {"categories/models.html"}
 
 def ensure_cf_redirects():
     """Drop _redirects rules for HTML forwarders. The rule is harmless on Cloudflare and ignored on GitHub Pages."""
@@ -197,7 +199,9 @@ def run():
         if not src.endswith(".html") or not (dst.endswith(".html") or dst.endswith("/") or dst == ""):
             print("redirects: skip bad paths", src, "->", dst)
             continue
-        if src in HTML_FORWARDERS:
+        if src in HTML_FORWARDERS or src in CF_ONLY:
+            if src in CF_ONLY and os.path.exists(src):
+                os.remove(src)
             continue
         if src in live:
             print("redirects: page is live again, skip", src)
