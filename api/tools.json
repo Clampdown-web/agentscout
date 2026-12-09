@@ -224778,18 +224778,18 @@
   {
    "name": "RevenueBase",
    "slug": "revenuebase",
-   "url": "https://docs.revenuebase.ai/docs/getting-started/mcp",
-   "website": "https://docs.revenuebase.ai/docs/getting-started/mcp",
+   "url": "https://revenuebase.ai/companies",
+   "website": "https://revenuebase.ai/companies",
    "github": "",
    "category": "MCP servers",
-   "description": "Find B2B contacts, inspect audience coverage, enrich emails, and verify deliverability.",
+   "description": "RevenueBase is a B2B data company. Its hosted MCP server lets compatible assistants search, enrich and verify business data with an account, and its public Company Lists page lets anyone browse market examples without signing in.",
    "key_features": [
-    "See site",
+    "Freemium",
     "Active",
     "Connect tools via mcp"
    ],
-   "pricing": "See site",
-   "price_tag": "unknown",
+   "pricing": "Freemium",
+   "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
    ],
