@@ -235,13 +235,16 @@ def soc_row(x):
 
 REL=build_related.pick(t)  # similarity + load-balanced, so no tool in a category is left unlinked
 build_rich.REL=REL
+import link_health as _lh
+_LH=_lh.load()
 for x in t:
-    rel=REL[x["slug"]]
+    rel=[y for y in REL[x["slug"]] if not _lh.is_hidden_row(_lh.tool_row(y["slug"], _LH))]
     relh="".join(f'<a class="card" href="{y["slug"]}.html"><div class="ct">{build_extras.ico(y,"../","sm")}<h3 style="flex:1">{e(y["name"])}</h3></div><p>{e(y["description"])}</p></a>' for y in rel)
     facts=[("Category",x["category"]+(" · "+", ".join(x["tags"]) if x.get("tags") else "")),("Audience","For builders" if x["audience"]=="builders" else "Ready to use"),("Pricing",(x.get("pricing_detail") or x["pricing"])),("Maturity",x["maturity"])]
     if x.get("github_stars") is not None: facts.append(("GitHub stars",f'{x["github_stars"]:,} (as of {x.get("stars_checked") or x["verified"]})'))
     if x.get("added"): facts.append(("Added",x["added"]))
-    facts.append(("Link checked",x["verified"]))
+    _checked=_lh.checked_day(x, _LH)
+    facts.append(("Link checked",_checked))
     fh="".join(f"<dt>{e(a)}</dt><dd>{e(b)}</dd>" for a,b in facts)
     g=GH.get(x["slug"]) or {}
     if g.get("release_tag") and x.get("github"):
@@ -254,15 +257,23 @@ for x in t:
     prim=build_extras.su(x.get("website") or x["url"])
     # link_status "dead" keeps the stored URL so one field can bring the button back,
     # and stops this build from publishing that URL. An empty or non-http target does too.
-    _dead=str(x.get("link_status") or "").strip().lower()=="dead"
-    _link="" if _dead or not str(prim).startswith("http") else prim
+    # Link health (Dec 9 2026) uses the same treatment when the check classified the
+    # site as dead, and when the listing is hidden. With no health row this is the
+    # manual flag alone, so the page stays as it was.
+    _hrow=_lh.tool_row(x["slug"], _LH)
+    _manual_dead=str(x.get("link_status") or "").strip().lower()=="dead"
+    _health_dead=bool(_hrow and _hrow.get("classification")=="dead" and _hrow.get("unavailable_since") and not _hrow.get("resolved_on"))
+    _hide=_lh.is_hidden_row(_hrow)
+    _unavail=_lh.is_unavailable_row(_hrow)
+    _dead=_manual_dead or _health_dead
+    _link="" if _dead or _hide or not str(prim).startswith("http") else prim
     host=re.sub(r"^https?://(www\.)?","",prim).split("/")[0]
     gh=build_extras.su(x.get("github","")) if x.get("github") else ""
     ghb=f' <a class="btn" href="{e(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' if gh and gh!=prim else ""
     # maker-requested setup/docs link (tools.json "docs_url" + optional "docs_label"); no button when empty
     if x.get("docs_url"): ghb+=f' <a class="btn" href="{e(x["docs_url"])}" target="_blank" rel="noopener noreferrer">{e(x.get("docs_label") or "Docs")} ↗</a>'
     aud="builders" if x["audience"]=="builders" else "people who want a ready-to-use product"
-    about=f'<h2 style="font-size:16px;margin-bottom:10px">About {e(x["name"])}</h2><p style="margin:0 0 28px">{e(x["name"])} is listed in our {e(x["category"])} category and is aimed at {aud}. {e(x["description"])} Pricing, as the maker states it: {e((x.get("pricing_detail") or x["pricing"]))}. Maturity: {e(x["maturity"])}. We last checked the official link on {e(x["verified"])}.</p>'
+    about=f'<h2 style="font-size:16px;margin-bottom:10px">About {e(x["name"])}</h2><p style="margin:0 0 28px">{e(x["name"])} is listed in our {e(x["category"])} category and is aimed at {aud}. {e(x["description"])} Pricing, as the maker states it: {e((x.get("pricing_detail") or x["pricing"]))}. Maturity: {e(x["maturity"])}. We last checked the official link on {e(_checked)}.</p>'
     maker_cta='<p class="quiet-feature"><a href="../sponsor.html">Get featured</a></p>'
     botstore=""
     out=tpl.replace("{{META}}",e(build_extras.meta(x))).replace("{{MAKER_CTA}}",maker_cta).replace("{{ABOUT}}",about).replace("{{BOTSTORE}}",botstore).replace("{{CATSLUG}}",build_extras.catslug(x["category"]))
@@ -278,7 +289,9 @@ for x in t:
     # Maker text stays escaped with e(); the dead-link sentence is escaped the same way.
     _raw_note=x.get("status_note") or ""
     _note=e(x["status_note"]) if _raw_note else ""
-    if _dead:
+    if _hide:
+        _note=""
+    elif _dead:
         _raw=str(x.get("checked") or "")[:10]
         try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
         except Exception: _when="Dec 2, 2026"
@@ -290,6 +303,14 @@ for x in t:
         if _arch or (not x.get("repo_archived") and not _dead):
             out=out.replace('<div class="badges">','<div class="badges"><span class="b warn">'+(("Discontinued" if "discontinued" in x.get("maturity","").lower() else "Archived") if _arch else "No recent updates")+'</span>',1)
         out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p><p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ '+_note+'</p>',1)
+    if _unavail:
+        out=out.replace('<div class="badges">','<div class="badges">'+_lh.unavailable_badge(),1)
+    if _hide:
+        _alts=[y for y in t if y.get("category")==x.get("category") and y.get("slug")!=x["slug"] and not _lh.is_hidden_row(_lh.tool_row(y["slug"], _LH))][:3]
+        _alt_html=("<p>Similar tools in this category: "+", ".join(f'<a href="{e(y["slug"])}.html">{e(y["name"])}</a>' for y in _alts)+".</p>") if _alts else ""
+        _block='<p class="statusnote" role="note" style="margin:-6px 0 16px;padding:10px 14px;border:1px solid #b45309;border-radius:10px;font-size:14px">⚠️ This tool appears to be unavailable.</p>'+_alt_html
+        out=out.replace('<p class="lede">'+e(x["description"])+'</p>','<p class="lede">'+e(x["description"])+'</p>'+_block,1)
+        out=build_extras.add_noindex(out)
     # Paid placement (Dec 5 2026, category/tool PR): a tool with an active paid Fast-Track or
     # Category Pin shows the same Sponsored badge it gets in the Featured block. The badge follows
     # featured.json paid entries that have not expired, so it drops when the entry expires.

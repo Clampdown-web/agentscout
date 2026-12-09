@@ -25,6 +25,13 @@ def _RV():
         try: _rvc=json.load(open("reviews.json")).get("tools",{})
         except Exception: _rvc={}
     return _rvc
+def _hidden_tool(slug):
+    import sys
+    from pathlib import Path
+    p=str(Path(__file__).resolve().parent/"scripts")
+    if p not in sys.path: sys.path.insert(0,p)
+    import link_health
+    return link_health.is_hidden_slug(slug)
 def annotate():
     sm=open("sitemap.xml").read()
     locs=re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>",sm)
@@ -46,6 +53,7 @@ def annotate():
         a=[f'data-pagefind-filter="type:{ptype(p)}"']; date=lm; kw=""
         if p.startswith("tools/"):
             x=tools.get(p[6:-5])
+            if x and _hidden_tool(x.get("slug")): continue
             if x:
                 a+=[f'data-pagefind-filter="pricing:{_price(x.get("pricing"))}"',f'data-pagefind-filter="category:{html.escape(x["category"])}"']
                 if (x.get("pricing") or "").lower().startswith("open"): a.append('data-pagefind-filter="open source:Yes"')

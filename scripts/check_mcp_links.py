@@ -1,4 +1,4 @@
-"""MCP link check (Oct 22 2026): requests every MCP server's listed link (and GitHub repo when set) and writes
+"""MCP link check (Oct 22 2026): requests each due MCP server's listed link (and GitHub repo when set) and writes
 data/mcp_link_status.json. Read by build_aicite.py for /mcp/link-status.html. Run before a build; network only here.
 
 The population is every MCP server in tools.json, including catalog_only. A catalog-only
@@ -7,6 +7,11 @@ server with no row yet is unverified and is not part of the live percentage.
 A bot status of 403, 406, 429, or 5xx (including Cloudflare 520/523), or a timeout, is retried
 once with a browser GET before it can count as down. An http URL that still returns 5xx is
 retried once as https. A GitHub 404 is a github_404 note, not a down row, when the site URL is OK.
+
+Cadence (Dec 9 2026, docs/link-health.md): --tiered is the default. Tools added in the last
+30 days and tools that are already failing are checked every day. The rest are split into
+7 stable slices so each is checked once a week. --all forces a full pass. --dry-run prints
+the plan and does not open the network. The separate MCP handshake job is not this script.
 """
 import json,os,sys,socket,ipaddress,urllib.parse,datetime as d,zoneinfo as z,urllib.request,urllib.error,concurrent.futures as cf
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
@@ -52,11 +57,41 @@ def _get(op,u,headers,timeout):
         r=op(urllib.request.Request(u,headers=headers,method="GET"),timeout=timeout); return r.status
     except urllib.error.HTTPError as ex: return ex.code
     except Exception: return 0
-def probe(u, opener=None):
-    """HTTP status; 0 = no response. A TLS failure, timeout or reset for our bot UA that a browser UA gets past
-    (or a box-only TLS failure) is reported as 403 = "Reachable, blocks automated checks", not "Not responding".
-    403, 406, 429, and 5xx (Cloudflare 520/523 included) get one browser GET first; a passing browser status is kept."""
-    if not public(u): return 0  # skipped: non-public or unresolvable host
+def dns_state(host):
+    """ok, nxdomain, or error. NXDOMAIN is a dead signal. A timeout stays an error."""
+    if not host: return "error"
+    try:
+        socket.getaddrinfo(host, None)
+        return "ok"
+    except socket.gaierror as ex:
+        msg=str(ex).lower()
+        nx={-2, -5, getattr(socket, "EAI_NONAME", -2), getattr(socket, "EAI_NODATA", -5)}
+        if ex.errno in nx or "name or service not known" in msg or "nodename nor servname" in msg or "no address associated" in msg:
+            return "nxdomain"
+        return "error"
+    except Exception:
+        return "error"
+PARK_HOSTS=("sedo.com","sedoparking.com","dan.com","afternic.com","hugedomains.com","parkingcrew.net","above.com","bodis.com")
+PARK_PHRASES=("this domain is for sale","buy this domain","this domain may be for sale","domain is for sale","hugedomains","sedoparking")
+def looks_parked(url, body):
+    """Parking-provider host or a for-sale phrase in the first part of the page."""
+    host=(urllib.parse.urlsplit(url or "").hostname or "").lower()
+    if host.startswith("www."): host=host[4:]
+    if any(host==p or host.endswith("."+p) for p in PARK_HOSTS): return True
+    text=(body or "")[:12000].lower()
+    if any(p in text for p in PARK_PHRASES): return True
+    if "godaddy" in text and ("parking" in text or "for sale" in text or "is parked" in text): return True
+    if "afternic" in text and "for sale" in text: return True
+    if "dan.com" in text and "for sale" in text: return True
+    if "is parked" in text and ("domain" in text or "godaddy" in text): return True
+    return False
+def _probe_result(u, opener=None):
+    """(code, meta). meta.dns is set when the host is not a public address. meta.tls marks a TLS failure stored as 403."""
+    meta={"dns":None,"tls":False}
+    if not public(u):
+        host=urllib.parse.urlsplit(u or "").hostname
+        meta["dns"]=dns_state(host) if host else "error"
+        return 0, meta  # skipped: non-public or unresolvable host
     op=opener or OPEN
     err=None
     code=None
@@ -68,14 +103,37 @@ def probe(u, opener=None):
         except Exception as ex: err=ex
     if code is not None and _hard(code):
         b=_get(op,u,BUA,25)
-        return b if _pass(b) else code
-    if code is not None: return code
-    if err is None: return 0
+        return (b if _pass(b) else code), meta
+    if code is not None: return code, meta
+    if err is None: return 0, meta
     try:
-        r=op(urllib.request.Request(u,headers=BUA,method="GET"),timeout=25); return r.status if r.status>=400 else 403
-    except urllib.error.HTTPError as ex: return ex.code if ex.code not in (200,) else 403
+        r=op(urllib.request.Request(u,headers=BUA,method="GET"),timeout=25); return (r.status if r.status>=400 else 403), meta
+    except urllib.error.HTTPError as ex: return (ex.code if ex.code not in (200,) else 403), meta
     except Exception as ex2:
-        return 403 if (_tls(err) or _tls(ex2)) else 0
+        if _tls(err) or _tls(ex2):
+            meta["tls"]=True
+            return 403, meta
+        return 0, meta
+def probe(u, opener=None):
+    """HTTP status; 0 = no response. A TLS failure, timeout or reset for our bot UA that a browser UA gets past
+    (or a box-only TLS failure) is reported as 403 = "Reachable, blocks automated checks", not "Not responding".
+    403, 406, 429, and 5xx (Cloudflare 520/523 included) get one browser GET first; a passing browser status is kept."""
+    return _probe_result(u, opener)[0]
+def _snippet(u, opener=None, limit=12000):
+    """First bytes of a GET, for the parking-page check. Empty when the read fails."""
+    op=opener or OPEN
+    try:
+        r=op(urllib.request.Request(u,headers=UA,method="GET"),timeout=20)
+        data=r.read(limit)
+        final=r.geturl() if hasattr(r,"geturl") else u
+    except urllib.error.HTTPError as ex:
+        try: data=ex.read(limit)
+        except Exception: data=b""
+        final=u
+    except Exception:
+        return "", u
+    if isinstance(data, bytes): data=data.decode("utf-8","replace")
+    return str(data or ""), final or u
 def check_link(u, opener=None):
     """Probe u. An http URL that still returns 5xx is retried once as https."""
     code=probe(u, opener)
@@ -85,12 +143,30 @@ def check_link(u, opener=None):
             c2=probe(https, opener)
             if _pass(c2): return c2,"https works"
     return code,None
+def inspect_link(u, opener=None):
+    """check_link plus DNS, TLS, and parked-page signals. Does not change check_link's call pattern."""
+    code, meta=_probe_result(u, opener)
+    note=None
+    used=u
+    if isinstance(u,str) and u.startswith("http://") and isinstance(code,int) and 500<=code<=599:
+        https="https://"+u[len("http://"):]
+        if https!=u and public(https):
+            c2, meta2=_probe_result(https, opener)
+            if _pass(c2):
+                code, note, meta, used=c2, "https works", meta2, https
+    parked=False
+    if isinstance(code,int) and 200<=code<400:
+        body, final=_snippet(used, opener)
+        parked=looks_parked(final or used, body)
+    return {"code":code,"note":note,"dns":meta.get("dns"),"parked":parked,"tls":bool(meta.get("tls"))}
 def numeric_codes(row):
     return {k:c for k,c in (row or {}).items() if isinstance(c,int)}
 def ok_code(c,v):
     """Unchanged live rule: 200-399 or 405, and 401/403/429 when GitHub is OK or it is the only code."""
     return (200<=c<400) or c==405 or (c in (401,403,429) and (200<=v.get("github",0)<400 or len(v)==1))
 def is_down(row):
+    notes=[p.strip() for p in str((row or {}).get("note") or "").split(";")]
+    if "parked" in notes or "nxdomain" in notes: return True
     nums=numeric_codes(row)
     return not all(ok_code(c,nums) for c in nums.values())
 def link_row(url_code, github_code=None, note=None):
@@ -110,51 +186,83 @@ def link_row(url_code, github_code=None, note=None):
 def mcp_targets(tools):
     """Every MCP server, including catalog_only. The daily run does not skip the bulk import."""
     return [x for x in tools if x.get("category")=="MCP servers"]
-def _only(argv):
-    only=[]
-    i=0
-    while i<len(argv):
-        a=argv[i]
-        if a=="--slug":
-            if i+1>=len(argv): raise SystemExit("--slug needs a value")
-            only.append(argv[i+1]); i+=2; continue
-        if a.startswith("--slug="):
-            only.append(a.split("=",1)[1]); i+=1; continue
-        raise SystemExit(f"unknown arg {a}")
-    return only
 def _write(doc):
     open("data/mcp_link_status.json","w").write(json.dumps(doc,indent=1))
+def _status_row(parts):
+    """Stored mcp_link_status row from inspect_link dicts."""
+    url=parts.get("url")
+    gh=parts.get("github")
+    if url is None and gh is not None:
+        row={"github":gh["code"]}
+        notes=[n for n in (gh.get("note"), "parked" if gh.get("parked") else None, "nxdomain" if gh.get("dns")=="nxdomain" else None, "tls" if gh.get("tls") else None) if n]
+        if notes: row["note"]="; ".join(notes)
+        return row
+    notes=[n for n in (
+        url.get("note") if url else None,
+        "parked" if url and url.get("parked") else None,
+        "nxdomain" if url and url.get("dns")=="nxdomain" else None,
+        "tls" if url and url.get("tls") else None,
+        gh.get("note") if gh else None,
+    ) if n]
+    return link_row(url["code"], gh["code"] if gh else None, "; ".join(notes) if notes else None)
 def main(argv=None):
+    from collections import Counter
+    import link_health as lh
     argv=list(sys.argv[1:] if argv is None else argv)
-    only=_only(argv)
-    t=mcp_targets(json.load(open("tools.json")))
-    if only:
-        want=set(only)
-        t=[x for x in t if x["slug"] in want]
-        missing=want-{x["slug"] for x in t}
+    opts=lh.parse_args(argv)
+    tools=json.load(open("tools.json"))
+    pop=lh.population(tools, "mcp")
+    if opts.only:
+        want=set(opts.only)
+        pop=[x for x in pop if x["slug"] in want]
+        missing=want-{x["slug"] for x in pop}
         if missing: raise SystemExit("unknown slug: "+", ".join(sorted(missing)))
+    health=lh.load()
+    today=lh.pt_today()
+    if opts.only:
+        chosen=[(x,"slug") for x in pop if lh.links_of(x)]
+    else:
+        chosen=lh.select(pop, health, today, "all" if opts.mode=="all" else "tiered")
+    print(lh.format_header(today))
+    print(lh.format_plan("mcp", mcp_targets(tools), chosen, today))
+    if opts.dry:
+        print("dry-run: no network, no files written")
+        return 0
     jobs={}
-    for x in t:
-        jobs[(x["slug"],"url")]=x["url"]
-        if x.get("github") and x["github"]!=x["url"]: jobs[(x["slug"],"github")]=x["github"]
+    for x,_tier in chosen:
+        for key,url in lh.links_of(x).items():
+            jobs[(x["slug"],key)]=url
     raw={}
     with cf.ThreadPoolExecutor(24) as ex:
-        fs={ex.submit(check_link,u):k for k,u in jobs.items()}
+        fs={ex.submit(inspect_link,u):k for k,u in jobs.items()}
         for f in cf.as_completed(fs): raw.setdefault(fs[f][0],{})[fs[f][1]]=f.result()
-    out={}
+    out={slug:_status_row(parts) for slug,parts in raw.items()}
+    archived=lh.archived_slugs()
+    obs={}
     for slug,parts in raw.items():
-        url_code,url_note=parts["url"]
-        gh=parts.get("github")
-        notes=[n for n in (url_note, gh[1] if gh else None) if n]
-        out[slug]=link_row(url_code, gh[0] if gh else None, "; ".join(notes) if notes else None)
-    if only:
-        doc=json.load(open("data/mcp_link_status.json"))
-        res=doc.setdefault("results",{})
-        for slug,row in out.items(): res[slug]=row
-        _write(doc)
-    else:
+        found=lh.observation(parts, archived, slug)
+        if found: obs[slug]=found
+    queue=lh.load_queue()
+    tiers=Counter(tier for _x,tier in chosen if tier in ("new","failing","weekly"))
+    by={x["slug"]:x for x,_tier in chosen}
+    results=lh.apply_observations(health, obs, by, today, "mcp", tiers, queue, update_last_run=not opts.only)
+    full=opts.mode=="all" and not opts.only
+    if full:
         now=d.datetime.now(z.ZoneInfo("America/Los_Angeles"))
         _write({"checked":now.strftime("%Y-%m-%d %H:%M"),"tz":"America/Los_Angeles","includes_catalog_only":True,"results":dict(sorted(out.items()))})
+    else:
+        try: doc=json.load(open("data/mcp_link_status.json"))
+        except Exception: doc={"tz":"America/Los_Angeles","includes_catalog_only":True,"results":{}}
+        res=doc.setdefault("results",{})
+        for slug,row in out.items(): res[slug]=row
+        doc["results"]=dict(sorted(res.items()))
+        _write(doc)
+    lh.save(health)
+    lh.save_queue(queue)
     bad=sum(1 for v in out.values() if is_down(v))
-    print(f"checked {len(jobs)} links for {len(out)} MCP servers; {bad} broken links")
+    print(
+        f"checked {len(jobs)} links for {len(out)} MCP servers; {bad} broken links; "
+        f"ok {results.get('ok',0)}, temporary {results.get('temporary',0)}, dead {results.get('dead',0)}"
+    )
+    return 0
 if __name__=="__main__": main()
