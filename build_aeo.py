@@ -548,7 +548,7 @@ def write_llms_full(t):
         "",
         "---",
         "",
-        "## Category-by-Category Comparison Tables (All 40 Categories)",
+        f"## Category-by-Category Comparison Tables (All {len(cats)} Categories)",
         "",
         "Each category section below summarizes the verified tool count, open-source count, free/freemium count, and local/self-hosted count, followed by the top ranked tools in that category.",
         "",
