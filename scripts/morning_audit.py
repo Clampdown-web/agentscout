@@ -14,6 +14,7 @@ not an artifact failure. A measurement file that is absent is UNVERIFIED, not a 
 """
 from __future__ import annotations
 
+import html
 import json
 import os
 import re
@@ -29,8 +30,11 @@ STALE_ROOT = Path("/workspace/agent-tool-finder")
 SUBMIT_URL = "https://api.agentscouthq.com/submit"
 MCP_URL = "https://mcp.agentscouthq.com/mcp"
 ALLOWED_ORIGIN = "https://agentscouthq.com"
-# sponsor.html is frozen and keeps its own header and footer (docs/pipeline.md).
-NAV_SKIP = {"404.html", "google823b89b55b70e740.html", "sponsor.html"}
+# sponsor.html is hand-built and keeps its own header and footer (docs/pipeline.md).
+# It is not skipped: header and footer links are compared to the frozen snapshot.
+NAV_SKIP = {"404.html", "google823b89b55b70e740.html"}
+FROZEN_NAV_PAGES = {"sponsor.html"}
+FROZEN_NAV_SNAPSHOT = "data/frozen_nav_snapshots.json"
 LAB_SOURCES = {"lab-lighthouse", "lab-pagespeed", "lab-unthrottled-benchmark"}
 FIELD_SOURCES = {"field-crux", "field-search-console"}
 BENCHMARK_SOURCE = "lab-unthrottled-benchmark"
@@ -164,7 +168,7 @@ def nav_footer_problems(root: Path, tool_count: int) -> list[str]:
     checked = 0
     for path in sorted(root.glob("**/*.html")):
         rel = path.relative_to(root).as_posix()
-        if rel in NAV_SKIP or rel.startswith(("reports/", "widgets/", "preview/", "pagefind/")):
+        if rel in NAV_SKIP or rel in FROZEN_NAV_PAGES or rel.startswith(("reports/", "widgets/", "preview/", "pagefind/")):
             continue
         text = path.read_text(encoding="utf-8", errors="ignore")
         nav = re.search(r"<nav[^>]*>(.*?)</nav>", text, re.S)
@@ -196,6 +200,7 @@ def nav_footer_problems(root: Path, tool_count: int) -> list[str]:
         )
     if dup_pages:
         problems.append(f"duplicate header menu buttons on {len(dup_pages)} pages")
+    problems.extend(frozen_nav_problems(root))
     return problems
 
 
@@ -278,9 +283,86 @@ def _video_guides_pair(items: list[dict]) -> bool:
     return len(drawer) == 1 and len(panel) == 1
 
 
+def _region_links(html_text: str, tag: str) -> list[dict[str, str]] | None:
+    """href and visible text for every anchor inside the first tag. None if the tag is absent."""
+    match = re.search(rf"<{tag}\b[^>]*>(.*?)</{tag}>", html_text, re.S | re.I)
+    if not match:
+        return None
+    links = []
+    for attrs, inner in re.findall(r"<a\b([^>]*)>(.*?)</a>", match.group(1), re.S | re.I):
+        href = html.unescape(_attr(attrs, "href")).strip()
+        if not href:
+            continue
+        links.append({"href": href, "text": _link_text(html.unescape(inner))})
+    return links
+
+
+def frozen_nav_links(html_text: str) -> dict[str, list[dict[str, str]] | None]:
+    """Header-nav and footer links only. Body copy is not part of the snapshot."""
+    return {
+        "header_nav": _region_links(html_text, "header"),
+        "footer": _region_links(html_text, "footer"),
+    }
+
+
+def frozen_nav_problems(root: Path) -> list[str]:
+    """Hand-built pages must match data/frozen_nav_snapshots.json link for link."""
+    snapshot_path = root / FROZEN_NAV_SNAPSHOT
+    if not snapshot_path.is_file():
+        return [f"{FROZEN_NAV_SNAPSHOT} is missing"]
+    try:
+        snapshot = json.loads(snapshot_path.read_text(encoding="utf-8"))
+    except json.JSONDecodeError as exc:
+        return [f"{FROZEN_NAV_SNAPSHOT} is not valid JSON ({exc})"]
+    if not isinstance(snapshot, dict):
+        return [f"{FROZEN_NAV_SNAPSHOT} is not an object"]
+    problems = []
+    for rel in sorted(FROZEN_NAV_PAGES):
+        page = _read(root, rel)
+        if not page:
+            problems.append(f"{rel} is missing, so its frozen nav snapshot cannot be checked")
+            continue
+        expected = snapshot.get(rel)
+        if not isinstance(expected, dict):
+            problems.append(f"{FROZEN_NAV_SNAPSHOT} is missing {rel}")
+            continue
+        found = frozen_nav_links(page)
+        if found["header_nav"] is None:
+            problems.append(f"{rel} is missing a header")
+        elif not isinstance(expected.get("header_nav"), list) or found["header_nav"] != expected.get("header_nav"):
+            problems.append(f"{rel} header nav does not match the frozen snapshot")
+        if found["footer"] is None:
+            problems.append(f"{rel} is missing a footer")
+        elif not isinstance(expected.get("footer"), list) or found["footer"] != expected.get("footer"):
+            problems.append(f"{rel} footer does not match the frozen snapshot")
+    return problems
+
+
+def _element_ids(html_text: str) -> set[str]:
+    return set(re.findall(r"""\bid\s*=\s*["']([^"']+)["']""", html_text))
+
+
+def _submit_href_allowed(href: str, bases: tuple[str, ...], ids: set[str]) -> bool:
+    """A bare submit URL is allowed. A #anchor is allowed only when submit.html has that id."""
+    if href in bases:
+        return True
+    for base in bases:
+        prefix = base + "#"
+        if not href.startswith(prefix):
+            continue
+        anchor = href[len(prefix):]
+        if not anchor or "#" in anchor or "?" in anchor:
+            return False
+        return anchor in ids
+    return False
+
+
 def submit_link_problems(root: Path) -> list[str]:
     problems = []
     checked = 0
+    submit = root / "submit.html"
+    form = submit.read_text(encoding="utf-8", errors="ignore") if submit.is_file() else ""
+    ids = _element_ids(form)
     for path in sorted(root.glob("**/*.html")):
         rel = path.relative_to(root).as_posix()
         if rel.startswith(("preview/", "data/", "pagefind/", "reports/")):
@@ -301,14 +383,12 @@ def submit_link_problems(root: Path) -> list[str]:
         expected = ("../" * depth) + "submit.html"
         bases = (expected, "/submit.html", "https://agentscouthq.com/submit.html")
         for href in re.findall(r"<a[^>]+href=[\"']([^\"']+)[\"'][^>]*>[^<]*Submit a tool", text, re.I):
-            if href not in bases and not any(href.startswith(base + "#") for base in bases):
+            if not _submit_href_allowed(href, bases, ids):
                 problems.append(f"{rel} bad Submit a tool href={href}")
         if "issues/new?labels=submission" in text and rel != "submit.html":
             problems.append(f"{rel} contains a legacy GitHub submission link")
     if checked == 0:
         problems.append("no pages checked for Submit a tool")
-    submit = root / "submit.html"
-    form = submit.read_text(encoding="utf-8", errors="ignore") if submit.is_file() else ""
     if 'id="sf"' not in form or 'id="sbtn"' not in form or "https://api.agentscouthq.com/submit" not in form:
         problems.append("submit.html is missing #sf, #sbtn, or the submit endpoint")
     return problems[:8]
@@ -371,7 +451,11 @@ def record_coverage(result: AuditResult, root: Path, tool_count: int) -> None:
     import verify_4tier_ctas
     import verify_bot_zip_packages
 
-    result.settle("nav-footer", nav_footer_problems(root, tool_count), "nav and footer match on the pages that have both")
+    result.settle(
+        "nav-footer",
+        nav_footer_problems(root, tool_count),
+        "nav and footer match on the pages that have both, and sponsor.html matches the frozen snapshot",
+    )
     result.settle("submit-links", submit_link_problems(root), "Submit a tool links resolve and the form endpoint is present")
     result.settle("scroll-arrows", scroll_problems(root), "app.js creates the buttons and styles.css keeps them")
     packs = root / "bot-packages" / "25-agent-packs"
