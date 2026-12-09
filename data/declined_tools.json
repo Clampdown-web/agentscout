@@ -1,0 +1,65 @@
+[
+  {
+    "slug": "affine",
+    "name": "AFFiNE",
+    "domains": ["affine.pro"],
+    "declined_on": "2026-12-03",
+    "reason": "AI is a side feature"
+  },
+  {
+    "slug": "scanmysaas",
+    "name": "ScanMySaaS",
+    "domains": ["scanmysaas.com"],
+    "declined_on": "2026-12-03",
+    "reason": "AI optional extra"
+  },
+  {
+    "slug": "valuedge",
+    "name": "ValuEdge",
+    "domains": ["valuedge.app"],
+    "declined_on": "2026-12-03",
+    "reason": "market data feed out of scope"
+  },
+  {
+    "slug": "ai-character-swap",
+    "name": "AI Character Swap",
+    "domains": ["aicharacterswap.org"],
+    "declined_on": "2026-11-30",
+    "reason": "face/performer swap policy"
+  },
+  {
+    "slug": "airapvideomk",
+    "name": "AiRapVideoMK",
+    "domains": ["airapvideomk.com"],
+    "declined_on": "2026-12-08",
+    "reason": "rap-video clone family"
+  },
+  {
+    "slug": "tilla",
+    "name": "TILLA",
+    "domains": ["tillacrypto.com"],
+    "declined_on": "2026-12-04",
+    "reason": "crypto/financial data feed out of scope"
+  },
+  {
+    "slug": "webdrift-website-assistant",
+    "name": "WebDrift Website Assistant",
+    "domains": ["webdrift.io"],
+    "declined_on": "2026-12-05",
+    "reason": "agency setup service, not self-serve"
+  },
+  {
+    "slug": "common-ground",
+    "name": "Common Ground",
+    "domains": ["common-ground-agents.minna.chatgpt.site"],
+    "declined_on": "2026-12-05",
+    "reason": "ChatGPT-hosted page only, no own site or repo"
+  },
+  {
+    "slug": "onehop",
+    "name": "OneHop",
+    "domains": ["onehop.ai"],
+    "declined_on": "2026-12-05",
+    "reason": "model reseller gateway"
+  }
+]

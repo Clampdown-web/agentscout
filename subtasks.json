@@ -22831,22 +22831,6 @@
 "video",
 "images-design"
 ],
-"scanmysaas": [
-"planning-tasks"
-],
-"affine": [
-"planning-tasks",
-"text-to-sql",
-"vector-rag",
-"local-models",
-"ide-agents",
-"video-editing"
-],
-"valuedge": [
-"planning-tasks",
-"research-agents",
-"mcp-servers"
-],
 "openlegion": [
 "voice-phone"
 ],
@@ -22857,16 +22841,6 @@
 "hinge-mcp": [
 "planning-tasks",
 "computer-use"
-],
-"tilla": [
-"planning-tasks"
-],
-"ai-character-swap": [
-"trading-agents",
-"agent-payments",
-"video-editing",
-"video",
-"images-design"
 ],
 "audiointotext": [
 "planning-tasks",
@@ -22925,10 +22899,6 @@
 "video"
 ],
 "unblurpic": [],
-"airapvideomk": [
-"video-editing",
-"video"
-],
 "nano2image": [
 "planning-tasks",
 "ide-agents",

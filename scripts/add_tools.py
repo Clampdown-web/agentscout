@@ -11,6 +11,7 @@ import os,sys,json,re,io,requests,concurrent.futures as cf
 from urllib.parse import urljoin,urlparse
 sys.path.insert(0,'scripts'); from dedupe_check import norm,dom,keys
 from takedown_blocklist import blocked as _takedown_blocked
+from declined_tools import log_line as _declined_log, match_tool as _declined_match
 from maker_flag import is_submission_source, stamp_new
 from check_mcp_links import public
 UA={"User-Agent":"Mozilla/5.0 (X11; Linux x86_64) AppleWebKit/537.36 Chrome/124 Safari/537.36"}
@@ -186,6 +187,10 @@ if __name__=="__main__":
     ks=keys([e])
     if _takedown_blocked(name=e.get("name",""), url=e.get("url",""), website=e.get("website",""), slug=e.get("slug",""), repo=e.get("repo") or e.get("github") or ""):
       skipped.setdefault("blocklist",[]).append(e["name"]); continue
+    _declined=_declined_match(e)
+    if _declined:
+      print(_declined_log({"name":e.get("name") or "","slug":e.get("slug") or "","why":_declined["why"],"reason":_declined["reason"]}))
+      skipped.setdefault("declined",[]).append(e["name"]); continue
     if not e["slug"] or e["slug"] in slugs or ks["name"]&K["name"] or ks["domain"]&K["domain"] or ks["repo"]&K["repo"]:
       skipped.setdefault("duplicate",[]).append(e["name"]); continue
     for k in K: K[k]|=ks[k]

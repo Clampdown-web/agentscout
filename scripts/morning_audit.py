@@ -805,6 +805,8 @@ def predeploy(root: Path) -> AuditResult:
     if (root / "sitemap.xml").is_file():
         import content_check
         result.settle("content", content_check.problems(root), "templates have their promised content; tool pages are indexable except Kagi Search")
+    import check_declined
+    result.settle("declined", check_declined.problems(root), "no declined submission is in tools.json or a tool page")
     result.later("postdeploy-http: Stripe Checkout, live page counts, Cloudflare headers, and the cloner block run in --live")
     result.later(
         "postdeploy-vitals: predeploy requires data/cwv-seo-benchmark.json (current live) and "
