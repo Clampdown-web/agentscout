@@ -565,7 +565,7 @@
   "pricing": "See site"
  },
  "agentproof": {
-  "link": "Error",
+  "link": "OK",
   "name": "AgentProof",
   "pricing": "See site"
  },
@@ -1140,7 +1140,7 @@
   "pricing": "See site"
  },
  "annas-mcp": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Annas MCP",
   "pricing": "Open source + cloud"
  },
@@ -2335,7 +2335,7 @@
   "pricing": "Open source"
  },
  "blender-bridge": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Blender Bridge",
   "pricing": "See site"
  },
@@ -3150,7 +3150,7 @@
   "pricing": "See site"
  },
  "cellionaire": {
-  "link": "Error",
+  "link": "Not responding",
   "name": "Cellionaire",
   "pricing": "See site"
  },
@@ -3170,7 +3170,7 @@
   "pricing": "See site"
  },
  "certarc": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "CertArc",
   "pricing": "See site"
  },
@@ -4240,7 +4240,7 @@
   "pricing": "See site"
  },
  "crustapi-google-linkedin-data": {
-  "link": "Error",
+  "link": "OK",
   "name": "CrustAPI Google + LinkedIn Data",
   "pricing": "Open source"
  },
@@ -4590,7 +4590,7 @@
   "pricing": "See site"
  },
  "deepcounterfeit": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "DeepCounterfeit",
   "pricing": "See site"
  },
@@ -5300,7 +5300,7 @@
   "pricing": "See site"
  },
  "emberfeed": {
-  "link": "OK",
+  "link": "Error",
   "name": "Emberfeed",
   "pricing": "See site"
  },
@@ -6219,6 +6219,11 @@
   "name": "FootVal",
   "pricing": "See site"
  },
+ "foreclosure-data-hub-mcp": {
+  "link": "OK",
+  "name": "Foreclosure Data Hub MCP",
+  "pricing": "Freemium"
+ },
  "foresight-planner": {
   "link": "OK",
   "name": "Foresight Planner",
@@ -6315,7 +6320,7 @@
   "pricing": "See site"
  },
  "fracta": {
-  "link": "Error",
+  "link": "OK",
   "name": "Fracta",
   "pricing": "See site"
  },
@@ -7875,7 +7880,7 @@
   "pricing": "See site"
  },
  "ifttt-mcp": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "IFTTT MCP",
   "pricing": "Freemium"
  },
@@ -8169,6 +8174,11 @@
   "name": "IQuly: Meta Ads for your AI agent",
   "pricing": "See site"
  },
+ "iquota-hotels": {
+  "link": "OK",
+  "name": "iQuota Hotels",
+  "pricing": "Free"
+ },
  "ireceipt-pro": {
   "link": "OK",
   "name": "iReceipt.pro",
@@ -8250,7 +8260,7 @@
   "pricing": "See site"
  },
  "january-ai-nutrition": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "January AI Nutrition",
   "pricing": "See site"
  },
@@ -8450,7 +8460,7 @@
   "pricing": "Freemium"
  },
  "justclaw-it": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "JustClaw It",
   "pricing": "Open source"
  },
@@ -9240,7 +9250,7 @@
   "pricing": "See site"
  },
  "legitym-french-law": {
-  "link": "OK",
+  "link": "Error",
   "name": "Legitym \u2014 French law",
   "pricing": "See site"
  },
@@ -9265,7 +9275,7 @@
   "pricing": "See site"
  },
  "lettance-account": {
-  "link": "OK",
+  "link": "Error",
   "name": "Lettance account",
   "pricing": "See site"
  },
@@ -9890,7 +9900,7 @@
   "pricing": "See site"
  },
  "mailcuck": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "MailCuck",
   "pricing": "See site"
  },
@@ -10165,7 +10175,7 @@
   "pricing": "See site"
  },
  "mcd-mcp-server": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Mcd Mcp Server",
   "pricing": "See site"
  },
@@ -10500,7 +10510,7 @@
   "pricing": "See site"
  },
  "medicinedata-mcp": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "MedicineData MCP",
   "pricing": "See site"
  },
@@ -12905,7 +12915,7 @@
   "pricing": "See site"
  },
  "pipedream": {
-  "link": "Error",
+  "link": "OK",
   "name": "Pipedream",
   "pricing": "See site"
  },
@@ -13855,7 +13865,7 @@
   "pricing": "See site"
  },
  "quizoffice": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "QuizOffice",
   "pricing": "See site"
  },
@@ -14170,7 +14180,7 @@
   "pricing": "See site"
  },
  "reglayer-instant-decision-briefs": {
-  "link": "Error",
+  "link": "OK",
   "name": "RegLayer Instant Decision Briefs",
   "pricing": "See site"
  },
@@ -14375,7 +14385,7 @@
   "pricing": "See site"
  },
  "retentionrail": {
-  "link": "OK",
+  "link": "Error",
   "name": "RetentionRail",
   "pricing": "See site"
  },
@@ -15865,7 +15875,7 @@
   "pricing": "Open source"
  },
  "vercel-mcp": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Vercel MCP",
   "pricing": "Freemium"
  },
@@ -16044,6 +16054,11 @@
   "name": "Whimsical MCP",
   "pricing": "Freemium"
  },
+ "widejoin": {
+  "link": "OK",
+  "name": "Widejoin",
+  "pricing": "Freemium"
+ },
  "wigolo": {
   "link": "OK",
   "name": "Wigolo",
@@ -16090,7 +16105,7 @@
   "pricing": "Open source"
  },
  "wordradar": {
-  "link": "OK",
+  "link": "Error",
   "name": "WordRadar",
   "pricing": "Paid"
  },
