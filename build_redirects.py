@@ -158,21 +158,35 @@ def detect(m):
 
 # GitHub Pages ignores _redirects. These paths are real HTML forwarders and must not be deleted or rewritten.
 HTML_FORWARDERS = {"mcp/link-status.html"}
-# Cloudflare already 301s this path. A file here would shadow that redirect.
+# Cloudflare 301 only. run() writes an HTML stub for every other redirects.json
+# source (the open() below). PR #322 deleted categories/models.html on purpose
+# so the edge 301 is the only response; a stub here would shadow it.
 CF_ONLY = {"categories/models.html"}
 
 def ensure_cf_redirects():
-    """Drop _redirects rules for HTML forwarders. The rule is harmless on Cloudflare and ignored on GitHub Pages."""
+    """Drop _redirects rules for HTML forwarders. The rule is harmless on Cloudflare and ignored on GitHub Pages.
+
+    CF_ONLY sources get a 301 and no HTML file. Other redirects.json entries stay HTML stubs.
+    """
     path = "_redirects"
-    if not os.path.exists(path):
-        return
     kept = []
-    for ln in open(path, encoding="utf-8"):
-        parts = ln.split()
-        if parts and parts[0].lstrip("/") in HTML_FORWARDERS:
+    if os.path.exists(path):
+        for ln in open(path, encoding="utf-8"):
+            parts = ln.split()
+            if parts and parts[0].lstrip("/") in HTML_FORWARDERS:
+                continue
+            if ln.strip():
+                kept.append(ln.rstrip("\n"))
+    have = {ln.split()[0] for ln in kept if ln.split()}
+    mapped = load()
+    for src in sorted(CF_ONLY):
+        dst = mapped.get(src) or mapped.get("/" + src)
+        if not isinstance(dst, str) or not dst:
             continue
-        if ln.strip():
-            kept.append(ln.rstrip("\n"))
+        rule = "/" + src.lstrip("/")
+        if rule in have:
+            continue
+        kept.append(f"{rule} /{dst.lstrip('/')} 301")
     open(path, "w", encoding="utf-8").write(("\n".join(kept) + "\n") if kept else "")
 
 def run():
@@ -200,8 +214,10 @@ def run():
             print("redirects: skip bad paths", src, "->", dst)
             continue
         if src in HTML_FORWARDERS or src in CF_ONLY:
+            # The stub write is open(src, "w").write(body) below. Skip it here.
             if src in CF_ONLY and os.path.exists(src):
                 os.remove(src)
+                print("redirects: removed HTML stub; Cloudflare 301 only", src)
             continue
         if src in live:
             print("redirects: page is live again, skip", src)

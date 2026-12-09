@@ -1,17 +1,17 @@
 {
  "catalog": {
-  "mcp_servers": 3260,
+  "mcp_servers": 3261,
   "live": 3229,
   "down": 31,
   "checked": 3260,
-  "not_yet_checked": 0,
+  "not_yet_checked": 1,
   "directory_last_checked": "2026-12-09",
   "mcp_last_checked": "2026-12-09 04:20",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-09",
-    "note": "3,229 of 3,260 checked servers live, 31 down",
+    "note": "3,229 of 3,260 checked servers live, 31 down, +1 listed, not yet checked",
     "time": "04:20"
    },
    {
@@ -46772,6 +46772,15 @@
      "time": "04:20"
     }
    ]
+  },
+  {
+   "slug": "srutam-mcp",
+   "name": "srutam-mcp",
+   "page": "https://agentscouthq.com/tools/srutam-mcp.html",
+   "status": "not yet checked",
+   "unverified": true,
+   "catalog_only": true,
+   "detail": "Listed, not yet checked"
   },
   {
    "slug": "srv-d7aoqmh5pdvs7391dcqg",

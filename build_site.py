@@ -183,7 +183,18 @@ UC_SET={"disconfirmai":["research the web"],  # Nov 14 2026: maker correction. "
 "oneuptime-mcp":["connect tools via MCP"],"openlayer-mcp":["monitor & evaluate agents","connect tools via MCP"],"mapbox-mcp":["connect tools via MCP"],
 "browserstack-mcp":["connect tools via MCP","write code","automate the browser"],"phase":["security & governance"],"zapia":["personal agents","research the web"],
 "agentbay":["run code safely","automate the browser","control a computer"],"microsoft-copilot-studio":["build apps without code","build an agent","connect tools via MCP"],
-"reason-network":["write code","build multi-agent systems"]}  # MailVeri MCP: email/list verification; kept off customer support (not a support desk); the keyword guess would add "write code"  # CEOFans: the keyword guess would tag it "write code" (it mentions Codex) and "control a computer" ("desktop")
+"reason-network":["write code","build multi-agent systems"],
+# Dec 9 2026 maker listings. Keyword rules mis-tag these: "Secure" and "iPhone", "record"/"account", "MCP" plus "coding".
+"fragcut":["edit video","subtitles & transcripts"],
+"imideo":["generate video","edit video"],
+"srutam-mcp":["connect tools via MCP","voice & phone calls"],
+"ai-minecraft-skin-generator":["games"],
+"noveltoscreenplay":["plan & storyboard"],
+"private-transcribe":["voice & phone calls"],
+"secure-ai":["personal agents"],
+"expose-ai":["computer vision"],
+"jiuyao-yinzhan":["personal agents"],
+"astrovellum":["personal agents"]}  # MailVeri MCP: email/list verification; kept off customer support (not a support desk); the keyword guess would add "write code"  # CEOFans: the keyword guess would tag it "write code" (it mentions Codex) and "control a computer" ("desktop")
 # Dec 8 2026 catch-up: these maker listings name a product fact ("account", "call", "code", "website") that the keyword guess would retag.
 UC_SET.update({
 "karma-domains":["research the web"],

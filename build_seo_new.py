@@ -607,7 +607,8 @@ def unify_all_nav_and_footer():
     root_nav = m_nav.group(0)
     root_foot = m_foot.group(0)
 
-    skip_files = {"googlee55704a7d5d75240.html", "og.html", "stats.js.html", "outreach-tracker.html", "free-tools-rest.html"}
+    # sponsor.html is frozen and keeps its own header and footer (docs/pipeline.md).
+    skip_files = {"googlee55704a7d5d75240.html", "og.html", "stats.js.html", "outreach-tracker.html", "free-tools-rest.html", "sponsor.html"}
     updated = 0
     for root_dir, dirs, fnames in os.walk("."):
         dirs[:] = [d for d in dirs if not d.startswith(".") and d not in ("node_modules", "data", "scripts", "assets", "preview", "r", "report-kit")]
@@ -771,7 +772,8 @@ def verify_nav_footer_unified():
     except SystemExit:
         print("nav/footer verify: index.html is missing nav or footer")
         return 1
-    skip = {"googlee55704a7d5d75240.html", "og.html", "stats.js.html", "outreach-tracker.html", "free-tools-rest.html"}
+    # sponsor.html is frozen and keeps its own header and footer (docs/pipeline.md).
+    skip = {"googlee55704a7d5d75240.html", "og.html", "stats.js.html", "outreach-tracker.html", "free-tools-rest.html", "sponsor.html"}
     bad = []
     seen = 0
     for root_dir, dirs, fnames in os.walk("."):
