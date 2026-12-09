@@ -607,14 +607,14 @@ def insert_launch_pack():
 
 def patch_indexnow(text):
     pairs = [
-        ("and a dedicated launch post on @AgentScoutHQ.",
-         "and a dedicated launch post on @AgentScoutHQ. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow."),
-        ("and a launch post on @AgentScoutHQ.",
-         "and a launch post on @AgentScoutHQ. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow."),
-        ("Launch post on @AgentScoutHQ</span>",
-         "Launch post on @AgentScoutHQ · Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.</span>"),
-        ("Launch post on <b>@AgentScoutHQ</b></span>",
-         "Launch post on <b>@AgentScoutHQ</b> · <b>Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.</b></span>"),
+        ("and a dedicated launch post on @AgentScoutHQ and @clampdown19.",
+         "and a dedicated launch post on @AgentScoutHQ and @clampdown19. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow."),
+        ("and a launch post on @AgentScoutHQ and @clampdown19.",
+         "and a launch post on @AgentScoutHQ and @clampdown19. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow."),
+        ("Launch post on @AgentScoutHQ and @clampdown19</span>",
+         "Launch post on @AgentScoutHQ and @clampdown19 · Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.</span>"),
+        ("Launch post on <b>@AgentScoutHQ</b> and <b>@clampdown19</b></span>",
+         "Launch post on <b>@AgentScoutHQ</b> and <b>@clampdown19</b> · <b>Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.</b></span>"),
     ]
     for old, new in pairs:
         if old in text and new not in text:
