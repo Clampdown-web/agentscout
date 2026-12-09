@@ -1,6 +1,6 @@
 # AgentScout — Full AI Agent & MCP Server Directory Reference (`llms-full.txt`)
 
-> AgentScout is a curated, link-checked, read-only directory of 6,309 AI agent tools across 41 categories, including 3,253 Model Context Protocol (MCP) servers and 195 bot templates & skills. Every listing is checked daily; pricing is stated as each maker publishes it; rankings use verifiable public signals (GitHub stars, visitor ratings, and listing maturity). Featured slots are clearly labeled and sit above the list; rankings are never paid.
+> AgentScout is a curated, link-checked, read-only directory of 6,309 AI agent tools across 40 categories, including 3,253 Model Context Protocol (MCP) servers and 195 bot templates & skills. Every listing is checked daily; pricing is stated as each maker publishes it; rankings use verifiable public signals (GitHub stars, visitor ratings, and listing maturity). Featured slots are clearly labeled and sit above the list; rankings are never paid.
 
 <!-- mcp-reach:start -->
 
@@ -143,7 +143,7 @@ Entity note: AgentScout (also searched as Agent Scout or AgentScoutHQ) is the in
 
 ---
 
-## Category-by-Category Comparison Tables (All 41 Categories)
+## Category-by-Category Comparison Tables (All 40 Categories)
 
 Each category section below summarizes the verified tool count, open-source count, free/freemium count, and local/self-hosted count, followed by the top ranked tools in that category.
 
@@ -791,9 +791,9 @@ Each category section below summarizes the verified tool count, open-source coun
 | 14 | dstack | Open source + cloud | Yes | MPL-2.0 | Self-hosted | 2,327 | computer vision | dstack is an MPL-2.0 control plane for GPU provisioning and orchestration across GPU clouds, Kubernetes, VMs and on-prem or bare-metal clusters. It standardises how teams run development environments, training and inference on NVIDIA, AMD, Google TPU and Tenstorrent hardware, with gateways, a Slurm backend, NVIDIA Dynamo integration and presets for agent-driven inference optimisation. | https://agentscouthq.com/tools/dstack.html | https://dstack.ai/ |
 | 15 | Kubernetes MCP Server | Open source | Yes | the Apache License 2.0 | Self-hosted | 2,301 | connect tools via MCP | MCP server for Kubernetes and OpenShift that lets agents view and manage cluster resources. | https://agentscouthq.com/tools/kubernetes-mcp-server.html | https://github.com/containers/kubernetes-mcp-server |
 
-### models & local runtimes (33 tools) — [https://agentscouthq.com/categories/models-local-runtimes.html](https://agentscouthq.com/categories/models-local-runtimes.html)
+### models & local runtimes (34 tools) — [https://agentscouthq.com/categories/models-local-runtimes.html](https://agentscouthq.com/categories/models-local-runtimes.html)
 
-- **At a glance**: 33 link-checked tools (18 open-source, 28 free or freemium, 33 local or self-hosted).
+- **At a glance**: 34 link-checked tools (18 open-source, 28 free or freemium, 34 local or self-hosted).
 - **Top picks**: [Ollama](https://agentscouthq.com/tools/ollama.html), [LocalAI](https://agentscouthq.com/tools/localai.html), [Jan](https://agentscouthq.com/tools/jan.html), [Oumi](https://agentscouthq.com/tools/oumi.html), [MiroThinker](https://agentscouthq.com/tools/mirothinker.html).
 
 | # | Tool | Pricing | Open Source | License | Runs Locally | GitHub Stars | Best For | Description | AgentScout Listing | Official URL |
@@ -1065,14 +1065,6 @@ Each category section below summarizes the verified tool count, open-source coun
 | 12 | Ascendo | See site | No |  |  |  | robotics & physical AI | Ascendo deploys specialized physical AI agents for field-service teams. It connects an agent to robots, simulation, or physical-world control. | https://agentscouthq.com/tools/ascendo.html | https://www.ascendo.ai/ |
 | 13 | RobotTraining.jobs | Free for job seekers; free remote MCP server and open data (no key, CC BY 4.0); employers pay per onboarded hire or $99 per featured role for 30 days | No |  |  |  | connect tools via MCP, research the web | Free job board and remote MCP server for paid robot-training work (teleoperation, demonstration recording, AV and drone test operations): AI assistants can search open roles, hourly pay and hiring data with no key or account. | https://agentscouthq.com/tools/robottraining-jobs.html | https://robottraining.jobs/ |
 
-### models (1 tools) — [https://agentscouthq.com/categories/models.html](https://agentscouthq.com/categories/models.html)
-
-- **At a glance**: 1 link-checked tools (0 open-source, 0 free or freemium, 0 local or self-hosted).
-- **Top picks**: [APIKO](https://agentscouthq.com/tools/apiko.html).
-
-| # | Tool | Pricing | Open Source | License | Runs Locally | GitHub Stars | Best For | Description | AgentScout Listing | Official URL |
-|---|---|---|---|---|---|---:|---|---|---|---|
-| 1 | APIKO | Usage is billed per request. The homepage example for image generation is 0.014 dollars per image at 1K. Token examples on the same page show a discounted rate against a higher official price. Only successful requests are billed. Checked 8 Dec 2026. | No |  |  |  | build an agent | APIKO is one API for text, image, video and audio models. You compare price and availability, then call each model with the same key. A web studio sits beside the API so you can switch models without writing a request. The site says you pay only for requests that succeed, and it shows its rates next to an official list price. | https://agentscouthq.com/tools/apiko.html | https://apiko.app/ |
 
 ---
 

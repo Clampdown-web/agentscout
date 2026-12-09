@@ -40,7 +40,6 @@ LOG_CATEGORIES = [
     "image generation",
     "legal & compliance",
     "memory & RAG",
-    "models",
     "models & local runtimes",
     "music production",
     "no-code builders",
