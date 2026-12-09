@@ -98,6 +98,8 @@ class SourceRulesTest(unittest.TestCase):
 
     def test_snapshots_and_guardrail_scripts_are_not_page_sources(self) -> None:
         self.assertIsNone(pages.source_outputs("data/stars/2026-11-18.json"))
+        self.assertIsNone(pages.source_outputs("data/frozen_nav_snapshots.json"))
+        self.assertIsNone(pages.source_outputs("data/listing_rules.json"))
         self.assertEqual(pages.source_outputs("data/mcp-health/state.json"), pages.BROAD)
         self.assertEqual(pages.source_outputs("data/mcp-health/2026-11.jsonl"), pages.BROAD)
         self.assertIsNone(pages.source_outputs("scripts/guardrails/pr_check.py"))

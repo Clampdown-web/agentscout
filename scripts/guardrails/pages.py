@@ -53,6 +53,8 @@ SKIP_SOURCE_EXACT = {
     "data/cwv-seo-benchmark.json",
     # Gate thresholds. The file does not write HTML or a sitemap.
     "data/listing_rules.json",
+    # Pre-publish nav snapshot. The audit reads it. It does not write HTML.
+    "data/frozen_nav_snapshots.json",
     # These builders do not write HTML or a sitemap. OpenAPI writes JSON and
     # YAML, the neon pass writes share images, and the logo gate only checks.
     "build_openapi.py",
