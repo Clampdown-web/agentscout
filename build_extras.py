@@ -266,11 +266,12 @@ def publish_tool_pages(tools):
     import os
     rows=[x for x in (tools or []) if isinstance(x,dict) and x.get("slug")]
     hide=kagi_slug(rows)
+    hidden=_link_health().hidden_slugs()
     opened=0; indexed=[]
     for x in rows:
         slug=x["slug"]; path=f"tools/{slug}.html"
         if not os.path.isfile(path): continue
-        if slug==hide:
+        if slug==hide or slug in hidden:
             _write_if_changed(path, add_noindex(open(path,encoding="utf-8").read()))
             continue
         html=open(path,encoding="utf-8").read()
@@ -778,14 +779,27 @@ def _mrr():
     if p not in sys.path: sys.path.insert(0,p)
     import mcp_response_rate as mrr
     return mrr
+def _link_health():
+    import sys
+    from pathlib import Path
+    p=str(Path(__file__).resolve().parent/"scripts")
+    if p not in sys.path: sys.path.insert(0,p)
+    import link_health
+    return link_health
+def listed_tools(items):
+    """Drop hidden listings. The same list comes back when none are hidden."""
+    hidden=_link_health().hidden_slugs()
+    if not hidden: return items
+    return [x for x in items if x.get("slug") not in hidden]
 def card(x,d="../",sponsored=False):
     attrs=health=""
     if x.get("category")=="MCP servers":
         m=_mrr(); attrs=m.responds_attrs(x["slug"]); health=m.badge_html_for(x["slug"])
     disc=is_disc(x)
     tag='<span class="b warn">Discontinued</span>' if disc else ""
+    ub=_link_health().unavailable_badge() if _link_health().is_unavailable_slug(x.get("slug")) else ""
     cls="card tile is-disc" if disc else "card tile"
-    return f'<a class="{cls}" data-s="{e(x["slug"])}"{attrs} data-p="{ptag(x.get("pricing"))}" data-o="{1 if (x.get("pricing") or "").lower().startswith("open") else 0}" data-a="{e(x.get("added") or "")}" data-g="{x.get("github_stars") if x.get("github_stars") is not None else -1}" href="{d}tools/{x["slug"]}.html"><div class="ct">{ico(x,d)}<div class="tn"><h3>{e(x["name"])}</h3><div class="badges">{"<span class=\"b new\">New</span>" if week_new(x) else ""}<span class="b cat has-cico">{cico(x["category"])}{e(x["category"])}</span><span class="b">{e(x["pricing"])}</span>{tag}{sponsored_badge(x["slug"])}{health}{FUNDS if x.get("moves_funds") else ""}</div></div></div><p class="hook">{e(x["description"])}</p>{added_line(x)}</a>'
+    return f'<a class="{cls}" data-s="{e(x["slug"])}"{attrs} data-p="{ptag(x.get("pricing"))}" data-o="{1 if (x.get("pricing") or "").lower().startswith("open") else 0}" data-a="{e(x.get("added") or "")}" data-g="{x.get("github_stars") if x.get("github_stars") is not None else -1}" href="{d}tools/{x["slug"]}.html"><div class="ct">{ico(x,d)}<div class="tn"><h3>{e(x["name"])}</h3><div class="badges">{"<span class=\"b new\">New</span>" if week_new(x) else ""}<span class="b cat has-cico">{cico(x["category"])}{e(x["category"])}</span><span class="b">{e(x["pricing"])}</span>{tag}{ub}{sponsored_badge(x["slug"])}{health}{FUNDS if x.get("moves_funds") else ""}</div></div></div><p class="hook">{e(x["description"])}</p>{added_line(x)}</a>'
 
 # Category icons baked into HTML (paths read from app.js so site JS and build share one map; "tag" fallback).
 def _load_icons():
@@ -898,6 +912,7 @@ def mcp_client_copy(client, named, cat):
     return {"n":n,"n_mcp":n_mcp,"desc":desc,"count_sentence":count_sentence}
 def seo(t,urls):
     import os,collections
+    t=listed_tools(t)
     os.makedirs("categories",exist_ok=True); os.makedirs("best",exist_ok=True)
     cats=collections.Counter(x["category"] for x in t); out=[]
     nav='<h2 style="font-size:16px;margin:32px 0 10px">All categories</h2><div class="badges">'+"".join(f'<a class="b uc has-cico" href="{catslug(c)}.html">{cico(c)}{e(c)} ({fmt_n(n)})</a>' for c,n in cats.most_common())+'</div>'

@@ -49947,5 +49947,21 @@
     }
    ]
   }
- ]
+ ],
+ "link_health": {
+  "checked_today": {
+   "new": 0,
+   "failing": 0,
+   "weekly": 0
+  },
+  "classification": {
+   "ok": 0,
+   "temporary": 0,
+   "dead": 0
+  },
+  "unavailable": 0,
+  "hidden": 0,
+  "email_queue": 0,
+  "unavailable_tools": []
+ }
 }
