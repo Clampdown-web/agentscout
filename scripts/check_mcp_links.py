@@ -82,7 +82,6 @@ def looks_parked(url, body):
     if any(p in text for p in PARK_PHRASES): return True
     if "godaddy" in text and ("parking" in text or "for sale" in text or "is parked" in text): return True
     if "afternic" in text and "for sale" in text: return True
-    if "dan.com" in text and "for sale" in text: return True
     if "is parked" in text and ("domain" in text or "godaddy" in text): return True
     return False
 def _probe_result(u, opener=None):
