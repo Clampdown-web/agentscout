@@ -159310,9 +159310,9 @@
   {
     "name": "Offloop",
     "url": "https://offloop.org/",
-    "description": "Offloop is an AI-native Slack alternative where people and AI agents work in the same channels. You mention an agent in a conversation and it uses the context your team already shared, asks for access when it needs it and posts updates in the thread, with files, schedules and connectors for Gmail, Slack, GitHub and more. New accounts get 200,000 free credits once; Individual is $99 a month and Team $999 a month, with no per-seat fees.",
+    "description": "Offloop is an AI-native Slack alternative where people and AI agents work in the same channels. You mention an agent in a conversation and it uses the context your team already shared, asks for access when it needs it and posts updates in the thread, with files, schedules and connectors for Gmail, Slack, GitHub and more. Individual is $99 a month (20,000 credits/month) and Team is $999 a month (200,000 credits/month), with no per-seat fees. Enterprise is custom.",
     "category": "productivity",
-    "pricing": "Freemium",
+    "pricing": "Paid",
     "maturity": "Active",
     "audience": "ready to use",
     "featured": false,
@@ -159321,7 +159321,7 @@
     "added": "2026-11-18",
     "source": "Maker submission",
     "copy_source": "maker",
-    "pricing_detail": "",
+    "pricing_detail": "Individual: $99 a month (20,000 credits each month). Team: $999 a month (200,000 credits each month), no per-seat fees. Enterprise: custom. Checked on the maker's pricing page 8 Dec 2026",
     "use_cases": [
       "sales & support"
     ],
