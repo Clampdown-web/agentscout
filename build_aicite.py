@@ -444,18 +444,21 @@ def _json_href(path):
     if path.startswith("mcp/status/"): return "../../status.json"
     if path.startswith(("mcp/","categories/")): return "../status.json"
     return "/status.json"
-def _reach_block(st, path):
+def _reach_block(st, path, intent="", tail=""):
     method=e(methodology_plain()).replace("MCP status page", f'<a href="{_status_href(path)}">MCP status page</a>').replace("status.json", f'<a href="{_json_href(path)}">status.json</a>')
     hs=handshake_sentence()
     hs_html=e(hs) if hs else ""
     handshake_qa=f'<p class="qa" id="mcp-handshake">{hs_html}</p>\n' if hs else ""
     handshake_faq=f'<h2 id="mcp-answer">{e(_Q_ANSWER)}</h2>\n<p>{hs_html}</p>\n' if hs else ""
+    intent_html=f'<p class="qa"><b>Quick answer:</b> {intent}</p>\n' if intent else ""
     return ("<!--mcp:reach-->\n"
+            f'{intent_html}'
             f'<p class="qa" id="mcp-reach"><b>Quick answer:</b> {reach_sentence_html(st)}</p>\n'
             f'{handshake_qa}'
             f'<h2 id="mcp-reachable">{e(_Q_COUNT)}</h2>\n<p id="mcp-reachable-a">{reach_sentence_html(st)}</p>\n'
             f'{handshake_faq}'
             f'<h2 id="mcp-check">{e(_Q_HOW)}</h2>\n<p>{method}</p>\n'
+            f'{tail}'
             "<!--/mcp:reach-->")
 def _is_header_org(data):
     """The shared header's Organization script (it carries the logo). Do not add page schema to it."""
@@ -547,6 +550,8 @@ def stamp_mcp_pages(t=None):
     faq=[(_Q_COUNT, sentence), (_Q_HOW, methodology_plain())]
     if hs:
         faq.insert(1, (_Q_ANSWER, hs))
+    import build_list_copy as _list_copy
+    _by={x.get("slug"): x for x in (t or []) if x.get("slug")}
     tails={"mcp/index.html":"Best MCP servers by task: databases, web search, GitHub, monitoring, gateways and more.",
            "mcp/status/index.html":"Up, down and not-yet-checked for every listed MCP server.",
            "mcp/pricing.html":"Pricing for every listed MCP server, as each maker states it.",
@@ -564,7 +569,15 @@ def stamp_mcp_pages(t=None):
         slugs=[]
         for slug in re.findall(r'href="(?:\.\./)*tools/([a-z0-9-]+)\.html"', s):
             if slug in st["by_slug"] and slug not in slugs: slugs.append(slug)
-        block=_reach_block(st, path)
+        page_faq=list(faq)
+        intent=""
+        tail=""
+        if path=="categories/mcp-servers.html":
+            intent=e(_list_copy.mcp_lead(st.get("total") or 0))
+            tail_html, more_faq=_list_copy.mcp_category_tail(_by)
+            tail=tail_html
+            page_faq=page_faq+list(more_faq)
+        block=_reach_block(st, path, intent, tail)
         s=re.sub(r"<!--mcp:reach-->.*?<!--/mcp:reach-->","",s,flags=re.S)
         if path=="mcp/connect.html":
             # Keep the How to connect steps. The reachability essay follows them.
@@ -593,7 +606,7 @@ def stamp_mcp_pages(t=None):
                 tail=tails.get(path) or (_h1_text(s) or "MCP servers on AgentScout")
                 meta=_fit_desc(sentence+" "+tail)
             s=_set_desc(s, meta)
-        s=_patch_graph(s, st, meta, faq, slugs, names, allow_list=path!="mcp/connect.html")
+        s=_patch_graph(s, st, meta, page_faq, slugs, names, allow_list=path!="mcp/connect.html")
         s=_beside_plain_reach_sentence(s, sentence, hs)
         s=_extend_other_faq_answers(s, sentence, hs)
         open(path,"w",encoding="utf-8").write(s); n+=1
