@@ -530,7 +530,7 @@
   "pricing": "See site"
  },
  "agentkey": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "AgentKey",
   "pricing": "Paid"
  },
@@ -908,6 +908,11 @@
   "link": "OK",
   "name": "Aiven MCP",
   "pricing": "Freemium"
+ },
+ "aivideowatch": {
+  "link": "OK",
+  "name": "AIVideoWatch",
+  "pricing": "Free"
  },
  "akiya-listings": {
   "link": "OK",
@@ -1498,6 +1503,11 @@
   "link": "OK",
   "name": "AskEditor",
   "pricing": "See site"
+ },
+ "askgsc": {
+  "link": "OK",
+  "name": "AskGSC",
+  "pricing": "Freemium"
  },
  "askli-customer-research": {
   "link": "OK",
@@ -3150,7 +3160,7 @@
   "pricing": "See site"
  },
  "cellionaire": {
-  "link": "Not responding",
+  "link": "Error",
   "name": "Cellionaire",
   "pricing": "See site"
  },
@@ -4849,6 +4859,11 @@
   "name": "DocSpring",
   "pricing": "See site"
  },
+ "docstar": {
+  "link": "OK",
+  "name": "DocStar",
+  "pricing": "Open source"
+ },
  "docstox": {
   "link": "OK",
   "name": "DocStoX",
@@ -5300,7 +5315,7 @@
   "pricing": "See site"
  },
  "emberfeed": {
-  "link": "Error",
+  "link": "OK",
   "name": "Emberfeed",
   "pricing": "See site"
  },
@@ -7489,6 +7504,11 @@
   "name": "Highseat",
   "pricing": "See site"
  },
+ "hinge-mcp": {
+  "link": "OK",
+  "name": "Hinge MCP",
+  "pricing": "Free"
+ },
  "hippo-memory": {
   "link": "OK",
   "name": "Hippo Memory",
@@ -8075,7 +8095,7 @@
   "pricing": "See site"
  },
  "intangible-asset-valuation-mcp-server": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Intangible Asset Valuation MCP Server",
   "pricing": "See site"
  },
@@ -8460,7 +8480,7 @@
   "pricing": "Freemium"
  },
  "justclaw-it": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "JustClaw It",
   "pricing": "Open source"
  },
@@ -9250,7 +9270,7 @@
   "pricing": "See site"
  },
  "legitym-french-law": {
-  "link": "Error",
+  "link": "OK",
   "name": "Legitym \u2014 French law",
   "pricing": "See site"
  },
@@ -10175,7 +10195,7 @@
   "pricing": "See site"
  },
  "mcd-mcp-server": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Mcd Mcp Server",
   "pricing": "See site"
  },
@@ -10510,7 +10530,7 @@
   "pricing": "See site"
  },
  "medicinedata-mcp": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "MedicineData MCP",
   "pricing": "See site"
  },
@@ -14385,7 +14405,7 @@
   "pricing": "See site"
  },
  "retentionrail": {
-  "link": "Error",
+  "link": "OK",
   "name": "RetentionRail",
   "pricing": "See site"
  },
@@ -14412,7 +14432,7 @@
  "revenuebase": {
   "link": "OK",
   "name": "RevenueBase",
-  "pricing": "See site"
+  "pricing": "Freemium"
  },
  "reversa": {
   "link": "OK",
@@ -14580,7 +14600,7 @@
   "pricing": "See site"
  },
  "roamsonar-mcp": {
-  "link": "OK",
+  "link": "Error",
   "name": "RoamSonar MCP",
   "pricing": "Free"
  },
@@ -15249,6 +15269,11 @@
   "name": "Sqz",
   "pricing": "Open source"
  },
+ "srutam-mcp": {
+  "link": "not checked",
+  "name": "srutam-mcp",
+  "pricing": "Open source"
+ },
  "srv-d7aoqmh5pdvs7391dcqg": {
   "link": "OK",
   "name": "NWO Robotics MCP Server",
@@ -15559,6 +15584,11 @@
   "name": "TikTokAPI.io MCP Server",
   "pricing": "Usage-based"
  },
+ "tilla": {
+  "link": "OK",
+  "name": "TILLA",
+  "pricing": "Freemium"
+ },
  "time-regulator-mcp": {
   "link": "OK",
   "name": "Time Regulator MCP",
@@ -15583,6 +15613,11 @@
   "link": "OK",
   "name": "Tls Radar",
   "pricing": "See site"
+ },
+ "tohuman": {
+  "link": "OK",
+  "name": "ToHuman",
+  "pricing": "Freemium"
  },
  "token-verdict": {
   "link": "OK",
@@ -15869,6 +15904,11 @@
   "name": "Vaaya",
   "pricing": "Open source"
  },
+ "valuedge": {
+  "link": "OK",
+  "name": "ValuEdge",
+  "pricing": "Freemium"
+ },
  "veille": {
   "link": "OK",
   "name": "Veille",
@@ -16105,7 +16145,7 @@
   "pricing": "Open source"
  },
  "wordradar": {
-  "link": "Error",
+  "link": "OK",
   "name": "WordRadar",
   "pricing": "Paid"
  },

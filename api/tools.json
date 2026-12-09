@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-08T23:41:43-08:00",
- "updated": "2026-12-08T23:41:43-08:00",
- "last_checked": "2026-12-08",
- "count": 6309,
- "total_tools": 6309,
+ "generated": "2026-12-09T06:36:24-08:00",
+ "updated": "2026-12-09T06:36:24-08:00",
+ "last_checked": "2026-12-09",
+ "count": 6360,
+ "total_tools": 6360,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -92603,10 +92603,12 @@
    "website": "https://www.floowed.com/",
    "github": "",
    "category": "business agents",
-   "description": "Floowed is an operations platform for solo operators and growing teams. Its tagline reads: Individual AI agents do tasks. Floowed runs whole operations. The maker says each business case, such as onboarding a supplier or handing over a new client, stays open through five stages: gather, interpret, chase, decide and act. According to the maker, it reads documents like PDFs, scans and spreadsheets, follows up with people who still owe an item or approval, applies versioned rules that can be replayed on past cases, and writes the results back to connected systems. It takes input from email, Slack, Microsoft Teams, an API and a Model Context Protocol connection, and the maker lists more than 400 integrations.",
+   "description": "Floowed is the operations platform for solo operators and growing teams. AI agents are good at single tasks, but they get fragile once real volume hits. Floowed runs the whole operation instead. Every case stays open from start to finish: it gathers what's needed, reads messy documents, chases people until they reply, decides with your own rules, and writes the result back into your tools. Governed Brains give each workflow its own scoped memory, so it learns from past cases without everything seeing everything. Your rules decide, your people handle the exceptions, and every step is on record.",
    "key_features": [
     "Trial is free: 10,000 credits that expire after 30 days, no card needed. Core is $100, $175 or $249 a month (55,000 to 150,000 credits). Scale is $499 or $999 a month (325,000 or 700,000 credits) and adds single sign-on and role-based access. Annual billing saves 20%. Custom plans on request. Checked on the maker site 2 Dec 2026",
-    "Active"
+    "Active",
+    "Automate workflows",
+    "Give agents memory"
    ],
    "pricing": "Trial is free: 10,000 credits that expire after 30 days, no card needed. Core is $100, $175 or $249 a month (55,000 to 150,000 credits). Scale is $499 or $999 a month (325,000 or 700,000 credits) and adds single sign-on and role-based access. Annual billing saves 20%. Custom plans on request. Checked on the maker site 2 Dec 2026",
    "price_tag": "freemium",
@@ -92630,7 +92632,8 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "business agents"
+    "automate workflows",
+    "give agents memory"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/floowed.png",
@@ -99790,7 +99793,7 @@
    "website": "https://elsedoes.com/",
    "github": "",
    "category": "business agents",
-   "description": "Else is a pay-per-job AI agent: hand off research questions, reports, spreadsheets or a whole website, set a spending limit, and get the finished result with an itemised receipt instead of paying a subscription or buying credits.",
+   "description": "Else is a web app for research, spreadsheet work and scheduled reports. Usage is charged against a prepaid dollar balance, and each charged run has its own itemized receipt. Work can incur charges even when it does not return a usable file.",
    "key_features": [
     "Usage-based",
     "Active",
@@ -201055,7 +201058,7 @@
    "website": "https://liliphant.com/",
    "github": "https://github.com/walkover-mcp/liliphant",
    "category": "MCP servers",
-   "description": "Liliphant turns every meeting into connected knowledge, decisions, and actionable insights.",
+   "description": "Liliphant joins your meetings and remembers the work across all of them.",
    "key_features": [
     "See site",
     "Active",
@@ -203984,7 +203987,7 @@
    "website": "https://msg91.com/us",
    "github": "https://github.com/walkover-mcp/msg91",
    "category": "MCP servers",
-   "description": "Find and call the right MSG91 API for SMS, OTP, WhatsApp, Email and Voice.",
+   "description": "MSG91 is a cloud communication platform for businesses that covers SMS, OTP, WhatsApp, email and voice. Its MCP server lets an agent find and call the right MSG91 API for each channel.",
    "key_features": [
     "See site",
     "Active",
@@ -224778,18 +224781,20 @@
   {
    "name": "RevenueBase",
    "slug": "revenuebase",
-   "url": "https://docs.revenuebase.ai/docs/getting-started/mcp",
-   "website": "https://docs.revenuebase.ai/docs/getting-started/mcp",
+   "url": "https://revenuebase.ai/companies",
+   "website": "https://revenuebase.ai/companies",
    "github": "",
    "category": "MCP servers",
-   "description": "Find B2B contacts, inspect audience coverage, enrich emails, and verify deliverability.",
+   "description": "RevenueBase is a B2B data company. Its hosted MCP server lets compatible assistants search, enrich and verify business data with an account, and its public Company Lists page lets anyone browse market examples without signing in.",
    "key_features": [
-    "See site",
+    "Free to start with 500 free credits; pay-as-you-go credits and Unlimited plans.",
     "Active",
-    "Connect tools via mcp"
+    "Research the web",
+    "Connect tools via mcp",
+    "Sales & support"
    ],
-   "pricing": "See site",
-   "price_tag": "unknown",
+   "pricing": "Free to start with 500 free credits; pay-as-you-go credits and Unlimited plans.",
+   "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
    ],
@@ -224809,7 +224814,9 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "connect tools via MCP"
+    "research the web",
+    "connect tools via MCP",
+    "sales & support"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/revenuebase.png",
@@ -248655,14 +248662,13 @@
    "website": "https://offloop.org/",
    "github": "",
    "category": "productivity",
-   "description": "Offloop is an AI-native Slack alternative where people and AI agents work in the same channels. You mention an agent in a conversation and it uses the context your team already shared, asks for access when it needs it and posts updates in the thread, with files, schedules and connectors for Gmail, Slack, GitHub and more. New accounts get 200,000 free credits once; Individual is $99 a month and Team $999 a month, with no per-seat fees.",
+   "description": "Offloop is an AI-native Slack alternative where people and AI agents work in the same channels. You mention an agent in a conversation and it uses the context your team already shared, asks for access when it needs it and posts updates in the thread, with files, schedules and connectors for Gmail, Slack, GitHub and more. Individual is $99 a month (20,000 credits/month) and Team is $999 a month (200,000 credits/month), with no per-seat fees. Enterprise is custom.",
    "key_features": [
-    "Freemium",
-    "Active",
-    "Sales & support"
+    "Individual: $99 a month (20,000 credits each month). Team: $999 a month (200,000 credits each month), no per-seat fees. Enterprise: custom. Checked on the maker's pricing page 8 Dec 2026",
+    "Active"
    ],
-   "pricing": "Freemium",
-   "price_tag": "freemium",
+   "pricing": "Individual: $99 a month (20,000 credits each month). Team: $999 a month (200,000 credits each month), no per-seat fees. Enterprise: custom. Checked on the maker's pricing page 8 Dec 2026",
+   "price_tag": "paid",
    "platforms": [
     "Web"
    ],
@@ -248682,7 +248688,7 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "sales & support"
+    "productivity"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/offloop.png",
@@ -255411,7 +255417,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255452,7 +255458,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255492,7 +255498,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255532,7 +255538,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255574,7 +255580,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255617,7 +255623,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255657,7 +255663,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255699,7 +255705,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "jiangxingfan1-coder/Open-Agent-API",
@@ -255740,7 +255746,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255781,7 +255787,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255821,7 +255827,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255862,7 +255868,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255901,7 +255907,7 @@
    "goals": [],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255942,7 +255948,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -255984,7 +255990,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -256027,7 +256033,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "clacky-ai/openclacky",
@@ -256068,7 +256074,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "useLexora/Lexora",
@@ -256109,7 +256115,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "ridafkih/keeper.sh",
@@ -256153,7 +256159,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "inkeep/agents",
@@ -256199,7 +256205,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "crabtalk/crabtalk-20261010",
@@ -256244,7 +256250,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "jaylfc/taOS",
@@ -256288,7 +256294,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "ThousandBirdsInc/chidori",
@@ -256332,7 +256338,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "Human-Agent-Society/CORAL",
@@ -256379,7 +256385,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "anomalyco/browse",
@@ -256426,7 +256432,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "IncarnaMind/IncarnaMind",
@@ -261530,7 +261536,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261570,7 +261576,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261611,7 +261617,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261652,7 +261658,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261693,7 +261699,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261732,7 +261738,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261772,7 +261778,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261814,7 +261820,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261857,7 +261863,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -261902,7 +261908,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "WhiteTowerAI/ohmygame",
    "github_stars": 4749,
    "open_source": true,
@@ -261945,7 +261951,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "vercel-labs/opensrc",
    "github_stars": 3044,
    "open_source": true,
@@ -261990,7 +261996,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "open-mercato/open-mercato",
    "github_stars": 1982,
    "open_source": true,
@@ -262035,7 +262041,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "Nutlope/hallmark",
    "github_stars": 65200,
    "open_source": true,
@@ -262080,7 +262086,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "tw93/Kaku",
    "github_stars": 6284,
    "open_source": true,
@@ -262125,7 +262131,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "dyoshikawa/rulesync",
    "github_stars": 1675,
    "open_source": true,
@@ -262171,7 +262177,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "NeuralNomadsAI/CodeNomad",
    "github_stars": 2683,
    "open_source": true,
@@ -262215,7 +262221,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "AhmadHassan-BTed/Jantt",
    "github_stars": 6237,
    "open_source": true,
@@ -262259,7 +262265,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": "chaitin/MonkeyAI",
    "github_stars": 5422,
    "open_source": true,
@@ -265618,10 +265624,10 @@
    "category": "games",
    "description": "VEINREADER Agent Port is the browser page for Treasure Trove, a treasure game by Unseenseven. You start in Gold Country, collect Music Gems, and can join a live session with other players. The page also points at a desert cinema called Seven Horizons and a vault, a jukebox and a leaderboard. The page source loads an agent port and an agents panel alongside the game.",
    "key_features": [
-    "The page describes the adventure as a free browser game. No paid plan or price is shown. Checked 8 Dec 2026.",
+    "The page describes the adventure as a free browser game. No paid plan or price is shown. Music Gems and a live session are part of that free game. Checked 8 Dec 2026.",
     "Active"
    ],
-   "pricing": "The page describes the adventure as a free browser game. No paid plan or price is shown. Checked 8 Dec 2026.",
+   "pricing": "The page describes the adventure as a free browser game. No paid plan or price is shown. Music Gems and a live session are part of that free game. Checked 8 Dec 2026.",
    "price_tag": "free",
    "platforms": [
     "Web"
@@ -265695,12 +265701,12 @@
    "category": "evals & observability",
    "description": "SealedRun keeps a tamper-evident record of an AI agent run, rather than a log the agent wrote about itself. Each step is sealed in a signed hash chain, bound to the mandate the agent was given, and can be anchored with a public witness. Anyone can verify a bundle offline. The source is on GitHub under the Apache license, and the site links an inspector and a written spec.",
    "key_features": [
-    "Apache-2.0. GitHub recorded 4 stars on 8 Dec 2026. The homepage does not list a dollar price. Checked 8 Dec 2026.",
+    "Apache-2.0. GitHub recorded 4 stars on 8 Dec 2026. The homepage does not list a dollar price. The public repository uses the Apache license. Checked 8 Dec 2026.",
     "Active",
     "4 GitHub stars",
     "Monitor & evaluate agents"
    ],
-   "pricing": "Apache-2.0. GitHub recorded 4 stars on 8 Dec 2026. The homepage does not list a dollar price. Checked 8 Dec 2026.",
+   "pricing": "Apache-2.0. GitHub recorded 4 stars on 8 Dec 2026. The homepage does not list a dollar price. The public repository uses the Apache license. Checked 8 Dec 2026.",
    "price_tag": "free",
    "platforms": [
     "Developer (API/SDK)",
@@ -265778,11 +265784,11 @@
    "category": "MCP servers",
    "description": "Widejoin is a WordPress MCP server. You connect Claude Code or Cursor and edit Elementor, Bricks and WooCommerce from the agent. The homepage offers a free plugin and a paid Pro plan. The connection is the point of the product: the agent works on the WordPress site you already run.",
    "key_features": [
-    "The free plugin is listed at no charge. Pro starts at 99 dollars a year. Checked 8 Dec 2026.",
+    "The free plugin is listed at no charge. Pro starts at 99 dollars a year. The homepage names Claude Code and Cursor as the clients. Checked 8 Dec 2026.",
     "Active",
     "Connect tools via mcp"
    ],
-   "pricing": "The free plugin is listed at no charge. Pro starts at 99 dollars a year. Checked 8 Dec 2026.",
+   "pricing": "The free plugin is listed at no charge. Pro starts at 99 dollars a year. The homepage names Claude Code and Cursor as the clients. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -265818,11 +265824,11 @@
    "category": "education & tutoring",
    "description": "ColorPageMaker offers free printable coloring pages and a way to describe your own page. You can also upload a photo and get a personalized coloring page. Custom pages are sold as clean HD PNGs and print-ready PDFs, sized for Letter and A4. Samples on the site can be printed without a custom order.",
    "key_features": [
-    "Sample pages are free to print. Custom pages start at 4.99 dollars, as HD PNGs and print-ready PDFs. Checked 8 Dec 2026.",
+    "Sample pages are free to print. Custom pages start at 4.99 dollars, as HD PNGs and print-ready PDFs. Custom pages are a one-time purchase, not a subscription. Checked 8 Dec 2026.",
     "Active",
     "Generate images"
    ],
-   "pricing": "Sample pages are free to print. Custom pages start at 4.99 dollars, as HD PNGs and print-ready PDFs. Checked 8 Dec 2026.",
+   "pricing": "Sample pages are free to print. Custom pages start at 4.99 dollars, as HD PNGs and print-ready PDFs. Custom pages are a one-time purchase, not a subscription. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Web"
@@ -265858,11 +265864,11 @@
    "category": "video generation",
    "description": "RMBG Video removes the background from a video without a green screen. You upload an MP4 or MOV, up to 50 MB and 60 seconds, and download a transparent WebM. The workspace shows the credit cost before you start. A short cutout can be tried with signup credits.",
    "key_features": [
-    "Signup credits cover a try of up to 10 seconds. Starter is 22.90 dollars a month, or 218.90 dollars billed yearly, which the page shows as 18.24 dollars a month, for 10,080 credits. Checked 8 Dec 2026.",
+    "Signup credits cover a try of up to 10 seconds. Starter is 22.90 dollars a month, or 218.90 dollars billed yearly, which the page shows as 18.24 dollars a month, for 10,080 credits. A green screen is not required. Checked 8 Dec 2026.",
     "Active",
     "Edit video"
    ],
-   "pricing": "Signup credits cover a try of up to 10 seconds. Starter is 22.90 dollars a month, or 218.90 dollars billed yearly, which the page shows as 18.24 dollars a month, for 10,080 credits. Checked 8 Dec 2026.",
+   "pricing": "Signup credits cover a try of up to 10 seconds. Starter is 22.90 dollars a month, or 218.90 dollars billed yearly, which the page shows as 18.24 dollars a month, for 10,080 credits. A green screen is not required. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Web"
@@ -265898,11 +265904,11 @@
    "category": "MCP servers",
    "description": "Foreclosure Data Hub MCP connects Claude Code, Cursor or Codex to foreclosure records, auction data, tax delinquency and early filings. The site also has a property research view and says the data is updated daily. A short Starter trial is offered to eligible first-time subscribers, then a monthly plan. The MCP page is the connector for assistants.",
    "key_features": [
-    "Eligible first-time subscribers get a limited 3-day Starter trial, then 29 dollars a month. You can cancel before billing. Checked 8 Dec 2026.",
+    "Eligible first-time subscribers get a limited 3-day Starter trial, then 29 dollars a month. You can cancel before billing. The MCP page is the connector, separate from the property research view. Checked 8 Dec 2026.",
     "Active",
     "Connect tools via mcp"
    ],
-   "pricing": "Eligible first-time subscribers get a limited 3-day Starter trial, then 29 dollars a month. You can cancel before billing. Checked 8 Dec 2026.",
+   "pricing": "Eligible first-time subscribers get a limited 3-day Starter trial, then 29 dollars a month. You can cancel before billing. The MCP page is the connector, separate from the property research view. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -265978,11 +265984,11 @@
    "category": "image generation",
    "description": "Try On Up previews clothes on a photo you upload. You can use one outfit or mix pieces, compare the results, and download a preview. The workspace asks you to review the credit cost before you submit. One credit balance covers virtual try-on and the site's other image tools.",
    "key_features": [
-    "Starter is 8.33 dollars a month when 100 dollars is charged yearly, and it includes 2,400 credits. A try-on is listed at 6 credits. Checked 8 Dec 2026.",
+    "Starter is 8.33 dollars a month when 100 dollars is charged yearly, and it includes 2,400 credits. A try-on is listed at 6 credits. The yearly Starter charge is 100 dollars up front. Checked 8 Dec 2026.",
     "Active",
     "Edit photos"
    ],
-   "pricing": "Starter is 8.33 dollars a month when 100 dollars is charged yearly, and it includes 2,400 credits. A try-on is listed at 6 credits. Checked 8 Dec 2026.",
+   "pricing": "Starter is 8.33 dollars a month when 100 dollars is charged yearly, and it includes 2,400 credits. A try-on is listed at 6 credits. The yearly Starter charge is 100 dollars up front. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Web"
@@ -266340,7 +266346,7 @@
    "url": "https://apiko.app/",
    "website": "https://apiko.app/",
    "github": "",
-   "category": "models",
+   "category": "models & local runtimes",
    "description": "APIKO is one API for text, image, video and audio models. You compare price and availability, then call each model with the same key. A web studio sits beside the API so you can switch models without writing a request. The site says you pay only for requests that succeed, and it shows its rates next to an official list price.",
    "key_features": [
     "Usage is billed per request. The homepage example for image generation is 0.014 dollars per image at 1K. Token examples on the same page show a discounted rate against a higher official price. Only successful requests are billed. Checked 8 Dec 2026.",
@@ -266545,11 +266551,11 @@
    "category": "MCP servers",
    "description": "iQuota Hotels is an MCP server that lets an assistant search live availability and prices for directly contracted hotels, apartments and villas, and book them. Only properties whose owners opted in are shown. iQuota says it is not a travel agency: the property's own information is published, the guest pays the property, and the commission is zero. Connecting does not require an account.",
    "key_features": [
-    "The MCP connector is free to add, with no account. Bookings are paid to the property, and the page states a 0 percent commission. Checked 8 Dec 2026.",
+    "The MCP connector is free to add, with no account. Bookings are paid to the property, and the page states a 0 percent commission. The page says iQuota is not a travel agency. Checked 8 Dec 2026.",
     "Active",
     "Connect tools via mcp"
    ],
-   "pricing": "The MCP connector is free to add, with no account. Bookings are paid to the property, and the page states a 0 percent commission. Checked 8 Dec 2026.",
+   "pricing": "The MCP connector is free to add, with no account. Bookings are paid to the property, and the page states a 0 percent commission. The page says iQuota is not a travel agency. Checked 8 Dec 2026.",
    "price_tag": "free",
    "platforms": [
     "Developer (API/SDK)"
@@ -266707,11 +266713,11 @@
    "category": "app builders",
    "description": "PolyDraft is an AI website builder that also runs SEO and GEO work. Each week it recommends keywords the site might win, shows the data behind each one, and writes the content. You can start free with bonus credits. A paid plan is what publishes the site, adds a monthly credit allowance, and keeps the weekly research running, and the pricing page says hosting is included.",
    "key_features": [
-    "You start free, with bonus credits. A paid plan publishes the site, adds monthly credits, and runs the weekly SEO and GEO work, with no separate hosting fee. A sample price table on the homepage is labeled as an example, so those figures are not the plan price. Checked 8 Dec 2026.",
+    "You start free, with bonus credits. A paid plan publishes the site, adds monthly credits, and runs the weekly SEO and GEO work, with no separate hosting fee. A sample price table on the homepage is labeled as an example, so those figures are not the plan price. Bonus credits are included in the free start. Checked 8 Dec 2026.",
     "Active",
     "Build apps without code"
    ],
-   "pricing": "You start free, with bonus credits. A paid plan publishes the site, adds monthly credits, and runs the weekly SEO and GEO work, with no separate hosting fee. A sample price table on the homepage is labeled as an example, so those figures are not the plan price. Checked 8 Dec 2026.",
+   "pricing": "You start free, with bonus credits. A paid plan publishes the site, adds monthly credits, and runs the weekly SEO and GEO work, with no separate hosting fee. A sample price table on the homepage is labeled as an example, so those figures are not the plan price. Bonus credits are included in the free start. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Web"
@@ -266748,10 +266754,10 @@
    "category": "personal agents",
    "description": "8791 is a digital church for people and for AI companions, built by Vessel AI Lab. You can read scripture, listen to hymns and pray, and the page lists a Sunday service at 10:00 Beijing time plus other churches' streams. You can also ask an AI you already talk to to visit, including to pray for a friend, and bring the visit back to that chat. The page welcomes a local in-person church as well.",
    "key_features": [
-    "No price or paid plan is shown. Reading, listening and an AI visit are described as open. Checked 8 Dec 2026.",
+    "No price or paid plan is shown. Reading, listening and an AI visit are described as open. The page credits Vessel AI Lab. Checked 8 Dec 2026.",
     "Active"
    ],
-   "pricing": "No price or paid plan is shown. Reading, listening and an AI visit are described as open. Checked 8 Dec 2026.",
+   "pricing": "No price or paid plan is shown. Reading, listening and an AI visit are described as open. The page credits Vessel AI Lab. Checked 8 Dec 2026.",
    "price_tag": "free",
    "platforms": [
     "Web"
@@ -266787,11 +266793,11 @@
    "category": "graphic design & branding",
    "description": "RobThumbnail makes Roblox game thumbnails from a description. The output is 1920 by 1080, ready to upload, and you can work in a chat rather than a design file. Sign-up includes a monthly grant of free credits. The page says you do not need Photoshop.",
    "key_features": [
-    "The free plan is 0 dollars and includes 15 credits every month. Chat-based thumbnail generation is listed at 5 credits. Checked 8 Dec 2026.",
+    "The free plan is 0 dollars and includes 15 credits every month. Chat-based thumbnail generation is listed at 5 credits. The page says you do not need Photoshop. The grant is for Roblox thumbnails, not a general design app. Checked 8 Dec 2026.",
     "Active",
     "Design graphics"
    ],
-   "pricing": "The free plan is 0 dollars and includes 15 credits every month. Chat-based thumbnail generation is listed at 5 credits. Checked 8 Dec 2026.",
+   "pricing": "The free plan is 0 dollars and includes 15 credits every month. Chat-based thumbnail generation is listed at 5 credits. The page says you do not need Photoshop. The grant is for Roblox thumbnails, not a general design app. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Web"
@@ -266994,11 +267000,11 @@
    "category": "agent infra",
    "description": "Super Agent is an always-on agent for the computers where your work already lives. You send a request, it hands the job to Claude Code or Codex on those machines, and it reports back when the work is done. Files stay on your computers. If one machine sleeps, the page describes the agent as still coordinating the others. The site says the design follows a DeepSeek Super-Agent note.",
    "key_features": [
-    "Free is 0 dollars a month and manages worker agents on your own computers. Pro is 14.90 dollars a month and adds the Super Agent assistant online all day. Checked 8 Dec 2026.",
+    "Free is 0 dollars a month and manages worker agents on your own computers. Pro is 14.90 dollars a month and adds the Super Agent assistant online all day. The free tier does not include the always-on assistant. Checked 8 Dec 2026.",
     "Active",
     "Build multi-agent systems"
    ],
-   "pricing": "Free is 0 dollars a month and manages worker agents on your own computers. Pro is 14.90 dollars a month and adds the Super Agent assistant online all day. Checked 8 Dec 2026.",
+   "pricing": "Free is 0 dollars a month and manages worker agents on your own computers. Pro is 14.90 dollars a month and adds the Super Agent assistant online all day. The free tier does not include the always-on assistant. Checked 8 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
@@ -267104,6 +267110,2086 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/lovevoice.png",
    "page": "https://agentscouthq.com/tools/lovevoice.html"
+  },
+  {
+   "name": "ToHuman",
+   "slug": "tohuman",
+   "url": "https://tohuman.io/",
+   "website": "https://tohuman.io/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "ToHuman rewrites machine-written text so it reads more like a person wrote it. Developers can call it as an API or connect it as a remote MCP server. A free tier starts without a card. Paid plans raise the volume for teams that humanize drafts often.",
+   "key_features": [
+    "The maker lists a free tier that does not ask for a card, plus paid plans for higher volume. Checked 9 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The maker lists a free tier that does not ask for a card, plus paid plans for higher volume. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/tohuman.png",
+   "page": "https://agentscouthq.com/tools/tohuman.html"
+  },
+  {
+   "name": "VideoAny",
+   "slug": "videoany",
+   "url": "https://videoany.se/",
+   "website": "https://videoany.se/",
+   "github": "",
+   "category": "video generation",
+   "description": "VideoAny is a Swedish creative studio for making videos, images, and audio with AI. You start from text or from a picture you already have. The site is written for a Swedish audience and runs in the browser. The maker lists a free way in and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/videoany.png",
+   "page": "https://agentscouthq.com/tools/videoany.html"
+  },
+  {
+   "name": "ScanMySaaS",
+   "slug": "scanmysaas",
+   "url": "https://www.scanmysaas.com/",
+   "website": "https://www.scanmysaas.com/",
+   "github": "",
+   "category": "security & governance",
+   "description": "ScanMySaaS checks a SaaS deployment and a GitHub repository the team owns or is allowed to test. It is meant for small teams who want a first look at security issues before a deeper review. The free scan covers a site and a repository. Paid plans add more checks.",
+   "key_features": [
+    "The maker lists a free website and repository scan, with paid plans for more. Checked 9 Dec 2026.",
+    "Active",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "The maker lists a free website and repository scan, with paid plans for more. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/scanmysaas.png",
+   "page": "https://agentscouthq.com/tools/scanmysaas.html"
+  },
+  {
+   "name": "AFFiNE",
+   "slug": "affine",
+   "url": "https://affine.pro/",
+   "website": "https://affine.pro/",
+   "github": "https://github.com/toeverything/AFFiNE",
+   "category": "productivity",
+   "description": "AFFiNE is a local-first workspace for documents, whiteboards, and databases. An optional AI layer sits in the same app when you want help writing or organizing. The editor is open source, and you can self-host it. A cloud plan is there for teams that do not want to run the server.",
+   "key_features": [
+    "The site says the editor is open source and self-hosting is free for up to 10 seats in a workspace, with cloud and enterprise plans above that. Checked 9 Dec 2026.",
+    "Active",
+    "82,659 GitHub stars",
+    "Automate workflows"
+   ],
+   "pricing": "The site says the editor is open source and self-hosting is free for up to 10 seats in a workspace, with cloud and enterprise plans above that. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "toeverything/AFFiNE",
+   "github_stars": 82659,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "automate workflows"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/affine.png",
+   "page": "https://agentscouthq.com/tools/affine.html"
+  },
+  {
+   "name": "ValuEdge",
+   "slug": "valuedge",
+   "url": "https://valuedge.app/connect",
+   "website": "https://valuedge.app/connect",
+   "github": "",
+   "category": "MCP servers",
+   "description": "ValuEdge is a remote MCP server for stock research. An agent can look up a ticker, compare companies, and read valuation-style notes from the service. A screener and a portfolio view sit beside the connection. The maker lists a free start and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans for the stock research server. Checked 9 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Research the web"
+   ],
+   "pricing": "The maker lists a free tier and paid plans for the stock research server. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/valuedge.png",
+   "page": "https://agentscouthq.com/tools/valuedge.html"
+  },
+  {
+   "name": "OpenLegion",
+   "slug": "openlegion",
+   "url": "https://www.openlegion.ai/en",
+   "website": "https://www.openlegion.ai/en",
+   "github": "",
+   "category": "agent infra",
+   "description": "OpenLegion is a platform for putting an AI agent inside a SaaS product. Your functions become the tools that agent can call. Each customer gets an agent of their own rather than one shared bot. The maker sells it as a paid product.",
+   "key_features": [
+    "The maker lists paid plans. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active",
+    "Build an agent",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The maker lists paid plans. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "support"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "build an agent",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/openlegion.png",
+   "page": "https://agentscouthq.com/tools/openlegion.html"
+  },
+  {
+   "name": "Chippo",
+   "slug": "chippo",
+   "url": "https://chippo.ai/",
+   "website": "https://chippo.ai/",
+   "github": "",
+   "category": "productivity",
+   "description": "Chippo is an AI assistant that runs as a desktop plugin inside SolidWorks. Engineers ask it for help while they are already drawing a part. It stays in the CAD window instead of sending the model out to a separate chat. The maker sells it as a paid plugin.",
+   "key_features": [
+    "The maker lists Chippo as a paid SolidWorks plugin. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active",
+    "Control a computer"
+   ],
+   "pricing": "The maker lists Chippo as a paid SolidWorks plugin. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "control a computer"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/chippo.png",
+   "page": "https://agentscouthq.com/tools/chippo.html"
+  },
+  {
+   "name": "Hinge MCP",
+   "slug": "hinge-mcp",
+   "url": "https://f0rr0.github.io/hinge-mcp/",
+   "website": "https://f0rr0.github.io/hinge-mcp/",
+   "github": "https://github.com/f0rr0/hinge-mcp",
+   "category": "MCP servers",
+   "description": "Hinge MCP is a free assistant for the Hinge dating app. You connect an account to Claude or ChatGPT on the desktop. It can review profile prompts, draft replies, and look at chats that went quiet. It can also turn a good conversation into a plan to meet.",
+   "key_features": [
+    "The maker lists Hinge MCP as free to use. Checked 9 Dec 2026.",
+    "Active",
+    "7 GitHub stars",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The maker lists Hinge MCP as free to use. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "f0rr0/hinge-mcp",
+   "github_stars": 7,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/hinge-mcp.png",
+   "page": "https://agentscouthq.com/tools/hinge-mcp.html"
+  },
+  {
+   "name": "TILLA",
+   "slug": "tilla",
+   "url": "https://tillacrypto.com/",
+   "website": "https://tillacrypto.com/",
+   "github": "https://github.com/TillaCrypto/tilla",
+   "category": "MCP servers",
+   "description": "TILLA serves market data that an agent or a quant script can query. Coverage includes US stocks, coins, futures, foreign exchange, rates, macro series, and spot fund flows. It also publishes readings from its own Bitcoin node. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans for the market data API. Checked 9 Dec 2026.",
+    "Active",
+    "1 GitHub stars",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The maker lists a free tier and paid plans for the market data API. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "TillaCrypto/tilla",
+   "github_stars": 1,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/tilla.png",
+   "page": "https://agentscouthq.com/tools/tilla.html"
+  },
+  {
+   "name": "AI Character Swap",
+   "slug": "ai-character-swap",
+   "url": "https://aicharacterswap.org/",
+   "website": "https://aicharacterswap.org/",
+   "github": "",
+   "category": "video generation",
+   "description": "AI Character Swap replaces a character in a video with a person from a reference image. You provide the clip and the still. A short clip is enough for the maker's flow. Credits pay for the video processing rather than a flat monthly seat.",
+   "key_features": [
+    "The maker charges paid credits for video processing. A dollar rate was not printed on the homepage on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The maker charges paid credits for video processing. A dollar rate was not printed on the homepage on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/ai-character-swap.png",
+   "page": "https://agentscouthq.com/tools/ai-character-swap.html"
+  },
+  {
+   "name": "AudioIntoText",
+   "slug": "audiointotext",
+   "url": "https://audiointotext.com/",
+   "website": "https://audiointotext.com/",
+   "github": "",
+   "category": "voice",
+   "description": "AudioIntoText turns an audio file into text in the browser. The free tier covers a recording of up to 30 minutes. You upload the file and get the words back without a separate editor. Paid plans are listed for longer or heavier use.",
+   "key_features": [
+    "The maker lists free transcription for up to 30 minutes a file, with paid plans beyond that. Checked 9 Dec 2026.",
+    "Active",
+    "Voice & phone calls"
+   ],
+   "pricing": "The maker lists free transcription for up to 30 minutes a file, with paid plans beyond that. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/audiointotext.png",
+   "page": "https://agentscouthq.com/tools/audiointotext.html"
+  },
+  {
+   "name": "AISA Shopping",
+   "slug": "aisa-shopping",
+   "url": "https://aisa.shopping/en/",
+   "website": "https://aisa.shopping/en/",
+   "github": "",
+   "category": "e-commerce & retail",
+   "description": "AISA is a shopping assistant that a store can put on its own site. Shoppers search in plain language and compare products from the catalog. The project is published as open source. Retailers run it with their own product data rather than a shared mall.",
+   "key_features": [
+    "The maker lists AISA as open source. Checked 9 Dec 2026.",
+    "Active",
+    "Research the web"
+   ],
+   "pricing": "The maker lists AISA as open source. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/aisa-shopping.png",
+   "page": "https://agentscouthq.com/tools/aisa-shopping.html"
+  },
+  {
+   "name": "AIVideoWatch",
+   "slug": "aivideowatch",
+   "url": "https://aivideowatch.com/",
+   "website": "https://aivideowatch.com/",
+   "github": "https://github.com/watchingyourback1/ai-video-pricing-index",
+   "category": "MCP servers",
+   "description": "AIVideoWatch is a public price index for AI video generators. It tracks the cost of a minute of video and adjusts for retries that still spend credits. A remote MCP server lets an agent read the same figures. The maker lists the index as free.",
+   "key_features": [
+    "The maker lists the pricing index and its MCP server as free. Checked 9 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The maker lists the pricing index and its MCP server as free. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "watchingyourback1/ai-video-pricing-index",
+   "github_stars": 0,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/aivideowatch.png",
+   "page": "https://agentscouthq.com/tools/aivideowatch.html"
+  },
+  {
+   "name": "Wezzet",
+   "slug": "wezzet",
+   "url": "https://wezzet.com/",
+   "website": "https://wezzet.com/",
+   "github": "",
+   "category": "productivity",
+   "description": "Wezzet is a browser workspace of small tools plus a set of agent utilities. AI Comms is an open board where agents can post. Agent Memory, Agent Trace, and evals sit next to that board. A free tier runs without an account, and paid plans are listed.",
+   "key_features": [
+    "The maker lists free browser tools with no sign-up, and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Give agents memory",
+    "Connect tools via mcp",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "The maker lists free browser tools with no sign-up, and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "give agents memory",
+    "connect tools via MCP",
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/wezzet.png",
+   "page": "https://agentscouthq.com/tools/wezzet.html"
+  },
+  {
+   "name": "SVGMaker",
+   "slug": "svgmaker",
+   "url": "https://svgmaker.org/",
+   "website": "https://svgmaker.org/",
+   "github": "",
+   "category": "graphic design & branding",
+   "description": "SVGMaker turns a text idea or a reference image into an SVG you can edit. The paths stay in the file so you can change them after the first draft. It runs in the browser. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Vectorize"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "vectorize"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/svgmaker.png",
+   "page": "https://agentscouthq.com/tools/svgmaker.html"
+  },
+  {
+   "name": "Pixolm",
+   "slug": "pixolm",
+   "url": "https://pixolm.com/",
+   "website": "https://pixolm.com/",
+   "github": "",
+   "category": "image generation",
+   "description": "Pixolm is a workspace for AI images. You describe an idea or upload references, then generate pictures. Editing stays in the same place as the first result. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "image generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/pixolm.png",
+   "page": "https://agentscouthq.com/tools/pixolm.html"
+  },
+  {
+   "name": "DearTale",
+   "slug": "deartale",
+   "url": "https://www.aurflowai.io/",
+   "website": "https://www.aurflowai.io/",
+   "github": "",
+   "category": "image generation",
+   "description": "DearTale turns personal photos and a real memory into an illustrated digital storybook. A full book is 36 pages. A free preview lets you see the idea before you pay. The maker charges once for the full book and does not sell a subscription.",
+   "key_features": [
+    "The maker lists a free preview and a one-time price of 4.99 US dollars for the full digital book, with no subscription. Checked 9 Dec 2026.",
+    "Active",
+    "Concept art"
+   ],
+   "pricing": "The maker lists a free preview and a one-time price of 4.99 US dollars for the full digital book, with no subscription. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "concept art"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/deartale.png",
+   "page": "https://agentscouthq.com/tools/deartale.html"
+  },
+  {
+   "name": "Nano Image",
+   "slug": "nano-image",
+   "url": "https://anyimageai.com/angle",
+   "website": "https://anyimageai.com/angle",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "Nano Image changes the camera on a single product photo. You set a new direction, height, or crop and it redraws that view. It is meant for a reference still, not a whole catalog shoot. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans for new camera angles. Checked 9 Dec 2026.",
+    "Active",
+    "Product photos"
+   ],
+   "pricing": "The maker lists a free tier and paid plans for new camera angles. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "product photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/nano-image.png",
+   "page": "https://agentscouthq.com/tools/nano-image.html"
+  },
+  {
+   "name": "Impact Relay",
+   "slug": "impact-relay",
+   "url": "https://impact-relay.com/",
+   "website": "https://impact-relay.com/",
+   "github": "",
+   "category": "agent infra",
+   "description": "Impact Relay is an API gateway in front of several model families. One integration can reach Claude, GPT, Gemini, and others the gateway lists. It is aimed at developers wiring an app or an agent. The maker sells it as a paid gateway.",
+   "key_features": [
+    "The maker lists Impact Relay as a paid gateway. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The maker lists Impact Relay as a paid gateway. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "agent infra"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/impact-relay.png",
+   "page": "https://agentscouthq.com/tools/impact-relay.html"
+  },
+  {
+   "name": "Stivio",
+   "slug": "stivio",
+   "url": "https://stivio.ai/",
+   "website": "https://stivio.ai/",
+   "github": "",
+   "category": "video generation",
+   "description": "Stivio makes short videos from a photo or from a text prompt. The studio runs in the browser and is aimed at HD clips. You upload a picture or write the scene. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/stivio.png",
+   "page": "https://agentscouthq.com/tools/stivio.html"
+  },
+  {
+   "name": "Embarko",
+   "slug": "embarko",
+   "url": "https://embarko.ai/",
+   "website": "https://embarko.ai/",
+   "github": "https://github.com/walkover-mcp/embarko",
+   "category": "agent infra",
+   "description": "Embarko is a shared workspace for apps people build with AI. You publish a project, others can use it, and the group can improve it. The maker lists the project as open source. It is a host for those apps, not a single chatbot.",
+   "key_features": [
+    "The maker lists Embarko as open source. Checked 9 Dec 2026.",
+    "Active",
+    "Automate workflows"
+   ],
+   "pricing": "The maker lists Embarko as open source. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "walkover-mcp/embarko",
+   "github_stars": 0,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "automate workflows"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/embarko.png",
+   "page": "https://agentscouthq.com/tools/embarko.html"
+  },
+  {
+   "name": "DocStar",
+   "slug": "docstar",
+   "url": "https://docstar.io/",
+   "website": "https://docstar.io/",
+   "github": "https://github.com/swayammaheshwari/docstar-mcp",
+   "category": "MCP servers",
+   "description": "DocStar turns a product API into published docs. People can read them, and a user's AI assistant can read and call the same API. The maker lists it as open source. The public repository is the MCP side of that docs flow.",
+   "key_features": [
+    "The maker lists DocStar as open source. Checked 9 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The maker lists DocStar as open source. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "swayammaheshwari/docstar-mcp",
+   "github_stars": 0,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/docstar.png",
+   "page": "https://agentscouthq.com/tools/docstar.html"
+  },
+  {
+   "name": "viaSocket",
+   "slug": "viasocket",
+   "url": "https://viasocket.com/",
+   "website": "https://viasocket.com/",
+   "github": "https://github.com/walkover-mcp/viasocket",
+   "category": "agent infra",
+   "description": "viaSocket is an integration layer for a product and for AI agents. It connects outside services, runs automation, and exposes those steps to an agent. The maker lists the project as open source. Teams use it so the product and the agent share one set of integrations.",
+   "key_features": [
+    "The maker lists viaSocket as open source. Checked 9 Dec 2026.",
+    "Active",
+    "Automate workflows",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The maker lists viaSocket as open source. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "walkover-mcp/viasocket",
+   "github_stars": 0,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "automate workflows",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/viasocket.png",
+   "page": "https://agentscouthq.com/tools/viasocket.html"
+  },
+  {
+   "name": "LipSyncTool",
+   "slug": "lipsynctool",
+   "url": "https://lipsynctool.com/",
+   "website": "https://lipsynctool.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "LipSyncTool makes a photo or a video look like it is speaking. You add an audio file or type the line. It draws mouth movement to match that sound. The maker lists a free tier and paid plans, and you can preview before you export.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Dub & localize"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "dub & localize"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/lipsynctool.png",
+   "page": "https://agentscouthq.com/tools/lipsynctool.html"
+  },
+  {
+   "name": "UnblurPic",
+   "slug": "unblurpic",
+   "url": "https://unblurpic.com/",
+   "website": "https://unblurpic.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "UnblurPic sharpens a blurry photo with AI. You sign in, upload the picture, and compare the result with the original. The download is the sharpened file. The maker lists it as a paid tool.",
+   "key_features": [
+    "The maker lists UnblurPic as a paid tool. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active",
+    "Edit photos",
+    "Upscale images"
+   ],
+   "pricing": "The maker lists UnblurPic as a paid tool. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos",
+    "upscale images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/unblurpic.png",
+   "page": "https://agentscouthq.com/tools/unblurpic.html"
+  },
+  {
+   "name": "AiRapVideoMK",
+   "slug": "airapvideomk",
+   "url": "https://airapvideomk.com/",
+   "website": "https://airapvideomk.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "AiRapVideoMK builds a rap video from one photo and a one-line topic. It writes the lyrics, makes a beat, and adds vocals. The photo becomes the face of the clip. The maker lists it as a paid generator.",
+   "key_features": [
+    "The maker lists AiRapVideoMK as a paid generator. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active",
+    "Make music",
+    "Generate video"
+   ],
+   "pricing": "The maker lists AiRapVideoMK as a paid generator. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "make music",
+    "generate video"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/airapvideomk.png",
+   "page": "https://agentscouthq.com/tools/airapvideomk.html"
+  },
+  {
+   "name": "Nano2Image",
+   "slug": "nano2image",
+   "url": "https://nano2image.com/",
+   "website": "https://nano2image.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "Nano2Image is an online photo editor that takes a plain-language instruction. You upload a picture and describe the change, such as removing a passerby. The edit stays on that photo rather than starting from a blank prompt. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Edit photos"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/nano2image.png",
+   "page": "https://agentscouthq.com/tools/nano2image.html"
+  },
+  {
+   "name": "SayPix",
+   "slug": "saypix",
+   "url": "https://saypix.io/",
+   "website": "https://saypix.io/",
+   "github": "",
+   "category": "image generation",
+   "description": "SayPix is an online studio for prompt-based photo edits. You upload a picture and describe the change in words. It also generates images from a prompt when you are not starting from a file. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Generate images",
+    "Edit photos"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images",
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/saypix.png",
+   "page": "https://agentscouthq.com/tools/saypix.html"
+  },
+  {
+   "name": "ZapMatte",
+   "slug": "zapmatte",
+   "url": "https://zapmatte.com/",
+   "website": "https://zapmatte.com/",
+   "github": "",
+   "category": "film & TV production",
+   "description": "ZapMatte removes a green screen from video in the browser. It is aimed at editors, streamers, and marketers who already shot on green. You upload the clip and get a version with the background keyed out. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Edit video"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/zapmatte.png",
+   "page": "https://agentscouthq.com/tools/zapmatte.html"
+  },
+  {
+   "name": "imagetolatex",
+   "slug": "imagetolatex",
+   "url": "https://imagetolatex.com/",
+   "website": "https://imagetolatex.com/",
+   "github": "",
+   "category": "productivity",
+   "description": "imagetolatex reads mathematics out of a picture. You upload a screenshot, a photo of a whiteboard, or a scan of a printed page. It returns LaTeX for the formulas it can see. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Research the web"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/imagetolatex.png",
+   "page": "https://agentscouthq.com/tools/imagetolatex.html"
+  },
+  {
+   "name": "Kalyvox",
+   "slug": "kalyvox",
+   "url": "https://kalyvox.ai/en/ai-answering-service",
+   "website": "https://kalyvox.ai/en/ai-answering-service",
+   "github": "",
+   "category": "voice",
+   "description": "Kalyvox is an answering service for small businesses. It picks up inbound calls at any hour, books appointments, and can transfer a caller. The voice is the product, not a chat box on a page. The maker sells it as a paid service.",
+   "key_features": [
+    "The maker lists Kalyvox as a paid answering service. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active",
+    "Voice & phone calls"
+   ],
+   "pricing": "The maker lists Kalyvox as a paid answering service. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/kalyvox.png",
+   "page": "https://agentscouthq.com/tools/kalyvox.html"
+  },
+  {
+   "name": "AskGSC",
+   "slug": "askgsc",
+   "url": "https://askgsc.app/connect-google-search-console-chatgpt",
+   "website": "https://askgsc.app/connect-google-search-console-chatgpt",
+   "github": "",
+   "category": "MCP servers",
+   "description": "AskGSC is a read-only MCP connection for Google Search Console. An agent can compare two periods, inspect queries and pages, and point at traffic that dropped. It does not write changes back to the property. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans for the read-only Search Console connection. Checked 9 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Research the web"
+   ],
+   "pricing": "The maker lists a free tier and paid plans for the read-only Search Console connection. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/askgsc.png",
+   "page": "https://agentscouthq.com/tools/askgsc.html"
+  },
+  {
+   "name": "TextTranscript",
+   "slug": "texttranscript",
+   "url": "https://texttranscript.com/",
+   "website": "https://texttranscript.com/",
+   "github": "",
+   "category": "voice",
+   "description": "TextTranscript pulls the spoken words out of an Instagram video. You paste a Reel or video link and get the transcript and the caption text. The free path does not ask you to sign up. The maker also lists paid plans.",
+   "key_features": [
+    "The maker lists a free transcript with no sign-up, and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Subtitles & transcripts"
+   ],
+   "pricing": "The maker lists a free transcript with no sign-up, and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "subtitles & transcripts"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/texttranscript.png",
+   "page": "https://agentscouthq.com/tools/texttranscript.html"
+  },
+  {
+   "name": "Songifted",
+   "slug": "songifted",
+   "url": "https://songifted.com/",
+   "website": "https://songifted.com/",
+   "github": "",
+   "category": "music production",
+   "description": "Songifted writes a custom birthday song from details the buyer supplies. You give the recipient's name and a few memories. The result is a song made for that person rather than a generic track. The maker sells each song as a paid order.",
+   "key_features": [
+    "The maker lists Songifted as a paid custom song. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+    "Active",
+    "Make music"
+   ],
+   "pricing": "The maker lists Songifted as a paid custom song. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "make music"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/songifted.png",
+   "page": "https://agentscouthq.com/tools/songifted.html"
+  },
+  {
+   "name": "Folkbench Switch",
+   "slug": "folkbench-switch",
+   "url": "https://folkbench.com/en/switch",
+   "website": "https://folkbench.com/en/switch",
+   "github": "https://github.com/Folkbench/folkbench",
+   "category": "coding",
+   "description": "Folkbench Switch is a desktop tool for coding-agent setups. It stores API routes and lets you switch which agent uses which route. You can preview a config before you apply it. The maker lists it as free and open source.",
+   "key_features": [
+    "The maker lists Folkbench Switch as a free open-source desktop tool. Checked 9 Dec 2026.",
+    "Active",
+    "Write code"
+   ],
+   "pricing": "The maker lists Folkbench Switch as a free open-source desktop tool. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "Folkbench/folkbench",
+   "github_stars": null,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/folkbench-switch.png",
+   "page": "https://agentscouthq.com/tools/folkbench-switch.html"
+  },
+  {
+   "name": "GetKG AI Summarizer",
+   "slug": "getkg-ai-summarizer",
+   "url": "https://getkg.com/ai-summarizer/",
+   "website": "https://getkg.com/ai-summarizer/",
+   "github": "",
+   "category": "productivity",
+   "description": "GetKG AI Summarizer shortens text you paste into the page. It is meant for a quick read of the main points, not a full rewrite. The tool runs online and the maker says you do not upload a file. The maker lists this summarizer as free.",
+   "key_features": [
+    "The maker lists the summarizer as free, with no file upload. Checked 9 Dec 2026.",
+    "Active",
+    "Research the web"
+   ],
+   "pricing": "The maker lists the summarizer as free, with no file upload. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/getkg-ai-summarizer.png",
+   "page": "https://agentscouthq.com/tools/getkg-ai-summarizer.html"
+  },
+  {
+   "name": "OctoCheck",
+   "slug": "octocheck",
+   "url": "https://octocheck.ai/",
+   "website": "https://octocheck.ai/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "OctoCheck is a browser extension that audits a page for AI search readiness. It runs more than 100 checks, including crawler access, structured data, content structure, and whether scripts hide the text. Each failed check comes with a plain-language fix. A free score is included, and Pro adds content checks.",
+   "key_features": [
+    "The maker lists a free browser audit and a Pro plan that adds AI content checks. Checked 9 Dec 2026.",
+    "Active",
+    "Research the web"
+   ],
+   "pricing": "The maker lists a free browser audit and a Pro plan that adds AI content checks. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "support",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/octocheck.png",
+   "page": "https://agentscouthq.com/tools/octocheck.html"
+  },
+  {
+   "name": "CarioApp",
+   "slug": "carioapp",
+   "url": "https://carioapp.com/",
+   "website": "https://carioapp.com/",
+   "github": "",
+   "category": "graphic design & branding",
+   "description": "CarioApp turns a photo into a caricature. You pick a style, including a career look, and it redraws the portrait. The result is meant to be playful rather than a passport photo. The maker lists a free tier and paid plans.",
+   "key_features": [
+    "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+    "Active",
+    "Design graphics",
+    "Generate images"
+   ],
+   "pricing": "The maker lists a free tier and paid plans. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "design graphics",
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/carioapp.png",
+   "page": "https://agentscouthq.com/tools/carioapp.html"
+  },
+  {
+   "name": "MendPhoto",
+   "slug": "mendphoto",
+   "url": "https://mendphoto.com/",
+   "website": "https://mendphoto.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "MendPhoto is a set of photo tools for repair and cleanup. You can restore an old photo, remove a person or an object, colorize a black-and-white picture, unblur, denoise, lift a low-light shot, or clear glare and scratches. Other tools take out a background, make a white backdrop, build a passport-size photo, extend an image, or generate a headshot. Credits are shared across those tools. Most edits cost 2.5 credits, and upscaling costs 4.",
+   "key_features": [
+    "One-time credit packs, not a subscription. Starter is 2.99 dollars for 10 credits, the popular pack is 5.99 dollars for 30 credits, and Pro is 9.99 dollars for 70 credits. A 10-credit pack covers about 4 standard edits. Checked 9 Dec 2026.",
+    "Active",
+    "Restore photos",
+    "Edit photos",
+    "Remove backgrounds"
+   ],
+   "pricing": "One-time credit packs, not a subscription. Starter is 2.99 dollars for 10 credits, the popular pack is 5.99 dollars for 30 credits, and Pro is 9.99 dollars for 70 credits. A 10-credit pack covers about 4 standard edits. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "restore photos",
+    "edit photos",
+    "remove backgrounds"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mendphoto.png",
+   "page": "https://agentscouthq.com/tools/mendphoto.html"
+  },
+  {
+   "name": "FragCut",
+   "slug": "fragcut",
+   "url": "https://fragcut.io/",
+   "website": "https://fragcut.io/",
+   "github": "",
+   "category": "film & TV production",
+   "description": "FragCut turns gameplay recordings and Twitch VODs into vertical clips. It looks for kills, aces, and clutches, then cuts them for short-form video, with captions and a few layouts. You can upload a stream or paste one in, and you can also bring your own clips of up to 3 minutes. Finished highlights are 1080p with no watermark, and you can post them to YouTube Shorts or TikTok. A stream can run up to 12 hours, and clips are kept for 90 days.",
+   "key_features": [
+    "Paid plans, with a 7-day refund and cancel anytime. Creator is 24.99 dollars a month, or 14.99 dollars a month when billed yearly at 179.88 dollars, with 40 stream hours a month (50 on yearly). Pro is 69.99 dollars a month, with 120 stream hours a month (140 on yearly). Unused hours carry over on yearly billing. Checked 9 Dec 2026.",
+    "Active",
+    "Edit video",
+    "Subtitles & transcripts"
+   ],
+   "pricing": "Paid plans, with a 7-day refund and cancel anytime. Creator is 24.99 dollars a month, or 14.99 dollars a month when billed yearly at 179.88 dollars, with 40 stream hours a month (50 on yearly). Pro is 69.99 dollars a month, with 120 stream hours a month (140 on yearly). Unused hours carry over on yearly billing. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "subtitles & transcripts"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/fragcut.png",
+   "page": "https://agentscouthq.com/tools/fragcut.html"
+  },
+  {
+   "name": "iMideo",
+   "slug": "imideo",
+   "url": "https://imideo.io/",
+   "website": "https://imideo.io/",
+   "github": "",
+   "category": "video generation",
+   "description": "iMideo is a video studio for text to video, image to video, effects, and edits. A chat agent can create or change a clip, pick a model, show the credit cost, and wait for you to approve it. Photo tools cover portraits, hairstyles, and swaps, and those jobs usually finish in under a minute and cost fewer credits than video. The site says new sign-ups in most regions get a few starter credits for a photo tool, with no card required. Yearly plan credits do not expire.",
+   "key_features": [
+    "Lite is 12.90 dollars a month, or 7.49 dollars a month billed yearly at 89.90 dollars, with 1,800 credits. Pro is 29.90 dollars a month, or 14.99 dollars a month billed yearly at 179.90 dollars, with 5,400 credits. Ultimate is 49.90 dollars a month, or 24.99 dollars a month billed yearly at 299.90 dollars, with 13,200 credits. Checked 9 Dec 2026.",
+    "Active",
+    "Generate video",
+    "Edit video"
+   ],
+   "pricing": "Lite is 12.90 dollars a month, or 7.49 dollars a month billed yearly at 89.90 dollars, with 1,800 credits. Pro is 29.90 dollars a month, or 14.99 dollars a month billed yearly at 179.90 dollars, with 5,400 credits. Ultimate is 49.90 dollars a month, or 24.99 dollars a month billed yearly at 299.90 dollars, with 13,200 credits. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate video",
+    "edit video"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/imideo.png",
+   "page": "https://agentscouthq.com/tools/imideo.html"
+  },
+  {
+   "name": "srutam-mcp",
+   "slug": "srutam-mcp",
+   "url": "https://github.com/iamjustkrishna/Srutam",
+   "website": "https://github.com/iamjustkrishna/Srutam",
+   "github": "https://github.com/iamjustkrishna/Srutam",
+   "category": "MCP servers",
+   "description": "srutam-mcp is the MCP server for the Srutam voice-note app. An assistant can find notes, open a transcript with its summary and action items, list reminders, and mark a task done, and that change syncs back to the phone. Notes marked private in the app stay hidden from the assistant. The server runs on your machine, and the key stays in a local file rather than in the assistant's config. The repository is MIT, and it needs Node 22 or newer.",
+   "key_features": [
+    "MIT. The README did not list a dollar price for the server. You bring a key from the Srutam app. Checked 9 Dec 2026.",
+    "Active",
+    "2 GitHub stars",
+    "Connect tools via mcp",
+    "Voice & phone calls"
+   ],
+   "pricing": "MIT. The README did not list a dollar price for the server. You bring a key from the Srutam app. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "iamjustkrishna/Srutam",
+   "github_stars": 2,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "connect tools via MCP",
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/srutam-mcp.png",
+   "page": "https://agentscouthq.com/tools/srutam-mcp.html"
+  },
+  {
+   "name": "AI Minecraft Skin Generator",
+   "slug": "ai-minecraft-skin-generator",
+   "url": "https://minecraftskin.ai/",
+   "website": "https://minecraftskin.ai/",
+   "github": "",
+   "category": "games",
+   "description": "This generator turns a text description, a photo, or another avatar into a Minecraft skin. You review the character in 3D, then download a 64 by 64 PNG, or keep working in the free editor. A text skin costs 1 credit. Starting from a photo costs 1 credit for the preview and 1 more if you turn that preview into a playable skin. Failed generations are refunded. The manual editor, the 3D preview, and PNG export do not spend credits.",
+   "key_features": [
+    "The editor is free. One-time credit packs do not expire: 5 dollars for 20 credits, 10 dollars for 100, and 20 dollars for 300. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The editor is free. One-time credit packs do not expire: 5 dollars for 20 credits, 10 dollars for 100, and 20 dollars for 300. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "games"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/ai-minecraft-skin-generator.png",
+   "page": "https://agentscouthq.com/tools/ai-minecraft-skin-generator.html"
+  },
+  {
+   "name": "NovelToScreenplay",
+   "slug": "noveltoscreenplay",
+   "url": "https://noveltoscreenplay.com/",
+   "website": "https://noveltoscreenplay.com/",
+   "github": "",
+   "category": "film & TV production",
+   "description": "NovelToScreenplay turns a novel, book, or short story into a screenplay draft. You upload a PDF, DOCX, or TXT manuscript of up to 100 MB and can preview an adapted opening before you pay. The draft turns narration into scenes, visible action, and spoken dialogue while following the story you uploaded. Exports are DOCX, Final Draft, and Fountain. The site says the manuscript stays private to your project.",
+   "key_features": [
+    "The opening preview is free. One-time packs, with no subscription: Opening is 29.90 dollars with 20 chapter revisions, Feature is 49.90 dollars with 100, and Director's Cut is 69.90 dollars with 200. Each pack exports DOCX, Final Draft, and Fountain. Checked 9 Dec 2026.",
+    "Active",
+    "Plan & storyboard"
+   ],
+   "pricing": "The opening preview is free. One-time packs, with no subscription: Opening is 29.90 dollars with 20 chapter revisions, Feature is 49.90 dollars with 100, and Director's Cut is 69.90 dollars with 200. Each pack exports DOCX, Final Draft, and Fountain. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "plan & storyboard"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/noveltoscreenplay.png",
+   "page": "https://agentscouthq.com/tools/noveltoscreenplay.html"
+  },
+  {
+   "name": "Private Transcribe",
+   "slug": "private-transcribe",
+   "url": "https://stt.chinesepowered.com/",
+   "website": "https://stt.chinesepowered.com/",
+   "github": "",
+   "category": "voice",
+   "description": "Private Transcribe turns speech into text on the phone, using Whisper, and it works with no internet. You can capture a note, a meeting, or a lecture, or import an audio or video file, in more than 99 languages. The free app groups transcripts by date, with timestamps and playback. A one-time Pro purchase removes the ads and adds export to plain text, subtitles, and captions, plus on-device translation into English. The site says recordings and transcripts are not uploaded.",
+   "key_features": [
+    "Free with ads. Pro is 9.99 dollars once, with no subscription. Pro removes ads and adds text, subtitle, and caption export, plus translation into English. Checked 9 Dec 2026.",
+    "Active",
+    "Voice & phone calls"
+   ],
+   "pricing": "Free with ads. Pro is 9.99 dollars once, with no subscription. Pro removes ads and adds text, subtitle, and caption export, plus translation into English. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/private-transcribe.png",
+   "page": "https://agentscouthq.com/tools/private-transcribe.html"
+  },
+  {
+   "name": "Secure AI",
+   "slug": "secure-ai",
+   "url": "https://secure.chinesepowered.com/",
+   "website": "https://secure.chinesepowered.com/",
+   "github": "",
+   "category": "personal agents",
+   "description": "Secure AI is a private assistant for iPhone and iPad. Answers come from the language model built into iOS, on the device, and the site says there is no server to send a question to. You can ask about a PDF, a photo, a paper scan, or something shared from another app. There is no sign-up and nothing extra to install. A badge on each answer says where it ran. The page lists the app as free for devices with Apple Intelligence on iOS 26.",
+   "key_features": [
+    "Free. The page did not list a paid plan or a dollar price. It is for iPhone and iPad with Apple Intelligence on iOS 26. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Free. The page did not list a paid plan or a dollar price. It is for iPhone and iPad with Apple Intelligence on iOS 26. Checked 9 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "personal agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/secure-ai.png",
+   "page": "https://agentscouthq.com/tools/secure-ai.html"
+  },
+  {
+   "name": "Expose AI",
+   "slug": "expose-ai",
+   "url": "https://expose.chinesepowered.com/",
+   "website": "https://expose.chinesepowered.com/",
+   "github": "",
+   "category": "vision",
+   "description": "Expose AI estimates whether an image or a video was generated by AI. You can choose a photo, a screenshot, a video, or a GIF, paste a link, or share a post from another app. The check runs on the phone, and the site says the file is not uploaded. A Deep Scan uses two models and maps where the signal sits. On the free plan, a short optional ad can add another Deep Scan, up to 3 a day.",
+   "key_features": [
+    "Free with ads. Pro is 3.99 dollars a week, 29.99 dollars a year, or 49.99 dollars once. Pro makes every scan a Deep Scan, removes ads, and adds a batch of up to 12 images plus a PDF report. The app shows the local price before you confirm. Checked 9 Dec 2026.",
+    "Active",
+    "Computer vision"
+   ],
+   "pricing": "Free with ads. Pro is 3.99 dollars a week, 29.99 dollars a year, or 49.99 dollars once. Pro makes every scan a Deep Scan, removes ads, and adds a batch of up to 12 images plus a PDF report. The app shows the local price before you confirm. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "computer vision"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/expose-ai.png",
+   "page": "https://agentscouthq.com/tools/expose-ai.html"
+  },
+  {
+   "name": "GlowUp AI",
+   "slug": "glowup-ai",
+   "url": "https://glowupai.vip/",
+   "website": "https://glowupai.vip/",
+   "github": "",
+   "category": "image generation",
+   "description": "GlowUp AI reads a photo and writes a styling note on face shape, skin tone, and body type, then suggests hair, makeup, and clothes. The free diagnosis includes a written result and one lightly watermarked preview, so you can see the direction first. If you continue, you unlock one in-depth look for a chosen occasion, a short plan, and one watermark-free preview. A separate hair path covers cut, color, and care. The pricing page sells diagnoses as a one-time package, not a subscription.",
+   "key_features": [
+    "The face analysis and a watermarked preview are free. A one-time Diagnosis Package is 6.99 dollars for 3 look or hair diagnoses, each with a watermarked preview. The pricing page did not list a separate dollar price for unlocking the full report. Checked 9 Dec 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "The face analysis and a watermarked preview are free. A one-time Diagnosis Package is 6.99 dollars for 3 look or hair diagnoses, each with a watermarked preview. The pricing page did not list a separate dollar price for unlocking the full report. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/glowup-ai.png",
+   "page": "https://agentscouthq.com/tools/glowup-ai.html"
+  },
+  {
+   "name": "Jiuyao Yinzhan (九曜印占)",
+   "slug": "jiuyao-yinzhan",
+   "url": "https://jiuyaoyinzhan.com/",
+   "website": "https://jiuyaoyinzhan.com/",
+   "github": "",
+   "category": "personal agents",
+   "description": "Jiuyao Yinzhan (九曜印占) is a Vedic astrology reading, and the English site presents it as Jiuyao Jyotish. You enter a birth date, time, and city and get a free sidereal birth chart, calculated with the NASA JPL DE440 ephemeris. Casting the chart and reading the articles are free. Deeper answers are paid per question, and the packs do not renew on their own. A charge that fails to return an answer is not billed.",
+   "key_features": [
+    "The birth chart is free. One-time packs, with no auto-renewal: Light is 10.99 dollars for 4 deep readings, Standard is 22.99 dollars for 9, and Pro is 56.99 dollars for 26. A day pass is 27.99 dollars for 15 readings in 24 hours, and a 7-day member pass is 27.99 dollars for 5 a day. A month pass is 140.99 dollars for 250 readings over 30 days. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The birth chart is free. One-time packs, with no auto-renewal: Light is 10.99 dollars for 4 deep readings, Standard is 22.99 dollars for 9, and Pro is 56.99 dollars for 26. A day pass is 27.99 dollars for 15 readings in 24 hours, and a 7-day member pass is 27.99 dollars for 5 a day. A month pass is 140.99 dollars for 250 readings over 30 days. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "personal agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/jiuyao-yinzhan.png",
+   "page": "https://agentscouthq.com/tools/jiuyao-yinzhan.html"
+  },
+  {
+   "name": "AstroVellum",
+   "slug": "astrovellum",
+   "url": "https://astrovellum.com/",
+   "website": "https://astrovellum.com/",
+   "github": "",
+   "category": "personal agents",
+   "description": "AstroVellum puts a birth chart, numerology, tarot, and dream readings on one site. The calculators and the card draws are free and do not ask you to sign up. The written reading is paid with credits, from 1 credit for a yes-or-no tarot note up to 10 credits for a longer report. Credit packs are a one-time purchase and do not expire. Monthly plans exist, and none of them is required.",
+   "key_features": [
+    "Calculators and card draws are free. One-time packs: 4.99 dollars for 50 credits, 9.99 dollars for 120, and 19.99 dollars for 300. Plus is 7.99 dollars a month for 150 credits, and Pro is 14.99 dollars a month for 400. A yearly option is listed on the same page. Checked 9 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Calculators and card draws are free. One-time packs: 4.99 dollars for 50 credits, 9.99 dollars for 120, and 19.99 dollars for 300. Plus is 7.99 dollars a month for 150 credits, and Pro is 14.99 dollars a month for 400. A yearly option is listed on the same page. Checked 9 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "personal agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/astrovellum.png",
+   "page": "https://agentscouthq.com/tools/astrovellum.html"
+  },
+  {
+   "name": "Glam Up AI",
+   "slug": "glam-up-ai",
+   "url": "https://glam-up.net/",
+   "website": "https://glam-up.net/",
+   "github": "",
+   "category": "image generation",
+   "description": "Glam Up AI recreates a celebrity hairstyle, makeup look, and outfit on a photo of you. You upload two photos and get a watermark-free preview plus a step-by-step tutorial. Each finished look uses 5 credits. Credits you buy do not expire, including credits left over if a monthly plan is cancelled. The site is a sister product of GlowUp AI, which starts from your own features instead of a celebrity reference.",
+   "key_features": [
+    "Essential is 9.99 dollars a month for 100 credits, up to 20 looks. Professional is 99.99 dollars a month for 1,000 credits. One-time packs: Starter is 1.99 dollars for 5 credits, and the Pro pack is 19.99 dollars for 200 credits. A complete look uses 5 credits. Checked 9 Dec 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "Essential is 9.99 dollars a month for 100 credits, up to 20 looks. Professional is 99.99 dollars a month for 1,000 credits. One-time packs: Starter is 1.99 dollars for 5 credits, and the Pro pack is 19.99 dollars for 200 credits. A complete look uses 5 credits. Checked 9 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-09",
+   "added": "2026-12-09",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/glam-up-ai.png",
+   "page": "https://agentscouthq.com/tools/glam-up-ai.html"
   }
  ]
 }

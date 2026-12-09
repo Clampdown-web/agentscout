@@ -8851,10 +8851,9 @@
 "images-design"
 ],
 "floowed": [
+"agent-memory",
 "vector-rag",
-"chat-app-agents",
-"email-agents",
-"vfx-compositing",
+"workflow-automation",
 "rules-config"
 ],
 "grigora-mcp": [],
@@ -16980,7 +16979,9 @@
 "liftchat": [],
 "lifttrack": [],
 "lightning-ai-visibility-data": [],
-"liliphant": [],
+"liliphant": [
+"agent-memory"
+],
 "limewire-agent-files": [],
 "limitguard-lead-verification": [
 "email-agents",
@@ -17149,7 +17150,8 @@
 "msg91": [
 "voice-phone",
 "chat-app-agents",
-"email-agents"
+"email-agents",
+"mcp-servers"
 ],
 "mx-verdict": [
 "email-agents"
@@ -18421,7 +18423,7 @@
 "sales-agents"
 ],
 "revenuebase": [
-"email-agents"
+"mcp-servers"
 ],
 "reversa": [
 "research-agents"
@@ -22817,5 +22819,225 @@
 "dialogue-cleanup",
 "ai-dubbing-voices",
 "video"
+],
+"tohuman": [
+"planning-tasks",
+"voice-phone",
+"mcp-servers"
+],
+"videoany": [
+"planning-tasks",
+"browser-automation",
+"video",
+"images-design"
+],
+"scanmysaas": [
+"planning-tasks"
+],
+"affine": [
+"planning-tasks",
+"text-to-sql",
+"vector-rag",
+"local-models",
+"ide-agents",
+"video-editing"
+],
+"valuedge": [
+"planning-tasks",
+"research-agents",
+"mcp-servers"
+],
+"openlegion": [
+"voice-phone"
+],
+"chippo": [
+"computer-use",
+"stem-separation"
+],
+"hinge-mcp": [
+"planning-tasks",
+"computer-use"
+],
+"tilla": [
+"planning-tasks"
+],
+"ai-character-swap": [
+"trading-agents",
+"agent-payments",
+"video-editing",
+"video",
+"images-design"
+],
+"audiointotext": [
+"planning-tasks",
+"browser-automation",
+"ide-agents",
+"video-editing",
+"stem-separation"
+],
+"aisa-shopping": [],
+"aivideowatch": [
+"token-costs",
+"mcp-servers",
+"video"
+],
+"wezzet": [
+"agent-memory",
+"planning-tasks",
+"browser-automation",
+"evals"
+],
+"svgmaker": [
+"planning-tasks",
+"browser-automation",
+"video-editing",
+"images-design"
+],
+"pixolm": [
+"planning-tasks",
+"video-editing",
+"images-design"
+],
+"deartale": [
+"agent-memory"
+],
+"nano-image": [
+"planning-tasks",
+"images-design"
+],
+"impact-relay": [
+"mcp-gateways"
+],
+"stivio": [
+"planning-tasks",
+"browser-automation",
+"video-editing",
+"video"
+],
+"embarko": [],
+"docstar": [
+"voice-phone"
+],
+"viasocket": [],
+"lipsynctool": [
+"planning-tasks",
+"visual-dubbing",
+"video"
+],
+"unblurpic": [],
+"airapvideomk": [
+"video-editing",
+"video"
+],
+"nano2image": [
+"planning-tasks",
+"ide-agents",
+"video-editing"
+],
+"saypix": [
+"planning-tasks",
+"video-editing",
+"images-design"
+],
+"zapmatte": [
+"planning-tasks",
+"browser-automation",
+"computer-use",
+"ide-agents",
+"video-editing",
+"video"
+],
+"imagetolatex": [
+"planning-tasks"
+],
+"kalyvox": [
+"voice-phone"
+],
+"askgsc": [
+"planning-tasks"
+],
+"texttranscript": [
+"planning-tasks",
+"subtitles-transcripts",
+"video"
+],
+"songifted": [],
+"folkbench-switch": [
+"computer-use"
+],
+"getkg-ai-summarizer": [],
+"octocheck": [
+"web-scraping",
+"browser-automation"
+],
+"carioapp": [
+"planning-tasks"
+],
+"mendphoto": [
+"color-upscaling",
+"video-editing",
+"dialogue-cleanup",
+"images-design"
+],
+"fragcut": [
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"imideo": [
+"trading-agents",
+"planning-tasks",
+"video-editing",
+"video",
+"images-design"
+],
+"srutam-mcp": [
+"voice-phone",
+"mcp-servers",
+"local-models",
+"subtitles-transcripts"
+],
+"ai-minecraft-skin-generator": [
+"token-costs",
+"ide-agents",
+"video-editing",
+"games"
+],
+"noveltoscreenplay": [
+"vector-rag",
+"script-tools",
+"dialogue-cleanup",
+"ai-dubbing-voices"
+],
+"private-transcribe": [
+"voice-phone",
+"marketing-agents",
+"local-models",
+"subtitles-transcripts",
+"dialogue-cleanup",
+"video"
+],
+"secure-ai": [
+"vector-rag",
+"voice-phone",
+"mobile"
+],
+"expose-ai": [
+"planning-tasks",
+"voice-phone",
+"marketing-agents",
+"video",
+"images-design"
+],
+"glowup-ai": [
+"planning-tasks",
+"stem-separation"
+],
+"jiuyao-yinzhan": [],
+"astrovellum": [
+"planning-tasks"
+],
+"glam-up-ai": [
+"planning-tasks"
 ]
 }

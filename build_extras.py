@@ -734,8 +734,26 @@ def catslug(c): return re.sub(r"[^a-z0-9]+","-",c.lower()).strip("-")
 def meta(x,n=155):
     s=f'{x["name"]}: {x["description"].rstrip(".")}. {x["category"]} tool; pricing: {(x.get("pricing_detail") or x["pricing"])}.'
     if len(s)<120: s+=" Alternatives and facts on AgentScout."
-    if len(s)>n: s=s[:n-1].rsplit(" ",1)[0].rstrip(",;:")+"…"
-    return s
+    if len(s)<=n: return s
+    # A 155-character word-cut drops the category once the description is long.
+    # "MCP servers" is a protected search term, so that cut fails the SEO lint
+    # and was written into og:description and twitter:description. Keep the
+    # whole sentence instead of trimming the maker's description to make room.
+    cut=s[:n-1].rsplit(" ",1)[0].rstrip(",;:")+"…"
+    if _meta_drops_mcp(s, cut): return s
+    return cut
+def _meta_drops_mcp(full, cut):
+    """True when the 155-character cut drops MCP server / MCP servers.
+
+    The SEO lint requires those phrases when the previous meta already had them.
+    The word boundary matches scripts/lint_seo_terms.py, so "MCP server" does
+    not count as "MCP servers".
+    """
+    for term in ("MCP servers", "MCP server"):
+        pat=r"(?<![A-Za-z0-9])"+re.escape(term)+r"(?![A-Za-z0-9])"
+        if re.search(pat, full, re.I) and not re.search(pat, cut, re.I):
+            return True
+    return False
 import datetime as _dt
 from zoneinfo import ZoneInfo as _Z
 def week_new(x): return (not x.get("seed")) and x.get("added","")>=(_dt.datetime.now(_Z("America/Los_Angeles")).date()-_dt.timedelta(days=6)).isoformat()
