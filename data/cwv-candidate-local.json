@@ -11,7 +11,7 @@
   },
   "scope": {
     "artifact_date": "2026-12-09",
-    "artifact_tools": 6322
+    "artifact_tools": 6347
   },
   "subject": "candidate-local",
   "note": "http://127.0.0.1:8765 serving the 2026-12-05 morning-build tree measured with headless Chrome, cache disabled, wait=load. Candidate tree, not production. Not Lighthouse. Not field CWV. Not a human Turnstile solve.",

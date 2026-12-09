@@ -213,11 +213,9 @@ def run():
         if not src.endswith(".html") or not (dst.endswith(".html") or dst.endswith("/") or dst == ""):
             print("redirects: skip bad paths", src, "->", dst)
             continue
-        if src in HTML_FORWARDERS:
-            continue
-        if src in CF_ONLY:
-            # Line that used to recreate the stub: open(src, "w").write(body) below.
-            if os.path.isfile(src):
+        if src in HTML_FORWARDERS or src in CF_ONLY:
+            # The stub write is open(src, "w").write(body) below. Skip it here.
+            if src in CF_ONLY and os.path.exists(src):
                 os.remove(src)
                 print("redirects: removed HTML stub; Cloudflare 301 only", src)
             continue

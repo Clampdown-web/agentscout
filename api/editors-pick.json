@@ -1,12 +1,12 @@
 {
  "date": "2026-12-09",
- "slug": "agno",
- "name": "Agno",
- "why": "A standout frameworks tool for builders: python framework and runtime for building, running and managing multi-agent systems with memory, knowledge and tools.",
- "category": "frameworks",
- "description": "Python framework and runtime for building, running and managing multi-agent systems with memory, knowledge and tools.",
- "logo": "https://agentscouthq.com/assets/logos/agno.png",
- "page": "https://agentscouthq.com/tools/agno.html",
+ "slug": "product-hunt-mcp",
+ "name": "Product Hunt MCP",
+ "why": "A standout MCP servers tool for builders: product Hunt's own remote MCP server, at https://mcp.producthunt.com/mcp, connects Claude, ChatGPT, Codex, Cursor and VS Code to Product Hunt.",
+ "category": "MCP servers",
+ "description": "Product Hunt's own remote MCP server, at https://mcp.producthunt.com/mcp, connects Claude, ChatGPT, Codex, Cursor and VS Code to Product Hunt. You sign in with a Product Hunt account. The install page does not ask for an API key. From the assistant you can look up launches, read what the community said, and draft or schedule your own launch. The install guide was live on 20 Nov 2026.",
+ "logo": "https://agentscouthq.com/assets/logos/product-hunt-mcp.png",
+ "page": "https://agentscouthq.com/tools/product-hunt-mcp.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -198,7 +198,7 @@
   },
   {
    "date": "2026-12-09",
-   "slug": "agno"
+   "slug": "product-hunt-mcp"
   }
  ]
 }
