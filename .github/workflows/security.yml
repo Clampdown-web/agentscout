@@ -84,6 +84,7 @@ jobs:
           python3 scripts/test_html_filter.py
           python3 scripts/test_mcp_reachability.py
           python3 scripts/test_check_mcp_links.py
+          python3 scripts/test_link_health.py
           python3 scripts/test_mcp_response_rate.py
           python3 scripts/test_mcp_response_display.py
           python3 scripts/test_submit_widget.py
