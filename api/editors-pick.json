@@ -1,12 +1,12 @@
 {
- "date": "2026-12-08",
- "slug": "halves",
- "name": "Halves",
- "why": "A standout MCP servers tool for builders: split shared costs fairly: who owes whom, in the fewest payments.",
- "category": "MCP servers",
- "description": "Split shared costs fairly: who owes whom, in the fewest payments. No account.",
- "logo": "https://agentscouthq.com/assets/logos/halves.png",
- "page": "https://agentscouthq.com/tools/halves.html",
+ "date": "2026-12-09",
+ "slug": "agno",
+ "name": "Agno",
+ "why": "A standout frameworks tool for builders: python framework and runtime for building, running and managing multi-agent systems with memory, knowledge and tools.",
+ "category": "frameworks",
+ "description": "Python framework and runtime for building, running and managing multi-agent systems with memory, knowledge and tools.",
+ "logo": "https://agentscouthq.com/assets/logos/agno.png",
+ "page": "https://agentscouthq.com/tools/agno.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -195,6 +195,10 @@
   {
    "date": "2026-12-08",
    "slug": "halves"
+  },
+  {
+   "date": "2026-12-09",
+   "slug": "agno"
   }
  ]
 }

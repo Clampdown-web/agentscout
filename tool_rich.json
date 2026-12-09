@@ -40467,5 +40467,446 @@
     "facts": {
       "checked": "2026-12-06"
     }
+  },
+  "mendphoto": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://mendphoto.com/",
+      "https://mendphoto.com/pricing/"
+    ],
+    "long": [
+      "MendPhoto groups restoration, cleanup, and simple product shots on one site. The tool list includes old-photo restoration, colorizing, unblur, denoise, low-light lift, glare and scratch removal, background removal, a white backdrop, passport-size photos, image extension, and headshots.",
+      "One credit balance pays for every tool. The pricing page says most edits cost 2.5 credits and upscaling costs 4, and the packs are a single purchase with no renewal."
+    ],
+    "who": "People fixing old prints, product pictures, or everyday snapshots who would rather buy credits than a monthly plan.",
+    "features": [
+      "Restoration, colorizing, unblur, denoise, and scratch or glare removal",
+      "Background removal, white backdrops, passport photos, and headshots",
+      "Shared credits: 2.5 for most edits, 4 for upscaling",
+      "One-time packs from 2.99 dollars, with no automatic renewal"
+    ],
+    "faq": [
+      [
+        "Is MendPhoto a subscription?",
+        "No. The pricing page says each credit pack is a one-time purchase and is not renewed automatically."
+      ],
+      [
+        "Do credits work on every tool?",
+        "Yes. The same balance covers the photo tools, with most edits at 2.5 credits and upscaling at 4."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "fragcut": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://fragcut.io/",
+      "https://fragcut.io/pricing"
+    ],
+    "long": [
+      "FragCut is built for gameplay. You give it a recording or a Twitch VOD and it picks out kills, aces, and clutches, then cuts them vertical with captions and layouts.",
+      "Creator and Pro both export 1080p highlights with no watermark, keep clips for 90 days, and can publish to YouTube Shorts and TikTok. The difference is hours, daily clip uploads, and how many AI caption styles you get."
+    ],
+    "who": "Streamers and players who want short clips from a long VOD without cutting the whole match by hand.",
+    "features": [
+      "Finds kills, aces, and clutches in a gameplay recording or Twitch VOD",
+      "1080p highlights with no watermark, kept 90 days",
+      "Captions, layouts, and posting to YouTube Shorts and TikTok",
+      "Streams up to 12 hours, plus your own clips of up to 3 minutes"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "The pricing page lists Creator and Pro. It also says you can cancel anytime and request a refund within 7 days."
+      ],
+      [
+        "What is the difference between Creator and Pro?",
+        "Creator includes 40 stream hours a month, or 50 on yearly billing. Pro includes 120 a month, or 140 on yearly billing. Both cap a single stream at 12 hours."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "imideo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://imideo.io/",
+      "https://imideo.io/pricing"
+    ],
+    "long": [
+      "iMideo combines text to video, image to video, effects, and photo edits. The chat agent is meant to pick the model, show what the job will cost in credits, and wait for a yes before it runs.",
+      "Yearly billing is cheaper per month than paying month to month, and those credits do not expire. The site also points to an iPhone app for portraits and swaps."
+    ],
+    "who": "Creators who want short AI video and lighter photo edits from the same credit balance.",
+    "features": [
+      "Text to video, image to video, effects, and edits",
+      "A chat agent that shows the credit cost and waits for approval",
+      "Photo tools for portraits, hairstyles, and swaps",
+      "Lite, Pro, and Ultimate plans, monthly or yearly"
+    ],
+    "faq": [
+      [
+        "Can I try it without a card?",
+        "The site says new sign-ups in most regions get a few starter credits for a photo tool, and that you can start with no card."
+      ],
+      [
+        "Do yearly credits expire?",
+        "The pricing page says credits on the yearly plans do not expire."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "srutam-mcp": {
+    "kind": "lite",
+    "src_kind": "README",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://github.com/iamjustkrishna/Srutam/blob/main/mcp-server/README.md"
+    ],
+    "long": [
+      "srutam-mcp connects the Srutam phone app to an AI assistant over MCP. Notes you capture on the phone can be read from the assistant, and a completed task can be written back.",
+      "Private notes stay out of search, detail, tasks, and reminders. The README says the assistant can read notes, complete or reopen tasks, and append a work log, and it cannot delete or rewrite a note."
+    ],
+    "who": "People who already keep voice notes in Srutam and want those notes available inside an AI assistant.",
+    "features": [
+      "Find notes and open a transcript, summary, and action items",
+      "List reminders, ideas, and decisions from voice notes",
+      "Mark a task done and sync that change back to the phone",
+      "Private notes stay hidden from the assistant",
+      "MIT license, run locally, needs Node 22 or newer"
+    ],
+    "faq": [
+      [
+        "Where does the key live?",
+        "The README says the key stays in a file on your machine and is not written into the assistant config."
+      ],
+      [
+        "Is there a price for the server?",
+        "The README lists an MIT license and does not list a dollar price. The app still has to issue a key."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09",
+      "license": "MIT",
+      "osi": true,
+      "repo": "https://github.com/iamjustkrishna/Srutam"
+    }
+  },
+  "ai-minecraft-skin-generator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://minecraftskin.ai/",
+      "https://minecraftskin.ai/#pricing"
+    ],
+    "long": [
+      "You describe a character, start from a photo, or start from another avatar, then preview the skin in 3D before you download a 64 by 64 PNG.",
+      "The manual editor, the 3D preview, and PNG export are free. Credits are only for AI generation, and a failed generation is refunded."
+    ],
+    "who": "Minecraft players who want a custom skin without drawing every pixel, and who still want a free editor for the finish.",
+    "features": [
+      "Text, photo, and avatar starting points",
+      "3D preview and a 64 by 64 PNG download",
+      "Free manual editor, preview, and export",
+      "One-time credit packs that do not expire"
+    ],
+    "faq": [
+      [
+        "How many credits does a skin use?",
+        "Text uses 1 credit. A photo uses 1 credit for the character preview and 1 more if you turn it into a playable skin."
+      ],
+      [
+        "Do credits expire?",
+        "The pricing page says purchased credits never expire."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "noveltoscreenplay": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://noveltoscreenplay.com/"
+    ],
+    "long": [
+      "You upload a manuscript as PDF, DOCX, or TXT, up to 100 MB, and the tool drafts scenes, action, and dialogue from that text.",
+      "A free opening preview lets you read the start before you buy. Paid packs are a single purchase, and each one includes a set number of chapter revisions plus DOCX, Final Draft, and Fountain export."
+    ],
+    "who": "Authors and screenwriters adapting a novel, a chapter, or a short story for film or television.",
+    "features": [
+      "Upload PDF, DOCX, or TXT up to 100 MB",
+      "Free preview of an adapted opening",
+      "Scenes, visible action, and spoken dialogue from the manuscript",
+      "Export to DOCX, Final Draft, and Fountain"
+    ],
+    "faq": [
+      [
+        "Is the whole screenplay free?",
+        "No. The opening preview is free. Opening, Feature, and Director's Cut are one-time prices for more chapter revisions."
+      ],
+      [
+        "What file types can I upload?",
+        "The site lists PDF, DOCX, and TXT, up to 100 MB, and says the file should be text-based."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "private-transcribe": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://stt.chinesepowered.com/"
+    ],
+    "long": [
+      "Whisper runs on the phone, so a recording and its transcript stay on the device. The site says this works in airplane mode, with no sign-up.",
+      "The free app already transcribes, shows timestamps, and plays audio back. Pro is a single purchase that removes ads, adds file export, and can translate speech into English text on the device."
+    ],
+    "who": "People who want a transcript of a meeting, lecture, or voice memo without sending the audio to a server.",
+    "features": [
+      "On-device speech to text in more than 99 languages",
+      "Import audio or video, or record on the phone",
+      "Timestamps, word counts, and playback in the free app",
+      "Pro adds text, subtitle, and caption export, and English translation"
+    ],
+    "faq": [
+      [
+        "Does the audio leave the phone?",
+        "The site says recordings and transcripts are not uploaded, and that there is no server for them."
+      ],
+      [
+        "What does Pro cost?",
+        "9.99 dollars once. It is not a subscription. It removes ads and adds export plus on-device translation into English."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "secure-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://secure.chinesepowered.com/"
+    ],
+    "long": [
+      "Secure AI answers with the language model built into iOS, on the iPhone or iPad in your hand. The page says the app has no server to send a question to.",
+      "You can open a PDF, snap a receipt, scan paper, or share from another app. The page lists the app as free and names Apple Intelligence on iOS 26 as the requirement."
+    ],
+    "who": "iPhone and iPad owners who want a private assistant for documents and photos and already have Apple Intelligence.",
+    "features": [
+      "Answers generated on the iPhone or iPad",
+      "Ask a PDF, a photo, a scan, or a share from another app",
+      "No sign-up and nothing extra to install",
+      "A badge on each answer says where it ran"
+    ],
+    "faq": [
+      [
+        "Is there a paid plan?",
+        "The page did not list one. It calls the app free."
+      ],
+      [
+        "Which devices does it name?",
+        "iPhone and iPad with Apple Intelligence on iOS 26. The page points other devices to a different app."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "expose-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://expose.chinesepowered.com/"
+    ],
+    "long": [
+      "Expose AI scores a photo, screenshot, video, GIF, or link for signs it was generated by AI, and it does that work on the phone.",
+      "Deep Scan runs two models and shows where the signal is. Pro turns every scan into a Deep Scan, drops the ads, and adds a batch check and a PDF report."
+    ],
+    "who": "People who want a second look at a profile photo, a marketplace picture, or a viral clip before they trust it.",
+    "features": [
+      "Photos, screenshots, videos, GIFs, and links, checked on the device",
+      "A verdict with a confidence score",
+      "Deep Scan with two models and a map of the signal",
+      "Pro adds unlimited Deep Scans, a batch of up to 12 images, and a PDF report"
+    ],
+    "faq": [
+      [
+        "Is the file uploaded?",
+        "The site says the analysis stays on the device and the file is not uploaded."
+      ],
+      [
+        "What does Pro cost?",
+        "3.99 dollars a week, 29.99 dollars a year, or 49.99 dollars once. The app shows the local price before you pay."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "glowup-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://glowupai.vip/",
+      "https://glowupai.vip/pricing/"
+    ],
+    "long": [
+      "You upload a clear photo. The free step returns a written read of face shape, skin tone, and overall vibe, plus one watermarked preview.",
+      "The paid diagnosis package covers three look or hair diagnoses. The site describes a later unlock for one in-depth look, a plan, and a watermark-free image, and the pricing page does not print a separate price for that unlock."
+    ],
+    "who": "People choosing hair, makeup, or clothes for an occasion who want the suggestion based on their own photo.",
+    "features": [
+      "Free written diagnosis plus one watermarked preview",
+      "Hair path for cut, color, and care, as well as a full look",
+      "One-time package of 3 diagnoses for 6.99 dollars",
+      "In-depth look and watermark-free preview described as a later unlock"
+    ],
+    "faq": [
+      [
+        "Is the first result free?",
+        "Yes. The site says the diagnosis and a lightly watermarked preview are free."
+      ],
+      [
+        "Is it a subscription?",
+        "The pricing page says the diagnosis package is one-time, with no subscription."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "jiuyao-yinzhan": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://jiuyaoyinzhan.com/en",
+      "https://jiuyaoyinzhan.com/en/pricing"
+    ],
+    "long": [
+      "The Chinese name is 九曜印占. The English pages call the same reading Jiuyao Jyotish and calculate a sidereal birth chart from the NASA JPL DE440 ephemeris.",
+      "Looking at the chart and the articles is free. Asking the reader a deeper question spends credits, sold as packs and short passes that do not auto-renew."
+    ],
+    "who": "People who want a Vedic birth chart they can question in English, and who are fine paying per question after the free chart.",
+    "features": [
+      "Free sidereal birth chart from birth date, time, and city",
+      "Follow-up questions priced in credits, 10 credits per deep reading on the packs",
+      "Light, Standard, and Pro packs that do not expire",
+      "Day, 7-day, and 30-day passes, with no auto-renewal"
+    ],
+    "faq": [
+      [
+        "Do I have to pay to see the chart?",
+        "No. Casting the chart and reading the articles are free. Deep readings are paid per question."
+      ],
+      [
+        "Do the packs renew?",
+        "The pricing page says credit packs and passes are one-time, with no auto-renewal."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "astrovellum": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://astrovellum.com/",
+      "https://astrovellum.com/pricing"
+    ],
+    "long": [
+      "Birth chart, numerology, tarot, and dream tools sit on one site. The calculators and the card draws run without an account.",
+      "Credits pay for the written reading only. A yes-or-no tarot note is 1 credit, and a longer report can take up to 10. Packs never expire, and the monthly plans are optional."
+    ],
+    "who": "People who want the chart math and card meanings for free, and a written reading only when they choose to spend credits.",
+    "features": [
+      "Free birth chart, numerology, tarot draws, and card meanings, with no sign-up",
+      "AI readings from 1 credit to 10 credits",
+      "One-time packs from 4.99 dollars that do not expire",
+      "Optional Plus and Pro monthly plans"
+    ],
+    "faq": [
+      [
+        "Do I need a subscription?",
+        "No. The pricing page says credits can be bought once, and monthly plans are optional."
+      ],
+      [
+        "What is free?",
+        "Every calculator and every card draw. The written AI reading is what the credits pay for."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
+  },
+  "glam-up-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-09",
+    "sources": [
+      "https://glam-up.net/",
+      "https://glam-up.net/pricing/"
+    ],
+    "long": [
+      "You supply your photo and a celebrity or reference look. The result is a watermark-free image plus steps for the hair, the makeup, and the clothes.",
+      "A finished look spends 5 credits. Monthly plans add credits each month, and one-time packs do not renew. Leftover credits stay if you cancel."
+    ],
+    "who": "People who want a specific celebrity look translated onto their own photo, with a tutorial rather than only an image.",
+    "features": [
+      "Celebrity hair, makeup, and outfit on your photo",
+      "Watermark-free preview and a step-by-step tutorial",
+      "5 credits per finished look",
+      "Monthly plans and one-time packs; bought credits do not expire"
+    ],
+    "faq": [
+      [
+        "How many looks does a pack cover?",
+        "The pricing page says a complete look uses 5 credits, so the 5-credit starter pack is about one look and the 100-credit month is up to 20."
+      ],
+      [
+        "Do credits disappear if I cancel?",
+        "The pricing page says purchased credits do not expire, including credits left after a monthly plan is cancelled."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-09"
+    }
   }
 }

@@ -1,12 +1,12 @@
 # AgentScout
 
-> AgentScout is a curated, read-only directory of 6,309 AI agent tools in 41 categories, including 3,253 MCP servers. Checked daily, 3,218 of 3,253 checked servers live, last checked 2026-12-08. Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
+> AgentScout is a curated, read-only directory of 6,322 AI agent tools in 41 categories, including 3,254 MCP servers. Checked daily, 3,218 of 3,253 checked servers live, last checked 2026-12-08. +1 listed, not yet checked. Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
 
 <!-- mcp-reach:start -->
 
 ## MCP server reachability
 
-Checked daily, 3,218 of 3,253 checked servers live, last checked 2026-12-08.
+Checked daily, 3,218 of 3,253 checked servers live, last checked 2026-12-08. +1 listed, not yet checked.
 
 Handshake check: 1,772 of 1,782 remote servers checked so far. Of those, 571 answered with a tools list, 1,165 asked for auth, 36 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT.
 
@@ -25,7 +25,7 @@ Contact: support@agentscouthq.com
 X: https://x.com/AgentScoutHQ, https://x.com/clampdown19
 MCP Registry ID: com.agentscouthq/directory
 MCP Endpoint: https://mcp.agentscouthq.com/mcp (and https://mcp.agentscouthq.com/mcp — 100% free, read-only, no API key or x402 wallet required)
-Catalog last checked: 2026-12-06 (Pacific)
+Catalog last checked: 2026-12-08 (Pacific)
 
 ## For AI agents
 
@@ -45,7 +45,7 @@ Catalog last checked: 2026-12-06 (Pacific)
 
 ## Machine-readable catalog
 
-- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,253 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
+- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,254 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
 - [api/tools.json](https://agentscouthq.com/api/tools.json): full catalog with counts and check date
 - [tools.json](https://agentscouthq.com/tools.json): same tools in the site's internal format
 - [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99/wk) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
@@ -63,7 +63,7 @@ Catalog last checked: 2026-12-06 (Pacific)
 - [MCP server status](https://agentscouthq.com/mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history
 - [Link-check status](https://agentscouthq.com/status.json): last-checked time, live or down status, and check history for every MCP server
 - [AgentScout MCP server](https://agentscouthq.com/mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance
-- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,253 tools
+- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,254 tools
 - [New tools, last 30 days](https://agentscouthq.com/new.html)
 - [AI agent news](https://agentscouthq.com/news/): daily AI agent and MCP news stories with sources
 - [Free AI agent tools](https://agentscouthq.com/free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory
@@ -83,25 +83,25 @@ Catalog last checked: 2026-12-06 (Pacific)
 
 ## Categories
 
-- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3253 tools
+- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3254 tools
 - [frameworks](https://agentscouthq.com/categories/frameworks.html): 422 tools
 - [coding](https://agentscouthq.com/categories/coding.html): 347 tools
 - [agent infra](https://agentscouthq.com/categories/agent-infra.html): 177 tools
-- [video generation](https://agentscouthq.com/categories/video-generation.html): 168 tools
-- [personal agents](https://agentscouthq.com/categories/personal-agents.html): 145 tools
+- [video generation](https://agentscouthq.com/categories/video-generation.html): 169 tools
+- [personal agents](https://agentscouthq.com/categories/personal-agents.html): 148 tools
 - [browser/computer use](https://agentscouthq.com/categories/browser-computer-use.html): 116 tools
 - [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 106 tools
 - [crypto](https://agentscouthq.com/categories/crypto.html): 100 tools
 - [memory & RAG](https://agentscouthq.com/categories/memory-rag.html): 93 tools
-- [image generation](https://agentscouthq.com/categories/image-generation.html): 91 tools
-- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 89 tools
-- [voice](https://agentscouthq.com/categories/voice.html): 79 tools
+- [image generation](https://agentscouthq.com/categories/image-generation.html): 93 tools
+- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 90 tools
+- [voice](https://agentscouthq.com/categories/voice.html): 80 tools
 - [business agents](https://agentscouthq.com/categories/business-agents.html): 77 tools
 - [security & governance](https://agentscouthq.com/categories/security-governance.html): 76 tools
 - [evals & observability](https://agentscouthq.com/categories/evals-observability.html): 75 tools
 - [productivity](https://agentscouthq.com/categories/productivity.html): 74 tools
 - [research](https://agentscouthq.com/categories/research.html): 73 tools
-- [film & TV production](https://agentscouthq.com/categories/film-tv-production.html): 67 tools
+- [film & TV production](https://agentscouthq.com/categories/film-tv-production.html): 69 tools
 - [music production](https://agentscouthq.com/categories/music-production.html): 60 tools
 - [graphic design & branding](https://agentscouthq.com/categories/graphic-design-branding.html): 58 tools
 - [3D & concept art](https://agentscouthq.com/categories/3d-concept-art.html): 53 tools
@@ -112,9 +112,9 @@ Catalog last checked: 2026-12-06 (Pacific)
 - [app builders](https://agentscouthq.com/categories/app-builders.html): 34 tools
 - [DevOps & cloud](https://agentscouthq.com/categories/devops-cloud.html): 34 tools
 - [models & local runtimes](https://agentscouthq.com/categories/models-local-runtimes.html): 33 tools
+- [games](https://agentscouthq.com/categories/games.html): 31 tools
 - [film & TV audio](https://agentscouthq.com/categories/film-tv-audio.html): 31 tools
-- [games](https://agentscouthq.com/categories/games.html): 30 tools
-- [vision](https://agentscouthq.com/categories/vision.html): 28 tools
+- [vision](https://agentscouthq.com/categories/vision.html): 29 tools
 - [finance & accounting](https://agentscouthq.com/categories/finance-accounting.html): 27 tools
 - [education & tutoring](https://agentscouthq.com/categories/education-tutoring.html): 24 tools
 - [HR & recruiting](https://agentscouthq.com/categories/hr-recruiting.html): 22 tools
@@ -193,8 +193,21 @@ Catalog last checked: 2026-12-06 (Pacific)
 
 ## Recently added
 - [All new tools, last 30 days](https://agentscouthq.com/new.html)
-- Tools added in the last 2 days (2026-12-07 to 2026-12-08): 46
+- Tools added in the last 2 days (2026-12-08 to 2026-12-09): 59
 
+- [Glam Up AI](https://agentscouthq.com/tools/glam-up-ai.html) (added 2026-12-09): Glam Up AI recreates a celebrity hairstyle, makeup look, and outfit on a photo of you. You upload two photos and get a watermark-free preview plus a step-by-step tutorial. Each finished look uses 5 credits. Credits you buy do not expire, including credits left over if a monthly plan is cancelled. The site is a sister product of GlowUp AI, which starts from your own features instead of a celebrity reference.
+- [AstroVellum](https://agentscouthq.com/tools/astrovellum.html) (added 2026-12-09): AstroVellum puts a birth chart, numerology, tarot, and dream readings on one site. The calculators and the card draws are free and do not ask you to sign up. The written reading is paid with credits, from 1 credit for a yes-or-no tarot note up to 10 credits for a longer report. Credit packs are a one-time purchase and do not expire. Monthly plans exist, and none of them is required.
+- [Jiuyao Yinzhan (九曜印占)](https://agentscouthq.com/tools/jiuyao-yinzhan.html) (added 2026-12-09): Jiuyao Yinzhan (九曜印占) is a Vedic astrology reading, and the English site presents it as Jiuyao Jyotish. You enter a birth date, time, and city and get a free sidereal birth chart, calculated with the NASA JPL DE440 ephemeris. Casting the chart and reading the articles are free. Deeper answers are paid per question, and the packs do not renew on their own. A charge that fails to return an answer is not billed.
+- [GlowUp AI](https://agentscouthq.com/tools/glowup-ai.html) (added 2026-12-09): GlowUp AI reads a photo and writes a styling note on face shape, skin tone, and body type, then suggests hair, makeup, and clothes. The free diagnosis includes a written result and one lightly watermarked preview, so you can see the direction first. If you continue, you unlock one in-depth look for a chosen occasion, a short plan, and one watermark-free preview. A separate hair path covers cut, color, and care. The pricing page sells diagnoses as a one-time package, not a subscription.
+- [Expose AI](https://agentscouthq.com/tools/expose-ai.html) (added 2026-12-09): Expose AI estimates whether an image or a video was generated by AI. You can choose a photo, a screenshot, a video, or a GIF, paste a link, or share a post from another app. The check runs on the phone, and the site says the file is not uploaded. A Deep Scan uses two models and maps where the signal sits. On the free plan, a short optional ad can add another Deep Scan, up to 3 a day.
+- [Secure AI](https://agentscouthq.com/tools/secure-ai.html) (added 2026-12-09): Secure AI is a private assistant for iPhone and iPad. Answers come from the language model built into iOS, on the device, and the site says there is no server to send a question to. You can ask about a PDF, a photo, a paper scan, or something shared from another app. There is no sign-up and nothing extra to install. A badge on each answer says where it ran. The page lists the app as free for devices with Apple Intelligence on iOS 26.
+- [Private Transcribe](https://agentscouthq.com/tools/private-transcribe.html) (added 2026-12-09): Private Transcribe turns speech into text on the phone, using Whisper, and it works with no internet. You can capture a note, a meeting, or a lecture, or import an audio or video file, in more than 99 languages. The free app groups transcripts by date, with timestamps and playback. A one-time Pro purchase removes the ads and adds export to plain text, subtitles, and captions, plus on-device translation into English. The site says recordings and transcripts are not uploaded.
+- [NovelToScreenplay](https://agentscouthq.com/tools/noveltoscreenplay.html) (added 2026-12-09): NovelToScreenplay turns a novel, book, or short story into a screenplay draft. You upload a PDF, DOCX, or TXT manuscript of up to 100 MB and can preview an adapted opening before you pay. The draft turns narration into scenes, visible action, and spoken dialogue while following the story you uploaded. Exports are DOCX, Final Draft, and Fountain. The site says the manuscript stays private to your project.
+- [AI Minecraft Skin Generator](https://agentscouthq.com/tools/ai-minecraft-skin-generator.html) (added 2026-12-09): This generator turns a text description, a photo, or another avatar into a Minecraft skin. You review the character in 3D, then download a 64 by 64 PNG, or keep working in the free editor. A text skin costs 1 credit. Starting from a photo costs 1 credit for the preview and 1 more if you turn that preview into a playable skin. Failed generations are refunded. The manual editor, the 3D preview, and PNG export do not spend credits.
+- [srutam-mcp](https://agentscouthq.com/tools/srutam-mcp.html) (added 2026-12-09): srutam-mcp is the MCP server for the Srutam voice-note app. An assistant can find notes, open a transcript with its summary and action items, list reminders, and mark a task done, and that change syncs back to the phone. Notes marked private in the app stay hidden from the assistant. The server runs on your machine, and the key stays in a local file rather than in the assistant's config. The repository is MIT, and it needs Node 22 or newer.
+- [iMideo](https://agentscouthq.com/tools/imideo.html) (added 2026-12-09): iMideo is a video studio for text to video, image to video, effects, and edits. A chat agent can create or change a clip, pick a model, show the credit cost, and wait for you to approve it. Photo tools cover portraits, hairstyles, and swaps, and those jobs usually finish in under a minute and cost fewer credits than video. The site says new sign-ups in most regions get a few starter credits for a photo tool, with no card required. Yearly plan credits do not expire.
+- [FragCut](https://agentscouthq.com/tools/fragcut.html) (added 2026-12-09): FragCut turns gameplay recordings and Twitch VODs into vertical clips. It looks for kills, aces, and clutches, then cuts them for short-form video, with captions and a few layouts. You can upload a stream or paste one in, and you can also bring your own clips of up to 3 minutes. Finished highlights are 1080p with no watermark, and you can post them to YouTube Shorts or TikTok. A stream can run up to 12 hours, and clips are kept for 90 days.
+- [MendPhoto](https://agentscouthq.com/tools/mendphoto.html) (added 2026-12-09): MendPhoto is a set of photo tools for repair and cleanup. You can restore an old photo, remove a person or an object, colorize a black-and-white picture, unblur, denoise, lift a low-light shot, or clear glare and scratches. Other tools take out a background, make a white backdrop, build a passport-size photo, extend an image, or generate a headshot. Credits are shared across those tools. Most edits cost 2.5 credits, and upscaling costs 4.
 - [Lovevoice](https://agentscouthq.com/tools/lovevoice.html) (added 2026-12-08): Lovevoice turns text into speech and offers nearly 300 voices. You download the result as an MP3 for a video, a podcast or a lesson. Credits are sold as one-time packs, and the page says they do not expire. The pricing page shows a current pack price and a higher price it says will apply after the current rate ends.
 - [RoomRearrange](https://agentscouthq.com/tools/roomrearrange.html) (added 2026-12-08): RoomRearrange redesigns a room from a photo you already have. You mark what should stay, including doors and windows, and preview a new look. A free 1K preview is available after a Google sign-in, with no card. Further designs are a one-time purchase that does not expire, rather than a monthly plan.
 - [Super Agent](https://agentscouthq.com/tools/super-agent-team.html) (added 2026-12-08): Super Agent is an always-on agent for the computers where your work already lives. You send a request, it hands the job to Claude Code or Codex on those machines, and it reports back when the work is done. Files stay on your computers. If one machine sleeps, the page describes the agent as still coordinating the others. The site says the design follows a DeepSeek Super-Agent note.

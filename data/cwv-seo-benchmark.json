@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-08",
+  "generated_at": "2026-12-09",
   "source": "lab-unthrottled-benchmark",
   "method": "cwv_seo_benchmark.measure_url",
   "throttle": "none",
@@ -10,8 +10,8 @@
     "ttfb_ms": 800
   },
   "scope": {
-    "artifact_date": "2026-12-08",
-    "artifact_tools": 6309
+    "artifact_date": "2026-12-09",
+    "artifact_tools": 6322
   },
   "subject": "current-live",
   "note": "https://agentscouthq.com measured 2026-12-05 with headless Chrome, cache disabled, wait=load. Production main, not the candidate tree. Not Lighthouse. Not field CWV. Not a human Turnstile solve.",
