@@ -38,8 +38,15 @@ def lic(x):
     return "Apache-2.0" if v.lower().startswith("apache") else v
 def build(t):
     os.makedirs("api",exist_ok=True)
+    import sys
+    from pathlib import Path
+    _scripts=str(Path(__file__).resolve().parent/"scripts")
+    if _scripts not in sys.path: sys.path.insert(0,_scripts)
+    import link_health as _lh
+    _hidden=_lh.hidden_slugs()
     tools=[]
     for x in t:
+        if x.get("slug") in _hidden: continue
         f=[x["pricing_detail"] or x["pricing"]]
         if x.get("maturity"): f.append(x["maturity"])
         if x.get("github_stars"): f.append(f"{x['github_stars']:,} GitHub stars")

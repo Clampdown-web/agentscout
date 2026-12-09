@@ -154,8 +154,28 @@ def build_document(tools):
     }
 
 
+def link_health_summary():
+    import sys
+    from pathlib import Path
+    scripts = str(Path(__file__).resolve().parent / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import link_health
+    return link_health.dashboard_summary()
+
+
+def link_health_section():
+    import sys
+    from pathlib import Path
+    scripts = str(Path(__file__).resolve().parent / "scripts")
+    if scripts not in sys.path:
+        sys.path.insert(0, scripts)
+    import link_health
+    return link_health.dashboard_html(link_health.dashboard_summary())
+
+
 def write_status(doc):
-    out = {"catalog": doc["catalog"], "servers": doc["servers"]}
+    out = {"catalog": doc["catalog"], "servers": doc["servers"], "link_health": link_health_summary()}
     open("status.json", "w").write(json.dumps(out, indent=1, ensure_ascii=False) + "\n")
 
 
@@ -645,6 +665,7 @@ def write_dashboard(tools):
 <p class="lede" style="margin-left:0;text-align:left">Every MCP server in the directory, from the link check stored in <a href="../../status.json">status.json</a>. {VERIFY_CADENCE}. The live count is {live:,} of {checked_n:,} checked servers. A server with no row in the check file, including a catalog-only listing, is listed and not yet checked, and is not part of that percentage. The daily check includes catalog-only servers the next time it runs. Nothing on this page is guessed.</p>
 <p class="st-updated"><b>Last updated:</b> {when}. {VERIFY_CADENCE}. {e(qa_bits[0] if qa_bits else "")}</p>
 {handshake_line}
+{link_health_section()}
 <div class="st-counts" role="group" aria-label="Filter by status">
 <button type="button" class="st-count on" data-filter="all"><b>{total:,}</b><span>All</span></button>
 <button type="button" class="st-count" data-filter="live"><b>{live:,}</b><span>Up</span></button>
