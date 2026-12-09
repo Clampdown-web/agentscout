@@ -98,6 +98,8 @@ jobs:
           python3 scripts/test_ai_visibility_check.py
           python3 scripts/test_cwv_benchmark.py
           python3 scripts/test_takedown_blocklist.py
+          python3 scripts/test_check_declined.py
+          python3 scripts/check_declined.py
           python3 scripts/test_sponsored_links.py
           python3 scripts/test_pacific_dates.py
           python3 scripts/test_newsletter_wednesday.py

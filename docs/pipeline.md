@@ -38,6 +38,10 @@ Runs are serialized. The workflow concurrency group lets one refresh run at a ti
 - The live network audit (`daily_deep_audit.py --live`). The morning run retries that step once after 300 seconds. The refresh workflow sets `PIPELINE_SKIP=live` because the live audit reads the public site, not the pull request.
 - A hand edit in generated HTML that the builders do not reproduce. The rebuild writes what the builders produce. Put the change in source data.
 
+## Declined submissions
+
+A maker submission that was declined stays out of the catalog. Append one object to `data/declined_tools.json` (`slug`, `name`, `domains`, `declined_on`, `reason`). The next build skips a tool whose slug, name (any case), or website domain matches, and logs a `DECLINED:` line. `python3 scripts/check_declined.py` exits non-zero if that tool is still in `tools.json` or on a real `tools/*.html` page. A redirect stub is not a listing.
+
 ## Morning pipeline
 
 `python3 scripts/morning_pipeline.py` runs, in order: the listing quality gate (`scripts/guards/listing_quality_gate.py`), recheck, predeploy (`daily_deep_audit.py --predeploy`), the local audit (`daily_deep_audit.py`), the tests (`test_morning_pipeline.py`, `test_refresh_pr_build.py`, `test_publish_gate.py`, `test_morning_audit.py`, `test_listing_quality_gate.py`), then the live audit.

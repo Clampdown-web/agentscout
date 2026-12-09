@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-09T08:27:11-08:00",
- "updated": "2026-12-09T08:27:11-08:00",
+ "generated": "2026-12-09T10:25:18-08:00",
+ "updated": "2026-12-09T10:25:18-08:00",
  "last_checked": "2026-12-09",
- "count": 6360,
- "total_tools": 6360,
+ "count": 6354,
+ "total_tools": 6354,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -34876,8 +34876,6 @@
     "Open source + cloud",
     "Mature",
     "23,550 GitHub stars",
-    "Build an agent",
-    "Voice & phone calls",
     "Monitor & evaluate agents"
    ],
    "pricing": "Open source + cloud",
@@ -34900,8 +34898,6 @@
    "open_source": true,
    "license": "Apache-2.0",
    "tags": [
-    "build an agent",
-    "voice & phone calls",
     "monitor & evaluate agents"
    ],
    "hybrid": false,
@@ -111713,8 +111709,6 @@
     "MIT. The project site calls Storybook free and open source. An enterprise link was visible, and no dollar price for it was in the text checked. Checked 3 Dec 2026.",
     "Mature",
     "91,856 GitHub stars",
-    "Write code",
-    "Voice & phone calls",
     "Connect tools via mcp"
    ],
    "pricing": "MIT. The project site calls Storybook free and open source. An enterprise link was visible, and no dollar price for it was in the text checked. Checked 3 Dec 2026.",
@@ -111740,8 +111734,6 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "write code",
-    "voice & phone calls",
     "connect tools via MCP"
    ],
    "hybrid": false,
@@ -262708,9 +262700,7 @@
     "AGPL-3.0. No dollar price was listed in the README sections checked. Checked 3 Dec 2026.",
     "Active",
     "1,218 GitHub stars",
-    "Write code",
-    "Voice & phone calls",
-    "Automate workflows"
+    "Write code"
    ],
    "pricing": "AGPL-3.0. No dollar price was listed in the README sections checked. Checked 3 Dec 2026.",
    "price_tag": "free",
@@ -262734,9 +262724,7 @@
    "open_source": true,
    "license": "AGPL-3.0",
    "tags": [
-    "write code",
-    "voice & phone calls",
-    "automate workflows"
+    "write code"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/kandev.png",
@@ -262838,8 +262826,7 @@
     "MIT. The README says it is free and open source. No dollar price was listed in the sections checked. Checked 3 Dec 2026.",
     "Active",
     "1,122 GitHub stars",
-    "Write code",
-    "Voice & phone calls"
+    "Write code"
    ],
    "pricing": "MIT. The README says it is free and open source. No dollar price was listed in the sections checked. Checked 3 Dec 2026.",
    "price_tag": "free",
@@ -262863,8 +262850,7 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "write code",
-    "voice & phone calls"
+    "write code"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/sozoro.png",
@@ -267193,127 +267179,6 @@
    "page": "https://agentscouthq.com/tools/videoany.html"
   },
   {
-   "name": "ScanMySaaS",
-   "slug": "scanmysaas",
-   "url": "https://www.scanmysaas.com/",
-   "website": "https://www.scanmysaas.com/",
-   "github": "",
-   "category": "security & governance",
-   "description": "ScanMySaaS checks a SaaS deployment and a GitHub repository the team owns or is allowed to test. It is meant for small teams who want a first look at security issues before a deeper review. The free scan covers a site and a repository. Paid plans add more checks.",
-   "key_features": [
-    "The maker lists a free website and repository scan, with paid plans for more. Checked 9 Dec 2026.",
-    "Active",
-    "Monitor & evaluate agents"
-   ],
-   "pricing": "The maker lists a free website and repository scan, with paid plans for more. Checked 9 Dec 2026.",
-   "price_tag": "freemium",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-12-09",
-   "added": "2026-12-09",
-   "source": "Reviewed submission",
-   "goals": [],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": true,
-   "seed": false,
-   "new_this_week": true,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "monitor & evaluate agents"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/scanmysaas.png",
-   "page": "https://agentscouthq.com/tools/scanmysaas.html"
-  },
-  {
-   "name": "AFFiNE",
-   "slug": "affine",
-   "url": "https://affine.pro/",
-   "website": "https://affine.pro/",
-   "github": "https://github.com/toeverything/AFFiNE",
-   "category": "productivity",
-   "description": "AFFiNE is a local-first workspace for documents, whiteboards, and databases. An optional AI layer sits in the same app when you want help writing or organizing. The editor is open source, and you can self-host it. A cloud plan is there for teams that do not want to run the server.",
-   "key_features": [
-    "The site says the editor is open source and self-hosting is free for up to 10 seats in a workspace, with cloud and enterprise plans above that. Checked 9 Dec 2026.",
-    "Active",
-    "82,659 GitHub stars",
-    "Automate workflows"
-   ],
-   "pricing": "The site says the editor is open source and self-hosting is free for up to 10 seats in a workspace, with cloud and enterprise plans above that. Checked 9 Dec 2026.",
-   "price_tag": "freemium",
-   "platforms": [
-    "Web"
-   ],
-   "date_added": "2026-12-09",
-   "added": "2026-12-09",
-   "source": "Reviewed submission",
-   "goals": [
-    "writing"
-   ],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": true,
-   "seed": false,
-   "new_this_week": true,
-   "repo": "toeverything/AFFiNE",
-   "github_stars": 82659,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "automate workflows"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/affine.png",
-   "page": "https://agentscouthq.com/tools/affine.html"
-  },
-  {
-   "name": "ValuEdge",
-   "slug": "valuedge",
-   "url": "https://valuedge.app/connect",
-   "website": "https://valuedge.app/connect",
-   "github": "",
-   "category": "MCP servers",
-   "description": "ValuEdge is a remote MCP server for stock research. An agent can look up a ticker, compare companies, and read valuation-style notes from the service. A screener and a portfolio view sit beside the connection. The maker lists a free start and paid plans.",
-   "key_features": [
-    "The maker lists a free tier and paid plans for the stock research server. Checked 9 Dec 2026.",
-    "Active",
-    "Connect tools via mcp",
-    "Research the web"
-   ],
-   "pricing": "The maker lists a free tier and paid plans for the stock research server. Checked 9 Dec 2026.",
-   "price_tag": "freemium",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-12-09",
-   "added": "2026-12-09",
-   "source": "Reviewed submission",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": true,
-   "seed": false,
-   "new_this_week": true,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP",
-    "research the web"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/valuedge.png",
-   "page": "https://agentscouthq.com/tools/valuedge.html"
-  },
-  {
    "name": "OpenLegion",
    "slug": "openlegion",
    "url": "https://www.openlegion.ai/en",
@@ -267436,86 +267301,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/hinge-mcp.png",
    "page": "https://agentscouthq.com/tools/hinge-mcp.html"
-  },
-  {
-   "name": "TILLA",
-   "slug": "tilla",
-   "url": "https://tillacrypto.com/",
-   "website": "https://tillacrypto.com/",
-   "github": "https://github.com/TillaCrypto/tilla",
-   "category": "MCP servers",
-   "description": "TILLA serves market data that an agent or a quant script can query. Coverage includes US stocks, coins, futures, foreign exchange, rates, macro series, and spot fund flows. It also publishes readings from its own Bitcoin node. The maker lists a free tier and paid plans.",
-   "key_features": [
-    "The maker lists a free tier and paid plans for the market data API. Checked 9 Dec 2026.",
-    "Active",
-    "1 GitHub stars",
-    "Connect tools via mcp"
-   ],
-   "pricing": "The maker lists a free tier and paid plans for the market data API. Checked 9 Dec 2026.",
-   "price_tag": "freemium",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-12-09",
-   "added": "2026-12-09",
-   "source": "Reviewed submission",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": true,
-   "seed": false,
-   "new_this_week": true,
-   "repo": "TillaCrypto/tilla",
-   "github_stars": 1,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/tilla.png",
-   "page": "https://agentscouthq.com/tools/tilla.html"
-  },
-  {
-   "name": "AI Character Swap",
-   "slug": "ai-character-swap",
-   "url": "https://aicharacterswap.org/",
-   "website": "https://aicharacterswap.org/",
-   "github": "",
-   "category": "video generation",
-   "description": "AI Character Swap replaces a character in a video with a person from a reference image. You provide the clip and the still. A short clip is enough for the maker's flow. Credits pay for the video processing rather than a flat monthly seat.",
-   "key_features": [
-    "The maker charges paid credits for video processing. A dollar rate was not printed on the homepage on 9 Dec 2026. Checked 9 Dec 2026.",
-    "Active"
-   ],
-   "pricing": "The maker charges paid credits for video processing. A dollar rate was not printed on the homepage on 9 Dec 2026. Checked 9 Dec 2026.",
-   "price_tag": "paid",
-   "platforms": [
-    "Web"
-   ],
-   "date_added": "2026-12-09",
-   "added": "2026-12-09",
-   "source": "Reviewed submission",
-   "goals": [
-    "media"
-   ],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": true,
-   "seed": false,
-   "new_this_week": true,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "video generation"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/ai-character-swap.png",
-   "page": "https://agentscouthq.com/tools/ai-character-swap.html"
   },
   {
    "name": "AudioIntoText",
@@ -268127,49 +267912,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/unblurpic.png",
    "page": "https://agentscouthq.com/tools/unblurpic.html"
-  },
-  {
-   "name": "AiRapVideoMK",
-   "slug": "airapvideomk",
-   "url": "https://airapvideomk.com/",
-   "website": "https://airapvideomk.com/",
-   "github": "",
-   "category": "video generation",
-   "description": "AiRapVideoMK builds a rap video from one photo and a one-line topic. It writes the lyrics, makes a beat, and adds vocals. The photo becomes the face of the clip. The maker lists it as a paid generator.",
-   "key_features": [
-    "The maker lists AiRapVideoMK as a paid generator. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
-    "Active",
-    "Make music",
-    "Generate video"
-   ],
-   "pricing": "The maker lists AiRapVideoMK as a paid generator. The homepage did not print a dollar price on 9 Dec 2026. Checked 9 Dec 2026.",
-   "price_tag": "paid",
-   "platforms": [
-    "Web"
-   ],
-   "date_added": "2026-12-09",
-   "added": "2026-12-09",
-   "source": "Reviewed submission",
-   "goals": [
-    "media",
-    "writing"
-   ],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": true,
-   "seed": false,
-   "new_this_week": true,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "make music",
-    "generate video"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/airapvideomk.png",
-   "page": "https://agentscouthq.com/tools/airapvideomk.html"
   },
   {
    "name": "Nano2Image",

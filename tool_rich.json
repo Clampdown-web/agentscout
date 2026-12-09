@@ -40508,66 +40508,6 @@
    "It runs in the browser, so there is nothing to install."
   ]
  },
- "scanmysaas": {
-  "kind": "lite",
-  "src_kind": "site",
-  "cite": true,
-  "updated": "2026-12-09",
-  "sources": [
-   "https://www.scanmysaas.com/"
-  ],
-  "long": [
-   "The free scan covers one site and one repository the team is allowed to test. It is meant as a first look, before a deeper review.",
-   "Paid plans add more checks. The team has to own the target or have permission to test it."
-  ],
-  "who": "Small SaaS teams who want a check of a deployment or a repository they are allowed to test.",
-  "features": [
-   "The free scan covers one site and one repository the team is allowed to test.",
-   "It is meant as a first look, before a deeper review.",
-   "Paid plans add more checks.",
-   "The team has to own the target or have permission to test it."
-  ]
- },
- "affine": {
-  "kind": "lite",
-  "src_kind": "site",
-  "cite": true,
-  "updated": "2026-12-09",
-  "sources": [
-   "https://affine.pro/"
-  ],
-  "long": [
-   "Documents, a whiteboard, and a database share one workspace. The editor is open source and can be self-hosted.",
-   "Self-hosting is free for up to 10 seats in a workspace. A cloud plan is there when a team does not want to run the server."
-  ],
-  "who": "Teams who want docs, a whiteboard, and a database in one local-first workspace.",
-  "features": [
-   "Documents, a whiteboard, and a database share one workspace.",
-   "The editor is open source and can be self-hosted.",
-   "Self-hosting is free for up to 10 seats in a workspace.",
-   "A cloud plan is there when a team does not want to run the server."
-  ]
- },
- "valuedge": {
-  "kind": "lite",
-  "src_kind": "site",
-  "cite": true,
-  "updated": "2026-12-09",
-  "sources": [
-   "https://valuedge.app/connect"
-  ],
-  "long": [
-   "An agent can look up a ticker from the connection. A screener sits beside the research notes.",
-   "A portfolio view is part of the same service. The maker lists a free start and paid plans."
-  ],
-  "who": "Investors and analysts who want an agent to pull stock screens and valuation notes.",
-  "features": [
-   "An agent can look up a ticker from the connection.",
-   "A screener sits beside the research notes.",
-   "A portfolio view is part of the same service.",
-   "The maker lists a free start and paid plans."
-  ]
- },
  "openlegion": {
   "kind": "lite",
   "src_kind": "site",
@@ -40626,46 +40566,6 @@
    "It can review the prompts on a profile.",
    "It can look at chats that went quiet.",
    "The maker lists it as free."
-  ]
- },
- "tilla": {
-  "kind": "lite",
-  "src_kind": "site",
-  "cite": true,
-  "updated": "2026-12-09",
-  "sources": [
-   "https://tillacrypto.com/"
-  ],
-  "long": [
-   "Coverage includes US stocks, coins, futures, and foreign exchange. Rates and macro series are in the same feed.",
-   "It also publishes readings from its own Bitcoin node. The maker lists a free tier and paid plans."
-  ],
-  "who": "Quant developers and agents that need market data for stocks, coins, futures, and rates.",
-  "features": [
-   "Coverage includes US stocks, coins, futures, and foreign exchange.",
-   "Rates and macro series are in the same feed.",
-   "It also publishes readings from its own Bitcoin node.",
-   "The maker lists a free tier and paid plans."
-  ]
- },
- "ai-character-swap": {
-  "kind": "lite",
-  "src_kind": "site",
-  "cite": true,
-  "updated": "2026-12-09",
-  "sources": [
-   "https://aicharacterswap.org/"
-  ],
-  "long": [
-   "You supply the clip and a still of the person who should appear. A short clip is enough for the maker's flow.",
-   "Credits pay for the processing. There is no flat monthly seat in the maker's description."
-  ],
-  "who": "Creators who want to replace a person in a clip with a face from a reference still.",
-  "features": [
-   "You supply the clip and a still of the person who should appear.",
-   "A short clip is enough for the maker's flow.",
-   "Credits pay for the processing.",
-   "There is no flat monthly seat in the maker's description."
   ]
  },
  "audiointotext": {
@@ -40986,26 +40886,6 @@
    "You can compare the result with the original.",
    "The download is the sharpened file.",
    "The maker lists it as a paid tool."
-  ]
- },
- "airapvideomk": {
-  "kind": "lite",
-  "src_kind": "site",
-  "cite": true,
-  "updated": "2026-12-09",
-  "sources": [
-   "https://airapvideomk.com/"
-  ],
-  "long": [
-   "It writes the lyrics from a one-line topic. It makes a beat and adds vocals.",
-   "The photo becomes the face of the clip. The maker lists it as a paid generator."
-  ],
-  "who": "People who want one photo and a topic turned into a short rap video.",
-  "features": [
-   "It writes the lyrics from a one-line topic.",
-   "It makes a beat and adds vocals.",
-   "The photo becomes the face of the clip.",
-   "The maker lists it as a paid generator."
   ]
  },
  "nano2image": {

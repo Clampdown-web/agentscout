@@ -282,6 +282,14 @@ def publish_record(record: dict, catalog: list, *, root=None, now=None,
             return "hold", f"{key}: takedown blocklist", None
     except Exception as exc:
         return "hold", f"{key}: blocklist check failed ({type(exc).__name__}: {exc})", None
+    try:
+        from declined_tools import log_line as _declined_log, match_tool as _declined_match
+        _hit = _declined_match({**entry, "slug": slug})
+        if _hit:
+            print(_declined_log({"name": entry.get("name") or slug, "slug": slug, "why": _hit["why"], "reason": _hit["reason"]}))
+            return "hold", f"{key}: declined submission ({_hit['why']}: {_hit['reason']})", None
+    except Exception as exc:
+        return "hold", f"{key}: declined-list check failed ({type(exc).__name__}: {exc})", None
     entry["slug"] = slug
     entry["id"] = (max((int(x.get("id") or 0) for x in catalog), default=0) + 1)
     entry["logo"] = f"assets/logos/{slug}.png"

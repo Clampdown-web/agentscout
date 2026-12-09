@@ -18,6 +18,7 @@ import json,re,html,os,build_extras,build_rich,build_related
 t=json.load(open("tools.json"))
 _sys.path.insert(0,"scripts")
 from takedown_blocklist import blocked_tool as _blocked_tool
+from declined_tools import declined_tool as _declined_tool, drop_declined as _drop_declined, log_line as _declined_log
 from maker_flag import check as _maker_check, badge_html as _maker_badge
 _maker_check(t)  # submit-form sources must already carry maker_submitted + submitted
 _kept=[]; _dropped=0
@@ -27,6 +28,16 @@ for _x in t:
 if _dropped:
     print(f"takedown blocklist dropped {_dropped} listing(s) before build")
 t=_kept
+# Declined maker submissions (data/declined_tools.json). Append a row there to decline
+# a future tool. A slug, name, or website-domain match is skipped and logged.
+def _reject_declined(rows, when):
+    kept, dropped = _drop_declined(rows)
+    for item in dropped:
+        print(_declined_log(item))
+    if dropped:
+        print(f"declined list dropped {len(dropped)} listing(s) {when}")
+    return kept
+t=_reject_declined(t, "before build")
 # Fast-Track auto-publish (TASK-25 draft): paid Fast-Track submissions in
 # data/fasttrack-paid.json that clear the same validation free listings get
 # are appended to the catalog here, so this build writes their pages. The
@@ -39,6 +50,7 @@ try:
     _fta.run_morning_sweep(t)
 except Exception as _fta_exc:  # never fail the morning build on auto-publish
     print(f"fasttrack auto-publish sweep skipped ({_fta_exc})")
+t=_reject_declined(t, "after fast-track sweep")
 import build_logocheck; build_logocheck.run(t)  # stop the build if any tool lacks a valid local logo (Oct 18 2026)
 # Sponsor bar on every page (build_sponsor.py). OFF until a sponsor is booked: set True and fill data/sponsor_bar.json, then rebuild.
 SPONSOR_ENABLED = False
@@ -249,9 +261,6 @@ UC_SET.update({
 "lovevoice":["voice & phone calls"],
 # Dec 9 2026 morning: keyword guess tagged "write code" from prompt/product/printed and "voice" from "call".
 "tohuman":["connect tools via MCP"],
-"scanmysaas":["monitor & evaluate agents"],
-"affine":["automate workflows"],
-"valuedge":["connect tools via MCP","research the web"],
 "openlegion":["build an agent","connect tools via MCP"],
 "chippo":["control a computer"],
 "hinge-mcp":["connect tools via MCP"],
@@ -262,7 +271,6 @@ UC_SET.update({
 "embarko":["automate workflows"],
 "docstar":["connect tools via MCP"],
 "viasocket":["automate workflows","connect tools via MCP"],
-"airapvideomk":["make music","generate video"],
 "unblurpic":["edit photos","upscale images"],
 "imagetolatex":["research the web"],
 "kalyvox":["voice & phone calls"],
@@ -615,6 +623,8 @@ def publish_indexable_tools(tools):
     result = build_extras.publish_tool_pages(tools)
     if any(_blocked_tool(x) for x in tools):
         raise SystemExit("A takedown listing is still in the catalog")
+    if any(_declined_tool(x) for x in tools):
+        raise SystemExit("A declined listing is still in the catalog")
     return result
 import atexit as _axq, build_extras as _bxq
 def _quality_finish():
