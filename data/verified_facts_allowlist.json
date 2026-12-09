@@ -1,0 +1,26 @@
+{
+  "mode": "pilot",
+  "note": "pilot stamps only these slugs. Set mode to all to stamp every published tool page, then run python3 build_verified_facts.py. That command does not run build_site.py.",
+  "slugs": [
+    "magentic-ui",
+    "exa",
+    "claude-code",
+    "cursor",
+    "n8n",
+    "browser-use",
+    "crewai",
+    "livekit-agents",
+    "krea",
+    "langfuse",
+    "context7",
+    "oneuptime-mcp",
+    "100hires",
+    "desearch",
+    "zambo",
+    "squirrelscan",
+    "tlders-domain-prices",
+    "achromat-machine-operational-memory",
+    "hustle-got-real",
+    "spacepost"
+  ]
+}

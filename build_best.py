@@ -219,6 +219,8 @@ def mcp_2026_page(t):
         ("Did anyone pay for a place on this list?",
          "No. Paid placements are not part of this ranking. Order is GitHub stars on the listing, then servers without a tracked star count, then A to Z."),
     ]
+    import build_list_copy as _list_copy
+    faq.extend(_list_copy.mcp_extra_faq())
     fq="".join(f'<h3 style="font-size:15px;margin:18px 0 4px">{e(q)}</h3><p style="margin:0">{e(a)}</p>' for q,a in faq)
     import build_status
     doc={"catalog":catalog,"servers":status.get("servers") or []}
