@@ -23,7 +23,7 @@ def load():
         return {}
     return d if isinstance(d, dict) else {}
 
-def page(src, dst):
+def page(src, dst, title=None, description=None):
     """src and dst are site-root-relative paths like 'best/foo.html'."""
     if dst == src:
         return None
@@ -34,6 +34,8 @@ def page(src, dst):
     abs_src = B + src
     name = (os.path.basename(dst.rstrip("/")).replace(".html", "").replace("-", " ")) or "home"
     e = html.escape
+    title_text = title or "Moved · AgentScout"
+    meta_desc = f'<meta name="description" content="{e(description)}">\n' if description else ""
     # Immediate client redirect; 0-second meta refresh; canonical consolidates SEO to the target.
     return f"""<!doctype html>
 <html lang="en"><head>
@@ -41,8 +43,8 @@ def page(src, dst):
 {csp._meta(csp.POLICY)}
 <meta name="referrer" content="strict-origin-when-cross-origin">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Moved · AgentScout</title>
-<meta name="robots" content="noindex,follow">
+<title>{e(title_text)}</title>
+{meta_desc}<meta name="robots" content="noindex,follow">
 <meta http-equiv="refresh" content="0;url={e(rel)}">
 <link rel="canonical" href="{e(abs_dst)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
@@ -189,6 +191,33 @@ def ensure_cf_redirects():
         kept.append(f"{rule} /{dst.lstrip('/')} 301")
     open(path, "w", encoding="utf-8").write(("\n".join(kept) + "\n") if kept else "")
 
+def _declined_head(src):
+    """Title and description for a declined tool redirect. Other pages stay generic.
+
+    The product name stays in the title. ValuEdge also keeps "MCP server", which
+    was already in that listing's meta description.
+    """
+    rel = (src or "").lstrip("/")
+    if not rel.startswith("tools/") or not rel.endswith(".html"):
+        return None, None
+    slug = rel[len("tools/"):-len(".html")]
+    try:
+        rows = json.load(open("data/declined_tools.json"))
+    except Exception:
+        return None, None
+    name = ""
+    for row in rows if isinstance(rows, list) else []:
+        if isinstance(row, dict) and str(row.get("slug") or "") == slug:
+            name = str(row.get("name") or "").strip()
+            break
+    if not name:
+        return None, None
+    if slug == "valuedge":
+        description = f"{name} is a remote MCP server. This page has moved."
+    else:
+        description = f"{name}. This page has moved."
+    return f"{name} · AgentScout", description
+
 def run():
     ensure_cf_redirects()
     m = detect(load())
@@ -228,7 +257,7 @@ def run():
         if not _exists(dst):
             print("redirects: target missing, skip", src, "->", dst)
             continue
-        body = page(src, dst)
+        body = page(src, dst, *_declined_head(src))
         if not body:
             continue
         os.makedirs(os.path.dirname(src) or ".", exist_ok=True)
