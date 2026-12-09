@@ -184,12 +184,61 @@ UC_SET={"disconfirmai":["research the web"],  # Nov 14 2026: maker correction. "
 "browserstack-mcp":["connect tools via MCP","write code","automate the browser"],"phase":["security & governance"],"zapia":["personal agents","research the web"],
 "agentbay":["run code safely","automate the browser","control a computer"],"microsoft-copilot-studio":["build apps without code","build an agent","connect tools via MCP"],
 "reason-network":["write code","build multi-agent systems"]}  # MailVeri MCP: email/list verification; kept off customer support (not a support desk); the keyword guess would add "write code"  # CEOFans: the keyword guess would tag it "write code" (it mentions Codex) and "control a computer" ("desktop")
+# Dec 8 2026 catch-up: these maker listings name a product fact ("account", "call", "code", "website") that the keyword guess would retag.
+UC_SET.update({
+"karma-domains":["research the web"],
+"octuo":["personal agents","automate workflows"],
+"tip-toeing-in-my-jordans-meme-generator":["generate video"],
+"vibepico":["generate images"],
+"watermarkremovervideo":["edit video"],
+"magic-dock":["personal agents"],
+"reportark":["automate workflows"],
+"stand-atlas-jojo-stand-creator":["generate images"],
+"scifig":["design graphics"],
+"veinreader-agent-port":["games"],
+"xshots":["design graphics"],
+"sealedrun":["monitor & evaluate agents"],
+"orelon":["generate video"],
+"widejoin":["connect tools via MCP"],
+"colorpagemaker":["generate images"],
+"rmbg-video":["edit video"],
+"foreclosure-data-hub-mcp":["connect tools via MCP"],
+"13f-chat":["research the web"],
+"try-on-up":["edit photos"],
+"claudbar":["personal agents"],
+"herascrape":["research the web"],
+"virtual-influ":["generate video"],
+"unblur-image":["upscale images","edit photos"],
+"ai-hairstyle":["retouch portraits"],
+"ai-weight-loss-simulator":["retouch portraits"],
+"melies-ai":["generate video"],
+"autotouch-ai":["sales & support","voice & phone calls"],
+"apiko":["build an agent"],
+"ghost-mannequin-tool":["product photos"],
+"h3img":["generate images"],
+"chatway":["sales & support"],
+"opus-55-video":["generate video"],
+"iquota-hotels":["connect tools via MCP"],
+"hexby":["write code"],
+"myzia":["research the web"],
+"msg-ai":["sales & support"],
+"polydraft":["build apps without code"],
+"8791-digital-sanctuary":["personal agents"],
+"robthumbnail":["design graphics"],
+"uyo":["generate images","headshots","product photos"],
+"getyoutubetranscript":["research the web"],
+"avio":["personal agents","voice & phone calls"],
+"ledgo-crm":["sales & support"],
+"super-agent-team":["build multi-agent systems"],
+"roomrearrange":["generate images"],
+"lovevoice":["voice & phone calls"],
+})
 import datetime as _dt
 from zoneinfo import ZoneInfo as _Z
 _c=(_dt.datetime.now(_Z("America/Los_Angeles")).date()-_dt.timedelta(days=13)).isoformat()
 # Slugs that must not follow the display name (Nov 8 2026): MagenticLite keeps its indexed magentic-ui URL (PR #70 renamed the tool);
 # names with accents keep a readable ASCII slug.
-SLUG_PIN={"Grok Build (formerly Cursor)":"cursor","MagenticLite":"magentic-ui","Está no Ir for Bots":"esta-no-ir-for-bots","Sandstorm (formerly forkd)":"forkd","MachGTM":"mach","MausBot (OpenMausBot)":"openmausbot","1Lookup MCP":"1lookup","NWO Robotics MCP Server":"srv-d7aoqmh5pdvs7391dcqg"}  # Nov 15 2026: keep /tools/openmausbot.html after the MausBot rename. Nov 19 2026: 1Lookup MCP keeps /tools/1lookup.html. Nov 30 2026: Grok Build (formerly Cursor) keeps /tools/cursor.html. Dec 2 2026: NWO Robotics keeps its indexed slug and logo (PR #279).
+SLUG_PIN={"Grok Build (formerly Cursor)":"cursor","MagenticLite":"magentic-ui","Está no Ir for Bots":"esta-no-ir-for-bots","Sandstorm (formerly forkd)":"forkd","MachGTM":"mach","MausBot (OpenMausBot)":"openmausbot","1Lookup MCP":"1lookup","NWO Robotics MCP Server":"srv-d7aoqmh5pdvs7391dcqg","Super Agent":"super-agent-team"}  # Nov 15 2026: keep /tools/openmausbot.html after the MausBot rename. Nov 19 2026: 1Lookup MCP keeps /tools/1lookup.html. Nov 30 2026: Grok Build (formerly Cursor) keeps /tools/cursor.html. Dec 2 2026: NWO Robotics keeps its indexed slug and logo (PR #279). Dec 8 2026: Super Agent keeps super-agent-team so it does not collide with Superagent.
 GH=json.load(open("data/github.json")) if os.path.exists("data/github.json") else {}
 for x in t:
     x["new"]=(not x.get("seed")) and x.get("added","")>=_c and "discontinued" not in x.get("maturity","").lower()  # seed = starting catalog (launch Oct 14 + bulk import Oct 16), never "new"
