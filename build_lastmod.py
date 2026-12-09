@@ -40,15 +40,30 @@ _TL=re.compile(r'tools/([a-z0-9][a-z0-9-]*)\.html')
 # copy_source / copy_reviewed record where listing copy came from; they are never rendered (Dec 2 2026: adding them to 6,123
 # listings on Nov 29 re-dated every tool page and most list pages to Nov 30).
 TOOL_VOLATILE={"verified","github_stars","stars","stars_checked","new","featured","last_checked","link_ok","status_code","copy_source","copy_reviewed"}
+def _facts_floor():
+    """Day the verified-facts block's wording last changed. A link-check stamp inside the block is not a new day.
+    Empty when the file is absent, so listings without the block are unchanged."""
+    path = "data/verified_facts_dates.json"
+    if not os.path.exists(path):
+        return {}
+    try:
+        doc = json.load(open(path))
+    except Exception:
+        return {}
+    if not isinstance(doc, dict):
+        return {}
+    return {k: v for k, v in doc.items() if isinstance(k, str) and isinstance(v, str) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", v)}
 def _tooldates(st,today):
     """Real per-tool content dates (Oct 22 2026, SEO audit): a tool's date moves only when its tools.json record or rich data changes.
-    First sighting is seeded from the tool's own dates (rich 'updated', else 'added'), else its page's git date."""
+    First sighting is seeded from the tool's own dates (rich 'updated', else 'added'), else its page's git date.
+    A verified-facts block is page content the listing hash does not see, so its recorded day can move the date later without a tools.json edit."""
     try: t=json.load(open("tools.json"))
     except Exception: return {}
     try: R=json.load(open("tool_rich.json"))
     except Exception: R={}
     if isinstance(R,list): R={r.get("slug"):r for r in R if isinstance(r,dict)}
     V=TOOL_VOLATILE  # daily-refreshed fields and bookkeeping flags are not content changes
+    floor=_facts_floor()
     TS=st.setdefault("__tools__",{}); out={}
     for x in t:
         sl=x.get("slug"); 
@@ -62,6 +77,10 @@ def _tooldates(st,today):
             TS[sl]=[h,seed]
         elif old[0]!=h: TS[sl]=[h,today]
         out[sl]=TS[sl][1]
+        lift=floor.get(sl)
+        if lift and lift<=today and lift>out[sl]:
+            TS[sl]=[TS[sl][0], lift]
+            out[sl]=lift
     st["__tools__"]={k:v for k,v in TS.items() if k in out}
     return out
 def tool_dates():

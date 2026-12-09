@@ -614,6 +614,9 @@ def publish_indexable_tools(tools):
     return result
 import atexit as _axq, build_extras as _bxq
 def _quality_finish():
+    # Verified facts sit in their own marker. List-page answer copy stays in build_list_copy.py.
+    import build_verified_facts
+    build_verified_facts.run(t)
     _bxq._apply_featured()
     publish_indexable_tools(t)
     import build_aeo as _baeo_after
