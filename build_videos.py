@@ -28,7 +28,7 @@ def pages(t):
             "poster_url": f"{B}assets/animations/agentscout-mcp-terminal-poster.png",
             "w": 1200,
             "h": 540,
-            "duration": "PT20S",
+            "duration": "PT7S",  # ffprobe 6.833s on agentscout-mcp-terminal.mp4, rounded
             "steps": [
                 "Copy the one-line CLI command or JSON config block below (no API key or account needed).",
                 "Run it in your terminal for Claude Code, or paste into ~/.cursor/mcp.json or claude_desktop_config.json.",

@@ -112,13 +112,14 @@ def answer_blocks(t):
             '<a href="mcp/connect.html" style="color:#e8eaf0;font-weight:650;text-decoration:none">Connect MCP server</a>'
             '</div></div>'
         )
-        home_vid_ld = _ld({"@context":"https://schema.org","@type":"VideoObject","name":f"AgentScout Live Verification Terminal ({ht} & {hm})","description":f"How AgentScout's 6-agent verification terminal scans, link-checks, benchmarks, and indexes {ht} and {hm} daily.","thumbnailUrl":"https://agentscouthq.com/assets/animations/agentscout-home-terminal-poster.png","contentUrl":"https://agentscouthq.com/assets/animations/agentscout-home-terminal.mp4","uploadDate":today.strftime("%Y-%m-%dT08:00:00-07:00"),"duration":"PT20S"})
+        # Decorative muted loop, not a watch page. Do not emit VideoObject JSON-LD:
+        # Search Console reports "Video isn't on a watch page" for the homepage.
         blk=('<!--sn:home--><section class="band" id="about-directory"><div class="wrap" style="max-width:960px">'
              + home_vid_html
              + f'<h2 style="font-size:20px;margin:0 0 10px">The AI agent directory, at a glance</h2>'
              f'<p style="margin:0 0 10px">AgentScout tracks <b data-live-tools>{n:,}</b> AI agent tools across <b data-live-cats>{nc}</b> categories, including <a href="categories/mcp-servers.html"><span data-live-mcp>{nmcp:,}</span> MCP servers</a>, coding agents, browser agents, voice agents and no-code builders. Of those, <b data-live-reviewed>{nrev:,}</b> have full review pages. We check every link daily, describe each tool from its official site or README, show pricing as the maker states it, and never sell rankings (featured slots are clearly labeled and sit above the list; rankings are never paid). <span class="muted">Last checked {d}.</span></p>'
              f'<div style="display:flex;flex-wrap:wrap;gap:8px;margin:0 0 14px;max-width:100%"><a class="btn primary" href="videos/" style="white-space:normal;height:auto;min-height:42px;padding:8px 12px;text-align:center">🎬 Quick-Start Guides (8) →</a><a class="btn" href="bot-templates/#bt-featured" style="white-space:normal;height:auto;min-height:42px;padding:8px 12px;text-align:center">📚 {__import__("build_bot_templates").live_bot_template_count()} Free Bot Templates →</a></div><p style="margin:0 0 16px">Free tools: <a href="free-tools/mcp-config-builder.html">MCP config generator for Claude Desktop, Cursor &amp; VS Code</a> · <a href="free-tools/agent-run-cost-estimator.html">AI agent cost calculator</a> · <a href="s/best-mcp-servers.html">Best MCP servers</a></p>'
-             f'<h3 style="font-size:16px;margin:0 0 8px">More questions</h3>{_faq_html(faq)}</div></section>{_faq_ld(faq)}{home_vid_ld}<!--/sn:home-->')
+             f'<h3 style="font-size:16px;margin:0 0 8px">More questions</h3>{_faq_html(faq)}</div></section>{_faq_ld(faq)}<!--/sn:home-->')
         anchor="<!--/dir:top-->" if "<!--/dir:top-->" in s else "</header>"
         s=s.replace(anchor,anchor+blk,1); open(f,"w").write(s)  # about copy stays below the directory
     f="bot-templates/index.html"
