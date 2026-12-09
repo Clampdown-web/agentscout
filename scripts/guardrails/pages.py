@@ -140,6 +140,7 @@ SOURCE_OUTPUTS = {
     "build_pick.py": ("index.html",),
     "build_links.py": ("tools/", "sitemap.xml"),
     "build_fresh.py": ("tools/", "best/", "sitemap.xml"),
+    "build_verified_facts.py": ("tools/", "sitemap.xml"),
     "build_featured.py": ("index.html",),
     "build_alt.py": ("tools/",),
     "build_ci.py": ("index.html",),
