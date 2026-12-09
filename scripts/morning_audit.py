@@ -29,7 +29,8 @@ STALE_ROOT = Path("/workspace/agent-tool-finder")
 SUBMIT_URL = "https://api.agentscouthq.com/submit"
 MCP_URL = "https://mcp.agentscouthq.com/mcp"
 ALLOWED_ORIGIN = "https://agentscouthq.com"
-NAV_SKIP = {"404.html", "google823b89b55b70e740.html"}
+# sponsor.html is frozen and keeps its own header and footer (docs/pipeline.md).
+NAV_SKIP = {"404.html", "google823b89b55b70e740.html", "sponsor.html"}
 LAB_SOURCES = {"lab-lighthouse", "lab-pagespeed", "lab-unthrottled-benchmark"}
 FIELD_SOURCES = {"field-crux", "field-search-console"}
 BENCHMARK_SOURCE = "lab-unthrottled-benchmark"
@@ -298,8 +299,9 @@ def submit_link_problems(root: Path) -> list[str]:
             problems.append(f"{rel} footer missing Submit a tool")
         depth = rel.count("/")
         expected = ("../" * depth) + "submit.html"
+        bases = (expected, "/submit.html", "https://agentscouthq.com/submit.html")
         for href in re.findall(r"<a[^>]+href=[\"']([^\"']+)[\"'][^>]*>[^<]*Submit a tool", text, re.I):
-            if href not in (expected, "/submit.html", "https://agentscouthq.com/submit.html") and not href.startswith(expected + "#"):
+            if href not in bases and not any(href.startswith(base + "#") for base in bases):
                 problems.append(f"{rel} bad Submit a tool href={href}")
         if "issues/new?labels=submission" in text and rel != "submit.html":
             problems.append(f"{rel} contains a legacy GitHub submission link")
