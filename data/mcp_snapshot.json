@@ -1030,7 +1030,7 @@
   "pricing": "See site"
  },
  "amalgix-document-intelligence": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Amalgix Document Intelligence",
   "pricing": "See site"
  },
@@ -1990,7 +1990,7 @@
   "pricing": "Open source"
  },
  "baron": {
-  "link": "OK",
+  "link": "Error",
   "name": "Baron",
   "pricing": "See site"
  },
@@ -2105,7 +2105,7 @@
   "pricing": "Open source"
  },
  "bernuvia": {
-  "link": "OK",
+  "link": "Error",
   "name": "Bernuvia",
   "pricing": "See site"
  },
@@ -2529,6 +2529,11 @@
   "name": "BotGigs",
   "pricing": "See site"
  },
+ "botpolis": {
+  "link": "not checked",
+  "name": "Botpolis",
+  "pricing": "Free"
+ },
  "box": {
   "link": "OK",
   "name": "Box",
@@ -2545,7 +2550,7 @@
   "pricing": "See site"
  },
  "boxitem": {
-  "link": "OK",
+  "link": "Error",
   "name": "BoxItem",
   "pricing": "See site"
  },
@@ -7030,7 +7035,7 @@
   "pricing": "See site"
  },
  "graphlog-career": {
-  "link": "OK",
+  "link": "Reachable, blocks automated checks",
   "name": "Graphlog Career",
   "pricing": "See site"
  },
@@ -7085,7 +7090,7 @@
   "pricing": "Paid"
  },
  "grisoco-ai-security-audits": {
-  "link": "OK",
+  "link": "Error",
   "name": "Grisoco AI security audits",
   "pricing": "See site"
  },
@@ -8095,7 +8100,7 @@
   "pricing": "See site"
  },
  "intangible-asset-valuation-mcp-server": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Intangible Asset Valuation MCP Server",
   "pricing": "See site"
  },
@@ -14104,6 +14109,11 @@
   "name": "Reciba",
   "pricing": "See site"
  },
+ "recipe-for-agents": {
+  "link": "not checked",
+  "name": "Recipe for Agents",
+  "pricing": "Free"
+ },
  "recl": {
   "link": "OK",
   "name": "Recl",
@@ -14600,7 +14610,7 @@
   "pricing": "See site"
  },
  "roamsonar-mcp": {
-  "link": "Error",
+  "link": "OK",
   "name": "RoamSonar MCP",
   "pricing": "Free"
  },
@@ -15270,7 +15280,7 @@
   "pricing": "Open source"
  },
  "srutam-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "srutam-mcp",
   "pricing": "Open source"
  },

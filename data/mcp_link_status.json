@@ -92,7 +92,7 @@
    "github": 200
   },
   "a1-synthetic-oil-independent-amsoil-dealer": {
-   "url": 202
+   "url": 200
   },
   "a4sx-sessions": {
    "url": 200,
@@ -227,7 +227,7 @@
    "url": 200
   },
   "affixio": {
-   "url": 200
+   "url": 403
   },
   "aftership-mcp": {
    "url": 200
@@ -453,7 +453,7 @@
    "url": 200
   },
   "ai-alt-finder": {
-   "url": 502
+   "url": 404
   },
   "ai-architectures": {
    "url": 200
@@ -609,6 +609,10 @@
    "url": 200,
    "github": 200
   },
+  "aivideowatch": {
+   "url": 200,
+   "github": 200
+  },
   "akiya-listings": {
    "url": 200
   },
@@ -660,7 +664,7 @@
    "url": 200
   },
   "alternativas-ia": {
-   "url": 502
+   "url": 404
   },
   "altmetric-mcp": {
    "url": 200,
@@ -683,7 +687,8 @@
    "url": 200
   },
   "amalgix-document-intelligence": {
-   "url": 0
+   "url": 403,
+   "note": "tls"
   },
   "amazon-seller-central-ads-mcp": {
    "url": 200
@@ -1008,6 +1013,9 @@
   "askeditor": {
    "url": 200
   },
+  "askgsc": {
+   "url": 200
+  },
   "askli-customer-research": {
    "url": 200
   },
@@ -1272,7 +1280,8 @@
   },
   "backpow-pow-oracle": {
    "url": 200,
-   "github": 200
+   "github": 200,
+   "note": "parked"
   },
   "backpr-youth-program-data": {
    "url": 200
@@ -1327,7 +1336,7 @@
    "github": 200
   },
   "baron": {
-   "url": 200
+   "url": 500
   },
   "barterbanner": {
    "url": 200
@@ -1401,7 +1410,7 @@
    "github": 200
   },
   "bernuvia": {
-   "url": 200
+   "url": 410
   },
   "berthtime": {
    "url": 200
@@ -1422,7 +1431,7 @@
    "github": 200
   },
   "beste-ki-tools": {
-   "url": 502
+   "url": 404
   },
   "besteor-eor-pricing-and-employment-costs": {
    "url": 200
@@ -1697,7 +1706,7 @@
    "url": 200
   },
   "boxitem": {
-   "url": 200
+   "url": 500
   },
   "bradshaw-uk-funding-rounds": {
    "url": 200
@@ -2442,7 +2451,7 @@
    "url": 403
   },
   "coin-ira-crypto-calculators": {
-   "url": 200
+   "url": 403
   },
   "coin-railz": {
    "url": 200
@@ -2461,7 +2470,7 @@
    "url": 200
   },
   "colour-memory-cultural-color-intelligence-for-ai": {
-   "url": 200
+   "url": 403
   },
   "comanda": {
    "url": 200,
@@ -3044,7 +3053,8 @@
    "url": 200
   },
   "deepcounterfeit": {
-   "url": 403
+   "url": 403,
+   "note": "tls"
   },
   "deepledger-quickbooks-mcp-server-for-chatgpt": {
    "url": 200,
@@ -3216,6 +3226,10 @@
    "url": 200
   },
   "docspring": {
+   "url": 200,
+   "github": 200
+  },
+  "docstar": {
    "url": 200,
    "github": 200
   },
@@ -3811,7 +3825,7 @@
    "github": 200
   },
   "fd-commercial-property-finance": {
-   "url": 202
+   "url": 403
   },
   "feedbackthread": {
    "url": 200
@@ -4282,7 +4296,7 @@
    "url": 200
   },
   "fusio": {
-   "url": 200,
+   "url": 403,
    "github": 200
   },
   "futureinfra-mcp": {
@@ -4489,7 +4503,7 @@
    "github": 200
   },
   "github-analytics-mcp-repo-trend-research": {
-   "url": 202
+   "url": 403
   },
   "github-mcp-server": {
    "url": 200
@@ -4658,7 +4672,7 @@
   },
   "graphlog-career": {
    "url": 200,
-   "github": 200
+   "github": 403
   },
   "gread": {
    "url": 200
@@ -4694,7 +4708,7 @@
    "url": 200
   },
   "grisoco-ai-security-audits": {
-   "url": 200
+   "url": 503
   },
   "grounded-docs-mcp": {
    "url": 200,
@@ -4968,6 +4982,10 @@
   "highseat": {
    "url": 200
   },
+  "hinge-mcp": {
+   "url": 200,
+   "github": 200
+  },
   "hippo-memory": {
    "url": 200,
    "github": 200
@@ -5196,7 +5214,7 @@
    "github": 200
   },
   "ia-selecta": {
-   "url": 502
+   "url": 404
   },
   "iaeternum": {
    "url": 200
@@ -5364,7 +5382,7 @@
    "url": 200
   },
   "intangible-asset-valuation-mcp-server": {
-   "url": 0,
+   "url": 200,
    "github": 200
   },
   "intelligence-pick": {
@@ -5484,7 +5502,8 @@
    "url": 200
   },
   "january-ai-nutrition": {
-   "url": 403
+   "url": 403,
+   "note": "tls"
   },
   "japan-direct-trucks": {
    "url": 200
@@ -5760,10 +5779,10 @@
    "github": 200
   },
   "ki-alternativen": {
-   "url": 502
+   "url": 404
   },
   "ki-tools-heute": {
-   "url": 502
+   "url": 404
   },
   "kicad-mcp-server": {
    "url": 200,
@@ -6010,7 +6029,7 @@
    "url": 200
   },
   "lanzamientos-ia": {
-   "url": 502
+   "url": 404
   },
   "lap": {
    "url": 200,
@@ -6558,7 +6577,8 @@
    "url": 200
   },
   "mailcuck": {
-   "url": 403
+   "url": 403,
+   "note": "tls"
   },
   "mailera": {
    "url": 200
@@ -7580,7 +7600,8 @@
    "url": 200
   },
   "newdesk": {
-   "url": 403
+   "url": 403,
+   "note": "tls"
   },
   "newsmcp": {
    "url": 200
@@ -7604,7 +7625,7 @@
    "url": 200
   },
   "nextool-mcp-for-glpi": {
-   "url": 200,
+   "url": 301,
    "github": 200
   },
   "nexus": {
@@ -8326,7 +8347,7 @@
    "github": 200
   },
   "paidhandshake-exchange": {
-   "url": 403
+   "url": 200
   },
   "paidhelm-for-google-ads": {
    "url": 200
@@ -8765,7 +8786,7 @@
    "url": 200
   },
   "polymarket-data-by-polymarketscan": {
-   "url": 200
+   "url": 403
   },
   "polyxd": {
    "url": 200,
@@ -8961,7 +8982,7 @@
    "github": 200
   },
   "product-hunt-mcp": {
-   "url": 403
+   "url": 200
   },
   "product-pillars": {
    "url": 200,
@@ -9364,7 +9385,7 @@
    "github": 200
   },
   "realai": {
-   "url": 429
+   "url": 200
   },
   "realton": {
    "url": 200
@@ -9705,7 +9726,7 @@
    "github": 200
   },
   "roamsonar-mcp": {
-   "url": 500
+   "url": 200
   },
   "roasaurus": {
    "url": 200
@@ -10078,8 +10099,9 @@
    "url": 200
   },
   "smart-tree": {
-   "url": 200,
-   "github": 200
+   "url": 403,
+   "github": 200,
+   "note": "tls"
   },
   "smartbear-mcp": {
    "url": 200,
@@ -10190,6 +10212,9 @@
    "github": 200
   },
   "sqz": {
+   "url": 200
+  },
+  "srutam-mcp": {
    "url": 200
   },
   "srv-d7aoqmh5pdvs7391dcqg": {
@@ -10355,7 +10380,7 @@
    "github": 200
   },
   "teamhood": {
-   "url": 202,
+   "url": 403,
    "github": 200
   },
   "teamwork-com-mcp": {
@@ -10419,6 +10444,10 @@
   "tiktokapi-io-mcp-server": {
    "url": 410
   },
+  "tilla": {
+   "url": 200,
+   "github": 200
+  },
   "time-regulator-mcp": {
    "url": 200
   },
@@ -10435,6 +10464,9 @@
    "github": 200
   },
   "tls-radar": {
+   "url": 200
+  },
+  "tohuman": {
    "url": 200
   },
   "token-verdict": {
@@ -10647,6 +10679,9 @@
   "vaaya": {
    "url": 200,
    "github": 200
+  },
+  "valuedge": {
+   "url": 200
   },
   "veille": {
    "url": 200,
@@ -10937,31 +10972,6 @@
   "zotero-mcp": {
    "url": 200,
    "github": 200
-  },
-  "hinge-mcp": {
-   "url": 200,
-   "github": 200
-  },
-  "tohuman": {
-   "url": 200
-  },
-  "tilla": {
-   "url": 200,
-   "github": 200
-  },
-  "aivideowatch": {
-   "url": 200,
-   "github": 200
-  },
-  "docstar": {
-   "url": 200,
-   "github": 200
-  },
-  "valuedge": {
-   "url": 200
-  },
-  "askgsc": {
-   "url": 200
   }
  }
 }

@@ -1250,9 +1250,6 @@
          "type": "string"
         },
         "tool": {
-         "type": "null"
-        },
-        "summary": {
          "type": "string"
         },
         "page": {
@@ -1268,7 +1265,6 @@
         "url",
         "date",
         "tool",
-        "summary",
         "page",
         "page_url"
        ]

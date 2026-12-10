@@ -1,18 +1,50 @@
 {
  "catalog": {
-  "mcp_servers": 3259,
+  "mcp_servers": 3261,
   "live": 3227,
-  "down": 31,
-  "checked": 3258,
-  "not_yet_checked": 1,
-  "directory_last_checked": "2026-12-09",
+  "down": 32,
+  "checked": 3259,
+  "not_yet_checked": 2,
+  "directory_last_checked": "2026-12-10",
   "mcp_last_checked": "2026-12-09 04:20",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-09",
-    "note": "3,227 of 3,258 checked servers live, 31 down, +1 listed, not yet checked",
+    "note": "3,227 of 3,259 checked servers live, 32 down, +2 listed, not yet checked",
     "time": "04:20"
+   },
+   {
+    "date": "2026-12-10",
+    "note": "RoamSonar MCP link status changed from Error to OK."
+   },
+   {
+    "date": "2026-12-10",
+    "note": "Intangible Asset Valuation MCP Server link status changed from Not responding to OK."
+   },
+   {
+    "date": "2026-12-10",
+    "note": "Grisoco AI security audits link status changed from OK to Error."
+   },
+   {
+    "date": "2026-12-10",
+    "note": "Graphlog Career link status changed from OK to Reachable, blocks automated checks."
+   },
+   {
+    "date": "2026-12-10",
+    "note": "BoxItem link status changed from OK to Error."
+   },
+   {
+    "date": "2026-12-10",
+    "note": "Bernuvia link status changed from OK to Error."
+   },
+   {
+    "date": "2026-12-10",
+    "note": "Baron link status changed from OK to Error."
+   },
+   {
+    "date": "2026-12-10",
+    "note": "Amalgix Document Intelligence link status changed from Not responding to OK."
    },
    {
     "date": "2026-12-09",
@@ -25,38 +57,6 @@
    {
     "date": "2026-12-09",
     "note": "RetentionRail link status changed from Error to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "MedicineData MCP link status changed from Not responding to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "Mcd Mcp Server link status changed from Not responding to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "Legitym — French law link status changed from Error to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "JustClaw It link status changed from Not responding to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "Intangible Asset Valuation MCP Server link status changed from OK to Not responding."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "Emberfeed link status changed from Error to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "Cellionaire link status changed from Not responding to Error."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "AgentKey link status changed from OK to Not responding."
    }
   ]
  },
@@ -457,11 +457,11 @@
    "page": "https://agentscouthq.com/tools/a1-synthetic-oil-independent-amsoil-dealer.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 202",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 202)",
+     "note": "live (url 200)",
      "time": "04:20"
     },
     {
@@ -1076,11 +1076,11 @@
    "page": "https://agentscouthq.com/tools/affixio.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 403",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "live (url 403)",
      "time": "04:20"
     }
    ]
@@ -2132,12 +2132,12 @@
    "page": "https://agentscouthq.com/tools/ai-alt-finder.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 502",
+   "detail": "url 404",
    "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 502)",
+     "note": "down (url 404)",
      "time": "04:20"
     },
     {
@@ -3117,12 +3117,12 @@
    "page": "https://agentscouthq.com/tools/alternativas-ia.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 502",
+   "detail": "url 404",
    "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 502)",
+     "note": "down (url 404)",
      "time": "04:20"
     },
     {
@@ -3225,15 +3225,18 @@
    "slug": "amalgix-document-intelligence",
    "name": "Amalgix Document Intelligence",
    "page": "https://agentscouthq.com/tools/amalgix-document-intelligence.html",
-   "status": "down",
+   "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url no response",
-   "check_label": "Not responding",
+   "detail": "url 403, tls",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url no response)",
+     "note": "live (url 403, tls)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Amalgix Document Intelligence link status changed from Not responding to OK."
     },
     {
      "date": "2026-12-06",
@@ -5917,11 +5920,11 @@
    "page": "https://agentscouthq.com/tools/backpow-pow-oracle.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200, github 200",
+   "detail": "url 200, github 200, parked",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200, github 200)",
+     "note": "live (url 200, github 200, parked)",
      "time": "04:20"
     }
    ]
@@ -6155,14 +6158,19 @@
    "slug": "baron",
    "name": "Baron",
    "page": "https://agentscouthq.com/tools/baron.html",
-   "status": "live",
+   "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 500",
+   "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "down (url 500)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Baron link status changed from OK to Error."
     }
    ]
   },
@@ -6500,14 +6508,19 @@
    "slug": "bernuvia",
    "name": "Bernuvia",
    "page": "https://agentscouthq.com/tools/bernuvia.html",
-   "status": "live",
+   "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 410",
+   "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "down (url 410)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Bernuvia link status changed from OK to Error."
     }
    ]
   },
@@ -6608,12 +6621,12 @@
    "page": "https://agentscouthq.com/tools/beste-ki-tools.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 502",
+   "detail": "url 404",
    "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 502)",
+     "note": "down (url 404)",
      "time": "04:20"
     },
     {
@@ -7810,6 +7823,13 @@
    ]
   },
   {
+   "slug": "botpolis",
+   "name": "Botpolis",
+   "page": "https://agentscouthq.com/tools/botpolis.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "box",
    "name": "Box",
    "page": "https://agentscouthq.com/tools/box.html",
@@ -7858,14 +7878,19 @@
    "slug": "boxitem",
    "name": "BoxItem",
    "page": "https://agentscouthq.com/tools/boxitem.html",
-   "status": "live",
+   "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 500",
+   "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "down (url 500)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "BoxItem link status changed from OK to Error."
     }
    ]
   },
@@ -11340,11 +11365,11 @@
    "page": "https://agentscouthq.com/tools/coin-ira-crypto-calculators.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 403",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "live (url 403)",
      "time": "04:20"
     }
    ]
@@ -11430,11 +11455,11 @@
    "page": "https://agentscouthq.com/tools/colour-memory-cultural-color-intelligence-for-ai.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 403",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "live (url 403)",
      "time": "04:20"
     }
    ]
@@ -14110,11 +14135,11 @@
    "page": "https://agentscouthq.com/tools/deepcounterfeit.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 403, tls",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 403, tls)",
      "time": "04:20"
     },
     {
@@ -17662,11 +17687,11 @@
    "page": "https://agentscouthq.com/tools/fd-commercial-property-finance.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 202",
+   "detail": "url 403",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 202)",
+     "note": "live (url 403)",
      "time": "04:20"
     }
    ]
@@ -19809,11 +19834,11 @@
    "page": "https://agentscouthq.com/tools/fusio.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200, github 200",
+   "detail": "url 403, github 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200, github 200)",
+     "note": "live (url 403, github 200)",
      "time": "04:20"
     }
    ]
@@ -20744,11 +20769,11 @@
    "page": "https://agentscouthq.com/tools/github-analytics-mcp-repo-trend-research.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 202",
+   "detail": "url 403",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 202)",
+     "note": "live (url 403)",
      "time": "04:20"
     }
    ]
@@ -21503,12 +21528,17 @@
    "page": "https://agentscouthq.com/tools/graphlog-career.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200, github 200",
+   "detail": "url 200, github 403",
+   "check_label": "Reachable, blocks automated checks",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200, github 200)",
+     "note": "live (url 200, github 403)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Graphlog Career link status changed from OK to Reachable, blocks automated checks."
     }
    ]
   },
@@ -21674,14 +21704,19 @@
    "slug": "grisoco-ai-security-audits",
    "name": "Grisoco AI security audits",
    "page": "https://agentscouthq.com/tools/grisoco-ai-security-audits.html",
-   "status": "live",
+   "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 503",
+   "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "down (url 503)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Grisoco AI security audits link status changed from OK to Error."
     }
    ]
   },
@@ -23970,12 +24005,12 @@
    "page": "https://agentscouthq.com/tools/ia-selecta.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 502",
+   "detail": "url 404",
    "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 502)",
+     "note": "down (url 404)",
      "time": "04:20"
     },
     {
@@ -24762,15 +24797,18 @@
    "slug": "intangible-asset-valuation-mcp-server",
    "name": "Intangible Asset Valuation MCP Server",
    "page": "https://agentscouthq.com/tools/intangible-asset-valuation-mcp-server.html",
-   "status": "down",
+   "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url no response, github 200",
-   "check_label": "Not responding",
+   "detail": "url 200, github 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url no response, github 200)",
+     "note": "live (url 200, github 200)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "Intangible Asset Valuation MCP Server link status changed from Not responding to OK."
     },
     {
      "date": "2026-12-09",
@@ -25337,11 +25375,11 @@
    "page": "https://agentscouthq.com/tools/january-ai-nutrition.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 403, tls",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 403, tls)",
      "time": "04:20"
     },
     {
@@ -26644,12 +26682,12 @@
    "page": "https://agentscouthq.com/tools/ki-alternativen.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 502",
+   "detail": "url 404",
    "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 502)",
+     "note": "down (url 404)",
      "time": "04:20"
     },
     {
@@ -26664,12 +26702,12 @@
    "page": "https://agentscouthq.com/tools/ki-tools-heute.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 502",
+   "detail": "url 404",
    "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 502)",
+     "note": "down (url 404)",
      "time": "04:20"
     },
     {
@@ -27818,12 +27856,12 @@
    "page": "https://agentscouthq.com/tools/lanzamientos-ia.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 502",
+   "detail": "url 404",
    "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 502)",
+     "note": "down (url 404)",
      "time": "04:20"
     },
     {
@@ -30346,11 +30384,11 @@
    "page": "https://agentscouthq.com/tools/mailcuck.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 403, tls",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 403, tls)",
      "time": "04:20"
     },
     {
@@ -34923,11 +34961,11 @@
    "page": "https://agentscouthq.com/tools/newdesk.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 403, tls",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 403, tls)",
      "time": "04:20"
     }
    ]
@@ -35043,11 +35081,11 @@
    "page": "https://agentscouthq.com/tools/nextool-mcp-for-glpi.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200, github 200",
+   "detail": "url 301, github 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200, github 200)",
+     "note": "live (url 301, github 200)",
      "time": "04:20"
     }
    ]
@@ -38272,11 +38310,11 @@
    "page": "https://agentscouthq.com/tools/paidhandshake-exchange.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 200)",
      "time": "04:20"
     }
    ]
@@ -40335,11 +40373,11 @@
    "page": "https://agentscouthq.com/tools/polymarket-data-by-polymarketscan.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 403",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "live (url 403)",
      "time": "04:20"
     }
    ]
@@ -41235,11 +41273,11 @@
    "page": "https://agentscouthq.com/tools/product-hunt-mcp.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 200)",
      "time": "04:20"
     }
    ]
@@ -43106,11 +43144,11 @@
    "page": "https://agentscouthq.com/tools/realai.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 429",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 429)",
+     "note": "live (url 200)",
      "time": "04:20"
     }
    ]
@@ -43174,6 +43212,13 @@
      "time": "04:20"
     }
    ]
+  },
+  {
+   "slug": "recipe-for-agents",
+   "name": "Recipe for Agents",
+   "page": "https://agentscouthq.com/tools/recipe-for-agents.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "recl",
@@ -44714,15 +44759,18 @@
    "slug": "roamsonar-mcp",
    "name": "RoamSonar MCP",
    "page": "https://agentscouthq.com/tools/roamsonar-mcp.html",
-   "status": "down",
+   "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 500",
-   "check_label": "Error",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 500)",
+     "note": "live (url 200)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-10",
+     "note": "RoamSonar MCP link status changed from Error to OK."
     },
     {
      "date": "2026-12-09",
@@ -46314,11 +46362,11 @@
    "page": "https://agentscouthq.com/tools/smart-tree.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200, github 200",
+   "detail": "url 403, github 200, tls",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200, github 200)",
+     "note": "live (url 403, github 200, tls)",
      "time": "04:20"
     }
    ]
@@ -46777,10 +46825,16 @@
    "slug": "srutam-mcp",
    "name": "srutam-mcp",
    "page": "https://agentscouthq.com/tools/srutam-mcp.html",
-   "status": "not yet checked",
-   "unverified": true,
-   "catalog_only": true,
-   "detail": "Listed, not yet checked"
+   "status": "live",
+   "last_checked": "2026-12-09 04:20",
+   "detail": "url 200",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "note": "live (url 200)",
+     "time": "04:20"
+    }
+   ]
   },
   {
    "slug": "srv-d7aoqmh5pdvs7391dcqg",
@@ -47463,11 +47517,11 @@
    "page": "https://agentscouthq.com/tools/teamhood.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 202, github 200",
+   "detail": "url 403, github 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 202, github 200)",
+     "note": "live (url 403, github 200)",
      "time": "04:20"
     }
    ]
@@ -49950,18 +50004,47 @@
  ],
  "link_health": {
   "checked_today": {
-   "new": 0,
+   "new": 3943,
    "failing": 0,
-   "weekly": 0
+   "weekly": 303
   },
   "classification": {
-   "ok": 0,
-   "temporary": 0,
-   "dead": 0
+   "ok": 4190,
+   "temporary": 52,
+   "dead": 4
   },
-  "unavailable": 0,
+  "unavailable": 4,
   "hidden": 0,
-  "email_queue": 0,
-  "unavailable_tools": []
+  "email_queue": 4,
+  "unavailable_tools": [
+   {
+    "slug": "backpow-pow-oracle",
+    "fail_streak": 1,
+    "unavailable_since": "2026-12-10",
+    "classification": "dead",
+    "last_status": "parked or for-sale domain"
+   },
+   {
+    "slug": "bernuvia",
+    "fail_streak": 1,
+    "unavailable_since": "2026-12-10",
+    "classification": "dead",
+    "last_status": "HTTP 410"
+   },
+   {
+    "slug": "bitcoinyield",
+    "fail_streak": 1,
+    "unavailable_since": "2026-12-10",
+    "classification": "dead",
+    "last_status": "HTTP 410"
+   },
+   {
+    "slug": "intelligence-pick",
+    "fail_streak": 1,
+    "unavailable_since": "2026-12-10",
+    "classification": "dead",
+    "last_status": "HTTP 410"
+   }
+  ]
  }
 }

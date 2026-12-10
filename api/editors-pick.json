@@ -1,12 +1,12 @@
 {
- "date": "2026-12-09",
- "slug": "product-hunt-mcp",
- "name": "Product Hunt MCP",
- "why": "A standout MCP servers tool for builders: product Hunt's own remote MCP server, at https://mcp.producthunt.com/mcp, connects Claude, ChatGPT, Codex, Cursor and VS Code to Product Hunt.",
+ "date": "2026-12-10",
+ "slug": "mcp-1c",
+ "name": "Mcp 1C",
+ "why": "A standout MCP servers tool for builders: mcp 1C is an MCP server that gives agents a way to handle 1\u0421:Enterprise \u2014 AI assistant sees your configuration and generates accurate BSL code.",
  "category": "MCP servers",
- "description": "Product Hunt's own remote MCP server, at https://mcp.producthunt.com/mcp, connects Claude, ChatGPT, Codex, Cursor and VS Code to Product Hunt. You sign in with a Product Hunt account. The install page does not ask for an API key. From the assistant you can look up launches, read what the community said, and draft or schedule your own launch. The install guide was live on 20 Nov 2026.",
- "logo": "https://agentscouthq.com/assets/logos/product-hunt-mcp.png",
- "page": "https://agentscouthq.com/tools/product-hunt-mcp.html",
+ "description": "Mcp 1C is an MCP server that gives agents a way to handle 1\u0421:Enterprise \u2014 AI assistant sees your configuration and generates accurate BSL code.",
+ "logo": "https://agentscouthq.com/assets/logos/mcp-1c.png",
+ "page": "https://agentscouthq.com/tools/mcp-1c.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -199,6 +199,10 @@
   {
    "date": "2026-12-09",
    "slug": "product-hunt-mcp"
+  },
+  {
+   "date": "2026-12-10",
+   "slug": "mcp-1c"
   }
  ]
 }
