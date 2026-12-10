@@ -29,7 +29,7 @@ def targets(t):
         ("s/free-ai-coding-agents.html", "Free AI coding agents"),
         ("s/open-source-ai-coding-agents.html", "Open-source coding agents"),
         ("best/ai-browser-agents.html", "Best AI browser agents"),
-        ("tasks/browsing-the-web-browser-automation.html", "AI browser automation tools"),
+        ("tasks/browsing-the-web.html", "AI browser automation tools"),
         ("best/ai-voice-agent-platforms.html", "Best AI voice agent platforms"),
         ("tasks/phone-calls.html", "AI phone & call agents"),
         ("best/ai-business-agents.html", "AI agents for business"),

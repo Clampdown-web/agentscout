@@ -311,6 +311,18 @@ def search_pages(t,m,asof):
              (f"How many {q} does AgentScout list?",f"{n:,} tools match. This page shows the top {len(items):,}. Pricing mix on this page: "+", ".join(f"{k} ({v:,})" for k,v in pc.most_common())+"."),
              ("Are these tools really free?" if "free" in s else "How much do these tools cost?","Pricing is what each maker states on their site. Open-source tools are free to self-host but may need a paid model API key or offer paid cloud plans; freemium tools have a free plan with limits. Check each official site.")]
         if task in m: faq.append((f"Where can I see every tool for {m[task][0][1]}?",f"Our task page lists all {len(m[task][1]):,} tools we match to {m[task][0][1]}."))
+        if s=="open-source-workflow-automation-tools":
+            faq+=[
+                ("What is the best open source workflow engine?","Ranked by GitHub stars, the top open-source workflow tools on this page are "+", ".join(x["name"] for x in items[:3])+". The word engine is loose here: these are workflow automation tools, not a single engine. For orchestration, Langflow is the agent builder on this page, and Microsoft Agent Framework is the orchestration framework for Python and .NET in our directory."),
+                ("What is the best open source automation tool?","Ranked by GitHub stars, the top open-source automation tools on this page are "+", ".join(x["name"] for x in items[:3])+". Stars measure popularity, not fit, so compare a few against your own task."),
+                ("What is open source workflow management software?","Open source workflow management software is a tool that chains apps, triggers and AI steps into a workflow you can run yourself. The tools on this page are the open-source ones in our directory, ranked by GitHub stars."),
+                ("Are there AI agents for workflow automation?","Yes. n8n and Make are the workflow tools in our directory with AI agent steps. On this page, Langflow is the open-source agent builder, and OpenClaw, OpenHands and Sim Studio are agent tools that run workflows. See the task page for every tool we match to automating workflows."),
+                ("Can I create an automatic workflow with AI tools?","Yes. Pick a workflow tool, add a trigger, then add an AI step. n8n and Make are the workflow tools in our directory with AI agent steps. On this page, Langflow is the open-source agent builder for that job."),
+                ("Is there no code workflow automation software?","Yes. n8n and Make are no-code workflow tools with AI agent steps, in our directory. This page ranks by GitHub stars, so the top names here are developer tools: "+", ".join(x["name"] for x in items[:3])+". For no-code builders, see our best no-code AI agent builders page."),
+                ("How do I find scalable .NET workflow engine libraries for enterprise apps?","In our directory, the closest match is Microsoft Agent Framework, an open-source framework for building and orchestrating agents and multi-agent workflows in Python and .NET. It is a framework, not a workflow engine library, and no listing here names a .NET workflow engine specifically. Check the listing before you choose."),
+                ("What open source tools orchestrate complex workflows and cron jobs in a Node.js app?","No listing on this page names cron jobs or a Node.js app specifically. The closest are n8n and Make, which chain apps and triggers with AI agent steps, and Langflow, the open-source agent builder on this page. Check the listing for the triggers and runtimes the maker names."),
+                ("Where is open source workflow automation news?","This page lists the tools, not the news. News about AI agents and MCP servers is on our news page."),
+            ]
         if s in MERGED:
             nos=sum(1 for x in items if x["pricing"] in OS)
             faq=[("What are open source browser agents?",f"Open-source browser agents are tools with public source code that let an AI model drive a real web browser: open pages, click, type, fill forms and pull out data. {nos:,} of the {len(items):,} tools on this page are open source, including "+", ".join(x["name"] for x in items[:3])+"."),
@@ -403,13 +415,35 @@ def role_pages(t,m,made):
             {"@type":"ItemList","numberOfItems":len(allitems),"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(allitems)]},
             {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"By role","item":B+"for/"},{"@type":"ListItem","position":3,"name":h,"item":canon}]}]}
         founder_note=('<p>Before you open every card, read <a href="../guides/how-to-choose-ai-agents-for-your-business.html">how to choose AI agents for your business</a>: one job, one number for success, and a person on anything that sends or pays.</p>' if s=="founders" else "")
+        cc_qa=""
+        cc_faq=[]
+        if s=="content-creators":
+            cc_qa=(f'<h2 style="font-size:18px;margin:28px 0 6px">AI agents for content creation</h2>'
+                   f'<p style="margin:0 0 18px">AI agents for content creation cover the four jobs on this page: video, images and design, '
+                   f'marketing and social, and research. The top picks are {e(", ".join(x["name"] for x in allitems[:3]))}. '
+                   f'For custom ai agents for creative industries, the tools here are ready-made; to build your own, '
+                   f'start with a no-code AI agent builder.</p>')
+            cc_faq=[
+                ("What are the best ai agents for content creation?",
+                 f'The top picks on this page are {", ".join(x["name"] for x in allitems[:3])}, across four jobs: video, images and design, marketing and social, and research. {n:,} tools in all, {free_n:,} of them free or with a free tier.'),
+                ("What is an ai agent for content creation?",
+                 "An ai agent for content creation is a tool that makes or helps make content: video, images, social posts or research. This page groups the tools by the four jobs content creators do every day."),
+                ("Can I build custom ai agents for creative industries?",
+                 "Yes. The tools on this page are ready-made. To build a custom agent, start with a no-code AI agent builder such as n8n, Make or Gumloop, which let you make an agent in a visual editor instead of writing code."),
+                ("Is there an ai agent for content distribution?",
+                 "This page is about making content, not distributing it. No listing here names content distribution as its job. For music, LANDR and ONCE are the distribution tools in our directory."),
+            ]
+        cc_faqh=('<h2 style="font-size:18px;margin:32px 0 6px">FAQ</h2>'+"".join(f'<h3 style="font-size:15px;margin:18px 0 4px">{e(a)}</h3><p style="margin:0">{e(b)}</p>' for a,b in cc_faq)) if cc_faq else ""
+        if cc_faq:
+            ld["@graph"].append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":a,"acceptedAnswer":{"@type":"Answer","text":b}} for a,b in cc_faq]})
         body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">By role</a> / {e(CAP(who))}</div><section class="calm"><h1 style="text-align:left;margin-left:0">{e(h)} (2026)</h1>'
               f'<p class="lede" style="margin-left:0;text-align:left">{e(intro)} We picked the top tools for {len(secs)} jobs {e(who)} do every day: {n:,} tools in all, {free_n:,} of them free or with a free tier.</p>'
               f'{founder_note}'
+              f'{cc_qa}'
               f'<p style="font-size:14px">Jump to: {jump}</p>'
               +(f'<p style="font-size:14px">Free tools from AgentScout for {e(who)}: {ft}</p>' if ft else "")+
               f'<p class="muted" style="margin:0 0 6px;font-size:13.5px"><strong>How we picked:</strong> each section takes the tools matched to that task in our directory, putting tools whose category and stated use cases fit the task first, then ordering by tracked GitHub stars. No paid placements.</p>'
-              +ROLE_NOTE.get(s,"")+f'{body_s}'+(f'<h2 style="font-size:16px;margin:32px 0 10px">Popular searches for {e(who)}</h2><p>{sr}</p>' if sr else "")+
+              +ROLE_NOTE.get(s,"")+f'{body_s}'+cc_faqh+(f'<h2 style="font-size:16px;margin:32px 0 10px">Popular searches for {e(who)}</h2><p>{sr}</p>' if sr else "")+
               f'<p style="margin-top:24px">Other roles: {oth} · <a href="./">All roles</a></p>'
               f'<p class="disclose">Facts come from our directory listings; pricing is as each maker states it and can change. Missing a tool? <a href="../submit.html">Submit it free</a>.</p></section>')
         open(f"for/{s}.html","w").write(X.shell("../",title,desc,canon,body,ld)); urls.append(canon); info.append((s,who,h,n)); DATA.setdefault('roles',[]).append((s,who,h,[b for _,b in secs],[x['slug'] for x in allitems]))

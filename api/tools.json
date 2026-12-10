@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-10T04:29:55-08:00",
- "updated": "2026-12-10T04:29:55-08:00",
+ "generated": "2026-12-10T10:09:12-08:00",
+ "updated": "2026-12-10T10:09:12-08:00",
  "last_checked": "2026-12-10",
  "count": 6365,
  "total_tools": 6365,
@@ -75385,7 +75385,13 @@
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/hoox.png",
-   "page": "https://agentscouthq.com/tools/hoox.html"
+   "page": "https://agentscouthq.com/tools/hoox.html",
+   "rating": {
+    "average": 5,
+    "count": 1,
+    "approved_reviews": 0,
+    "reviews_api": "https://api.agentscouthq.com/reviews?tool=hoox"
+   }
   },
   {
    "name": "RankCaster AI",

@@ -168,7 +168,17 @@ def run(t):
         cg=sorted([k for k,v in SUB.items() if v[1] and sum(1 for y in v[1] if bys.get(y,{}).get("category")==c)*10>=len(v[1])*4],key=lambda k:-len(SUB[k][1]))[:6]
         if cg: html+=f'<h2 style="font-size:16px;margin:24px 0 10px">Task guides</h2>'+chips([(f"../tasks/{k}.html",SUB[k][0]) for k in cg]); stats["cat_subtask"]+=len(cg)
         if html: stats["cat_rel_s"]+=len(rs); stats["cat_rel_for"]+=len(ro); stats["cat_best"]+=len(cb)
+        if cs=="security-governance":
+            import build_list_copy as _lc
+            _sec_faq=_lc.security_faq()
+            html+=_lc.faq_html(_sec_faq)
         edit(f"categories/{cs}.html",lambda s,html=html:put(s,"cat",html,'<p class="disclose">'))
+        if cs=="security-governance":
+            import build_aeo as _aeo
+            _p=f"categories/{cs}.html"
+            _s=open(_p,encoding="utf-8").read()
+            _s2=_aeo._merge_faq(_s,_sec_faq)
+            if _s2!=_s: open(_p,"w",encoding="utf-8").write(_s2)
     edit("categories/index.html",lambda s:put(s,"cathub",' Or browse <a href="../for/">by role</a>, <a href="../s/">popular searches</a> or <a href="../best/">best-of lists</a>.',r'<p class="lede"[^>]*>[^<]*(?=</p>)',before=False,regex=True))
     # (5) task pages
     for f in glob.glob("tasks/*.html"):
