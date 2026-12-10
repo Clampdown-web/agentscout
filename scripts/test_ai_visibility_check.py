@@ -81,7 +81,7 @@ class VisibilityPriceTest(unittest.TestCase):
         self.assertIn("#FF8A3D", html)
         self.assertEqual(len(re.findall(r'class="sheet\b', html)), 9)
         self.assertIn("G-TGDXK5F13D", html)
-        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))  # Dec 10 split: index + section files
         self.assertNotIn(f"/r/{SAMPLE}", sitemap)
         self.assertNotIn("/r/", sitemap)
         self.assertIn("https://agentscouthq.com/ai-visibility-check.html", sitemap)

@@ -65,7 +65,7 @@ class PriceConfigTest(unittest.TestCase):
         self.assertIn('http-equiv="Content-Security-Policy"', html)
         self.assertIn("default-src 'self'", html)
         self.assertEqual(len(re.findall(r'class="sheet\b', html)), 9)
-        sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))  # Dec 10 split: index + section files
         self.assertNotIn(f"/r/{TOKEN}", sitemap)
         self.assertNotIn("/r/", sitemap)
         self.assertIn("https://agentscouthq.com/mcp-test-report.html", sitemap)

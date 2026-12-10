@@ -76,7 +76,7 @@ class SeoFollowTests(unittest.TestCase):
 
     def test_thin_tools_stay_in_the_sitemap(self):
         """Owner, 2 Dec 2026: a short tool page stays indexable. Kagi Search is the exception."""
-        sm = Path("sitemap.xml").read_text(encoding="utf-8")
+        sm = "".join(q.read_text(encoding="utf-8") for q in sorted(Path(".").glob("sitemap*.xml")))
         self.assertEqual(seo.THIN_NOINDEX, ())
         for rel in ("tools/1zheai.html", "tools/popnow.html"):
             text = Path(rel).read_text(encoding="utf-8")[:2500]
@@ -84,7 +84,7 @@ class SeoFollowTests(unittest.TestCase):
             self.assertIn(f"https://agentscouthq.com/{rel}", sm, rel)
 
     def test_crawl_targets(self):
-        sm = Path("sitemap.xml").read_text(encoding="utf-8")
+        sm = "".join(q.read_text(encoding="utf-8") for q in sorted(Path(".").glob("sitemap*.xml")))
         robots = Path("robots.txt").read_text(encoding="utf-8")
         self.assertIn("Disallow: /data/outreach/", robots)
         self.assertIn("https://agentscouthq.com/free-tools/roast-my-ai-tool-listing.html", sm)

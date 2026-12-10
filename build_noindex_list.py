@@ -21,9 +21,9 @@ ROBOTS = '<meta name="robots" content="noindex,follow">'
 ROBOTS_RE = re.compile(r'<meta name="robots" content="[^"]*">')
 def _sitemap_files():
     """Every sitemap file that can list a URL: the index/sections plus core."""
-    import build_extras as _X
     files = ["sitemap.xml", "sitemap-core.xml"]
     try:
+        import build_extras as _X
         files += [n for n in _X.sitemap_section_files() if n not in files]
     except Exception:
         pass

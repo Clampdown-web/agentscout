@@ -68,7 +68,13 @@ def _sitemap():
         import build_extras as _X
         locs = [u for u, _ in _X.sitemap_read_union()]
     except Exception:
-        return None, None
+        try:  # build_extras needs the repo root as cwd; fall back to a plain <urlset> sitemap.xml
+            text = open("sitemap.xml", encoding="utf-8").read()
+            if "<sitemapindex" in text[:2000]:
+                return None, None
+            locs = re.findall(r"<loc>([^<]+)</loc>", text)
+        except Exception:
+            return None, None
     return len(locs), sum(1 for x in locs if re.search(r"/tools/[^/]+\.html$", x))
 
 

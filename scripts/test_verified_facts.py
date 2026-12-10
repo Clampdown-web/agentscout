@@ -108,7 +108,7 @@ class FactsTests(unittest.TestCase):
         tools = {row["slug"]: row for row in json.load(open("tools.json", encoding="utf-8"))}
         dates = json.load(open("data/verified_facts_dates.json", encoding="utf-8"))
         lastmod = json.load(open("data/lastmod.json", encoding="utf-8"))["__tools__"]
-        sm = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", open("sitemap.xml", encoding="utf-8").read()))
+        sm = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", "".join(open(n, encoding="utf-8").read() for n in sorted(__import__("glob").glob("sitemap-*.xml")) if n not in ("sitemap-core.xml", "sitemap-priority.xml"))))
         core = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", open("sitemap-core.xml", encoding="utf-8").read()))
         self.assertEqual(set(dates), set(slugs))
         for slug in slugs:
