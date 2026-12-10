@@ -163,7 +163,7 @@ HTML_FORWARDERS = {"mcp/link-status.html"}
 # Cloudflare 301 only. run() writes an HTML stub for every other redirects.json
 # source (the open() below). PR #322 deleted categories/models.html on purpose
 # so the edge 301 is the only response; a stub here would shadow it.
-CF_ONLY = {"categories/models.html"}
+CF_ONLY = {"categories/models.html", "tasks/browsing-the-web-browser-automation.html"}
 
 def ensure_cf_redirects():
     """Drop _redirects rules for HTML forwarders. The rule is harmless on Cloudflare and ignored on GitHub Pages.

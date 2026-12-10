@@ -287,6 +287,12 @@ def pages(t):
         if s=="phone-calls":
             import build_list_copy as _list_copy
             phone_extra, phone_faq=_list_copy.phone_calls_block()
+        if s=="vfx":
+            import build_list_copy as _list_copy
+            phone_extra, phone_faq=_list_copy.vfx_block()
+        if s=="browsing-the-web":
+            import build_list_copy as _list_copy
+            phone_extra, phone_faq=_list_copy.browsing_block()
         body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Tasks</a> / {e(_cap(label))}</div><section class="calm"><h1 style="text-align:left">{e(h1)}</h1>{phone_extra}'
               f'<p class="lede" style="margin-left:0;text-align:left">{e(intro)} We list {n:,} tools for {e(label)} below, each with a link-checked page, pricing as the maker states it and alternatives.</p>'+(
               '<p>The list is the shelf. <a href="../guides/how-to-choose-a-browser-for-ai-agents.html">How to choose a browser for AI agents</a> covers when you need a real browser, local versus cloud, and how a browser MCP server connects.</p>' if s=="browsing-the-web" else "")+f'<p class="tcount" style="margin:0 0 6px;font-size:14px;color:var(--muted)">{n:,} tools: {e(build_subtasks.price_line(items))}.</p>'+(_ang["pointer"] if _ang else "")+_MEDIA_PTR.get(s,"")+

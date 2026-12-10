@@ -124,10 +124,17 @@ def block(rows, all_items, date, ranked_by_stars=True, path=""):
     if path == "categories/mcp-servers.html":
         qa = ""
     else:
-        qa = (
-            f'<p class="qa"><b>Quick answer:</b> the top picks on this list, {how}, are {lst}{of}. '
-            f'<b>At a glance:</b> {e(glance)} (last verified <time datetime="{date}">{_fmt(date)}</time>).</p>'
-        )
+        lead = LC.block_lead(path, rows, all_items)
+        if lead:
+            qa = (
+                f'<p class="qa"><b>Quick answer:</b> {e(lead)} '
+                f'<b>At a glance:</b> {e(glance)} (last verified <time datetime="{date}">{_fmt(date)}</time>).</p>'
+            )
+        else:
+            qa = (
+                f'<p class="qa"><b>Quick answer:</b> the top picks on this list, {how}, are {lst}{of}. '
+                f'<b>At a glance:</b> {e(glance)} (last verified <time datetime="{date}">{_fmt(date)}</time>).</p>'
+            )
     ver = f'<p class="muted" style="font-size:13px;margin:0 0 14px">Verified on <time datetime="{date}">{_fmt(date)}</time>: every tool link on this page was checked by our daily link check. {"Some links are affiliate links; we may earn a commission. It does not change the order." if any(x["slug"] in X.sponsored_slugs() for x in rows) else "No paid placements."}</p>'
     trs = "".join(
         f'<tr><td>{i}</td><th scope="row"><a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>{X.sponsored_badge(x["slug"])}</th>'

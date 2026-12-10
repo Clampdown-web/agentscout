@@ -972,7 +972,10 @@ def seo(t,urls):
         cl=[x for x in t if x["slug"]==s or x["name"] in {"Claude Code":["Claude Code"],"Grok Build (formerly Cursor)":["Grok Build (formerly Cursor)","Cursor"],"Codex":["OpenAI Codex CLI"]}.get(client, [client])]
         cll=f' See our <a href="../tools/{cl[0]["slug"]}.html">{e(cl[0]["name"])} listing</a>.' if cl else ""
         copy=mcp_client_copy(client, named, _cat)
-        out.append(listing_page(f"best/mcp-servers-for-{s}.html",f"Best MCP servers for {client} (2026) · AgentScout",
+        # TASK-27: the (2026) title is capped at 47 chars by build_title_brand, which cut
+        # "Grok Build (formerly Cursor)" mid-clause. Short title only; the H1 keeps the full name.
+        tclient = "Grok Build" if s == "cursor" else client
+        out.append(listing_page(f"best/mcp-servers-for-{s}.html",f"Best MCP servers for {tclient} (2026) · AgentScout",
             copy["desc"],
             f"MCP servers that work with {client}",f"{client} is an MCP client. {copy['count_sentence']} Check each tool's docs for {e(client)} setup.{cll} For every MCP server in the directory, see the <a href=\"../categories/mcp-servers.html\">MCP servers category</a>.",named,f"MCP servers for {client}",'<p style="margin-top:24px">More guides: <a href="../categories/mcp-servers.html">All MCP servers</a> · '+guides+'</p>'))
     out.append(news_page(t)); out.append(free_tools(t)); out.append(newsletter_page())
