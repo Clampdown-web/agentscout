@@ -100,7 +100,7 @@ footer.footcols .footmeta a,footer.footcols .footmeta span{color:var(--muted);mi
 @media(min-width:900px){footer.footcols .footgrid{grid-template-columns:repeat(4,minmax(0,1fr));gap:28px 24px}}
 body.home .stats{justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;margin:0 0 8px;gap:8px 14px}
 body.home #dir-stats{box-sizing:border-box;--as-free:max(0px,(100% - 1120px) / 2);--as-vw:max(0px,(100vw - 1120px) / 2);padding-left:calc(var(--as-free) + max(24px,104px - var(--as-vw)));padding-right:calc(var(--as-free) + max(24px,104px - var(--as-vw)))}
-@media(max-width:640px){body.home #dir-stats{padding-left:16px;padding-right:16px}}
+@media(max-width:640px){body.home #dir-stats{padding-left:16px;padding-right:16px;flex-wrap:wrap;overflow:visible;justify-content:flex-start}}
 body.home .stats a{white-space:nowrap}
 body.home .hero-picks,body.home section.hero-picks{padding:0;margin:0 0 8px}
 body.home .hero-picks h2{font-size:13px;margin:0 0 6px;color:var(--muted);font-weight:650}

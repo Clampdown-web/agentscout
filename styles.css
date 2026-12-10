@@ -1187,9 +1187,9 @@ html[data-theme=dark] .lb-board .lb-ctas .lb-cta-new,html[data-theme=dark] .lb-b
     padding-left:var(--as-side);padding-right:var(--as-side)
   }
 }
-/* Homepage count strip scrolls sideways. Padding matches the directory column's content edge on both sides, including when a scrollbar makes 100vw wider than the page. */
+/* Homepage count strip. Padding matches the directory column, including when a scrollbar makes 100vw wider than the page. Above 640px it stays one line. Phones wrap so every link is on screen. */
 body.home #dir-stats{box-sizing:border-box;--as-free:max(0px,(100% - 1120px) / 2);--as-vw:max(0px,(100vw - 1120px) / 2);padding-left:calc(var(--as-free) + max(24px,104px - var(--as-vw)));padding-right:calc(var(--as-free) + max(24px,104px - var(--as-vw)))}
-@media(max-width:640px){body.home #dir-stats{padding-left:16px;padding-right:16px}}
+@media(max-width:640px){body.home #dir-stats{padding-left:16px;padding-right:16px;flex-wrap:wrap;overflow:visible;justify-content:flex-start}}
 /* At a glance: the verification card's layout used to live in an inlined stylesheet. Keep the calm colors above, and give the head, chips, timeline and pricing note real boxes so nothing overlaps or leaves the panel. */
 .vc-hd{display:flex;flex-wrap:wrap;align-items:center;gap:8px 12px;margin:0 0 12px}
 .sheet .vc-hd h2,.vc-hd h2{margin:0}
@@ -1445,3 +1445,8 @@ nav.sitenav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-even
 .badges .b{white-space:nowrap}
 .sheet .mcp-row>.b,.sheet .mcp-row>.muted{white-space:nowrap}
 .rstat span{overflow-wrap:normal}
+/* The cheat-sheet aside is a sibling of main, so a block margin stretches it to the viewport. Match the content box inside main.wrap (1120px column, same side inset as .wrap) so the border lines up with the cards and the weekly-email box. An aside that still sits inside main is unchanged. */
+body>aside.ai-ref-cta{--as-side:24px;box-sizing:border-box;width:calc(min(100%, 1120px) - 2 * var(--as-side));margin:18px auto}
+@media(max-width:640px){body>aside.ai-ref-cta{--as-side:16px}}
+@media(min-width:641px) and (max-width:1440px){body>aside.ai-ref-cta{--as-side:max(24px,calc(104px - max(0px,(100vw - 1120px) / 2)))}}
+@media(min-width:641px) and (max-height:520px){body>aside.ai-ref-cta{--as-side:max(16px,calc(72px - max(0px,(100vw - 1120px) / 2)))}}
