@@ -94,7 +94,7 @@ def test_directory_index_sitemap_loc_matches_canonical():
     assert deduped.count(f"<loc>{canon}</loc>") == 1
     assert "prompts/index.html" not in deduped
     assert deduped.count("<url>") == 2
-    sm = Path("sitemap.xml").read_text(encoding="utf-8")
+    sm = X.sitemap_all_text()  # Dec 10 2026 split: page locs live in the section files, not the index
     assert f"<loc>{canon}</loc>" in sm
     assert "/prompts/index.html" not in sm
     assert "<loc>https://agentscouthq.com/tasks/</loc>" in sm
@@ -121,7 +121,8 @@ def test_homepage_filter_chips_nofollow_and_exact_counts():
     assert '"@type":"VideoObject"' not in html
     assert f"({n_tools:,}+ AI Agents" not in html
     assert "5,962" not in html
-    nrev = len(re.findall(r"/tools/[^/<]+\.html", (root / "sitemap.xml").read_text(encoding="utf-8")))
+    nrev = len([loc for loc, _ in X.sitemap_read_union()
+                if re.match(r"https://agentscouthq\.com/tools/[^/]+\.html$", loc)])  # Dec 10 2026 split: count distinct tool URLs in the union (priority overlaps tools)
     assert f"data-live-reviewed>{nrev:,}" in html
     assert "full review pages" in html
 

@@ -26,8 +26,8 @@ def _RV():
         except Exception: _rvc={}
     return _rvc
 def annotate():
-    sm=open("sitemap.xml").read()
-    locs=re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>",sm)
+    import build_extras as _X
+    locs=[(u,lm) for u,lm in _X.sitemap_read_union() if lm]
     tools={x["slug"]:x for x in json.load(open("tools.json"))}
     keep=set(); n=0
     # Gentle cut (Dec 2 2026): pages on data/noindex_list.json leave the sitemap for Google but stay in the

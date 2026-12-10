@@ -231,10 +231,10 @@ def catalog_only_problems(tools, counts):
         bad.append(f"site_counts.tools is {counts.get('tools')}, tools.json has {len(tools)}")
     if counts.get("catalog_only") != len(only):
         bad.append(f"site_counts.catalog_only is {counts.get('catalog_only')}, tools.json has {len(only)}")
-    sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8") if (ROOT / "sitemap.xml").is_file() else ""
     if str(ROOT / "scripts") not in sys.path:
         sys.path.insert(0, str(ROOT / "scripts"))
     import content_check
+    sitemap = content_check.sitemap_text(ROOT)
     bad.extend(content_check.tool_index_problems(ROOT, tools, sitemap))
     return bad
 

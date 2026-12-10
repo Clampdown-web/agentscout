@@ -306,11 +306,8 @@ def _link_mcp_2026(n):
             s=s.replace('Open-source MCP servers</a>', 'Open-source MCP servers</a> · '+link, 1)
             open("mcp/index.html","w").write(s)
     loc="https://agentscouthq.com/best/best-mcp-servers-2026.html"
-    if os.path.exists("sitemap.xml"):
-        sm=open("sitemap.xml").read()
-        if loc not in sm:
-            sm=sm.replace("</urlset>", f"  <url><loc>{loc}</loc><lastmod>2026-10-30</lastmod></url>\n</urlset>")
-            open("sitemap.xml","w").write(sm)
+    import build_extras as _X
+    _X.sitemap_append_url(loc, "2026-10-30")
     if os.path.exists("llms.txt"):
         txt=open("llms.txt").read()
         line=f"- [Best MCP servers 2026]({loc})"

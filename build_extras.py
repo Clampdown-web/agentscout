@@ -202,7 +202,8 @@ def _page_lastmod(path,tool):
         if _ISO_DAY.match(val): return val
     return ""
 def _write_if_changed(path,html):
-    cur=open(path,encoding="utf-8").read()
+    try: cur=open(path,encoding="utf-8").read()
+    except OSError: cur=None
     if cur==html: return False
     open(path,"w",encoding="utf-8").write(html)
     return True
@@ -256,6 +257,207 @@ def split_sitemap_if_needed(path="sitemap.xml"):
     open(path,"w",encoding="utf-8").write("\n".join(index)+"\n")
     print(f"sitemap index {path}: {len(names)} parts, {len(blocks)} urls")
     return len(names)
+# ---- Section sitemaps (Dec 10 2026, list job 3: sitemap split) ----
+# sitemap.xml is a <sitemapindex> over one file per site section plus
+# sitemap-priority.xml (the 14 highest-value pages, also listed in their own
+# sections, same as sitemap-core.xml overlaps sitemap.xml). The union of the
+# section files is exactly the old sitemap.xml URL set. Every writer and
+# reader below goes through these helpers so a split sitemap stays in sync:
+# sitemap_read_union() reads the union whether sitemap.xml is still a
+# <urlset> or already an index, sitemap_append_url() adds a URL to the file
+# that owns it, and sitemap_write_lastmod() rewrites lastmod values in place.
+SITEMAP_NS="http://www.sitemaps.org/schemas/sitemap/0.9"
+SITEMAP_SECTIONS=(
+    ("sitemap-tools.xml","tools"),
+    ("sitemap-best.xml","best"),
+    ("sitemap-tasks.xml","tasks"),
+    ("sitemap-categories.xml","categories"),
+    ("sitemap-compare.xml","compare"),
+    ("sitemap-for.xml","for"),
+    ("sitemap-news.xml","news"),
+    ("sitemap-launches.xml","launches"),
+    ("sitemap-other.xml",None),  # catch-all: root, guides, prompts, mcp, s, free-tools, ...
+)
+SITEMAP_PRIORITY_URLS=[
+    B,B+"best/",B+"mcp/",B+"tasks/",B+"compare/",
+    B+"categories/mcp-servers.html",B+"categories/agent-infra.html",
+    B+"free-tools.html",B+"about.html",B+"tools/magentic-ui.html",
+    B+"best/mcp-servers-for-codex.html",B+"best/ai-voice-agent-platforms.html",
+    B+"best/cursor-alternatives.html",B+"tasks/agent-security.html",
+]
+def sitemap_section_for_url(url):
+    """Section file that owns a sitemap URL (first path segment wins)."""
+    p=str(url or "")
+    if p.startswith(B): p=p[len(B):]
+    seg=p.split("/",1)[0] if p else ""
+    for name,want in SITEMAP_SECTIONS:
+        if want is not None and seg==want: return name
+    return "sitemap-other.xml"
+def _sitemap_urlset_head():
+    return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="'+SITEMAP_NS+'">\n'
+def _sitemap_url_row(loc,lastmod):
+    tag=f"<lastmod>{lastmod}</lastmod>" if lastmod else ""
+    return f"  <url><loc>{loc}</loc>{tag}</url>\n"
+def _read_urlset_entries(text):
+    """(loc, lastmod-or-None) pairs in file order from a <urlset> document."""
+    return [(m.group(1),m.group(2) or None) for m in re.finditer(r"<url><loc>([^<]+)</loc>(?:<lastmod>([^<]*)</lastmod>)?</url>",text)]
+def sitemap_is_index(root="."):
+    """True when sitemap.xml is already a <sitemapindex> (split layout)."""
+    import os
+    try: return "<sitemapindex" in open(os.path.join(root,"sitemap.xml"),encoding="utf-8").read(2000)
+    except OSError: return False
+def sitemap_section_files(root="."):
+    """Section filenames the index points at, in index order (empty pre-split)."""
+    import os
+    if not sitemap_is_index(root): return []
+    text=open(os.path.join(root,"sitemap.xml"),encoding="utf-8").read()
+    names=[]
+    for m in re.finditer(r"<sitemap><loc>([^<]+)</loc>",text):
+        loc=m.group(1)
+        if loc.startswith(B): loc=loc[len(B):]
+        if loc.endswith(".xml") and "/" not in loc and loc not in names: names.append(loc)
+    return names
+def sitemap_read_union(root="."):
+    """All (loc, lastmod) pairs across the split, in file order.
+
+    Works whether sitemap.xml is still one <urlset> or already an index over
+    the section files. sitemap-core.xml is a subset and is never included.
+    sitemap-priority.xml overlaps the sections (its 14 URLs also live in
+    their own section files), so each URL appears once, first-seen wins.
+    """
+    import os
+    path=os.path.join(root,"sitemap.xml")
+    if not os.path.exists(path): return []
+    text=open(path,encoding="utf-8").read()
+    raw=[]
+    if "<sitemapindex" in text[:2000]:
+        for name in sitemap_section_files(root):
+            p=os.path.join(root,name)
+            if not os.path.exists(p): raise SystemExit(f"sitemap index lists {name} but the file is missing")
+            raw+=_read_urlset_entries(open(p,encoding="utf-8").read())
+    else:
+        raw=_read_urlset_entries(text)
+    out=[]; seen=set()
+    for loc,lm in raw:
+        if loc in seen: continue
+        seen.add(loc); out.append((loc,lm))
+    return out
+def sitemap_all_text(root="."):
+    """sitemap.xml plus every section file, concatenated (for substring checks)."""
+    import os
+    parts=[]
+    for name in ["sitemap.xml"]+sitemap_section_files(root):
+        p=os.path.join(root,name)
+        if os.path.exists(p): parts.append(open(p,encoding="utf-8").read())
+    return "\n".join(parts)
+def sitemap_append_url(url,lastmod,root="."):
+    """Add one <url> to the sitemap file that owns it. No-op when present.
+
+    Pre-split this is sitemap.xml; post-split it is the section file.
+    Returns True when the URL was added.
+    """
+    import os
+    if not os.path.exists(os.path.join(root,"sitemap.xml")): return False
+    have={u for u,_ in sitemap_read_union(root)}
+    if url in have: return False
+    if sitemap_is_index(root):
+        name=sitemap_section_for_url(url)
+        path=os.path.join(root,name)
+        text=open(path,encoding="utf-8").read() if os.path.exists(path) else _sitemap_urlset_head()+"</urlset>\n"
+        if "</urlset>" not in text: raise SystemExit(f"{name} has no </urlset>; refusing to append {url}")
+        open(path,"w",encoding="utf-8").write(text.replace("</urlset>",_sitemap_url_row(url,lastmod)+"</urlset>",1))
+        return True
+    path=os.path.join(root,"sitemap.xml")
+    text=open(path,encoding="utf-8").read()
+    if "</urlset>" not in text: raise SystemExit(f"sitemap.xml has no </urlset>; refusing to append {url}")
+    open(path,"w",encoding="utf-8").write(text.replace("</urlset>",_sitemap_url_row(url,lastmod)+"</urlset>",1))
+    return True
+def sitemap_write_lastmod(mapping,root="."):
+    """Rewrite <lastmod> for the URLs in mapping, in whichever file holds them.
+
+    Entries without a lastmod in the file are left alone. When split, the
+    index's per-section <lastmod> is refreshed to each section's max date.
+    Returns the number of entries changed.
+    """
+    import os
+    files=["sitemap.xml"] if not sitemap_is_index(root) else sitemap_section_files(root)
+    changed=0
+    pat=re.compile(r"(<loc>([^<]+)</loc>)<lastmod>[^<]*</lastmod>")
+    for name in files:
+        path=os.path.join(root,name)
+        if not os.path.exists(path): continue
+        text=open(path,encoding="utf-8").read()
+        def rep(m):
+            nonlocal changed
+            loc=m.group(2)
+            if loc not in mapping or mapping[loc] is None: return m.group(0)
+            if m.group(0).endswith(f"<lastmod>{mapping[loc]}</lastmod>"): return m.group(0)
+            changed+=1
+            return f"{m.group(1)}<lastmod>{mapping[loc]}</lastmod>"
+        new=pat.sub(rep,text)
+        if new!=text: open(path,"w",encoding="utf-8").write(new)
+    if sitemap_is_index(root):
+        split_sitemap_index(root)
+    return changed
+def split_sitemap_index(root="."):
+    """Rewrite sitemap.xml as an index over the section files.
+
+    Each <sitemap> carries the max lastmod of its section (honest dates, from
+    the section files themselves). Only writes when the content changes.
+    """
+    import os
+    names=sitemap_section_files(root)
+    if not names: names=[n for n,_ in SITEMAP_SECTIONS]+["sitemap-priority.xml"]
+    lines=['<?xml version="1.0" encoding="UTF-8"?>','<sitemapindex xmlns="'+SITEMAP_NS+'">']
+    for name in names:
+        p=os.path.join(root,name)
+        if not os.path.exists(p): continue
+        dates=[lm for _,lm in _read_urlset_entries(open(p,encoding="utf-8").read()) if lm]
+        tag=f"<lastmod>{max(dates)}</lastmod>" if dates else ""
+        lines.append(f"  <sitemap><loc>{B}{name}</loc>{tag}</sitemap>")
+    lines.append("</sitemapindex>")
+    text="\n".join(lines)+"\n"
+    _write_if_changed(os.path.join(root,"sitemap.xml"),text)
+def split_sitemap_sections(root="."):
+    """Split sitemap.xml into per-section files plus a sitemap index.
+
+    Reads the current URL set (one <urlset> or an already-split index),
+    keeps every entry's lastmod exactly as it is (those dates come from the
+    content-hash manifest in data/lastmod.json, seeded from git history --
+    build_lastmod.py -- never a batch date), and writes the section files,
+    sitemap-priority.xml and the index. Idempotent: re-running it on a split
+    sitemap rewrites the same files. Returns {filename: url count}.
+    """
+    import os
+    entries=sitemap_read_union(root)
+    if not entries: raise SystemExit("split_sitemap_sections: sitemap.xml has no URLs")
+    # Duplicates inside one source file are corruption; the same URL in a
+    # section file and in sitemap-priority.xml is the intended overlap.
+    _srcs=sitemap_section_files(root) if sitemap_is_index(root) else ["sitemap.xml"]
+    for _name in _srcs:
+        _es=_read_urlset_entries(open(os.path.join(root,_name),encoding="utf-8").read())
+        if len({_u for _u,_ in _es})!=len(_es): raise SystemExit(f"split_sitemap_sections: duplicate locs in {_name}")
+    locs=[u for u,_ in entries]
+    if B+"sponsor.html" in locs: raise SystemExit("split_sitemap_sections: sponsor.html must stay out of the sitemap")
+    if B+"tools/kagi-search.html" in locs: raise SystemExit("split_sitemap_sections: Kagi Search must stay out of the sitemap")
+    by={name:[] for name,_ in SITEMAP_SECTIONS}
+    for loc,lm in entries: by[sitemap_section_for_url(loc)].append((loc,lm))
+    counts={}
+    for name,_ in SITEMAP_SECTIONS:
+        rows=[_sitemap_url_row(loc,lm) for loc,lm in by[name]]
+        _write_if_changed(os.path.join(root,name),_sitemap_urlset_head()+"".join(rows)+"</urlset>\n")
+        counts[name]=len(rows)
+    prio=[(u,dict(entries).get(u)) for u in SITEMAP_PRIORITY_URLS if u in dict(entries)]
+    missing=[u for u in SITEMAP_PRIORITY_URLS if u not in dict(entries)]
+    if missing: print(f"split_sitemap_sections: priority URLs missing from sitemap, skipped: {missing}")
+    rows=[_sitemap_url_row(loc,lm) for loc,lm in prio]
+    _write_if_changed(os.path.join(root,"sitemap-priority.xml"),_sitemap_urlset_head()+"".join(rows)+"</urlset>\n")
+    counts["sitemap-priority.xml"]=len(rows)
+    split_sitemap_index(root)
+    counts["sitemap.xml"]=len(counts)
+    total=sum(counts[n] for n,_ in SITEMAP_SECTIONS)
+    print(f"split sitemaps: {total} urls in {len(SITEMAP_SECTIONS)} sections + {counts['sitemap-priority.xml']} priority (overlap); index lists {counts['sitemap.xml']} files")
+    return counts
 def publish_tool_pages(tools):
     """Make every tool page indexable except Kagi Search (tool id 5699).
 
@@ -282,25 +484,26 @@ def publish_tool_pages(tools):
     sm="sitemap.xml"
     if not os.path.exists(sm):
         open(sm,"w",encoding="utf-8").write('<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n</urlset>\n')
-    have=set(re.findall(r"<loc>([^<]+)</loc>", open(sm,encoding="utf-8").read()))
+    have={u for u,_ in sitemap_read_union()}
     drop=set()
     for loc in have:
         if not loc.startswith(B+"tools/") or not loc.endswith(".html"): continue
         rel=loc[len(B):]
         if not os.path.isfile(rel) or _page_has_noindex(rel): drop.add(loc)
-    removed=_drop_sitemap_locs(sm, drop)
-    have=set(re.findall(r"<loc>([^<]+)</loc>", open(sm,encoding="utf-8").read()))
-    add=[]
+    removed=0
+    if drop:
+        # Drops land in the file that owns the URL (sitemap-tools.xml post-split).
+        by_file={}
+        for loc in drop: by_file.setdefault(sitemap_section_for_url(loc) if sitemap_is_index() else sm,[]).append(loc)
+        for path,locs in by_file.items(): removed+=_drop_sitemap_locs(path,set(locs))
+        have={u for u,_ in sitemap_read_union()}
+    added=0
     for x in indexed:
         url=f"{B}tools/{x['slug']}.html"
         if url in have: continue
         lm=_page_lastmod(f"tools/{x['slug']}.html", x)
-        tag=f"<lastmod>{lm}</lastmod>" if lm else ""
-        add.append(f"  <url><loc>{url}</loc>{tag}</url>\n")
-    if add:
-        text=open(sm,encoding="utf-8").read()
-        if "</urlset>" not in text: raise SystemExit("sitemap.xml has no </urlset>; refusing to append tool URLs")
-        open(sm,"w",encoding="utf-8").write(text.replace("</urlset>", "".join(add)+"</urlset>", 1))
+        if sitemap_append_url(url,lm or ""): added+=1
+    if added and sitemap_is_index(): split_sitemap_index()
     parts=split_sitemap_if_needed(sm)
     write_core_sitemap(rows)
     import build_counts as _bc
@@ -310,7 +513,7 @@ def publish_tool_pages(tools):
         home=open("index.html",encoding="utf-8").read()
         home2,n=re.subn(r'(data-live-reviewed"?>)[\d,]*', lambda m: m.group(1)+f"{int(nrev):,}", home, count=1)
         if n and home2!=home: open("index.html","w",encoding="utf-8").write(home2)
-    urls=open(sm,encoding="utf-8").read().count("<loc>") if parts==1 else sum(open(p,encoding="utf-8").read().count("<loc>") for p in __import__("glob").glob("sitemap-part-*.xml"))
+    urls=len(sitemap_read_union())
     print(f"tool pages: opened {opened}; indexable tools {len(indexed)}; kagi slug {hide} stays noindex; sitemap {urls} urls")
     return {"opened":opened,"indexed_tools":len(indexed),"kagi":hide,"sitemap_urls":urls,"sitemap_removed":removed}
 def canonical_hrefs(page):
@@ -643,11 +846,12 @@ def build(t):
 # ---- Core sitemap (Nov 18 2026, indexing hygiene) ----
 # The highest-value indexable pages: home, about, how-it-started, mcp/status,
 # the top categories, the ~20 best-enriched tools per main category, plus every
-# tool with hand-written pros/cons or live MCP probe data. 150-300 URLs.
+# tool with hand-written pros/cons or live MCP probe data, plus every indexable
+# /tasks/ page (list job 7, Dec 10 2026). 150-400 URLs.
 CORE_SITEMAP_FIXED=["","about.html","how-it-started.html","mcp/status/"]
 CORE_SITEMAP_CATEGORIES=10
 CORE_SITEMAP_PER_CATEGORY=20
-CORE_SITEMAP_MAX=300
+CORE_SITEMAP_MAX=400
 def _enrich_score(r):
     fields=sum(1 for k in ("long","who","features","pros","cons","setup","faq","pricing","pricing_v","mcp") if r.get(k))
     words=0
@@ -683,20 +887,19 @@ def write_core_sitemap(t):
     """Write sitemap-core.xml: the core URLs that are also in the final sitemap.xml.
 
     Runs after the thin-page rule prunes sitemap.xml, so every core URL is
-    indexable. Returns the URL count.
+    indexable. List job 7 (Dec 10 2026): every indexable /tasks/ page joins
+    the core file too. lastmod comes from the sitemap union (the honest
+    content-hash dates), never the build date. Returns the URL count.
     """
-    import datetime
-    import build_rich
-    try: sm=open("sitemap.xml",encoding="utf-8").read()
-    except Exception: sm=""
-    have=set(re.findall(r"<loc>([^<]+)</loc>",sm))
-    today=pacific.today().isoformat()
+    union=dict(sitemap_read_union())
+    have=set(union)
     urls=[u for u in core_sitemap_urls(t) if u in have]
+    urls+=[u for u in sorted(have) if u.startswith(B+"tasks/") and u not in urls]
+    urls=urls[:CORE_SITEMAP_MAX]
     rows=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
     for u in urls:
-        slug=u.rsplit("/",1)[-1][:-5] if "/tools/" in u else ""
-        _r=build_rich.R.get(slug,{}) if slug else {}
-        rows.append(f"  <url><loc>{u}</loc><lastmod>{max(today,_r.get('updated',today))}</lastmod></url>")
+        lm=union.get(u) or ""
+        rows.append(f"  <url><loc>{u}</loc><lastmod>{lm}</lastmod></url>" if lm else f"  <url><loc>{u}</loc></url>")
     open("sitemap-core.xml","w").write("\n".join(rows+["</urlset>",""]))
     print("core sitemap",len(urls),"urls")
     return len(urls)

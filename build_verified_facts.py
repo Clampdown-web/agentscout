@@ -284,16 +284,22 @@ def _bump_saved_date(slug, day):
     if new != text:
         open(path, "w", encoding="utf-8").write(new)
     url = f"{SITE}/tools/{slug}.html"
-    for name in ("sitemap.xml", "sitemap-core.xml"):
+    import build_extras as _X
+    section = _X.sitemap_section_for_url(url) if _X.sitemap_is_index() else "sitemap.xml"
+    wrote = False
+    for name in (section, "sitemap-core.xml"):
         sm = open(name, encoding="utf-8").read()
         spat = re.compile(rf"(<loc>{re.escape(url)}</loc><lastmod>)([^<]*)(</lastmod>)")
         if not spat.search(sm):
-            if name == "sitemap.xml":
+            if name == section:
                 raise SystemExit(f"{name} is missing {url}")
             continue
         sm2, _n = spat.subn(lambda m: m.group(1) + day + m.group(3), sm, count=1)
         if sm2 != sm:
             open(name, "w", encoding="utf-8").write(sm2)
+            wrote = True
+    if wrote and _X.sitemap_is_index():
+        _X.split_sitemap_index()
 
 
 def _targets(tools, mode, slugs):

@@ -8,8 +8,9 @@ HOST="agentscouthq.com"
 key=[os.path.basename(f)[:-4] for f in glob.glob("*.txt") if re.fullmatch(r"[0-9a-f]{32}\.txt",os.path.basename(f))][0]
 urls=sys.argv[1:]
 if urls==["--changed-today"]:
-    d=pacific.today().isoformat(); x=open("sitemap.xml").read()
-    urls=[u for u,l in re.findall(r"<loc>([^<]+)</loc>\s*<lastmod>([^<]+)</lastmod>",x) if l.startswith(d)]
+    d=pacific.today().isoformat()
+    import build_extras as _X
+    urls=[u for u,l in _X.sitemap_read_union() if l and l.startswith(d)]
 for i in range(0,len(urls),10000):
     b=json.dumps({"host":HOST,"key":key,"keyLocation":f"https://{HOST}/{key}.txt","urlList":urls[i:i+10000]}).encode()
     r=urllib.request.urlopen(urllib.request.Request("https://api.indexnow.org/indexnow",data=b,headers={"Content-Type":"application/json; charset=utf-8"}),timeout=30)

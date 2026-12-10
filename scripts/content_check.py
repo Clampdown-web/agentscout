@@ -219,6 +219,16 @@ KAGI_TOOL_ID = 5699
 SITE = "https://agentscouthq.com/"
 
 
+def sitemap_text(root):
+    """sitemap.xml plus every section file, concatenated.
+
+    tool_index_problems does substring checks, so it needs the whole sitemap
+    text; post-split the page URLs live in the section files, not the index.
+    """
+    import build_extras as _X
+    return _X.sitemap_all_text(str(root))
+
+
 def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
     """Every tools.json page is indexable and listed, except Kagi Search (id 5699).
 
@@ -351,8 +361,7 @@ def problems(root: Path | None = None) -> list[str]:
                 bad.append(f"site_counts.tools is {counted.get('tools')}, tools.json has {len(catalog)}")
             if counted.get("catalog_only") != len(only):
                 bad.append(f"site_counts.catalog_only is {counted.get('catalog_only')}, tools.json has {len(only)}")
-        sm = ROOT / "sitemap.xml"
-        sitemap = sm.read_text(encoding="utf-8") if sm.is_file() else ""
+        sitemap = sitemap_text(ROOT)
         bad.extend(tool_index_problems(ROOT, catalog, sitemap))
         by_kind["catalog_only"].append("checked")
         status_doc = ROOT / "status.json"

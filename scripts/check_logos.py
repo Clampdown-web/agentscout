@@ -62,6 +62,10 @@ def _inside_catmore(html, pos):
 def live(tools):
     bad=[]
     s,ct,b=get(BASE+"sitemap.xml"); urls=re.findall(r"<loc>([^<]+)</loc>",b.decode())
+    if "<sitemapindex" in b.decode(errors="replace")[:2000]:  # sitemap.xml is an index: follow it into the section files
+        urls=[]
+        for loc in re.findall(r"<loc>([^<]+)</loc>",b.decode()):
+            _s,_ct,_b=get(loc); urls+=re.findall(r"<loc>([^<]+)</loc>",_b.decode())
     s,ct,b=get(BASE+"api/tools.json"); api=json.loads(b); api=api if isinstance(api,list) else (api.get("tools",[]) if isinstance(api,dict) else [])
     imgs={}
     for x in api:

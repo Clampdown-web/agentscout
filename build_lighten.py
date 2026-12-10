@@ -60,17 +60,10 @@ def _trim_itemlist(s, keep=CAT_KEEP):
         return '<script type="application/ld+json">'+raw+'</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, s, flags=re.S)
 def _sitemap_add(paths):
-    p="sitemap.xml"
-    if not os.path.exists(p) or not paths: return
-    s=open(p, encoding="utf-8").read()
-    day=pacific.today().isoformat()
-    extra=""
+    import build_extras as _X
+    if not paths: return
     for rel in paths:
-        loc="https://agentscouthq.com/"+rel
-        if loc in s: continue
-        extra+=f"  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>\n"
-    if extra:
-        open(p,"w",encoding="utf-8").write(s.replace("</urlset>", extra+"</urlset>"))
+        _X.sitemap_append_url("https://agentscouthq.com/"+rel, pacific.today().isoformat())
 def _write_list_pages(src, slugs, names, title):
     """Crawlable follow-on pages. Plain links, no logos, so a page stays small."""
     if not slugs: return []
@@ -324,9 +317,7 @@ def sync_category_pages():
         if rel in current: continue
         if _real_category_page(rel): real.append(rel)
         else: stale.append(rel)
-    sm_path="sitemap.xml"
-    sm=open(sm_path, encoding="utf-8").read() if os.path.exists(sm_path) else ""
-    original=sm
+    have={u for u,_ in X.sitemap_read_union()} if os.path.exists("sitemap.xml") else set()
     changed=0
     for rel in stale:
         text=open(rel, encoding="utf-8").read()
@@ -334,11 +325,11 @@ def sync_category_pages():
         if new!=text:
             open(rel,"w",encoding="utf-8").write(new); changed+=1
         loc=X.B+rel
-        if loc in sm:
-            sm=re.sub(r"\s*<url>\s*<loc>"+re.escape(loc)+r"</loc>.*?</url>", "", sm, count=1, flags=re.S)
+        if loc in have:
+            X._drop_sitemap_locs(X.sitemap_section_for_url(loc) if X.sitemap_is_index() else "sitemap.xml", {loc})
+            have.discard(loc)
     added=0
     import build_seo_follow as seo
-    rows=[]
     for rel in sorted(set(current)|set(real)):
         if not os.path.exists(rel): continue
         text=open(rel, encoding="utf-8").read()
@@ -350,14 +341,13 @@ def sync_category_pages():
             open(rel,"w",encoding="utf-8").write(new); text=new
             if rel in real: changed+=1
         loc=X.B+rel
-        if loc in sm: continue
+        if loc in have: continue
         if 'name="robots" content="noindex' in text[:4000]: continue
         day=seo._content_day(rel) or seo._git_day(rel) or seo.TODAY
-        rows.append(f"  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>")
-        added+=1
-    if rows and "</urlset>" in sm:
-        sm=sm.replace("</urlset>", "\n".join(rows)+"\n</urlset>")
-    if sm!=original and os.path.exists(sm_path):
-        open(sm_path,"w",encoding="utf-8").write(sm)
+        if X.sitemap_append_url(loc, day):
+            added+=1
+            have.add(loc)
+    if added and X.sitemap_is_index():
+        X.split_sitemap_index()
     print(f"category pages: {len(current)} in the current series, {len(stale)} noindexed, {added} added to the sitemap, {changed} newly noindexed")
 if __name__=="__main__": run(json.load(open("tools.json")))

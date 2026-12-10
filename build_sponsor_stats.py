@@ -65,7 +65,8 @@ def _time(d):
 
 def _sitemap():
     try:
-        locs = re.findall(r"<loc>(.*?)</loc>", open("sitemap.xml", encoding="utf-8").read())
+        import build_extras as _X
+        locs = [u for u, _ in _X.sitemap_read_union()]
     except Exception:
         return None, None
     return len(locs), sum(1 for x in locs if re.search(r"/tools/[^/]+\.html$", x))

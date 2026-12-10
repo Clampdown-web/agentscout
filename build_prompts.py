@@ -364,25 +364,30 @@ def _sitemap_add(rels):
     """Append indexable canonical URLs, same pattern as build_lighten._sitemap_add.
 
     Directory indexes use the page canonical. An older /index.html loc that
-    does not match its page is replaced in place.
+    does not match its page is replaced in place. Post-split, the align and
+    the append both target the section file that owns each URL.
     """
-    p = "sitemap.xml"
-    if not os.path.exists(p) or not rels:
+    import build_extras as _X
+    if not rels:
         return 0
-    original = open(p, encoding="utf-8").read()
-    s = _align_index_html_locs(original)
-    day = pacific.today().isoformat()
-    extra = ""
+    touched = set()
     for rel in rels:
-        loc = _loc_for(rel)
-        if loc in s:
+        touched.add(_X.sitemap_section_for_url(_loc_for(rel)) if _X.sitemap_is_index() else "sitemap.xml")
+    for name in sorted(touched):
+        if not os.path.exists(name):
             continue
-        extra += f'  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>\n'
-    if extra:
-        s = s.replace("</urlset>", extra + "</urlset>")
-    if s != original:
-        open(p, "w", encoding="utf-8").write(s)
-    return extra.count("<url>")
+        original = open(name, encoding="utf-8").read()
+        s = _align_index_html_locs(original)
+        if s != original:
+            open(name, "w", encoding="utf-8").write(s)
+    day = pacific.today().isoformat()
+    added = 0
+    for rel in rels:
+        if _X.sitemap_append_url(_loc_for(rel), day):
+            added += 1
+    if added and _X.sitemap_is_index():
+        _X.split_sitemap_index()
+    return added
 
 
 def _thumb_url(p):

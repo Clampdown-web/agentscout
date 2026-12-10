@@ -103,18 +103,41 @@ def _save(m):
         json.dump(m, f, indent=1)
         f.write("\n")
 
+def _resolve_index_locs(text, fetch_text):
+    """_locs of a sitemap document, following a <sitemapindex> one level.
+
+    fetch_text takes a site-root name (e.g. sitemap-tools.xml) and returns its
+    text. Plain <urlset> documents pass through unchanged.
+    """
+    locs = _locs(text)
+    if "<sitemapindex" not in text[:2000]:
+        return locs
+    out = set()
+    for loc in sorted(locs):
+        if not loc.endswith(".xml"):
+            continue
+        try:
+            out |= _locs(fetch_text(loc))
+        except Exception as ex:
+            print("redirects: section sitemap fetch failed:", loc, ex)
+    return out
+
+
 def detect(m):
     """Auto-add redirects for URLs in the committed (live) sitemap that the new build dropped."""
     import subprocess, urllib.request
+    import build_extras as _X
     try:
-        cur = _locs(open("sitemap.xml").read())
+        cur = {u.replace(B, "") for u, _ in _X.sitemap_read_union()}
     except Exception as ex:
         print("redirects: vanished-URL check skipped:", ex)
         return m
     prev, srcname = None, "live " + B + "sitemap.xml"
+    def _live_text(name):
+        req = urllib.request.Request(B + name, headers={"User-Agent": "AgentScout-build"})
+        return urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace")
     try:  # the live sitemap is the real "previous" set; git HEAD only if the fetch fails
-        req = urllib.request.Request(B + "sitemap.xml", headers={"User-Agent": "AgentScout-build"})
-        prev = _locs(urllib.request.urlopen(req, timeout=20).read().decode("utf-8", "replace"))
+        prev = _resolve_index_locs(_live_text("sitemap.xml"), _live_text)
         if not prev:
             prev = None
     except Exception as ex:
@@ -122,7 +145,9 @@ def detect(m):
     if prev is None:
         srcname = "git HEAD sitemap.xml"
         try:
-            prev = _locs(subprocess.run(["git", "show", "HEAD:sitemap.xml"], capture_output=True, text=True, check=True).stdout)
+            def _git_text(name):
+                return subprocess.run(["git", "show", f"HEAD:{name}"], capture_output=True, text=True, check=True).stdout
+            prev = _resolve_index_locs(_git_text("sitemap.xml"), _git_text)
         except Exception as ex:
             print("redirects: vanished-URL check skipped:", ex)
             prev = set()
@@ -231,7 +256,8 @@ def run():
         return 0
     n = 0
     try:  # never overwrite a page the current build lists in sitemap.xml (it came back)
-        live = set(l.split("<loc>")[1].split("</loc>")[0].replace(B, "") for l in open("sitemap.xml") if "<loc>" in l)
+        import build_extras as _X
+        live = set(u.replace(B, "") for u, _ in _X.sitemap_read_union())
     except Exception:
         live = set()
     for src, dst in sorted(m.items()):

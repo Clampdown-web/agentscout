@@ -52,7 +52,8 @@ def _toks(t):
 
 
 def _sample_tool_pages():
-    locs = re.findall(r"<loc>([^<]+)</loc>", (ROOT / "sitemap.xml").read_text(encoding="utf-8"))
+    import build_extras as _X
+    locs = [u for u, _ in _X.sitemap_read_union(str(ROOT))]
     tools = [u for u in locs if "/tools/" in u]
     pages = []
     for u in tools:
