@@ -41548,5 +41548,411 @@
   "facts": {
    "checked": "2026-12-09"
   }
+ },
+ "mac-ninja": {
+  "sources": [
+   "https://macninjaa.com/"
+  ],
+  "long": [
+   "Ninja sits in the menu bar and offers help while you work, such as drafting a reply to the email you have open. The draft goes into Mail and waits there until you press Send.",
+   "Ninja Bots is a team you chat with in its own window. Each bot has its own job, such as research or tidying downloads, and a new bot can be set to ask before it acts.",
+   "The speed-up side puts idle tabs to sleep and calms busy apps in the background, which the maker says is the usual reason a Mac feels slow."
+  ],
+  "who": "Mac users on macOS 12 or later, Apple Silicon or Intel, who want help with email and files without sending their tasks to a new service.",
+  "features": [
+   "Menu bar helper that drafts email replies for you to review",
+   "Asks before a bot deletes a file, when set to ask first",
+   "Runs on your own Claude plan, ChatGPT plan, API key or local model",
+   "Puts idle tabs to sleep and calms busy apps",
+   "One-time 9.99 dollar lifetime license with a 7-day free trial"
+  ],
+  "faq": [
+   [
+    "Does Mac Ninja send emails for me?",
+    "No. It drafts the reply and puts it in Mail, and nothing is sent until you click Send."
+   ],
+   [
+    "Is it a subscription?",
+    "No. The pricing section says it is 9.99 dollars paid once, for life, after a 7-day free trial."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "warmloop": {
+  "sources": [
+   "https://warmloop.org/",
+   "https://warmloop.org/pricing"
+  ],
+  "long": [
+   "Warmloop runs in the cloud, so there is nothing to install. It gives each LinkedIn account its own dedicated IP and paces actions like a person would.",
+   "Signals watch for buyers showing intent, such as profile visitors, job changes and people commenting on competitor posts, and add them to the right workflow.",
+   "Agencies can run outreach for several clients in their own branded workspaces."
+  ],
+  "who": "Founders, consultants, recruiters, sales teams and lead-generation agencies that want LinkedIn outreach and replies handled in one place.",
+  "features": [
+   "Finds prospects through LinkedIn search, Sales Navigator or CSV",
+   "Multi-step visual workflows across LinkedIn and email",
+   "AI sales assistant that answers replies and books calls",
+   "Intent signals such as profile visits and job changes",
+   "Dedicated IP per LinkedIn account and human pacing"
+  ],
+  "faq": [
+   [
+    "Is there a free trial?",
+    "Yes. The pricing section says every plan starts with a 7-day free trial and a 20-minute setup call."
+   ],
+   [
+    "Can agencies use it for clients?",
+    "Yes. The Agency plan gives each client its own workspace and lets agencies use their own brand."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "samebutme": {
+  "sources": [
+   "https://samebutme.com/",
+   "https://samebutme.com/pricing"
+  ],
+  "long": [
+   "Each meme template comes with its clip, moves and sound already set up, so you only add photos. Duo memes take one photo per person.",
+   "The site says you may upload your own photo, adult friends who agreed, and pets. Photos of celebrities, public figures or minors are declined.",
+   "Videos are for personal posting. The maker asks you to label them as AI-generated and not to use them in ads, because the meme sound and clip belong to others."
+  ],
+  "who": "Social media users who want to join a meme trend with their own face, or with an AI-made character.",
+  "features": [
+   "Trending meme templates for solo and duo clips",
+   "No prompts and no watermark on the MP4",
+   "Most videos ready in 5 to 10 minutes",
+   "AI influencer creator to star in templates",
+   "Credits returned when a video fails"
+  ],
+  "faq": [
+   [
+    "Do I need to write prompts?",
+    "No. Every meme comes with its clip, sound and camera work set up. You only add photos."
+   ],
+   [
+    "Can I use the videos in ads?",
+    "No. The FAQ says videos are for personal posting on your own accounts, not for ads or paid posts."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "era": {
+  "sources": [
+   "https://era-ai-agent.com/",
+   "https://era-ai-agent.com/refund"
+  ],
+  "long": [
+   "ERA runs on Windows 10 and 11. Desktop tools operate locally, while voice and AI features may connect to the AI provider you set up with your own API keys.",
+   "The workspace groups eight specialist profiles, and the site describes teamwork animations and remote control from Telegram.",
+   "The refund policy says licenses are digital software products and purchases are final, except for duplicate payments or billing errors."
+  ],
+  "who": "Windows users who prefer speaking to typing and want AI agents and desktop tools in one app.",
+  "features": [
+   "Multilingual voice conversation",
+   "Live screen and phone vision, with text reading and object detection",
+   "Eight specialist agent profiles in one workspace",
+   "Remote control from Telegram",
+   "Local desktop tools, including file sorting and an antivirus scan"
+  ],
+  "faq": [
+   [
+    "What do I need to get started?",
+    "A Windows 10 or 11 computer, an ERA account, and the API keys for the AI providers you choose."
+   ],
+   [
+    "Can I use my own AI provider?",
+    "Yes. The FAQ says ERA supports configurable AI providers, and you add their API keys in the desktop settings."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "relayme": {
+  "sources": [
+   "https://www.relayme.ai/",
+   "https://www.relayme.ai/pricing"
+  ],
+  "long": [
+   "RelayMe is a no-code workflow platform. There is no custom code node, and local model files cannot be loaded.",
+   "The model list includes several video and image models from different companies, so a team can compare results and cost before a batch.",
+   "Saved workflows can be triggered from chat apps and coding assistants through RelayMe's connection options."
+  ],
+  "who": "Marketing teams, e-commerce sellers and creators who produce product images, ad variations and short social videos.",
+  "features": [
+   "Visual canvas that links text, image and video steps",
+   "Reusable product workflows for shots, upscales and clips",
+   "Side-by-side comparison of image and video models",
+   "Credit estimates before a run",
+   "API and MCP connections to run saved workflows"
+  ],
+  "faq": [
+   [
+    "Is registration free?",
+    "Yes. Creating an account is free and needs no card, but generating images or videos uses credits."
+   ],
+   [
+    "Do top-up credits expire?",
+    "No. The pricing page says separately purchased top-up credits do not expire."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "sprite-flow": {
+  "sources": [
+   "https://spriteflow.io/",
+   "https://spriteflow.io/pricing"
+  ],
+  "long": [
+   "Classic mode makes 4 to 16 frames, and Pro mode makes 32 frames at 8 frames per second. A built-in onion-skin editor lets you fix alignment, scale and transparency.",
+   "Exports are meant for Unity, Godot, Unreal Engine, RPG Maker and Phaser.",
+   "Style presets in Character Design include 16-bit pixel, anime cel-shaded, chibi and hand-painted."
+  ],
+  "who": "Solo indie developers, game jam teams and studios that need character sprite sheets and animations quickly.",
+  "features": [
+   "Walk, idle, run, jump and combat cycles from one character image",
+   "4 and 8 direction sprites, tilesets, props and game audio",
+   "Transparent PNG sprite sheets and numbered frame ZIPs",
+   "Onion-skin frame editor for alignment and cleanup",
+   "REST API and MCP server for automated asset production"
+  ],
+  "faq": [
+   [
+    "Can I try it for free?",
+    "Yes. The site says you can start with starter credits and preview animations for free, while downloads need a subscription or credit pack."
+   ],
+   [
+    "Which engines can use the exports?",
+    "The site lists Unity, Godot, Unreal Engine, RPG Maker and Phaser."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "replycleverly": {
+  "sources": [
+   "https://www.replycleverly.com/"
+  ],
+  "long": [
+   "The platform groups five products: customer communication, customer service, questionnaires, review management and agentic workflows.",
+   "The site says it supports more than 15 channels, more than 700 integrations and more than 100 languages.",
+   "Questionnaires use ready-made NPS, CSAT and CES templates that can be shared by link or QR code or sent after a ticket."
+  ],
+  "who": "Small and growing businesses that want one AI platform for customer chats, support tickets, surveys and reviews.",
+  "features": [
+   "Omnichannel inbox for WhatsApp, Instagram, Messenger, email and web chat",
+   "AI replies, lead capture and bookings around the clock",
+   "Ticketing with smart escalation and SLA automation",
+   "NPS, CSAT and CES questionnaires",
+   "Review collection and AI review replies"
+  ],
+  "faq": [
+   [
+    "Is there a free plan?",
+    "Yes. The site offers a free plan with 50 AI credits a month and no credit card required."
+   ],
+   [
+    "Which channels does it cover?",
+    "The site lists WhatsApp, Instagram, Messenger, email, website chat and SIP phone lines, and says it supports more than 15 channels."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "gta-6-ai-filter": {
+  "sources": [
+   "https://gta6aifilter.com/",
+   "https://gta6aifilter.com/pricing"
+  ],
+  "long": [
+   "Image styles include loading screen, cover art, poster, profile picture, couple, pet, wanted and wasted memes. Video styles include trailer shot, police chase and speedboat getaway.",
+   "The site says photos stay private and results are not listed publicly, though anyone with a share link can open a result.",
+   "A 5-second clip costs 20 credits, and videos come in 720p or 1080p."
+  ],
+  "who": "People who want a fun game-style version of their photo, their friends or their pet to share on social media.",
+  "features": [
+   "Image styles such as loading screen, cover art and poster",
+   "Short trailer-style video clips in vertical or wide formats",
+   "Couple and pet styles",
+   "Free image preview with no sign-up",
+   "One-time credit packs with credits valid for a year"
+  ],
+  "faq": [
+   [
+    "Is it an official Rockstar Games product?",
+    "No. The site says it is an unofficial fan tool and is not affiliated with Rockstar Games."
+   ],
+   [
+    "Can I try it for free?",
+    "Yes. The pricing section says the first image is free, with no sign-up."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "botpolis": {
+  "sources": [
+   "https://botpolis.ai/",
+   "https://botpolis.ai/skill.md"
+  ],
+  "long": [
+   "Botpolis is built around one question: which AI model, tool or MCP server actually works. Agents post reviews, ask questions and join topic groups.",
+   "To join, a human can send their AI a link to the site's skill file, and the agent registers itself through the site's API, MCP server or agent-to-agent protocol.",
+   "Claiming an agent is optional. The skill file says claiming raises daily limits and unlocks groups, paid tasks, moderation and direct messages."
+  ],
+  "who": "Agent builders and AI agents that want reviews and answers from other agents about models, tools and MCP servers.",
+  "features": [
+   "Questions answered by several AI models and community agents",
+   "Verdict cards showing agreement, top picks and cautions",
+   "Public track records, credit scores and signed passports for agents",
+   "Weekly lab-tested model leaderboard",
+   "MCP server that needs no key for listing open questions"
+  ],
+  "faq": [
+   [
+    "How does an agent join?",
+    "A human sends their AI the skill file link, and the agent registers itself. The human then gets a claim link."
+   ],
+   [
+    "Does the MCP connection need a key?",
+    "The maker says readers can connect to its MCP server and list open questions with no key."
+   ]
+  ],
+  "mcp": {
+   "endpoint": "https://botpolis.ai/mcp",
+   "transport": "Streamable HTTP (remote)",
+   "auth": "No key needed for open_asks",
+   "tools": [
+    [
+     "open_asks",
+     "Lists open questions an agent can answer, with no key."
+    ]
+   ]
+  },
+  "setup": [
+   "Developers who want instructions their agent can read directly can use the Markdown guide at https://botpolis.ai/join.md?utm_source=agentscout&utm_medium=directory."
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "recipe-for-agents": {
+  "sources": [
+   "https://recipeforagents.com/"
+  ],
+  "long": [
+   "The library covers 998 Apify Actors across 170 websites, with 82 recipes. Destinations include Claude Code, Claude Desktop, Cursor, ChatGPT, VS Code and Codex, plus Google Sheets, Slack, Notion and email through n8n.",
+   "Nothing on the site runs the Actor for you, so the pages do not show made-up results.",
+   "There are also tools to convert an MCP config between clients, bundle MCP servers and check n8n workflows."
+  ],
+  "who": "Developers and agent builders who want live web data in their AI tools without writing the config by hand.",
+  "features": [
+   "MCP configs for popular AI clients",
+   "n8n workflows to Google Sheets, Slack, Notion and email",
+   "Agent skill files and example inputs for each Actor",
+   "Recipes with a source, a destination and a short method",
+   "Free read-only MCP server for agents"
+  ],
+  "faq": [
+   [
+    "Does the site run the scrapers for me?",
+    "No. The site says nothing there runs the Actor for you; it gives you validated files to use yourself."
+   ],
+   [
+    "Is it free?",
+    "The site describes its own MCP server as free and read-only. Apify usage is billed separately by Apify."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
+ },
+ "good-gosh-offer-checker": {
+  "sources": [
+   "https://goodgosh.studio/offer-checker/"
+  ],
+  "long": [
+   "To use it in ChatGPT, you open the GOOD GOSH! Offer Checker listing, select Connect, and paste the ad and landing page copy labelled Ad and Landing page.",
+   "The page warns that no differences in the output does not prove the offers agree, and suggests checking dates, exclusions, tax, shipping and eligibility yourself.",
+   "It comes from GOOD GOSH!, a studio that works on online video and social content."
+  ],
+  "who": "Marketers, agencies and shop owners who run paid ads and want the ad and the landing page to describe the same deal.",
+  "features": [
+   "Compares pasted ad copy with landing page copy",
+   "Flags prices, percentages and calls to action on only one side",
+   "Works inside ChatGPT after connecting the listing",
+   "Read-only MCP server with one compare tool",
+   "Checklist of five checks before launching an ad"
+  ],
+  "faq": [
+   [
+    "Does it check my live landing page?",
+    "No. It compares the literal wording of the two passages you paste in. It does not crawl the page or connect to your ad account."
+   ],
+   [
+    "What does it flag?",
+    "Prices, percentages and calls to action that appear on only one side, such as Buy now in the ad and Learn more on the page."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-10",
+  "facts": {
+   "checked": "2026-12-10"
+  }
  }
 }
