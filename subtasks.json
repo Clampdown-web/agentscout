@@ -23074,5 +23074,155 @@
 "voice-phone",
 "marketing-agents",
 "web-scraping"
+],
+"anarlog": [
+"planning-tasks",
+"text-to-sql",
+"voice-phone",
+"mcp-servers",
+"local-models",
+"terminal-agents",
+"subtitles-transcripts"
+],
+"tuist": [
+"mcp-servers"
+],
+"api-anything": [
+"voice-phone",
+"browser-automation",
+"local-models",
+"terminal-agents",
+"dialogue-cleanup"
+],
+"dembrandt": [
+"web-scraping",
+"browser-automation",
+"mcp-servers",
+"ide-agents",
+"video-editing",
+"images-design"
+],
+"edgartools": [
+"trading-agents",
+"vector-rag",
+"mcp-servers",
+"agent-frameworks"
+],
+"kokonut-ui": [
+"agent-payments",
+"code-review",
+"codebase-context",
+"voice-phone",
+"research-agents",
+"mcp-gateways",
+"terminal-agents"
+],
+"monoscope": [
+"email-agents",
+"observability",
+"mcp-servers"
+],
+"iwe": [
+"codebase-context",
+"text-to-sql",
+"vector-rag",
+"mcp-servers",
+"terminal-agents",
+"ide-agents",
+"video-editing"
+],
+"synaplan": [
+"vector-rag",
+"chat-app-agents",
+"email-agents",
+"local-models",
+"mixing"
+],
+"traceroot": [
+"voice-phone",
+"observability",
+"evals",
+"mcp-servers",
+"local-models"
+],
+"html-to-markdown": [
+"voice-phone",
+"mcp-servers",
+"local-models",
+"mixing"
+],
+"wordpress-studio": [
+"text-to-sql",
+"computer-use",
+"local-models",
+"terminal-agents",
+"video-editing"
+],
+"tree-sitter-language-pack": [
+"codebase-context",
+"vector-rag",
+"mcp-servers",
+"terminal-agents"
+],
+"kosha-search": [
+"vector-rag",
+"search-apis",
+"local-models"
+],
+"baalda": [
+"computer-use",
+"local-models",
+"cloud-coding-agents",
+"video-editing",
+"rules-config"
+],
+"token-optimizer-mcp": [
+"evals",
+"mcp-gateways",
+"mcp-servers",
+"local-models"
+],
+"apollo-mcp-server": [
+"mcp-servers",
+"vfx-compositing",
+"rules-config"
+],
+"obsidian-wiki": [
+"agent-memory",
+"vector-rag",
+"terminal-agents",
+"rules-config"
+],
+"postiz": [
+"planning-tasks",
+"marketing-agents",
+"mcp-servers",
+"agent-frameworks",
+"local-models",
+"terminal-agents",
+"video-editing"
+],
+"openwork": [
+"computer-use",
+"mcp-servers",
+"local-models",
+"rules-config"
+],
+"encore": [
+"text-to-sql",
+"sandboxes",
+"guardrails",
+"agent-frameworks",
+"local-models"
+],
+"expero": [
+"planning-tasks",
+"voice-phone"
+],
+"vision-board-life": [],
+"plumbdraft": [
+"planning-tasks",
+"vector-rag",
+"mcp-servers"
 ]
 }

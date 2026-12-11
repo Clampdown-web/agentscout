@@ -530,7 +530,7 @@
   "pricing": "See site"
  },
  "agentkey": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "AgentKey",
   "pricing": "Paid"
  },
@@ -1234,6 +1234,11 @@
   "name": "ApexTick Market Data & Options MCP",
   "pricing": "See site"
  },
+ "api-anything": {
+  "link": "not checked",
+  "name": "API Anything",
+  "pricing": "Open source"
+ },
  "api-indonesia": {
   "link": "OK",
   "name": "API Indonesia",
@@ -1263,6 +1268,11 @@
   "link": "OK",
   "name": "Apogee: Bulk Ad Launcher for Meta, TikTok & Snapchat",
   "pricing": "See site"
+ },
+ "apollo-mcp-server": {
+  "link": "not checked",
+  "name": "Apollo MCP Server",
+  "pricing": "Open source"
  },
  "appclimb": {
   "link": "OK",
@@ -1635,7 +1645,7 @@
   "pricing": "See site"
  },
  "athlete-diary": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Athlete Diary",
   "pricing": "See site"
  },
@@ -1990,7 +2000,7 @@
   "pricing": "Open source"
  },
  "baron": {
-  "link": "Error",
+  "link": "OK",
   "name": "Baron",
   "pricing": "See site"
  },
@@ -2550,7 +2560,7 @@
   "pricing": "See site"
  },
  "boxitem": {
-  "link": "Error",
+  "link": "Not responding",
   "name": "BoxItem",
   "pricing": "See site"
  },
@@ -3445,7 +3455,7 @@
   "pricing": "See site"
  },
  "clarity4d-personality-assessments": {
-  "link": "OK",
+  "link": "Error",
   "name": "Clarity4D Personality Assessments",
   "pricing": "See site"
  },
@@ -7035,7 +7045,7 @@
   "pricing": "See site"
  },
  "graphlog-career": {
-  "link": "Reachable, blocks automated checks",
+  "link": "OK",
   "name": "Graphlog Career",
   "pricing": "See site"
  },
@@ -7718,6 +7728,11 @@
   "link": "OK",
   "name": "HTML Cloud",
   "pricing": "See site"
+ },
+ "html-to-markdown": {
+  "link": "not checked",
+  "name": "HTML to Markdown",
+  "pricing": "Open source"
  },
  "hubpost": {
   "link": "OK",
@@ -13088,6 +13103,11 @@
   "link": "OK",
   "name": "Ploti",
   "pricing": "See site"
+ },
+ "plumbdraft": {
+  "link": "not checked",
+  "name": "PlumbDraft",
+  "pricing": "Freemium"
  },
  "plushsource": {
   "link": "OK",

@@ -41954,5 +41954,862 @@
   "facts": {
    "checked": "2026-12-10"
   }
+ },
+ "anarlog": {
+  "sources": [
+   "https://anarlog.so",
+   "https://github.com/fastrepl/anarlog"
+  ],
+  "long": [
+   "Anarlog records from the audio on your own device, so no extra participant joins the meeting to take notes.",
+   "Built-in on-device transcription needs a supported Apple Silicon Mac. On Intel Macs, Windows and Linux you can use a local transcription server or a provider you choose.",
+   "Notes stay in a local SQLite database, and the project publishes a SHA-256 checksum for every release build."
+  ],
+  "who": "People and teams who want meeting notes kept on their own machine, and developers who want agents to look up what was said in earlier meetings.",
+  "features": [
+   "Meeting notes without a bot joining the call",
+   "On-device transcription on supported Apple Silicon Macs",
+   "Notes stored locally in SQLite",
+   "MCP server for searching notes, summaries and transcripts",
+   "Free local plan, with Pro for hosted transcription and collaboration"
+  ],
+  "faq": [
+   [
+    "Does Anarlog send a bot into my meeting?",
+    "No. It listens to the audio on your device and does not join the call as a participant."
+   ],
+   [
+    "Is Anarlog free?",
+    "The Free plan covers private local meeting notes. Pro is a paid plan that adds hosted transcription, AI and collaboration."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "tuist": {
+  "sources": [
+   "https://tuist.dev",
+   "https://github.com/tuist/tuist"
+  ],
+  "long": [
+   "Tuist can define Xcode projects in Swift so large projects stay easier to manage and generate.",
+   "Its registry helps resolve Swift Package Index packages faster, and previews let you share an app build with a link.",
+   "Rust compilation caching is marked experimental, and some newer toolchain support is still in early access."
+  ],
+  "who": "Mobile and backend engineering teams, and the coding agents they use, that want shorter build times and a clear view of builds and tests.",
+  "features": [
+   "Build cache shared across machines and CI",
+   "Managed macOS and Linux CI runners",
+   "Selective testing for generated Xcode projects",
+   "Build and bundle insights",
+   "MCP server with build, test and cache insights for coding agents"
+  ],
+  "faq": [
+   [
+    "Which build systems does Tuist support?",
+    "It works with Xcode, Gradle, Bazel, Elixir and Rust builds, and features vary by toolchain."
+   ],
+   [
+    "Can I start for free?",
+    "Yes. The free plan needs no credit card and includes all features under tier limits."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "api-anything": {
+  "sources": [
+   "https://github.com/goodnight000/api-anything",
+   "https://apianything.sh"
+  ],
+  "long": [
+   "Setup connects the tool to clients such as Claude Code, Codex, Cursor, Claude Desktop, Gemini CLI and VS Code.",
+   "For a site you are signed in to, it can use the sign-in you already have.",
+   "When a call fails, it returns a reason and a suggested next step."
+  ],
+  "who": "Agent builders and developers who need structured data from websites that have no public API.",
+  "features": [
+   "Turns website reads into JSON calls",
+   "121 sites and 362 read operations included",
+   "Plain HTTP first, with a browser fallback",
+   "Can repair an operation when a site changes",
+   "Runs calls on your own machine"
+  ],
+  "faq": [
+   [
+    "Do I need a browser for every call?",
+    "No. It uses plain HTTP when it can and only falls back to a browser when needed."
+   ],
+   [
+    "Where do the calls run?",
+    "Calls run on your machine, not through the shared catalog."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "dembrandt": {
+  "sources": [
+   "https://dembrandt.com",
+   "https://github.com/dembrandt/dembrandt"
+  ],
+  "long": [
+   "It needs Node.js 20 or newer, and the first run downloads a matching Chromium once.",
+   "An optional check reports WCAG contrast on the real pairs of colors found in the page.",
+   "Besides tokens, it can output the page structure so an agent can rebuild the layout."
+  ],
+  "who": "Designers and front-end developers who want to copy or check a site's visual system, and agents that build interfaces.",
+  "features": [
+   "One-command design system extraction",
+   "Colors, type, spacing, shadows, motion and components",
+   "W3C design token export",
+   "Contrast checks on real color pairs",
+   "MCP server for agents"
+  ],
+  "faq": [
+   [
+    "What does Dembrandt return?",
+    "It returns the site's logo, colors, typography, spacing, borders, shadows, motion and components, as design tokens or formatted output."
+   ],
+   [
+    "Can an AI agent use it?",
+    "Yes. It has an MCP server, and it can export a design file written for AI agents."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "edgartools": {
+  "sources": [
+   "https://github.com/dgunning/edgartools",
+   "https://edgartools.readthedocs.io/"
+  ],
+  "long": [
+   "It needs Python 3.11 or newer. The package is named edgartools, and the module you import is edgar.",
+   "Holdings reports, insider transaction forms and fund portfolio reports come back parsed rather than as raw files.",
+   "Rows in financial statements are standardized across filers, so the same line can be compared between companies."
+  ],
+  "who": "Financial analysts, researchers and developers building agents that need reliable data from SEC filings.",
+  "features": [
+   "Financial statements from filings",
+   "Section text and Markdown for whole filings",
+   "Parsed holdings, insider trades and fund reports",
+   "Works without an API key",
+   "Skill and MCP server for agents"
+  ],
+  "faq": [
+   [
+    "Do I need an API key?",
+    "No. It reads straight from the SEC, and you only set a contact email as the SEC requests."
+   ],
+   [
+    "How far back do the filings go?",
+    "The project says it covers every filing since 1993."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "kokonut-ui": {
+  "sources": [
+   "https://kokonutui.com",
+   "https://github.com/kokonut-labs/kokonutui"
+  ],
+  "long": [
+   "The install command writes the component source into your project and installs its dependencies, so you own the code afterwards.",
+   "Components can also be added straight from the repository without changing the registry settings.",
+   "Other groups cover buttons, cards, inputs, navigation, media, feedback, text effects and backgrounds."
+  ],
+  "who": "Front-end developers and coding agents who want ready-made, animated React components for chat and agent products.",
+  "features": [
+   "More than 100 React components",
+   "AI chat parts such as tool calls, approvals and citations",
+   "Installed through the shadcn command line",
+   "Source copied into your codebase",
+   "Searchable by agents through its MCP server"
+  ],
+  "faq": [
+   [
+    "Do I depend on a package after installing?",
+    "The source is written into your project, so you own the code from there."
+   ],
+   [
+    "Is Kokonut UI free?",
+    "The open-source components are free under the MIT license, and the site also links a Pro tier."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "monoscope": {
+  "sources": [
+   "https://monoscopehq.com",
+   "https://github.com/monoscope-tech/monoscope"
+  ],
+  "long": [
+   "Storing telemetry in your own buckets is meant to make keeping years of logs and traces affordable.",
+   "The cloud free plan supports one user, while self-hosted projects do not have that limit.",
+   "A local start uses Docker Compose and includes the storage layer and a database for project settings."
+  ],
+  "who": "Developers and operations teams who want observability data they own, with agents that can query it.",
+  "features": [
+   "Logs, metrics and traces stored in S3-compatible storage",
+   "Plain-English search through language models",
+   "Scheduled AI agents for anomaly detection",
+   "OpenTelemetry native with many integrations",
+   "MCP server for agent access"
+  ],
+  "faq": [
+   [
+    "Where is my data stored?",
+    "In your own S3-compatible buckets, whether you self-host or use the cloud service."
+   ],
+   [
+    "Is there a free option?",
+    "Yes. Self-hosting is free, and the cloud plan is free up to 10,000 events a day."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "iwe": {
+  "sources": [
+   "https://iwe.md",
+   "https://github.com/iwe-org/iwe"
+  ],
+  "long": [
+   "The same files and links are used by the editor, the command line and the agent, so nothing has to be copied between tools.",
+   "Keyboard shortcuts, optional Vim keys and jumps between related notes are built in.",
+   "A Mac app is also offered, and templates are available to start a knowledge base."
+  ],
+  "who": "Writers, researchers and developers who keep Markdown notes and want agents to work on them directly.",
+  "features": [
+   "Markdown folder turned into a knowledge graph",
+   "Editor support through a language server",
+   "Command line and MCP server for agents",
+   "No database, cloud or account needed",
+   "One undo step per agent run"
+  ],
+  "faq": [
+   [
+    "Do I need a database?",
+    "No. IWE works on plain Markdown files and needs no database, cloud or account."
+   ],
+   [
+    "Can I undo an agent's changes?",
+    "Yes. Each agent run is one undo step, so you can roll it back."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "synaplan": {
+  "sources": [
+   "https://synaplan.com",
+   "https://github.com/metadist/synaplan"
+  ],
+  "long": [
+   "Sensitive work can stay on local models through Ollama, while other tasks go to cloud providers.",
+   "The project lists production use at a yoga studio, a care service, a public-sector cloud and an online shop.",
+   "Self-hosting needs Docker with Compose and about 8 GB of memory."
+  ],
+  "who": "Small businesses and teams that want control over where their AI runs and what it is allowed to send.",
+  "features": [
+   "Agents on your own documents",
+   "Channels include web chat, WhatsApp, email and Outlook",
+   "Local and cloud models side by side",
+   "Cost shown for every answer",
+   "Human approval before sending mail or tickets"
+  ],
+  "faq": [
+   [
+    "Can I run Synaplan myself?",
+    "Yes. Self-hosting is free with Docker, and a hosted version is available with a paid plan or invitation."
+   ],
+   [
+    "Does it send messages on its own?",
+    "No. A mail or ticket goes out only after a person approves it."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "traceroot": {
+  "sources": [
+   "https://traceroot.ai",
+   "https://github.com/traceroot-ai/traceroot"
+  ],
+  "long": [
+   "After a fix ships, new production traces feed the next round of detection and checking, which closes the improvement loop.",
+   "The project is backed by Y Combinator.",
+   "The MCP server is described as read-only."
+  ],
+  "who": "Developers and AI teams who want to see why agents fail in production and confirm that fixes work.",
+  "features": [
+   "Traces of model calls, tool calls and responses",
+   "Detectors for unwanted behavior",
+   "Signals that group recurring problems",
+   "Offline evals to verify fixes",
+   "Free plan with 2 seats"
+  ],
+  "faq": [
+   [
+    "Is traceroot free?",
+    "There is a free plan with 2 seats and 50,000 events a month, and paid plans add more capacity."
+   ],
+   [
+    "Can I use my own model keys?",
+    "Yes. Every plan lets you bring your own model keys or use hosted models."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "html-to-markdown": {
+  "sources": [
+   "https://github.com/xberg-io/html-to-markdown"
+  ],
+  "long": [
+   "It can also write Djot instead of Markdown when asked.",
+   "Tables are written in the GitHub style, with padded cells, alignment and escaped pipes.",
+   "You can hook into the conversion to reshape the output."
+  ],
+  "who": "Developers building pipelines or agents that need readable Markdown from web pages.",
+  "features": [
+   "Handles broken and messy HTML",
+   "One Rust core for many languages",
+   "Metadata and table extraction",
+   "Optional Djot output",
+   "Local MCP server"
+  ],
+  "faq": [
+   [
+    "Does it lose content from broken HTML?",
+    "The project says it handles messy input automatically without losing content."
+   ],
+   [
+    "Which languages can use it?",
+    "It supports many languages, including Rust, Python, Node.js, Go, Java, Ruby and PHP."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "wordpress-studio": {
+  "sources": [
+   "https://wordpress.studio",
+   "https://github.com/automattic/studio"
+  ],
+  "long": [
+   "It runs WordPress on your machine with a bundled native runtime.",
+   "Downloads are offered for macOS on Apple Silicon and Intel, Windows, and Debian-based Linux.",
+   "The MCP connection helps an AI agent design and build sites, themes and plugins locally."
+  ],
+  "who": "WordPress developers, designers and site owners who want a simple local setup, with or without an AI agent.",
+  "features": [
+   "Local WordPress sites without Docker",
+   "Desktop app, command line and MCP access",
+   "Built-in AI agent for building sites",
+   "Shareable previews",
+   "Publish or export finished sites"
+  ],
+  "faq": [
+   [
+    "Do I need Docker?",
+    "No. Studio runs local WordPress sites without Docker, an external web server or database setup."
+   ],
+   [
+    "Is WordPress Studio free?",
+    "Yes. It is free to download for macOS, Windows and Linux."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "tree-sitter-language-pack": {
+  "sources": [
+   "https://github.com/xberg-io/tree-sitter-language-pack"
+  ],
+  "long": [
+   "It ships native bindings for many languages so projects outside C can use tree-sitter parsers.",
+   "Parsers are pre-compiled and stay compatible with recent tree-sitter versions.",
+   "There are no grammars to compile yourself."
+  ],
+  "who": "Developers and agent builders who need structural understanding of code across many languages.",
+  "features": [
+   "Parsers for 426 languages",
+   "Extracts functions, classes, imports and symbols",
+   "Chunks code for LLMs",
+   "Command line and MCP server",
+   "Parsers downloaded on first use"
+  ],
+  "faq": [
+   [
+    "Do I need to compile grammars?",
+    "No. The parsers are pre-compiled and downloaded on first use."
+   ],
+   [
+    "Can an agent use it?",
+    "Yes. It includes a command line and an MCP server."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "kosha-search": {
+  "sources": [
+   "https://github.com/decover-tech/kosha",
+   "https://getkosha.dev"
+  ],
+  "long": [
+   "Because segments live in object storage, losing a query node does not lose data.",
+   "The project publishes benchmark results for keyword search on 10 million documents.",
+   "Its MCP documentation explains how agents can search and read stored data."
+  ],
+  "who": "Developers and teams who want search for apps and agents without keeping a large search cluster running.",
+  "features": [
+   "Keyword, vector and hybrid search",
+   "Elasticsearch-shaped API",
+   "Index stored in S3-compatible storage",
+   "Disposable query nodes",
+   "Managed cloud option for coding agents"
+  ],
+  "faq": [
+   [
+    "Where does Kosha store its index?",
+    "Durable index segments live in object storage, and local disks are used as a cache."
+   ],
+   [
+    "Is Kosha open source?",
+    "Yes. It is released under the Apache license."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "baalda": {
+  "sources": [
+   "https://baalda.com",
+   "https://github.com/naveedharri/baalda"
+  ],
+  "long": [
+   "The file on disk is the source of truth, and live syncing merges edits from people and AI instead of overwriting them.",
+   "Search, links and tags run locally, and changes sync when you are back online.",
+   "It is open source under the Apache license, and you can use the managed service or run your own server."
+  ],
+  "who": "Small teams and companies that want notes they own, shared live, and open to their AI tools.",
+  "features": [
+   "Plain Markdown files you own",
+   "Live collaboration with cursors",
+   "Local and cloud AI agents can edit notes",
+   "Works offline",
+   "Self-hosting or managed service"
+  ],
+  "faq": [
+   [
+    "Are my notes locked into the app?",
+    "No. Notes are ordinary Markdown files that you can open in any editor or keep in Git."
+   ],
+   [
+    "Is Baalda free?",
+    "The app is free and open source, and the managed backend is free for two people and one synced vault."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "token-optimizer-mcp": {
+  "sources": [
+   "https://github.com/ooples/token-optimizer-mcp"
+  ],
+  "long": [
+   "For Claude Code, the project recommends installing the plugin, because its hooks do the saving while the server alone only offers tools.",
+   "A local dashboard shows one ledger of every agent, every saving, and what the optimizer itself cost.",
+   "Telemetry is off unless you opt in twice."
+  ],
+  "who": "Developers and teams who run coding agents often and want to spend fewer tokens on repeated work.",
+  "features": [
+   "Hooks, proxy and MCP server",
+   "Supports many coding agent clients",
+   "Avoids re-reading unchanged files",
+   "Local dashboard of savings",
+   "Runs locally with no account"
+  ],
+  "faq": [
+   [
+    "Does it send my code to a hosted service?",
+    "No. Everything runs locally, and there is no account or hosted service."
+   ],
+   [
+    "Should I install the plugin or the server?",
+    "For Claude Code, the project recommends the plugin, because its hooks do the saving."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "apollo-mcp-server": {
+  "sources": [
+   "https://github.com/apollographql/apollo-mcp-server",
+   "https://www.apollographql.com/docs/apollo-mcp-server"
+  ],
+  "long": [
+   "Because each tool maps to a defined operation, teams control exactly what an AI model can request.",
+   "Apollo publishes a quickstart tutorial and a user guide for setup.",
+   "It connects to MCP clients such as AI assistants and coding tools."
+  ],
+  "who": "Backend and platform teams that already use GraphQL and want to offer it to AI agents safely.",
+  "features": [
+   "GraphQL operations exposed as MCP tools",
+   "Control over which operations are available",
+   "Configuration file for server settings",
+   "Written in Rust",
+   "Install as a Rust package or build from source"
+  ],
+  "faq": [
+   [
+    "What does Apollo MCP Server do?",
+    "It turns chosen GraphQL operations into MCP tools that AI models can call."
+   ],
+   [
+    "Is it open source?",
+    "Yes. It is MIT licensed and can be built from source."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "obsidian-wiki": {
+  "sources": [
+   "https://github.com/Ar9av/obsidian-wiki"
+  ],
+  "long": [
+   "It is meant to stop you solving the same hard problem again months later because the answer was lost in an old chat.",
+   "A local web viewer can show cited answers from the vault.",
+   "Its MCP server gives agents memory in a Markdown vault, with search, read, write and recap."
+  ],
+  "who": "Developers, researchers and writers who want their agents to remember what they worked out before.",
+  "features": [
+   "Markdown knowledge base you own",
+   "Skills that run in many agents",
+   "Optional session hooks",
+   "Local viewer with cited answers",
+   "MCP server for search and recall"
+  ],
+  "faq": [
+   [
+    "Do I need an API key?",
+    "No. The skills are Markdown files, with no runtime, API keys or vendor."
+   ],
+   [
+    "Where is the knowledge stored?",
+    "In interconnected Markdown files in a folder you own."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "postiz": {
+  "sources": [
+   "https://postiz.com",
+   "https://github.com/gitroomhq/postiz-app"
+  ],
+  "long": [
+   "The open-source edition is licensed under AGPL.",
+   "Agents can work with Postiz through its MCP server, command line or API.",
+   "It is built for people who manage content across several social channels."
+  ],
+  "who": "Social media managers, creators and marketing teams who want scheduling in one place, with or without AI agents.",
+  "features": [
+   "Scheduling across many social networks",
+   "AI agent scheduling",
+   "MCP server, command line and API on every plan",
+   "Self-hosted open-source edition",
+   "n8n and Make integrations"
+  ],
+  "faq": [
+   [
+    "Can I host Postiz myself?",
+    "Yes. The open-source edition can be deployed on your own infrastructure."
+   ],
+   [
+    "Can an AI agent schedule posts?",
+    "Yes. Every plan includes the MCP server, command line and API so agents can schedule for you."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "openwork": {
+  "sources": [
+   "https://openworklabs.com",
+   "https://github.com/different-ai/openwork"
+  ],
+  "long": [
+   "No OpenWork account is required to use the desktop app.",
+   "You can bring your own API key, sign in with ChatGPT, or connect any OpenAI-compatible server.",
+   "Skills and connected services can be reused across tools, teammates and machines."
+  ],
+  "who": "People and teams who want an open desktop agent workspace that is not tied to one model provider.",
+  "features": [
+   "Desktop app for macOS, Windows and Linux",
+   "Works with many model providers",
+   "Shared skills and MCP servers",
+   "MCP connection for other agents",
+   "Admin controls for organizations"
+  ],
+  "faq": [
+   [
+    "Do I need the desktop app?",
+    "No. You can use OpenWork from the agent you already have, and the desktop app is there when you want a dedicated workspace."
+   ],
+   [
+    "Is OpenWork free?",
+    "The desktop app is free and open source, and the free plan covers up to 5 users."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "encore": {
+  "sources": [
+   "https://encore.dev",
+   "https://github.com/encoredev/encore"
+  ],
+  "long": [
+   "The Cloud SDK keeps your own web framework while declaring the cloud resources the app needs.",
+   "The platform sets up least-privilege permissions and observability automatically.",
+   "Preview environments can be created for each pull request."
+  ],
+  "who": "Backend developers and teams using coding agents who want safe deployments without writing infrastructure code.",
+  "features": [
+   "Open-source Cloud SDK",
+   "Infrastructure declared in application code",
+   "Deploys to your own AWS or Google Cloud account",
+   "Preview environments per pull request",
+   "Free starter plan"
+  ],
+  "faq": [
+   [
+    "Which languages does Encore support?",
+    "The Cloud SDK supports TypeScript, Go, Python and Rust."
+   ],
+   [
+    "Where does it deploy?",
+    "To your own AWS or Google Cloud account, with free development environments on Encore Cloud."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "README",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "expero": {
+  "sources": [
+   "https://www.expero.ai/"
+  ],
+  "long": [
+   "You can start with half an idea, such as a food trip through Vietnam, and shape it through conversation.",
+   "The site offers more than 150 editorial sample journeys that you can use as a starting point.",
+   "Group planning is shown as a preview in development."
+  ],
+  "who": "People planning a holiday or short trip who prefer talking through ideas to filling in filters.",
+  "features": [
+   "Trip planning by chat or voice",
+   "Day-by-day itineraries with places and maps",
+   "Refine the plan by talking",
+   "Open a day in Apple Maps",
+   "Book selected flights and hotels in the app"
+  ],
+  "faq": [
+   [
+    "Can I plan by voice?",
+    "Yes. On iPhone you can tap to talk and describe the trip out loud, or type it."
+   ],
+   [
+    "Is Expero free?",
+    "The site says it is free on iPhone and the web."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "vision-board-life": {
+  "sources": [
+   "https://visionboard.life/"
+  ],
+  "long": [
+   "Unlike a blank vision board maker, it builds the board from your own words instead of asking you to find and place every picture.",
+   "The free first story comes with preset voices, the vision board, a keepsake card and a daily affirmation card.",
+   "The site also offers guides on vision boards and examples of finished boards."
+  ],
+  "who": "People who like vision boards and want a calm, personal way to picture a goal.",
+  "features": [
+   "Vision board built from one wish",
+   "Short narrated story of the wish coming true",
+   "Keepsake card and daily affirmation card",
+   "Six wish themes",
+   "First story free"
+  ],
+  "faq": [
+   [
+    "Is the first story free?",
+    "Yes. The first story is free with only an email and no card needed."
+   ],
+   [
+    "What do I get?",
+    "A narrated story, a vision board and a keepsake card, which you can download."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
+ },
+ "plumbdraft": {
+  "sources": [
+   "https://www.plumbdraft.com/"
+  ],
+  "long": [
+   "The builder pack includes AI hand-sketch and photo-to-CAD imports plus API and MCP calls.",
+   "Exports include blueprint PDFs, PNG images, material and cost sheets, and DXF files.",
+   "The site notes it is conceptual space planning software, not a licensed architect's service."
+  ],
+  "who": "Home remodelers, drafters and developers who want quick floor plans and want agents to generate them.",
+  "features": [
+   "Sketch or dimensions to blueprint PDF",
+   "AutoCAD DXF export",
+   "3D floor plan view and clearance checks",
+   "Material takeoff and cost sheet",
+   "Hosted MCP server and REST API for agents"
+  ],
+  "faq": [
+   [
+    "Can AI agents use PlumbDraft?",
+    "Yes. Agents such as Claude Desktop or Cursor can connect through its hosted MCP server or REST API."
+   ],
+   [
+    "Does it work in feet and inches?",
+    "Yes. It drafts in US imperial units and exports scaled sheets."
+   ]
+  ],
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-11",
+  "facts": {
+   "checked": "2026-12-11"
+  }
  }
 }
