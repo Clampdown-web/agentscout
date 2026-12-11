@@ -52,7 +52,7 @@ class EnrichNextBatchTests(unittest.TestCase):
         cls.hold = json.loads((ROOT / "data" / "index_hold.json").read_text(encoding="utf-8"))
         cls.rule = (ROOT / "build_site.py").read_text(encoding="utf-8")
         cls.tools = {x["slug"]: x for x in json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))}
-        cls.sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        cls.sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))  # Dec 10 split: index + section files
 
     def test_thin_page_rule_is_not_in_the_build(self):
         self.assertNotIn("NEW_TOOL_CAP", self.rule)

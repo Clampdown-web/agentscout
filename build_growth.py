@@ -649,26 +649,28 @@ def walk_indexnow():
 
 
 def sitemap(extra):
-    sm = open("sitemap.xml", encoding="utf-8").read()
-    sm = re.sub(r"\s*<url><loc>[^<]*mcp/link-status\.html</loc>.*?</url>\n?", "\n", sm)
+    import build_extras as _X
     day = pt_today().isoformat()
-    block = ""
     for u in extra:
-        if u not in sm:
-            block += f"  <url><loc>{u}</loc><lastmod>{day}</lastmod></url>\n"
-    if block:
-        sm = sm.replace("</urlset>", block + "</urlset>")
-
-    def keep(m):
-        loc = m.group(1)
-        if "/launches/" not in loc:
-            return m.group(0)
-        rel = loc.split("agentscouthq.com/", 1)[-1]
-        path = (rel + "index.html") if rel.endswith("/") else rel
-        return m.group(0) if os.path.exists(path) else ""
-
-    sm = re.sub(r"  <url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>\n", keep, sm)
-    open("sitemap.xml", "w", encoding="utf-8").write(sm)
+        _X.sitemap_append_url(u, day)
+    drop = set()
+    for u, _ in _X.sitemap_read_union():
+        if u.endswith("mcp/link-status.html"):
+            drop.add(u)
+            continue
+        if "/launches/" in u:
+            rel = u.split("agentscouthq.com/", 1)[-1]
+            path = (rel + "index.html") if rel.endswith("/") else rel
+            if not os.path.exists(path):
+                drop.add(u)
+    if drop:
+        by_file = {}
+        for loc in drop:
+            by_file.setdefault(_X.sitemap_section_for_url(loc) if _X.sitemap_is_index() else "sitemap.xml", []).append(loc)
+        for path, locs in by_file.items():
+            _X._drop_sitemap_locs(path, set(locs))
+        if _X.sitemap_is_index():
+            _X.split_sitemap_index()
 
 
 def llms():

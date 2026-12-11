@@ -3,6 +3,9 @@ import json, os, sys, tempfile, unittest
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 sys.path.insert(0, ROOT)
 import build_noindex_list as NL
+_cwd = os.getcwd(); os.chdir(ROOT)
+import build_extras  # noqa: F401  loads once from the repo root; revert() re-imports it inside a temp dir
+os.chdir(_cwd)
 
 B = NL.B
 HEAD = '<!doctype html>\n<html lang="en"><head>\n<meta charset="utf-8">'

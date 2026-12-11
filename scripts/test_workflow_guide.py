@@ -27,7 +27,7 @@ class WorkflowGuideTests(unittest.TestCase):
     def setUpClass(cls):
         cls.page = GUIDE.read_text(encoding="utf-8")
         cls.hub = HUB.read_text(encoding="utf-8")
-        cls.sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        cls.sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))  # Dec 10 split: index + section files
         cls.llms = (ROOT / "llms.txt").read_text(encoding="utf-8")
 
     def test_query_metadata_and_indexability(self):

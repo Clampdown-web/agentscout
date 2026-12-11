@@ -95,35 +95,38 @@ def run():
     os.makedirs("data",exist_ok=True)
     st=json.load(open("data/lastmod.json")) if os.path.exists("data/lastmod.json") else {}
     if st.get("__v__")!=2: st={"__v__":2}  # v2 (Oct 22 2026): reseed once from real dates instead of the old blanket build dates
-    sm=open("sitemap.xml").read(); today=_today(); ch=0
+    import build_extras as _X
+    entries=_X.sitemap_read_union()  # (loc, lastmod) across the split; pre-split this is sitemap.xml itself
+    today=_today(); ch=0
     T=_tooldates(st,today)
-    def rep(m):
+    new={}
+    def real_date(u,old):
         nonlocal ch
-        u=m.group(1); p=_file(u)
-        if not os.path.exists(p): return m.group(0)
-        if u.startswith(B+"tools/") and p[6:-5] in T: return f"<url><loc>{u}</loc><lastmod>{T[p[6:-5]]}</lastmod></url>"
+        p=_file(u)
+        if not os.path.exists(p): return old
+        if u.startswith(B+"tools/") and p[6:-5] in T: return T[p[6:-5]]
         body=open(p,encoding="utf-8",errors="replace").read()
         sl=sorted(set(_TL.findall(body))&set(T))
         if len(sl)>=3:  # list pages: date of the newest change among the tools they list, or of the list itself changing
-            h=hashlib.sha1(" ".join(sl).encode()).hexdigest()[:16]; old=st.get(u)
-            if not old or old[0]!="L"+h: st[u]=["L"+h,(today if old else (_gitdate(p) or today))]; ch+=bool(old)
+            h=hashlib.sha1(" ".join(sl).encode()).hexdigest()[:16]; oldst=st.get(u)
+            if not oldst or oldst[0]!="L"+h: st[u]=["L"+h,(today if oldst else (_gitdate(p) or today))]; ch+=bool(oldst)
             d=max([st[u][1]]+[T[s] for s in sl]); d=min(d,today)
-            return f"<url><loc>{u}</loc><lastmod>{d}</lastmod></url>"
-        h=_hash(p); old=st.get(u)
-        if not old: st[u]=[h,_gitdate(p) or today]
-        elif old[0]!=h: st[u]=[h,today]; ch+=1
-        return f"<url><loc>{u}</loc><lastmod>{st[u][1]}</lastmod></url>"
-    sm2=re.sub(r"<url><loc>([^<]+)</loc><lastmod>[^<]*</lastmod></url>",rep,sm)
-    if sm2!=sm: open("sitemap.xml","w").write(sm2)
+            return d
+        h=_hash(p); oldst=st.get(u)
+        if not oldst: st[u]=[h,_gitdate(p) or today]
+        elif oldst[0]!=h: st[u]=[h,today]; ch+=1
+        return st[u][1]
+    for u,lm in entries:
+        new[u]=real_date(u,lm) if lm is not None else None
+    changed=_X.sitemap_write_lastmod({u:d for u,d in new.items() if d is not None})
     if os.path.exists("sitemap-core.xml"):  # Dec 2 2026: the core sitemap carries the same real lastmod as sitemap.xml, not the build date
-        real=dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>",sm2))
         core=open("sitemap-core.xml").read()
-        core2=re.sub(r"<loc>([^<]+)</loc><lastmod>[^<]*</lastmod>",lambda m:f"<loc>{m.group(1)}</loc><lastmod>{real.get(m.group(1),m.group(0).split('<lastmod>')[1].split('<')[0])}</lastmod>",core)
+        core2=re.sub(r"<loc>([^<]+)</loc><lastmod>[^<]*</lastmod>",lambda m:f"<loc>{m.group(1)}</loc><lastmod>{new.get(m.group(1)) or m.group(0).split('<lastmod>')[1].split('<')[0]}</lastmod>",core)
         if core2!=core: open("sitemap-core.xml","w").write(core2)
-    live=set(re.findall(r"<loc>([^<]+)</loc>",sm2))
+    live=set(new)
     st={k:v for k,v in st.items() if k in live or k.startswith("__")}
     json.dump(dict(sorted(st.items())),open("data/lastmod.json","w"),indent=0)
-    ds=re.findall(r"<lastmod>([^<]+)</lastmod>",sm2)
+    ds=[d for d in new.values() if d]
     print(f"lastmod: {len(live)} urls, {ch} changed today, {len(set(ds))} distinct dates, {sum(d==today for d in ds)} dated today")
     try:
         import build_fresh; print("redated from sitemap:",build_fresh.redate_from_sitemap(),"pages")

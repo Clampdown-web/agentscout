@@ -533,7 +533,27 @@ def run_live(client: SmokeClient | None = None) -> Report:
         "GET /sitemap.xml",
         text_problems(
             sitemap,
-            ("<urlset", "https://agentscouthq.com/</loc>", "https://agentscouthq.com/mcp/", "https://agentscouthq.com/best/"),
+            ("<sitemapindex", "https://agentscouthq.com/sitemap-tools.xml</loc>", "https://agentscouthq.com/sitemap-priority.xml</loc>"),
+            "xml",
+        ),
+    )
+    sitemap_other = client.get(f"{SITE}/sitemap-other.xml")
+    record(
+        report,
+        "GET /sitemap-other.xml",
+        text_problems(
+            sitemap_other,
+            ("<urlset", "https://agentscouthq.com/</loc>", "https://agentscouthq.com/mcp/"),
+            "xml",
+        ),
+    )
+    sitemap_best = client.get(f"{SITE}/sitemap-best.xml")
+    record(
+        report,
+        "GET /sitemap-best.xml",
+        text_problems(
+            sitemap_best,
+            ("<urlset", "https://agentscouthq.com/best/"),
             "xml",
         ),
     )

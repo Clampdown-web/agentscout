@@ -28,7 +28,7 @@ def test_bookkeeping_fields_are_not_content():
 
 def test_built_tree_dates_match():
     st = json.loads((ROOT / "data" / "lastmod.json").read_text())["__tools__"]
-    sm = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", (ROOT / "sitemap.xml").read_text()))
+    sm = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", "".join((ROOT / n).read_text() for n in sorted(__import__("glob").glob("sitemap-*.xml", root_dir=ROOT)) if n not in ("sitemap-core.xml", "sitemap-priority.xml"))))
     core = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", (ROOT / "sitemap-core.xml").read_text()))
     bad = [u for u, d in core.items() if sm.get(u) != d]
     assert not bad, f"sitemap-core lastmod differs from sitemap.xml: {bad[:5]}"

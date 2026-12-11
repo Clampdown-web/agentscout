@@ -416,9 +416,9 @@ def _robots():
 
 def _sitemap_add(urls):
     """Append indexable canonical URLs. lastmod is the file's last commit day, never a guessed today."""
-    sm = Path("sitemap.xml").read_text(encoding="utf-8")
-    have = set(re.findall(r"<loc>([^<]+)</loc>", sm))
-    rows = []
+    import build_extras as _X
+    have = {u for u, _ in _X.sitemap_read_union()}
+    added = 0
     for rel, loc in urls:
         if loc in have or not Path(rel).exists():
             continue
@@ -431,17 +431,22 @@ def _sitemap_add(urls):
         day = _content_day(rel) or _git_day(rel)
         if not day or day > TODAY:
             continue
-        rows.append(f"  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>")
-        have.add(loc)
-    if not rows:
-        return 0
-    sm = sm.replace("</urlset>", "\n".join(rows) + "\n</urlset>")
-    Path("sitemap.xml").write_text(sm, encoding="utf-8")
-    return len(rows)
+        if _X.sitemap_append_url(loc, day):
+            added += 1
+            have.add(loc)
+    if added and _X.sitemap_is_index():
+        _X.split_sitemap_index()
+    return added
 
 
 def _sitemap_drop_unindexable():
-    sm = Path("sitemap.xml").read_text(encoding="utf-8")
+    import build_extras as _X
+    files = ["sitemap.xml"] if not _X.sitemap_is_index() else _X.sitemap_section_files()
+    return sum(_drop_unindexable_file(name) for name in files)
+
+
+def _drop_unindexable_file(name):
+    sm = Path(name).read_text(encoding="utf-8")
     kept = []
     drop = 0
     buf = []
@@ -471,7 +476,7 @@ def _sitemap_drop_unindexable():
         kept.append(line)
     text = "".join(kept)
     if text != sm:
-        Path("sitemap.xml").write_text(text, encoding="utf-8")
+        Path(name).write_text(text, encoding="utf-8")
     return drop
 
 

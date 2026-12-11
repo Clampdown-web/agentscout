@@ -14,7 +14,8 @@ TYPES=["index.html","bot-templates/index.html","s/best-mcp-servers.html","mcp/cr
        "compare/index.html","alternatives/index.html","new.html","news.html","free-tools.html","free-tools/token-counter.html",
        "free-tools/ai-cost-calculator.html","free-tools/ai-agent-readiness-checker.html","quiz.html","submit.html","sponsor.html","categories/index.html","tasks/index.html","saved.html","generate.html","best/best-mcp-servers-2026.html","news/2026/10/index.html"]
 def pages_all():
-    sm=open(os.path.join(ROOT,"sitemap.xml")).read()
+    import build_extras as _X
+    sm = _X.sitemap_all_text(ROOT)
     return [u.replace("https://agentscouthq.com/","") or "index.html" for u in re.findall(r"<loc>([^<]+)</loc>",sm) if not u.endswith((".txt",".xml",".json"))]
 def add_compare(P):  # first compare/alternatives detail pages, if any
     for g in ("compare/*-vs-*.html","alternatives/*.html"):

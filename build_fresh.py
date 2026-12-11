@@ -69,9 +69,11 @@ def redate_from_sitemap():
     """After build_lastmod has set the final sitemap lastmod: pages in the sitemap show that same real date in their Updated
     line and dateModified, so a change to the page itself (not only to a listing on it) is reflected. Edits dates in place only."""
     B="https://agentscouthq.com/"; n=0
-    try: sm=open("sitemap.xml",encoding="utf-8").read()
+    import build_extras as _X
+    try: entries=_X.sitemap_read_union()
     except Exception: return 0
-    for u,d in re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>",sm):
+    for u,d in entries:
+        if not d: continue
         p=u[len(B):]
         if not p.endswith(".html") or p.split("/")[0] not in ("tools","categories","best","tasks","s") or not glob.glob(p): continue
         s=s0=open(p,encoding="utf-8").read()

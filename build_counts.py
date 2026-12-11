@@ -34,7 +34,8 @@ def free_items(tools):
 def sitemap_count(path="sitemap.xml"):
     if not os.path.exists(path):
         return 0
-    return open(path, encoding="utf-8").read().count("<loc>")
+    import build_extras as _X
+    return len(_X.sitemap_read_union())
 
 
 def bot_template_count():
@@ -264,7 +265,8 @@ def indexable_tool_pages(path="sitemap.xml"):
     """Tool URLs in sitemap.xml — the listings with full, indexable review pages."""
     if not os.path.exists(path):
         return 0
-    return len(re.findall(r"/tools/[^/<]+\.html", open(path, encoding="utf-8").read()))
+    import build_extras as _X
+    return sum(1 for u, _ in _X.sitemap_read_union() if re.search(r"/tools/[^/<]+\.html$", u))
 
 
 def metrics_catalog():

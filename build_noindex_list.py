@@ -19,7 +19,15 @@ B = "https://agentscouthq.com/"
 LIST = "data/noindex_list.json"
 ROBOTS = '<meta name="robots" content="noindex,follow">'
 ROBOTS_RE = re.compile(r'<meta name="robots" content="[^"]*">')
-SITEMAPS = ("sitemap.xml", "sitemap-core.xml")
+def _sitemap_files():
+    """Every sitemap file that can list a URL: the index/sections plus core."""
+    files = ["sitemap.xml", "sitemap-core.xml"]
+    try:
+        import build_extras as _X
+        files += [n for n in _X.sitemap_section_files() if n not in files]
+    except Exception:
+        pass
+    return [f for f in files if os.path.exists(f)]
 
 
 def load(path=LIST):
@@ -86,7 +94,7 @@ def apply(path=LIST, quiet=False):
             missing.append(u)
             continue
         changed += _set_noindex(f)
-    removed = sum(_drop_from_sitemap(sm, drop) for sm in SITEMAPS)
+    removed = sum(_drop_from_sitemap(sm, drop) for sm in _sitemap_files())
     if not quiet:
         print(f"noindex list: {len(items)} pages listed, {changed} newly set noindex,follow, "
               f"{removed} sitemap entries removed, {len(missing)} missing files")
@@ -97,9 +105,8 @@ def check(path=LIST):
     """Problems: a listed page that is missing, still indexable, or still in a sitemap."""
     bad = []
     in_sm = set()
-    for sm in SITEMAPS:
-        if os.path.exists(sm):
-            in_sm |= set(re.findall(r"<loc>([^<]+)</loc>", open(sm, encoding="utf-8").read()))
+    for sm in _sitemap_files():
+        in_sm |= set(re.findall(r"<loc>([^<]+)</loc>", open(sm, encoding="utf-8").read()))
     for u in urls(path):
         f = file_for(u)
         if not os.path.isfile(f):
@@ -114,9 +121,8 @@ def check(path=LIST):
 def revert(path=LIST):
     data = load(path)
     items = [p for p in data.get("pages", []) if isinstance(p, dict)]
-    sm = open("sitemap.xml", encoding="utf-8").read()
-    have = set(re.findall(r"<loc>([^<]+)</loc>", sm))
-    add = ""
+    import build_extras as _X
+    added = 0
     for p in items:
         u = p["url"]; f = file_for(u)
         if os.path.isfile(f):
@@ -127,16 +133,14 @@ def revert(path=LIST):
                 s2 = s.replace("<head>\n" + ROBOTS, "<head>", 1)
             if s2 != s:
                 open(f, "w", encoding="utf-8").write(s2)
-        if u not in have:
-            lm = f"<lastmod>{p['lastmod']}</lastmod>" if p.get("lastmod") else ""
-            add += f"  <url><loc>{u}</loc>{lm}</url>\n"
-    if add:
-        sm = sm.replace("</urlset>", add + "</urlset>")
-        open("sitemap.xml", "w", encoding="utf-8").write(sm)
+        if _X.sitemap_append_url(u, p.get("lastmod") or ""):
+            added += 1
+    if added and _X.sitemap_is_index():
+        _X.split_sitemap_index()
     data["pages"] = []
     data["reverted"] = True
     json.dump(data, open(path, "w", encoding="utf-8"), indent=1)
-    print(f"noindex list: reverted {len(items)} pages; sitemap entries re-added: {add.count('<url>')}")
+    print(f"noindex list: reverted {len(items)} pages; sitemap entries re-added: {added}")
 
 
 if __name__ == "__main__":

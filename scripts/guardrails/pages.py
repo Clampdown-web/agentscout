@@ -265,6 +265,8 @@ def is_generated_output(path: str) -> bool:
     rel = path.replace("\\", "/")
     if rel in ("sitemap.xml", "sitemap-core.xml", "free-tools-rest.html"):
         return True
+    if rel.startswith("sitemap-") and rel.endswith(".xml") and "/" not in rel:
+        return True  # section sitemaps (sitemap-tools.xml, ...) are generated output too
     return is_published_html(rel)
 
 
@@ -396,12 +398,14 @@ def output_satisfies(path: str, outputs: tuple[str, ...]) -> bool:
             return True
         if rel == token:
             return True
+        if token == "sitemap.xml" and rel.startswith("sitemap-") and rel.endswith(".xml") and "/" not in rel:
+            return True  # a section sitemap satisfies a "sitemap.xml" output (Dec 10 2026 split)
     return False
 
 
 def describe_outputs(outputs: tuple[str, ...]) -> str:
     if "*" in outputs:
-        return "a published *.html page, sitemap.xml, or sitemap-core.xml"
+        return "a published *.html page, sitemap.xml, a sitemap-*.xml section file, or sitemap-core.xml"
     nice = []
     for token in outputs:
         if token.endswith("/"):

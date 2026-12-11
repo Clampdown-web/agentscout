@@ -1429,28 +1429,12 @@ def _crawl_link_existing():
 
 def _sitemap(urls):
     """urls is a list of (canonical URL, lastmod) pairs. Only missing URLs are added."""
-    path = "sitemap.xml"
-    if not os.path.exists(path):
-        return
-    sm = open(path, encoding="utf-8").read()
-    block = ""
+    import build_extras as _X
     for u, lastmod in urls:
-        if u not in sm:
-            block += f"  <url><loc>{u}</loc><lastmod>{lastmod}</lastmod></url>\n"
-    if block:
-        sm = sm.replace("</urlset>", block + "</urlset>")
+        _X.sitemap_append_url(u, lastmod)
     # The guides index changes when a guide is added. Keep its lastmod on that day.
     hub_day = max(day for _u, day in urls)
-    sm2, n = re.subn(
-        rf"(<loc>{re.escape(HUB_CANON)}</loc><lastmod>)[^<]*(</lastmod>)",
-        rf"\g<1>{hub_day}\2",
-        sm,
-        count=1,
-    )
-    if n:
-        sm = sm2
-    if sm != open(path, encoding="utf-8").read():
-        open(path, "w", encoding="utf-8").write(sm)
+    _X.sitemap_write_lastmod({HUB_CANON: hub_day})
 
 
 GUIDES = [

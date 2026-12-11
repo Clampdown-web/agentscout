@@ -261,11 +261,5 @@ def page():
 
 
 def _sitemap(loc, day):
-    if not os.path.exists("sitemap.xml"):
-        return
-    sm = open("sitemap.xml", encoding="utf-8").read()
-    if loc in sm:
-        return
-    row = f"  <url><loc>{loc}</loc><lastmod>{day}</lastmod></url>\n"
-    sm = sm.replace("</urlset>", row + "</urlset>")
-    open("sitemap.xml", "w", encoding="utf-8").write(sm)
+    import build_extras as _X
+    _X.sitemap_append_url(loc, day)

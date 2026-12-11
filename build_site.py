@@ -639,6 +639,12 @@ def _quality_finish():
     _bapi_after.build_commerce_files(json.load(open("api/tools.json", encoding="utf-8")))
     build_tasks.sitewide(t)
     publish_indexable_tools(t)
+    # Sitemap split (list job 3, Dec 10 2026): sitemap.xml becomes an index over
+    # per-section files plus sitemap-priority.xml. Runs last among the sitemap
+    # writers -- after build_lastmod fixed the dates and the final tool publish
+    # -- so the sections carry the final URL set and the honest lastmod dates.
+    # scripts/build_sitemaps.py runs this same function standalone.
+    build_extras.split_sitemap_sections()
     build_sponsor.page(t)
     build_tasks.submit_page(t)
     import build_quality

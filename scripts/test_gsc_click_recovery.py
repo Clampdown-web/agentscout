@@ -26,7 +26,7 @@ class ClickRecoveryTests(unittest.TestCase):
     def setUpClass(cls):
         cls.tools = {x["slug"]: x for x in json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))}
         cls.rich = json.loads((ROOT / "tool_rich.json").read_text(encoding="utf-8"))
-        cls.sitemap = (ROOT / "sitemap.xml").read_text(encoding="utf-8")
+        cls.sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))  # Dec 10 split: index + section files
         cls.rule = (ROOT / "build_site.py").read_text(encoding="utf-8")
         cls.links = (ROOT / "build_intlinks.py").read_text(encoding="utf-8")
 

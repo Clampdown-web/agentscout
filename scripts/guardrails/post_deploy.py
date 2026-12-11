@@ -188,6 +188,17 @@ def _fetch_sitemap(fetch) -> tuple[dict[str, str], str | None]:
         return {}, f"HTTP {status}"
     if "<loc>" not in body.lower() and "<urlset" not in body.lower():
         return {}, "the response was not a sitemap"
+    if "<sitemapindex" in body.lower():  # Dec 10 2026 split: follow the index into the section files
+        merged: dict[str, str] = {}
+        for loc in sitemap_locs(body):
+            try:
+                s2, _h2, b2, _f2 = fetch(loc)
+            except Exception as exc:
+                return {}, f"section sitemap {loc} could not be read ({exc})"
+            if s2 != 200:
+                return {}, f"section sitemap {loc} returned HTTP {s2}"
+            merged.update(sitemap_locs(b2))
+        return merged, None
     return sitemap_locs(body), None
 
 

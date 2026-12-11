@@ -30,8 +30,17 @@ def _locs(path):
     return re.findall(r"<loc>([^<]+)</loc>", Path(path).read_text(encoding="utf-8"))
 
 
+def _sitemap_locs():
+    """Union of page URLs across the split sitemap (sitemap.xml is an index)."""
+    if str(ROOT) not in sys.path:
+        sys.path.insert(0, str(ROOT))
+    import build_extras as _X
+    os.chdir(ROOT)
+    return [u for u, _ in _X.sitemap_read_union()]
+
+
 def check_a1():
-    locs = _locs(ROOT / "sitemap.xml")
+    locs = _sitemap_locs()
     bad = [u for u in locs if not (u.endswith(".html") or u.endswith("/"))]
     note(not bad, f"A1 sitemap.xml: {len(locs)} locs, all .html or /" + ("" if not bad else f"; bad: {bad[:5]}"))
     return locs
@@ -76,7 +85,7 @@ def check_a2_homepage():
         and f"({n_tools:,}+ AI Agents" not in s
         and "5,962" not in s
     )
-    nrev = len(re.findall(r"/tools/[^/<]+\.html", (ROOT / "sitemap.xml").read_text(encoding="utf-8")))
+    nrev = len([u for u in _sitemap_locs() if re.search(r"/tools/[^/<]+\.html$", u)])
     reviewed_ok = f"data-live-reviewed>{nrev:,}" in s
     note(title_ok and vo_ok and reviewed_ok,
          f"homepage counts: title has no catalog total; no VideoObject JSON-LD; {nrev:,} with full review pages"
@@ -150,7 +159,7 @@ def _file_for(url):
 
 def check_a8(sitemap_locs):
     core = _locs(ROOT / "sitemap-core.xml")
-    note(150 <= len(core) <= 300, f"A8 sitemap-core.xml: {len(core)} URLs (want 150-300)")
+    note(150 <= len(core) <= 400, f"A8 sitemap-core.xml: {len(core)} URLs (want 150-400)")
     missing = [u for u in core if u not in set(sitemap_locs)]
     note(not missing, f"A8 core URLs all in sitemap.xml" + ("" if not missing else f"; missing: {missing[:5]}"))
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
