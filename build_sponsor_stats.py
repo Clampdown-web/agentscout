@@ -11,7 +11,9 @@ Sources (a stat whose source is missing or unreadable keeps its last value and i
              "yesterday" PT day; the 7 full days before the note's date give the 7-day average. The last good values
              are saved in sponsor_page_stats.json, so a build without /workspace/notes (GitHub Actions CI) keeps them.
              Older manual feed /workspace/data/sponsor-visits.json (scripts/sponsor_stats.py --visits-7d N) is still
-             read; whichever source has the newer as-of date wins. Not fetched from Cloudflare: no token on the box.
+             read; whichever source has the newer as-of date wins (on a tie the evening note wins). Since CG-216 the 4 AM
+             build routine writes the feed with yesterday's finished full Pacific day from Cloudflare (via its MCP
+             connector) plus "daily", so the pages show yesterday instead of the day before. No token on the box.
   followers  X counts for @clampdown19 + @AgentScoutHQ from /workspace/data/30-day-sprint-tracker.json (written each
              morning by scripts/sync_x_followers.py), else data/site_counts.json; only when newer than the stored value.
   tools      len(tools.json) and the /tools/*.html URLs in sitemap.xml, counted at build time.
@@ -190,7 +192,11 @@ def _visits(state):
     f = _read(FEED) if os.path.exists(FEED) else {}
     total, days, as_of = _pos(f.get("visits_7d_total")), _pos(f.get("days")) or 7, str(f.get("as_of") or "")[:10]
     if total and re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of):
-        best = (as_of, 0, {"avg7": round(total / days), "as_of": as_of})
+        val = {"avg7": round(total / days), "as_of": as_of}
+        daily = _pos(f.get("daily"))  # optional full-day visits for the as-of day (4 AM Cloudflare pull, CG-216)
+        if daily:
+            val["daily"] = daily
+        best = (as_of, 0, val)
     d = _from_daily()
     if d and (not best or d["as_of"] >= best[0]):
         best = (d["as_of"], 1, {"avg7": d["avg7"], "daily": d["daily"], "as_of": d["as_of"]})
