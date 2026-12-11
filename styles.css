@@ -1471,7 +1471,7 @@ html[data-theme=dark] .pager .pg-n[aria-current=page]{color:#0E1015}
 .pager .pg-jump label{font-size:13px;color:var(--muted)}
 .pager .pg-jump input{width:84px;height:44px;text-align:center;font-size:16px;-moz-appearance:textfield}
 .pager .pg-jump input::-webkit-outer-spin-button,.pager .pg-jump input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-@media(max-width:640px){.pager{margin-top:18px}.pager .pg-top{gap:6px}.pager .pg-step{padding:0 10px}.pager .pg-of{min-width:104px}.pager .pg-n{min-width:40px;padding:0 6px}.pager .pg-nums{gap:4px}}
+@media(max-width:640px){.pager{margin-top:18px;gap:12px}.pager .pg-top{gap:8px;width:100%;justify-content:center}.pager .pg-step{padding:0 12px;min-width:44px;min-height:44px}.pager .pg-of{min-width:104px;text-align:center}.pager .pg-n{min-width:44px;min-height:44px;padding:0 8px}.pager .pg-nums{gap:6px;justify-content:center}.pager .pg-jump{gap:8px;justify-content:center}}
 
 /* Dark indigo 2A header theme (Dec 11 2026), site-wide: nav, menu sheet, page title (h1) font and subtitle color, page-top glow. Dark mode only for colors; the Space Grotesk h1 applies in both themes. */
 h1{font-family:"Space Grotesk",Inter,"Inter Fallback",system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700}

@@ -19,3 +19,25 @@ body.home header.hero .hero-stats .hs-cell{background:rgba(11,13,22,.7);border-c
 body.home header.hero .sprow input{background:rgba(15,17,28,.9);border:1px solid rgba(129,140,248,.30);color:#F1F5F9;box-shadow:0 8px 30px rgba(0,0,0,.35)}
 body.home header.hero .sprow input::placeholder{color:#8A93A8}
 body.home header.hero .hero-chips a{background:rgba(20,23,38,.85);border-color:rgba(129,140,248,.24);color:#E2E8F0}
+
+/* Homepage numbered pagination, kept in critical CSS so a stale cached styles.css (max-age=14400) cannot leave the page list as an unstyled vertical bullet list. */
+.pager{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0 6px;max-width:100%}
+.pager[hidden]{display:none}
+.pager .pg-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.pager .pg-of{min-width:112px;text-align:center;font-size:14px;font-weight:600;color:var(--text)}
+.pager .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;font-weight:500;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:var(--shadow);font-family:inherit;white-space:nowrap;box-sizing:border-box}
+.pager .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.pager .btn:not(:disabled):hover{border-color:var(--accent)}
+.pager .btn:focus-visible,.pager input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pager .pg-nums{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;list-style:none;margin:0;padding:0;max-width:100%}
+.pager .pg-nums li{margin:0;padding:0;list-style:none}
+.pager .pg-nums li::marker{content:none}
+.pager .pg-n{min-width:44px;min-height:44px;padding:0 10px;font-variant-numeric:tabular-nums}
+.pager .pg-n[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;cursor:default}
+html[data-theme=dark] .pager .pg-n[aria-current=page]{color:#0E1015}
+.pager .pg-gap{min-width:20px;text-align:center;color:var(--muted);user-select:none}
+.pager .pg-jump{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.pager .pg-jump label{font-size:13px;color:var(--muted)}
+.pager .pg-jump input{width:84px;height:44px;min-height:44px;text-align:center;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);box-sizing:border-box;-moz-appearance:textfield}
+.pager .pg-jump input::-webkit-outer-spin-button,.pager .pg-jump input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:640px){.pager{margin-top:18px;gap:12px}.pager .pg-top{gap:8px;width:100%;justify-content:center}.pager .pg-step{padding:0 12px;min-width:44px;min-height:44px}.pager .pg-of{min-width:104px;text-align:center}.pager .pg-n{min-width:44px;min-height:44px;padding:0 8px}.pager .pg-nums{gap:6px;justify-content:center}.pager .pg-jump{gap:8px;justify-content:center}}
