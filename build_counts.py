@@ -52,6 +52,23 @@ def _read(path):
         return {}
 
 
+def _ts(v):
+    try:
+        d = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
+    except Exception:
+        return None
+    return d if d.tzinfo else d.replace(tzinfo=pacific.now().tzinfo)
+
+
+def _repo_tracker_fetched_after(when):
+    rc = _read("data/30-day-sprint-tracker.json").get("current") or {}
+    f = _ts(rc.get("x_followers_fetched_at") or rc.get("updated_at") or "")
+    if not (f and rc.get("clampdown19_followers") and rc.get("agentscouthq_followers") is not None):
+        return False
+    w = _ts(when)
+    return w is None or f > w
+
+
 def followers():
     """X follower totals. A scoreboard row fetched today wins. Otherwise keep the last
     published totals. Do not lift them with a hardcoded floor."""
@@ -97,6 +114,11 @@ def followers():
     if fetched == today and cur.get("clampdown19_followers") and cur.get("agentscouthq_followers") is not None:
         clamp = int(cur["clampdown19_followers"])
         scout = int(cur["agentscouthq_followers"])
+    elif _repo_tracker_fetched_after(str((_read(PATH) or {}).get("computed_at") or "")):
+        # CG-211 follow-up: the repo tracker copy (committed by the morning build) is newer than the saved counts.
+        rc = _read("data/30-day-sprint-tracker.json").get("current") or {}
+        clamp = int(rc["clampdown19_followers"])
+        scout = int(rc.get("agentscouthq_followers") or 0)
     elif not clamp:
         clamp = int(snap.get("x", {}).get("clampdown19", {}).get("followers") or 0)
         scout = int(snap.get("x", {}).get("agentscouthq", {}).get("followers") or scout or 0)
@@ -135,13 +157,16 @@ def analytics():
                 return int(prev[key])
         return 0
 
+    cf = _read("data/cloudflare_traffic.json")  # CG-211 follow-up: verified Cloudflare page views win when present
     weekly_pv = pick(
+        cf.get("pageviews_7d"),
         cur.get("weekly_page_views_tracker_7d"),
         (snap.get("ga4") or {}).get("7d", {}).get("screenPageViews"),
         fallback_key="weekly_page_views",
         alt_key="pageviews_7d",
     )
     pv_30d = pick(
+        cf.get("pageviews_30d"),
         (snap.get("ga4") or {}).get("28d", {}).get("screenPageViews"),
         fallback_key="pageviews_30d",
     )
