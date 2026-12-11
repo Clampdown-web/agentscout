@@ -3579,5 +3579,20 @@
    "Added Recipe for Agents (pricing: Free).",
    "RoamSonar MCP link status changed from Error to OK."
   ]
+ },
+ {
+  "date": "2026-12-11",
+  "changes": [
+   "AgentKey link status changed from Not responding to OK.",
+   "Added API Anything (pricing: Open source).",
+   "Added Apollo MCP Server (pricing: Open source).",
+   "Athlete Diary link status changed from OK to Not responding.",
+   "Baron link status changed from Error to OK.",
+   "BoxItem link status changed from Error to Not responding.",
+   "Clarity4D Personality Assessments link status changed from OK to Error.",
+   "Graphlog Career link status changed from Reachable, blocks automated checks to OK.",
+   "Added HTML to Markdown (pricing: Open source).",
+   "Added PlumbDraft (pricing: Freemium)."
+  ]
  }
 ]

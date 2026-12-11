@@ -1,18 +1,42 @@
 {
  "catalog": {
-  "mcp_servers": 3261,
-  "live": 3227,
+  "mcp_servers": 3265,
+  "live": 3229,
   "down": 32,
-  "checked": 3259,
-  "not_yet_checked": 2,
-  "directory_last_checked": "2026-12-10",
+  "checked": 3261,
+  "not_yet_checked": 4,
+  "directory_last_checked": "2026-12-11",
   "mcp_last_checked": "2026-12-09 04:20",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-09",
-    "note": "3,227 of 3,259 checked servers live, 32 down, +2 listed, not yet checked",
+    "note": "3,229 of 3,261 checked servers live, 32 down, +4 listed, not yet checked",
     "time": "04:20"
+   },
+   {
+    "date": "2026-12-11",
+    "note": "Graphlog Career link status changed from Reachable, blocks automated checks to OK."
+   },
+   {
+    "date": "2026-12-11",
+    "note": "Clarity4D Personality Assessments link status changed from OK to Error."
+   },
+   {
+    "date": "2026-12-11",
+    "note": "BoxItem link status changed from Error to Not responding."
+   },
+   {
+    "date": "2026-12-11",
+    "note": "Baron link status changed from Error to OK."
+   },
+   {
+    "date": "2026-12-11",
+    "note": "Athlete Diary link status changed from OK to Not responding."
+   },
+   {
+    "date": "2026-12-11",
+    "note": "AgentKey link status changed from Not responding to OK."
    },
    {
     "date": "2026-12-10",
@@ -33,30 +57,6 @@
    {
     "date": "2026-12-10",
     "note": "BoxItem link status changed from OK to Error."
-   },
-   {
-    "date": "2026-12-10",
-    "note": "Bernuvia link status changed from OK to Error."
-   },
-   {
-    "date": "2026-12-10",
-    "note": "Baron link status changed from OK to Error."
-   },
-   {
-    "date": "2026-12-10",
-    "note": "Amalgix Document Intelligence link status changed from Not responding to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "WordRadar link status changed from Error to OK."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "RoamSonar MCP link status changed from OK to Error."
-   },
-   {
-    "date": "2026-12-09",
-    "note": "RetentionRail link status changed from Error to OK."
    }
   ]
  },
@@ -1076,11 +1076,11 @@
    "page": "https://agentscouthq.com/tools/affixio.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 200)",
      "time": "04:20"
     }
    ]
@@ -1681,15 +1681,18 @@
    "slug": "agentkey",
    "name": "AgentKey",
    "page": "https://agentscouthq.com/tools/agentkey.html",
-   "status": "down",
+   "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url no response, github 200",
-   "check_label": "Not responding",
+   "detail": "url 200, github 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url no response, github 200)",
+     "note": "live (url 200, github 200)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-11",
+     "note": "AgentKey link status changed from Not responding to OK."
     },
     {
      "date": "2026-12-09",
@@ -3853,6 +3856,13 @@
    ]
   },
   {
+   "slug": "api-anything",
+   "name": "API Anything",
+   "page": "https://agentscouthq.com/tools/api-anything.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "api-indonesia",
    "name": "API Indonesia",
    "page": "https://agentscouthq.com/tools/api-indonesia.html",
@@ -3941,6 +3951,13 @@
      "time": "04:20"
     }
    ]
+  },
+  {
+   "slug": "apollo-mcp-server",
+   "name": "Apollo MCP Server",
+   "page": "https://agentscouthq.com/tools/apollo-mcp-server.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "appclimb",
@@ -5077,14 +5094,19 @@
    "slug": "athlete-diary",
    "name": "Athlete Diary",
    "page": "https://agentscouthq.com/tools/athlete-diary.html",
-   "status": "live",
+   "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url no response",
+   "check_label": "Not responding",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "down (url no response)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Athlete Diary link status changed from OK to Not responding."
     }
    ]
   },
@@ -6158,15 +6180,18 @@
    "slug": "baron",
    "name": "Baron",
    "page": "https://agentscouthq.com/tools/baron.html",
-   "status": "down",
+   "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 500",
-   "check_label": "Error",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 500)",
+     "note": "live (url 200)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Baron link status changed from Error to OK."
     },
     {
      "date": "2026-12-10",
@@ -7826,8 +7851,16 @@
    "slug": "botpolis",
    "name": "Botpolis",
    "page": "https://agentscouthq.com/tools/botpolis.html",
-   "status": "not yet checked",
-   "unverified": true
+   "status": "live",
+   "last_checked": "2026-12-09 04:20",
+   "detail": "url 200",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "note": "live (url 200)",
+     "time": "04:20"
+    }
+   ]
   },
   {
    "slug": "box",
@@ -7880,13 +7913,17 @@
    "page": "https://agentscouthq.com/tools/boxitem.html",
    "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 500",
-   "check_label": "Error",
+   "detail": "url no response",
+   "check_label": "Not responding",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "down (url 500)",
+     "note": "down (url no response)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-11",
+     "note": "BoxItem link status changed from Error to Not responding."
     },
     {
      "date": "2026-12-10",
@@ -10605,14 +10642,19 @@
    "slug": "clarity4d-personality-assessments",
    "name": "Clarity4D Personality Assessments",
    "page": "https://agentscouthq.com/tools/clarity4d-personality-assessments.html",
-   "status": "live",
+   "status": "down",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200",
+   "detail": "url 502",
+   "check_label": "Error",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200)",
+     "note": "down (url 502)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Clarity4D Personality Assessments link status changed from OK to Error."
     }
    ]
   },
@@ -11455,11 +11497,11 @@
    "page": "https://agentscouthq.com/tools/colour-memory-cultural-color-intelligence-for-ai.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 200)",
      "time": "04:20"
     }
    ]
@@ -17687,11 +17729,11 @@
    "page": "https://agentscouthq.com/tools/fd-commercial-property-finance.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 403",
+   "detail": "url 202",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 403)",
+     "note": "live (url 202)",
      "time": "04:20"
     }
    ]
@@ -21528,13 +21570,16 @@
    "page": "https://agentscouthq.com/tools/graphlog-career.html",
    "status": "live",
    "last_checked": "2026-12-09 04:20",
-   "detail": "url 200, github 403",
-   "check_label": "Reachable, blocks automated checks",
+   "detail": "url 200, github 200",
    "history": [
     {
      "date": "2026-12-09",
-     "note": "live (url 200, github 403)",
+     "note": "live (url 200, github 200)",
      "time": "04:20"
+    },
+    {
+     "date": "2026-12-11",
+     "note": "Graphlog Career link status changed from Reachable, blocks automated checks to OK."
     },
     {
      "date": "2026-12-10",
@@ -23623,6 +23668,13 @@
      "time": "04:20"
     }
    ]
+  },
+  {
+   "slug": "html-to-markdown",
+   "name": "HTML to Markdown",
+   "page": "https://agentscouthq.com/tools/html-to-markdown.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "hubpost",
@@ -40098,6 +40150,13 @@
    ]
   },
   {
+   "slug": "plumbdraft",
+   "name": "PlumbDraft",
+   "page": "https://agentscouthq.com/tools/plumbdraft.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "plushsource",
    "name": "PlushSource",
    "page": "https://agentscouthq.com/tools/plushsource.html",
@@ -43217,8 +43276,16 @@
    "slug": "recipe-for-agents",
    "name": "Recipe for Agents",
    "page": "https://agentscouthq.com/tools/recipe-for-agents.html",
-   "status": "not yet checked",
-   "unverified": true
+   "status": "live",
+   "last_checked": "2026-12-09 04:20",
+   "detail": "url 200",
+   "history": [
+    {
+     "date": "2026-12-09",
+     "note": "live (url 200)",
+     "time": "04:20"
+    }
+   ]
   },
   {
    "slug": "recl",
@@ -50004,44 +50071,51 @@
  ],
  "link_health": {
   "checked_today": {
-   "new": 3943,
-   "failing": 0,
-   "weekly": 303
+   "new": 2822,
+   "failing": 56,
+   "weekly": 523
   },
   "classification": {
-   "ok": 4190,
-   "temporary": 52,
-   "dead": 4
+   "ok": 4563,
+   "temporary": 56,
+   "dead": 5
   },
-  "unavailable": 4,
+  "unavailable": 5,
   "hidden": 0,
-  "email_queue": 4,
+  "email_queue": 5,
   "unavailable_tools": [
    {
     "slug": "backpow-pow-oracle",
-    "fail_streak": 1,
+    "fail_streak": 2,
     "unavailable_since": "2026-12-10",
     "classification": "dead",
     "last_status": "parked or for-sale domain"
    },
    {
     "slug": "bernuvia",
-    "fail_streak": 1,
+    "fail_streak": 2,
     "unavailable_since": "2026-12-10",
     "classification": "dead",
     "last_status": "HTTP 410"
    },
    {
     "slug": "bitcoinyield",
-    "fail_streak": 1,
+    "fail_streak": 2,
     "unavailable_since": "2026-12-10",
     "classification": "dead",
     "last_status": "HTTP 410"
    },
    {
     "slug": "intelligence-pick",
-    "fail_streak": 1,
+    "fail_streak": 2,
     "unavailable_since": "2026-12-10",
+    "classification": "dead",
+    "last_status": "HTTP 410"
+   },
+   {
+    "slug": "tulimoa-memory",
+    "fail_streak": 1,
+    "unavailable_since": "2026-12-11",
     "classification": "dead",
     "last_status": "HTTP 410"
    }
