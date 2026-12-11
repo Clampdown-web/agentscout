@@ -137,6 +137,37 @@ def run():
     assert '<a class="btn" href="../sponsor.html">Sponsor</a></div><p class="mcta-stats" data-menu-stats' in open("tools/x.html").read()
     assert "~337 visits/day (7-day avg) \u00b7 2,182 X followers</p>" in open("index.html").read()
     assert b.refresh_menu() == 0 and open("index.html").read().count("data-menu-stats") == 1
+    # 10. CG-216: the 4 AM feed carries "daily" (yesterday's finished full PT day) and beats the older evening note.
+    import subprocess
+    script = os.path.join(os.path.dirname(os.path.abspath(__file__)), "sponsor_stats.py")
+    env = dict(os.environ, SPONSOR_VISITS_FEED=b.FEED)
+    r = subprocess.run([sys.executable, script, "--visits-7d", "1970", "--daily", "299", "--as-of", "2026-12-10"], env=env, capture_output=True, text=True)
+    assert r.returncode == 0, r.stderr
+    assert json.load(open(b.FEED)) == {"visits_7d_total": 1970, "days": 7, "as_of": "2026-12-10", "source": "Cloudflare Web Analytics", "daily": 299}
+    # backward compatible: without --daily the feed has no "daily" key
+    r = subprocess.run([sys.executable, script, "--visits-7d", "1970", "--as-of", "2026-12-10"], env=env, capture_output=True, text=True)
+    assert r.returncode == 0 and "daily" not in json.load(open(b.FEED)), r.stderr
+    # a non-positive --daily is refused and nothing is written
+    before = open(b.FEED).read()
+    r = subprocess.run([sys.executable, script, "--visits-7d", "1970", "--daily", "0", "--as-of", "2026-12-10"], env=env, capture_output=True, text=True)
+    assert r.returncode != 0 and open(b.FEED).read() == before
+    # the newest evening note is dated Dec 10 and gives Dec 9 (545); the Dec 10 feed with daily is newer and wins
+    b.DAILY_DIR = daily
+    open(os.path.join(daily, "2026-12-05.md"), "w").write(notes["2026-12-05"])
+    open(os.path.join(daily, "2026-12-09.md"), "w").write(notes["2026-12-09"])
+    assert b._from_daily()["as_of"] == "2026-12-09"
+    json.dump({"visits_7d_total": 1970, "days": 7, "as_of": "2026-12-10", "daily": 299}, open(b.FEED, "w"))
+    assert b._visits({}) == {"avg7": 281, "daily": 299, "as_of": "2026-12-10"}, b._visits({})
+    open("sponsor.html", "w").write(PAGE)
+    json.dump({"visits": {"avg7": 337, "daily": 545, "as_of": "2026-12-09"}}, open("sponsor_page_stats.json", "w"))
+    b.refresh(tools); s = open("sponsor.html").read()
+    assert "299 visits on Dec 10, 2026; 7-day average about 281, as of Dec 10, 2026." in s and 'data-stat="asof">Dec 10, 2026<' in s, s
+    assert json.load(open("sponsor_page_stats.json"))["visits"] == {"avg7": 281, "daily": 299, "as_of": "2026-12-10"}
+    # a feed without daily still works (no "visits on" sentence), and on a tie the evening note still wins
+    json.dump({"visits_7d_total": 1970, "days": 7, "as_of": "2026-12-11"}, open(b.FEED, "w"))
+    assert b._visits({}) == {"avg7": 281, "as_of": "2026-12-11"}
+    json.dump({"visits_7d_total": 1970, "days": 7, "as_of": "2026-12-09", "daily": 1}, open(b.FEED, "w"))
+    assert b._visits({}) == {"avg7": 337, "daily": 545, "as_of": "2026-12-09"}, b._visits({})
     print("test_sponsor_stats OK")
 
 run()
