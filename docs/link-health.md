@@ -34,7 +34,7 @@ The tool page "Links checked" date is that slug's `last_checked`. When the slug 
 
 `data/maker_unavailable_queue.json` is a list. A new object is appended when a tool becomes unavailable: `slug`, `name`, `email` (from `maker_email`, `email`, `contact_email`, or `submitter_email` when `tools.json` has one), `reason`, `first_failed`, `queued_on`.
 
-`data/mcp_link_status.json` and `data/tool_link_status.json` still store the HTTP row. A tiered run merges the slugs it probed and leaves the others. `--all` replaces the MCP file and refreshes its `checked` timestamp. The per-tool date used on the page is still `last_checked`.
+`data/mcp_link_status.json` and `data/tool_link_status.json` still store the HTTP row. A tiered run merges the slugs it probed and leaves the others. `--all` replaces every row. In the MCP file, `checked` is the time of the newest run of any kind (tiered, `--slug`, `--missing`, `--all`), `checked_by_slug` is when each row was last probed, and `full_pass` is the last `--all`. A row with no `checked_by_slug` entry counts as probed at `full_pass`. `/mcp/status/` shows `checked` in its headline and each row's own time in the table. Before Dec 11 2026 only `--all` moved `checked`, so every tiered morning left the page on the Dec 9 full pass. The per-tool date used on the page is still `last_checked`.
 
 ## Status page
 
@@ -53,5 +53,7 @@ python3 build_site.py
 ```
 
 `--tiered` is the default, so the flag can be omitted. Use `--dry-run` on either checker, or `python3 scripts/link_check_plan.py`, to print today's counts without probing.
+
+Servers published after the MCP link check have no row, so they show "not yet checked" until the next morning. Run `python3 scripts/check_mcp_links.py --missing` after the publish step: it probes only the MCP servers with no row in `data/mcp_link_status.json` and does nothing when none are missing. Do it before `build_site.py`.
 
 Do not point this cadence at the MCP handshake workflow. That job stays daily.

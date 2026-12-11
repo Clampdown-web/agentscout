@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-10",
+ "generated_at": "2026-12-11",
  "source": "lab-unthrottled-benchmark",
  "method": "cwv_seo_benchmark.measure_url",
  "throttle": "none",
@@ -10,11 +10,11 @@
   "ttfb_ms": 800
  },
  "scope": {
-  "artifact_date": "2026-12-10",
+  "artifact_date": "2026-12-11",
   "artifact_tools": 6365
  },
  "subject": "current-live",
- "note": "https://agentscouthq.com measured 2026-12-05 with headless Chrome, cache disabled, wait=load. Production main, not the candidate tree. Not Lighthouse. Not field CWV. Not a human Turnstile solve.",
+ "note": "https://agentscouthq.com measured 2026-12-11 with headless Chrome, cache disabled, wait=load. Production main, not the candidate tree. Not Lighthouse. Not field CWV. Not a human Turnstile solve.",
  "not_measured": [],
  "targets": [
   "https://agentscouthq.com",
@@ -28,9 +28,9 @@
  "pages": [
   {
    "url": "https://agentscouthq.com",
-   "lcp_ms": 440.0,
+   "lcp_ms": 368.0,
    "cls": 0.02290030957563261,
-   "ttfb_ms": 148.10000002384186,
+   "ttfb_ms": 90.19999998807907,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -38,9 +38,9 @@
   },
   {
    "url": "https://agentscouthq.com/bot-store/",
-   "lcp_ms": 340.0,
+   "lcp_ms": 196.0,
    "cls": 0.0,
-   "ttfb_ms": 224.20000004768372,
+   "ttfb_ms": 86.70000004768372,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -48,9 +48,9 @@
   },
   {
    "url": "https://agentscouthq.com/videos/",
-   "lcp_ms": 376.0,
+   "lcp_ms": 288.0,
    "cls": 0.0,
-   "ttfb_ms": 121.5,
+   "ttfb_ms": 81.39999997615814,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -58,9 +58,9 @@
   },
   {
    "url": "https://agentscouthq.com/bot-templates/",
-   "lcp_ms": 376.0,
+   "lcp_ms": 304.0,
    "cls": 0.0,
-   "ttfb_ms": 134.19999998807907,
+   "ttfb_ms": 83.69999998807907,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -68,9 +68,9 @@
   },
   {
    "url": "https://agentscouthq.com/mcp/",
-   "lcp_ms": 280.0,
+   "lcp_ms": 324.0,
    "cls": 0.0,
-   "ttfb_ms": 104.30000001192093,
+   "ttfb_ms": 181.30000001192093,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -78,9 +78,9 @@
   },
   {
    "url": "https://agentscouthq.com/tools/noteboxd.html",
-   "lcp_ms": 352.0,
+   "lcp_ms": 268.0,
    "cls": 0.0005975961292257957,
-   "ttfb_ms": 123.60000002384186,
+   "ttfb_ms": 80.0,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -88,9 +88,9 @@
   },
   {
    "url": "https://agentscouthq.com/submit.html",
-   "lcp_ms": 276.0,
+   "lcp_ms": 332.0,
    "cls": 0.0002475565256926459,
-   "ttfb_ms": 65.39999997615814,
+   "ttfb_ms": 98.69999998807907,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
