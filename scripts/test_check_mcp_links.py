@@ -131,6 +131,39 @@ class CheckerFalseAlarmTests(unittest.TestCase):
         self.assertEqual(both["note"], "https works; github_404")
         self.assertFalse(chk.is_down(both))
 
+class StatusDocTests(unittest.TestCase):
+    """A tiered run moves `checked` (Dec 10 2026 left the page on the Dec 9 full pass)."""
+
+    def setUp(self):
+        self._write = chk._write
+        self.saved = []
+        chk._write = self.saved.append
+
+    def tearDown(self):
+        chk._write = self._write
+
+    def test_tiered_run_moves_checked_and_stamps_only_probed_rows(self):
+        prev = {"checked": "2026-12-09 04:20", "tz": "America/Los_Angeles",
+                "results": {"a": {"url": 200}, "b": {"url": 200}}}
+        doc = chk.write_status_doc(prev, {"b": {"url": 500}, "c": {"url": 200}}, "2026-12-11 04:05")
+        self.assertEqual(doc["checked"], "2026-12-11 04:05")
+        self.assertEqual(doc["full_pass"], "2026-12-09 04:20")
+        self.assertEqual(doc["checked_by_slug"], {"b": "2026-12-11 04:05", "c": "2026-12-11 04:05"})
+        self.assertEqual(doc["results"], {"a": {"url": 200}, "b": {"url": 500}, "c": {"url": 200}})
+        self.assertEqual(self.saved, [doc])
+
+    def test_full_pass_replaces_rows_and_resets_full_pass(self):
+        prev = {"checked": "2026-12-10 04:17", "full_pass": "2026-12-09 04:20", "results": {"gone": {"url": 200}}}
+        doc = chk.write_status_doc(prev, {"a": {"url": 200}}, "2026-12-11 04:05", full=True)
+        self.assertEqual((doc["checked"], doc["full_pass"]), ("2026-12-11 04:05", "2026-12-11 04:05"))
+        self.assertEqual(doc["results"], {"a": {"url": 200}})
+        self.assertEqual(doc["checked_by_slug"], {"a": "2026-12-11 04:05"})
+
+    def test_missing_flag_is_parsed(self):
+        import link_health as lh
+        self.assertTrue(lh.parse_args(["--missing"]).missing)
+        self.assertFalse(lh.parse_args([]).missing)
+
 
 if __name__ == "__main__":
     unittest.main()

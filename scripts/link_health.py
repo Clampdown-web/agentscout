@@ -53,6 +53,7 @@ class Opts:
         self.only = []
         self.mode = "tiered"
         self.dry = False
+        self.missing = False
 
 
 def pt_today():
@@ -89,6 +90,10 @@ def parse_args(argv):
             continue
         if a == "--dry-run":
             opts.dry = True
+            i += 1
+            continue
+        if a == "--missing":
+            opts.missing = True
             i += 1
             continue
         raise SystemExit(f"unknown arg {a}")
