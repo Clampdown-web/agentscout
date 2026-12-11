@@ -217,8 +217,9 @@ def _mcp_live(tools, state):
 
 
 def _headline(avg):
-    step = 50 if avg >= 100 else 10
-    return f"About {avg // step * step:,}"  # round down, never up
+    # Exact 7-day average, same number the homepage hero card and menu drawer show (owner request, Dec 11 2026).
+    # Previously rounded down to the nearest 50 (or 10 below 100).
+    return f"About {int(avg):,}"
 
 
 def boxes(tools, state):
