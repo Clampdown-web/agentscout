@@ -193,6 +193,23 @@ def _blob(repo: Path, sha: str | None, path: str) -> str | None:
     return result.stdout
 
 
+def sitemap_document(repo: Path, sha: str | None) -> str:
+    """sitemap.xml text, or the union of the section sitemaps when sitemap.xml is an index.
+
+    Dec 10 2026 (PR #337) split sitemap.xml into section files (sitemap-tools.xml, ...);
+    sitemap.xml itself now lists only the section files, so page URLs live in the children.
+    """
+    text = _blob(repo, sha, "sitemap.xml") or ""
+    if "<sitemapindex" not in text[:2000]:
+        return text
+    parts = []
+    for loc in re.findall(r"<sitemap>\s*<loc>([^<]+)</loc>", text):
+        name = loc.strip().rsplit("/", 1)[-1]
+        if name.startswith("sitemap-") and name.endswith(".xml"):
+            parts.append(_blob(repo, sha, name) or "")
+    return "\n".join(parts)
+
+
 def _parent(repo: Path, sha: str) -> str | None:
     result = _git(repo, "rev-parse", "--verify", "--quiet", f"{sha}^", check=False)
     if result.returncode != 0:
@@ -247,8 +264,8 @@ def additions_today(repo: Path, main_ref: str, today: date) -> tuple[list[str], 
             saw_older = True
             break
         parent = _parent(repo, sha)
-        old = sitemap_locs(_blob(repo, parent, "sitemap.xml") or "")
-        new = sitemap_locs(_blob(repo, sha, "sitemap.xml") or "")
+        old = sitemap_locs(sitemap_document(repo, parent))
+        new = sitemap_locs(sitemap_document(repo, sha))
         for norm, raw in new.items():
             if norm in old or norm in seen:
                 continue
@@ -379,8 +396,8 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
 
     merge_base = _git(repo, "merge-base", base, head, check=False)
     sitemap_base = merge_base.stdout.strip() if merge_base.returncode == 0 and merge_base.stdout.strip() else base
-    old_locs = sitemap_locs(_blob(repo, sitemap_base, "sitemap.xml") or "")
-    head_locs = sitemap_locs(_blob(repo, head, "sitemap.xml") or "")
+    old_locs = sitemap_locs(sitemap_document(repo, sitemap_base))
+    head_locs = sitemap_locs(sitemap_document(repo, head))
     added_norms = set(head_locs) - set(old_locs)
 
     new_pages: list[tuple[str, str, bool]] = []
@@ -403,7 +420,7 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
             )
         if (not noindex) and not listed:
             failures.append(
-                f"{path} is indexable (it has no noindex) but sitemap.xml does not list {url}."
+                f"{path} is indexable (it has no noindex) but the sitemap does not list {url}."
             )
         if (not noindex) or listed:
             problem = canonical_problem(document, path)
