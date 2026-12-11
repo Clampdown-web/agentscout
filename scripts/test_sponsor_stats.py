@@ -53,13 +53,14 @@ def run():
     # CG-211 follow-up: the FAQ answer (visible + JSON-LD) now follows the same visits and follower numbers
     assert s.count("As of Dec 1, 2026, Cloudflare shows about 400 visits a day, with a 7-day average of about 400.") == 2, s[s.find("How much traffic"):][:600]
     assert s.count("Combined X followers are 12, almost all on @clampdown19 (10); @AgentScoutHQ has 2.") == 2
-    # 2. a fresh feed updates visits (round down headline)
+    # 2. a fresh feed updates visits (exact 7-day average headline)
     json.dump({"visits_7d_total": 2286, "days": 7, "as_of": "2026-12-04"}, open(b.FEED, "w"))
     b.refresh(tools); s = open("sponsor.html").read()
-    assert "About 300" in s and "average about 327, as of Dec 4, 2026" in s and 'data-stat="asof">Dec 4, 2026<' in s
-    assert s.count("As of Dec 4, 2026, Cloudflare shows about 300 visits a day, with a 7-day average of about 327.") == 2
-    assert "about 318" not in s and FAQ not in s
-    assert s.count("At about 300 visits a day, that is roughly 2,100 visits in a week") <= 1
+    assert "About 327" in s and "average about 327, as of Dec 4, 2026" in s and 'data-stat="asof">Dec 4, 2026<' in s
+    assert s.count("As of Dec 4, 2026, Cloudflare shows about 327 visits a day, with a 7-day average of about 327.") == 2
+    assert "about 300 visits" not in s and "about 318" not in s and FAQ not in s
+    assert s.count("At about 300 visits a day, that is roughly 2,100 visits in a week") == 0
+    assert s.count("At about 327 visits a day, that is roughly 2,289 visits in a week") <= 1
     # 3. idempotent
     before = open("sponsor.html").read(), open("sponsor_page_stats.json").read()
     assert b.refresh(tools) is False
@@ -96,7 +97,7 @@ def run():
     got = b._from_daily()
     assert got == {"avg7": 337, "daily": 545, "as_of": "2026-12-09", "note_day": "2026-12-10"}, got
     b.refresh(tools); s = open("sponsor.html").read()
-    want = '<b>About 300</b><span>visits a day (Cloudflare). 545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 9, 2026.</span>'
+    want = '<b>About 337</b><span>visits a day (Cloudflare). 545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 9, 2026.</span>'
     assert want in s and 'data-stat="asof">Dec 9, 2026<' in s, s
     assert json.load(open("sponsor_page_stats.json"))["visits"] == {"avg7": 337, "daily": 545, "as_of": "2026-12-09"}
     assert b.refresh(tools) is False
