@@ -39,6 +39,7 @@ def run():
     json.dump({"catalog": {"live": 3, "mcp_last_checked": "2026-12-02 04:00"}}, open("status.json", "w"))
     tools = [{"category": "MCP servers"}, {"category": "MCP servers"}, {"category": "x"}, {"category": "x"}]
     b.FEED = os.path.join(d, "feed.json"); b.TRACKERS = ()
+    b.DAILY_DIR = os.path.join(d, "no-daily-traffic")  # box notes must not leak into the feed tests
     b.PAGE = "sponsor.html"
     # 1. no feed and no tracker: visits and followers keep their old values and dates
     assert b.refresh(tools); s = open("sponsor.html").read()
@@ -69,6 +70,43 @@ def run():
     assert real.count(FAQ) == 2
     # 6. a page without markers is left alone
     open("sponsor.html", "w").write("<html>old page</html>"); assert b.refresh(tools) is False
+    # 7. CG-211: the evening daily-traffic notes feed the visits box; the values are saved in the repo state file,
+    #    so a later run without /workspace/notes (CI) keeps them.
+    daily = os.path.join(d, "daily"); os.makedirs(daily)
+    notes = {
+        "2026-12-03": "# 2026-12-03\nCloudflare RUM: 496 visits / 599 page views. Yesterday: 382 visits / 579 views.",
+        "2026-12-04": "Today: 270 visits / 308 page views. Yesterday Dec 3 (full): 689 visits / 792 views.",
+        "2026-12-05": "Today: 175 visits. Yesterday Dec 4 (full): 308 visits / 385 views.",
+        "2026-12-06": "Today so far: 326 page views, 156 visits. Yesterday (Dec 5 PT): 317 PV, 220 visits.",
+        "2026-12-09": "Today so far: 650 page loads, 517 visits. Yesterday (Dec 8 PT): 256 page loads, 190 visits.\n"
+                      "Daily visits Dec 2-9: 382, 689, 308, 220, 188, 220, 190, 517.",
+        "2026-12-10": "Today PT: 230 visits, 327 page views. Yesterday PT: 545 visits, 694 views. 7-day: 1,901 visits.",
+    }
+    for k, v in notes.items():
+        open(os.path.join(daily, k + ".md"), "w").write(v)
+    open("sponsor.html", "w").write(PAGE)
+    json.dump(STATE, open("sponsor_page_stats.json", "w"))
+    os.remove(b.FEED)
+    b.DAILY_DIR = daily
+    got = b._from_daily()
+    assert got == {"avg7": 337, "daily": 545, "as_of": "2026-12-09", "note_day": "2026-12-10"}, got
+    b.refresh(tools); s = open("sponsor.html").read()
+    want = '<b>About 300</b><span>visits a day (Cloudflare). 545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 9, 2026.</span>'
+    assert want in s and 'data-stat="asof">Dec 9, 2026<' in s, s
+    assert json.load(open("sponsor_page_stats.json"))["visits"] == {"avg7": 337, "daily": 545, "as_of": "2026-12-09"}
+    assert b.refresh(tools) is False
+    b.DAILY_DIR = os.path.join(d, "no-daily-traffic")
+    assert b.refresh(tools) is False and want in open("sponsor.html").read(), "no notes dir: keep the saved values"
+    # an older manual feed never overrides the newer saved daily-note values
+    json.dump({"visits_7d_total": 2286, "days": 7, "as_of": "2026-12-04"}, open(b.FEED, "w"))
+    b.refresh(tools); assert want in open("sponsor.html").read()
+    # a note with a gap in the 7 full days is not used (nothing estimated)
+    b.DAILY_DIR = daily
+    os.remove(os.path.join(daily, "2026-12-06.md"))  # Dec 5 still comes from the Dec 9 per-day list
+    assert b._from_daily()["daily"] == 545
+    open(os.path.join(daily, "2026-12-09.md"), "w").write("Yesterday (Dec 8 PT): 256 page loads, 190 visits.")
+    os.remove(os.path.join(daily, "2026-12-05.md"))  # now Dec 4 is missing from the window
+    assert b._from_daily() is None
     print("test_sponsor_stats OK")
 
 run()

@@ -62,7 +62,7 @@ Only the live audit is retried. It is the network fetch. On failure the pipeline
 
 | Box | Source | How it refreshes |
 |---|---|---|
-| visits a day | Cloudflare Web Analytics, 7-day visit total | Not fetched by the build (no Cloudflare token on the box). The daily traffic pull runs `python3 scripts/sponsor_stats.py --visits-7d <total visits over 7 full days> --as-of <last full day>`, which writes `/workspace/data/sponsor-visits.json`. |
+| visits a day | Cloudflare Web Analytics, full-day visits from the evening notes | Automatic since CG-211 (Dec 11 2026). The build reads `/workspace/notes/daily-traffic/YYYY-MM-DD.md` (written ~9 PM PT). Each note gives the full "yesterday" PT day; the 7 full days before the newest note give the 7-day average. The box shows the rounded-down average, that last full day's visits, the 7-day average and its date. The values are saved in `sponsor_page_stats.json`, so a build without `/workspace/notes` (CI) keeps them. If any of the 7 days is missing, nothing is estimated and the last values stay. The older manual feed `/workspace/data/sponsor-visits.json` (`scripts/sponsor_stats.py --visits-7d`) is still read; the newer as-of date wins. |
 | combined X followers | `/workspace/data/30-day-sprint-tracker.json`, written by `scripts/sync_x_followers.py` in the morning build | Automatic, when the tracker row is newer than the stored one. |
 | tools in the directory | `tools.json` and the `/tools/*.html` URLs in `sitemap.xml` | Automatic, every build. |
 | MCP servers tracked / live | `tools.json` and `status.json` (daily link check) | Automatic, every build. |
