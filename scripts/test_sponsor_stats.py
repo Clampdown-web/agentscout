@@ -27,7 +27,8 @@ def _real_page():
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     s = open(os.path.join(root, "sponsor.html"), encoding="utf-8").read()
     assert "subscriber" not in s.lower()
-    assert s.count(FAQ) == 2, s[s.find("How much traffic"):s.find("How much traffic") + 800]
+    assert s.count("How much traffic and audience should a sponsor expect?") == 2  # FAQ text follows the stats bar now
+    assert b.FAQ_RE.search(s), "FAQ answer must keep the shape the refresh rewrites"
     return s
 
 def run():
@@ -49,12 +50,16 @@ def run():
     assert "<b>4</b><span>tools in the directory (4 tool pages in the sitemap).</span>" in s
     assert "<b>5</b><span>pages in the sitemap.</span>" in s
     assert "NaN" not in s and "None" not in s and "subscriber" not in s
-    assert s.count(FAQ) == 2, "FAQ visit numbers must survive the box refresh"
+    # CG-211 follow-up: the FAQ answer (visible + JSON-LD) now follows the same visits and follower numbers
+    assert s.count("As of Dec 1, 2026, Cloudflare shows about 400 visits a day, with a 7-day average of about 400.") == 2, s[s.find("How much traffic"):][:600]
+    assert s.count("Combined X followers are 12, almost all on @clampdown19 (10); @AgentScoutHQ has 2.") == 2
     # 2. a fresh feed updates visits (round down headline)
     json.dump({"visits_7d_total": 2286, "days": 7, "as_of": "2026-12-04"}, open(b.FEED, "w"))
     b.refresh(tools); s = open("sponsor.html").read()
     assert "About 300" in s and "average about 327, as of Dec 4, 2026" in s and 'data-stat="asof">Dec 4, 2026<' in s
-    assert s.count(FAQ) == 2 and "about 318" in s, "rewriting the visits box must leave the FAQ visit numbers"
+    assert s.count("As of Dec 4, 2026, Cloudflare shows about 300 visits a day, with a 7-day average of about 327.") == 2
+    assert "about 318" not in s and FAQ not in s
+    assert s.count("At about 300 visits a day, that is roughly 2,100 visits in a week") <= 1
     # 3. idempotent
     before = open("sponsor.html").read(), open("sponsor_page_stats.json").read()
     assert b.refresh(tools) is False
@@ -65,9 +70,9 @@ def run():
     assert "average about 327" in open("sponsor.html").read()
     # 5. nothing outside the marked boxes changed
     s = open("sponsor.html").read()
-    for keep in ('<p>Keep me. $99 <a href="https://buy.stripe.com/x">Pay</a></p>', "Keep this wording.</p>", FAQ, "<p>Tail</p>"):
+    for keep in ('<p>Keep me. $99 <a href="https://buy.stripe.com/x">Pay</a></p>', "Keep this wording.</p>", "<p>Tail</p>"):
         assert keep in s
-    assert real.count(FAQ) == 2
+    assert real.count("How much traffic and audience should a sponsor expect?") == 2  # FAQ answer now follows the stats bar (CG-211 follow-up)
     # 6. a page without markers is left alone
     open("sponsor.html", "w").write("<html>old page</html>"); assert b.refresh(tools) is False
     # 7. CG-211: the evening daily-traffic notes feed the visits box; the values are saved in the repo state file,
@@ -107,6 +112,31 @@ def run():
     open(os.path.join(daily, "2026-12-09.md"), "w").write("Yesterday (Dec 8 PT): 256 page loads, 190 visits.")
     os.remove(os.path.join(daily, "2026-12-05.md"))  # now Dec 4 is missing from the window
     assert b._from_daily() is None
+    # 8. CG-211 follow-up: submit.html compact block sits right above the newsletter card and follows the saved state
+    sub = ('<html><body><h1>Submit your AI agent tool</h1><p class="lede">Intro.</p><script id="submit-paint">void 0</script>'
+           '<!--nl:inline--><aside class="nlin">AgentScout Weekly</aside><!--/nl:inline--><div id="spkg-block">packages</div>'
+           '<form id="sf">free form</form></body></html>')
+    open("submit.html", "w").write(sub)
+    json.dump({"visits": {"avg7": 337, "daily": 545, "as_of": "2026-12-09"},
+               "followers": {"clampdown19": 2164, "agentscouthq": 18, "as_of": "2026-12-11T01:00:00-08:00"}},
+              open("sponsor_page_stats.json", "w"))
+    assert b.refresh_submit(tools)
+    s = open("submit.html").read()
+    assert s.index('Intro.</p>') < s.index("<!--submit-stats-->") < s.index("<!--nl:inline-->"), s
+    assert "545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 9, 2026." in s
+    assert "<b>2,182</b><span>combined X followers" in s
+    assert "Traffic figures are measured via Cloudflare Web Analytics (updated <span data-submit-stat=\"asof\">Dec 9, 2026</span>)" in s
+    assert '<form id="sf">free form</form>' in s and '<div id="spkg-block">packages</div>' in s
+    assert b.refresh_submit(tools) is False and open("submit.html").read().count("<!--submit-stats-->") == 1
+    # 9. menu drawer line under the Sponsor button, idempotent, keeps relative prefixes
+    os.makedirs("tools", exist_ok=True)
+    menu = '<div class="mcta-acts"><a class="btn primary" href="{p}submit.html">Submit a tool</a><a class="btn" href="{p}sponsor.html">Sponsor</a></div></div>'
+    open("index.html", "w").write(menu.format(p=""))
+    open("tools/x.html", "w").write(menu.format(p="../"))
+    assert b.refresh_menu() == 2
+    assert '<a class="btn" href="../sponsor.html">Sponsor</a></div><p class="mcta-stats" data-menu-stats' in open("tools/x.html").read()
+    assert "~337 visits/day (7-day avg) \u00b7 2,182 X followers</p>" in open("index.html").read()
+    assert b.refresh_menu() == 0 and open("index.html").read().count("data-menu-stats") == 1
     print("test_sponsor_stats OK")
 
 run()
