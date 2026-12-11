@@ -246,6 +246,35 @@ def boxes(tools, state):
     return out, (_day_iso(v.get("as_of")) if v.get("avg7") else ""), new
 
 
+FAQ_RE = re.compile(
+    r"As of [A-Z][a-z]{2} \d{1,2}, \d{4}, Cloudflare shows about [\d,]+ visits a day, with a 7-day average of about [\d,]+\. "
+    r"Google Analytics shows fewer people, about 24 to 31 a day\. Combined X followers are [\d,]+, almost all on @clampdown19 "
+    r"\([\d,]+\); @AgentScoutHQ has [\d,]+\. That day, almost all visits were direct, and none came from Google\.")
+REASON_RE = re.compile(r"At about [\d,]+ visits a day, that is roughly [\d,]+ visits in a week")
+
+
+def _copy(s, out, asof, state):
+    """Sponsor FAQ answer (visible + JSON-LD) and the $99 'why this price' line use the stats-bar numbers."""
+    v = out.get("visits")
+    if v and asof:
+        head = int(v[0].replace("About ", "").replace(",", ""))
+        avg = (state.get("visits") or {}).get("avg7")
+        f = state.get("followers") or {}
+        c, a = _pos(f.get("clampdown19")), _pos(f.get("agentscouthq"))
+        if avg and FAQ_RE.search(s):
+            fol = ""
+            if c and a:
+                fol = f" Combined X followers are {c + a:,}, almost all on @clampdown19 ({c:,}); @AgentScoutHQ has {a:,}."
+            def faq(m):
+                old_fol = re.search(r"Combined X followers are .*?has [\d,]+\.", m.group(0)).group(0)
+                return (f"As of {asof}, Cloudflare shows about {head:,} visits a day, with a 7-day average of about {int(avg):,}. "
+                        "Google Analytics shows fewer people, about 24 to 31 a day." + (fol or " " + old_fol) +
+                        " That day, almost all visits were direct, and none came from Google.")
+            s = FAQ_RE.sub(faq, s)
+        s = REASON_RE.sub(f"At about {head:,} visits a day, that is roughly {head * 7:,} visits in a week", s)
+    return s
+
+
 def refresh(tools=None, page=PAGE, state_path=STATE):
     """Rewrite the marked boxes in sponsor.html. Returns True when the page changed."""
     if not os.path.exists(page):
@@ -264,9 +293,175 @@ def refresh(tools=None, page=PAGE, state_path=STATE):
                     lambda m: f"{m.group(1)}<b>{b}</b><span>{note}</span>{m.group(2)}", s2, count=1, flags=re.S)
     if asof:
         s2 = re.sub(r'(<span data-stat="asof">)[^<]*(</span>)', lambda m: m.group(1) + asof + m.group(2), s2, count=1)
+    s2 = _copy(s2, out, asof, new)
     if new != state:
         os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
         open(state_path, "w", encoding="utf-8").write(json.dumps(new, indent=2, sort_keys=True) + "\n")
+    if s2 != s:
+        open(page, "w", encoding="utf-8").write(s2)
+        return True
+    return False
+
+
+SUBMIT = "submit.html"
+SUBMIT_START = "<!--submit-stats-->"
+SUBMIT_END = "<!--/submit-stats-->"
+SUBMIT_ANCHOR = "<!--nl:inline-->"  # owner placement: under the intro paragraph, right above the AgentScout Weekly card
+_SUBMIT_CSS = ("<style>.submit-stats{margin:14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}"
+               ".submit-stats .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}"
+               ".submit-stats .metric{padding:4px 6px}.submit-stats .metric b{display:block;font-size:17px;line-height:1.2}"
+               ".submit-stats .metric span{display:block;color:var(--muted);font-size:12px;margin-top:2px}"
+               ".submit-stats .source{color:var(--muted);font-size:12px;margin:8px 0 0}</style>")
+DISCLAIMER = ("Traffic figures are measured via Cloudflare Web Analytics (updated {date}). Most current visits come from direct and "
+              "returning traffic as our organic search presence grows; we only report verified traffic numbers and never guarantee "
+              "clicks or conversions.")
+MENU_RE = re.compile(r'(<a class="btn" href="(?:(?:\.\./)+|\./|/)?sponsor\.html">Sponsor</a></div>)'
+                     r'(?:<p class="mcta-stats"[^>]*>[^<]*</p>)?')
+
+
+def _tools(tools):
+    if tools is None:
+        tools = _read("tools.json")
+        tools = tools if isinstance(tools, list) else tools.get("tools", [])
+    return tools
+
+
+def submit_block(tools, state):
+    """Compact stats block for submit.html from the same sources as the sponsor.html stats bar."""
+    out, asof, _ = boxes(tools, state)
+    cells = []
+    for key in ("visits", "tools", "followers"):
+        if key in out:
+            b, note = out[key]
+            cells.append(f'<div class="metric" data-submit-stat="{key}"><b>{b}</b><span>{note}</span></div>')
+    if not cells:
+        return ""
+    src = ""
+    if asof and "visits" in out:
+        src = ('<p class="source">' + DISCLAIMER.format(date=f'<span data-submit-stat="asof">{asof}</span>') + '</p>')
+    return (f'{SUBMIT_START}<aside class="submit-stats" aria-label="AgentScout audience stats">{_SUBMIT_CSS}'
+            f'<div class="metrics">{"".join(cells)}</div>{src}</aside>{SUBMIT_END}')
+
+
+def refresh_submit(tools=None, page=SUBMIT, state_path=STATE):
+    """Insert or replace the compact stats block on submit.html. Reads the saved state; never writes it.
+    Never touches the form or the packages."""
+    if not os.path.exists(page):
+        return False
+    s = open(page, encoding="utf-8").read()
+    block = submit_block(_tools(tools), _read(state_path))
+    if not block:
+        return False
+    if SUBMIT_START in s and SUBMIT_END in s:
+        a, b = s.index(SUBMIT_START), s.index(SUBMIT_END) + len(SUBMIT_END)
+        s2 = s[:a] + block + s[b:]
+    elif s.count(SUBMIT_ANCHOR) == 1:
+        s2 = s.replace(SUBMIT_ANCHOR, block + SUBMIT_ANCHOR, 1)
+    else:
+        return False
+    if s2 != s:
+        open(page, "w", encoding="utf-8").write(s2)
+        return True
+    return False
+
+
+def menu_line(state):
+    v, f = state.get("visits") or {}, state.get("followers") or {}
+    c, a = _pos(f.get("clampdown19")), _pos(f.get("agentscouthq"))
+    if not _pos(v.get("avg7")) or not (c and a):
+        return ""
+    return f'~{int(v["avg7"]):,} visits/day (7-day avg) \u00b7 {c + a:,} X followers'
+
+
+def refresh_menu(root=".", state_path=STATE):
+    """One muted line under the Sponsor button in the slide-out Menu's 'List a tool' card, on every page that has it."""
+    line = menu_line(_read(state_path))
+    if not line:
+        return 0
+    changed = 0
+    skip = {"node_modules", "data", "scripts", "assets", "preview", "r", "report-kit", ".git"}
+    for d, dirs, files in os.walk(root):
+        dirs[:] = [x for x in dirs if not x.startswith(".") and x not in skip]
+        for fn in files:
+            if not fn.endswith(".html"):
+                continue
+            p = os.path.join(d, fn)
+            try:
+                s = open(p, encoding="utf-8").read()
+            except Exception:
+                continue
+            if 'class="mcta-acts"' not in s:
+                continue
+            s2 = MENU_RE.sub(lambda m: m.group(1) + f'<p class="mcta-stats" data-menu-stats style="margin:8px 0 0;'
+                             f'color:var(--muted);font-size:12px;line-height:1.35;text-align:center">{line}</p>', s)
+            if s2 != s:
+                open(p, "w", encoding="utf-8").write(s2)
+                changed += 1
+    return changed
+
+
+HERO_START = "<!--hero-stats-->"
+HERO_END = "<!--/hero-stats-->"
+_HERO_OPEN = '<header class="hero"><div class="wrap">'
+_HERO_CSS = ("<style>.hero-top{display:flex;align-items:flex-start;justify-content:space-between;gap:28px}"
+             ".hero-top .hero-left{flex:1 1 auto;min-width:0}"
+             ".hero-stats{flex:0 0 380px;max-width:100%;box-sizing:border-box;margin-top:26px;padding:16px 18px 14px;"
+             "background:var(--card);border:1px solid var(--line);border-radius:14px;text-align:left}"
+             ".hero-stats .hs-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}"
+             ".hero-stats .hs-kicker{display:flex;align-items:center;gap:7px;font-size:11px;font-weight:700;letter-spacing:.08em;"
+             "text-transform:uppercase;color:var(--muted)}"
+             ".hero-stats .hs-dot{width:7px;height:7px;border-radius:50%;background:#34d399;flex:none}"
+             ".hero-stats .hs-link{font-size:12px;font-weight:600;white-space:nowrap}"
+             ".hero-stats .hs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}"
+             ".hero-stats .hs-cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;min-width:0}"
+             ".hero-stats .hs-val{font-size:19px;font-weight:750;color:var(--text);letter-spacing:-.02em;line-height:1.15}"
+             ".hero-stats .hs-lbl{margin-top:4px;font-size:11px;color:var(--muted);line-height:1.25}"
+             ".hero-stats .hs-foot{margin-top:10px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}"
+             "@media (max-width:1023px) and (min-width:700px){.hero-stats{flex-basis:320px}}@media (max-width:699px){.hero-top{flex-direction:column;gap:0}.hero-stats{flex:none;width:100%;margin:4px 0 16px}}"
+             "</style>")
+
+
+def hero_card(state):
+    v, f = state.get("visits") or {}, state.get("followers") or {}
+    cf = _read("data/cloudflare_traffic.json")
+    c, a = _pos(f.get("clampdown19")), _pos(f.get("agentscouthq"))
+    avg, v30 = _pos(v.get("avg7")), _pos(cf.get("visits_30d"))
+    if not (avg and v30 and c and a):
+        return ""
+    cell = lambda val, lbl: f'<div class="hs-cell"><div class="hs-val">{val}</div><div class="hs-lbl">{lbl}</div></div>'
+    return (f'{HERO_START}<aside class="hero-stats" aria-label="AgentScout audience and traffic">{_HERO_CSS}'
+            '<div class="hs-head"><div class="hs-kicker"><span class="hs-dot" aria-hidden="true"></span>Live Audience &amp; Traffic</div>'
+            '<a class="hs-link" href="sponsor.html">Sponsor \u2192</a></div><div class="hs-grid">'
+            + cell(f"~{avg:,}", "Daily visits<br>(7-day avg)")
+            + cell(f"{v30:,}", "Visits<br>(last 30 days)")
+            + cell(f"{c + a:,}", "Combined<br>X followers")
+            + '</div><div class="hs-foot"><span>Verified via Cloudflare Analytics</span><span>Updated daily</span></div>'
+            f'</aside>{HERO_END}')
+
+
+def refresh_home(page="index.html", state_path=STATE):
+    """Homepage hero stats card beside the headline (owner-approved mockup). Wraps the eyebrow, h1 and lede in a left
+    column once, then inserts or replaces the card. Numbers come from the saved sponsor stats and data/cloudflare_traffic.json."""
+    if not os.path.exists(page):
+        return False
+    s = open(page, encoding="utf-8").read()
+    card = hero_card(_read(state_path))
+    if not card:
+        return False
+    s2 = s
+    if HERO_START in s2 and HERO_END in s2:
+        a, b = s2.index(HERO_START), s2.index(HERO_END) + len(HERO_END)
+        s2 = s2[:a] + card + s2[b:]
+    else:
+        if s2.count(_HERO_OPEN) != 1 or '<div class="hero-top">' in s2:
+            return False
+        h = s2.index(_HERO_OPEN) + len(_HERO_OPEN)
+        m = re.compile(r'\s*<form class="spanel"').search(s2, h)
+        if not m:
+            return False
+        left = s2[h:m.start()]
+        s2 = (s2[:h] + '\n  <div class="hero-top"><div class="hero-left">' + left.strip() + '</div>' + card + '</div>'
+              + s2[m.start():])
     if s2 != s:
         open(page, "w", encoding="utf-8").write(s2)
         return True

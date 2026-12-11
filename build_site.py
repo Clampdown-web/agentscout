@@ -13,6 +13,13 @@ def _restore_sponsor():
         import build_sponsor_stats; build_sponsor_stats.refresh()
     except Exception as _e:
         print("sponsor stats refresh skipped:", _e)
+    try:  # CG-211 follow-up: submit.html compact stats + Menu drawer line, same saved numbers (runs last)
+        import build_sponsor_stats
+        build_sponsor_stats.refresh_submit()
+        build_sponsor_stats.refresh_menu()
+        build_sponsor_stats.refresh_home()
+    except Exception as _e:
+        print("submit/menu stats refresh skipped:", _e)
 _atx_sp.register(_restore_sponsor)
 import json,re,html,os,build_extras,build_rich,build_related
 t=json.load(open("tools.json"))
