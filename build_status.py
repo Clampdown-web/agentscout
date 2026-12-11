@@ -72,7 +72,11 @@ def _history_events():
     return out
 
 
+_RUN_CHECKED = ""  # time of the newest check run; the health dot goes by this, not by one row's weekly slice
+
+
 def build_document(tools):
+    global _RUN_CHECKED
     import build_aicite as bac
     try:
         raw = json.load(open("data/mcp_link_status.json"))
@@ -80,6 +84,11 @@ def build_document(tools):
         raw = {}
     results = raw.get("results") or {}
     checked = str(raw.get("checked") or "").strip()
+    _RUN_CHECKED = checked
+    # `checked` is the newest check run. Each row shows when it was itself probed: checked_by_slug, else the
+    # last full pass (a tiered run only re-probes part of the catalog each day).
+    by_slug = raw.get("checked_by_slug") or {}
+    full_pass = str(raw.get("full_pass") or "").strip() or checked
     events = _history_events()
     mcp = [x for x in tools if x.get("category") == "MCP servers"]
     by_name = {x["name"]: x["slug"] for x in mcp}
@@ -96,8 +105,9 @@ def build_document(tools):
             label, detail = bac.lstat(codes)
             status = _bucket(label)
             item["status"] = status
-            if checked:
-                item["last_checked"] = checked
+            row_checked = str(by_slug.get(x["slug"]) or full_pass or "").strip()
+            if row_checked:
+                item["last_checked"] = row_checked
             if detail:
                 item["detail"] = detail
             if label not in ("OK", "not checked"):
@@ -113,11 +123,12 @@ def build_document(tools):
             label = "not checked"
         own = [ev for ev in events if ev["note"].startswith(x["name"] + " link status")]
         history = []
-        if codes and checked:
+        if codes and item.get("last_checked"):
             note = status
             if detail:
                 note += f" ({detail})"
-            history.append({"date": checked[:10], "note": note, **({"time": checked[11:16]} if len(checked) >= 16 else {})})
+            when = item["last_checked"]
+            history.append({"date": when[:10], "note": note, **({"time": when[11:16]} if len(when) >= 16 else {})})
         history.extend(reversed(own))
         if history:
             item["history"] = history[:8]
@@ -367,7 +378,7 @@ def tool_rows(item):
         dot_live, dot_checked = 0, 1
     else:
         dot_live, dot_checked = 0, 0
-    body = [VC_CSS, '<div class="vc">', _card_head("Verification", dot_live, dot_checked, item.get("last_checked") or ""),
+    body = [VC_CSS, '<div class="vc">', _card_head("Verification", dot_live, dot_checked, _RUN_CHECKED or item.get("last_checked") or ""),
             f'<ul class="vc-chips"><li class="vc-chip {cls}">Status: <b>{e(status)}</b>{extra}</li></ul>']
     if item.get("last_checked"):
         body.append(f'<p>Last checked {_time_html(item["last_checked"])}.</p>')

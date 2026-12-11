@@ -204,6 +204,26 @@ def _status_row(parts):
         gh.get("note") if gh else None,
     ) if n]
     return link_row(url["code"], gh["code"] if gh else None, "; ".join(notes) if notes else None)
+def write_status_doc(prev, out, stamp, full=False):
+    """Write data/mcp_link_status.json after any run. `checked` is always the time of the newest run
+    (it used to move only on --all, so tiered mornings left the page on the last full pass, Dec 9).
+    `checked_by_slug` is when each row was probed. `full_pass` is the last time every row was replaced.
+    A row with no checked_by_slug entry was last probed at full_pass."""
+    prev=prev if isinstance(prev,dict) else {}
+    old_full=prev.get("full_pass") or prev.get("checked") or stamp
+    if full:
+        doc={"checked":stamp,"full_pass":stamp,"tz":"America/Los_Angeles","includes_catalog_only":True,
+             "results":dict(sorted(out.items())),"checked_by_slug":{k:stamp for k in sorted(out)}}
+    else:
+        doc={"checked":stamp,"full_pass":old_full,"tz":prev.get("tz") or "America/Los_Angeles","includes_catalog_only":True}
+        res=dict(prev.get("results") or {})
+        by=dict(prev.get("checked_by_slug") or {})
+        for slug,row in out.items():
+            res[slug]=row; by[slug]=stamp
+        doc["results"]=dict(sorted(res.items()))
+        doc["checked_by_slug"]=dict(sorted(by.items()))
+    _write(doc)
+    return doc
 def main(argv=None):
     from collections import Counter
     import link_health as lh
@@ -211,6 +231,16 @@ def main(argv=None):
     opts=lh.parse_args(argv)
     tools=json.load(open("tools.json"))
     pop=lh.population(tools, "mcp")
+    if opts.missing:
+        # Servers published after this morning's check have no row yet. Probe just those, so a new listing
+        # never sits on "not yet checked" until tomorrow. Run after the publish step.
+        try: have=set((json.load(open("data/mcp_link_status.json")).get("results") or {}))
+        except Exception: have=set()
+        opts.only=sorted({x["slug"] for x in pop if lh.links_of(x)}-have)
+        if not opts.only:
+            print("--missing: every MCP server already has a row; nothing to probe")
+            return 0
+        print("--missing: probing "+", ".join(opts.only))
     if opts.only:
         want=set(opts.only)
         pop=[x for x in pop if x["slug"] in want]
@@ -246,16 +276,10 @@ def main(argv=None):
     by={x["slug"]:x for x,_tier in chosen}
     results=lh.apply_observations(health, obs, by, today, "mcp", tiers, queue, update_last_run=not opts.only)
     full=opts.mode=="all" and not opts.only
-    if full:
-        now=d.datetime.now(z.ZoneInfo("America/Los_Angeles"))
-        _write({"checked":now.strftime("%Y-%m-%d %H:%M"),"tz":"America/Los_Angeles","includes_catalog_only":True,"results":dict(sorted(out.items()))})
-    else:
-        try: doc=json.load(open("data/mcp_link_status.json"))
-        except Exception: doc={"tz":"America/Los_Angeles","includes_catalog_only":True,"results":{}}
-        res=doc.setdefault("results",{})
-        for slug,row in out.items(): res[slug]=row
-        doc["results"]=dict(sorted(res.items()))
-        _write(doc)
+    stamp=d.datetime.now(z.ZoneInfo("America/Los_Angeles")).strftime("%Y-%m-%d %H:%M")
+    try: prev=json.load(open("data/mcp_link_status.json"))
+    except Exception: prev={}
+    write_status_doc(prev, out, stamp, full)
     lh.save(health)
     lh.save_queue(queue)
     bad=sum(1 for v in out.values() if is_down(v))
