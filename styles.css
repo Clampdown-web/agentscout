@@ -8,6 +8,8 @@
 @font-face{font-family:Inter;font-style:normal;font-weight:400 700;font-display:swap;src:url(assets/fonts/inter-latin.woff2) format("woff2");unicode-range:U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD}
 @font-face{font-family:"Inter Fallback";src:local("Arial"),local("Liberation Sans"),local("Helvetica");size-adjust:107.12%;ascent-override:90.44%;descent-override:22.52%;line-gap-override:0%}
 
+/* Space Grotesk Bold (OFL), self-hosted latin subset. Same relative path style as the Inter faces above, so nested pages never 404. */
+@font-face{font-family:"Space Grotesk";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/space-grotesk-700-latin.woff2) format("woff2");unicode-range:U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+2000-206F,U+2191,U+2192,U+20AC,U+2122}
 :root{--bg:#fff;--soft:#F7F8FA;--line:#E6E8EC;--text:#111;--muted:#5E6573;--faint:#8A909C;--accent:#5B5BF7;--accent-soft:#EFEFFE;--card:#fff;--navbg:rgba(255,255,255,.85);--hero2:#F1F2FD;--hover-line:#cfd3da;--r:10px;--shadow:0 1px 2px rgba(16,24,40,.04),0 1px 3px rgba(16,24,40,.06);--s-1:8px;--s-2:12px;--s-3:16px;--s-4:24px;--s-5:32px;--s-6:48px}
 *{box-sizing:border-box}html{-webkit-text-size-adjust:100%}
 body{margin:0;font:15px/1.55 Inter,"Inter Fallback",system-ui,-apple-system,Segoe UI,sans-serif;color:var(--text);background:var(--bg);-webkit-font-smoothing:antialiased}
@@ -1450,3 +1452,34 @@ body>aside.ai-ref-cta{--as-side:24px;box-sizing:border-box;width:calc(min(100%, 
 @media(max-width:640px){body>aside.ai-ref-cta{--as-side:16px}}
 @media(min-width:641px) and (max-width:1440px){body>aside.ai-ref-cta{--as-side:max(24px,calc(104px - max(0px,(100vw - 1120px) / 2)))}}
 @media(min-width:641px) and (max-height:520px){body>aside.ai-ref-cta{--as-side:max(16px,calc(72px - max(0px,(100vw - 1120px) / 2)))}}
+/* Homepage directory numbered pagination (Dec 11 2026): 12 cards per page, Previous/Next, windowed page numbers, jump-to-page. Theme variables only, so light and dark both work. */
+.pager{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0 6px;max-width:100%}
+.pager[hidden]{display:none}
+.pager .pg-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
+.pager .pg-of{min-width:112px;text-align:center;font-size:14px;font-weight:600;color:var(--text)}
+.pager .btn{height:44px;min-height:44px}
+.pager .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
+.pager .btn:not(:disabled):hover{border-color:var(--accent)}
+.pager .btn:focus-visible,.pager input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.pager .pg-nums{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;list-style:none;margin:0;padding:0;max-width:100%}
+.pager .pg-nums li{margin:0;padding:0}
+.pager .pg-n{min-width:44px;padding:0 10px;font-variant-numeric:tabular-nums}
+.pager .pg-n[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;cursor:default}
+html[data-theme=dark] .pager .pg-n[aria-current=page]{color:#0E1015}
+.pager .pg-gap{min-width:20px;text-align:center;color:var(--muted);user-select:none}
+.pager .pg-jump{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
+.pager .pg-jump label{font-size:13px;color:var(--muted)}
+.pager .pg-jump input{width:84px;height:44px;text-align:center;font-size:16px;-moz-appearance:textfield}
+.pager .pg-jump input::-webkit-outer-spin-button,.pager .pg-jump input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+@media(max-width:640px){.pager{margin-top:18px}.pager .pg-top{gap:6px}.pager .pg-step{padding:0 10px}.pager .pg-of{min-width:104px}.pager .pg-n{min-width:40px;padding:0 6px}.pager .pg-nums{gap:4px}}
+
+/* Dark indigo 2A header theme (Dec 11 2026), site-wide: nav, menu sheet, page title (h1) font and subtitle color, page-top glow. Dark mode only for colors; the Space Grotesk h1 applies in both themes. */
+h1{font-family:"Space Grotesk",Inter,"Inter Fallback",system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700}
+html[data-theme=dark] h1{color:#F8FAFC}
+html[data-theme=dark] .lede{color:#B6BED1}
+html[data-theme=dark] nav.sitenav{background:rgba(11,13,22,.92);border-bottom:1px solid rgba(129,140,248,.14)}
+html[data-theme=dark] nav.sitenav .navsheet{background:#0B0D14;border-left:1px solid rgba(129,140,248,.18);box-shadow:-16px 0 40px rgba(0,0,0,.45)}
+html[data-theme=dark] nav.sitenav .mtitle{font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-weight:700;color:#F8FAFC}
+html[data-theme=dark] nav.sitenav .mtop{border-bottom:1px solid rgba(129,140,248,.14)}
+html[data-theme=dark] nav.sitenav .mcta{border-color:rgba(129,140,248,.28);background:linear-gradient(180deg,rgba(99,102,241,.18),rgba(17,20,34,.8))}
+html[data-theme=dark] body:not(.home){background-color:#0B0D14;background-image:radial-gradient(900px 420px at 18% -10%,rgba(99,102,241,.34) 0%,rgba(99,102,241,0) 62%),radial-gradient(700px 380px at 88% 8%,rgba(34,211,238,.14) 0%,rgba(34,211,238,0) 60%),linear-gradient(180deg,#0B0E1C 0%,#0E1122 55%,#0B0D14 100%);background-size:100% 380px,100% 380px,100% 380px;background-repeat:no-repeat}
