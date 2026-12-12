@@ -188,7 +188,46 @@ HTML_FORWARDERS = {"mcp/link-status.html"}
 # Cloudflare 301 only. run() writes an HTML stub for every other redirects.json
 # source (the open() below). PR #322 deleted categories/models.html on purpose
 # so the edge 301 is the only response; a stub here would shadow it.
-CF_ONLY = {"categories/models.html", "tasks/browsing-the-web-browser-automation.html"}
+# TASK-28: retired pagination follow-ons get a real edge 301 to their base page.
+CF_ONLY = {"categories/models.html", "tasks/browsing-the-web-browser-automation.html",
+           "categories/frameworks-p2.html",
+           "categories/frameworks-p3.html",
+           "categories/frameworks-p4.html",
+           "categories/mcp-servers-p10.html",
+           "categories/mcp-servers-p11.html",
+           "categories/mcp-servers-p12.html",
+           "categories/mcp-servers-p13.html",
+           "categories/mcp-servers-p14.html",
+           "categories/mcp-servers-p15.html",
+           "categories/mcp-servers-p16.html",
+           "categories/mcp-servers-p17.html",
+           "categories/mcp-servers-p18.html",
+           "categories/mcp-servers-p19.html",
+           "categories/mcp-servers-p2.html",
+           "categories/mcp-servers-p20.html",
+           "categories/mcp-servers-p21.html",
+           "categories/mcp-servers-p3.html",
+           "categories/mcp-servers-p4.html",
+           "categories/mcp-servers-p5.html",
+           "categories/mcp-servers-p6.html",
+           "categories/mcp-servers-p7.html",
+           "categories/mcp-servers-p8.html",
+           "categories/mcp-servers-p9.html",
+           "launches/2026-w42-p2.html",
+           "launches/2026-w42-p3.html",
+           "launches/2026-w42-p4.html",
+           "launches/2026-w42-p5.html",
+           "launches/2026-w42-p6.html",
+           "launches/2026-w42-p7.html",
+           "launches/2026-w42-p8.html",
+           "launches/2026-w43-p2.html",
+           "launches/2026-w43-p3.html",
+           "launches/2026-w43-p4.html",
+           "launches/2026-w44-p2.html",
+           "launches/2026-w44-p3.html",
+           "launches/2026-w46-p2.html",
+           "launches/page-2.html",
+}
 
 def ensure_cf_redirects():
     """Drop _redirects rules for HTML forwarders. The rule is harmless on Cloudflare and ignored on GitHub Pages.

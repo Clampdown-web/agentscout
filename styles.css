@@ -1059,6 +1059,12 @@ body.home .hero{padding:16px 0 4px;text-align:left;background:linear-gradient(18
 body.home .hero h1{font-size:clamp(30px,4.2vw,44px);letter-spacing:-.03em;margin:0 0 8px;max-width:16em}
 body.home .hero .lede{font-size:16px;line-height:1.45;margin:0 0 16px;max-width:38rem}
 body.home .hero .eyebrow{margin-bottom:12px}
+/* Homepage hero v3 (TASK-28, Dec 11 2026): larger side-by-side hero at >=700px — 56px headline at 1440px, 41px at 844px landscape, 17px single-line subtitle, 13.5px tools pill. Portrait <700px keeps the rules above. */
+@media(min-width:700px){
+body.home .hero h1{font-size:clamp(32px,2.5vw + 20px,56px)}
+body.home .hero .lede{font-size:17px}
+body.home .hero .eyebrow{font-size:13.5px}
+}
 body.home .sprow input{border-radius:12px}
 body.home .hero-actions{gap:12px 16px;margin:12px 0 4px}
 body.home .hero-quiet{display:inline-flex;align-items:center;min-height:44px;color:var(--accent);font-weight:600;font-size:14px}
@@ -1264,18 +1270,9 @@ footer.footcols .footbase .logo,footer.footcols .footmeta{justify-content:center
   .as-bar .as-row{width:100%}
   .as-bar .as-row .btn{flex:1}
 }
-/* The choice banner and the compact stats note take space in the page, above the nav.
-   A fixed bar covers the reachability card, Services, and the lower comparison rows, and body padding only clears the very end of the scroll.
-   Short screens (max-height 520px) use this same in-flow placement, so the banner still does not cover #q or .hero-chips.
-   consent.js repeats this rule. */
-.as-bar:not(.as-note){position:relative;left:auto;right:auto;bottom:auto;transform:none;z-index:1;width:calc(100% - 32px);max-width:1120px;margin:8px auto}
-.as-bar.as-note{position:relative;left:auto;right:auto;bottom:auto;transform:none;z-index:1;width:auto;max-width:min(420px,calc(100% - 32px));margin:8px 16px}
-html.as-pad:has(.as-bar) body{padding-bottom:0}
-html.as-pad:has(.as-bar) .scrollbtns{bottom:calc(12px + env(safe-area-inset-bottom))}
-@media (max-height:520px){
-  .as-bar:not(.as-note){position:relative;left:auto;right:auto;bottom:auto;transform:none;z-index:1;width:calc(100% - 32px);max-width:1120px;margin:8px auto}
-  html.as-pad:has(.as-bar:not(.as-note)) body{padding-bottom:0}
-}
+/* The choice banner is a floating bottom-center bar (TASK-28, Dec 11 2026).
+   consent.js sets --as-pad to the bar height + 24px while it is fixed, so
+   html.as-pad body padding keeps it off the bottom pagination controls. */
 
 p.paynote{flex:1 1 100%;min-width:0;max-width:calc(100vw - 48px);width:100%;white-space:normal;overflow-wrap:anywhere;box-sizing:border-box}
 
@@ -1452,26 +1449,29 @@ body>aside.ai-ref-cta{--as-side:24px;box-sizing:border-box;width:calc(min(100%, 
 @media(max-width:640px){body>aside.ai-ref-cta{--as-side:16px}}
 @media(min-width:641px) and (max-width:1440px){body>aside.ai-ref-cta{--as-side:max(24px,calc(104px - max(0px,(100vw - 1120px) / 2)))}}
 @media(min-width:641px) and (max-height:520px){body>aside.ai-ref-cta{--as-side:max(16px,calc(72px - max(0px,(100vw - 1120px) / 2)))}}
-/* Homepage directory numbered pagination (Dec 11 2026): 12 cards per page, Previous/Next, windowed page numbers, jump-to-page. Theme variables only, so light and dark both work. */
+/* Shared numbered pagination (TASK-28, Dec 11 2026): 12 items per page, Previous/Next, windowed page numbers, jump-to-page. Same rules as home-critical.css (kept there so a stale cached styles.css cannot break the homepage pager); theme variables only, so light and dark both work. */
 .pager{display:flex;flex-direction:column;align-items:center;gap:12px;margin:22px 0 6px;max-width:100%}
 .pager[hidden]{display:none}
 .pager .pg-top{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px}
 .pager .pg-of{min-width:112px;text-align:center;font-size:14px;font-weight:600;color:var(--text)}
-.pager .btn{height:44px;min-height:44px}
+.pager .btn{display:inline-flex;align-items:center;justify-content:center;height:44px;min-height:44px;min-width:44px;padding:0 16px;border-radius:8px;font-weight:500;font-size:14px;border:1px solid var(--line);background:var(--card);color:var(--text);cursor:pointer;box-shadow:var(--shadow);font-family:inherit;white-space:nowrap;box-sizing:border-box}
 .pager .btn:disabled{opacity:.45;cursor:not-allowed;box-shadow:none}
 .pager .btn:not(:disabled):hover{border-color:var(--accent)}
 .pager .btn:focus-visible,.pager input:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
 .pager .pg-nums{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:6px;list-style:none;margin:0;padding:0;max-width:100%}
-.pager .pg-nums li{margin:0;padding:0}
-.pager .pg-n{min-width:44px;padding:0 10px;font-variant-numeric:tabular-nums}
+.pager .pg-nums li{margin:0;padding:0;list-style:none}
+.pager .pg-nums li::marker{content:none}
+.pager .pg-n{min-width:44px;min-height:44px;padding:0 10px;font-variant-numeric:tabular-nums}
 .pager .pg-n[aria-current=page]{background:var(--accent);border-color:var(--accent);color:#fff;font-weight:700;cursor:default}
 html[data-theme=dark] .pager .pg-n[aria-current=page]{color:#0E1015}
 .pager .pg-gap{min-width:20px;text-align:center;color:var(--muted);user-select:none}
 .pager .pg-jump{display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:8px}
 .pager .pg-jump label{font-size:13px;color:var(--muted)}
-.pager .pg-jump input{width:84px;height:44px;text-align:center;font-size:16px;-moz-appearance:textfield}
+.pager .pg-jump input{width:84px;height:44px;min-height:44px;text-align:center;font-size:16px;border:1px solid var(--line);border-radius:8px;background:var(--card);color:var(--text);box-sizing:border-box;-moz-appearance:textfield}
 .pager .pg-jump input::-webkit-outer-spin-button,.pager .pg-jump input::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
-@media(max-width:640px){.pager{margin-top:18px}.pager .pg-top{gap:6px}.pager .pg-step{padding:0 10px}.pager .pg-of{min-width:104px}.pager .pg-n{min-width:40px;padding:0 6px}.pager .pg-nums{gap:4px}}
+@media(max-width:640px){.pager{margin-top:18px;gap:12px}.pager .pg-top{gap:8px;width:100%;justify-content:center}.pager .pg-step{padding:0 12px;min-width:44px;min-height:44px}.pager .pg-of{min-width:104px;text-align:center}.pager .pg-n{min-width:44px;min-height:44px;padding:0 8px}.pager .pg-nums{gap:6px;justify-content:center}.pager .pg-jump{gap:8px;justify-content:center}}
+/* Paginated lists scroll below the sticky nav when the pager changes page. */
+[data-pg]{scroll-margin-top:90px}
 
 /* Dark indigo 2A header theme (Dec 11 2026), site-wide: nav, menu sheet, page title (h1) font and subtitle color, page-top glow. Dark mode only for colors; the Space Grotesk h1 applies in both themes. */
 h1{font-family:"Space Grotesk",Inter,"Inter Fallback",system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700}

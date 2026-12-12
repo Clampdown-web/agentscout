@@ -268,7 +268,9 @@ def launch_page(tools, start, end, wid, current):
     other = " · ".join(f'<a href="{w}.html">{e(w)}</a>' for w in weeks if w != wid)
     if current:
         other = f'<a href="{wid}.html">This week’s archive</a>' + ((" · " + other) if other else "")
-    pages = [rows[i:i + PAGE_SIZE] for i in range(0, len(rows), PAGE_SIZE)] or [[]]
+    # TASK-28: one page per week; the shared 12-per-page pager (pagination.js)
+    # pages the full list client-side, so no server-side 100-item chunks.
+    pages = [rows]
     npages = len(pages)
     indexable = current or len(rows) >= 10
     urls = []
@@ -326,17 +328,6 @@ def launch_page(tools, start, end, wid, current):
                 f'<a class="btn" href="{tool_url}">View</a></div></li>'
             )
             list_items.append({"@type": "ListItem", "position": pos, "name": x["name"], "url": f"{B}tools/{x['slug']}.html"})
-        def href(k):
-            return _page_name(wid, current, k) if 1 <= k <= npages else ""
-        pager = ""
-        if npages > 1:
-            prev_h, next_h = href(n - 1), href(n + 1)
-            bits = [f'<span>Page {n} of {npages}</span>']
-            if prev_h:
-                bits.append(f'<a class="btn" href="{prev_h}" rel="prev">Previous</a>')
-            if next_h:
-                bits.append(f'<a class="btn" href="{next_h}" rel="next">Next</a>')
-            pager = f'<p class="lb-pager">{"".join(bits)}</p>'
         body = f'''<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Launches</a> / {e(label)}</div>
 <section class="lb-board calm">
 <header class="lb-hero">
@@ -350,11 +341,10 @@ def launch_page(tools, start, end, wid, current):
 </header>
 <div class="lb-qa"><p><b>Quick answer:</b> {qa}</p></div>
 <p class="lb-ctas"><a class="btn lb-cta lb-cta-new" href="../new.html">New tools</a><a class="btn lb-cta lb-cta-free" href="../submit.html">Submit free</a><a class="btn lb-cta lb-cta-fast" href="{FAST}">Fast-Track ($15)</a></p>
-{pager}
-<ol class="lb-grid">{"".join(items) or "<li>No tools were added in this week.</li>"}</ol>
-{pager}
+<ol class="lb-grid" data-pg>{"".join(items) or "<li>No tools were added in this week.</li>"}</ol>
 <p class="muted">Other weeks: {other or "—"}</p>
-</section>'''
+</section>
+<script src="../pagination.js?v={__import__("build_tasks").ASSET_V}" defer></script>'''
         ld = {"@context": "https://schema.org", "@graph": [
             {"@type": "CollectionPage", "name": h1, "description": desc, "url": canon},
             {"@type": "ItemList", "name": h1, "numberOfItems": len(chunk), "itemListElement": list_items},
@@ -373,12 +363,7 @@ def launch_page(tools, start, end, wid, current):
             extra += '<meta name="robots" content="index, follow">'
         else:
             extra += '<meta name="robots" content="noindex,follow">'
-        if current and n == 2:
-            extra += f'<link rel="prev" href="{B}launches/">'
-        elif href(n - 1):
-            extra += f'<link rel="prev" href="{B}launches/{href(n - 1)}">'
-        if href(n + 1):
-            extra += f'<link rel="next" href="{B}launches/{href(n + 1)}">'
+        # TASK-28: one page per week, so there are no prev/next pages.
         if extra:
             page = page.replace("</head>", extra + "</head>", 1)
         finish_page(path, page)
@@ -745,10 +730,13 @@ def main():
     import build_seo_new
     build_seo_new.unify_all_nav_and_footer()
     build_status.write_link_status_forward()
-    products = open("api/products.json", encoding="utf-8").read()
-    if "28EfZidhp6lp9l3aDFe7m0f" in products or "6oU8wQ4KT4dh0OxeTVe7m0b" in products or "5kQ28s1yH5hl8gZ8vxe7m0c" in products:
+    # TASK-28 fix (pre-existing bug): the local name `products` shadowed the
+    # module-level products() called above, so main() crashed with
+    # UnboundLocalError before reaching sitemap(). Renamed the local.
+    products_json = open("api/products.json", encoding="utf-8").read()
+    if "28EfZidhp6lp9l3aDFe7m0f" in products_json or "6oU8wQ4KT4dh0OxeTVe7m0b" in products_json or "5kQ28s1yH5hl8gZ8vxe7m0c" in products_json:
         raise SystemExit("retired checkout is still in products.json")
-    if BS.STRIPE_99 not in products:
+    if BS.STRIPE_99 not in products_json:
         raise SystemExit("$99 sponsor checkout missing from products.json")
     print("growth build done", len(extra), "urls")
 

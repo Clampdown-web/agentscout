@@ -133,7 +133,7 @@ def pages(t):
               f'<p class="lede" style="margin-left:0;text-align:left">{e(intro)} Here are the {n:,} we list, ranked.</p>{_gnote}{facts}'
               f'<p class="muted" style="margin:0 0 18px"><strong>How we ranked them:</strong> each server here is listed in our <a href="../categories/mcp-servers.html">MCP servers category</a> and its listing says it does this job. We order them by the GitHub stars recorded on each listing, then visitor star ratings, then the most recent code push to the repo, then listing maturity. Servers without a tracked public repo come last. Links checked {asof}. No paid placements.</p>'
               f'<h2 {H2}>The {n:,} MCP servers for {e(job)}, ranked</h2>'
-              f'{X._mrr().responds_bar()}{X._mrr().responds_script("../")}<ol class="grid" data-responds-list style="padding:0;margin:0">{"".join(item(i+1,x) for i,x in enumerate(it))}</ol>'
+              f'{X._mrr().responds_bar()}{X._mrr().responds_script("../")}<ol class="grid" data-pg data-responds-list style="padding:0;margin:0">{"".join(item(i+1,x) for i,x in enumerate(it))}</ol>'
               f'<p style="margin:18px 0 0"><a href="{flink(kw)}">Filter these live in the directory</a>: MCP servers matching “{e(kw)}”, sorted by GitHub stars. You can add pricing and open-source filters there.</p>'
               f'<h2 {H2}>How to choose</h2><ul>{"".join(f"<li>{e(b)}</li>" for b in how)}<li>Only connect servers you trust: an MCP server can read and act on whatever its credentials allow.</li></ul>'
               f'<h2 {H2}>FAQ</h2>{fq}'

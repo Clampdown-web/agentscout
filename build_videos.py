@@ -385,7 +385,7 @@ pills.forEach(function(btn){
         '</div>'
         f'<p id="vh-status" class="muted" style="margin:0;font-size:13px" role="status" aria-live="polite">Showing {len(guides)} of {len(guides)} video guides</p>'
         '</div>'
-        '<div class="vh-grid">' + "".join(cards_html) + '</div>'
+        '<div class="vh-grid" data-pg>' + "".join(cards_html) + '</div>'
         '<section style="margin:28px 0">'
         '<h2 style="font-size:20px;margin:0 0 6px">6 Builder Pro Tips for Production AI Agent Stacks</h2>'
         f'<p class="muted" style="margin:0 0 14px;font-size:14px">Battle-tested shortcuts from running AgentScout\'s daily verification pipeline across <span data-live-tools>{n_tools:,}+</span> tools and <span data-live-mcp>{n_mcp:,}+</span> MCP servers.</p>'

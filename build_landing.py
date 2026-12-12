@@ -360,7 +360,7 @@ def search_pages(t,m,asof):
         body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Popular lists</a> / {e(h)}</div>{_sec}<h1 style="text-align:left;margin-left:0">{e(h)} (2026)</h1>'
               f'<p class="lede" style="margin-left:0;text-align:left">{e(intro)} {"Here are the top "+str(len(items))+" of "+str(n) if n>len(items) else "Here are all "+str(n)} from the AgentScout directory.</p>{gnote}{facts}'
               f'<p class="muted" style="margin:0 0 18px"><strong>How we picked and ranked:</strong> tools are matched by category, the pricing each maker states and what each tool says it does. They are ranked by GitHub stars as recorded on each listing (link checks {asof}); tools without a tracked repo follow, by listing maturity. No paid placements.</p>'
-              f'{_bar}<ol class="grid"{_attr} style="padding:0;margin:0">{"".join(BB.item(i+1,x) for i,x in enumerate(items))}</ol>'
+              f'{_bar}<ol class="grid" data-pg{_attr} style="padding:0;margin:0">{"".join(BB.item(i+1,x) for i,x in enumerate(items))}</ol>'
               f'{_cta}<h2 style="font-size:18px;margin:36px 0 6px">FAQ</h2>{fq}'
               f'<p style="margin-top:28px">Related: {" · ".join(rel)}</p>'+(f'<p>Similar searches: {sibh}</p>' if sibh else "")+(f'<p>By role: {roleh}</p>' if roleh else "")+
               f'<p><a href="./">All popular searches</a> · <a href="../for/">AI agents by role</a> · <a href="../free-tools.html">Free tools</a></p>'
@@ -385,7 +385,7 @@ def search_pages(t,m,asof):
     tiles="".join(f'<a class="card" href="{a[0]}.html"><div class="ct"><h3>{e(a[1])}</h3></div><p>{a[3]} tools · {e(", ".join(x["name"] for x in a[4][:3]))}</p></a>' for a in made)
     ld={"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"url":canon,"hasPart":[{"@type":"WebPage","name":a[1],"url":f"{B}s/{a[0]}.html"} for a in made]}
     body=(f'<div class="crumb"><a href="../">AgentScout</a> / Popular lists</div><section class="calm"><h1 style="text-align:left;margin-left:0">Popular AI agent tool lists</h1>'
-          f'<p class="lede" style="margin-left:0;text-align:left">Quick answers to the searches people make most, each built from the AgentScout directory with the ranking method stated.</p><div class="grid">{tiles}</div>'
+          f'<p class="lede" style="margin-left:0;text-align:left">Quick answers to the searches people make most, each built from the AgentScout directory with the ranking method stated.</p><div class="grid" data-pg>{tiles}</div>'
           f'<p style="margin-top:24px">See also: <a href="../for/">AI agents by role</a> · <a href="../best/">Best lists</a> · <a href="../tasks/">AI agents by task</a> · <a href="../free-tools.html">Free tools</a></p></section>')
     open("s/index.html","w").write(X.shell("../",title,desc,canon,body,ld))
     return [canon]+[f"{B}s/{a[0]}.html" for a in made if a[0] not in NOINDEX_SEARCH],made
@@ -400,7 +400,7 @@ def role_pages(t,m,made):
             items=[y for y in m[task][1] if live(y)][:6]  # build_tasks order: category match, use-case match, then stars
             allitems+=[x for x in items if x["slug"] not in seen]; seen|={x["slug"] for x in items}
             body_s+=(f'<h2 style="font-size:18px;margin:32px 0 6px">{e(hd)}</h2><p class="muted" style="margin:0 0 10px;font-size:14px">{e(m[task][0][5])} <a href="../tasks/{task}.html">All {len(m[task][1]):,} tools →</a></p>'
-                     f'<ul style="list-style:none;padding:0;margin:0">{"".join(mini(x) for x in items)}</ul>')
+                     f'<ul style="list-style:none;padding:0;margin:0" data-pg>{"".join(mini(x) for x in items)}</ul>')
         n=len(seen)
         if n<10: print('skip role page (too few tools):',s,n); continue
         desc=f"{h} in 2026: {n:,} picks across {len(secs)} jobs, including {', '.join(x['name'] for x in allitems[:3])}. Link-checked; pricing as makers state it."
@@ -452,7 +452,7 @@ def role_pages(t,m,made):
     tiles="".join(f'<a class="card" href="{s}.html"><div class="ct"><h3>For {e(who)}</h3></div><p>{n} tools picked</p></a>' for s,who,h,n in info)
     ld={"@context":"https://schema.org","@type":"CollectionPage","name":title,"description":desc,"url":canon,"hasPart":[{"@type":"WebPage","name":h,"url":f"{B}for/{s}.html"} for s,_,h,_ in info]}
     body=(f'<div class="crumb"><a href="../">AgentScout</a> / By role</div><section class="calm"><h1 style="text-align:left;margin-left:0">AI agents by role</h1>'
-          f'<p class="lede" style="margin-left:0;text-align:left">Pick your job and see the AI agent tools that fit the work you actually do, grouped by task.</p><div class="grid">{tiles}</div>'
+          f'<p class="lede" style="margin-left:0;text-align:left">Pick your job and see the AI agent tools that fit the work you actually do, grouped by task.</p><div class="grid" data-pg>{tiles}</div>'
           f'<p style="margin-top:24px">See also: <a href="../s/">Popular lists</a> · <a href="../tasks/">AI agents by task</a> · <a href="../best/">Best lists</a> · <a href="../free-tools.html">Free tools</a></p></section>')
     open("for/index.html","w").write(X.shell("../",title,desc,canon,body,ld))
     return [canon]+urls,info

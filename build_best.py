@@ -101,7 +101,7 @@ def page(t,P,asof):
     body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Best lists</a> / {e(h)}</div><section class="calm"><h1 style="text-align:left">{e(h)} (2026)</h1>'
           f'<p class="lede" style="margin-left:0;text-align:left">{e(intro)} Below are {more} in the AgentScout directory, ranked.</p>'
           f'<p class="muted" style="margin:0 0 18px"><strong>How we ranked:</strong> {method(how,asof)}</p>'
-          f'{bar}<ol class="grid"{attr} style="padding:0;margin:0">{"".join(item(i+1,x) for i,x in enumerate(items))}</ol>'
+          f'{bar}<ol class="grid" data-pg{attr} style="padding:0;margin:0">{"".join(item(i+1,x) for i,x in enumerate(items))}</ol>'
           f'<h2 style="font-size:16px;margin:32px 0 10px">Browse by category</h2><div class="badges">{catl}</div>'
           f'<h2 style="font-size:16px;margin:24px 0 8px">Related</h2><ul class="guide-list">{"".join(f"<li>{a}</li>" for a in related)}</ul>'
           f'<p style="margin-top:12px"><a href="./">All best lists →</a></p>'
@@ -122,7 +122,7 @@ def hub(t,made,alt=()):
           f'{_sh}'
           f'<ul class="guide-list"><li><a href="../tasks/">AI agents by task</a></li><li><a href="../categories/">All categories</a></li><li><a href="../compare/">Comparisons</a></li></ul>'
           f'<figure style="margin:18px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-radar-infographic-poster.png" style="display:block;width:100%;height:auto;max-width:100%"><source src="../assets/animations/agentscout-radar-infographic.mp4" type="video/mp4"></video></figure>'
-          f'<h2 style="font-size:16px;margin:24px 0 10px">Ranked lists</h2><div class="grid">{tiles}</div><h2 style="font-size:16px;margin:32px 0 10px">MCP and coding guides</h2><div class="grid">{old}</div>'
+          f'<h2 style="font-size:16px;margin:24px 0 10px">Ranked lists</h2><div class="grid" data-pg>{tiles}</div><h2 style="font-size:16px;margin:32px 0 10px">MCP and coding guides</h2><div class="grid" data-pg>{old}</div>'
           +(f'<h2 id="alternatives" style="font-size:16px;margin:32px 0 10px">Tool alternatives ({len(alt)})</h2><div class="badges">'+"".join(f'<a class="b uc" href="{sl}.html">{e(x["name"])} alternatives</a>' for x,sl,_ in sorted(alt,key=lambda z:z[0]["name"].lower()))+'</div>' if alt else "")
           +'</section>')
     open("best/index.html","w").write(X.shell("../",title,desc,canon,body,ld)); return canon
@@ -239,7 +239,7 @@ def mcp_2026_page(t):
           f'<p class="lede" style="margin-left:0;text-align:left">These are the top {len(ranked):,} of {len(pool):,} MCP servers in the AgentScout directory that also have a row in status.json, ranked.</p>'
           f'<p class="muted" style="margin:0 0 18px"><strong>How we ranked:</strong> {e(MCP2026_RULE)}</p>'
           f'{verify}'
-          f'{_hm.responds_bar()}{_hm.responds_script("../")}<ol class="grid" data-responds-list style="padding:0;margin:0">{"".join(rows)}</ol>'
+          f'{_hm.responds_bar()}{_hm.responds_script("../")}<ol class="grid" data-pg data-responds-list style="padding:0;margin:0">{"".join(rows)}</ol>'
           f'<h2 style="font-size:16px;margin:32px 0 10px">FAQ</h2>{fq}'
           f'<p style="margin-top:24px">More</p><ul class="guide-list"><li><a href="./">All best lists</a></li><li><a href="../mcp/">MCP servers by task</a></li><li><a href="open-source-mcp-servers.html">Open-source MCP servers</a></li><li><a href="../categories/mcp-servers.html">All MCP servers</a></li></ul>'
           f'<p class="disclose">Stars and pricing come from each AgentScout listing. Status and check times come from status.json. Nothing else on this list is estimated.</p></section>')

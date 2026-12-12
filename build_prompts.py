@@ -445,7 +445,7 @@ def run():
         f'<span>{esc(CATS[c][1])}</span><span>{len(by_cat[c])} prompts \u2192</span></a>'
         for c in CATS)
     sections = "".join(
-        f'<h2 id="{c}">{esc(CATS[c][0])}</h2><div class="pr-grid">'
+        f'<h2 id="{c}">{esc(CATS[c][0])}</h2><div class="pr-grid" data-pg>'
         + "".join(_card(p) for p in by_cat[c]) + '</div>'
         for c in CATS)
     body = (CSS + '<div class="crumb"><a href="../index.html">AgentScout</a> / Prompt library</div>'
@@ -479,7 +479,7 @@ def run():
                 f'<a href="index.html">Prompt library</a> / {esc(name)}</div>'
                 f'<h1>{esc(name)} prompts</h1><p class="lede">{esc(blurb)}</p>'
                 f'{_tabs(c)}'
-                '<div class="pr-grid">' + "".join(_card(p) for p in by_cat[c]) + '</div>'
+                '<div class="pr-grid" data-pg>' + "".join(_card(p) for p in by_cat[c]) + '</div>'
                 f'<p>More prompts: <a href="index.html">All prompts</a> \u00b7 {others}</p>'
                 f'{_cta()}{_related(c)}' + JS)
         canon = f"{SITE}/{D}/{c}.html"

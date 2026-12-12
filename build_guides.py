@@ -1253,7 +1253,7 @@ def _hub_body():
         '<p class="lede" style="margin-left:0;text-align:left;max-width:68ch">These how-to guides are for owners and builders who need to choose a tool, not collect a list of names. Each one answers one decision in plain language, says what was checked, and leaves out a price or a claim that was not on a listing.</p>'
         '<p style="margin:0 0 12px;max-width:68ch">Choosing AI agents for a business covers the first job to hand off, what the listings charge, and a one-week test before you commit. Browsers for agents covers when you need a live browser, the split between a local browser and a cloud browser, and how a browser MCP server connects to an assistant such as Claude or Cursor. Crawling sites for agents covers turning pages into text a model can read, and when a crawl is the wrong tool. Automating workflows covers which steps should stay rules, which steps can use an agent, and how to keep a person on anything that sends, pays, or deletes.</p>'
         '<p style="margin:0 0 16px;max-width:68ch">If a tool you use is missing, <a href="../submit.html">submit it</a>. To look across the rest of the directory, <a href="../categories/">browse categories</a>.</p>'
-        '<ul class="guide-list">'
+        '<ul class="guide-list" data-pg>'
         + "".join(f'<li><a href="{g["slug"]}.html">{e(g["h1"])}</a></li>' for g in GUIDES)
         + "</ul>"
         '<h2 style="font-size:18px;margin:28px 0 8px">Elsewhere on AgentScout</h2>'
