@@ -1483,3 +1483,26 @@ html[data-theme=dark] nav.sitenav .mtitle{font-family:"Space Grotesk",Inter,syst
 html[data-theme=dark] nav.sitenav .mtop{border-bottom:1px solid rgba(129,140,248,.14)}
 html[data-theme=dark] nav.sitenav .mcta{border-color:rgba(129,140,248,.28);background:linear-gradient(180deg,rgba(99,102,241,.18),rgba(17,20,34,.8))}
 html[data-theme=dark] body:not(.home){background-color:#0B0D14;background-image:radial-gradient(900px 420px at 18% -10%,rgba(99,102,241,.34) 0%,rgba(99,102,241,0) 62%),radial-gradient(700px 380px at 88% 8%,rgba(34,211,238,.14) 0%,rgba(34,211,238,0) 60%),linear-gradient(180deg,#0B0E1C 0%,#0E1122 55%,#0B0D14 100%);background-size:100% 380px,100% 380px,100% 380px;background-repeat:no-repeat}
+
+/* Footer flattening (TASK-30, Dec 11 2026): link groups become compact horizontal
+   rows (label + wrapped inline links) matching the .footmeta rhythm, instead of
+   tall vertical columns. Identical block appended to home-mobile.css (homepage
+   loads it after styles.css). All links preserved; 36px rows match .footmeta. */
+footer.footcols{padding:36px 0 28px}
+footer.footcols .wrap{gap:18px}
+footer.footcols .footgrid{display:flex;flex-direction:column;gap:14px;width:100%;margin:0}
+footer.footcols .footcol{display:flex;flex-flow:row wrap;align-items:center;column-gap:18px;row-gap:2px;max-width:none;text-align:left}
+footer.footcols .footcol h2{flex:0 0 100px;width:auto;margin:0;text-align:left}
+footer.footcols .footcol a{display:inline-flex;align-items:center;justify-content:flex-start;width:auto;min-height:36px;padding:4px 0;font-size:14px;text-align:left}
+footer.footcols .footspan{display:flex;flex-flow:row wrap;align-items:center;justify-content:flex-start;gap:2px 18px;padding-left:118px}
+footer.footcols .footspan a{display:inline-flex;align-items:center;justify-content:flex-start;width:auto;min-height:36px;padding:4px 0;font-size:14px;text-align:left}
+footer.footcols .footpop{display:flex;flex-flow:row wrap;justify-content:flex-start;align-items:center;width:100%;margin:0;padding:10px 16px;gap:2px 18px;text-align:left}
+footer.footcols .footpop-label{flex:0 0 84px;width:auto;margin:0;text-align:left}
+footer.footcols .footpop a{display:inline-flex;align-items:center;justify-content:flex-start;min-height:36px;padding:4px 0}
+@media(max-width:640px){
+  footer.footcols .footcol{column-gap:14px}
+  footer.footcols .footcol h2{flex-basis:84px;font-size:11px}
+  footer.footcols .footspan{padding-left:98px;gap:2px 14px}
+  footer.footcols .footpop{gap:2px 14px;padding:10px 14px}
+  footer.footcols .footpop-label{flex-basis:70px;font-size:11px}
+}
