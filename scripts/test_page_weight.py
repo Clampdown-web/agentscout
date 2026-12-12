@@ -69,7 +69,9 @@ class HomepageCatalogTest(unittest.TestCase):
         if week < 0:
             week = html.find('<h2 class="rgroup">Earlier this month')
         dated = html[week:] if week >= 0 else html
-        cards = len(re.findall(r'<a class="card rcard"', dated))
+        # TASK-28 wraps the card in a div and pages the grid. The dated list is
+        # still one card per full listing.
+        cards = len(re.findall(r'class="card rcard"', dated))
         self.assertLessEqual(cards, NEW_DATED_CARDS_MAX)
         self.assertGreater(cards, 0)
         self.assertIn("catalog-only", html)

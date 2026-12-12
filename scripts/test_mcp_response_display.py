@@ -177,12 +177,24 @@ class PageTests(unittest.TestCase):
         self.assertIn(f"{tools:,}", home)
         self.assertIn(f"{total:,}", home)
 
-    def test_deferred_category_cards_carry_the_same_badge(self):
-        data = json.loads((ROOT / "categories" / "mcp-servers.more.json").read_text(encoding="utf-8"))
-        blob = data["g0"]
+    def test_paginated_category_cards_carry_the_same_badge(self):
+        # TASK-28 renders the whole MCP category in the page and pages it
+        # 12 at a time (data-pg + pagination.js). The deferred
+        # categories/mcp-servers.more.json file is gone.
+        more = ROOT / "categories" / "mcp-servers.more.json"
+        self.assertFalse(more.is_file())
+        page = (ROOT / "categories" / "mcp-servers.html").read_text(encoding="utf-8")
+        self.assertIn('src="../pagination.js?v=', page)
+        grid = re.search(
+            r'<div class="grid" data-pg id="cgrid">(.*?)</div>\s*<h2',
+            page,
+            re.S,
+        )
+        self.assertIsNotNone(grid, "categories/mcp-servers.html has no paginated #cgrid")
+        blob = grid.group(1)
         self.assertGreater(blob.count('data-mcp-health="1">Not yet checked</span>'), 1000)
         self.assertIn('data-resp="0"', blob)
-        # Once a server has MIN_PROBES counted checks its deferred card may sort
+        # Once a server has MIN_PROBES counted checks its card may sort
         # by rate (data-resp="1"). Each such card must carry the rate, a thick
         # enough sample, and the matching "Responded x/n" badge.
         cards = re.findall(r'<a class="card tile"[^>]*data-resp="[01]"[^>]*>.*?</a>', blob, re.S)
