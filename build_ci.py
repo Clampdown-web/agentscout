@@ -111,7 +111,7 @@ def pages(t):
           f'<p class="lede" style="margin-left:0;text-align:left">Agent skills are folders of instructions and scripts (a SKILL.md plus files) that coding agents load when a task needs them. '
           f'Here are {k} skills from the AgentScout directory, each with the install command copied from its official README on {CHECKED}. Anthropic\'s own example skills install in Claude Code with '
           f'<code>/plugin marketplace add anthropics/skills</code> (<a href="https://github.com/anthropics/skills" rel="noopener noreferrer" target="_blank">README</a>).</p>'
-          +"".join(rows)+'<p class="disclose">Read a skill before you install it: skills can run scripts on your machine. Know a skill we should add? <a href="../submit.html">Submit it free</a>.</p>')
+          +'<div data-pg data-pg-item=":scope > section">'+"".join(rows)+'</div><p class="disclose">Read a skill before you install it: skills can run scripts on your machine. Know a skill we should add? <a href="../submit.html">Submit it free</a>.</p>')
     canon=B+"skills/"
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon},
         {"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{B}tools/{s}.html","name":bs[s]["name"]} for i,(s,*_) in enumerate([r for r in SKILLS if r[0] in bs])]}]}

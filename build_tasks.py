@@ -121,13 +121,13 @@ def _grid(items,task=None):
     nd=sum(1 for x in items if build_extras.is_disc(x))
     bar=(build_extras.disc_toggle()+'<p class="count">'+build_extras.disc_count_html(len(items), nd)+'</p>') if nd else ""
     r=build_subtasks.sections(items,task=task)
-    if not r: return bar+f'<div class="grid">{"".join(card(x) for x in build_extras.newfirst(items))}</div>'
+    if not r: return bar+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(items))}</div>'
     secs,other=r
     chips='<div class="badges stchips" role="navigation" aria-label="Sub-tasks" style="margin:10px 0 4px">'+"".join(f'<a class="b uc" href="#st-{sl}">{e(l[0].upper()+l[1:])} ({len(v):,})</a>' for sl,l,v in secs)+(f'<a class="b uc" href="#st-more">More tools ({len(other):,})</a>' if other else "")+('<a class="b uc" href="#repos">GitHub repos</a>' if len(build_subtasks.repo_rows(items)[0])>=3 else "")+'</div>'
     sp={(p_,sub):sl for sl,p_,sub,_ in SUBP}
     h=lambda i,l,n:f'<h2 id="st-{i}" style="font-size:18px;margin:32px 0 10px;scroll-margin-top:84px">{e(l)} <span style="color:var(--muted);font-weight:400">({n:,})</span>'+(f' <a href="{sp[(task,i)]}.html" style="font-size:14px;font-weight:500;margin-left:6px">See the full list →</a>' if (task,i) in sp else "")+'</h2>'
-    out=bar+chips+"".join(h(sl,l[0].upper()+l[1:],len(v))+f'<div class="grid">{"".join(card(x) for x in build_extras.newfirst(v))}</div>' for sl,l,v in secs)
-    if other: out+=h("more","More tools",len(other))+f'<div class="grid">{"".join(card(x) for x in build_extras.newfirst(other))}</div>'
+    out=bar+chips+"".join(h(sl,l[0].upper()+l[1:],len(v))+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(v))}</div>' for sl,l,v in secs)
+    if other: out+=h("more","More tools",len(other))+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(other))}</div>'
     return out
 SUBP=[]
 def _existing_sets():
@@ -306,7 +306,7 @@ def pages(t):
     canon=B+"tasks/"; title=f"AI Agents by Task: {len(m)} Jobs, Best Tools for Each · AgentScout"
     desc=f"Find the best AI agents for {len(m)} tasks, from writing code and browsing the web to voice agents, research and customer support."[:158]
     tiles="".join(f'<a class="card" href="{s}.html"><div class="ct"><h3>{e(_cap(T[1]))}</h3></div><p>{len(items):,} tools · {e(", ".join(x["name"] for x in items[:3]))}</p></a>' for s,(T,items) in sorted(m.items(),key=lambda kv:kv[1][0][1]))
-    body=f'<div class="crumb"><a href="../">AgentScout</a> / Tasks</div><section class="calm"><h1 style="text-align:left">AI agents by task</h1><p class="lede" style="margin-left:0;text-align:left">Start from the job you need done. {len(m)} tasks, each with the agent tools that handle it.</p><figure style="margin:18px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-workflow-infographic-poster.png" style="display:block;width:100%;height:auto;max-width:100%"><source src="../assets/animations/agentscout-workflow-infographic.mp4" type="video/mp4"></video></figure><div class="grid">{tiles}</div>{_subindex(m)}</section>'
+    body=f'<div class="crumb"><a href="../">AgentScout</a> / Tasks</div><section class="calm"><h1 style="text-align:left">AI agents by task</h1><p class="lede" style="margin-left:0;text-align:left">Start from the job you need done. {len(m)} tasks, each with the agent tools that handle it.</p><figure style="margin:18px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-workflow-infographic-poster.png" style="display:block;width:100%;height:auto;max-width:100%"><source src="../assets/animations/agentscout-workflow-infographic.mp4" type="video/mp4"></video></figure><div class="grid" data-pg>{tiles}</div>{_subindex(m)}</section>'
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"AI agents by task","description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Tasks","item":canon}]},{"@type":"VideoObject","name":"3-Stage Autonomous AI Agent & MCP Production Pipeline","description":"Animated architecture breakdown showing how engineering teams chain MCP context servers, coding agents, and browser verification across tasks.","thumbnailUrl":B+"assets/animations/agentscout-workflow-infographic-poster.png","contentUrl":B+"assets/animations/agentscout-workflow-infographic.mp4","uploadDate":"2026-10-26T17:00:00-07:00","duration":"PT20S"}]}
     open("tasks/index.html","w").write(shell("../",title,desc,canon,body,ld)); urls.insert(0,canon)
     urls+=_subpages_write(m)
@@ -539,8 +539,8 @@ NL=('<section id="nlblock" class="nlwrap"><div class="wrap"><div class="nlbox"><
     '<a class="btn" href="https://x.com/intent/user?screen_name=AgentScoutHQ" target="_blank" rel="noopener noreferrer">Follow @AgentScoutHQ ↗</a>'
     '</div>'
     '</div></div></section>')  # compact lead-magnet + X funnel card (Oct 26 2026)
-ASSET_V = "202612100033"  # bump when app.js/styles.css/home-mobile.css/consent.js change
-_ASSET_FILES = r"app\.js|styles\.css|home-mobile\.css|track\.js|compare-picker\.js|consent\.js|share\.js|reviews\.js|submit-turnstile\.js"
+ASSET_V = "202612120029"  # bump when app.js/styles.css/home-mobile.css/consent.js/pagination.js/home-critical.css change
+_ASSET_FILES = r"app\.js|styles\.css|home-mobile\.css|track\.js|compare-picker\.js|consent\.js|share\.js|reviews\.js|submit-turnstile\.js|home-critical\.css|pagination\.js"
 def stamp(s):
     """Put the current styles.css/app.js/home-mobile.css cache-bust on a page a generator just wrote.
 
@@ -964,6 +964,14 @@ def ensure_shared_scripts(f, s, d):
     track=_src_script(s, "track.js")
     if "consent.js" not in s and track:
         s=s[:track.start()]+_defer_script(track.group(1), "consent.js")+s[track.start():]
+    # TASK-28: shared 12-per-page pagination on listing pages only. A page
+    # opts in with a bare data-pg attribute on a list container; the
+    # data-pg(?!=) test keeps the homepage out (its inline pager writes
+    # data-pg="..." in JS, and index.html never carries the attribute).
+    if f != "index.html" and re.search(r'data-pg(?!=)', s) and "pagination.js" not in s:
+        anch=_src_script(s, "track.js") or _src_script(s, "app.js")
+        if anch:
+            s=s[:anch.end()]+_defer_script(anch.group(1), "pagination.js")+s[anch.end():]
     # Hand-written bot template pages (github.html, codex-security.html) shipped share.js and never app.js.
     # Keep share.js in the non-defer form the rest of bot-templates/*.html uses.
     if f.startswith("bot-templates/") and "share.js?v=" not in s and "track.js?v=" in s:

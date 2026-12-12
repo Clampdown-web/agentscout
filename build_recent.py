@@ -114,7 +114,7 @@ def _new_body(t):
       n=sum(len(days[d]) for d in ds)
       body+=f'<h2 class="rgroup">{label} <span class="muted">· {n} tool{"s" if n!=1 else ""}</span></h2>'
       for d in ds:
-        xs=days[d]; body+=f'<h2 class="rday">{e(fmt(d))} <span class="muted">· {len(xs)} tool{"s" if len(xs)!=1 else ""}</span></h2><div class="grid rgrid">'+"".join(card(x,"") for x in xs)+'</div>'
+        xs=days[d]; body+=f'<h2 class="rday">{e(fmt(d))} <span class="muted">· {len(xs)} tool{"s" if len(xs)!=1 else ""}</span></h2><div class="grid rgrid" data-pg>'+"".join(card(x,"") for x in xs)+'</div>'
     body+='</section>'
     ld={"@context":"https://schema.org","@type":"CollectionPage","name":"New AI agent tools","url":B+"new.html","mainEntity":{"@type":"ItemList","itemListElement":[{"@type":"ListItem","position":i+1,"url":f"{B}tools/{x['slug']}.html","name":x["name"]} for i,x in enumerate(shown[:50])]}}
     return body,ld

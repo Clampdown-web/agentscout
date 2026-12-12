@@ -159,7 +159,7 @@ def pages(t):
         for i,s in enumerate(L):
             if i<cap: out.append(row(i+1,bs[s],stat(s),arrow(k,s,i+1,prev)))
             elif s in ex: out.append(row(i+1,bs[s],stat(s),"",True))
-        return f'<ol class="lbl">{"".join(out)}</ol>' if out else ""
+        return f'<ol class="lbl" data-pg>{"".join(out)}</ol>' if out else ""
     fe='<div class="lbe lbf" hidden><p>No ranked tools match these filters yet.</p><p><a class="btn primary" href="../#directory">Browse the directory</a></p></div>'
     empty=lambda msg,cls="":f'<div class="lbe{cls}"><p>{msg}</p><p><a class="btn primary" href="../#directory">Find a tool you use and rate it</a></p></div>'
     p1=(ol("top",top,TOPN,lambda s:both(bs[s],R[s])) if top else empty("No tools have been rated yet. Be the first to rate one."))+fe

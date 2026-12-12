@@ -212,7 +212,7 @@ def pages(t):
         f'</div>'
         f'</div>'
         # 4 Individual Bots + Custom Bot Drop Card
-        f'<div id="bot-packages" class="bs-grid">'
+        f'<div id="bot-packages" class="bs-grid" data-pg>'
         # Card 1
         f'<article id="ops-monitoring-bot" class="bs-card neon-lime" data-bs-cat="ops">'
         f'<div><div class="bs-card-top"><span class="bs-price" style="color:#a3e635;text-shadow:0 0 14px rgba(163,230,53,.45)">$39 <small>one-time · sold separately</small></span><span class="bs-tag" style="background:rgba(132,204,22,.22);border:1.5px solid #a3e635;color:#ecfccb;box-shadow:0 0 12px rgba(132,204,22,.4)">🟢 Bot #1 · Neon Lime</span></div>'

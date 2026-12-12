@@ -108,7 +108,7 @@ def pages(t):
     for ym,its in sorted(months.items(),reverse=True):
         d="../../../"; canon=f"{B}news/{ym[:4]}/{ym[5:]}/"; days={}
         for x in its: days.setdefault(_ptd(x["date"]),[]).append(x)
-        lis="".join(f'<h2 class="nday">{datetime.date.fromisoformat(dd).strftime("%A, %B %-d, %Y")}</h2><ol class="nlist">'+"".join(f'<li class="nitem"><h3><a href="{d}{x["page"]}">{e(x["title"])}</a></h3><p class="nsum">{e(x["summary"])}</p><span class="nm">{e(x["source"])}</span></li>' for x in days[dd])+"</ol>" for dd in sorted(days,reverse=True))
+        lis="".join(f'<h2 class="nday">{datetime.date.fromisoformat(dd).strftime("%A, %B %-d, %Y")}</h2><ol class="nlist" data-pg>'+"".join(f'<li class="nitem"><h3><a href="{d}{x["page"]}">{e(x["title"])}</a></h3><p class="nsum">{e(x["summary"])}</p><span class="nm">{e(x["source"])}</span></li>' for x in days[dd])+"</ol>" for dd in sorted(days,reverse=True))
         title=f"AI agent news, {_month(ym)} · AgentScout"; desc=f"All {len(its)} AI agent news stories AgentScout covered in {_month(ym)}, each with a short summary in our own words and a link to the source."
         nl = ""
         if ym == "2026-10":
@@ -127,7 +127,7 @@ def pages(t):
     title="AI agent news archive · AgentScout"; desc=f"Every AI agent news story AgentScout has covered ({len(items)} so far), by month, with summaries in our own words and links to the sources."
     body=(f'<div class="crumb"><a href="{d}">AgentScout</a> / <a href="{d}news.html">Agent news</a> / Archive</div><section class="calm prose"><h1 style="text-align:left">AI agent news archive</h1>'
           f'<p class="lede" style="margin-left:0;text-align:left">{len(items)} stories so far. Each one has its own page with a summary, related tools and the source link. For today\'s stories, see <a href="{d}news.html">Agent news</a>.</p>'
-          f'<h2 style="font-size:18px;margin:24px 0 8px">By month</h2><ul>{rows}</ul><h2 style="font-size:18px;margin:24px 0 8px">Latest stories</h2><ul>{latest}</ul></section>')
+          f'<h2 style="font-size:18px;margin:24px 0 8px">By month</h2><ul data-pg>{rows}</ul><h2 style="font-size:18px;margin:24px 0 8px">Latest stories</h2><ul data-pg>{latest}</ul></section>')
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Agent news","item":B+"news.html"},{"@type":"ListItem","position":3,"name":"Archive","item":canon}]}]}
     os.makedirs("news",exist_ok=True); open("news/index.html","w").write(stamp_assets(X.shell(d,title,desc,canon,body,ld))); urls.insert(0,canon)
     print("news pages:",len(items),"stories,",len(months),"months")

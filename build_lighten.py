@@ -2,27 +2,20 @@
 Pages: leaderboard/, tasks/writing-code.html, categories/mcp-servers.html. Nothing is deleted:
 1. The inline logo-retry onerror (~150 bytes on every img) becomes one delegated handler with the same behaviour.
 2. Repeated inline category icons become one <symbol> each plus <use>.
-3. Card grids show the first KEEP cards; the rest load from <page>.more.json on "Show all" (or at once when a filter/sort is used).
-   Leaderboard filter-only rows (data-x, hidden until a filter is on) load from leaderboard/extra.json when a filter is used.
-4. Crawlability: every tool that loses its static card keeps a plain text link on the page ("All tools on this page"),
-   so every tool stays reachable and crawlable without JavaScript."""
+3. TASK-28: list grids render in full and the shared 12-per-page pager
+   (pagination.js) pages them client-side. No cards are deferred to
+   .more.json, no "Show all" button, no catpager follow-on pages.
+   Leaderboard filter-only rows (data-x, hidden until a filter is on) still
+   load from leaderboard/extra.json when a filter is used.
+4. Crawlability: every tool keeps its static card on the page, so every tool
+   stays reachable and crawlable without JavaScript."""
 import re,json,os,html,glob
 import pacific
-KEEP=48
-KEEP_BY={"tasks/writing-code.html":12}  # many sub-grids: show 12 per section
-CAT_KEEP=60  # first screen of a heavy category
-PAGE_LINKS=160  # crawlable name links per follow-on page
-HEAVY=600_000  # paginate a category page above this size
+CAT_KEEP=60  # JSON-LD ItemList cap on a heavy category (the visible grid is full; the shared pager pages it)
+HEAVY=600_000  # byte budget that marks a page heavy for shrink_heavy
 OE=re.compile(r""" onerror="var i=this,n=\+\(i\.dataset\.r\|\|0\);if\(n<2\)\{i\.dataset\.r=n\+1;setTimeout\(function\(\)\{i\.src=i\.src\.split\('\?'\)\[0\]\+'\?r='\+\(n\+1\)\},1500\*\(n\+1\)\)\}else i\.remove\(\)\"""")
 RETRY=('<script>document.addEventListener("error",function(ev){var i=ev.target;if(!i||i.tagName!=="IMG"||!i.hasAttribute("data-rt"))return;'
        'var n=+(i.dataset.r||0);if(n<2){i.dataset.r=n+1;setTimeout(function(){i.src=i.src.split("?")[0]+"?r="+(n+1)},1500*(n+1))}else i.remove()},true)</script>')
-MORE_JS=('<script>(function(){var B=[].slice.call(document.querySelectorAll("[data-more]"));if(!B.length)return;var done={};'
- 'function load(b,cb){var u=b.getAttribute("data-more");if(done[u]){cb&&cb();return}done[u]=1;b.disabled=true;b.textContent="Loading…";'
- 'fetch(u,{cache:"no-cache"}).then(function(r){return r.json()}).then(function(J){Object.keys(J).forEach(function(k){var g=document.querySelector("[data-mg=\\""+k+"\\"]");if(!g)return;g.insertAdjacentHTML("beforeend",J[k])});'
- 'B.forEach(function(x){if(x.getAttribute("data-more")===u){var w=x.closest(".morewrap");if(w)w.hidden=true}});'
- 'var cg=document.getElementById("cgrid");if(cg&&window.__cfsrc){var s=document.createElement("script");s.src=window.__cfsrc+(window.__cfsrc.indexOf("?")<0?"?":"&")+"r=1";document.body.appendChild(s)}cb&&cb()}).catch(function(){b.disabled=false;b.textContent="Show all"})}'
- 'B.forEach(function(b){b.addEventListener("click",function(){load(b)})});'
- 'var F=document.getElementById("cfilters");var q=/[?&](price|os|sort)=/.test(location.search);if(F){F.addEventListener("change",function(){B.forEach(function(b){load(b)})},true);if(q)B.forEach(function(b){load(b)})}})()</script>')
 def _sprite(s):
     sv=re.findall(r'<svg class="cico"[^>]*>.*?</svg>',s,re.S)
     from collections import Counter
@@ -59,67 +52,10 @@ def _trim_itemlist(s, keep=CAT_KEEP):
         raw=json.dumps(data, ensure_ascii=False).replace("</","<\\/")
         return '<script type="application/ld+json">'+raw+'</script>'
     return re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, s, flags=re.S)
-def _sitemap_add(paths):
-    import build_extras as _X
-    if not paths: return
-    for rel in paths:
-        _X.sitemap_append_url("https://agentscouthq.com/"+rel, pacific.today().isoformat())
-def _write_list_pages(src, slugs, names, title):
-    """Crawlable follow-on pages. Plain links, no logos, so a page stays small."""
-    if not slugs: return []
-    base=os.path.basename(src)[:-5]
-    chunks=[slugs[i:i+PAGE_LINKS] for i in range(0,len(slugs),PAGE_LINKS)]
-    rels=[f"categories/{base}-p{i}.html" for i in range(2, 2+len(chunks))]
-    import build_extras as X
-    for i, chunk in enumerate(chunks):
-        n=i+2
-        rel=rels[i]
-        prev=f"{base}.html" if n==2 else f"{base}-p{n-1}.html"
-        nxt=f"{base}-p{n+1}.html" if i+1<len(chunks) else ""
-        items="".join(f'<li><a href="../tools/{x}.html">{html.escape(names.get(x,x))}</a></li>' for x in chunk)
-        navp=f'<p class="catpager"><a href="{prev}">← Previous</a>'+(f' · <a rel="next" href="{nxt}">Next →</a>' if nxt else "")+f' · <a href="{base}.html">Back to {html.escape(title)}</a></p>'
-        body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="{base}.html">{html.escape(title)}</a> / Page {n}</div>'
-              f'<section class="calm"><h1 style="text-align:left">More {html.escape(title)}</h1>'
-              f'<p class="lede" style="margin-left:0;text-align:left">Page {n}. {len(chunk):,} more tools from this category. Every name links to its listing.</p>'
-              f'{navp}<ul class="catmore">{items}</ul>{navp}</section>')
-        desc=(
-            f"Page {n} of {title} on AgentScout. {len(chunk)} more listings on this page, "
-            f"each name linked to its own listing, with pricing as the maker states it."
-        )
-        if len(desc)<120: desc+=" The order is not paid."
-        if len(desc)>160: desc=desc[:157].rstrip()+"..."
-        canon=X.B+rel
-        ld={"@context":"https://schema.org","@type":"CollectionPage","name":f"{title} page {n}","description":desc,"url":canon}
-        page=X.shell("../", f"{title}, page {n} · AgentScout", desc, canon, body, ld)
-        if prev: page=page.replace("</head>", f'<link rel="prev" href="{prev}"></head>', 1)
-        if nxt: page=page.replace("</head>", f'<link rel="next" href="{nxt}"></head>', 1)
-        import build_tasks
-        page=build_tasks.ensure_shared_scripts(rel, page, "../")
-        open(rel,"w",encoding="utf-8").write(page)
-    _sitemap_add(rels)
-    return rels
-def _pager(rels, shown, total, noun):
-    if not rels: return ""
-    links=" · ".join(f'<a href="{os.path.basename(r)}">Page {i}</a>' for i,r in enumerate(rels, start=2))
-    return (f'<!--lt:pages--><nav class="catpager" aria-label="More {html.escape(noun)}">'
-            f'<p>Showing {shown:,} of {total:,}. The rest are linked, one page at a time. '
-            f'<a rel="next" href="{os.path.basename(rels[0])}">Next page →</a></p>'
-            f'<p>{links}</p></nav><!--/lt:pages-->')
 def _linklist(s, removed, names, head="All tools on this page", src=""):
     have=set(re.findall(r'href="\.\./tools/([a-z0-9-]+)\.html"', s))
     miss=[x for x in removed if x not in have]
     if not miss: return s, 0
-    # A few leftovers can stay on the page. A heavy category is paginated instead of one giant logo list.
-    if src.startswith("categories/") and len(miss)>40:
-        h=re.search(r"<h1[^>]*>(.*?)</h1>", s, re.S)
-        title=re.sub(r"<[^>]+>","", h.group(1)).strip() if h else "This category"
-        rels=_write_list_pages(src, miss, names, title)
-        blk=_pager(rels, CAT_KEEP, CAT_KEEP+len(miss), title)
-        if "<!--lt:pages-->" not in s:
-            s=s.replace("</main>", blk+"</main>", 1)
-        if rels and 'rel="next"' not in s.split("</head>",1)[0]:
-            s=s.replace("</head>", f'<link rel="next" href="{os.path.basename(rels[0])}"></head>', 1)
-        return s, len(miss)
     lst=" · ".join(f'<a href="../tools/{x}.html">{html.escape(names.get(x,x))}</a>' for x in miss)
     blk=f'<!--lt:all--><section class="alltools" style="margin:28px 0 0"><h2 style="font-size:16px;margin:0 0 8px">{head}</h2><p class="muted" style="font-size:13.5px;line-height:1.9;overflow-wrap:anywhere">{lst}</p></section><!--/lt:all-->'
     return s.replace("</main>", blk+"</main>", 1), len(miss)
@@ -134,67 +70,14 @@ def _slices(s, i, opener, closer):
         i=end
     return items, i
 def grids(f,names):
-    K=KEEP_BY.get(f, CAT_KEEP if f.startswith("categories/") else KEEP)
-    s=open(f).read(); base=os.path.basename(f)[:-5]; mj=f[:-5]+".more.json"; J={}; removed=[]; gi=0
-    def trim_grids(s):
-        nonlocal gi
-        out=[]; pos=0
-        for m in re.finditer(r'<div class="grid"(?: id="cgrid")?>', s):
-            if m.start()<pos: continue
-            cards, i=_slices(s, m.end(), '<a class="card tile', '</a>')
-            if not s.startswith('</div>', i) or len(cards)<=K+4 or "".join(cards)!=s[m.end():i].strip():
-                continue
-            shown, deferred = cards[:K], cards[K:]
-            # MCP category: a thick response rate stays on the first page. The
-            # deferred file is unchecked servers only, so "Responds" sort can
-            # still find every measured server without loading the rest.
-            if f=="categories/mcp-servers.html":
-                hot=[c for c in cards if 'data-resp="1"' in c]
-                cold=[c for c in cards if 'data-resp="1"' not in c]
-                # Measured servers stay on the page, and the first screen still
-                # includes unchecked cards so the "Not yet checked" badge is visible.
-                shown, deferred = hot+cold[:K], cold[K:]
-            # Discontinued cards stay in the page so the checkbox can reveal them
-            # without the "show all" fetch. CSS hides them until it is checked.
-            hold=[c for c in deferred if " is-disc" in c]
-            if hold:
-                shown=shown+hold
-                deferred=[c for c in deferred if " is-disc" not in c]
-            if not deferred:
-                continue
-            out.append(s[pos:m.start()])
-            k=f"g{gi}"; gi+=1; J[k]="".join(deferred)
-            removed.extend(re.search(r'data-s="([^"]+)"',c).group(1) for c in deferred)
-            btn=f'<div class="morewrap" style="margin:14px 0 0;text-align:center"><button type="button" class="btn" data-more="{base}.more.json">Show all {len(cards):,} tools ({len(deferred):,} more)</button></div>'
-            out.append(s[m.start():m.end()-1]+f' data-mg="{k}" data-total="{len(cards)}">'+"".join(shown)+"</div>"+btn)
-            pos=i+len('</div>')
-        out.append(s[pos:])
-        return "".join(out)
-    def trim_tables(s):
-        nonlocal gi
-        out=[]; pos=0; open_='<tbody>'; close_='</tbody></table></div>'
-        while True:
-            j=s.find(open_, pos)
-            if j<0: out.append(s[pos:]); break
-            rows, i=_slices(s, j+len(open_), '<tr>', '</tr>')
-            if not s.startswith(close_, i) or len(rows)<=KEEP or "".join(rows)!=s[j+len(open_):i].strip():
-                out.append(s[pos:j+len(open_)]); pos=j+len(open_); continue
-            out.append(s[pos:j])
-            k=f"g{gi}"; gi+=1; J[k]="".join(rows[KEEP:])
-            removed.extend(x for r in rows[KEEP:] for x in re.findall(r'href="\.\./tools/([a-z0-9-]+)\.html"', r)[:1])
-            btn=f'<div class="morewrap" style="margin:14px 0 0;text-align:center"><button type="button" class="btn" data-more="{base}.more.json">Show all {len(rows):,} rows ({len(rows)-KEEP:,} more)</button></div>'
-            out.append(open_[:-1]+f' data-mg="{k}">'+"".join(rows[:KEEP])+close_+btn)
-            pos=i+len(close_)
-        return "".join(out)
-    s=trim_tables(trim_grids(s))
-    if not J: print("lighten: no grid trimmed in",f); open(f,"w").write(_common(s)); return
-    json.dump(J,open(mj,"w"),ensure_ascii=False,separators=(",",":"))
-    m=re.search(r'<script src="([^"]*catfilter\.js[^"]*)"',s)
-    if m and "__cfsrc" not in s: s=s.replace(m.group(0),f'<script>window.__cfsrc="{m.group(1)}"</script>'+m.group(0),1)
-    s,nl=_linklist(s,removed,names, src=f)
-    if f.startswith("categories/"): s=_trim_itemlist(s, K)
-    if "<!--lt:more-->" not in s: s=s.replace("</body>","<!--lt:more-->"+MORE_JS+"</body>",1)
-    open(f,"w").write(_common(s)); print(f"lighten: {f}: {len(removed)} cards deferred to {mj}, {nl} text links kept")
+    """TASK-28: the shared 12-per-page pager (pagination.js) pages the full
+    grid client-side, so no cards are deferred to .more.json and no
+    "Show all" button is emitted. This pass keeps only the cheap wins:
+    the delegated logo-retry handler + icon sprites, and the trimmed
+    JSON-LD ItemList on category pages."""
+    s=open(f).read()
+    if f.startswith("categories/"): s=_trim_itemlist(s, CAT_KEEP)
+    open(f,"w").write(_common(s)); print("lighten:",f,"(full grid, shared pager)")
 def leaderboard(names):
     f="leaderboard/index.html"
     if not os.path.exists(f): return
@@ -245,6 +128,9 @@ def shrink_heavy(f, names):
     print(f"lighten shrink: {f} now {os.path.getsize(f)} bytes, {n} tools moved to later pages")
 def run(t):
     names={x["slug"]:x["name"] for x in t}
+    # TASK-28: .more.json files are orphaned now that grids render in full.
+    for mj in glob.glob("categories/*.more.json")+glob.glob("tasks/*.more.json"):
+        os.remove(mj); print("lighten: removed orphaned", mj)
     leaderboard(names)
     targets=["tasks/writing-code.html","tasks/connecting-tools-mcp.html","categories/mcp-servers.html"]
     for f in glob.glob("categories/*.html"):
@@ -285,69 +171,23 @@ def _index_follow(text):
 
 
 def sync_category_pages():
-    """Indexable paginated category pages stay in the sitemap.
-
-    A follow-on page the current category no longer links stays indexable when
-    it still lists tools. An empty leftover, or a refresh stub, is noindex and
-    leaves the sitemap. Does not add a new HTML page.
-    """
+    """TASK-28: the shared 12-per-page pager replaced catpager, so the
+    legacy categories/*-pN.html follow-on pages are retired: delete the
+    files and drop their URLs from the sitemap. Their 301s to the base
+    pages live in redirects.json (CF_ONLY in build_redirects.py)."""
     import build_extras as X
-    current=set()
-    for path in glob.glob("categories/*.html"):
-        name=os.path.basename(path)
-        if name=="index.html" or _PAGE.search(name): continue
-        base=name[:-5]
-        current |= _pager_targets(open(path, encoding="utf-8").read(), base)
-    # Follow next/prev only along pages the category index already links.
-    seen=set()
-    stack=list(current)
-    while stack:
-        rel=stack.pop()
-        if rel in seen or not os.path.exists(rel): continue
-        seen.add(rel)
-        base=re.sub(r"-p\d+$", "", os.path.basename(rel)[:-5])
-        for nxt in _pager_targets(open(rel, encoding="utf-8").read(), base):
-            if nxt not in current and os.path.exists(nxt):
-                current.add(nxt); stack.append(nxt)
-    stale=[]
-    real=[]
+    removed=[]
     for path in glob.glob("categories/*-p*.html"):
         rel=path.replace("\\","/")
         if not _PAGE.search(rel): continue
-        if rel in current: continue
-        if _real_category_page(rel): real.append(rel)
-        else: stale.append(rel)
-    have={u for u,_ in X.sitemap_read_union()} if os.path.exists("sitemap.xml") else set()
-    changed=0
-    for rel in stale:
-        text=open(rel, encoding="utf-8").read()
-        new=X.add_noindex(text)
-        if new!=text:
-            open(rel,"w",encoding="utf-8").write(new); changed+=1
-        loc=X.B+rel
-        if loc in have:
-            X._drop_sitemap_locs(X.sitemap_section_for_url(loc) if X.sitemap_is_index() else "sitemap.xml", {loc})
-            have.discard(loc)
-    added=0
-    import build_seo_follow as seo
-    for rel in sorted(set(current)|set(real)):
-        if not os.path.exists(rel): continue
-        text=open(rel, encoding="utf-8").read()
-        if rel in real:
-            new=_index_follow(text)
-        else:
-            new=X.strip_noindex(text)
-        if new!=text:
-            open(rel,"w",encoding="utf-8").write(new); text=new
-            if rel in real: changed+=1
-        loc=X.B+rel
-        if loc in have: continue
-        if 'name="robots" content="noindex' in text[:4000]: continue
-        day=seo._content_day(rel) or seo._git_day(rel) or seo.TODAY
-        if X.sitemap_append_url(loc, day):
-            added+=1
-            have.add(loc)
-    if added and X.sitemap_is_index():
-        X.split_sitemap_index()
-    print(f"category pages: {len(current)} in the current series, {len(stale)} noindexed, {added} added to the sitemap, {changed} newly noindexed")
+        os.remove(path); removed.append(rel)
+    if removed and os.path.exists("sitemap.xml"):
+        by_file={}
+        for rel in removed:
+            loc=X.B+rel
+            sec=X.sitemap_section_for_url(loc) if X.sitemap_is_index() else "sitemap.xml"
+            by_file.setdefault(sec,set()).add(loc)
+        for sec, drop in by_file.items():
+            X._drop_sitemap_locs(sec, drop)
+    print(f"category pages: retired {len(removed)} legacy -pN pages")
 if __name__=="__main__": run(json.load(open("tools.json")))
