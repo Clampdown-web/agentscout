@@ -106,7 +106,7 @@
 ],
 "claude-code": [
 "0bccfce2a4fb540c",
-"2026-12-11"
+"2026-12-12"
 ],
 "openai-codex-cli": [
 "d7f80fda839711f0",
@@ -114,7 +114,7 @@
 ],
 "cursor": [
 "30f5d905fa8866f1",
-"2026-12-11"
+"2026-12-12"
 ],
 "devin": [
 "64dbf4635a2b9c98",
@@ -170,7 +170,7 @@
 ],
 "browser-use": [
 "8c712eb08be681fd",
-"2026-12-11"
+"2026-12-12"
 ],
 "browserbase": [
 "aa614e5a0db02506",
@@ -202,7 +202,7 @@
 ],
 "crewai": [
 "7837f6159e9d0673",
-"2026-12-11"
+"2026-12-12"
 ],
 "autogen": [
 "dca0dac9485e809f",
@@ -250,7 +250,7 @@
 ],
 "exa": [
 "fe4d782174aa7ec0",
-"2026-12-11"
+"2026-12-12"
 ],
 "tavily": [
 "d1d7c0111921de7d",
@@ -258,7 +258,7 @@
 ],
 "livekit-agents": [
 "d0f8f823603b83e8",
-"2026-12-11"
+"2026-12-12"
 ],
 "pipecat": [
 "9717426b17d39c06",
@@ -278,7 +278,7 @@
 ],
 "n8n": [
 "418c2c6a391ad0b8",
-"2026-12-11"
+"2026-12-12"
 ],
 "make": [
 "087f179f5aeb7159",
@@ -342,7 +342,7 @@
 ],
 "langfuse": [
 "afa4b47f5f4c55f0",
-"2026-12-11"
+"2026-12-12"
 ],
 "braintrust": [
 "7bb30be4eff38962",
@@ -714,7 +714,7 @@
 ],
 "context7": [
 "0ff9c2bca4e84c0d",
-"2026-12-11"
+"2026-12-12"
 ],
 "goose": [
 "550f05fd74a8613b",
@@ -4670,7 +4670,7 @@
 ],
 "krea": [
 "f38246e460e8e2e1",
-"2026-12-11"
+"2026-12-12"
 ],
 "skyreels": [
 "cc4e267f3daab29f",
@@ -6102,7 +6102,7 @@
 ],
 "oneuptime-mcp": [
 "256669ea8dbc554c",
-"2026-12-11"
+"2026-12-12"
 ],
 "openlayer-mcp": [
 "9d146eab0cb066ed",
@@ -7150,7 +7150,7 @@
 ],
 "desearch": [
 "2b784b399d9a4a71",
-"2026-12-11"
+"2026-12-12"
 ],
 "miqayel-ai": [
 "35d5b6534a439145",
@@ -9434,7 +9434,7 @@
 ],
 "magentic-ui": [
 "8e23474ceb70d803",
-"2026-12-11"
+"2026-12-12"
 ],
 "esta-no-ir-for-bots": [
 "0524ef87c6655dd1",
@@ -10554,7 +10554,7 @@
 ],
 "squirrelscan": [
 "ecae7f06514b5997",
-"2026-12-11"
+"2026-12-12"
 ],
 "dexsql": [
 "e3e2ebb8d26d604e",
@@ -11514,7 +11514,7 @@
 ],
 "achromat-machine-operational-memory": [
 "c4c6b3feac869017",
-"2026-12-11"
+"2026-12-12"
 ],
 "anomalyarmor": [
 "f20dafd3cfb9bcc2",
@@ -11618,7 +11618,7 @@
 ],
 "100hires": [
 "9bfbcf954a401656",
-"2026-12-11"
+"2026-12-12"
 ],
 "agentmsgr": [
 "159fea93104d0e45",
@@ -12318,7 +12318,7 @@
 ],
 "hustle-got-real": [
 "3bf4861e4f384245",
-"2026-12-11"
+"2026-12-12"
 ],
 "idos-games": [
 "4385e121078e7d31",
@@ -12394,7 +12394,7 @@
 ],
 "tlders-domain-prices": [
 "6889c9fc46950481",
-"2026-12-11"
+"2026-12-12"
 ],
 "traffic-parrot": [
 "ee2a927fa8a558e7",
@@ -12434,7 +12434,7 @@
 ],
 "spacepost": [
 "91d2a1bac5158d24",
-"2026-12-11"
+"2026-12-12"
 ],
 "txn-dev-mcp-server": [
 "f69859fd252fae15",
@@ -23194,7 +23194,7 @@
 ],
 "zambo": [
 "666b83d487ba4e26",
-"2026-12-11"
+"2026-12-12"
 ],
 "ai-rap-video-cc": [
 "a0860fd1c0fd679e",
@@ -25555,28 +25555,44 @@
 "plumbdraft": [
 "0311eab58aa7c722",
 "2026-12-11"
+],
+"improvado-mcp": [
+"ed90ecddc0455dfd",
+"2026-12-12"
+],
+"badgebeacon": [
+"0e379e2100129256",
+"2026-12-12"
+],
+"sunoai-music": [
+"2e719a135fa9ecfa",
+"2026-12-12"
+],
+"happy-wan": [
+"2e4275eb881a256e",
+"2026-12-12"
 ]
 },
 "__v__": 2,
 "https://agentscouthq.com/": [
-"L4fabf3dba0332329",
-"2026-12-11"
+"L3fab208c0de85a55",
+"2026-12-12"
 ],
 "https://agentscouthq.com/about.html": [
-"e00a6f34019eb971",
-"2026-12-11"
+"4f8af2f6efa2ed6b",
+"2026-12-12"
 ],
 "https://agentscouthq.com/ai-visibility-check.html": [
 "dd21682198e78f08",
 "2026-11-19"
 ],
 "https://agentscouthq.com/badges.html": [
-"97b33cf4a175aa4e",
-"2026-12-11"
+"c0fceba149b1f60a",
+"2026-12-12"
 ],
 "https://agentscouthq.com/best/": [
-"1c9c29b6cda34003",
-"2026-12-11"
+"4e59de89d40f58ac",
+"2026-12-12"
 ],
 "https://agentscouthq.com/best/agent-reach-alternatives.html": [
 "L77de19f301f33373",
@@ -25915,20 +25931,20 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/best/mcp-server-directories.html": [
-"9eddc79d8403ce1a",
-"2026-12-11"
+"98757e69ae973bb5",
+"2026-12-12"
 ],
 "https://agentscouthq.com/best/mcp-servers-for-claude-code.html": [
-"Ldbb6161ee2f9dabe",
-"2026-12-11"
+"Lbc59e334a6f4fc96",
+"2026-12-12"
 ],
 "https://agentscouthq.com/best/mcp-servers-for-codex.html": [
 "L5579606474495d75",
 "2026-12-11"
 ],
 "https://agentscouthq.com/best/mcp-servers-for-cursor.html": [
-"La1e9f8c7ce8fff8a",
-"2026-12-11"
+"Lfab9be6b3f98f26a",
+"2026-12-12"
 ],
 "https://agentscouthq.com/best/mem0-alternatives.html": [
 "L50886bca8983a635",
@@ -26183,8 +26199,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/bot-store/": [
-"7b84f880be8e8d36",
-"2026-12-11"
+"9f719400fb3d8579",
+"2026-12-12"
 ],
 "https://agentscouthq.com/bot-store/accountant/": [
 "032b3b83aded4bdd",
@@ -26287,8 +26303,8 @@
 "2026-11-26"
 ],
 "https://agentscouthq.com/bot-templates/": [
-"581a33921a5161c7",
-"2026-12-11"
+"363c9ab0da98668b",
+"2026-12-12"
 ],
 "https://agentscouthq.com/bot-templates/1password.html": [
 "27f0aee530b4451f",
@@ -26515,8 +26531,8 @@
 "2026-12-02"
 ],
 "https://agentscouthq.com/categories/": [
-"7011abd334aa0674",
-"2026-12-11"
+"1e13a510df57860b",
+"2026-12-12"
 ],
 "https://agentscouthq.com/categories/3d-concept-art.html": [
 "Le55feb38ea9447e0",
@@ -26524,7 +26540,7 @@
 ],
 "https://agentscouthq.com/categories/agent-infra.html": [
 "L960897b5699fe2c9",
-"2026-12-11"
+"2026-12-12"
 ],
 "https://agentscouthq.com/categories/app-builders.html": [
 "L7c3fc19e604d76b5",
@@ -26563,8 +26579,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/categories/education-tutoring.html": [
-"L610a21a34c109990",
-"2026-12-09"
+"L432c3dcdd1f62ebb",
+"2026-12-12"
 ],
 "https://agentscouthq.com/categories/evals-observability.html": [
 "L001feba9d940bea0",
@@ -26611,8 +26627,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/categories/mcp-servers.html": [
-"L8cc5213d5a149b22",
-"2026-12-11"
+"L337e0252c8be125f",
+"2026-12-12"
 ],
 "https://agentscouthq.com/categories/memory-rag.html": [
 "L9b1dbe73cb0b17d9",
@@ -26623,8 +26639,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/categories/music-production.html": [
-"Lf9cb7f708f867b82",
-"2026-12-09"
+"L4c6ddaf5949f2cff",
+"2026-12-12"
 ],
 "https://agentscouthq.com/categories/no-code-builders.html": [
 "Laf7c9eeb22037a77",
@@ -26667,8 +26683,8 @@
 "2026-12-10"
 ],
 "https://agentscouthq.com/categories/video-generation.html": [
-"L9538d538611a9bc8",
-"2026-12-10"
+"Le20fa347aadc1d84",
+"2026-12-12"
 ],
 "https://agentscouthq.com/categories/vision.html": [
 "L399605a769fcf7a0",
@@ -26679,8 +26695,8 @@
 "2026-12-10"
 ],
 "https://agentscouthq.com/compare/": [
-"3f2d959ed88da52d",
-"2026-12-11"
+"5956418989040d45",
+"2026-12-12"
 ],
 "https://agentscouthq.com/compare/agentcenter-vs-dart.html": [
 "0564444a675b8eca",
@@ -26939,8 +26955,8 @@
 "2026-12-02"
 ],
 "https://agentscouthq.com/free-tools.html": [
-"L974b9a60b4a446dd",
-"2026-12-11"
+"L40944fc68c2504ea",
+"2026-12-12"
 ],
 "https://agentscouthq.com/free-tools/agent-run-cost-estimator.html": [
 "54fc4cf30fed1668",
@@ -26955,20 +26971,20 @@
 "2026-11-18"
 ],
 "https://agentscouthq.com/free-tools/ai-agent-stack-builder.html": [
-"a4a054ab113d6804",
-"2026-12-11"
+"2a604b75534c4097",
+"2026-12-12"
 ],
 "https://agentscouthq.com/free-tools/ai-cost-calculator.html": [
 "dcf6ec332eab11d9",
 "2026-11-18"
 ],
 "https://agentscouthq.com/free-tools/ai-tool-comparison-card.html": [
-"aca3df329d51a39b",
-"2026-12-11"
+"c39fa4ccbac4ae31",
+"2026-12-12"
 ],
 "https://agentscouthq.com/free-tools/ai-tool-launch-day-checklist.html": [
-"06dbab645b5bd54e",
-"2026-12-11"
+"d82ff6285aee2aff",
+"2026-12-12"
 ],
 "https://agentscouthq.com/free-tools/build-vs-buy-calculator.html": [
 "38b75ba686d59fd9",
@@ -26987,12 +27003,12 @@
 "2026-11-18"
 ],
 "https://agentscouthq.com/free-tools/mcp-config-builder.html": [
-"c34614cc7997320a",
-"2026-12-11"
+"3cb69d6c7aafad05",
+"2026-12-12"
 ],
 "https://agentscouthq.com/free-tools/mcp-server-picker.html": [
-"04d675e4fc93eeaa",
-"2026-12-11"
+"66759dadb572d02a",
+"2026-12-12"
 ],
 "https://agentscouthq.com/free-tools/open-source-license-checker.html": [
 "b156d4ce53d99632",
@@ -27003,8 +27019,8 @@
 "2026-11-18"
 ],
 "https://agentscouthq.com/free-tools/roast-my-ai-tool-listing.html": [
-"7cf022820a960887",
-"2026-12-11"
+"151643118141e45c",
+"2026-12-12"
 ],
 "https://agentscouthq.com/free-tools/rules-file-generator.html": [
 "0484e94bafc2be32",
@@ -27047,8 +27063,8 @@
 "2026-11-18"
 ],
 "https://agentscouthq.com/how-it-started.html": [
-"588547dde46c0e54",
-"2026-12-11"
+"3a80f9eaa4b6cd63",
+"2026-12-12"
 ],
 "https://agentscouthq.com/launches/": [
 "Le622ca60e4a41485",
@@ -27111,8 +27127,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/mcp/connect.html": [
-"136bbcb231e9f3dd",
-"2026-12-11"
+"112ccf03886320b8",
+"2026-12-12"
 ],
 "https://agentscouthq.com/mcp/crypto-mcp-servers.html": [
 "L7eb7e6b1230a9242",
@@ -27139,8 +27155,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/mcp/pricing.html": [
-"L5ac49f0794b76c1f",
-"2026-12-11"
+"L3f596ba2ed1d7e43",
+"2026-12-12"
 ],
 "https://agentscouthq.com/mcp/productivity-mcp-servers.html": [
 "Lf009d54076d0ca59",
@@ -27151,16 +27167,16 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/mcp/status/": [
-"L69d477f6750246be",
-"2026-12-11"
+"L7b966f0aeaf7f38c",
+"2026-12-12"
 ],
 "https://agentscouthq.com/mcp/web-search-and-scraping-mcp-servers.html": [
 "Ld084d18c4ef73445",
 "2026-12-09"
 ],
 "https://agentscouthq.com/new.html": [
-"L65d9d5e53838fb83",
-"2026-12-11"
+"Lc4969ef4ffcb75fb",
+"2026-12-12"
 ],
 "https://agentscouthq.com/news.html": [
 "L7eb1d7a9ee8738b0",
@@ -27879,8 +27895,8 @@
 "2026-12-08"
 ],
 "https://agentscouthq.com/s/": [
-"6d4709d419673f8f",
-"2026-12-11"
+"9fb2ceeb8d6e3ef1",
+"2026-12-12"
 ],
 "https://agentscouthq.com/s/ai-code-sandboxes.html": [
 "Lde188e1a62120bf6",
@@ -28071,12 +28087,12 @@
 "2026-10-22"
 ],
 "https://agentscouthq.com/submit.html": [
-"77e5572856de2bdc",
-"2026-12-11"
+"0cb5a2a7250cd3db",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/": [
-"b92702b343ac3565",
-"2026-12-11"
+"84b3f26f49b7f380",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/3d-rigging-and-animation.html": [
 "L9c2ee4f4734dc204",
@@ -28099,12 +28115,12 @@
 "2026-12-11"
 ],
 "https://agentscouthq.com/tasks/agent-payments-agent-auth.html": [
-"L4d437a126c029af3",
-"2026-12-02"
+"L7df5d84135166f6d",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/agent-payments.html": [
-"Lead9769554856f75",
-"2026-12-11"
+"L6252973d7184c34a",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/agent-security-sandboxes.html": [
 "L0d5f746fa0e3f581",
@@ -28139,8 +28155,8 @@
 "2026-12-10"
 ],
 "https://agentscouthq.com/tasks/automating-workflows.html": [
-"Lb68b1ff1d606ddc9",
-"2026-12-11"
+"L435df91a46ac6dc3",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/background-removal.html": [
 "L0aec5dd35effefc1",
@@ -28227,8 +28243,8 @@
 "2026-12-11"
 ],
 "https://agentscouthq.com/tasks/connecting-tools-mcp.html": [
-"L8b1f28c8bf56d299",
-"2026-12-11"
+"L8a53590d0265daa1",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/crypto-and-wallets-agent-wallets.html": [
 "Lbb055b6a0874f8cb",
@@ -28239,8 +28255,8 @@
 "2026-12-02"
 ],
 "https://agentscouthq.com/tasks/crypto-and-wallets.html": [
-"L1d5c32d5a60f8ea2",
-"2026-12-02"
+"L7726f8360270c8db",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/customer-support-sales-agents.html": [
 "Lae7fea89acab9d98",
@@ -28263,8 +28279,8 @@
 "2026-12-11"
 ],
 "https://agentscouthq.com/tasks/data-analysis.html": [
-"Lb9c1f08cc0b594ec",
-"2026-12-11"
+"Lf11e1c20cddf031b",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/databases.html": [
 "Lc8afbe116fcaa6e7",
@@ -28319,8 +28335,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/tasks/marketing.html": [
-"L6e19d37ba2898edf",
-"2026-12-11"
+"L8c1b56170c157894",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/monitoring-agents-evals.html": [
 "L04ba2775a0d1514b",
@@ -28451,12 +28467,12 @@
 "2026-12-11"
 ],
 "https://agentscouthq.com/tasks/sales-outreach.html": [
-"Lec75d1d03e782314",
-"2026-12-11"
+"L91809776ee417d3a",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/scoring.html": [
-"L4b22aae2e98ee656",
-"2026-12-09"
+"Lab87ef19ede8270e",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/searching-the-web.html": [
 "Lbbeaf4d08f8bfbd4",
@@ -28479,8 +28495,8 @@
 "2026-12-09"
 ],
 "https://agentscouthq.com/tasks/stem-separation.html": [
-"L87ca9d5d6c0ce9f7",
-"2026-12-06"
+"L6c1621ff952699e4",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/storyboarding.html": [
 "L1e1450e20f6b6aa6",
@@ -28575,15 +28591,15 @@
 "2026-12-02"
 ],
 "https://agentscouthq.com/tasks/writing-code.html": [
-"Lbf005230e60e24bc",
-"2026-12-11"
+"L0c0b692f66805556",
+"2026-12-12"
 ],
 "https://agentscouthq.com/tasks/writing-emails.html": [
 "L696d01851604833f",
 "2026-12-11"
 ],
 "https://agentscouthq.com/videos/": [
-"1e1b338fa2103dbb",
-"2026-12-11"
+"34c9f581cf9be594",
+"2026-12-12"
 ]
 }

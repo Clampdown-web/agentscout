@@ -42811,5 +42811,192 @@
   "facts": {
    "checked": "2026-12-11"
   }
+ },
+ "improvado-mcp": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-12",
+  "sources": [
+   "https://improvado.io/mcp",
+   "https://improvado.io/pricing"
+  ],
+  "long": [
+   "Improvado MCP connects an AI agent to marketing data through more than 187 MCP servers, covering ad platforms, CRMs, and analytics tools. The agent can read performance data, write changes back to connected sources, and monitor accounts, while governance controls limit what it is allowed to do.",
+   "Behind the servers sits the Improvado platform: extraction and loading from over 1,400 sources, a warehouse you control, transformation into analysis-ready tables, and governance checks that catch campaign errors before launch. The MCP-only plan packages the servers, knowledge graph, connections, and modeling for teams that only need agent access."
+  ],
+  "who": "Marketing teams, agencies, and analysts who want an AI agent working directly on governed campaign data.",
+  "features": [
+   "More than 187 MCP servers for ad, CRM, and analytics sources",
+   "Works with Claude, ChatGPT, Cursor, and other MCP clients",
+   "Agents can read, write, and monitor with enterprise governance",
+   "Data lands in a warehouse you control",
+   "MCP-only plan without the full platform"
+  ],
+  "pros": [
+   "187+ MCP servers cover ad, CRM, and analytics sources, so one connection pattern works across the marketing stack.",
+   "Agents can read, write, and monitor, with governance over what they may touch rather than open access.",
+   "The MCP-only plan at $100/mo gives agent access without buying the full platform.",
+   "Data lands in a warehouse you control, modeled into analysis-ready tables."
+  ],
+  "cons": [
+   "No free plan or trial is listed; MCP-only is $100/mo and the full platform starts at $20,000/yr.",
+   "Full platform pricing is annual and enterprise-scale, which puts it out of reach for small teams.",
+   "You still need accounts and permissions in each source you connect; the servers do not replace those."
+  ],
+  "faq": [
+   [
+    "Which AI clients does it work with?",
+    "The site names Claude, ChatGPT, and Cursor, and says any MCP client can connect a source once and use it."
+   ],
+   [
+    "What does the MCP-only plan include?",
+    "MCP access, the knowledge graph, connections, and modeling inside your AI agent, for $100/mo. The full extraction and reporting platform is priced annually."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-12"
+  }
+ },
+ "badgebeacon": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-12",
+  "sources": [
+   "https://badgebeacon.com/",
+   "https://badgebeacon.com/pricing"
+  ],
+  "long": [
+   "BadgeBeacon is a verifiable digital certificate issuer. You create a template with your branding, credential title, criteria, and validity period, then issue singly or in batches of up to 200 from a CSV. Each certificate carries a unique ID, an Ed25519 signature, and a QR code pointing at a live registry record.",
+   "Verification is public and free: employers scan the code or open the link and see valid, expired, or revoked status in seconds, with no account. Issuing can be automated through n8n, Zapier, and Make, or driven by an AI assistant over MCP, where verification needs no key and issuing uses a scoped key. Credentials follow open standards, with W3C Verifiable Credentials and Open Badges support."
+  ],
+  "who": "Training providers, bootcamps, schools, and associations issuing certificates that employers need to trust.",
+  "features": [
+   "Batch issuing from CSV, up to 200 certificates at once",
+   "Unique ID, signature, and QR code on every certificate",
+   "Live public verification with valid, expired, and revoked status",
+   "36 ready-made templates across 8 layouts",
+   "Automation through n8n, Zapier, Make, and an MCP server",
+   "Unused certificate quota rolls over and never expires"
+  ],
+  "pros": [
+   "Verification is public and free, with live valid, expired, or revoked status and no account needed.",
+   "Batch issuing from CSV covers up to 200 certificates at once, each with a unique ID, signature, and QR code.",
+   "Unused certificate quota rolls over and never expires, so a quiet month does not waste what you paid for.",
+   "The 14-day trial includes 10 real certificates with no card and stops on its own."
+  ],
+  "cons": [
+   "Starter at $99/yr covers 200 certificates a year; high-volume issuers will need Core or one-off packs.",
+   "There is no permanent free tier; issuing beyond the trial needs a paid plan or a pack.",
+   "Live status lives in BadgeBeacon's registry, so verification depends on that service staying up."
+  ],
+  "faq": [
+   [
+    "Does verifying a certificate cost anything?",
+    "No. Verification is always free and needs no account; anyone with the link or QR code can check the live status."
+   ],
+   [
+    "What happens after the free trial?",
+    "The 14-day trial includes 10 real certificates and stops on its own with no charge. Paid plans start at $99/yr, and unused quota never expires."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-12"
+  }
+ },
+ "sunoai-music": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-12",
+  "sources": [
+   "https://sunoai-music.ai/",
+   "https://sunoai-music.ai/pricing"
+  ],
+  "long": [
+   "SunoAI Music generates complete songs with vocals from a text description or your own lyrics. One generation returns two finished songs, and the site says most arrive in under a minute. Styles range across pop, rock, hip-hop, country, and more, with an instrumental mode when you do not want vocals.",
+   "The surrounding tools cover the rest of the workflow: writing lyrics, removing vocals to split a song into stems, extending a track, covering a song in a new style, replacing a section, and rendering a music video. Paid plans add private generation, WAV export, priority support, and a commercial license, and the site states songs are royalty-free for video, streaming, podcasts, and ads."
+  ],
+  "who": "Content creators and hobbyists who want finished songs without playing an instrument.",
+  "features": [
+   "Two complete songs with vocals per generation",
+   "Lyrics generator, vocal remover, and stem splitting",
+   "Extend, cover, and replace-section tools",
+   "AI music video rendering from finished songs",
+   "16 free credits on sign-up, no card required",
+   "Commercial license on paid plans"
+  ],
+  "pros": [
+   "One generation returns two complete songs with vocals, usually in under a minute.",
+   "16 free credits on sign-up cover a full generation with no card required.",
+   "Finishing tools sit in the same place: lyrics, vocal removal, extend, cover, section replace, and music video.",
+   "Paid plans include a commercial license and WAV export, starting at $4.99/mo billed yearly."
+  ],
+  "cons": [
+   "Free credits cover one generation, so regular use needs a paid plan.",
+   "Credits cap output each month, from 400 on Starter to 2,000 on Premium.",
+   "Private generation and WAV export are paid-plan features, not part of the free sign-up."
+  ],
+  "faq": [
+   [
+    "How much can I make for free?",
+    "Sign-up includes 16 credits with no card, which covers one full generation returning two songs. Every tool is unlocked and priced in credits."
+   ],
+   [
+    "Can I use the songs commercially?",
+    "Paid plans include a commercial license, and the site says generated songs are royalty-free for use on video platforms, streaming, podcasts, and ads."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-12"
+  }
+ },
+ "happy-wan": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-12",
+  "sources": [
+   "https://happywanai.io/",
+   "https://happywanai.io/pricing"
+  ],
+  "long": [
+   "Happy Wan generates video in the browser from a prompt, a photo, a first-and-last frame pair, or a stack of reference images, clips, and audio, up to 70 inputs at once. Clips run from 2 to 45 seconds with native audio on by default, at up to 1080p on the main workflow.",
+   "Pricing is credit-based and transparent: the cost of a render is shown before you commit, failed renders are refunded automatically, and finished videos stay in your history. Subscriptions refill credits monthly, yearly billing halves the price, and one-time packs stay valid for a full year. Paid plans include a commercial use license and 90-day asset storage."
+  ],
+  "who": "Short-form creators and marketers making video with sound from prompts, photos, and references.",
+  "features": [
+   "Text, image, keyframe-pair, and reference-based generation",
+   "Clips from 2 to 45 seconds with native audio",
+   "Up to 70 reference inputs in one workflow",
+   "Credit cost shown before every render",
+   "Failed renders refunded automatically",
+   "Free starter credits, no card needed"
+  ],
+  "pros": [
+   "Clips from 2 to 45 seconds with native audio, from text, a photo, keyframes, or up to 70 reference inputs.",
+   "The credit cost is shown before every render, and failed renders are refunded automatically.",
+   "Free starter credits need no card, and one-time credit packs stay valid for a year.",
+   "Yearly billing halves the monthly price on every plan."
+  ],
+  "cons": [
+   "Single clips top out at 45 seconds, so longer pieces mean assembling multiple renders.",
+   "Paid plans start at $29.90/mo, which is steep for occasional use once starter credits run out.",
+   "Asset storage on paid plans is 90 days, so finished work needs downloading to keep it."
+  ],
+  "faq": [
+   [
+    "How long can a Happy Wan video be?",
+    "Clips run from 2 to 45 seconds in a single take, with native audio included. Longer pieces are assembled from multiple clips."
+   ],
+   [
+    "What happens if a render fails?",
+    "Failed renders are refunded automatically, and the credit cost of every render is shown before you start it."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-12"
+  }
  }
 }
