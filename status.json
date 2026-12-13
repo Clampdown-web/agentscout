@@ -1,17 +1,17 @@
 {
  "catalog": {
-  "mcp_servers": 3265,
+  "mcp_servers": 3266,
   "live": 3229,
   "down": 32,
   "checked": 3261,
-  "not_yet_checked": 4,
-  "directory_last_checked": "2026-12-11",
+  "not_yet_checked": 5,
+  "directory_last_checked": "2026-12-12",
   "mcp_last_checked": "2026-12-11 01:26",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-11",
-    "note": "3,229 of 3,261 checked servers live, 32 down, +4 listed, not yet checked",
+    "note": "3,229 of 3,261 checked servers live, 32 down, +5 listed, not yet checked",
     "time": "01:26"
    },
    {
@@ -24461,6 +24461,13 @@
      "time": "04:17"
     }
    ]
+  },
+  {
+   "slug": "improvado-mcp",
+   "name": "Improvado MCP",
+   "page": "https://agentscouthq.com/tools/improvado-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "inbin-agent-email",
@@ -50071,9 +50078,9 @@
  ],
  "link_health": {
   "checked_today": {
-   "new": 2822,
-   "failing": 56,
-   "weekly": 523
+   "new": 0,
+   "failing": 0,
+   "weekly": 0
   },
   "classification": {
    "ok": 4563,
