@@ -253,6 +253,6 @@ def run():
         if slug=="index": continue
         it=[a for a in A if slug in a[2]]
         # above the main category list (#cgrid), not a later related-tools grid
-        put(p,block(it,"../").replace('<div class="wrap">','<div>',1) if it else "",'<div class="grid" id="cgrid')
+        put(p,block(it,"../").replace('<div class="wrap">','<div>',1) if it else "",'<div class="grid" data-pg id="cgrid')
     print("featured active:",len(A),"paid homepage:",len(paid_home),"sponsor:",bool(sp))
 if __name__=="__main__": run()
