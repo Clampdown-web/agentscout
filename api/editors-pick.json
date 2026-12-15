@@ -1,12 +1,12 @@
 {
- "date": "2026-12-12",
- "slug": "spec-kitty",
- "name": "Spec Kitty",
- "why": "A standout coding tool for builders: spec-Driven Development with organizational governance.",
- "category": "coding",
- "description": "Spec-Driven Development with organizational governance. Specs tell AI agents what to build; Charter governs how they build it.",
- "logo": "https://agentscouthq.com/assets/logos/spec-kitty.png",
- "page": "https://agentscouthq.com/tools/spec-kitty.html",
+ "date": "2026-12-15",
+ "slug": "yandex-tools-mcp",
+ "name": "Yandex Tools MCP",
+ "why": "A standout MCP servers tool for builders: yandex Tools MCP is an MCP server that gives agents a way to handle s for Yandex APIs: Wordstat, Search, Webmaster, Metrika, Direct.",
+ "category": "MCP servers",
+ "description": "Yandex Tools MCP is an MCP server that gives agents a way to handle s for Yandex APIs: Wordstat, Search, Webmaster, Metrika, Direct.",
+ "logo": "https://agentscouthq.com/assets/logos/yandex-tools-mcp.png",
+ "page": "https://agentscouthq.com/tools/yandex-tools-mcp.html",
  "history": [
   {
    "date": "2026-10-16",
@@ -211,6 +211,10 @@
   {
    "date": "2026-12-12",
    "slug": "spec-kitty"
+  },
+  {
+   "date": "2026-12-15",
+   "slug": "yandex-tools-mcp"
   }
  ]
 }
