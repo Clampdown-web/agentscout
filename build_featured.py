@@ -8,6 +8,8 @@ paid: true makes outbound links rel="sponsored nofollow noopener noreferrer" and
 amount: dollars paid for the placement. Generic, no hard-coded tier list: the homepage block sorts
   whatever paid placements exist by amount, highest first. A paid entry without an amount counts as $15
   (the Fast-Track default); an unpaid entry counts as $0. Set it with scripts/feature_tool.py add --amount=N.
+featured_pitch: optional 2-line pitch for the big card (falls back to the tool description, clamped to 2 lines).
+featured_facts: optional list of short fact chips for the big card (e.g. ["7 days free, no card", "then $5/mo"]).
 label: false hides that card's badge (no "Sponsored" and no "Featured"). Omit label and the badge stays.
 If every entry shown on the page has label false, the "placements are labeled" note is left off.
 reason: why it's featured: "badge_backlink" (maker shows our AgentScout badge or a link; check with scripts/check_badge.py),
@@ -20,8 +22,7 @@ Homepage: ONE block, paid placements only, highest price first. The sitewide spo
   homepage when that card renders (other pages keep the pill). Paid featured entries render as compact cards in one row (up to ROW),
   ordered by amount, then by latest "since". Anything past that is listed under "See all Fast-Tracks"
   (#fast-tracks) in the same block. With no paid placement and no sponsor, the block renders nothing.
-  There is no bold lead card on the homepage any more: a single Fast-Track is one compact card, smaller
-  than the sponsor card. Category pages use the same compact minis (no bold cards): paid entries first,
+  Category pages use the same big cards: paid entries first,
   highest amount first, unpaid or editorial entries below in add order, newest first.
 Run after the other generators (idempotent). FEATURED_JSON overrides the data path for a local fixture.
 """
@@ -133,18 +134,43 @@ STYLE=('''<style>
 .spon-xl{padding:20px 22px}.spon-xl img{width:64px;height:64px}.spon-xl .spon-name{font-size:18px}
 html[data-theme=dark] body.home #featlist.hsec{background:#0d1222;border-color:rgba(147,147,255,.5)}
 html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:#070a14;border-color:rgba(56,189,248,.4)}
+/* Big Fast-Track card: 56px logo, full 2-line pitch, fact chips, two buttons. */
+.frow{grid-template-columns:repeat(2,minmax(0,1fr))}
+.frow-1{grid-template-columns:minmax(0,640px);justify-content:start}
+.frow-2,.frow-3{grid-template-columns:repeat(2,minmax(0,1fr))}
+.fbig{padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
+.fbig .fmini-top{gap:12px}
+.fbig .ico,.fbig .ico img{width:56px;height:56px;flex:none;border-radius:12px}
+.fbig .fmini-name{font-size:18px}
+.fpitch{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
+.fchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.fchips li{font-size:12px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid rgba(147,147,255,.45);color:var(--text)}
+.fbtns{display:flex;gap:10px;margin-top:auto}
+.fbtn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid rgba(147,147,255,.55);font-weight:700;font-size:14px;text-decoration:none;color:var(--text);box-sizing:border-box}
+.fbtn-main{background:#5B5BF7;border-color:#5B5BF7;color:#fff}
+@media(max-width:700px){.frow,.frow-2,.frow-3{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:480px){.fbtns{flex-direction:column}.fbtn{width:100%;flex:none}.fbig{padding:14px}}
+html[data-theme=dark] .fchips li{background:rgba(91,91,247,.14)}
 </style>''')
-def mini(x,f,d):
-    # Size scales with price: a $49 pin is a slightly larger compact card than a $15 Fast-Track
-    # (bigger icon, roomier padding). Same card design, same row.
+def mini(x,f,d,tag="li"):
+    # Big Fast-Track card (Dec 15 2026): 56px logo, name + Sponsored pill, full 2-line pitch
+    # (featured_pitch, else the description clamped to 2 lines), fact chips from featured_facts,
+    # and two buttons. No whole-card stretch link: the buttons are the links. Size still scales
+    # with price: a $49 pin gets roomier padding than a $15 Fast-Track.
     big=_amount(f)>=49
-    cls="fmini fmini-lg" if big else "fmini"
-    ico=build_extras.ico(x,d,"lg") if big else build_extras.ico(x,d)
+    cls="fmini fbig fmini-lg" if big else "fmini fbig"
     href=f'{d}tools/{x["slug"]}.html'
-    return (f'<li class="{cls}"><a class="fmini-a" href="{href}">'
-            f'{ico}<span class="fmini-body"><span class="fmini-top">'
+    pitch=f.get("featured_pitch") or x.get("description") or ""
+    facts=f.get("featured_facts") or []
+    chips=('<ul class="fchips">'+ "".join(f"<li>{e(str(t))}</li>" for t in facts if str(t).strip()) +"</ul>") if facts else ""
+    url=x.get("website") or x.get("url") or ""
+    rel="sponsored noopener" if f.get("paid") else "noopener"
+    visit=(f'<a class="fbtn" href="{e(url)}" target="_blank" rel="{rel}">Visit site'
+           f'<span class="sr-only"> for {e(x["name"])} (opens in new tab)</span> \u2197</a>') if url else ""
+    return (f'<{tag} class="{cls}"><span class="fmini-top">{build_extras.ico(x,d,"lg")}'
             f'<span class="fmini-name">{e(x["name"])}</span>{_badge(f,"fbadge")}</span>'
-            f'<span class="fmini-blurb">{e(x["description"])}</span></span></a></li>')
+            f'<p class="fpitch">{e(pitch)}</p>{chips}'
+            f'<span class="fbtns"><a class="fbtn fbtn-main" href="{href}">See listing</a>{visit}</span></{tag}>')
 def spon_card(sp,d=""):
     """The sitewide sponsor as a static card in the block: the pill's content (logo, name, pitch, link)
     in the same card language as the compact row, not fixed to the bottom of the screen. No close
@@ -238,6 +264,28 @@ def put(path,html_,anchor,before=True):
         if not before: i+=len(anchor)
         s=s[:i]+html_+s[i:]
     if s!=s0: open(path,"w").write(s)
+def pin_new(A):
+    """new.html: swap each active paid entry's standard card in the Submitted-by-makers grid
+    for the big Fast-Track card (Sponsored pill included), so the pin matches the homepage and
+    category cards. Marker-wrapped, so re-runs replace the card instead of stacking. The
+    This-week group below keeps the standard card. Runs after build_recent regenerates new.html."""
+    path="new.html"
+    if not os.path.exists(path): return
+    s=open(path).read(); s0=s
+    for x,f,_ in A:
+        if not f.get("paid"): continue
+        card=STYLE+mini(x,f,"","div")
+        marked=f'<!--FBIG:{x["slug"]}-->{card}<!--/FBIG-->'
+        if '<!--FBIG:'+x["slug"]+'-->' in s:
+            s=re.sub(r'<!--FBIG:'+re.escape(x["slug"])+r'-->.*?<!--/FBIG-->',lambda m:marked,s,flags=re.S)
+        else:
+            # first run: replace the standard rcard for this slug inside #makers-grid only
+            i=s.find('id="makers-grid"')
+            if i<0: continue
+            m=re.search(r'<a class="card rcard" href="tools/'+re.escape(x["slug"])+r'\.html">.*?</a>',s[i:],re.S)
+            if not m: continue
+            s=s[:i+m.start()]+marked+s[i+m.end():]
+    if s!=s0: open(path,"w").write(s)
 def run():
     A=load()
     home=[a for a in A if "homepage" in a[2]]
@@ -254,5 +302,6 @@ def run():
         it=[a for a in A if slug in a[2]]
         # above the main category list (#cgrid), not a later related-tools grid
         put(p,block(it,"../").replace('<div class="wrap">','<div>',1) if it else "",'<div class="grid" data-pg id="cgrid')
+    pin_new(A)
     print("featured active:",len(A),"paid homepage:",len(paid_home),"sponsor:",bool(sp))
 if __name__=="__main__": run()
