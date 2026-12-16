@@ -10859,21 +10859,21 @@
   "kind": "lite",
   "src_kind": "site",
   "long": [
-   "TinyFish provides enterprise infrastructure for AI web agents that run across hundreds of websites at once to navigate, authenticate, extract data and automate workflows.",
-   "It uses a fully serverless architecture and also offers TinyFetch, which turns a rendered page into clean data in one call."
+   "TinyFish is a web toolkit for AI agents. TinySearch searches the live web, news and research papers with filters for dates, domains, location and language.",
+   "TinyFetch reads up to 10 URLs per call, including JavaScript-heavy pages, and the TinyFish agent runs multi-step tasks on live websites, with cloud browser sessions when an agent needs a full browser."
   ],
-  "who": "Enterprises that need web agents at scale.",
+  "who": "Developers and teams building AI agents that need live web search, page fetching and web automation.",
   "features": [
-   "Hundreds of sites in parallel",
-   "Authentication and extraction",
-   "Serverless",
-   "TinyFetch"
+   "Live web, news and paper search",
+   "Fetch up to 10 URLs per call",
+   "Multi-step web agent",
+   "Cloud browser sessions"
   ],
   "faq": [],
   "sources": [
    "https://www.tinyfish.ai"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-16",
   "pricing_v": {
    "free": true,
    "tiers": [

@@ -208,8 +208,8 @@
   "Company Finders counts local businesses with no website, or a broken one, and offers an MCP server so agents can run those counts."
  ],
  "tools/hookr-mcp.html": [
-  "Hookr MCP: read and swap Hookr pools with agents",
-  "Hookr MCP is an MCP server that lets an assistant read Hookr pools and quote or swap on them, on Robinhood Chain. The maker filed the server as free."
+  "Hookr MCP: read pools, quote swaps, prepare unsigned wallet calls",
+  "Hookr MCP is an MCP server that lets an assistant read Hookr pools, quote swaps and prepare unsigned wallet calls on Robinhood Chain. It never holds keys or signs; your wallet does. Free public access."
  ],
  "tools/colorwillow.html": [
   "ColorWillow: coloring pages and streamable HTTP MCP",

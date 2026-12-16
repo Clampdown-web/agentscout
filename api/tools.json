@@ -5978,15 +5978,15 @@
    "website": "https://www.tinyfish.ai",
    "github": "",
    "category": "browser/computer use",
-   "description": "Enterprise web agents that run at scale across websites to gather data and take actions.",
+   "description": "TinyFish gives AI agents web search, page fetch and a web agent. TinySearch searches the live web, news and research papers with filters for dates, domains, location and language, TinyFetch reads up to 10 URLs per call, including JavaScript-heavy pages, and the agent runs multi-step tasks on live websites. Search and Fetch are free within rate limits.",
    "key_features": [
-    "Enterprise",
+    "Freemium",
     "Active",
     "Automate the browser",
     "Research the web"
    ],
-   "pricing": "Enterprise",
-   "price_tag": "paid",
+   "pricing": "Freemium",
+   "price_tag": "freemium",
    "platforms": [
     "Developer (API/SDK)"
    ],
@@ -88982,11 +88982,11 @@
   {
    "name": "Avie",
    "slug": "avie",
-   "url": "https://avie.me/",
-   "website": "https://avie.me/",
+   "url": "https://mednoar.com.br/",
+   "website": "https://mednoar.com.br/",
    "github": "",
    "category": "business agents",
-   "description": "Avie is an AI receptionist for clinics in Brazil that answers WhatsApp around the clock to book, reschedule and confirm appointments, plus an AI scribe that drafts consult notes.",
+   "description": "Avie is an AI receptionist and records system for clinics in Brazil, offered to practices as MedNoar. It answers WhatsApp around the clock to book, reschedule and confirm appointments, drafts consult notes with an AI scribe, and brings scheduling, payments, CRM and NFS-e invoicing into one system.",
    "key_features": [
     "Paid",
     "Active"
@@ -101155,7 +101155,7 @@
    "website": "https://overdrivelab.com/",
    "github": "",
    "category": "sales & marketing",
-   "description": "Overdrive Lab is a digital social media agency run by a team of connected software agents that research topics, draft posts, review them and publish to your linked channels, while you set direction and approve work; built-in scheduling rotates approved content, currently through a founding beta.",
+   "description": "Overdrive Lab is a digital social media agency run by a team of connected software agents that research topics, draft posts, review them and publish to your linked channels, while you set direction and approve work; built-in scheduling rotates approved content. Founding Beta applications are open.",
    "key_features": [
     "Paid",
     "Active",
@@ -245425,7 +245425,7 @@
    "website": "https://zambo.dev/",
    "github": "https://github.com/zambodotdev/zambo-mcp",
    "category": "MCP servers",
-   "description": "Zambo is a hosted MCP server and verifiable work layer for AI, created by Brennan Zambo: one URL (zambo.dev/mcp) adds 153 tools, 37 of them on the default surface, to Claude, ChatGPT, Cursor, VS Code or Grok with no key or signup. It keeps a job's notes so another chat or another AI can pick the work up, and every job produces an AER-1 receipt, an open agent-execution receipt format published as an IETF draft, that anyone can check. Every tool is free once a day; a $0.99 day pass or a $29 30-day pass unlocks unlimited use.",
+   "description": "Zambo is the cross-AI execution layer created by Brennan Zambo: one hosted MCP endpoint adds 154 MCP tools, 40 of them loaded by default, to Claude, ChatGPT, Cursor, VS Code or Grok. It keeps a job's notes so another chat or another AI can pick the work up, and every run produces a verifiable AER-1 receipt that any third party can check for free. A free 72-hour trial starts at the first real work, then a Day Pass is $0.99, a 30-day Pass is $29 and a Lifetime Pass is $250, each a single payment.",
    "key_features": [
     "Freemium",
     "Active",
@@ -248079,15 +248079,15 @@
    "website": "https://crealo.ai/",
    "github": "",
    "category": "sales & marketing",
-   "description": "Crealo AI is an all-in-one content platform for creators and marketing teams that generates images, videos, talking avatars and text with AI. It offers 50+ templates, 40+ AI models and voices in 144+ languages, and you can start free without a credit card. The site is mainly in Spanish, with other languages available.",
+   "description": "Crealo AI is an all-in-one content platform for creators and marketing teams that generates images, videos, talking avatars, voiceovers and text with AI. It offers 50+ templates, 40+ AI models and voices in 144+ languages. Paid plans start at €6 a month, with a limited free trial. The site is mainly in Spanish, with other languages available.",
    "key_features": [
-    "Freemium",
+    "Paid",
     "Active",
     "Voice & phone calls",
     "Sales & support"
    ],
-   "pricing": "Freemium",
-   "price_tag": "freemium",
+   "pricing": "Paid",
+   "price_tag": "paid",
    "platforms": [
     "Web"
    ],
@@ -248109,8 +248109,9 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "voice & phone calls",
-    "sales & support"
+    "generate images",
+    "generate video",
+    "voiceover"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/crealo-ai.png",
@@ -256711,9 +256712,9 @@
    "website": "https://hookr.fun/agents",
    "github": "",
    "category": "MCP servers",
-   "description": "Hookr MCP lets an assistant read Hookr pools and quote or swap on them. The agents page on 26 Nov 2026 is about Hookr pools with a revenue token on Robinhood Chain, built on Uniswap. The server's own instructions say Hookr runs Uniswap v4 pools with Hook Blocks on Robinhood Chain. The maker filed the server as free. This listing does not repeat token prices from the page.",
+   "description": "Hookr MCP lets an assistant read Hookr pools, quote swaps and prepare unsigned wallet calls. It holds no private keys and never signs or sends transactions: the user's wallet approves, signs and submits them. Hookr runs Uniswap v4 pools with Hook Blocks on Robinhood Chain. This listing does not repeat token prices from the page.",
    "key_features": [
-    "Maker filed it as free. No separate MCP subscription was stated on the agents page, checked 26 Nov 2026.",
+    "Free",
     "Active",
     "Connect tools via mcp"
    ],
