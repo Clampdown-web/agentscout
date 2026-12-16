@@ -963,5 +963,37 @@
  "https://sfstandard.com/2026/11/28/ai-agents-sf-apartment-hunt/": {
   "title": "San Francisco renters and landlords are both using AI agents",
   "summary": "The San Francisco Standard reports that renters and landlords in the city are both using AI agents in the apartment hunt. One engineer used an agent to filter listings, then ran into other agents in the replies. Founders have built tools that watch new posts and text people, because the first message often gets the place. Property managers use agents to screen applicants and book tours. Some renters still would not let an agent send the application."
+ },
+ "https://www.orderful.com/press-releases/orderful-launches-orderful-mcp": {
+  "title": "Orderful opens an MCP server for live EDI questions",
+  "summary": "Orderful said on 16 December 2026 that its MCP server is generally available. Supply-chain teams can ask Claude, ChatGPT or Gemini about live trading-partner transactions, partnerships, errors and recent account changes, instead of exporting a report or waiting on one EDI specialist. The company called the connection a way to read the account in plain language."
+ },
+ "https://supabase.com/blog/supabase-plugin-antigravity-marketplace": {
+  "title": "Supabase ships an Antigravity plugin with its MCP server",
+  "summary": "Supabase said on 16 December 2026 that its official plugin is in the Antigravity marketplace. Once it is installed, an agent can create a project, query the database, run a migration, read logs, deploy an Edge Function and run the database advisors before launch. The plugin also installs two skills, one for the Supabase products and one for Postgres, so the agent reads current guidance instead of guessing. Supabase said the same plugin is what it ships for Claude Code, Cursor and Codex, and that the remote server can gain tools without a reinstall."
+ },
+ "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free": {
+  "title": "Gemini’s computer use is now free on Mac",
+  "summary": "The Verge reported on 15 December 2026 that Google is letting people hand tasks on a Mac to Gemini without paying for a subscription first. Computer use is the feature that lets the assistant operate the machine, and the story says the Mac version no longer sits behind a paid plan."
+ },
+ "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code": {
+  "title": "Claude Code can subscribe to MCP events in beta",
+  "summary": "Anthropic said on 15 December 2026 that Claude Code can subscribe to events from MCP servers that offer them. When an event arrives, such as a build finishing, Claude can act on it. The beta is opt-in on Pro, Max and Ultra plans. Anthropic said to try it from Claude Code in a local terminal with the experimental events setting turned on."
+ },
+ "https://github.blog/changelog/2026-12-15-github-noodles-in-technical-preview/": {
+  "title": "GitHub opens Noodles, a workspace agents share with people",
+  "summary": "GitHub said on 15 December 2026 that Noodles is in a technical preview by invitation. A noodle is a workspace next to a repository for notes, prototypes, decisions, checklists and whiteboards that people and coding agents share. Decisions keep an owner, a deadline and the reason. Local agents connect through a plugin that includes an MCP server, so an agent can read the workspace, pick up a task and post an update. Copilot inside Noodles uses GitHub AI credits. Joining the waitlist does not guarantee access."
+ },
+ "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/": {
+  "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+  "summary": "TechCrunch reported that the UK Competition and Markets Authority issued an interim order requiring Meta to let rival AI agents back onto WhatsApp, after WhatsApp blocked Instinct. The order follows an investigation the authority opened on 9 December. The Verge noted the same day that the European Commission had already ordered Meta, in June, to restore free access for rival chatbots on WhatsApp."
+ },
+ "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/": {
+  "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+  "summary": "TechCrunch reported on 14 December 2026 that OpenAI is offering Skydive, a voice-controlled way for ChatGPT to use a computer. The Verge described the claim as ChatGPT using the computer faster than a person can. The story is Emma Roth’s, filed that morning Pacific time."
+ },
+ "https://news.google.com/rss/articles/CBMijwFBVV95cUxObnRqcU82UWt6Y21iRC1tcHpPOVpuLUUwZmo4dXpuTTh4Y0p5c0hMbnVJcl9Ob1BjR29fOGdobWZma21qQXl5cHhuSGgzQ0xmUnRXZ0JJODZSM1UyT2xBQ2ZvNU1ETGFRc0tJak1zVWVaT3BtMFctcjVoR1k4NmRjRWdhUV82aFZLQWtWRG5zQQ?oc=5": {
+  "title": "Sweetgreen adds a Meta AI agent for restaurant ordering",
+  "summary": "Fast Casual reported on 16 December 2026 that Sweetgreen has added a Meta AI agent for restaurant ordering. The headline is the extent of what the wire item itself states: the chain is using Meta’s agent so customers can place an order through it."
  }
 }

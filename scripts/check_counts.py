@@ -215,11 +215,21 @@ def iter_built():
 
 
 def stale_literals(text, rel):
+    """Old catalog slogans. A hit inside a larger number (3,272 MCP) is the live total, not the old slogan."""
     bad = []
     for needle in ("1,800+", "2,051 tools", "272 MCP"):
-        if needle in text:
-            line = text.count("\n", 0, text.find(needle)) + 1
+        start = 0
+        while True:
+            i = text.find(needle, start)
+            if i < 0:
+                break
+            prev = text[i - 1] if i else ""
+            if prev.isdigit() or prev == ",":
+                start = i + len(needle)
+                continue
+            line = text.count("\n", 0, i) + 1
             bad.append(f"{rel}:{line}: stale count {needle}")
+            break
     return bad
 
 

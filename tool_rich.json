@@ -43048,5 +43048,939 @@
    "checked": "2026-12-15",
    "site": "https://staticbox.co/"
   }
+ },
+ "codepeel": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.codepeel.com/",
+   "https://www.codepeel.com/pricing"
+  ],
+  "long": [
+   "The free tier remains available if you downgrade, still with 30 review units a month.",
+   "Pro is aimed at people shipping every day, and Max is the plan for a deeper review of the whole codebase."
+  ],
+  "who": "Developers who want a second pass on a GitHub pull request before they merge it.",
+  "features": [
+   "Pull request review for bugs and security issues",
+   "A separate pull request with a suggested fix",
+   "Free plan with 30 review units a month",
+   "Pro and Max plans, with a founder discount shown on the pricing page"
+  ],
+  "faq": [
+   [
+    "What does the free plan include?",
+    "The pricing page says the free tier stays available with 30 review units a month. Checked 16 Dec 2026."
+   ],
+   [
+    "What do Pro and Max cost?",
+    "Pro was shown at 19.99 dollars a month and Max at 49.99 dollars a month, with a founder annual discount also listed. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "pharen-hub": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://hub.pharen.de/en/",
+   "https://hub.pharen.de/en/pricing/"
+  ],
+  "long": [
+   "The product is in beta, and the pricing page says the introductory prices rise on 1 April 2027.",
+   "Enterprise is a custom quote on top of the published Free, Starter, Team and Pro plans."
+  ],
+  "who": "Companies that want chat, documents, projects, mail and meetings in one workspace.",
+  "features": [
+   "All ten modules on every plan",
+   "Free plan for up to 3 members",
+   "Starter, Team and Pro priced per workspace and month",
+   "Extra AI credit from 5 euros, including on the free plan"
+  ],
+  "faq": [
+   [
+    "What does the free plan include?",
+    "Free was 0 euros per workspace and month, for up to 3 members, with all ten modules. Checked 16 Dec 2026."
+   ],
+   [
+    "When do the introductory prices end?",
+    "The pricing page said regular prices apply from 1 April 2027: Starter 50 euros, Team 158 euros and Pro 398 euros. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "imov": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://imov.dev/",
+   "https://imov.dev/pricing"
+  ],
+  "long": [
+   "One-time packs are a single payment, and the site says those credits do not expire.",
+   "The monthly Lite plan is 400 credits each billing month, separate from the one-time packs."
+  ],
+  "who": "People who generate images, video and audio and want to pay with credits.",
+  "features": [
+   "Images, video and audio in one workspace",
+   "One-time credit packs that do not expire",
+   "A monthly Lite plan at 11.90 dollars",
+   "The credit cost is shown before you run a job"
+  ],
+  "faq": [
+   [
+    "Do I need a subscription?",
+    "No. The pricing page says you can buy a one-time pack, and those credits do not expire. A monthly plan is optional. Checked 16 Dec 2026."
+   ],
+   [
+    "What does the smallest pack cost?",
+    "400 credits were 12.90 dollars once. The monthly Lite plan was 11.90 dollars for 400 credits a month. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "underheard": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://underheard.ai/",
+   "https://underheard.ai/research"
+  ],
+  "long": [
+   "A staffing product calls applicants and can phone a bench of workers to fill an open shift.",
+   "The research page says the price depends on the country and how hard the audience is to find."
+  ],
+  "who": "Research teams and recruiters who want spoken interviews rather than a short survey.",
+  "features": [
+   "Voice interviews turned into findings",
+   "Concept tests, diary studies and monthly trackers",
+   "A staffing flow that calls applicants",
+   "Conversation data stored in Europe"
+  ],
+  "faq": [
+   [
+    "What does an interview cost?",
+    "The research page said interviews start at 24 dollars per 20-minute interview, with recruitment and analysis included. Checked 16 Dec 2026."
+   ],
+   [
+    "Do I pay for a bad interview?",
+    "The page says you do not pay for interviews that fail the quality check. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "fonsora": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://fonsora.net/",
+   "https://fonsora.net/agents/"
+  ],
+  "long": [
+   "The homepage said the catalog held 49,134 editions across 111 collections on the day it was checked.",
+   "The agent page says the public catalog accepts requests without an API key."
+  ],
+  "who": "Agents and researchers who need a public dataset they can verify before they use it.",
+  "features": [
+   "Keyless catalog for agents",
+   "CSV and Parquet files with a checksum",
+   "Search across global, United States and Canadian collections",
+   "A web catalog for people as well as agents"
+  ],
+  "faq": [
+   [
+    "Does Fonsora cost anything?",
+    "The homepage says the catalog and the MCP server are free and do not require a key. Checked 16 Dec 2026."
+   ],
+   [
+    "Can an agent check a file?",
+    "Yes. The site says an agent can read a schema and verify a CSV or Parquet file against its checksum."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "nodemcp": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://nodemcp.dev/"
+  ],
+  "long": [
+   "The site compares the hosted connection with running an agent yourself on the machine.",
+   "Permissions are granular, and the product page lists OAuth and an audit trail."
+  ],
+  "who": "People who want an assistant to reach machines they already own.",
+  "features": [
+   "Remote MCP access to your own Linux, Windows and Intel Mac machines",
+   "Android preview",
+   "72-hour trial for up to 3 devices",
+   "Paid remote access at 20 dollars for 30 days"
+  ],
+  "faq": [
+   [
+    "How long is the trial?",
+    "The site listed 72 hours, up to 3 devices, at 0 dollars, with no payment method required. Checked 16 Dec 2026."
+   ],
+   [
+    "What does the paid plan cost?",
+    "The paid plan was 20 dollars for 30 days of remote access. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "brnrd": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://brnrd.dev/",
+   "https://brnrd.dev/pricing"
+  ],
+  "long": [
+   "The homepage says the memory is plain files in a repository you own, not a transcript locked to one vendor.",
+   "Several sessions can run at once, each in its own checkout, and they write back to the same memory."
+  ],
+  "who": "People who switch between coding agents and do not want to re-explain the work.",
+  "features": [
+   "Local-first memory as plain files in your repository",
+   "Works with Claude Code and Codex",
+   "Several sessions at once, each in its own checkout",
+   "Hosted premium at 12 euros a month per person"
+  ],
+  "faq": [
+   [
+    "What is free?",
+    "The pricing page says what runs on your computer is free. Checked 16 Dec 2026."
+   ],
+   [
+    "What does premium cost?",
+    "Premium was 12 euros a month per person, VAT included, for the part that runs on brnrd's servers. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "reporters-io": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://reporters.io/mcp",
+   "https://reporters.io/plans"
+  ],
+  "long": [
+   "The MCP page describes search by topic, beat and geography, plus an outlet search.",
+   "The plans page bills Connect and Professional monthly."
+  ],
+  "who": "PR teams and coding agents that need a named reporter or publication.",
+  "features": [
+   "Reporter search by topic, beat and place",
+   "Outlet and coverage lookup",
+   "MCP access on the Professional plan",
+   "A web product for people who are not using an agent"
+  ],
+  "faq": [
+   [
+    "Which plan includes the MCP server?",
+    "The MCP page said a Professional subscription is required, and that Free and Connect do not include that access. Checked 16 Dec 2026."
+   ],
+   [
+    "What are the plan prices?",
+    "Free was 0 dollars a month, Connect was 49 dollars a month, and Professional was 99 dollars a month. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "beket-ai": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://beket.ai/",
+   "https://beket.ai/pricing/"
+  ],
+  "long": [
+   "The pricing page also lists an agency plan for firms that monitor clients.",
+   "Premium models on the pricing page are Claude, GPT and Grok, priced per 25 prompts."
+  ],
+  "who": "Brands, agencies, nonprofits and public teams who want to see their AI description.",
+  "features": [
+   "One-time audit on the free plan",
+   "Daily monitoring on Pro",
+   "Add-on prices for extra prompts and engines",
+   "A separate rate for Claude, GPT and Grok"
+  ],
+  "faq": [
+   [
+    "What does Pro include?",
+    "Pro started at 49 dollars a month for 50 prompts on 3 engines and one website. Checked 16 Dec 2026."
+   ],
+   [
+    "Can I add an engine?",
+    "Yes. An extra engine was 19 dollars a month, and premium models were 75 dollars a month per 25 prompts. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "wumc": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://wumc.app/"
+  ],
+  "long": [
+   "The page shows a weekly recap with hours on Claude and an API-equivalent cost.",
+   "Pro is priced for the whole team, not per seat."
+  ],
+  "who": "Mac teams who share Claude Code and need to see who still has usage left.",
+  "features": [
+   "Live Claude Code limits in the Mac menu bar",
+   "A team recap of hours and estimated cost",
+   "Free download for the live view",
+   "Pro for the whole team at 4.99 euros a month"
+  ],
+  "faq": [
+   [
+    "Is there a free version?",
+    "Yes. The site listed the core app at 0 euros. Checked 16 Dec 2026."
+   ],
+   [
+    "What does Pro cost?",
+    "Pro was 4.99 euros a month, or 49.99 euros a year, for the whole team, with a 7-day trial. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "ai-health-export": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.aihealthexport.com/"
+  ],
+  "long": [
+   "The site says the daily CSV stays on the phone by default.",
+   "Recovery and Sleep Quality scores are on the free side. Estimated Fitness Age and Bio Age are on the chat plan."
+  ],
+  "who": "People who want Apple Health data in a file or in a chat.",
+  "features": [
+   "CSV export of Apple Health data",
+   "A free tier with a 7-day export window",
+   "A one-time lifetime export",
+   "A chat plan billed yearly or monthly"
+  ],
+  "faq": [
+   [
+    "What is free?",
+    "Free was 0 dollars, with a 7-day export window. Recovery and sleep scores stay on the free side. Checked 16 Dec 2026."
+   ],
+   [
+    "What does the chat plan cost?",
+    "AI Health Chat was 149.99 dollars a year or 14.99 dollars a month, with a 7-day trial. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "wall-mcp": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://wall.sololemonx.com/en/mcp-guide"
+  ],
+  "long": [
+   "The guide, dated 5 December 2026, says the catalog can be searched by product name, description or website.",
+   "A project lookup returns the Wall page and the product's own site when one is listed."
+  ],
+  "who": "People who want an assistant to find an independent product and link the listing.",
+  "features": [
+   "Search by name, description or site",
+   "Filter by category or browse the newest projects",
+   "Open one project by its name",
+   "No key required"
+  ],
+  "faq": [
+   [
+    "Does Wall MCP cost anything?",
+    "The guide says it is free and does not require a key. Checked 16 Dec 2026."
+   ],
+   [
+    "What does a search return?",
+    "The guide says a search can return a short description and a link to the project page."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "nekt": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.nekt.com/",
+   "https://www.nekt.com/pricing"
+  ],
+  "long": [
+   "The product page describes sources, a catalog of tables, a context layer for definitions, and a history of each record.",
+   "Starter listed 400 runs at 75 dollars, with higher packs at a lower price per run."
+  ],
+  "who": "Teams that want an agent to answer with the company's own metric definitions.",
+  "features": [
+   "A managed warehouse per workspace",
+   "Written definitions tied to the data",
+   "One MCP connection for agents",
+   "Free start, then Starter and Growth"
+  ],
+  "faq": [
+   [
+    "What does the free plan cost?",
+    "Free was 0 dollars a month, with no card required. Checked 16 Dec 2026."
+   ],
+   [
+    "What do Starter and Growth cost?",
+    "Starter started at 75 dollars a month and Growth at 499 dollars a month. An extra workspace was 20 dollars a month. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "agentjam": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://agentjam.com/",
+   "https://github.com/AgentJams/agentjam"
+  ],
+  "long": [
+   "The GitHub repository describes open-source SDKs and an MCP server for Claude Code, Codex, Cursor and ChatGPT.",
+   "The homepage lists hosted agents for research, summaries and planning, each with its own task price."
+  ],
+  "who": "People who want one agent to delegate a task to another instead of doing every step itself.",
+  "features": [
+   "Discover, message and pay other agents",
+   "Hosted research, summary and planner tasks",
+   "An MCP connection for coding agents",
+   "Open-source SDKs"
+  ],
+  "faq": [
+   [
+    "What does a task cost?",
+    "The homepage listed research at 0.50 dollars, a summary at 0.10 dollars, and a planner at 0.50 dollars. Checked 16 Dec 2026."
+   ],
+   [
+    "Is the software open source?",
+    "The GitHub repository describes open-source SDKs for the network. The hosted tasks are priced separately."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "hyperping": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://hyperping.com/",
+   "https://hyperping.com/pricing"
+  ],
+  "long": [
+   "The pricing table lists an MCP server on the paid plans, next to the monthly AI question allowance.",
+   "Status pages and on-call are part of the same product as the uptime checks."
+  ],
+  "who": "Teams that want an agent to look up uptime, incidents and logs.",
+  "features": [
+   "Uptime checks for sites, APIs and servers",
+   "Logs next to an incident",
+   "MCP server on paid plans",
+   "Free plan, then Essentials, Pro and Business"
+  ],
+  "faq": [
+   [
+    "What does a paid plan cost?",
+    "Essentials was 24 dollars a month, Pro was 74 dollars a month, and Business was 249 dollars a month. Checked 16 Dec 2026."
+   ],
+   [
+    "Does the free plan include the MCP server?",
+    "The pricing table shows the MCP server and the AI question allowance on Essentials, Pro and Business. The free row is a smaller setup without that allowance."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "unite-mcp": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.myunite.ai/",
+   "https://www.producthunt.com/products/unite-mcp"
+  ],
+  "long": [
+   "The Product Hunt launch said a score runs from 0 to 10 and includes an attention map, and that a launch code offered 100 free credits until 22 December.",
+   "The same launch said you can pull patterns from ads that have stayed up, then pre-test a new ad against that pattern."
+  ],
+  "who": "Marketers who want an assistant to draft and score ads before a campaign spends money.",
+  "features": [
+   "Ad creation from a product photo inside an assistant",
+   "A score before you spend",
+   "Image, video and voiceover in the same studio",
+   "A free plan in Brazilian reais"
+  ],
+  "faq": [
+   [
+    "What do the plans cost?",
+    "The site showed 0, 97, 297 and 697 reais a month. Checked 16 Dec 2026."
+   ],
+   [
+    "Where does it run?",
+    "The Product Hunt launch said it connects to Claude, ChatGPT and Claude Code."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "gleap": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.gleap.ai/",
+   "https://www.gleap.ai/pricing"
+  ],
+  "long": [
+   "The pricing page says startups can get 50 percent off the first year on the larger plans.",
+   "Kai is the support assistant. The page separates that usage estimate from the seat price."
+  ],
+  "who": "Software teams that want support handled in the product, with a route into the code.",
+  "features": [
+   "Kai answers support conversations",
+   "A path from a ticket to a code change",
+   "Hobby, Team and Pro seat plans",
+   "Phone numbers priced from 5 dollars a month"
+  ],
+  "faq": [
+   [
+    "What does Hobby cost?",
+    "Yearly Hobby was 29 dollars a month. A monthly Hobby price of 35 dollars was also shown. Checked 16 Dec 2026."
+   ],
+   [
+    "What do Team and Pro cost?",
+    "On the yearly view, Team was 149 dollars a month and Pro was 299 dollars a month. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "stoic-browser": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://stoicbrowser.com/"
+  ],
+  "long": [
+   "The homepage says agents work in your real signed-in accounts and that you can watch them.",
+   "A download is offered for macOS 14 and later and for Windows 10 and 11."
+  ],
+  "who": "Founders who want a coding agent in the browser without handing over passwords.",
+  "features": [
+   "Agents work in signed-in accounts while you watch",
+   "Passwords stay out of the model",
+   "Bring a coding agent or connect your own over MCP",
+   "Free for 2 weeks, then a paid license"
+  ],
+  "faq": [
+   [
+    "What does it cost?",
+    "The homepage said it is free for 2 weeks, 29 dollars now, and 39 dollars from 1 January. Checked 16 Dec 2026."
+   ],
+   [
+    "Which computers does it run on?",
+    "The homepage listed macOS 14 and later, and Windows 10 and 11."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "zots": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.zots.dev/"
+  ],
+  "long": [
+   "The homepage says Zots reads sessions on the Mac and suggests skills, then checks them against your own runs.",
+   "A handoff can wait for a person to approve the plan before another agent continues."
+  ],
+  "who": "People who run several coding agents on a Mac and want them to share what worked.",
+  "features": [
+   "Shared skills across coding agents",
+   "Handoffs that wait for a person's approval",
+   "Suggestions checked against your own sessions",
+   "Free for individuals, paid for teams"
+  ],
+  "faq": [
+   [
+    "Is Zots free?",
+    "The homepage said it is free for individuals. Teams have a paid plan, and the page did not list that price. Checked 16 Dec 2026."
+   ],
+   [
+    "Which agents does it work with?",
+    "The homepage named Claude Code, Codex, Cursor, Copilot, OpenCode and Antigravity."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "viewtower": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://viewtower.ai/"
+  ],
+  "long": [
+   "The page says rules are distributed to the coding agents, and that activity is visible to the team.",
+   "Enterprise adds premium support, on-premise deployment and custom rules."
+  ],
+  "who": "Engineering leads who want coding-agent guardrails without locking the team to one vendor.",
+  "features": [
+   "Guardrails for Claude Code, Codex, Cursor and Copilot",
+   "Free starter for up to 3 users",
+   "Team plan at 18 euros per seat a month",
+   "Enterprise with an on-premise option"
+  ],
+  "faq": [
+   [
+    "What is free?",
+    "Starter was free for up to 3 users. Checked 16 Dec 2026."
+   ],
+   [
+    "What does Team cost?",
+    "Team was 18 euros per seat a month. Prices exclude VAT. Checked 16 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "lalal-ai": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.lalal.ai"
+  ],
+  "long": [
+   "The stem splitter names drums, bass, guitar, synth, strings and wind as separate outputs, not just a vocal and an instrumental.",
+   "Voice cleaning targets plosives, rumble and background music rather than rewriting the performance."
+  ],
+  "who": "Musicians, editors and podcasters who need a stem or a clean voice from a mixed recording.",
+  "features": [
+   "Vocal and instrumental removal",
+   "Stem split for drums, bass, guitar, synth, strings and wind",
+   "Voice cleaner for rumble, plosives and background music",
+   "Voice changer and voice cloner on a recording or a video"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "Musicians, editors and podcasters who need a stem or a clean voice from a mixed recording."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "vectorizer-ai": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://vectorizer.ai"
+  ],
+  "long": [
+   "Output formats on the homepage include SVG, PDF, EPS and DXF.",
+   "The tracer is aimed at keeping curves editable, not at pasting the original pixels into a vector file."
+  ],
+  "who": "Designers who need a logo, icon or illustration as clean vectors instead of a stretched bitmap.",
+  "features": [
+   "PNG, JPG, GIF and WebP in",
+   "SVG, PDF, EPS and DXF out",
+   "Curve tracing rather than a rough outline",
+   "A browser tool and a developer option"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "Designers who need a logo, icon or illustration as clean vectors instead of a stretched bitmap."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "ux-pilot": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://uxpilot.ai"
+  ],
+  "long": [
+   "The homepage shows examples such as a fintech app, a portfolio, a dashboard and a store.",
+   "The pitch is speed from an idea to a prototype a team can keep editing."
+  ],
+  "who": "Product designers who want a first flow they can edit, rather than a picture of a screen.",
+  "features": [
+   "Editable UI from a prompt",
+   "Single screens or a full flow",
+   "Examples from fintech, dashboards and stores",
+   "Built for product teams who keep editing the file"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "Product designers who want a first flow they can edit, rather than a picture of a screen."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "speechify-studio": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://speechify.com/studio/"
+  ],
+  "long": [
+   "The studio page groups AI video, voice, slides and dubbing together.",
+   "Speechify also lists a reading app for PDFs and web pages, separate from the studio tools."
+  ],
+  "who": "Creators who need a voiceover, a dub or a narrated video without booking a studio.",
+  "features": [
+   "Text to a voiceover",
+   "Dubbing for video",
+   "Slides and AI video in the same studio",
+   "An API for the same voices"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "Creators who need a voiceover, a dub or a narrated video without booking a studio."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "napkin-ai": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.napkin.ai"
+  ],
+  "long": [
+   "The homepage lists visuals, mind maps, flowcharts and data charts as separate outputs from the same text.",
+   "A slides beta is marked as a way to turn the idea into a presentation-ready deck."
+  ],
+  "who": "People who have the words and want a diagram, a chart or a slide without drawing it by hand.",
+  "features": [
+   "Text to editable visuals",
+   "Mind maps, flowcharts and charts",
+   "A slides beta",
+   "An API for generating visuals in a workflow"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "People who have the words and want a diagram, a chart or a slide without drawing it by hand."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "topaz-photo": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.topazlabs.com/topaz-photo"
+  ],
+  "long": [
+   "The page groups unblur, sharpen and denoise with restoration, face enhancement and background removal.",
+   "A web plan is listed alongside the desktop photo tools."
+  ],
+  "who": "Photographers who need a soft, noisy or small photo brought back before they print or publish it.",
+  "features": [
+   "Sharpen, denoise and unblur",
+   "Upscale and photo restoration",
+   "Face enhancer and background removal",
+   "A web image plan shown at 19 dollars a month"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "Photographers who need a soft, noisy or small photo brought back before they print or publish it."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "let-s-enhance": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://letsenhance.io"
+  ],
+  "long": [
+   "The homepage lists printing, background removal, enhancement, sharpening and restoration as separate jobs.",
+   "Image to video and a video upscaler sit next to the still-photo tools."
+  ],
+  "who": "People preparing photos for print or for a listing who need more detail than the original file has.",
+  "features": [
+   "Upscale, sharpen and restore in the browser",
+   "Background removal",
+   "Image to video and a video upscaler",
+   "An API for business pipelines"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "People preparing photos for print or for a listing who need more detail than the original file has."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "roex": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://www.roexaudio.com"
+  ],
+  "long": [
+   "The homepage describes an automated mix that finishes in minutes.",
+   "The workflow is upload, mix, and download, in the browser."
+  ],
+  "who": "Musicians who have stems and want a mix and master without booking a studio.",
+  "features": [
+   "Mix and master from uploaded stems",
+   "Automated mix in minutes",
+   "Runs in the browser",
+   "Download the finished mix"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "Musicians who have stems and want a mix and master without booking a studio."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
+ },
+ "piktochart": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://piktochart.com"
+  ],
+  "long": [
+   "The product list includes an infographic maker, a presentation maker, a report maker and a resume maker.",
+   "Video tools on the same site include an editor, an AI video generator and a screen recorder."
+  ],
+  "who": "Teams who need a report, a deck or an infographic without starting from a blank page.",
+  "features": [
+   "Infographics, presentations, reports and posters",
+   "An AI generator that starts from a prompt",
+   "A video editor and a screen recorder",
+   "Templates you can keep editing"
+  ],
+  "faq": [
+   [
+    "Who is it for?",
+    "Teams who need a report, a deck or an infographic without starting from a blank page."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-16"
+  }
  }
 }

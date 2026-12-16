@@ -1,6 +1,82 @@
 {
  "items": [
   {
+   "url": "https://www.orderful.com/press-releases/orderful-launches-orderful-mcp",
+   "page": "news/2026/12/orderful-opens-an-mcp-server-for-live-edi-questions.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "Orderful opens an MCP server for live EDI questions",
+   "source": "Orderful",
+   "date": "2026-12-16T13:00:00Z",
+   "summary": "Orderful said on 16 December 2026 that its MCP server is generally available. Supply-chain teams can ask Claude, ChatGPT or Gemini about live trading-partner transactions, partnerships, errors and recent account changes, instead of exporting a report or waiting on one EDI specialist. The company called the connection a way to read the account in plain language."
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObnRqcU82UWt6Y21iRC1tcHpPOVpuLUUwZmo4dXpuTTh4Y0p5c0hMbnVJcl9Ob1BjR29fOGdobWZma21qQXl5cHhuSGgzQ0xmUnRXZ0JJODZSM1UyT2xBQ2ZvNU1ETGFRc0tJak1zVWVaT3BtMFctcjVoR1k4NmRjRWdhUV82aFZLQWtWRG5zQQ?oc=5",
+   "page": "news/2026/12/sweetgreen-adds-a-meta-ai-agent-for-restaurant-ordering.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "Sweetgreen adds a Meta AI agent for restaurant ordering",
+   "source": "Fast Casual",
+   "date": "2026-12-16T12:21:12Z",
+   "tool": "agent",
+   "summary": "Fast Casual reported on 16 December 2026 that Sweetgreen has added a Meta AI agent for restaurant ordering. The headline is the extent of what the wire item itself states: the chain is using Meta’s agent so customers can place an order through it."
+  },
+  {
+   "url": "https://supabase.com/blog/supabase-plugin-antigravity-marketplace",
+   "page": "news/2026/12/supabase-ships-an-antigravity-plugin-with-its-mcp-server.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "Supabase ships an Antigravity plugin with its MCP server",
+   "source": "Supabase",
+   "date": "2026-12-16T08:00:00Z",
+   "summary": "Supabase said on 16 December 2026 that its official plugin is in the Antigravity marketplace. Once it is installed, an agent can create a project, query the database, run a migration, read logs, deploy an Edge Function and run the database advisors before launch. The plugin also installs two skills, one for the Supabase products and one for Postgres, so the agent reads current guidance instead of guessing. Supabase said the same plugin is what it ships for Claude Code, Cursor and Codex, and that the remote server can gain tools without a reinstall."
+  },
+  {
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+   "page": "news/2026/12/gemini-s-computer-use-is-now-free-on-mac.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "Gemini’s computer use is now free on Mac",
+   "source": "The Verge",
+   "date": "2026-12-15T23:20:39Z",
+   "tool": "computer-use",
+   "summary": "The Verge reported on 15 December 2026 that Google is letting people hand tasks on a Mac to Gemini without paying for a subscription first. Computer use is the feature that lets the assistant operate the machine, and the story says the Mac version no longer sits behind a paid plan."
+  },
+  {
+   "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+   "page": "news/2026/12/claude-code-can-subscribe-to-mcp-events-in-beta.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "Claude Code can subscribe to MCP events in beta",
+   "source": "Anthropic",
+   "date": "2026-12-15T16:00:00Z",
+   "summary": "Anthropic said on 15 December 2026 that Claude Code can subscribe to events from MCP servers that offer them. When an event arrives, such as a build finishing, Claude can act on it. The beta is opt-in on Pro, Max and Ultra plans. Anthropic said to try it from Claude Code in a local terminal with the experimental events setting turned on."
+  },
+  {
+   "url": "https://github.blog/changelog/2026-12-15-github-noodles-in-technical-preview/",
+   "page": "news/2026/12/github-opens-noodles-a-workspace-agents-share-with-people.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "GitHub opens Noodles, a workspace agents share with people",
+   "source": "GitHub",
+   "date": "2026-12-15T15:42:40Z",
+   "summary": "GitHub said on 15 December 2026 that Noodles is in a technical preview by invitation. A noodle is a workspace next to a repository for notes, prototypes, decisions, checklists and whiteboards that people and coding agents share. Decisions keep an owner, a deadline and the reason. Local agents connect through a plugin that includes an MCP server, so an agent can read the workspace, pick up a task and post an update. Copilot inside Noodles uses GitHub AI credits. Joining the waitlist does not guarantee access."
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+   "page": "news/2026/12/uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+   "source": "TechCrunch",
+   "date": "2026-12-15T12:41:58Z",
+   "tool": "instinct",
+   "summary": "TechCrunch reported that the UK Competition and Markets Authority issued an interim order requiring Meta to let rival AI agents back onto WhatsApp, after WhatsApp blocked Instinct. The order follows an investigation the authority opened on 9 December. The Verge noted the same day that the European Commission had already ordered Meta, in June, to restore free access for rival chatbots on WhatsApp."
+  },
+  {
+   "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+   "page": "news/2026/12/openai-s-skydive-offers-high-speed-voice-controlled-computer-use.html",
+   "first_seen": "2026-12-16T04:32:07-08:00",
+   "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+   "source": "TechCrunch",
+   "date": "2026-12-14T19:38:11Z",
+   "tool": "computer-use",
+   "summary": "TechCrunch reported on 14 December 2026 that OpenAI is offering Skydive, a voice-controlled way for ChatGPT to use a computer. The Verge described the claim as ChatGPT using the computer faster than a person can. The story is Emma Roth’s, filed that morning Pacific time."
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMi7AFBVV95cUxQbUtZVUhYMURBRTYzenFFWlFuTXhQX3FieE4yMlJhSkxhdmhjOHdaTWVubW9IMFZyUHZWVWJCZmdldTZOY3lTSTFiLWtwTUNBWnJ4Tm9QMnBSR01EeGthcWNmcnpHclFnbEhqa2RJN0tNSERvNFVLV1ZvS2lQYlkzYklpSEZ6dmxVMWR5QzlLTWJ4MVhoSE1MZzlQTUxOb1hOZV84SHB6M1NBT3pUWFRiV081aWh0bkpnNVo1WVhBTDd4T2NiSlZCS1BoVFZiRXpVcGw2YzlURnhXV1ZzU1F2U0JqdU9SWVhmc0VkUA?oc=5",
    "page": "news/2026/12/corvic-ai-and-indykite-announce-partnership-to-advance-enterprise-ai.html",
    "first_seen": "2026-12-11T04:39:18-08:00",

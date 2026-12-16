@@ -1,17 +1,13 @@
 {
- "date": "2026-12-15",
- "slug": "yandex-tools-mcp",
- "name": "Yandex Tools MCP",
- "why": "A standout MCP servers tool for builders: yandex Tools MCP is an MCP server that gives agents a way to handle s for Yandex APIs: Wordstat, Search, Webmaster, Metrika, Direct.",
- "category": "MCP servers",
- "description": "Yandex Tools MCP is an MCP server that gives agents a way to handle s for Yandex APIs: Wordstat, Search, Webmaster, Metrika, Direct.",
- "logo": "https://agentscouthq.com/assets/logos/yandex-tools-mcp.png",
- "page": "https://agentscouthq.com/tools/yandex-tools-mcp.html",
+ "date": "2026-12-16",
+ "slug": "softsync-ai",
+ "name": "SoftSync AI",
+ "why": "A standout sales & marketing tool for everyday users: softSync is an all-in-one CRM and meeting assistant for small teams with a hosted MCP server, so Claude and ChatGPT can work with your leads and meetings.",
+ "category": "sales & marketing",
+ "description": "SoftSync is an all-in-one CRM and meeting assistant for small teams with a hosted MCP server, so Claude and ChatGPT can work with your leads and meetings.",
+ "logo": "https://agentscouthq.com/assets/logos/softsync-ai.png",
+ "page": "https://agentscouthq.com/tools/softsync-ai.html",
  "history": [
-  {
-   "date": "2026-10-16",
-   "slug": "ralph-orchestrator"
-  },
   {
    "date": "2026-10-17",
    "slug": "almanak"
@@ -215,6 +211,10 @@
   {
    "date": "2026-12-15",
    "slug": "yandex-tools-mcp"
+  },
+  {
+   "date": "2026-12-16",
+   "slug": "softsync-ai"
   }
  ]
 }

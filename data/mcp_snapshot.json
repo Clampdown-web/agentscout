@@ -1030,7 +1030,7 @@
   "pricing": "See site"
  },
  "amalgix-document-intelligence": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Amalgix Document Intelligence",
   "pricing": "See site"
  },
@@ -1235,7 +1235,7 @@
   "pricing": "See site"
  },
  "api-anything": {
-  "link": "not checked",
+  "link": "OK",
   "name": "API Anything",
   "pricing": "Open source"
  },
@@ -1270,7 +1270,7 @@
   "pricing": "See site"
  },
  "apollo-mcp-server": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Apollo MCP Server",
   "pricing": "Open source"
  },
@@ -1645,7 +1645,7 @@
   "pricing": "See site"
  },
  "athlete-diary": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Athlete Diary",
   "pricing": "See site"
  },
@@ -2560,7 +2560,7 @@
   "pricing": "See site"
  },
  "boxitem": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "BoxItem",
   "pricing": "See site"
  },
@@ -3455,7 +3455,7 @@
   "pricing": "See site"
  },
  "clarity4d-personality-assessments": {
-  "link": "Error",
+  "link": "OK",
   "name": "Clarity4D Personality Assessments",
   "pricing": "See site"
  },
@@ -6229,6 +6229,11 @@
   "name": "Follow Up Boss CRM for Real Estate Agents",
   "pricing": "See site"
  },
+ "fonsora": {
+  "link": "not checked",
+  "name": "Fonsora",
+  "pricing": "Free"
+ },
  "food-near-me": {
   "link": "OK",
   "name": "Food Near Me",
@@ -7730,7 +7735,7 @@
   "pricing": "See site"
  },
  "html-to-markdown": {
-  "link": "not checked",
+  "link": "OK",
   "name": "HTML to Markdown",
   "pricing": "Open source"
  },
@@ -7843,6 +7848,11 @@
   "link": "OK",
   "name": "Hyperhuman",
   "pricing": "See site"
+ },
+ "hyperping": {
+  "link": "not checked",
+  "name": "Hyperping",
+  "pricing": "Freemium"
  },
  "hypnothera": {
   "link": "OK",
@@ -7990,7 +8000,7 @@
   "pricing": "Freemium"
  },
  "improvado-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Improvado MCP",
   "pricing": "Paid"
  },
@@ -11559,6 +11569,11 @@
   "name": "Node9",
   "pricing": "Open source"
  },
+ "nodemcp": {
+  "link": "not checked",
+  "name": "NodeMCP",
+  "pricing": "Freemium"
+ },
  "nodes2cloud": {
   "link": "OK",
   "name": "Nodes2Cloud",
@@ -12070,7 +12085,7 @@
   "pricing": "Open source"
  },
  "open-source": {
-  "link": "Error",
+  "link": "OK",
   "name": "Open Source",
   "pricing": "Open source"
  },
@@ -13110,7 +13125,7 @@
   "pricing": "See site"
  },
  "plumbdraft": {
-  "link": "not checked",
+  "link": "OK",
   "name": "PlumbDraft",
   "pricing": "Freemium"
  },
@@ -14394,6 +14409,11 @@
   "name": "Repondea Page Monitor",
   "pricing": "See site"
  },
+ "reporters-io": {
+  "link": "not checked",
+  "name": "Reporters.io",
+  "pricing": "Freemium"
+ },
  "repostit": {
   "link": "OK",
   "name": "Repostit",
@@ -15340,7 +15360,7 @@
   "pricing": "Open source"
  },
  "staticbox": {
-  "link": "not checked",
+  "link": "OK",
   "name": "StaticBox",
   "pricing": "Freemium"
  },
@@ -16054,6 +16074,11 @@
   "name": "Walkeros",
   "pricing": "Open source"
  },
+ "wall-mcp": {
+  "link": "not checked",
+  "name": "Wall MCP",
+  "pricing": "Free"
+ },
  "wash-bodega-service-discovery-mcp": {
   "link": "OK",
   "name": "Wash Bodega Service Discovery MCP",
@@ -16225,7 +16250,7 @@
   "pricing": "Open source"
  },
  "x711io-universal-gas-station-market-and-intelligence": {
-  "link": "OK",
+  "link": "Error",
   "name": "X711Io Universal Gas Station Market And Intelligence",
   "pricing": "See site"
  },
