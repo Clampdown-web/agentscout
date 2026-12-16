@@ -33340,7 +33340,7 @@
   {
     "name": "LALAL.AI",
     "url": "https://www.lalal.ai",
-    "description": "LALAL.AI splits a song, a clip or a video into stems you can download on their own. A vocal remover pulls the voice or the instrumental out of a track. A stem splitter goes further and separates drums, bass, guitar, synth, strings and wind. A voice cleaner takes out background music, plosives and mic rumble, and a voice changer or cloner reshapes a voice in a recording.",
+    "description": "Lite is $7.5 a month. It splits a song, a clip, or a video into stems, including the voice, the drums, and the bass.",
     "category": "music production",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -33639,7 +33639,7 @@
   {
     "name": "RoEx",
     "url": "https://www.roexaudio.com",
-    "description": "RoEx mixes and masters a song from the stems you upload. The site says an automated mix can be ready in minutes, online, without a studio session. You upload the parts, pick a direction, and download the result. The work happens in the browser rather than in a desktop studio app.",
+    "description": "Upload stems and get a mix and master in minutes, in the browser. A single download is $7.99, and Pro is $12.50 a month when billed yearly.",
     "category": "music production",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -35115,7 +35115,7 @@
   {
     "name": "Vectorizer.AI",
     "url": "https://vectorizer.ai",
-    "description": "Vectorizer.AI traces a bitmap into curves you can edit as a vector. It accepts PNG, JPG, GIF and WebP and writes SVG, PDF, EPS or DXF. The site says each curve is traced rather than wrapped in a rough outline. You can run it in the browser, and a separate developer option is listed for people who want the same tracing in their own app.",
+    "description": "Turns a bitmap into clean vectors you can edit, including SVG and PDF. Plans start at $9.99 a month for 50 credits, and a developer option is priced on its own.",
     "category": "graphic design & branding",
     "pricing": "Paid",
     "maturity": "Active",
@@ -157261,7 +157261,7 @@
   {
     "name": "Zambo",
     "url": "https://zambo.dev/",
-    "description": "Zambo is the cross-AI execution layer created by Brennan Zambo: one hosted MCP endpoint adds 154 MCP tools, 40 of them loaded by default, to Claude, ChatGPT, Cursor, VS Code or Grok. It keeps a job's notes so another chat or another AI can pick the work up, and every run produces a verifiable AER-1 receipt that any third party can check for free. A free 72-hour trial starts at the first real work, then a Day Pass is $0.99, a 30-day Pass is $29 and a Lifetime Pass is $250, each a single payment.",
+    "description": "Zambo is an MCP server for Claude and Cursor, and one of the MCP servers you can connect. A day pass is $0.99. It keeps a job's notes so another chat can pick the work up, and longer passes are a single payment.",
     "category": "MCP servers",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -173649,7 +173649,7 @@
       "connect tools via MCP"
     ],
     "audience_detail": "PR teams and agents that need a reporter or an outlet by topic, beat and place.",
-    "description": "Reporters.io is a journalist and outlet database with an MCP server for Claude Code, Cursor and Codex. An agent can search reporters by topic, beat and place, and look up publications and their coverage. The site also has a web product for people who want the same records without an agent. A Professional subscription is what the MCP page says you need for that agent access.",
+    "description": "Reporters is an MCP server, one of the MCP servers a newsroom can connect to Claude or Cursor. An agent can search journalists by topic, beat, and place. It can also look up a publication and who covers it. A Professional plan is required for that agent access.",
     "pricing_detail": "The plans page listed Free at 0 dollars a month, Connect at 49 dollars a month, and Professional at 99 dollars a month. The MCP page said a Professional subscription is required for that access, and that Free and Connect do not include it. Checked 16 Dec 2026.",
     "maturity": "Active",
     "featured": false,
