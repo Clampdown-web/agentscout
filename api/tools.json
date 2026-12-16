@@ -3,8 +3,8 @@
  "generated": "2026-12-16T04:41:34-08:00",
  "updated": "2026-12-16T04:41:34-08:00",
  "last_checked": "2026-12-16",
- "count": 6414,
- "total_tools": 6414,
+ "count": 6415,
+ "total_tools": 6415,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -271539,6 +271539,48 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/viewtower.png",
    "page": "https://agentscouthq.com/tools/viewtower.html"
+  },
+  {
+   "name": "AgentTrust XRPL",
+   "slug": "agenttrust-xrpl",
+   "url": "https://agenttrustxrpl.com/",
+   "website": "https://agenttrustxrpl.com/",
+   "github": "https://github.com/eamwhite1/xrpl-referee",
+   "category": "MCP servers",
+   "description": "AgentTrust puts the payment for an AI agent job into escrow on the XRP Ledger and releases it only when the work checks out. Proof gates, code gates and an AI audit verify the result before any money moves, and each escrow records the verdict and the transaction hashes. It also screens wallets against sanctions lists, scores wallet trust, and offers the whole flow to agent frameworks through a remote MCP server with 51 tools.",
+   "key_features": [
+    "Freemium, as the maker states it: a standard audit is 0.10 dollars and a premium dual-model consensus audit is 0.25 dollars, and payment releases automatically on AI approval. Checked 16 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Agent payments"
+   ],
+   "pricing": "Freemium, as the maker states it: a standard audit is 0.10 dollars and a premium dual-model consensus audit is 0.25 dollars, and payment releases automatically on AI approval. Checked 16 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-16",
+   "added": "2026-12-16",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "agent payments"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agenttrust-xrpl.png",
+   "page": "https://agentscouthq.com/tools/agenttrust-xrpl.html"
   }
  ]
 }

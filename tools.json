@@ -173971,5 +173971,36 @@
     "github": "",
     "logo": "assets/logos/viewtower.png",
     "id": 6483
+  },
+  {
+    "name": "AgentTrust XRPL",
+    "slug": "agenttrust-xrpl",
+    "url": "https://agenttrustxrpl.com/",
+    "website": "https://agenttrustxrpl.com/",
+    "category": "MCP servers",
+    "pricing": "Freemium",
+    "audience": "builders",
+    "source": "Maker submission",
+    "copy_source": "maker",
+    "github": "https://github.com/eamwhite1/xrpl-referee",
+    "socials": [
+      "https://x.com/AgentTrustXRPL"
+    ],
+    "use_cases": [
+      "connect tools via MCP",
+      "agent payments"
+    ],
+    "audience_detail": "Builders whose agents hire other agents and want the payment held in escrow until the work is verified.",
+    "description": "AgentTrust puts the payment for an AI agent job into escrow on the XRP Ledger and releases it only when the work checks out. Proof gates, code gates and an AI audit verify the result before any money moves, and each escrow records the verdict and the transaction hashes. It also screens wallets against sanctions lists, scores wallet trust, and offers the whole flow to agent frameworks through a remote MCP server with 51 tools.",
+    "pricing_detail": "Freemium, as the maker states it: a standard audit is 0.10 dollars and a premium dual-model consensus audit is 0.25 dollars, and payment releases automatically on AI approval. Checked 16 Dec 2026.",
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-16",
+    "added": "2026-12-16",
+    "maker_submitted": true,
+    "submitted": "2026-12-16",
+    "logo": "assets/logos/agenttrust-xrpl.png",
+    "id": 6484
   }
 ]

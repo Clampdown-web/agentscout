@@ -43982,5 +43982,46 @@
   "facts": {
    "checked": "2026-12-16"
   }
+ },
+ "agenttrust-xrpl": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://agenttrustxrpl.com/",
+   "https://github.com/eamwhite1/xrpl-referee"
+  ],
+  "long": [
+   "AgentTrust is an escrow protocol for autonomous agents on the XRP Ledger. A buyer locks XRP in escrow for a job, the worker agent does the work, and the payment is released automatically once the checks pass.",
+   "The checks are the point: attachable proofs, policy gates on the payment, sanctions screening, wallet trust scoring and an AI audit of the result. Every escrow records the verdict hash, the timestamp and the XRPL transaction hashes, so either side can show what was agreed and what was paid.",
+   "Agents reach it through a remote MCP server with 51 tools, compatible with Claude, CrewAI, LangGraph and AutoGen. The maker also lists identity checks, an NFT issuer registry and quality gates for continuous integration."
+  ],
+  "who": "Builders whose agents pay other agents for work and want escrow, screening and an audit trail instead of sending payment up front.",
+  "features": [
+   "XRPL escrow for AI agent jobs, released automatically on approval",
+   "Proof gates, code gates and AI audit before payment moves",
+   "Sanctions screening and wallet trust scoring",
+   "Remote MCP server with 51 tools for agent frameworks",
+   "Verdict hash and transaction hashes recorded on every escrow"
+  ],
+  "faq": [
+   [
+    "How does the escrow release payment?",
+    "The payment stays locked until the proof, code and AI audit checks pass, then it releases automatically. Each escrow records the verdict and the transaction hashes."
+   ],
+   [
+    "Is AgentTrust XRPL the same as the other AgentTrust listing?",
+    "No. This is the XRPL escrow protocol for agent jobs. The other listing is a separate identity and trust product for A2A agents."
+   ]
+  ],
+  "mcp": {
+   "endpoint": "https://mcp.cryptovault.co.uk/mcp",
+   "transport": "Streamable HTTP (remote)",
+   "docs": "https://mcp.cryptovault.co.uk/docs"
+  },
+  "facts": {
+   "checked": "2026-12-16"
+  }
  }
 }
