@@ -209,7 +209,7 @@
  ],
  "tools/hookr-mcp.html": [
   "Hookr MCP: read pools, quote swaps, prepare unsigned wallet calls",
-  "Hookr MCP lets an assistant read Hookr pools, quote swaps and prepare unsigned wallet calls on Robinhood Chain. It never holds keys or signs; your wallet does. Free public access."
+  "Hookr MCP is an MCP server that lets an assistant read Hookr pools, quote swaps and prepare unsigned wallet calls on Robinhood Chain. It never holds keys or signs; your wallet does. Free public access."
  ],
  "tools/colorwillow.html": [
   "ColorWillow: coloring pages and streamable HTTP MCP",
