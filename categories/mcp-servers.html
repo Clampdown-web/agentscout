@@ -65,6 +65,8 @@ html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=
 .frow{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frow-1{grid-template-columns:minmax(0,1fr)}
 #makers-grid .fbig{grid-column:1/-1}
+/* Owner Dec 16: desktop cap 600px (card fills box below desktop); logo stays 56px. */
+@media(min-width:1101px){.frow-1{grid-template-columns:minmax(0,600px)}#makers-grid .fbig{max-width:600px;justify-self:start}}
 @media(min-width:700px) and (max-width:1100px){#featlist{padding-right:76px}}
 .frow-2,.frow-3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fbig{padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
