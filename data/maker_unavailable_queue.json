@@ -38,5 +38,85 @@
   "reason": "HTTP 410",
   "first_failed": "2026-12-11",
   "queued_on": "2026-12-11"
+ },
+ {
+  "slug": "opco",
+  "name": "OpCo",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "dessa-ai",
+  "name": "Dessa AI",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "gpt-load",
+  "name": "GPT-Load",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "ai-sns",
+  "name": "Ai Sns",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "gendangzou-skill",
+  "name": "Gendangzou Skill",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "dsh-tui",
+  "name": "dsh-TUI",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "huntercode-community",
+  "name": "HunterCode Community",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "snapvivid",
+  "name": "SnapVivid",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "ai-rap-video-forge",
+  "name": "AI Rap Video Forge",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "bolts-ai",
+  "name": "Bolts AI",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-16"
  }
 ]

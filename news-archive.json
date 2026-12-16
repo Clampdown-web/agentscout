@@ -1,7 +1,79 @@
 {
- "updated": "2026-12-11T04:35:52Z",
+ "updated": "2026-12-16T04:29:38Z",
  "days": 30,
  "items": [
+  {
+   "title": "Orderful opens an MCP server for live EDI questions",
+   "source": "Orderful",
+   "url": "https://www.orderful.com/press-releases/orderful-launches-orderful-mcp",
+   "date": "2026-12-16T13:00:00Z",
+   "tool": null,
+   "summary": "Orderful said on 16 December 2026 that its MCP server is generally available. Supply-chain teams can ask Claude, ChatGPT or Gemini about live trading-partner transactions, partnerships, errors and recent account changes, instead of exporting a report or waiting on one EDI specialist. The company called the connection a way to read the account in plain language.",
+   "page": "news/2026/12/orderful-opens-an-mcp-server-for-live-edi-questions.html"
+  },
+  {
+   "title": "Sweetgreen adds a Meta AI agent for restaurant ordering",
+   "source": "Fast Casual",
+   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxObnRqcU82UWt6Y21iRC1tcHpPOVpuLUUwZmo4dXpuTTh4Y0p5c0hMbnVJcl9Ob1BjR29fOGdobWZma21qQXl5cHhuSGgzQ0xmUnRXZ0JJODZSM1UyT2xBQ2ZvNU1ETGFRc0tJak1zVWVaT3BtMFctcjVoR1k4NmRjRWdhUV82aFZLQWtWRG5zQQ?oc=5",
+   "date": "2026-12-16T12:21:12Z",
+   "tool": "agent",
+   "summary": "Fast Casual reported on 16 December 2026 that Sweetgreen has added a Meta AI agent for restaurant ordering. The headline is the extent of what the wire item itself states: the chain is using Meta’s agent so customers can place an order through it.",
+   "page": "news/2026/12/sweetgreen-adds-a-meta-ai-agent-for-restaurant-ordering.html"
+  },
+  {
+   "title": "Supabase ships an Antigravity plugin with its MCP server",
+   "source": "Supabase",
+   "url": "https://supabase.com/blog/supabase-plugin-antigravity-marketplace",
+   "date": "2026-12-16T08:00:00Z",
+   "tool": null,
+   "summary": "Supabase said on 16 December 2026 that its official plugin is in the Antigravity marketplace. Once it is installed, an agent can create a project, query the database, run a migration, read logs, deploy an Edge Function and run the database advisors before launch. The plugin also installs two skills, one for the Supabase products and one for Postgres, so the agent reads current guidance instead of guessing. Supabase said the same plugin is what it ships for Claude Code, Cursor and Codex, and that the remote server can gain tools without a reinstall.",
+   "page": "news/2026/12/supabase-ships-an-antigravity-plugin-with-its-mcp-server.html"
+  },
+  {
+   "title": "Gemini’s computer use is now free on Mac",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/ai-artificial-intelligence/1057060/google-gemini-mac-computer-use-free",
+   "date": "2026-12-15T23:20:39Z",
+   "tool": "computer-use",
+   "summary": "The Verge reported on 15 December 2026 that Google is letting people hand tasks on a Mac to Gemini without paying for a subscription first. Computer use is the feature that lets the assistant operate the machine, and the story says the Mac version no longer sits behind a paid plan.",
+   "page": "news/2026/12/gemini-s-computer-use-is-now-free-on-mac.html"
+  },
+  {
+   "title": "Claude Code can subscribe to MCP events in beta",
+   "source": "Anthropic",
+   "url": "https://claude.com/changelog/mcp-event-subscriptions-in-claude-code",
+   "date": "2026-12-15T16:00:00Z",
+   "tool": null,
+   "summary": "Anthropic said on 15 December 2026 that Claude Code can subscribe to events from MCP servers that offer them. When an event arrives, such as a build finishing, Claude can act on it. The beta is opt-in on Pro, Max and Ultra plans. Anthropic said to try it from Claude Code in a local terminal with the experimental events setting turned on.",
+   "page": "news/2026/12/claude-code-can-subscribe-to-mcp-events-in-beta.html"
+  },
+  {
+   "title": "GitHub opens Noodles, a workspace agents share with people",
+   "source": "GitHub",
+   "url": "https://github.blog/changelog/2026-12-15-github-noodles-in-technical-preview/",
+   "date": "2026-12-15T15:42:40Z",
+   "tool": null,
+   "summary": "GitHub said on 15 December 2026 that Noodles is in a technical preview by invitation. A noodle is a workspace next to a repository for notes, prototypes, decisions, checklists and whiteboards that people and coding agents share. Decisions keep an owner, a deadline and the reason. Local agents connect through a plugin that includes an MCP server, so an agent can read the workspace, pick up a task and post an update. Copilot inside Noodles uses GitHub AI credits. Joining the waitlist does not guarantee access.",
+   "page": "news/2026/12/github-opens-noodles-a-workspace-agents-share-with-people.html"
+  },
+  {
+   "title": "UK’s CMA orders WhatsApp to allow other AI agents after it blocked Instinct",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/15/uks-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked-instinct/",
+   "date": "2026-12-15T12:41:58Z",
+   "tool": "instinct",
+   "summary": "TechCrunch reported that the UK Competition and Markets Authority issued an interim order requiring Meta to let rival AI agents back onto WhatsApp, after WhatsApp blocked Instinct. The order follows an investigation the authority opened on 9 December. The Verge noted the same day that the European Commission had already ordered Meta, in June, to restore free access for rival chatbots on WhatsApp.",
+   "page": "news/2026/12/uk-s-cma-orders-whatsapp-to-allow-other-ai-agents-after-it-blocked.html"
+  },
+  {
+   "title": "OpenAI’s Skydive offers high-speed voice-controlled computer use",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/14/openais-skydive-offers-high-speed-voice-controlled-computer-use/",
+   "date": "2026-12-14T19:38:11Z",
+   "tool": "computer-use",
+   "summary": "TechCrunch reported on 14 December 2026 that OpenAI is offering Skydive, a voice-controlled way for ChatGPT to use a computer. The Verge described the claim as ChatGPT using the computer faster than a person can. The story is Emma Roth’s, filed that morning Pacific time.",
+   "page": "news/2026/12/openai-s-skydive-offers-high-speed-voice-controlled-computer-use.html"
+  },
   {
    "title": "Corvic AI and IndyKite Announce Partnership to Advance Enterprise AI Agent…",
    "source": "AiThority",
@@ -862,294 +934,6 @@
    "date": "2026-11-17T16:32:55Z",
    "tool": "agent",
    "page": "news/2026/11/daydream-s-new-ai-agent-acts-as-your-personal-stylist-and-can-shop.html"
-  },
-  {
-   "title": "Penn State launches ORAS grants AI agent",
-   "source": "CASRAI",
-   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE1Uam1xX1c2d1h1MjNNSVliRWcyeFNIYWNmYzBQTnNKMUFmbkxOZGJZVzRaR2JTVHJkTTJlT0oxZF93T1VXVUZzeE9ldzFhUDZXR05kR3VNX0ZFQjRmb2lYa3hFS1ZzdHJMUThJMkxabEF4QXBkRXhj?oc=5",
-   "date": "2026-11-15T13:28:43Z",
-   "tool": "agent",
-   "page": "news/2026/11/penn-state-launches-oras-grants-ai-agent.html"
-  },
-  {
-   "title": "AI Agent Audit Trail That Holds Up | Kovrr",
-   "source": "Security Boulevard",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPN0ZUcEgzLVliR2I1MFBoMERER1libTJwLWxTQ3NUeWNEVHpraEZtWmwxNGZMdVh6UGJyU0pZWk81ekhCYVpRWFlCNFd5VVBjUmpXWENDdzdPUUxJY3RSWnM0ZjlhR09UdVhTZ3U0Y29jb21HUzRLSGt3WV94TDZIb3hLWkVkZw?oc=5",
-   "date": "2026-11-15T10:41:15Z",
-   "tool": "agent",
-   "page": "news/2026/11/ai-agent-audit-trail-that-holds-up-kovrr.html"
-  },
-  {
-   "title": "NICE (TASE:NICE) Unveiled Its Next Cognigy AI Agent Platform",
-   "source": "Yahoo Finance",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxPdklWajFDYzQ2WTJKa1VkMmZQSXRVcmVYS3N6bHdiR1BRdE1Fd1k4MzQwZkRfUWk0TjJJd21LQjZndGxfRTg0Z1VYOG5NUEtmaFc1TFVzRmxNWHdoV2NRU0JjTEZFS3BpWktqWjdDR1JwMkw1Tml4NVI3VHQzZ2RQWGw5UHk3SkQ3R0tYWGRMS2w5ekxTTERZ?oc=5",
-   "date": "2026-11-15T07:07:00Z",
-   "tool": "cognigy",
-   "page": "news/2026/11/nice-tase-nice-unveiled-its-next-cognigy-ai-agent-platform.html"
-  },
-  {
-   "title": "How to set an AI agent context window budget before long tasks fall apart",
-   "source": "Startup Fortune",
-   "url": "https://news.google.com/rss/articles/CBMiowFBVV95cUxQbFFHQllGdGdjbVNienF3MFJKc0xVVkJLSzFGc01BeGNGemRLc3FlR1lRVG1tWXZYTGZsSG5JQkZ1R0l6VGYycy1pQWxIeXhZQTF5TGFDaFpFWTRseVVFNGNCLWtza2VSdmJKaTNxY0VhZFo4TVhId0NKRWVLdmxsaGV1Q2JkRWFjSDZib1YxQjVSWnJNV2NaNW9lYkE1c2gxQVk4?oc=5",
-   "date": "2026-11-15T03:06:46Z",
-   "tool": "agent",
-   "page": "news/2026/11/how-to-set-an-ai-agent-context-window-budget-before-long-tasks-fall.html"
-  },
-  {
-   "title": "LG Uplus to enter B2B with token optimization, slashing AI agent costs",
-   "source": "Chosunbiz",
-   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTFA3UW4zNGRKclNJcFdrNG53b0djbHBNZ09DQUVrMnFkcHBFeEhnUG05OWRZR1lyUDd2Z19MenhBXzAzWlV1cXZPTHJmaVE4UDc1b1BQbDI4c1BSWmVWZkFhSjdSOFJpMFhqRE5lMC1Tb0NVUWhfUEhkNDhB0gGOAUFVX3lxTE1fdUdpTm02eEtmZTNYR292dUpXVFlqcDhFNGFGMXZ0TUVOS2pRZDFpVFlrMi1pT2dTOU5DOTFYR0NWUzdwSnA1VTdqMVZsMnl3dGpBaGVrc2N0M0NxLUpWeXFTcXZOVElpUGxQQkJDMVZkeFFpeUIyV3dOUFktMi1iZTE4d0ZKOWRySks1MHc?oc=5",
-   "date": "2026-11-15T02:27:00Z",
-   "tool": "agent",
-   "page": "news/2026/11/lg-uplus-to-enter-b2b-with-token-optimization-slashing-ai-agent-costs.html"
-  },
-  {
-   "title": "Tipalti Launches AP Agent with MCP Links to Enterprise AI Tools",
-   "source": "The Fintech Times",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxQc0ZBZHNzOHFiUWVZWkhKT3hmcVZEZDBnbkpua2FNa0hkR0hZcHI4OWxLS3ZCRFRMYjJrX0pGNGhmSWpZZkN3OE9QUzkxQndfVHNVNUJYX2Rqb05hUGk2NXg4dWRNT3ZTWlJoT25FZnhJUHhBcVR5NjJ3c3RNY3phUlk5REs5SUlscHZkWHk3R0NSdDZINHlB?oc=5",
-   "date": "2026-11-15T01:00:45Z",
-   "tool": "agent",
-   "page": "news/2026/11/tipalti-launches-ap-agent-with-mcp-links-to-enterprise-ai-tools.html"
-  },
-  {
-   "title": "LangChain: $300 Million Series C Funding Led By CapitalG At $3 Billion Valuation To…",
-   "source": "Pulse 2.0",
-   "url": "https://news.google.com/rss/articles/CBMiwwFBVV95cUxNa1RvZmIwYTBTeXBsakN5akdmZkNtUWtnS3UwWTBCdEJMZVBuX0plZVRRazVGLUY1bjhCTVM4NUhrU0k3WUF3YTlmRkhIZXlnVjl2ZEFmMGVJcEhabTRhYW1yMWhXTExTMkdHdnJ6UUlYZWZTeGlwSWV1QjJOTmc0dW9za2FYWlRiaWlYTWxEUXdfUndNLVl1VGt2a3RvRUhRMDVLYUlneDlqdGFlR3hnSFBDMFd6dzZhSzNGbW1EYjRnMzQ?oc=5",
-   "date": "2026-11-14T13:59:29Z",
-   "tool": "agent",
-   "page": "news/2026/11/langchain-300-million-series-c-funding-led-by-capitalg-at-3-billion.html"
-  },
-  {
-   "title": "LangChain’s $3 Billion Valuation Puts AI Agent Control at the Center",
-   "source": "WeRSM",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE9QcHU2VV94YWdJZlhGNkptaTRSaERieGFNZGpOQkdRYlNpVm8yZkdteHNndUFvMWFaQVNGZkRQNGxtWW91NXQ5SkY5VjhZenNRbHZnTmdJb04xRXVUVnFlVFNvaWR0MG01NHBScXFnRW1xVDQ?oc=5",
-   "date": "2026-11-14T12:26:32Z",
-   "tool": "agent-control",
-   "page": "news/2026/11/langchain-s-3-billion-valuation-puts-ai-agent-control-at-the-center.html"
-  },
-  {
-   "title": "Financial AI agent network DI closes funding round at $100 million valuation",
-   "source": "CryptoRank",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE0tbnk3T3N0MGdGREJiTzZVcVEyQ05tOUpDRm9Kb1RLNTQzUEZjNjhtLXFTalE4UTJVZTVacW9KOU4zN3VXeWEyNVBQdTczUTV4ZEh4eW9oUHdfSVY3Y3BRYjlYRlRyS2tSdmVJUkI5TQ?oc=5",
-   "date": "2026-11-14T11:46:23Z",
-   "tool": "agent",
-   "page": "news/2026/11/financial-ai-agent-network-di-closes-funding-round-at-100-million.html"
-  },
-  {
-   "title": "Big Tech Wants Everyone to Use an AI Agent. But Who Shoulders the Cost?",
-   "source": "WSJ",
-   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTE5kbzZLWDVyaTBSdGpJcGZ5aVNQWV9lZnZrWTN6NmFDZG5lN2pQdF9leWZGWWVQUkQxaVprQ1FYVFlHS1RwNGlDOHk0R0hGVlR5LVJzVWhLbmtDZWpFYkxsVENIUmVqcXFYQlpnV0ZMSVlVcmM?oc=5",
-   "date": "2026-11-14T10:03:05Z",
-   "tool": "agent",
-   "page": "news/2026/11/big-tech-wants-everyone-to-use-an-ai-agent-but-who-shoulders-the-cost.html"
-  },
-  {
-   "title": "OpenAI launches ChatGPT Wallet for AI agent-led shopping",
-   "source": "Storyboard18",
-   "url": "https://news.google.com/rss/articles/CBMisgFBVV95cUxQd25QQUlFR1dwREk4RjJESkFIazZlNVN5ODJtbGtQWkh6NDhHN2RhZ01rdGNvSnVaeEtPdEMtZWFMZGV0alQ4VGtNTG5NVTdPVVVGXzRsdmtVRkZpTWl6RXNwdmRtNzlUeEVKTTdsLURQUTloSkx4NFR2MzhKT2JDUk9yVnQxYlgxRDB3dDFmY0dmRGJERlowMEdnTF9jRzhfbEJCTXhYU1I2azJrR2JvSURR0gG3AUFVX3lxTFB6aWJvM2RqM3ptamtVMnFpZGgzQ28tNlZVY041NVcxdVpodlpyelNHWnFXcFdvSWZVV0xkcTNIemJGVlJXYmNpSUk5QTNWZXNLcmRwamRLbjA1Vjl5dkRlVFZYRmlLVElFdUtfd09hWm1lVVFrZGRPaHpUdHc4dmZjNEhJelNTS19xSW1DTkpMeXBGb2RxU2w5UkxlWHcwb1ZsTTU4WmFUdHlWV1g1VnF0bmp5U0RtZw?oc=5",
-   "date": "2026-11-14T08:31:01Z",
-   "tool": "agent",
-   "page": "news/2026/11/openai-launches-chatgpt-wallet-for-ai-agent-led-shopping.html"
-  },
-  {
-   "title": "Meta’s Muse Now Sends Most AI Agent Requests One Security Firm Sees",
-   "source": "Search Engine Journal",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxNTy1PVVhrbE1IdG4tWmFjVHVVYkNHc3d6dnNxclNOVEkyRjZ1MUdyaHY5NWtlczgwWDFObVR1RmVpT0dmdUxZRmJCaFJJMXNxYWFST0JUbklsZm40NW5qRHlLTE1sR2FqR3VYUVdlNDFWN2J0bmhGZTdGVEo0RGFsLXgwOWswU0RJQmVlNlkzUQ?oc=5",
-   "date": "2026-11-14T08:00:52Z",
-   "tool": "agent",
-   "page": "news/2026/11/meta-s-muse-now-sends-most-ai-agent-requests-one-security-firm-sees.html"
-  },
-  {
-   "title": "AI agent startup LangChain hits $3B valuation",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/11/13/ai-agent-startup-langchain-hits-3b-valuation/",
-   "date": "2026-11-13T19:37:57Z",
-   "tool": "agent",
-   "page": "news/2026/11/ai-agent-startup-langchain-hits-3b-valuation.html"
-  },
-  {
-   "title": "How one AI agent exposed five critical enterprise security gaps",
-   "source": "BleepingComputer",
-   "url": "https://news.google.com/rss/articles/CBMisAFBVV95cUxOZ3RlTUEycGJwdUF5c3ZuVmhfUkdMZ19jd2RXNUFNSl9Cby0wOWFFWnJfQ05UUFo4SDVKd0JsU3VHZzZmMXk1ZDgxNnBoRzZjU2FvaWtfX0UxTVhQUDFJYWZWVGdyQWhFVFY3dnU3MEtwWE9vRWVscl9Md3pwdUJyZWdXU2JETHVYaFZNQW5XWTZ1aFpWcm5XeE4zeHpyS2h5Q2ZTbngxM2RlSTBUY1FrTw?oc=5",
-   "date": "2026-11-13T15:01:00Z",
-   "tool": "agent",
-   "page": "news/2026/11/how-one-ai-agent-exposed-five-critical-enterprise-security-gaps.html"
-  },
-  {
-   "title": "Iterable Launches Hosted MCP Server for Claude, ChatGPT and Cursor",
-   "source": "MarTech Cube",
-   "url": "https://news.google.com/rss/articles/CBMimgFBVV95cUxPYUVNZ0EzaUZ3SnJoSG93ZjZBMGtJaG5UdFVQSmx6Q0lvWjRYSHZsXzg0RWtHcF9ndzdUUlBXZzBQeU03dmVPekN2SHpYSlNDaEVEbklzUnQ1TEdybllEeDZNTlFielI1U3dKeU1CVkl4dTZlNHFSU2RQMnYwX3dIdk8wSHM1OUIwankzSGpYT0JqZG43Y2VqT19R?oc=5",
-   "date": "2026-11-13T14:54:11Z",
-   "tool": "mcp-server",
-   "page": "news/2026/11/iterable-launches-hosted-mcp-server-for-claude-chatgpt-and-cursor.html"
-  },
-  {
-   "title": "SalesHood MCP Brings Revenue Enablement to AI Tools for Sales Teams",
-   "source": "MarTech Cube",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxNcTF3SDZydGgyYy1wdFdVTThhdXplU0tGbnV1N05wbFZLd1o4UWozMGlFSUEzZjlvY2hNcW9tX3l6RWtFMHRCQzFHWEpOdjNHSURmYXFvdXBOWkxFaFJ0Qm1sYVJkRFd6UV9sd0QyeXQzeWF1UXdEZFhlcUpCMXFqak1iU09Ub1lWaW43cmFHaEZPMWRpQm9BOGs2OGk?oc=5",
-   "date": "2026-11-13T14:49:27Z",
-   "tool": "cube",
-   "page": "news/2026/11/saleshood-mcp-brings-revenue-enablement-to-ai-tools-for-sales-teams.html"
-  },
-  {
-   "title": "AI agent traffic is now a two-company town: Meta and OpenAI",
-   "source": "PPC Land",
-   "url": "https://news.google.com/rss/articles/CBMiggFBVV95cUxPX3VhWmdPcUxvb01XYnhFQlZ3TzBUNEJncTNsR3U2dy02aFpPVGw4N0t3VE1iblZtQ0d2N3puQnJJYUl2UWNYWmJ4SzE3RkdFTC0xRnByRTBfcXpFZzl2bkJOdVpQSDc5QzhPaWU1d3djY0tvTDdMalktVnJ6NldxLWxB?oc=5",
-   "date": "2026-11-13T14:38:13Z",
-   "tool": "agent",
-   "page": "news/2026/11/ai-agent-traffic-is-now-a-two-company-town-meta-and-openai.html"
-  },
-  {
-   "title": "Stopping a Rogue AI Agent Takes More Than Turning Off the Model",
-   "source": "news.lavx.hu",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNMk51RUhjbkZtQnpMckpaYXFIaUxoZTZGeGlsT01tazhKbmEyemlPdjBxRUJwUjBNYXItU2l3QTk3Z0xrSGJxSllmR0N1OU9hbzRzYTZzWlh4b1ZWOHBZWlVXSVpTbjZJajBnTjdocnBVVHVxLXFka245SnBNdEtxVEpxdkdoVnp0Y2RkLW5kWHBiUGlvSUdN?oc=5",
-   "date": "2026-11-13T14:34:05Z",
-   "tool": "rogue",
-   "page": "news/2026/11/stopping-a-rogue-ai-agent-takes-more-than-turning-off-the-model.html"
-  },
-  {
-   "title": "CALL-E Lets AI Agents in ChatGPT, Muse and OpenClaw Make Real Phone Calls on Their…",
-   "source": "The Detroit News",
-   "url": "https://news.google.com/rss/articles/CBMi5AFBVV95cUxOQjBSRmx0N2FQbm8tQWY1b1lZdXFQM2FoXzhpVHRlYTdfaGRwWE9pZHJ1QktnbndkYmx0YmFlRWF1QWNkbldxT0cyT1N4SnhEb090WEE5UGhDYXpvOHNDcXE0Z1IxbDkwRHhYOXNJam9LZ2JVbHotdDV4U2RWRDNjSUcxaE5tMWktbWE5YUdkbFVLYjh0WXdEajJGNmhZNWVCWGhyZWJmczNIT0VWTDhxd3J3am53SHBsNENuZnRiQUZtYXNsT3dXZVFHcWdETGpaYm1FNTBSQ0xrdDF2cU50d1JNWl8?oc=5",
-   "date": "2026-11-13T14:27:07Z",
-   "tool": "openclaw",
-   "page": "news/2026/11/call-e-lets-ai-agents-in-chatgpt-muse-and-openclaw-make-real-phone.html"
-  },
-  {
-   "title": "Career Driver’s AI Agent Helps Drivers Connect With Carriers",
-   "source": "AftermarketNews",
-   "url": "https://news.google.com/rss/articles/CBMilwFBVV95cUxNLU5ZaS1xSmRXTzJiQWk1b0Ewb3E3bHpLNlVDT2lmRFhkdTlvc1VVV21DaXdFM1kySU5hVHI5U21UaHdUOXNRWEFrZGQ0dnFZdExaWXRGUEttMndiTW5GZHQ1WWlsRmgxakNNOV9fNVE1NGZJZll6V1hweDhxUjhac05XUWNjbHR6Wkctbmk0UjRXSnQ4NW5z?oc=5",
-   "date": "2026-11-13T14:24:48Z",
-   "tool": "agent",
-   "page": "news/2026/11/career-driver-s-ai-agent-helps-drivers-connect-with-carriers.html"
-  },
-  {
-   "title": "Nectar launches an AI agent to automate creator discovery and outreach for brands",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/11/12/nectar-launches-an-ai-agent-to-automate-creator-discovery-and-outreach-for-brands/",
-   "date": "2026-11-12T19:11:00Z",
-   "tool": "agent",
-   "page": "news/2026/11/nectar-launches-an-ai-agent-to-automate-creator-discovery-and.html"
-  },
-  {
-   "title": "Feedzai adds AI agent detection to digital banking fraud prevention",
-   "source": "Biometric Update",
-   "url": "https://news.google.com/rss/articles/CBMiqgFBVV95cUxNVktLajhxaHpldVZuWGJFZVVNb2lQTjBNYVlOdkFPTUw4cnNCa18wNk5iMHJVcFFBcVpab2YyYnhwR0k1RGhzYzV1NTJtcnpUVEhvaDBSRS1JYnppd1p1TC1qaG5YOUlzWlNnNHdELUw1MkgzSkg4ZlU5bVNJbmtJd0N4UXpJRUFjZGFDbnBoUlNYdVV0d2N3ZHJzbWlQN29TWDRTQ05YbnVlUQ?oc=5",
-   "date": "2026-11-12T14:43:00Z",
-   "tool": "agent",
-   "page": "news/2026/11/feedzai-adds-ai-agent-detection-to-digital-banking-fraud-prevention.html"
-  },
-  {
-   "title": "Schwab Announces Platform Enhancements Including MCP Server To Connect Clients’ AI…",
-   "source": "TradingView",
-   "url": "https://news.google.com/rss/articles/CBMilwJBVV95cUxPblc5Um5NeUVDNEZFVGNCVnRTbGlvQU1FaVVQQjM4c0ttS19ydTktYnp6b0xZTFhXRUxGRjBFZlFFTTh5YXJwdzU4TWJMVGM5ekFKZTRfa2hHSDU5NVZDSTRpZFk1SmtFZzBDRW1reVhBQnE1bFB6ZUdiUmNrQ0F1TXo2NU1MbTkzMmpqWS1yLXY3NGxGT09yVmsybGNtTWJIM25hYVJOQzlIcmdITWtBd3o2clM4N01DVU1hSjk1bFBuSEVGdGZkclpqaktpbDdTYWx6c2taenBsVkY5UzM5RTlheE1GQTQ3OFdUeVk5dUFqNXBWaXM1OGs0TGJSZVFGRUhFemZYN0dQQXNHUXFTQTVkZGVSUWM?oc=5",
-   "date": "2026-11-12T14:31:27Z",
-   "tool": "mcp-server",
-   "page": "news/2026/11/schwab-announces-platform-enhancements-including-mcp-server-to.html"
-  },
-  {
-   "title": "Square launches Squaremates AI agent for U.S. business sellers",
-   "source": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMiuAFBVV95cUxQUWhjYXowLUNvUU1DU2dOdjBZSnlIVzNrQTNWOGFMb0ZBdVR1RlZwZEpRTjU4ZXdlSy1IVlA4MFlOdXVILWEzY0FocmxuWEpmc210NGVYczR6TEZjc3lRM25CRWtQOW5PazMweUJQU04tMzVfaUlKalprd2pEeUNhR0pPWFl3NTdUNzRKNDlSdjhUakY4djBab0wtRHFiWFJMeUZjd0MyLUd5aGxmN1JTRUpvbEx3cXZB?oc=5",
-   "date": "2026-11-12T14:25:03Z",
-   "tool": "agent",
-   "page": "news/2026/11/square-launches-squaremates-ai-agent-for-u-s-business-sellers.html"
-  },
-  {
-   "title": "Insight Enterprises launches AI Agent Store globally",
-   "source": "Investing.com",
-   "url": "https://news.google.com/rss/articles/CBMirgFBVV95cUxNd01meGFfeVRUYVI5cC1laXhiVUhaeUZ6NjNTZXl4Y0pxaUJUcFVKWUNUeWFmQ2Y4dkxyQWRUdC1Uc3B3WFRXR19NT0RyTnpHLWhOSmh4Y0lfdzJuWjJ3X0FxM0RWQ2N3RXdYcmc5TkFoN0VkeG1YcE41cXRUZVlLZC0yckoxZUVCX2tOOVl1Wk1zUWFrMzREal9RSUo0YUNPODRjV21mX0xwMTlKT0E?oc=5",
-   "date": "2026-11-12T14:25:02Z",
-   "tool": "agent",
-   "page": "news/2026/11/insight-enterprises-launches-ai-agent-store-globally.html"
-  },
-  {
-   "title": "Feedzai expands Digital Trust for AI agent detection",
-   "source": "The Paypers",
-   "url": "https://news.google.com/rss/articles/CBMiswFBVV95cUxPV2pWZmxYaHNIU1FuUHM2blJuYnJBTjVnRGEzbXRSVnNCT05hZnlrM0p2Q0UxY2x0Zldnbm9Bc3ZOWGlYN1hDVy12ZTVMalhYS2pJbHVtWlM2RUFySV9DeWZOOEQyNl9yb3hHVjhjWUQwTDc0NENqeXppWlk4MlM0MldEYjE5RXRtRE43b1dWN09XZ0hoMzFBdG9OOWQwMlh0d0h5VHNkdUlHZ24zd1FvZnF2RQ?oc=5",
-   "date": "2026-11-12T14:13:43Z",
-   "tool": "agent",
-   "page": "news/2026/11/feedzai-expands-digital-trust-for-ai-agent-detection.html"
-  },
-  {
-   "title": "DOPE Labs Launches DOPE: A Personal AI Agent for Prediction Markets",
-   "source": "The Manila Times",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQQ3gzOWNqWExzT2ZPeWlxYU1Oc2ljeTBuWW5SakJIVjFheEhfNVFrYktpVm9naHRYaV9ZdVAyc2JWNEhaWUdReWxTYXY0NTRNZlczZThqaDlSeE42RFZUQVNwMy0zU0VfN1FtT2UyT0xCbEdBRXAxSWF1OG1sQ3BuUTNxSFpZNHBpalgxZFI2WjlDQ0V2bVdGM2FKZEM5NGFMdzFDeUdodTU1bGRmSF9XMUJJbXdBaGhacFRuV3hHWFdsaDhlRE56cmxWcXg1c2ZXOVBnSVp0NNIB3AFBVV95cUxOZ3lxNGg2UzdqTEROT2tsb0MtNU5KbGMxN25jazRUbzdpQmtJUW9DYnJneE5zc3pRY0FUVUlFT2lWU1VERlJvMzFWakRweDdOYldCd1JaTlJSMzE4ekczREZaTTVtM1J5dEpHNno3RzM2eTM5YjdQX1BpNm93YmViUnV5Q0JyNFl4VmZiUFZiamJLYmgtOEVsaklLcmNOZHJqY0FvU2J6a0FwMlBUTElZUjc5bGtDNmRSWkFLM1cySk9iekNMUTdjdjhaWVAwRlZtMks5aFRJdnBHRHNX?oc=5",
-   "date": "2026-11-12T14:13:02Z",
-   "tool": "agent",
-   "page": "news/2026/11/dope-labs-launches-dope-a-personal-ai-agent-for-prediction-markets.html"
-  },
-  {
-   "title": "United won’t let your AI agent book your flight",
-   "source": "The Verge",
-   "url": "https://www.theverge.com/ai-artificial-intelligence/1031623/united-unauthorized-ai-agents",
-   "date": "2026-11-11T21:54:21Z",
-   "tool": "agent",
-   "page": "news/2026/11/united-won-t-let-your-ai-agent-book-your-flight.html"
-  },
-  {
-   "title": "Databricks’ new AI agent tells CEO Ali Ghodsi the unvarnished truth",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/11/11/databricks-new-ai-agent-tells-ceo-ali-ghodsi-the-unvarnished-truth/",
-   "date": "2026-11-11T15:00:00Z",
-   "tool": "agent",
-   "page": "news/2026/11/databricks-new-ai-agent-tells-ceo-ali-ghodsi-the-unvarnished-truth.html"
-  },
-  {
-   "title": "Plurai Raises $13 Million to Advance AI Agent Development and Simulation",
-   "source": "citybiz",
-   "url": "https://news.google.com/rss/articles/CBMirwFBVV95cUxQV1pDZ0M3OUxOa056RmpER242LVpIc2hCSG1CWDRKRE1yYnRJZldjUDZZTGd6cFR6eUZwUEVkbVBOeGM4WEYzQmFEd2dITXlTc3gzUFBiQW5adzE4bWdxSk96akVLcGo5dGhFT3NuNVhpa2x0UXdXU29Hd2d0SVBteTNRWkZ1QlJZeUstVGNBSEw5LWliUG1HekhWNzdWcTNqWG5LTEg2VTVjdjFqZnVZ?oc=5",
-   "date": "2026-11-11T14:53:11Z",
-   "tool": "agent",
-   "page": "news/2026/11/plurai-raises-13-million-to-advance-ai-agent-development-and.html"
-  },
-  {
-   "title": "ByteDance Plans AI Agent to Rival Meta's Muse as Zhang Yiming Sets 2029 Catch-Up Timeline",
-   "source": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTFBidXpCaHA5TjYtR1NKUXd0OWdIQ0FCaFBSM1ZHbnR2V2xvcTdKaXpXM0JkclMxOXlWaTQ4RUtGeDRoN1Jzelp6ekNEM1hUWTlfWUxTWnlRSDBPYnlmQmw0dmFncHp1V0txbTZfb0Q1Z050c0lhTEE?oc=5",
-   "date": "2026-11-11T14:35:00Z",
-   "tool": "agent",
-   "page": "news/2026/11/bytedance-plans-ai-agent-to-rival-metas-muse-as-zhang-yiming-sets.html"
-  },
-  {
-   "title": "Plurai Borrows Self-Driving Tech to Fix AI Agent Reliability",
-   "source": "The Tech Buzz",
-   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxQN3hlN1ZDYVllSVM0MG9kOElVMGRLX3k2NHNVOFpEMkJ0UFIxOU1uN3J4bEcwcFd5el9tSmdZUlh0ZmtULWg0bEdlU3ppbEw5TzJQLXhJMlN4YnI4UndZekthMTZ1aFdSc1o0OTlQQ2RJdnBxYzdPZDRGY1Zja2F6SzRfYjE1enl4enU0UlRhdTBIb2YxbGNUTQ?oc=5",
-   "date": "2026-11-11T14:33:11Z",
-   "tool": "agent",
-   "page": "news/2026/11/plurai-borrows-self-driving-tech-to-fix-ai-agent-reliability.html"
-  },
-  {
-   "title": "Beyond permissions: BotAris's approach to AI agent authority",
-   "source": "Startup Fortune",
-   "url": "https://news.google.com/rss/articles/CBMijwFBVV95cUxPbEJhckRHekJKdkotSGVxaFIyUFA3TUY0d1pGSTh2ZHhaVW5HY2NPb1NLeFVkT1RraEMzZ0pEb0dZT0ZPcVZmTlRNakJNM0hvNUJBWXhwcEN5X3NFZDRuUGRKbWtUZDVnOXlqdldCaEItREkyOE9QWjRsTldtNENzdzRkaGhMcjZqQVFfVUttVQ?oc=5",
-   "date": "2026-11-11T14:24:58Z",
-   "tool": "agent",
-   "page": "news/2026/11/beyond-permissions-botariss-approach-to-ai-agent-authority.html"
-  },
-  {
-   "title": "Trust3 AI Ships the First Context-Driven AI Agent Kill Switch",
-   "source": "Business Wire",
-   "url": "https://news.google.com/rss/articles/CBMiugFBVV95cUxOZmtnZGliNjZrUVNEMnhjam01RG94WTNDQXE0YWNBNS12ZEFHX3lkWndWeTVfOE5DNGp2eElhS3NpLWR1NXVFcGkteEhFY2JRSEs1c1lpdTU0M0F0VkN5S3ZBYWxWV1NpQ0hpa1psVFJLak1UTFItbzJNaTlLQVJZYzhFeGlZOGE1SHBRYU1jMVFlTGhGM2E4UXQ2NXJNMG9VYTNwRXpfSi1DS3pyUkZxZDlhZWVqbjB6Qnc?oc=5",
-   "date": "2026-11-11T14:12:00Z",
-   "tool": "switch",
-   "page": "news/2026/11/trust3-ai-ships-the-first-context-driven-ai-agent-kill-switch.html"
-  },
-  {
-   "title": "ByteDance Plans to Take on Meta's Muse, Eyes Rival AI Agent Launch In Coming Weeks: Report",
-   "source": "Benzinga",
-   "url": "https://news.google.com/rss/articles/CBMi1wFBVV95cUxQdU1RV2V4N2ozME5ibUxLT1R5T19lUXlQVnlwQlpmN3FBaE10YmdacmpoOEJMcjctUVdybkNTRnMtMXc2YmJVZkY4c3FDMDNvOWFhbHFrZlk4TlIyUmRyLURNeXkySHFxQlNNQWhGRDB5d2NIQVlVZlZUa09fcDVyR201SWNyTmw4SFl6S1VyXzNMMWZqSFdlNWpoYTc3YlE1S0libVc2WEpJM3FteFF1WlhvQThFMjVOQlR2NGNEMXNwNkhIalk3OXZIcjR4RjV2ZGh1UG8tdw?oc=5",
-   "date": "2026-11-11T14:08:07Z",
-   "tool": "agent",
-   "page": "news/2026/11/bytedance-plans-to-take-on-metas-muse-eyes-rival-ai-agent-launch-in.html"
-  },
-  {
-   "title": "Adobe ships Photoshop Relight for Mac now, AI agent MCP support waits until 2027",
-   "source": "The Mac Observer",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxPQUFzTnJKckk2TUo1ZlVtemxDRzNNeW1EdXh6NmE5RWhUWmY5RU5QazFIVFRDTjVCb1haNF8zSHFpV05wdnNoOElxalh0aVJmVHhscWtLSXBGZF94b3ZiVFRaeHhGU18tcGd0RlBNcVBUcWZnNUlvS0ZTSmhBREZja2NmZS11UQ?oc=5",
-   "date": "2026-11-11T14:03:45Z",
-   "tool": "observer",
-   "page": "news/2026/11/adobe-ships-photoshop-relight-for-mac-now-ai-agent-mcp-support-waits.html"
   }
  ]
 }

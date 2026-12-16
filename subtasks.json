@@ -589,7 +589,11 @@
 "voice-phone",
 "sales-agents"
 ],
-"tinyfish": [],
+"tinyfish": [
+"voice-phone",
+"research-agents",
+"search-apis"
+],
 "together-ai": [
 "fine-tuning",
 "vocal-tuning"
@@ -4847,6 +4851,8 @@
 "mastering"
 ],
 "lalal-ai": [
+"voice-phone",
+"video-editing",
 "stem-separation",
 "video"
 ],
@@ -4890,6 +4896,8 @@
 "mixing"
 ],
 "roex": [
+"browser-automation",
+"computer-use",
 "stem-separation",
 "mastering",
 "mixing"
@@ -5118,7 +5126,10 @@
 ],
 "vectorizer-ai": [
 "vector-rag",
-"images-design"
+"browser-automation",
+"observability",
+"video-editing",
+"stem-separation"
 ],
 "khroma": [],
 "uizard": [
@@ -5133,13 +5144,20 @@
 "images-design"
 ],
 "napkin-ai": [
+"workflow-automation",
 "video-editing",
 "images-design"
 ],
 "motiff": [
 "images-design"
 ],
-"ux-pilot": [],
+"ux-pilot": [
+"computer-use",
+"observability",
+"vfx-compositing",
+"video-editing",
+"vocal-tuning"
+],
 "relume": [],
 "creatie": [
 "images-design"
@@ -5168,7 +5186,13 @@
 "framer": [
 "images-design"
 ],
-"piktochart": [],
+"piktochart": [
+"computer-use",
+"ide-agents",
+"video-editing",
+"video",
+"images-design"
+],
 "vistacreate": [
 "images-design"
 ],
@@ -5311,7 +5335,14 @@
 "vfx-compositing",
 "video-editing"
 ],
-"topaz-photo": [],
+"topaz-photo": [
+"planning-tasks",
+"computer-use",
+"vfx-compositing",
+"color-upscaling",
+"dialogue-cleanup",
+"images-design"
+],
 "filterpixel": [
 "video-editing"
 ],
@@ -5352,7 +5383,11 @@
 "color-upscaling"
 ],
 "let-s-enhance": [
-"color-upscaling"
+"browser-automation",
+"color-upscaling",
+"stem-separation",
+"video",
+"images-design"
 ],
 "upscayl": [
 "computer-use",
@@ -8547,7 +8582,9 @@
 "video"
 ],
 "avie": [
-"chat-app-agents"
+"agent-payments",
+"chat-app-agents",
+"sales-agents"
 ],
 "atcbase": [
 "voice-phone",
@@ -20250,7 +20287,7 @@
 ],
 "everygenai-photo-to-sketch": [],
 "zambo": [
-"mcp-servers",
+"agent-payments",
 "ide-agents"
 ],
 "ai-rap-video-cc": [
@@ -20600,6 +20637,7 @@
 "ai-dubbing-voices"
 ],
 "crealo-ai": [
+"planning-tasks",
 "marketing-agents",
 "ai-dubbing-voices",
 "video",
@@ -21594,7 +21632,9 @@
 "terminal-agents"
 ],
 "hookr-mcp": [
-"trading-agents"
+"trading-agents",
+"agent-wallets",
+"voice-phone"
 ],
 "popfestive": [
 "trading-agents",
@@ -23257,5 +23297,96 @@
 "email-agents",
 "browser-automation",
 "observability"
+],
+"codepeel": [
+"code-review",
+"codebase-context",
+"planning-tasks",
+"stem-separation"
+],
+"pharen-hub": [
+"planning-tasks",
+"vector-rag",
+"workflow-automation"
+],
+"imov": [
+"planning-tasks",
+"video",
+"images-design",
+"rules-config"
+],
+"underheard": [
+"voice-phone",
+"research-agents",
+"stem-separation"
+],
+"fonsora": [
+"video-editing"
+],
+"nodemcp": [
+"planning-tasks",
+"agent-auth",
+"mobile"
+],
+"brnrd": [
+"agent-payments",
+"agent-memory",
+"planning-tasks",
+"local-models"
+],
+"reporters-io": [
+"text-to-sql",
+"mcp-servers"
+],
+"beket-ai": [
+"agent-payments",
+"observability"
+],
+"wumc": [
+"planning-tasks",
+"observability"
+],
+"ai-health-export": [
+"planning-tasks"
+],
+"wall-mcp": [],
+"nekt": [
+"planning-tasks"
+],
+"agentjam": [
+"planning-tasks",
+"research-agents"
+],
+"hyperping": [
+"ai-sre",
+"planning-tasks",
+"observability",
+"mcp-servers"
+],
+"unite-mcp": [
+"planning-tasks",
+"sales-agents",
+"marketing-agents",
+"video-editing",
+"ai-dubbing-voices",
+"video",
+"images-design"
+],
+"gleap": [
+"planning-tasks",
+"voice-phone",
+"support-agents",
+"workflow-automation"
+],
+"stoic-browser": [
+"browser-automation"
+],
+"zots": [
+"planning-tasks",
+"rules-config"
+],
+"viewtower": [
+"planning-tasks",
+"guardrails"
 ]
 }
