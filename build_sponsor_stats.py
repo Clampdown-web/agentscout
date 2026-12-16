@@ -315,10 +315,12 @@ SUBMIT_START = "<!--submit-stats-->"
 SUBMIT_END = "<!--/submit-stats-->"
 SUBMIT_ANCHOR = "<!--nl:inline-->"  # owner placement: under the intro paragraph, right above the AgentScout Weekly card
 _SUBMIT_CSS = ("<style>.submit-stats{margin:14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}"
-               ".submit-stats .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:8px}"
-               ".submit-stats .metric{padding:4px 6px}.submit-stats .metric b{display:block;font-size:17px;line-height:1.2}"
+               ".submit-stats .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}"
+               ".submit-stats .metric{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;min-width:0}"
+               ".submit-stats .metric b{display:block;font-size:17px;line-height:1.2}"
                ".submit-stats .metric span{display:block;color:var(--muted);font-size:12px;margin-top:2px}"
-               ".submit-stats .source{color:var(--muted);font-size:12px;margin:8px 0 0}</style>")
+               ".submit-stats .source{color:var(--muted);font-size:12px;margin:8px 0 0}"
+               "@media (max-width:640px){.submit-stats .metrics{grid-template-columns:minmax(0,1fr)}}</style>")
 DISCLAIMER = ("Traffic figures are measured via Cloudflare Web Analytics (updated {date}). Most current visits come from direct and "
               "returning traffic as our organic search presence grows; we only report verified traffic numbers and never guarantee "
               "clicks or conversions.")
