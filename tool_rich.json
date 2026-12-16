@@ -43982,5 +43982,44 @@
   "facts": {
    "checked": "2026-12-16"
   }
+ },
+ "zambo": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://zambo.dev/",
+   "https://github.com/zambodotdev/zambo-mcp"
+  ],
+  "long": [
+   "Zambo is the cross-AI execution layer created by Brennan Zambo. One hosted MCP endpoint adds 154 MCP tools to Claude, ChatGPT, Cursor, VS Code or Grok, with 40 of them loaded by default so the client is not flooded on connect.",
+   "It keeps a job's notes so another chat, or another AI entirely, can pick the work up where the last one left off. Every run produces a verifiable AER-1 receipt that any third party can check for free, so the record of what ran does not depend on trusting the maker."
+  ],
+  "who": "Builders who move work between Claude, ChatGPT, Cursor, VS Code and Grok and want the tools, the job notes and the receipts to follow the work.",
+  "features": [
+   "154 MCP tools in total, 40 loaded by default",
+   "One hosted MCP endpoint for Claude, ChatGPT, Cursor, VS Code and Grok",
+   "Job notes another chat or another AI can pick up",
+   "A verifiable AER-1 receipt for every run, checkable for free",
+   "Free 72-hour trial, then single-payment passes with no renewal"
+  ],
+  "faq": [
+   [
+    "How many tools does Zambo add?",
+    "154 MCP tools in total, with 40 loaded by default. The rest are there when a job needs them."
+   ],
+   [
+    "What is an AER-1 receipt?",
+    "A verifiable receipt for a run that any third party can check for free, so you do not have to take the maker's word for what ran."
+   ]
+  ],
+  "mcp": {
+   "endpoint": "https://zambo.dev/mcp",
+   "transport": "Streamable HTTP (remote)"
+  },
+  "facts": {
+   "checked": "2026-12-16"
+  }
  }
 }
