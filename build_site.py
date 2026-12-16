@@ -49,7 +49,8 @@ t=_reject_declined(t, "before build")
 # data/fasttrack-paid.json that clear the same validation free listings get
 # are appended to the catalog here, so this build writes their pages. The
 # sweep is a no-op when the records file is absent and never fails the
-# build: a failed record is reported, not raised. See
+# build: a held or failed record is reported, not raised. Hold switch:
+# data/fast_track_hold.json ("paused": true pauses). See
 # scripts/fasttrack_autopublish.py and docs/fasttrack-auto-publish.md.
 try:
     import fasttrack_autopublish as _fta
