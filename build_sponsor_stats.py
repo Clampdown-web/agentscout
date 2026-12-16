@@ -420,7 +420,7 @@ _HERO_CSS = ("<style>.hero-top{display:flex;align-items:stretch;justify-content:
              ".hero-stats .hs-dot{width:7px;height:7px;border-radius:50%;background:#34d399;flex:none}"
              ".hero-stats .hs-link{font-size:12px;font-weight:600;white-space:nowrap}"
              ".hero-stats .hs-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;flex:1}"
-             ".hero-stats .hs-cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:10px 10px 9px;min-width:0}"
+             ".hero-stats .hs-cell{background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:8px 10px;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center}"
              ".hero-stats .hs-val{font-size:19px;font-weight:750;color:var(--text);letter-spacing:-.02em;line-height:1.15}"
              ".hero-stats .hs-lbl{margin-top:4px;font-size:11px;color:var(--muted);line-height:1.25}"
              ".hero-stats .hs-foot{margin-top:10px;font-size:11px;color:var(--muted);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}"
