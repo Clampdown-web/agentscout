@@ -136,13 +136,19 @@ html[data-theme=dark] body.home #featlist.hsec{background:#0d1222;border-color:r
 html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:#070a14;border-color:rgba(56,189,248,.4)}
 /* Big Fast-Track card: 56px logo, full 2-line pitch, fact chips, two buttons. */
 .frow{grid-template-columns:repeat(2,minmax(0,1fr))}
-.frow-1{grid-template-columns:minmax(0,640px);justify-content:start}
+.frow-1{grid-template-columns:minmax(0,1fr)}
+#makers-grid .fbig{grid-column:1/-1}
+/* Owner Dec 16: desktop cap 600px (card fills box below desktop); logo stays 56px. */
+@media(min-width:1101px){.frow-1{grid-template-columns:minmax(0,600px)}#makers-grid .fbig{max-width:600px;justify-self:start}}
+@media(min-width:700px) and (max-width:1100px){#featlist{padding-right:76px}}
 .frow-2,.frow-3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fbig{padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
 .fbig .fmini-top{gap:12px}
 .fbig .ico,.fbig .ico img{width:56px;height:56px;flex:none;border-radius:12px}
+.fbig .ico,.fbig .ico img{background:transparent}
 .fbig .fmini-name{font-size:18px}
 .fpitch{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
+.fpitch-full{overflow:visible;display:block;-webkit-line-clamp:none;line-clamp:none}
 .fchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
 .fchips li{font-size:12px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid rgba(147,147,255,.45);color:var(--text)}
 .fbtns{display:flex;gap:10px;margin-top:auto}
@@ -169,7 +175,7 @@ def mini(x,f,d,tag="li"):
            f'<span class="sr-only"> for {e(x["name"])} (opens in new tab)</span> \u2197</a>') if url else ""
     return (f'<{tag} class="{cls}"><span class="fmini-top">{build_extras.ico(x,d,"lg")}'
             f'<span class="fmini-name">{e(x["name"])}</span>{_badge(f,"fbadge")}</span>'
-            f'<p class="fpitch">{e(pitch)}</p>{chips}'
+            f'<p class="fpitch{" fpitch-full" if f.get("featured_pitch") else ""}">{e(pitch)}</p>{chips}'
             f'<span class="fbtns"><a class="fbtn fbtn-main" href="{href}">See listing</a>{visit}</span></{tag}>')
 def spon_card(sp,d=""):
     """The sitewide sponsor as a static card in the block: the pill's content (logo, name, pitch, link)
