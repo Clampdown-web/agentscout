@@ -31,7 +31,6 @@ def record(**overrides):
         "paid": True,
         "paid_at": NOW - 3600,
         "publish_after": NOW - 3600,
-        "hold": False,
         "stripe_event": "evt_test_123",
         "amount_cents": 1500,
     }
@@ -51,14 +50,12 @@ def main():
     check("cutover after", publish_after_for(3000, 2000), 3000 + 10 * 86400)
 
     # decide() matrix.
-    check("due + valid publishes", decide(record(), NOW, False, lambda r: PASS)[0], "publish")
-    check("unpaid skips", decide(record(paid=False), NOW, False, lambda r: PASS)[0], "skip")
-    check("already published skips", decide(record(published_at=NOW - 60), NOW, False, lambda r: PASS)[0], "skip")
-    check("global hold holds", decide(record(), NOW, True, lambda r: PASS)[0], "hold")
-    check("per-listing hold holds", decide(record(hold=True), NOW, False, lambda r: PASS)[0], "hold")
-    check("future publish_after skips", decide(record(publish_after=NOW + 3600), NOW, False, lambda r: PASS)[0], "skip")
-    check("missing publish_after holds", decide({k: v for k, v in record().items() if k != "publish_after"}, NOW, False, lambda r: PASS)[0], "hold")
-    action, reason = decide(record(), NOW, False, lambda r: FAIL)
+    check("due + valid publishes", decide(record(), NOW, lambda r: PASS)[0], "publish")
+    check("unpaid skips", decide(record(paid=False), NOW, lambda r: PASS)[0], "skip")
+    check("already published skips", decide(record(published_at=NOW - 60), NOW, lambda r: PASS)[0], "skip")
+    check("future publish_after skips", decide(record(publish_after=NOW + 3600), NOW, lambda r: PASS)[0], "skip")
+    check("missing publish_after holds", decide({k: v for k, v in record().items() if k != "publish_after"}, NOW, lambda r: PASS)[0], "hold")
+    action, reason = decide(record(), NOW, lambda r: FAIL)
     check("failed validation holds", action, "hold")
     assert "no logo" in reason, reason
     print("ok - failed validation reason names the cause")
@@ -79,15 +76,15 @@ def main():
     # sweep(): stamps published_at on publish, leaves the rest alone.
     records = [
         record(),
-        record(key="sub:held", hold=True),
+        record(key="sub:early", publish_after=NOW + 3600),
         record(key="sub:free", paid=False),
     ]
-    report = sweep(records, NOW, False, lambda r: PASS)
+    report = sweep(records, NOW, lambda r: PASS)
     check("sweep publishes 1", len(report["published"]), 1)
-    check("sweep holds 1", len(report["held"]), 1)
-    check("sweep skips 1", len(report["skipped"]), 1)
+    check("sweep holds 0", len(report["held"]), 0)
+    check("sweep skips 2", len(report["skipped"]), 2)
     check("published_at stamped", records[0]["published_at"], NOW)
-    check("held record untouched", "published_at" in records[1], False)
+    check("skipped record untouched", "published_at" in records[1], False)
     check("skipped record untouched", "published_at" in records[2], False)
 
     print("all fasttrack_sweep tests passed")

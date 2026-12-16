@@ -60,6 +60,9 @@ SKIP_SOURCE_EXACT = {
     "build_openapi.py",
     "build_og_neon.py",
     "build_logocheck.py",
+    # Removed Dec 15, 2026 (Fast-Track auto-publish pause deleted). The
+    # deleted file never wrote HTML; only the publish scripts read it.
+    "data/fast_track_hold.json",
 }
 
 # Not documents. stats.js.html is a script fragment. free-tools-rest.html is

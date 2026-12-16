@@ -135,7 +135,6 @@ def record(**over):
         "paid": True,
         "paid_at": NOW - 3600,
         "publish_after": NOW - 3600,
-        "hold": False,
         "stripe_event": "evt_test",
         "amount_cents": 1500,
     }
@@ -199,21 +198,6 @@ class EngineTest(unittest.TestCase):
         self.assertEqual(len(cat), 1)
         self.assertIsNone(notice)
 
-    def test_global_hold_pauses_without_validating(self):
-        rec = record()
-        (action, reason, notice), cat, val = self._publish(rec, hold_global=True)
-        self.assertEqual(action, "hold")
-        self.assertIn("hold", reason.lower())
-        self.assertEqual(val.calls, 0)
-        self.assertEqual(len(cat), 1)
-
-    def test_per_listing_hold_pauses(self):
-        rec = record(hold=True)
-        (action, reason, notice), cat, val = self._publish(rec)
-        self.assertEqual(action, "hold")
-        self.assertIn("per-listing hold", reason)
-        self.assertEqual(val.calls, 0)
-
     def test_already_published_skips(self):
         rec = record(published_at=NOW - 100, published_slug="shiny-new-tool")
         (action, reason, notice), cat, val = self._publish(rec)
@@ -271,39 +255,11 @@ class EngineTest(unittest.TestCase):
         self.assertEqual(action, "skip")
         self.assertEqual(val.calls, 0)
 
-    def test_missing_config_is_paused_safe(self):
-        cfg = fta.load_config(self.root / "no-such-config.json")
-        self.assertTrue(fta.config_hold(cfg))
-        cfg2 = fta.load_config(self.root / "also-missing.json")
-        self.assertTrue(cfg2["hold"])
-        # ... and a sweep with no config file holds everything without validating.
-        rec = record()
-        cat = catalog()
-        val = FakeValidator()
-        report = fta.run_morning_sweep(
-            cat, root=self.root,
-            records_path=self.root / "paid.json",
-            config_path=self.root / "no-such-config.json",
-            notices_path=self.root / "notices.json", now=NOW,
-            validate=val, helpers=FakeHelpers().as_dict())
-        (self.root / "paid.json").write_text(json.dumps([rec]))
-        report = fta.run_morning_sweep(
-            cat, root=self.root,
-            records_path=self.root / "paid.json",
-            config_path=self.root / "no-such-config.json",
-            notices_path=self.root / "notices.json", now=NOW,
-            validate=val, helpers=FakeHelpers().as_dict())
-        self.assertEqual(val.calls, 0)
-        self.assertEqual(len(cat), 1)
-        self.assertTrue(report["hold"])
-        self.assertEqual(len(report["held"]), 2)  # global-hold line + the record
-
     def test_missing_records_file_is_noop(self):
         cat = catalog()
         report = fta.run_morning_sweep(
             cat, root=self.root,
             records_path=self.root / "no-paid.json",
-            config_path=self.root / "no-config.json",
             notices_path=self.root / "notices.json", now=NOW,
             validate=FakeValidator(), helpers=FakeHelpers().as_dict())
         self.assertEqual(report["published"], [])
@@ -312,19 +268,17 @@ class EngineTest(unittest.TestCase):
         self.assertFalse((self.root / "notices.json").exists())
 
     def test_sweep_writes_records_and_notices(self):
-        recs = [record(), record(key="sub:held", hold=True), record(key="sub:free", paid=False)]
+        recs = [record(), record(key="sub:early", publish_after=NOW + 3600), record(key="sub:free", paid=False)]
         (self.root / "paid.json").write_text(json.dumps(recs))
-        (self.root / "config.json").write_text(json.dumps({"hold": False}))
         cat = catalog()
         report = fta.run_morning_sweep(
             cat, root=self.root,
             records_path=self.root / "paid.json",
-            config_path=self.root / "config.json",
             notices_path=self.root / "notices.json", now=NOW,
             validate=FakeValidator(), helpers=FakeHelpers().as_dict())
         self.assertEqual(len(report["published"]), 1)
-        self.assertEqual(len(report["held"]), 1)
-        self.assertEqual(len(report["skipped"]), 1)
+        self.assertEqual(len(report["held"]), 0)
+        self.assertEqual(len(report["skipped"]), 2)
         self.assertEqual(len(cat), 2)
         saved = json.loads((self.root / "paid.json").read_text())
         self.assertEqual(saved[0]["published_slug"], "shiny-new-tool")
@@ -335,7 +289,6 @@ class EngineTest(unittest.TestCase):
         report2 = fta.run_morning_sweep(
             cat, root=self.root,
             records_path=self.root / "paid.json",
-            config_path=self.root / "config.json",
             notices_path=self.root / "notices.json", now=NOW,
             validate=FakeValidator(), helpers=FakeHelpers().as_dict())
         self.assertEqual(report2["published"], [])
@@ -345,13 +298,11 @@ class EngineTest(unittest.TestCase):
     def test_dry_run_writes_nothing(self):
         recs = [record()]
         (self.root / "paid.json").write_text(json.dumps(recs))
-        (self.root / "config.json").write_text(json.dumps({"hold": False}))
         cat = catalog()
         before = (self.root / "paid.json").read_text()
         report = fta.run_morning_sweep(
             cat, root=self.root,
             records_path=self.root / "paid.json",
-            config_path=self.root / "config.json",
             notices_path=self.root / "notices.json", now=NOW,
             validate=FakeValidator(), helpers=FakeHelpers().as_dict(),
             dry_run=True)

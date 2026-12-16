@@ -1,5 +1,12 @@
 # Fast-Track auto-publish (draft, TASK-25)
 
+> **Update, Dec 15, 2026 (owner):** the Fast-Track auto-publish pause
+> was removed entirely. `data/fast_track_hold.json`,
+> `scripts/fasttrack_hold.py`, the hold checks in the publish scripts
+> and the sweep, and the pull-request guardrail rule for `fast_track`
+> rows are gone. Every mention of a hold switch, pause, or hold flag
+> below is historical.
+
 Owner decisions, Dec 5, 2026 (via Grok, voice 2:15 PM PT; confirmed
 2:16 PM): build Fast-Track auto-publish as a draft. When a customer pays
 for Fast-Track, the listing goes live automatically in the next morning
@@ -20,8 +27,7 @@ deployed.
    flags the owner.
 2. **Owner notice each time a Fast-Track publishes**: tool name, live
    page link, paid time, live time.
-3. **Owner hold flag that pauses auto-publish**, global plus
-   per-listing, checked by the build before publishing.
+3. ~~Owner hold flag that pauses auto-publish~~ (removed Dec 15, 2026).
 
 ## What is in this draft PR
 
@@ -34,7 +40,7 @@ deployed.
   `/submit` KV (`sub:` keys: `paid`, `paidAt`,
   `publish_after = paidAt`, Stripe event id, amount), runs the
   Worker-side slice of validation (live-link check only — see below),
-  honors the hold flag, triggers the deploy hook when it can, and
+  triggers the deploy hook when it can, and
   notifies the owner by email. Idempotent: processed Stripe event ids
   are kept 7 days; redeliveries change nothing. Unmatched payments
   are recorded under `fasttrack:unmatched:<eventId>` and flagged, never
@@ -64,10 +70,7 @@ deployed.
 ## (1) Code that fits in this draft PR
 
 - The webhook module + tests above, and the sweep + tests above.
-- The hold flag as KV keys the build already has to read:
-  `fasttrack:hold` = `"1"` (global), and `hold: true` on a submission
-  record (per-listing). Both are checked by the webhook before any
-  deploy-hook call and by the sweep before any publish.
+- ~~The hold flag as KV keys~~ (removed Dec 15, 2026).
 - The refund line ("within 2 days of payment") is already in this PR
   in all 6 spots (build_tasks.py x4, build_sponsor.py, build_aeo.py).
 - NOT in this PR, on purpose: any change to the submit worker's
@@ -116,10 +119,9 @@ deployed.
   secret (or the equivalent trigger for however the site deploys),
   stored on the Worker as `DEPLOY_HOOK_URL`. Without it, "goes live
   right away" cannot happen; the morning batch is the only publisher.
-- **Morning-build wiring.** The build must (a) read `fasttrack:hold`
-  and per-record holds, (b) run the full validation by reusing
+- **Morning-build wiring.** The build must (a) run the full validation by reusing
   `scripts/add_tools.py::verify()` (link + logo) and the build-time
-  thin-page checks before writing the page, (c) send the published
+  thin-page checks before writing the page, (b) send the published
   notice, (d) update `runbooks/morning-build.md` wording. The
   runbook, the queue (`maker-batch-queue.md`, `publish_after`), and
   the build all live on Grok's computer — Grok wires them, as agreed.
@@ -153,12 +155,12 @@ deployed.
   morning build, after the same full validation. The 2-day refund
   window still holds: worst case the listing goes live the next
   morning, well inside 2 days of payment. No per-payment rebuild, no
-  extra credits. The hold flag works the same in both modes.
+  extra credits.
 - **What must wait for a manual ask once lite mode starts.** The
   deploy-hook call itself (it is the only per-payment cost); any
   per-payment rebuild/debounce work; and the "chat" notice
   integration if it needs a new service. The webhook code, the
-  sweep, the hold flags, and the paid-marking all ship in this draft
+  sweep, and the paid-marking all ship in this draft
   and work in both modes — they cost nothing per payment.
 
 ## Validation split, stated plainly
@@ -180,7 +182,7 @@ would fork the functions the spec says to reuse. If Grok's audit
 names a JS-side validation the worker already runs, this split gets
 revised when those notes land.
 
-## (4) Repo-side engine + hold switch + morning-build hook (Dec 5, ~2:30 PM PT)
+## (4) Repo-side engine + morning-build hook (Dec 5, ~2:30 PM PT)
 
 The earlier draft had the webhook (instant path) and the sweep
 (decide/publish/hold/skip over records), but no repo-side engine that
@@ -194,8 +196,7 @@ pushed, merged, or deployed.
   the engine. `run_morning_sweep(catalog)` takes the in-memory catalog
   (tools.json as loaded by the build) and a list of paid Fast-Track
   records (`data/fasttrack-paid.json`, the KV `sub:` export), and for
-  each record: skip if unpaid / not due / already published; hold if
-  the global or per-listing hold is on; hold if a required field
+  each record: skip if unpaid / not due / already published; hold if a required field
   (name, website, category, pricing, audience, description) is
   missing; then run the default validator, which is
   `scripts/add_tools.py::verify()` on a row built from the record —
@@ -218,15 +219,8 @@ pushed, merged, or deployed.
   sweep skips already-published records (published_at stamp) and
   skips records whose slug is already in the catalog — a listing is
   never published twice.
-- `data/fasttrack-autopublish.json` — the hold switch. One flag:
-  `"hold"`. `true` = auto-publish paused, `false` = live. Shipped
-  default is `true` (paused-safe); a missing or unreadable file also
-  means hold. Flip procedure: edit the file, set `"hold"` to `false`
-  to enable or `true` to pause, and update `hold_reason` /
-  `updated`. The morning build reads it on every run; no redeploy of
-  the config is needed. The Worker-side instant path has its own
-  flag, KV key `fasttrack:hold` — flip both to fully enable or pause
-  auto-publish.
+- ~~The hold switch (`data/fasttrack-autopublish.json`, later
+  `data/fast_track_hold.json`)~~ — removed entirely on Dec 15, 2026.
 - `build_site.py` (hook only; the rest of the file is remote main) —
   the morning-build fallback is now wired, not just documented. After
   the takedown filter and before the logo gate
@@ -247,9 +241,8 @@ pushed, merged, or deployed.
 ### Ship / wait split (Grok's ask, restated with the new pieces)
 
 - **Ships in this draft:** the webhook module + tests, the sweep +
-  tests, the engine + tests, the hold-switch config file, the
-  `build_site.py` hook, the hold flags (KV `fasttrack:hold` +
-  per-record hold), paid-marking, the refund 2-day lines.
+  tests, the engine + tests, the
+  `build_site.py` hook, paid-marking, the refund 2-day lines.
 - **Must wait for a manual ask once lite mode starts at 90%
   credits:** the deploy-hook call itself (the only per-payment
   cost); any per-payment rebuild/debounce work; and the "chat"
@@ -350,11 +343,9 @@ ships here:
   entry, and runs `scripts/feature_tool.py add --reason=paid
   --expires=+7d`. On hold or failure it exits non-zero and writes
   nothing for that record.
-- `scripts/fasttrack_hold.py` + `data/fast_track_hold.json` — the
-  hold switch (`"paused": true` by default; per-record holds by
-  payment id, submission key, or slug). `pr_check.py` gains a
-  Fast-Track hold rule: a PR adding a Fast-Track row while paused or
-  held fails. `build_site.py` runs the morning sweep
+- ~~`scripts/fasttrack_hold.py` + `data/fast_track_hold.json` and the
+  `pr_check.py` Fast-Track hold rule~~ — removed Dec 15, 2026.
+  `build_site.py` runs the morning sweep
   (`scripts/fasttrack_autopublish.py`) inside the build, never
   failing the build on auto-publish. `scripts/morning_pipeline.py`
   lists the two new test files.
@@ -374,5 +365,4 @@ ships here:
   verifying: `publish_one` now carries `pricing_checked` from the
   record into the precheck tool dict (it was dropped, so every
   record failed the pricing-date check), and the slug is derived
-  before the hold check (a slug on the hold list was never matched,
-  because the check ran first).
+  before the (since removed) hold check.

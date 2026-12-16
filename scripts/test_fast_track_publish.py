@@ -1,9 +1,8 @@
 """Tests for the Fast-Track audit fold-in (TASK-25 draft).
 
-Covers scripts/fasttrack_hold.py (hold file), the fast_track_precheck()
+Covers the fast_track_precheck()
 in scripts/guards/listing_quality_gate.py, scripts/fast_track_publish.py
-(the per-payment publish path), and the Fast-Track hold rule in
-scripts/guardrails/pr_check.py. No network, no repo, no Stripe: every
+(the per-payment publish path). No network, no repo, no Stripe: every
 repo checker is injected as a stub, and the feature_tool step is a fake
 runner. Run from the repo root or the scripts dir:
 
@@ -17,7 +16,6 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
-from unittest.mock import MagicMock
 
 SCRIPTS = Path(__file__).resolve().parent
 if str(SCRIPTS) not in sys.path:
@@ -26,19 +24,8 @@ GUARDS = SCRIPTS / "guards"
 if str(GUARDS) not in sys.path:
     sys.path.insert(0, str(GUARDS))
 
-import fasttrack_hold
 import fast_track_publish as ftp
 import listing_quality_gate as lqg
-
-# pr_check.py imports lint_listing_copy, lint_seo_terms, pages, and
-# listing_quality_gate at module level; the first three are not in this
-# checkout, so stub them before importing it.
-for _name in ("lint_listing_copy", "lint_seo_terms", "pages"):
-    sys.modules.setdefault(_name, MagicMock())
-GUARDRAILS = SCRIPTS / "guardrails"
-if str(GUARDRAILS) not in sys.path:
-    sys.path.insert(0, str(GUARDRAILS))
-import pr_check
 
 RULES = lqg.load_rules()
 NOW = 1_764_900_000
@@ -107,19 +94,12 @@ def good_record(**overrides):
         "payment_id": "cs_test_123",
         "amount_cents": 1500,
         "livemode": True,
-        "hold": False,
         "pricing_checked": "2026-12-05",
         "published_at": None,
         "published_slug": None,
     }
     record.update(overrides)
     return record
-
-
-def live_hold(**overrides):
-    hold = {"paused": False, "hold": False, "holds": [], "hold_reason": None}
-    hold.update(overrides)
-    return hold
 
 
 class FakeFeatureTool:
@@ -132,42 +112,6 @@ class FakeFeatureTool:
     def __call__(self, path, slug):
         self.calls.append((str(path), slug))
         return self.exit_code
-
-
-class TestHoldFile(unittest.TestCase):
-    def test_missing_file_is_paused(self):
-        hold = fasttrack_hold.load_hold(Path("/no/such/fast_track_hold.json"))
-        self.assertTrue(fasttrack_hold.is_paused(hold))
-        self.assertEqual(hold["holds"], [])
-
-    def test_legacy_hold_key_is_read(self):
-        with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / "fasttrack-autopublish.json"
-            path.write_text(json.dumps({"hold": False}), encoding="utf-8")
-            hold = fasttrack_hold.load_hold(path)
-        self.assertFalse(fasttrack_hold.is_paused(hold))
-
-    def test_canonical_file(self):
-        with tempfile.TemporaryDirectory() as d:
-            path = Path(d) / "fast_track_hold.json"
-            path.write_text(
-                json.dumps({"paused": False, "holds": ["cs_test_123"], "updated": "2026-12-05"}),
-                encoding="utf-8",
-            )
-            hold = fasttrack_hold.load_hold(path)
-        self.assertFalse(fasttrack_hold.is_paused(hold))
-        self.assertTrue(fasttrack_hold.matches_hold("cs_test_123", hold))
-        self.assertFalse(fasttrack_hold.matches_hold("cs_other", hold))
-
-    def test_hold_reason_global_then_key(self):
-        self.assertIn("paused", fasttrack_hold.hold_reason_for({}, {"paused": True, "holds": []}))
-        self.assertIn(
-            "cs_test_123",
-            fasttrack_hold.hold_reason_for(
-                good_record(), {"paused": False, "holds": ["cs_test_123"]}),
-        )
-        self.assertIsNone(
-            fasttrack_hold.hold_reason_for(good_record(), live_hold()))
 
 
 class TestPrecheck(unittest.TestCase):
@@ -230,12 +174,11 @@ class TestPublish(unittest.TestCase):
     def setUp(self):
         self.runner = FakeFeatureTool()
 
-    def _publish(self, record, tools=None, rich=None, hold=None, **kw):
+    def _publish(self, record, tools=None, rich=None, **kw):
         tools = [] if tools is None else tools
         rich = {} if rich is None else rich
-        hold = live_hold() if hold is None else hold
         report = ftp.publish_paid(
-            [record], tools, rich, hold=hold, now=NOW,
+            [record], tools, rich, now=NOW,
             checkers=dict(STUB_CHECKERS), run_feature_tool=self.runner,
             rules=RULES, **kw)
         return report, tools, rich
@@ -273,23 +216,6 @@ class TestPublish(unittest.TestCase):
             )
             self.assertEqual(
                 ftp._default_feature_tool_runner(root / "missing.py", "widget-thing"), 127)
-
-    def test_global_pause_writes_nothing(self):
-        record = good_record()
-        report, tools, rich = self._publish(record, hold={"paused": True, "holds": []})
-        self.assertEqual(len(report["held"]), 1)
-        self.assertEqual(tools, [])
-        self.assertEqual(rich, {})
-        self.assertEqual(self.runner.calls, [])
-        self.assertIsNone(record["published_at"])
-
-    def test_held_slug_writes_nothing(self):
-        record = good_record()
-        report, tools, rich = self._publish(
-            record, hold=live_hold(holds=["widget-thing"]))
-        self.assertEqual(len(report["held"]), 1)
-        self.assertEqual(tools, [])
-        self.assertEqual(self.runner.calls, [])
 
     def test_duplicate_payment_id_writes_nothing(self):
         tools = [{"slug": "other-tool", "payment_id": "cs_test_123", "fast_track": True}]
@@ -346,10 +272,10 @@ class TestPublish(unittest.TestCase):
     def test_second_run_is_a_no_op(self):
         record = good_record()
         tools, rich = [], {}
-        first = ftp.publish_paid([record], tools, rich, hold=live_hold(), now=NOW,
+        first = ftp.publish_paid([record], tools, rich, now=NOW,
                                  checkers=dict(STUB_CHECKERS),
                                  run_feature_tool=self.runner, rules=RULES)
-        second = ftp.publish_paid([record], tools, rich, hold=live_hold(), now=NOW,
+        second = ftp.publish_paid([record], tools, rich, now=NOW,
                                   checkers=dict(STUB_CHECKERS),
                                   run_feature_tool=self.runner, rules=RULES)
         self.assertEqual(len(first["published"]), 1)
@@ -357,52 +283,6 @@ class TestPublish(unittest.TestCase):
         self.assertEqual(len(second["skipped"]), 1)
         self.assertEqual(len(tools), 1)
         self.assertEqual(len(self.runner.calls), 1)
-
-
-class TestPrCheckRule(unittest.TestCase):
-    DIFF = (
-        "diff --git a/tools.json b/tools.json\n"
-        "--- a/tools.json\n"
-        "+++ b/tools.json\n"
-        "@@ -10,3 +10,12 @@\n"
-        "  {\n"
-        '+    "slug": "widget-thing",\n'
-        '+    "name": "Widget Thing",\n'
-        '+    "fast_track": true,\n'
-        '+    "payment_id": "cs_test_123",\n'
-        "  }\n"
-    )
-
-    def test_rows_detected_in_diff(self):
-        rows = pr_check.fast_track_rows_in_diff(self.DIFF)
-        self.assertEqual(len(rows), 1)
-        self.assertEqual(rows[0]["slug"], "widget-thing")
-        self.assertEqual(rows[0]["payment_id"], "cs_test_123")
-
-    def test_no_rows_without_fast_track(self):
-        self.assertEqual(
-            pr_check.fast_track_rows_in_diff("--- a/tools.json\n+++ b/tools.json\n+  \"slug\": \"plain\"\n"),
-            [],
-        )
-
-    def test_paused_fails_the_pr(self):
-        rows = pr_check.fast_track_rows_in_diff(self.DIFF)
-        failures = pr_check.check_fast_track_hold(rows, {"paused": True, "holds": []})
-        self.assertEqual(len(failures), 1)
-        self.assertIn("paused", failures[0])
-        self.assertIn("widget-thing", failures[0])
-
-    def test_held_slug_fails_the_pr(self):
-        rows = pr_check.fast_track_rows_in_diff(self.DIFF)
-        failures = pr_check.check_fast_track_hold(
-            rows, {"paused": False, "holds": ["widget-thing"]})
-        self.assertEqual(len(failures), 1)
-        self.assertIn("widget-thing", failures[0])
-
-    def test_live_and_unheld_passes(self):
-        rows = pr_check.fast_track_rows_in_diff(self.DIFF)
-        self.assertEqual(
-            pr_check.check_fast_track_hold(rows, {"paused": False, "holds": []}), [])
 
 
 class TestCli(unittest.TestCase):
@@ -430,10 +310,8 @@ class TestCli(unittest.TestCase):
                 tools.write_text("[]", encoding="utf-8")
                 rich = root / "tool_rich.json"
                 rich.write_text("{}", encoding="utf-8")
-                hold = root / "fast_track_hold.json"
-                hold.write_text(json.dumps({"paused": False, "holds": []}), encoding="utf-8")
                 code = ftp.main([str(records), "--tools", str(tools), "--rich", str(rich),
-                                 "--hold", str(hold), "--feature-tool", str(fake_tool),
+                                 "--feature-tool", str(fake_tool),
                                  "--now", str(NOW)])
                 self.assertEqual(code, 0)
                 written_tools = json.loads(tools.read_text(encoding="utf-8"))
@@ -442,7 +320,7 @@ class TestCli(unittest.TestCase):
                 written_rich = json.loads(rich.read_text(encoding="utf-8"))
                 self.assertIn("widget-thing", written_rich)
                 code2 = ftp.main([str(records), "--tools", str(tools), "--rich", str(rich),
-                                  "--hold", str(hold), "--feature-tool", str(fake_tool),
+                                  "--feature-tool", str(fake_tool),
                                   "--now", str(NOW)])
                 self.assertEqual(code2, 0)
                 self.assertEqual(
@@ -450,23 +328,6 @@ class TestCli(unittest.TestCase):
             finally:
                 sys.path.remove(str(stub_dir))
 
-    def test_cli_paused_exits_1_and_writes_nothing(self):
-        with tempfile.TemporaryDirectory() as d:
-            root = Path(d)
-            records = root / "fasttrack-paid.json"
-            records.write_text(json.dumps([good_record()]), encoding="utf-8")
-            tools = root / "tools.json"
-            tools.write_text("[]", encoding="utf-8")
-            rich = root / "tool_rich.json"
-            rich.write_text("{}", encoding="utf-8")
-            hold = root / "fast_track_hold.json"
-            hold.write_text(json.dumps({"paused": True, "holds": []}), encoding="utf-8")
-            before = tools.read_text(encoding="utf-8")
-            code = ftp.main([str(records), "--tools", str(tools), "--rich", str(rich),
-                             "--hold", str(hold), "--now", str(NOW)])
-            self.assertEqual(code, 1)
-            self.assertEqual(tools.read_text(encoding="utf-8"), before)
-            self.assertEqual(rich.read_text(encoding="utf-8"), "{}")
 
 
 if __name__ == "__main__":

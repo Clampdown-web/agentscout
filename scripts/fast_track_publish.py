@@ -13,7 +13,7 @@ the tool_rich.json entry, and runs scripts/feature_tool.py add
 sweep in scripts/fasttrack_autopublish.py reads the same paid-records
 file and publishes anything this script missed.
 
-On a failure or a hold it exits non-zero and writes nothing for that
+On a failure it exits non-zero and writes nothing for that
 record (no tools.json row, no rich entry, no feature_tool call). The
 owner chat notice is sent by CEO Grok after live verify; this script
 only prints a one-line summary per publish for that notice.
@@ -26,27 +26,23 @@ export, the same file the morning sweep reads):
      "repo": "", "icon_url": "", "features": [...],
      "paid": true, "paid_at": <unix s>, "publish_after": <unix s>,
      "payment_id": "cs_... (or pi_...)", "amount_cents": 1500,
-     "livemode": true, "hold": false,
+     "livemode": true,
      "pricing_checked": "2026-12-05" (stamped by the submit worker when it
      verifies pricing at submit time; the gate requires a pricing check
      date, so a record without one holds for the morning enrichment),
      "published_at": null, "published_slug": null}
 
-Hold switch: data/fast_track_hold.json (scripts/fasttrack_hold.py).
-Paused-safe: a missing or unreadable hold file means paused, and a
-record whose payment id, submission key, or slug is on the hold list
-is held. No per-payment rebuild happens here: the site rebuilds on
+No per-payment rebuild happens here: the site rebuilds on
 its normal schedule (the morning build, or the deploy hook the
 webhook posts when it is wired).
 
 Usage:
   python3 scripts/fast_track_publish.py data/fasttrack-paid.json
       [--tools tools.json] [--rich tool_rich.json]
-      [--hold data/fast_track_hold.json]
       [--feature-tool scripts/feature_tool.py]
       [--now <unix>] [--dry-run] [--out updated-records.json]
 Exit 0: every record published or skipped. Exit 1: any record held
-or failed, or the global hold is on (nothing was written for it).
+or failed (nothing was written for it).
 """
 
 from __future__ import annotations
@@ -66,7 +62,6 @@ GUARDS = SCRIPTS / "guards"
 if str(GUARDS) not in sys.path:
     sys.path.insert(0, str(GUARDS))
 
-import fasttrack_hold
 import listing_quality_gate
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -175,17 +170,17 @@ def _default_feature_tool_runner(feature_tool: Path, slug: str) -> int:
     return result.returncode
 
 
-def publish_one(record: dict, tools: list, rich: dict, *, hold: dict,
+def publish_one(record: dict, tools: list, rich: dict, *,
                 seen_payment_ids: set, now: int, checkers: dict | None = None,
                 run_feature_tool=None, feature_tool=None,
                 rules: dict | None = None,
                 dry_run: bool = False) -> tuple[str, str, str | None]:
     """One record's fate. Returns (action, reason, summary-or-None).
 
-    "publish" -- paid, due, unheld, precheck passed, row + rich entry
+    "publish" -- paid, due, precheck passed, row + rich entry
                  staged, feature_tool exited 0. The caller writes the
                  files; this function only mutates the in-memory lists.
-    "hold"    -- held, precheck failed, duplicate payment, or the
+    "hold"    -- precheck failed, duplicate payment, or the
                  feature_tool step failed. Nothing is staged.
     "skip"    -- not paid, publish_after in the future, or already
                  published. Re-running is a no-op.
@@ -201,9 +196,6 @@ def publish_one(record: dict, tools: list, rich: dict, *, hold: dict,
     if publish_after > now:
         return "skip", f"{key}: publish_after not reached yet", None
     slug = slugify(record.get("name") or "")
-    reason = fasttrack_hold.hold_reason_for({**record, "slug": slug}, hold or {})
-    if reason:
-        return "hold", f"{key}: {reason}", None
     missing = [f for f in REQUIRED_FIELDS if not str(record.get(f) or "").strip()]
     if missing:
         return "hold", f"{key}: missing required field: {', '.join(missing)}", None
@@ -259,7 +251,7 @@ def publish_one(record: dict, tools: list, rich: dict, *, hold: dict,
     return "publish", f"{key}: published as {slug}", summary
 
 
-def publish_paid(records: list, tools: list, rich: dict, *, hold: dict,
+def publish_paid(records: list, tools: list, rich: dict, *,
                  now: int | None = None, checkers: dict | None = None,
                  run_feature_tool=None, feature_tool=None,
                  rules: dict | None = None,
@@ -281,7 +273,7 @@ def publish_paid(records: list, tools: list, rich: dict, *, hold: dict,
             continue
         try:
             action, reason, summary = publish_one(
-                record, tools, rich, hold=hold, seen_payment_ids=seen,
+                record, tools, rich, seen_payment_ids=seen,
                 now=now, checkers=checkers, run_feature_tool=run_feature_tool,
                 feature_tool=feature_tool, rules=rules, dry_run=dry_run)
         except Exception as exc:
@@ -301,7 +293,6 @@ def main(argv=None) -> int:
     parser.add_argument("records", type=Path, help="JSON list of paid Fast-Track records (data/fasttrack-paid.json)")
     parser.add_argument("--tools", type=Path, default=None, help="catalog to append to (default: tools.json)")
     parser.add_argument("--rich", type=Path, default=None, help="rich entries file (default: tool_rich.json)")
-    parser.add_argument("--hold", type=Path, default=None, help="hold-switch file (default: data/fast_track_hold.json)")
     parser.add_argument("--feature-tool", type=Path, default=None, help="feature_tool.py path (default: scripts/feature_tool.py)")
     parser.add_argument("--now", type=int, default=None, help="unix time (default: now)")
     parser.add_argument("--dry-run", action="store_true", help="validate and report without writing anything")
@@ -326,10 +317,7 @@ def main(argv=None) -> int:
     if not isinstance(tools, list) or not isinstance(rich, dict):
         print("tools.json must be a list and tool_rich.json an object; refusing to publish.")
         return 1
-    hold = fasttrack_hold.load_hold(args.hold)
-    print(f"hold switch: {'ON (paused)' if fasttrack_hold.is_paused(hold) else 'OFF (live)'}"
-          + (f" -- {hold.get('hold_reason')}" if hold.get("hold_reason") else ""))
-    report = publish_paid(records, tools, rich, hold=hold, now=now,
+    report = publish_paid(records, tools, rich, now=now,
                           feature_tool=args.feature_tool, dry_run=args.dry_run)
     for action in ("published", "held", "skipped"):
         print(f"\n{action} ({len(report[action])}):")

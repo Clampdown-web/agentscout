@@ -3,28 +3,28 @@
 The Stripe webhook (cloudflare-image-worker-patches/fasttrack-webhook.js)
 marks a paid Fast-Track submission paid and sets publish_after = paid time.
 This sweep is what actually publishes it when the instant path cannot:
-lite mode is on, no deploy hook is configured, the webhook was held, or
+lite mode is on, no deploy hook is configured, or
 the payment arrived outside a build. It is the morning build's fallback,
 not a second publisher: the build that writes the page still runs the
 full free-listing validation (logo gate, link check, thin-page rule --
 scripts/add_tools.py `verify()` and the build-time checks) before the
 page goes live. This module only decides, from records, which paid
-listings are due and unheld; the caller passes the real validator in.
+listings are due; the caller passes the real validator in.
 
 Record shape (JSON, one per paid Fast-Track submission -- the shape the
 webhook writes to KV under `sub:` keys, exported for the build):
 
     {"key": "sub:<id>", "name": ..., "website": ...,
      "paid": true, "paid_at": <unix s>, "publish_after": <unix s>,
-     "hold": false, "validation": {"liveLink": true, ...},
+     "validation": {"liveLink": true, ...},
      "stripe_event": "evt_...", "amount_cents": 1500}
 
-decide(record, now, hold_global, validate) returns (action, reason):
-  "publish" -- paid, publish_after reached, not held, validator says ok.
-  "hold"    -- held (global or per-listing), or the validator failed.
+decide(record, now, validate) returns (action, reason):
+  "publish" -- paid, publish_after reached, validator says ok.
+  "hold"    -- the validator failed.
   "skip"    -- not paid, publish_after still in the future, or already
                published (published_at set).
-sweep(records, now, hold_global, validate) applies decide() to a list
+sweep(records, now, validate) applies decide() to a list
 and stamps published records with published_at.
 
 The built-in validator, live_link_validate(), is the live-link slice
@@ -38,7 +38,7 @@ live -- see docs/fasttrack-auto-publish.md.
 
 Usage:
   python3 scripts/fasttrack_sweep.py paid.json [--now <unix>]
-      [--hold-global] [--out updated.json]
+      [--out updated.json]
 Prints a report; with --out, writes the updated records (published_at
 stamped on newly published ones). Reads/writes local JSON only; the
 built-in validator is the only part that touches the network.
@@ -93,17 +93,13 @@ def live_link_validate(record: dict, timeout: int = 15) -> dict:
     return {"ok": True, "reasons": ["live-link check passed; logo gate + thin-page rule still owed by the morning build"]}
 
 
-def decide(record: dict, now: int, hold_global: bool, validate) -> tuple[str, str]:
+def decide(record: dict, now: int, validate) -> tuple[str, str]:
     """One record's fate. validate(record) -> {"ok": bool, "reasons": [...]}."""
     key = record.get("key") or record.get("name") or "?"
     if not record.get("paid"):
         return "skip", f"{key}: not paid"
     if record.get("published_at"):
         return "skip", f"{key}: already published"
-    if hold_global:
-        return "hold", f"{key}: global hold flag fasttrack:hold is set"
-    if record.get("hold"):
-        return "hold", f"{key}: per-listing hold is set"
     publish_after = record.get("publish_after")
     if publish_after is None:
         return "hold", f"{key}: no publish_after (cannot tell when it is due)"
@@ -113,7 +109,7 @@ def decide(record: dict, now: int, hold_global: bool, validate) -> tuple[str, st
     if not result.get("ok"):
         reasons = "; ".join(result.get("reasons") or ["validation failed"])
         return "hold", f"{key}: validation failed -- {reasons}"
-    return "publish", f"{key}: paid, due, unheld, validation passed"
+    return "publish", f"{key}: paid, due, validation passed"
 
 
 def build_publish_notice(record: dict, live_url: str, live_at: int) -> dict:
@@ -151,11 +147,11 @@ def build_publish_notice(record: dict, live_url: str, live_at: int) -> dict:
     }
 
 
-def sweep(records: list, now: int, hold_global: bool, validate) -> dict:
+def sweep(records: list, now: int, validate) -> dict:
     """Apply decide() to every record; stamp published ones in place."""
     report = {"published": [], "held": [], "skipped": []}
     for record in records:
-        action, reason = decide(record, now, hold_global, validate)
+        action, reason = decide(record, now, validate)
         if action == "publish":
             record["published_at"] = now
             report["published"].append(reason)
@@ -170,7 +166,6 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("records", type=Path, help="JSON list of Fast-Track records (as exported from KV)")
     parser.add_argument("--now", type=int, default=None, help="unix time (default: now)")
-    parser.add_argument("--hold-global", action="store_true", help="global fasttrack:hold flag is set")
     parser.add_argument("--out", type=Path, default=None, help="write updated records JSON here")
     args = parser.parse_args(argv)
     import time
@@ -179,7 +174,7 @@ def main(argv=None) -> int:
     records = json.loads(args.records.read_text())
     print("PARTIAL VALIDATOR: live-link check only. Logo gate + thin-page rule")
     print("still owed by the morning build before any page goes live.")
-    report = sweep(records, now, args.hold_global, live_link_validate)
+    report = sweep(records, now, live_link_validate)
     for action in ("published", "held", "skipped"):
         print(f"\n{action} ({len(report[action])}):")
         for line in report[action]:
