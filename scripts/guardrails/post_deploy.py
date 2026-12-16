@@ -118,12 +118,12 @@ def live_fetch(url: str) -> tuple[int, dict[str, str], str, str]:
     try:
         response = urllib.request.urlopen(request, timeout=30)
     except urllib.error.HTTPError as exc:
-        body = exc.read(3_000_000).decode("utf-8", "replace")
+        body = exc.read(10_000_000).decode("utf-8", "replace")
         headers = {key.lower(): value for key, value in (exc.headers.items() if exc.headers else [])}
         return exc.code, headers, body, url
     with response:
         headers = {key.lower(): value for key, value in response.headers.items()}
-        body = response.read(3_000_000).decode("utf-8", "replace")
+        body = response.read(10_000_000).decode("utf-8", "replace")
         status = getattr(response, "status", 200)
         return status, headers, body, response.geturl()
 
