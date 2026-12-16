@@ -1,7 +1,7 @@
 """Fast-Track auto-publish engine (TASK-25 draft).
 
 Repo-side engine: given a paid Fast-Track submission record, run the SAME
-validation free listings get, and if it passes and the hold switch is off,
+validation free listings get, and if it passes,
 publish it into the catalog (tools.json) so the listing goes live on the
 next site build. Triggered by the Stripe payment-succeeded event (the
 Worker marks the record paid; see cloudflare-stripe-worker/README.md --
@@ -12,7 +12,7 @@ The morning build calls run_morning_sweep(catalog) from build_site.py,
 right after the takedown filter and before the logo gate, so a newly
 published entry gets its slug/use-cases, its tools.json write, and its
 tool page from the same build. The sweep is a no-op when the paid-records
-file is absent, and it never fails the build: a held or failed record is
+file is absent, and it never fails the build: a failed record is
 reported, never raised.
 
 Validation is NOT forked. The default validator is scripts/add_tools.py
@@ -33,28 +33,19 @@ data/fasttrack-paid.json):
      "category": ..., "pricing": ..., "audience": ..., "description": ...,
      "repo": "", "icon_url": "",
      "paid": true, "paid_at": <unix s>, "publish_after": <unix s>,
-     "hold": false, "stripe_event": "evt_...", "amount_cents": 1500,
+     "stripe_event": "evt_...", "amount_cents": 1500,
      "published_at": null, "published_slug": null}
 
 publish_record(record, catalog, ...) returns (action, reason, notice):
-  "publish" -- paid, due, unheld, validation passed, entry appended to
+  "publish" -- paid, due, validation passed, entry appended to
                the catalog in place, logo saved, record stamped with
                published_at / published_slug, notice built.
-  "hold"    -- held (global or per-listing hold switch), validation
-               failed, duplicate, blocklisted, or quality-gate blocked.
+  "hold"    -- validation failed, duplicate, blocklisted, or quality-gate blocked.
                The record is left unpublished with the reason.
   "skip"    -- not paid, publish_after still in the future, or already
                published (published_at set, or the slug is already in
                the catalog). Re-running the sweep is a no-op: a listing
                is never published twice.
-
-Hold switch: data/fast_track_hold.json, keys "paused" and "holds" (see
-scripts/fasttrack_hold.py). The owner flips it by editing that file
-(paused true = paused, false = live; a slug, payment id, or submission
-key in "holds" holds that one listing). Default is paused-safe: a
-missing or unreadable config file means hold. The Worker-side instant
-path has its own flag, KV key fasttrack:hold; flip both to fully
-enable or pause auto-publish.
 
 Owner notice: every publish appends one JSON notice record to
 data/fasttrack-notices.json (tool, slug, live page link, paid time,
@@ -63,7 +54,7 @@ for the existing notice path to pick up). No chat API is invented here.
 
 Usage (standalone):
   python3 scripts/fasttrack_autopublish.py data/fasttrack-paid.json
-      [--catalog tools.json] [--config data/fast_track_hold.json]
+      [--catalog tools.json]
       [--notices data/fasttrack-notices.json] [--now <unix>]
       [--dry-run] [--out updated-records.json]
 With --catalog, the updated catalog is written back (the morning build
@@ -85,7 +76,6 @@ from pathlib import Path
 # default paths resolve from here, never from the working directory.
 ROOT = Path(__file__).resolve().parents[1]
 DEFAULT_RECORDS = ROOT / "data" / "fasttrack-paid.json"
-DEFAULT_CONFIG = ROOT / "data" / "fast_track_hold.json"
 DEFAULT_NOTICES = ROOT / "data" / "fasttrack-notices.json"
 DEFAULT_CATALOG = ROOT / "tools.json"
 
@@ -101,25 +91,6 @@ def slugify(name: str) -> str:
     """Name-derived slug, the same rule build_site.py applies (SLUG_PIN
     aside: a new submission name is never pinned)."""
     return re.sub(r"[^a-z0-9]+", "-", (name or "").lower()).strip("-")
-
-
-def load_config(path=None) -> dict:
-    """Read the hold-switch config through scripts/fasttrack_hold.py.
-    Missing, unreadable, or malformed means hold: paused-safe, never
-    publish on a config error. The returned dict carries both "paused"
-    (canonical) and "hold" (legacy mirror) so older callers keep
-    working."""
-    import fasttrack_hold
-
-    return fasttrack_hold.load_hold(Path(path) if path else DEFAULT_CONFIG)
-
-
-def config_hold(cfg: dict) -> bool:
-    """True when auto-publish is paused. Anything but an explicit
-    false holds: the safe default is paused."""
-    import fasttrack_hold
-
-    return fasttrack_hold.is_paused(cfg)
 
 
 def _load_add_tools():
@@ -222,7 +193,7 @@ def _build_notice(record: dict, slug: str, live_at: int) -> dict:
 
 
 def publish_record(record: dict, catalog: list, *, root=None, now=None,
-                    validate=None, helpers=None, hold_global=False) -> tuple[str, str, dict | None]:
+                    validate=None, helpers=None) -> tuple[str, str, dict | None]:
     """One record's fate. validate(record) -> {"ok", "reasons",
     "entry", "logo"}; helpers is the dict from _load_helpers()."""
     root = Path(root) if root else ROOT
@@ -237,10 +208,6 @@ def publish_record(record: dict, catalog: list, *, root=None, now=None,
         return "hold", f"{key}: no publish_after (cannot tell when it is due)", None
     if publish_after > now:
         return "skip", f"{key}: publish_after not reached yet", None
-    if hold_global:
-        return "hold", f"{key}: global hold flag is on (data/fast_track_hold.json)", None
-    if record.get("hold"):
-        return "hold", f"{key}: per-listing hold is set", None
     missing = [f for f in REQUIRED_FIELDS if not str(record.get(f) or "").strip()]
     if missing:
         return "hold", f"{key}: missing required field: {', '.join(missing)}", None
@@ -315,23 +282,21 @@ def publish_record(record: dict, catalog: list, *, root=None, now=None,
 
 
 def run_morning_sweep(catalog: list, *, root=None, records_path=None,
-                      config_path=None, notices_path=None, now=None,
+                      notices_path=None, now=None,
                       validate=None, helpers=None, dry_run=False,
                       records_out=None) -> dict:
     """The morning-build fallback sweep. Reads the paid-records file
-    (missing file = nothing to do, never an error), the hold-switch
-    config, and applies publish_record() to every record. Writes the
+    (missing file = nothing to do, never an error) and applies publish_record() to every record. Writes the
     updated records back and appends one notice record per publish,
     unless dry_run. Never raises for a bad record; per-record problems
     become holds. Returns {"published", "held", "skipped", "notices",
-    "hold", "records_path"}."""
+    "records_path"}."""
     root = Path(root) if root else ROOT
     now = int(now) if now is not None else int(time.time())
     records_path = Path(records_path) if records_path else DEFAULT_RECORDS
-    config_path = Path(config_path) if config_path else DEFAULT_CONFIG
     notices_path = Path(notices_path) if notices_path else DEFAULT_NOTICES
     report = {"published": [], "held": [], "skipped": [], "notices": [],
-              "hold": None, "records_path": str(records_path)}
+              "records_path": str(records_path)}
     try:
         records = json.loads(records_path.read_text(encoding="utf-8"))
     except FileNotFoundError:
@@ -342,11 +307,6 @@ def run_morning_sweep(catalog: list, *, root=None, records_path=None,
     if not isinstance(records, list):
         report["held"].append("records file is not a JSON list")
         return report
-    cfg = load_config(config_path)
-    hold_global = config_hold(cfg)
-    report["hold"] = hold_global
-    if hold_global:
-        report["held"].append(f"global hold is on ({cfg.get('hold_reason') or 'data/fast_track_hold.json'})")
     notices = []
     for record in records:
         if not isinstance(record, dict):
@@ -355,7 +315,7 @@ def run_morning_sweep(catalog: list, *, root=None, records_path=None,
         try:
             action, reason, notice = publish_record(
                 record, catalog, root=root, now=now, validate=validate,
-                helpers=helpers, hold_global=hold_global)
+                helpers=helpers)
         except Exception as exc:
             action, reason, notice = "hold", f"{record.get('key') or '?'}: sweep error ({type(exc).__name__}: {exc})", None
         report["published" if action == "publish" else "held" if action == "hold" else "skipped"].append(reason)
@@ -387,7 +347,6 @@ def main(argv=None) -> int:
     parser = argparse.ArgumentParser(description="Fast-Track auto-publish engine (TASK-25 draft).")
     parser.add_argument("records", type=Path, help="JSON list of paid Fast-Track records (data/fasttrack-paid.json)")
     parser.add_argument("--catalog", type=Path, default=None, help="catalog to publish into (default: read-only report; with this path the updated catalog is written back)")
-    parser.add_argument("--config", type=Path, default=None, help="hold-switch config (default: data/fast_track_hold.json)")
     parser.add_argument("--notices", type=Path, default=None, help="notice records file (default: data/fasttrack-notices.json)")
     parser.add_argument("--now", type=int, default=None, help="unix time (default: now)")
     parser.add_argument("--dry-run", action="store_true", help="validate and report without writing anything")
@@ -398,11 +357,8 @@ def main(argv=None) -> int:
     catalog_path = args.catalog
     if catalog_path:
         catalog = json.loads(catalog_path.read_text(encoding="utf-8"))
-    cfg = load_config(args.config)
-    print(f"hold switch: {'ON (paused)' if config_hold(cfg) else 'OFF (live)'}"
-          + (f" -- {cfg.get('hold_reason')}" if cfg.get("hold_reason") else ""))
     report = run_morning_sweep(catalog, root=ROOT, records_path=args.records,
-                               config_path=args.config, notices_path=args.notices,
+                               notices_path=args.notices,
                                now=now, dry_run=args.dry_run,
                                records_out=args.out)
     for action in ("published", "held", "skipped"):

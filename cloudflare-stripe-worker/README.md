@@ -20,8 +20,6 @@ audit, Dec 5, 2026).
   the instant path is enabled, trigger the deploy hook so the listing
   goes live right away. The morning build stays as the fallback sweep
   (`scripts/fasttrack_autopublish.py`).
-- Respect the hold flags: the KV key `fasttrack:hold` (global) and
-  the per-record hold. A held payment publishes nothing.
 
 ## Secret
 
@@ -40,4 +38,4 @@ audit, Dec 5, 2026).
 - The repo-side publish path is `scripts/fast_track_publish.py`
   (per-payment) and `scripts/fasttrack_autopublish.py` (morning
   sweep); both run the same validation free listings get and both
-  read the hold switch in `data/fast_track_hold.json`.
+  validate records the same way free listings are validated.
