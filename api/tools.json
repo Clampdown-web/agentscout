@@ -261402,14 +261402,14 @@
    "website": "https://email-validation.org/integrations/mcp/",
    "github": "",
    "category": "MCP servers",
-   "description": "This connector lets an assistant verify an email address through the Email Validation service. The integration page is written for agents: you start with free test credits, create a key, and can check whether an address is accepted, unknown or invalid. Unknown results are described as free and do not use a credit.",
+   "description": "This connector lets an assistant verify an email address through the Email Validation service, over a hosted Streamable HTTP MCP server with OAuth 2.1 sign-in or an API key. Each check returns a deterministic status, a reason and a recommended action, so the assistant can act on the answer instead of guessing. New accounts get 500 signup credits once, and a sandbox address tests the setup without spending credits. After that it is pay as you go: a starter pack is 22 dollars for 10,000 credits, and credits last 24 months.",
    "key_features": [
-    "The pricing page offered free credits to start, and paid credit packs at 22, 39, 65, 119, 199 and 265 dollars, with a lower per-check cost on the larger packs. A sandbox address was offered as a free test. The connector uses that same service. Checked 1 Dec 2026.",
+    "Paid, pay as you go. New accounts get 500 signup credits once; the sandbox is a free test address, not an ongoing free live plan. A starter credit pack is 22 dollars for 10,000 credits, larger packs lower the per-check cost, and credits expire after 24 months. Unknown results are free and do not use a credit. Checked 16 Dec 2026.",
     "Active",
     "Connect tools via mcp"
    ],
-   "pricing": "The pricing page offered free credits to start, and paid credit packs at 22, 39, 65, 119, 199 and 265 dollars, with a lower per-check cost on the larger packs. A sandbox address was offered as a free test. The connector uses that same service. Checked 1 Dec 2026.",
-   "price_tag": "freemium",
+   "pricing": "Paid, pay as you go. New accounts get 500 signup credits once; the sandbox is a free test address, not an ongoing free live plan. A starter credit pack is 22 dollars for 10,000 credits, larger packs lower the per-check cost, and credits expire after 24 months. Unknown results are free and do not use a credit. Checked 16 Dec 2026.",
+   "price_tag": "paid",
    "platforms": [
     "Developer (API/SDK)"
    ],

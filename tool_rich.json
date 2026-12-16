@@ -43982,5 +43982,45 @@
   "facts": {
    "checked": "2026-12-16"
   }
+ },
+ "email-validation-org-mcp": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-16",
+  "sources": [
+   "https://email-validation.org/integrations/mcp/"
+  ],
+  "long": [
+   "The hosted server speaks Streamable HTTP and signs in with OAuth 2.1 in the browser, or with an API key when you want a daily credit cap and your own permissions. Tool calls use the same credits as the REST API, one credit per answer.",
+   "Results are deterministic: a status, a reason and a recommended action for every address, rather than a score the assistant has to interpret. Unknown results are free, and sandbox test addresses return a fixed answer without spending a credit, so the setup can be tested end to end before live checks."
+  ],
+  "who": "Developers who want an assistant or MCP client to check an email address before sending or storing it, with a clear answer it can act on.",
+  "features": [
+   "Deterministic status, reason and recommended action on every check",
+   "Hosted Streamable HTTP MCP server with OAuth 2.1 sign-in or an API key",
+   "500 signup credits once for new accounts",
+   "Sandbox test addresses that never spend a credit",
+   "Pay-as-you-go credit packs, credits valid for 24 months"
+  ],
+  "faq": [
+   [
+    "Is there a free plan?",
+    "No ongoing free live plan. New accounts get 500 signup credits once, and sandbox addresses test the setup for free. Live checks after that are pay as you go, starting at 22 dollars for 10,000 credits with a 24-month expiry."
+   ],
+   [
+    "How does sign-in work?",
+    "OAuth 2.1 sign-in in the browser on the hosted Streamable HTTP server, or an API key with a daily credit cap and permissions you choose."
+   ]
+  ],
+  "mcp": {
+   "endpoint": "https://email-validation.org/integrations/mcp/",
+   "transport": "Streamable HTTP (remote)",
+   "auth": "OAuth 2.1 sign-in or an API key",
+   "docs": "https://email-validation.org/integrations/mcp/"
+  },
+  "facts": {
+   "checked": "2026-12-16"
+  }
  }
 }
