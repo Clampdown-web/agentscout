@@ -54,6 +54,7 @@ class Outcome:
 
 def pipeline_steps() -> list[Step]:
     return [
+        Step("visits_guard"),
         Step("listing_quality"),
         Step("recheck"),
         Step("predeploy"),
@@ -79,6 +80,9 @@ def failure_report_path(root: Path, when: datetime) -> Path:
 def command_for(name: str, root: Path | None = None) -> list[list[str]]:
     base = root or ROOT
     py = sys.executable
+    if name == "visits_guard":
+        # TASK-41: fail loudly if the 4 AM visits feed was not written into the saved stats.
+        return [[py, "-c", "import build_sponsor_stats; build_sponsor_stats.check_visits_guard()"]]
     if name == "listing_quality":
         return [[py, str(base / "scripts" / "guards" / "listing_quality_gate.py")]]
     if name == "recheck":
