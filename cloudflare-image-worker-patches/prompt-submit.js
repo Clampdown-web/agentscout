@@ -71,7 +71,8 @@ function bad(error) {
  * Validate a prompt submission body. Returns { ok: true, record } with the
  * normalized record to store, or { ok: false, status: 400, error }.
  *
- * Required: a title (name), the prompt text, and a prompt category.
+ * Required: a title (name), the prompt text, a prompt category, and a
+ * valid maker email address.
  * Website is optional; when given it must be http/https.
  */
 export function validatePromptSubmission(body, now = Date.now()) {
@@ -98,7 +99,8 @@ export function validatePromptSubmission(body, now = Date.now()) {
   const desc = text(body.desc);
   if (tooLong(desc, MAX_DESC)) return bad("The description is too long.");
   const email = text(body.email);
-  if (email && (tooLong(email, MAX_EMAIL) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email))) {
+  if (!email) return bad("Please add your maker email.");
+  if (tooLong(email, MAX_EMAIL) || !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
     return bad("Please add a valid email.");
   }
   const record = {
