@@ -1440,7 +1440,7 @@ nav.sitenav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-even
 .layout .mainc .cats{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 @media(max-width:560px){.layout .mainc .cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rank .row p{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:560px){table.cmp{min-width:0;table-layout:fixed;font-size:13.5px}table.cmp th,table.cmp td{padding:8px 6px;overflow-wrap:break-word}table.cmp thead th:first-child,table.cmp tbody th{width:26%}}
+@media(max-width:560px){table.cmp{min-width:0;table-layout:fixed;font-size:13.5px}table.cmp th,table.cmp td{padding:8px 6px;overflow-wrap:break-word}table.cmp thead th:first-child,table.cmp tbody th{width:26%}table.cmp a.icol{display:inline;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}table.cmp a.icol .ico{display:inline-grid;vertical-align:middle;margin-right:8px}}
 .badges .b{white-space:nowrap}
 .sheet .mcp-row>.b,.sheet .mcp-row>.muted{white-space:nowrap}
 .rstat span{overflow-wrap:normal}
