@@ -4897,7 +4897,6 @@
 ],
 "roex": [
 "browser-automation",
-"computer-use",
 "stem-separation",
 "mastering",
 "mixing"
@@ -5125,11 +5124,9 @@
 "marketing-agents"
 ],
 "vectorizer-ai": [
+"planning-tasks",
 "vector-rag",
-"browser-automation",
-"observability",
-"video-editing",
-"stem-separation"
+"video-editing"
 ],
 "khroma": [],
 "uizard": [
@@ -22197,7 +22194,9 @@
 "workflow-automation"
 ],
 "email-validation-org-mcp": [
-"email-agents"
+"email-agents",
+"sandboxes",
+"mcp-servers"
 ],
 "motion-control-ai": [
 "video-editing",
@@ -23335,7 +23334,7 @@
 "local-models"
 ],
 "reporters-io": [
-"text-to-sql",
+"planning-tasks",
 "mcp-servers"
 ],
 "beket-ai": [
@@ -23388,5 +23387,179 @@
 "viewtower": [
 "planning-tasks",
 "guardrails"
-]
+],
+"jopshop": [
+"agent-payments",
+"sales-agents",
+"observability"
+],
+"reeltranscript": [
+"web-scraping",
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"365-elevator-ai": [
+"video-editing",
+"video"
+],
+"removeobject": [
+"ide-agents",
+"video-editing"
+],
+"videoeraser": [
+"computer-use",
+"video-editing",
+"video"
+],
+"hollyw": [
+"trading-agents",
+"color-upscaling",
+"video-editing",
+"video",
+"images-design"
+],
+"freecreate": [
+"planning-tasks",
+"browser-automation",
+"agent-auth",
+"video",
+"images-design"
+],
+"switchfrog": [
+"browser-automation",
+"observability",
+"stem-separation"
+],
+"anypose-art": [
+"browser-automation",
+"video-editing",
+"video"
+],
+"globatics": [
+"sales-agents",
+"mcp-servers"
+],
+"tack": [
+"voice-phone",
+"computer-use",
+"local-models",
+"subtitles-transcripts"
+],
+"picyep": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"magicsky-ai": [
+"planning-tasks",
+"color-upscaling",
+"video-editing",
+"video",
+"images-design"
+],
+"aicoursify": [
+"planning-tasks",
+"vector-rag",
+"video-editing",
+"ai-dubbing-voices",
+"video"
+],
+"attractiveness-test": [
+"agent-payments"
+],
+"mixstudio": [
+"stem-separation",
+"mixing",
+"video",
+"images-design"
+],
+"retouchia": [
+"browser-automation",
+"ide-agents",
+"color-upscaling",
+"video-editing",
+"images-design"
+],
+"ai-agent-hub": [
+"planning-tasks",
+"sales-agents",
+"marketing-agents",
+"research-agents"
+],
+"stickseo": [
+"planning-tasks",
+"vector-rag",
+"marketing-agents",
+"observability"
+],
+"oleba-mcp-server": [
+"mcp-servers"
+],
+"postcliq": [],
+"x9": [
+"mcp-gateways"
+],
+"aivah": [
+"voice-phone"
+],
+"alias": [
+"agent-auth"
+],
+"inplacetext": [
+"video-editing",
+"images-design"
+],
+"financial-data-mcp": [
+"trading-agents",
+"voice-phone",
+"mcp-servers"
+],
+"polycool-polymarket-mcp": [
+"trading-agents",
+"agent-wallets",
+"mcp-servers"
+],
+"crayonsheet": [
+"agent-payments"
+],
+"selfiehue": [],
+"omniagents-business": [],
+"yestotheoffer": [
+"subtitles-transcripts"
+],
+"ez-lol-agent-hub": [
+"browser-automation",
+"local-models"
+],
+"mnemoverse": [
+"agent-memory",
+"mcp-servers"
+],
+"budowa-ai-mcp": [
+"mcp-servers"
+],
+"salfars": [
+"planning-tasks",
+"marketing-agents"
+],
+"prompthub": [
+"web-scraping",
+"browser-automation",
+"agent-frameworks",
+"storyboards-previs",
+"color-upscaling",
+"video",
+"images-design"
+],
+"momentrescue": [
+"color-upscaling",
+"dialogue-cleanup"
+],
+"actvox": [],
+"voice-to-instrument": [
+"planning-tasks",
+"voice-phone"
+],
+"owlchart": []
 }
