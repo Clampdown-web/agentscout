@@ -81,8 +81,9 @@ def command_for(name: str, root: Path | None = None) -> list[list[str]]:
     base = root or ROOT
     py = sys.executable
     if name == "visits_guard":
-        # TASK-41: fail loudly if the 4 AM visits feed was not written into the saved stats.
-        return [[py, "-c", "import build_sponsor_stats; build_sponsor_stats.check_visits_guard()"]]
+        # TASK-41/42: fail loudly if the 4 AM visits feed was not written into the saved
+        # stats, or is stale (failed Cloudflare pull left the old feed in place).
+        return [[py, "-c", "import build_sponsor_stats; build_sponsor_stats.check_visits_guard(require_fresh=True)"]]
     if name == "listing_quality":
         return [[py, str(base / "scripts" / "guards" / "listing_quality_gate.py")]]
     if name == "recheck":

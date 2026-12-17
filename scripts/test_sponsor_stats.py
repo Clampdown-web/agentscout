@@ -65,9 +65,13 @@ def run():
     before = open("sponsor.html").read(), open("sponsor_page_stats.json").read()
     assert b.refresh(tools) is False
     assert before == (open("sponsor.html").read(), open("sponsor_page_stats.json").read())
-    # 4. an older feed never overwrites a newer value; a bad feed is ignored
+    # 4. an older feed never overwrites a newer value; a bad feed fails loudly (TASK-41 guard)
     json.dump({"visits_7d_total": 1, "as_of": "2026-11-01"}, open(b.FEED, "w")); b.refresh(tools)
-    json.dump({"visits_7d_total": "x", "as_of": "bad"}, open(b.FEED, "w")); b.refresh(tools)
+    json.dump({"visits_7d_total": "x", "as_of": "bad"}, open(b.FEED, "w"))
+    try:
+        b.refresh(tools); raise AssertionError("invalid feed must raise")
+    except RuntimeError:
+        pass
     assert "average about 327" in open("sponsor.html").read()
     # 5. nothing outside the marked boxes changed
     s = open("sponsor.html").read()
@@ -169,6 +173,29 @@ def run():
     assert b._visits({}) == {"avg7": 281, "as_of": "2026-12-11"}
     json.dump({"visits_7d_total": 1970, "days": 7, "as_of": "2026-12-09", "daily": 1}, open(b.FEED, "w"))
     assert b._visits({}) == {"avg7": 337, "daily": 545, "as_of": "2026-12-09"}, b._visits({})
+    # 11. TASK-42: stale feed (failed Cloudflare pull, old file never rewritten) fails loudly
+    from datetime import date as _date
+    json.dump({"visits": {"avg7": 313, "daily": 267, "as_of": "2026-12-15"}},
+              open("sponsor_page_stats.json", "w"))
+    json.dump({"visits_7d_total": 2188, "days": 7, "as_of": "2026-12-15", "daily": 267}, open(b.FEED, "w"))
+    try:
+        b.check_visits_guard(today=_date(2026, 12, 17), require_fresh=True)
+        raise AssertionError("stale feed must raise")
+    except RuntimeError as e:
+        assert "stale" in str(e) and "2026-12-15" in str(e), e
+    # fresh feed (yesterday) passes the freshness check; state already matches it
+    json.dump({"visits_7d_total": 2163, "days": 7, "as_of": "2026-12-16", "daily": 520}, open(b.FEED, "w"))
+    json.dump({"visits": {"avg7": 309, "daily": 520, "as_of": "2026-12-16"}},
+              open("sponsor_page_stats.json", "w"))
+    assert b.check_visits_guard(today=_date(2026, 12, 17), require_fresh=True)
+    # missing feed: fine by default (CI), loud when required (4 AM routine)
+    os.remove(b.FEED)
+    assert b.check_visits_guard(today=_date(2026, 12, 17), require_fresh=True)
+    try:
+        b.check_visits_guard(require_feed=True)
+        raise AssertionError("missing required feed must raise")
+    except RuntimeError as e:
+        assert "missing" in str(e), e
     print("test_sponsor_stats OK")
 
 run()

@@ -1,13 +1,13 @@
 {
   "source": "Cloudflare Web Analytics",
-  "as_of": "2026-12-15",
-  "window_7d": "2026-12-09 to 2026-12-15",
-  "visits_7d": 2188,
-  "pageviews_7d": 3340,
-  "visits_per_day_7d": 313,
-  "window_30d": "2026-11-16 to 2026-12-15",
-  "visits_30d": 13800,
-  "pageviews_30d": 18420,
+  "as_of": "2026-12-16",
+  "window_7d": "2026-12-10 to 2026-12-16",
+  "visits_7d": 2163,
+  "pageviews_7d": 3350,
+  "visits_per_day_7d": 309,
+  "window_30d": "2026-11-17 to 2026-12-16",
+  "visits_30d": 14200,
+  "pageviews_30d": 18550,
   "beehiiv_active_subscribers": 7,
-  "note": "Refreshed Dec 16 2026 (TASK-41). 7-day visits from Dec 16 4:13 AM PT Cloudflare pull (2,188, 267 on Dec 15). 30-day and pageview totals from Cloudflare GraphQL rumPageloadEventsAdaptiveGroups daily rows (adaptive sampling, rounded); api/metrics.json and data/site_metrics.json read the 7-day and 30-day page views from here."
+  "note": "Refreshed Dec 17 2026 (TASK-42). Visit totals from Dec 16 full Pacific day Cloudflare pull via CEO Grok (520 on Dec 16, 2,163 7-day, 14,200 30-day). Pageview totals from Cloudflare GraphQL rumPageloadEventsAdaptiveGroups daily rows (adaptive sampling, rounded); api/metrics.json and data/site_metrics.json read the 7-day and 30-day page views from here."
 }
