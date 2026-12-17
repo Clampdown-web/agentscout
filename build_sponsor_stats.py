@@ -282,20 +282,36 @@ def _copy(s, out, asof, state):
     return s
 
 
-def check_visits_guard(state_path=STATE, feed_path=None):
-    """Loud failure (TASK-41): a fresh visits feed must never be silently skipped.
+def check_visits_guard(state_path=STATE, feed_path=None, today=None, require_fresh=False, require_feed=False):
+    """Loud failure (TASK-41/42): stale visits must never publish silently.
 
     Raises RuntimeError when the feed exists with a valid as-of date newer than the
-    saved visits state, or when the feed file is newer than the state file while its
-    as-of date is ahead of the saved one. No feed (CI) is fine. Returns True when OK."""
+    saved visits state (write skipped), or when the feed file is newer than the state
+    file while its as-of date is ahead of the saved one. With require_fresh (the 4 AM
+    morning pipeline), a present feed older than yesterday Pacific also raises: that
+    is the failed-Cloudflare-pull case, where the old feed file is never rewritten and
+    the newer-than-state check alone passes. No feed is fine (CI) unless require_feed
+    or SPONSOR_VISITS_REQUIRE_FEED=1 (set by the 4 AM routine). Returns True when OK."""
     feed_path = feed_path or FEED
     if not os.path.exists(feed_path):
+        if require_feed or os.environ.get("SPONSOR_VISITS_REQUIRE_FEED") == "1":
+            raise RuntimeError(
+                f"visits feed {feed_path} is missing; refusing to keep stale stats "
+                "(Cloudflare pull did not write the feed)")
         return True
     f = _read(feed_path)
     feed_as_of = str(f.get("as_of") or "")[:10]
     if not (_pos(f.get("visits_7d_total")) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", feed_as_of)):
         raise RuntimeError(f"visits feed {feed_path} is present but unreadable/invalid; refusing to keep stale stats")
     state_as_of = str((_read(state_path).get("visits") or {}).get("as_of") or "")[:10]
+    if require_fresh:
+        yesterday = ((today or datetime.now(PT).date()) - timedelta(days=1)).isoformat()
+        if feed_as_of < yesterday:
+            raise RuntimeError(
+                f"visits feed {feed_path} is stale: as_of {feed_as_of} is older than "
+                f"yesterday {yesterday} Pacific; the Cloudflare pull likely failed "
+                "(auth error?) and never rewrote the feed - retry the pull, "
+                "refusing to publish stale stats")
     if feed_as_of > state_as_of:
         raise RuntimeError(
             f"visits write skipped: feed {feed_path} as_of {feed_as_of} is newer than "
