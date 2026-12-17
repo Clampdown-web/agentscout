@@ -282,6 +282,35 @@ def _copy(s, out, asof, state):
     return s
 
 
+def check_visits_guard(state_path=STATE, feed_path=None):
+    """Loud failure (TASK-41): a fresh visits feed must never be silently skipped.
+
+    Raises RuntimeError when the feed exists with a valid as-of date newer than the
+    saved visits state, or when the feed file is newer than the state file while its
+    as-of date is ahead of the saved one. No feed (CI) is fine. Returns True when OK."""
+    feed_path = feed_path or FEED
+    if not os.path.exists(feed_path):
+        return True
+    f = _read(feed_path)
+    feed_as_of = str(f.get("as_of") or "")[:10]
+    if not (_pos(f.get("visits_7d_total")) and re.fullmatch(r"\d{4}-\d{2}-\d{2}", feed_as_of)):
+        raise RuntimeError(f"visits feed {feed_path} is present but unreadable/invalid; refusing to keep stale stats")
+    state_as_of = str((_read(state_path).get("visits") or {}).get("as_of") or "")[:10]
+    if feed_as_of > state_as_of:
+        raise RuntimeError(
+            f"visits write skipped: feed {feed_path} as_of {feed_as_of} is newer than "
+            f"{state_path} visits as_of {state_as_of or 'none'}; stats would stay frozen")
+    if os.path.exists(state_path) and os.path.getmtime(feed_path) > os.path.getmtime(state_path) \
+            and feed_as_of >= state_as_of and _pos(f.get("daily")):
+        # Same-day feed rewritten after the state write with a daily count the state may lack.
+        saved_daily = _pos((_read(state_path).get("visits") or {}).get("daily"))
+        if saved_daily != _pos(f.get("daily")):
+            raise RuntimeError(
+                f"visits write skipped: feed {feed_path} is newer than {state_path} "
+                f"and its daily count is not in the saved state")
+    return True
+
+
 def refresh(tools=None, page=PAGE, state_path=STATE):
     """Rewrite the marked boxes in sponsor.html. Returns True when the page changed."""
     if not os.path.exists(page):
@@ -304,10 +333,11 @@ def refresh(tools=None, page=PAGE, state_path=STATE):
     if new != state:
         os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
         open(state_path, "w", encoding="utf-8").write(json.dumps(new, indent=2, sort_keys=True) + "\n")
-    if s2 != s:
+    changed = s2 != s
+    if changed:
         open(page, "w", encoding="utf-8").write(s2)
-        return True
-    return False
+    check_visits_guard(state_path)  # TASK-41: never silently keep frozen visits
+    return changed
 
 
 SUBMIT = "submit.html"

@@ -155,7 +155,7 @@ class MorningPipelineTest(unittest.TestCase):
         steps = morning_pipeline.pipeline_steps()
         self.assertEqual(
             [step.name for step in steps],
-            ["listing_quality", "recheck", "predeploy", "audit", "tests", "live"],
+            ["visits_guard", "listing_quality", "recheck", "predeploy", "audit", "tests", "live"],
         )
         self.assertEqual([step.name for step in steps if step.transient], ["live"])
         root = morning_pipeline.ROOT
