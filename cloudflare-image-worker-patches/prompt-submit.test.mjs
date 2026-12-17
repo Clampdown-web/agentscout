@@ -142,6 +142,26 @@ describe("prompt submissions", { concurrency: false }, () => {
     assert.equal(kv.store.size, 0);
   });
 
+  test("missing or invalid maker email is rejected with 400 and nothing stored", async () => {
+    for (const [email, error] of [
+      ["", "Please add your maker email."],
+      ["   ", "Please add your maker email."],
+      [undefined, "Please add your maker email."],
+      ["not-an-email", "Please add a valid email."],
+      ["maker@example", "Please add a valid email."],
+    ]) {
+      const kv = fakeKv();
+      const sent = [];
+      const result = await handlePromptSubmit(
+        promptBody({ email }), kv, Date.now(), async (m) => { sent.push(m); },
+      );
+      assert.equal(result.status, 400, String(email));
+      assert.equal(result.body.error, error, String(email));
+      assert.equal(kv.store.size, 0, String(email));
+      assert.equal(sent.length, 0, String(email));
+    }
+  });
+
   test("a mailer failure still stores the prompt and returns 200 with emailSent false", async () => {
     const kv = fakeKv();
     const result = await handlePromptSubmit(promptBody(), kv, Date.now(), async () => { throw new Error("mail down"); });
