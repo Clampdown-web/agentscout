@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-17T04:58:42-08:00",
- "updated": "2026-12-17T04:58:42-08:00",
+ "generated": "2026-12-17T06:09:15-08:00",
+ "updated": "2026-12-17T06:09:15-08:00",
  "last_checked": "2026-12-17",
  "count": 6454,
  "total_tools": 6454,
@@ -272339,7 +272339,7 @@
    "website": "https://oleba.pl/mcp",
    "github": "",
    "category": "MCP servers",
-   "description": "The Oleba MCP Server lets AI assistants answer questions about renovation and finishing work from ABC Remonty Oleba, a renovation company serving Warsaw and Piaseczno in Poland. It can describe services such as bathroom renovation, mezzanine building and painting, check whether a location is in the service area, and use a public calculator. Assistants that cannot send normal MCP requests can still read a simpler GET version of the server. The company also publishes discovery files and an llms.txt for AI tools.",
+   "description": "The Oleba MCP Server lets AI assistants answer questions about renovation and finishing work from ABC Remonty Oleba, a renovation company serving Warsaw and Piaseczno in Poland. It can describe services such as bathroom renovation, mezzanine building and painting, check whether a location is in the service area, and use a public calculator. Assistants that cannot send normal MCP requests can still read a simpler read-only version of the server. The company also publishes discovery files and an llms.txt for AI tools.",
    "key_features": [
     "The MCP endpoint is public, and no price or key requirement is stated for using it. Checked 17 Dec 2026.",
     "Active",
@@ -272913,7 +272913,7 @@
    "website": "https://budowa-ai.pl/mcp",
    "github": "",
    "category": "MCP servers",
-   "description": "Budowa-AI MCP is the MCP server of Budowa-AI.pl, a Polish construction and renovation portal for homeowners and contractors. It lets AI assistants reach the portal's guides, labor price lists, material calculators and company directory. The portal says its guides cite sources and check dates. A simpler GET version is offered for tools that cannot send normal MCP requests.",
+   "description": "Budowa-AI MCP is the MCP server of Budowa-AI.pl, a Polish construction and renovation portal for homeowners and contractors. It lets AI assistants reach the portal's guides, labor price lists, material calculators and company directory. The portal says its guides cite sources and check dates. A simpler read-only version is offered for tools that cannot send normal MCP requests.",
    "key_features": [
     "The MCP endpoint is public, and no price or key requirement is stated for using it. Checked 17 Dec 2026.",
     "Active",
