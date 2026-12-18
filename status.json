@@ -1,17 +1,17 @@
 {
  "catalog": {
-  "mcp_servers": 3278,
+  "mcp_servers": 3281,
   "live": 3244,
   "down": 32,
   "checked": 3276,
-  "not_yet_checked": 2,
+  "not_yet_checked": 5,
   "directory_last_checked": "2026-12-18",
   "mcp_last_checked": "2026-12-18 04:20",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-18",
-    "note": "3,244 of 3,276 checked servers live, 32 down, +2 listed, not yet checked",
+    "note": "3,244 of 3,276 checked servers live, 32 down, +5 listed, not yet checked",
     "time": "04:20"
    },
    {
@@ -4209,6 +4209,13 @@
    ]
   },
   {
+   "slug": "apptrendkit-mcp",
+   "name": "AppTrendKit MCP",
+   "page": "https://agentscouthq.com/tools/apptrendkit-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "appwrite-mcp",
    "name": "Appwrite MCP",
    "page": "https://agentscouthq.com/tools/appwrite-mcp.html",
@@ -4710,6 +4717,13 @@
      "note": "AskAiRank link status changed from OK to Error."
     }
    ]
+  },
+  {
+   "slug": "askcrawl",
+   "name": "AskCrawl",
+   "page": "https://agentscouthq.com/tools/askcrawl.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "askeditor",
@@ -16890,6 +16904,13 @@
      "time": "04:21"
     }
    ]
+  },
+  {
+   "slug": "eventory-mcp",
+   "name": "Eventory MCP",
+   "page": "https://agentscouthq.com/tools/eventory-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "everloot-wow-forever-data",

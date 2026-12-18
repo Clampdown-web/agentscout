@@ -20305,6 +20305,7 @@
 "everygenai-photo-to-sketch": [],
 "zambo": [
 "agent-payments",
+"mcp-servers",
 "ide-agents"
 ],
 "ai-rap-video-cc": [
@@ -23674,5 +23675,111 @@
 ],
 "agentapigate": [
 "voice-phone"
+],
+"video2text": [
+"vector-rag",
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"coremate": [
+"voice-phone",
+"marketing-agents"
+],
+"clipprism": [
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"denoisa": [
+"browser-automation",
+"local-models",
+"color-upscaling",
+"dialogue-cleanup",
+"video"
+],
+"airmerce": [],
+"eventory-mcp": [
+"voice-phone",
+"sales-agents",
+"stem-separation",
+"mastering"
+],
+"apptrendkit-mcp": [
+"voice-phone",
+"mobile"
+],
+"propr": [
+"code-review",
+"planning-tasks",
+"sandboxes",
+"local-models",
+"stem-separation"
+],
+"trendvideomaker": [
+"sales-agents",
+"marketing-agents",
+"video-editing",
+"video"
+],
+"unmix-studio": [
+"web-scraping",
+"browser-automation",
+"stem-separation"
+],
+"charagacha": [
+"chat-app-agents",
+"images-design"
+],
+"zombietrendmaker": [
+"video-editing",
+"video"
+],
+"clear-ideas-agent-runtime": [
+"agent-frameworks"
+],
+"nuzza-ai": [
+"video-editing",
+"video"
+],
+"cofounder": [
+"marketing-agents",
+"mobile"
+],
+"eximium": [
+"vector-rag",
+"email-agents",
+"mcp-gateways"
+],
+"loveimage": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"lazybooks": [
+"sales-agents",
+"ai-dubbing-voices"
+],
+"eva-by-agentic-for-business": [
+"workflow-automation",
+"ai-dubbing-voices"
+],
+"songextender": [
+"stem-separation"
+],
+"askcrawl": [
+"research-agents",
+"web-scraping",
+"mcp-servers"
+],
+"img2excel": [
+"web-scraping",
+"video-editing",
+"images-design"
+],
+"imgdesk": [
+"agent-frameworks",
+"video-editing",
+"images-design"
 ]
 }
