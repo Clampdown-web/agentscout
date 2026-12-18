@@ -118,5 +118,357 @@
   "reason": "DNS lookup failed (NXDOMAIN)",
   "first_failed": "2026-12-16",
   "queued_on": "2026-12-16"
+ },
+ {
+  "slug": "ai-alt-finder",
+  "name": "AI Alt Finder",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "alternativas-ia",
+  "name": "Alternativas IA",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "askscores",
+  "name": "AskScores",
+  "email": null,
+  "reason": "HTTP 525",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "beste-ki-tools",
+  "name": "Beste KI Tools",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "cellionaire",
+  "name": "Cellionaire",
+  "email": null,
+  "reason": "HTTP 521",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "deepcounterfeit",
+  "name": "DeepCounterfeit",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "dropagent",
+  "name": "DropAgent",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "gensprite",
+  "name": "Gensprite",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "grisoco-ai-security-audits",
+  "name": "Grisoco AI security audits",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "how-it-spread",
+  "name": "How It Spread",
+  "email": null,
+  "reason": "HTTP 402",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "january-ai-nutrition",
+  "name": "January AI Nutrition",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "ki-alternativen",
+  "name": "KI Alternativen",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "ia-selecta",
+  "name": "IA Selecta",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "knowledge-raven",
+  "name": "Knowledge Raven",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "ki-tools-heute",
+  "name": "KI Tools Heute",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "lettance-account",
+  "name": "Lettance account",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "lanzamientos-ia",
+  "name": "Lanzamientos IA",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "mailcuck",
+  "name": "MailCuck",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "movesurge",
+  "name": "MoveSurge",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "newdesk",
+  "name": "NewDesk",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "obento",
+  "name": "Obento",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "pingodds",
+  "name": "PingOdds",
+  "email": null,
+  "reason": "HTTP 521",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "amalgix-document-intelligence",
+  "name": "Amalgix Document Intelligence",
+  "email": null,
+  "reason": "no response",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "x711io-universal-gas-station-market-and-intelligence",
+  "name": "X711Io Universal Gas Station Market And Intelligence",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "agent-verify",
+  "name": "Agent Verify",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "flowise",
+  "name": "Flowise",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-17",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "task-master",
+  "name": "Task Master",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "grok-bot-jev-router",
+  "name": "Grok Bot Jev Router",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "axonhub",
+  "name": "Axonhub",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "novera",
+  "name": "Novera",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "third-eye",
+  "name": "Third Eye",
+  "email": null,
+  "reason": "HTTP 402",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "flock",
+  "name": "Flock",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "whatsapp-ai-agent-sdk",
+  "name": "Whatsapp Ai Agent Sdk",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "gg-framework",
+  "name": "Gg Framework",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "reflex",
+  "name": "Reflex",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "finsight-ai",
+  "name": "FinSight AI",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "floe-guard",
+  "name": "Floe Guard",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "humanize",
+  "name": "Humanize",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "bonfire-gtm",
+  "name": "Bonfire GTM",
+  "email": null,
+  "reason": "HTTP 402",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "vistella",
+  "name": "Vistella",
+  "email": null,
+  "reason": "HTTP 402",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "contracts-io",
+  "name": "contracts.io",
+  "email": null,
+  "reason": "HTTP 402",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "creepless",
+  "name": "Creepless",
+  "email": null,
+  "reason": "HTTP 402",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "veinreader-agent-port",
+  "name": "VEINREADER — Agent Port",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "cut-ai",
+  "name": "Cut AI",
+  "email": null,
+  "reason": "no response",
+  "first_failed": "2026-12-16",
+  "queued_on": "2026-12-18"
  }
 ]

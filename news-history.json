@@ -1,6 +1,78 @@
 {
  "items": [
   {
+   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPMGN5c2FheUoyckxXM1dybE5XdkR6bHdrT0s4dWIyMm5kVzhYSVYwS1NDYnNFLW1td0hKQnZjc1V2QmFZSE50dTZIWXRNYmY4aFRZX0pQRkxtdEtSemVFb2VZalFDVDFlSXhFNWdRZWNPcWx3ZjJ4Y0tQV0drOE94dkczd1FZM3ZKLVRDNzg4bF9FNDI1N1RCNEV6QzBqV0tocmdhci1KTzV2dk9yYnhwSEFVOWRHNXZzQllnZjlZZDhUc2NsZzZDSDQtWU02MjZWUzB1bHc1bWJOdFNXbkI2MnRueHpOTUZFS2UyRUhuNzVlZw?oc=5",
+   "page": "news/2026/12/cloudfiles-launches-mcp-server-bringing-its-salesforce-document.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "CloudFiles Launches MCP Server, Bringing Its Salesforce Document Automation to Claude,…",
+   "source": "Milwaukee Journal Sentinel",
+   "date": "2026-12-18T12:09:03Z",
+   "tool": "agentforce"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU3VsMEI4VmxBNHhLeU4zX2hsZXNOa1hvQVQxSTBtV2FWRFMtQzRuZjFvUDZmZXNrVng5eWtGNkpUMl9iTURyLTJXSXhMLXgtMFZNVUtLc2YtM0hSVXR3VVIyN1ZvN04yVWV1d3EwSGFxYjhmd3pOcVo3alBfYjZZZXYwS1JYR0lzM1FhWmtIYkR1ZWpBZzR0eXNQZVNDRVZfd2NPQ2RJa1hWRUVua3hXSUtaY01SMDA?oc=5",
+   "page": "news/2026/12/workshop-trust-but-test-your-ai-agent-in-n8n.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "Workshop: Trust, but test your AI agent in n8n",
+   "source": "Superpower Daily",
+   "date": "2026-12-18T10:35:11Z",
+   "tool": "agent"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOWU1FWjdvWGFobDVMQkM2Q3drc0lrSTlaVWw2c0pIMFBnNjVZMVdZNVNlNTlPMjdGcmF0dl9tYkZzWDI4YjBqZEpQakVIZF9RbGlnY0hHLUZnY0pHNW5iOHBhNzdVdTBlc0ZCVjFLQ08zb1lldFpYTDVSUUZ0akM2T0FSa3NVS0pyaFZGd1BKZl92MTNzNThJMnlfWFcwSEdQRG9KZjJDcVhQQ2JpLUR3UmRrVHlNLTRycTAtNXZ6Nk1LTkFiT05kZnRKRnBDUUJpTmfSAdcBQVVfeXFMT3FPRGhXYVB3UGlRM3h3eDNmRjJmU29JYVNxeGhKRGJJSElyVkdtMHFaNTNzZ2hjSlN2cDY4b0tpcWlCR2lINGdQTEt3bXNMSXFVZV9kOUxXM0tNcHNHTXRnLTZLbzVJOS00b2hnOXdLQjJ5TVVvQUNPb25QU25DQmNBaXBmOXFqNFB0WEpQaG1icDRJQXY0WFhJT0lkYllEUXpidWNCdzNHZ2g3SlBua0ozTElRTENBQ196N2hlRXc3S1l4LXNiQmhDTWFPSXpzc2VCT0hLU1E?oc=5",
+   "page": "news/2026/12/govt-to-summon-meta-over-whatsapp-s-ai-agent-ban-vaishnaw.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "Govt to Summon Meta Over WhatsApp’s AI Agent Ban: Vaishnaw",
+   "source": "Deccan Chronicle",
+   "date": "2026-12-18T10:28:34Z",
+   "tool": "agent"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNa0VONk1xd1N0eG9rekpCUnphVmlwaHU5SWtTUG9TRlc4Um9HMHgtY1NCQy1Jcjk2ZVFtczlaZldSRm9aSklTeWtkS0tKbUwxdUtHTmtiaG9UbGpWLVpua19aeF93d1NFZm9IdXcxazR3aWdXV0pXYzhzQ1BnY0NsQk1nTDNWUGRi?oc=5",
+   "page": "news/2026/12/john-lewis-tests-sponsored-ai-agent-in-chatgpt-ads.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "John Lewis tests sponsored AI agent in ChatGPT ads",
+   "source": "Marketing Tech News",
+   "date": "2026-12-18T10:14:15Z",
+   "tool": "agent"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQanNsLWNSM3c2Z0ctWTJQMjVYUkZuMG9QZHN4bG5rZFNLSTdZbDRGNE52YmdLaHc4ZzFOWmZka0xxbmJIOVBPX0dxZGpDcHJid2U5MmZ4NkpWZWtUSE9kMTh0T1RUU2FTVGl1ZzBOUWhEQ3NycFJtakFuR0JVMUZ0V0loQ085MXVHZjF6SnhwNjUycjdxTmlPRkdBYUJPRTJD?oc=5",
+   "page": "news/2026/12/what-is-clawd-crypto-base-ai-agent-advertises-1-audits.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "What Is CLAWD Crypto? Base AI Agent Advertises $1 Audits",
+   "source": "Bitcoin Foundation",
+   "date": "2026-12-18T09:56:50Z",
+   "tool": "agent"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1rMVFfNy1SZ2VOUWpEekxzMFZnNUo1X0NlWF9TTm11TWd6SnRrQzA1cFhKMmN5Y3gwWXdQaldQb2Z0aFAtT29lcXBHa1JVb2ZNUndkdjBwUXY5dFdLU2VFaVRac3k?oc=5",
+   "page": "news/2026/12/strix-skills-et-mcp-pilotez-strix-depuis-des-agents-de-codage.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "Strix Skills et MCP : pilotez Strix depuis des agents de codage",
+   "source": "OrcaRouter",
+   "date": "2026-12-18T09:45:51Z",
+   "tool": "skills"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxORmllSXpkU2dhVXJyN08xMkFGSDhUVGhIRlNtX3lhd3ZQUUNqeW54YjVpYTktMFQ2ZDIzelYtaVlCbklVOXVUTTl2ZlJWTUNoWDFFSGVnNlhZdmU0YUR1ZjRiSDFNalhOWmI5eGY0YVBuQ2xRNXUzaVVFazdScV81cXZRdEtObDlFb0NGQndwSmtPNkNNSHJ4VWVHdFR6Qkx5a041TnpuRzJkUkRxaURxWHljSGJzZXJRSjZHcGo2ZHRzNW9JM2o4Um02VjhnTzBXaEdFVmJoUjBkaXZGT0Uw?oc=5",
+   "page": "news/2026/12/south-korea-plans-ai-agent-guidelines-platforms-should-not-use-access.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "South Korea Plans AI Agent Guidelines: Platforms Should Not Use Access Limits to…",
+   "source": "Tech Times",
+   "date": "2026-12-18T09:26:04Z",
+   "tool": "agent"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5PaGFLTlJ3a2RKbXZBemlHd1FqWEtkOTVXcmE1RGZtY2ZVMFBOdkxZcFhaTXpic203VFRMMHpHSGpBZ29WRTZuNXdLWWI3bUQycHlvTXhnTHFGbmE4ZHRySGlsLUtpUDVINnp3SXFQWk9EQ2d2ZXVkSm1WdWt5RE0?oc=5",
+   "page": "news/2026/12/amazon-connect-adds-ai-agent-traces-for-chat.html",
+   "first_seen": "2026-12-18T04:32:07-08:00",
+   "title": "Amazon Connect Adds AI Agent Traces for Chat",
+   "source": "remio",
+   "date": "2026-12-18T09:02:25Z",
+   "tool": "remio"
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxNc0x4b3VsZHpHTHZPMW5nc0t4U2U2d0k2eTFYOTdmcUZJUGh4d3Ywa1dlNUR6c1loTWJGTGhTQWhadldoNkI2d2huUGJVN0lPbzFhb2hESTd4UzNndWI4MGxQY3ltR1d2VnRVVUIxNnVXTUNZUkNrdkNxZnFaLXp3RW0wMC1tVmtSQ3hVYjVCUlpwZnpjcEZ6MFhXek42ZUo1?oc=5",
    "page": "news/2026/12/tiktok-rolls-out-ai-agent-to-advise-advertisers-on-goals-and-budgets.html",
    "first_seen": "2026-12-17T04:33:09-08:00",

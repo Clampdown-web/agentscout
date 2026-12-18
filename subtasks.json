@@ -176,9 +176,8 @@
 "video-editing"
 ],
 "amp": [
-"terminal-agents",
-"ide-agents",
-"video-editing"
+"planning-tasks",
+"terminal-agents"
 ],
 "gemini-cli": [
 "planning-tasks",
@@ -281,7 +280,12 @@
 "agent-frameworks"
 ],
 "vercel-ai-sdk": [
-"agent-frameworks"
+"voice-phone",
+"agent-frameworks",
+"subtitles-transcripts",
+"dialogue-cleanup",
+"video",
+"images-design"
 ],
 "gpt-researcher": [
 "parallel-orchestration",
@@ -324,10 +328,15 @@
 "voice-phone"
 ],
 "elevenlabs-agents": [
-"voice-phone"
+"planning-tasks",
+"token-costs",
+"voice-phone",
+"dialogue-cleanup"
 ],
 "retell-ai": [
-"voice-phone"
+"vector-rag",
+"voice-phone",
+"sales-agents"
 ],
 "n8n": [
 "workflow-automation"
@@ -336,10 +345,12 @@
 "workflow-automation",
 "images-design"
 ],
-"zapier-agents": [],
+"zapier-agents": [
+"stem-separation"
+],
 "lindy": [
-"email-agents",
-"no-code-apps"
+"sales-agents",
+"ai-dubbing-voices"
 ],
 "relevance-ai": [
 "no-code-apps"
@@ -389,8 +400,11 @@
 "agent-frameworks"
 ],
 "langsmith": [
+"voice-phone",
+"sandboxes",
 "observability",
-"evals"
+"evals",
+"mcp-gateways"
 ],
 "langfuse": [
 "observability",
@@ -560,6 +574,7 @@
 "browser-automation"
 ],
 "myshell": [
+"sales-agents",
 "terminal-agents"
 ],
 "ninja-ai": [
@@ -652,8 +667,10 @@
 "boomi": [],
 "kater": [],
 "hiver": [
-"email-agents",
-"support-agents"
+"planning-tasks",
+"voice-phone",
+"chat-app-agents",
+"email-agents"
 ],
 "langflow": [
 "mcp-servers",
@@ -965,7 +982,10 @@
 "multi-agent",
 "mobile"
 ],
-"text-to-cad": [],
+"text-to-cad": [
+"local-models",
+"images-design"
+],
 "jcode": [
 "agent-frameworks"
 ],
@@ -20285,6 +20305,7 @@
 "everygenai-photo-to-sketch": [],
 "zambo": [
 "agent-payments",
+"mcp-servers",
 "ide-agents"
 ],
 "ai-rap-video-cc": [
@@ -23561,5 +23582,204 @@
 "planning-tasks",
 "voice-phone"
 ],
-"owlchart": []
+"owlchart": [],
+"ateve": [
+"planning-tasks",
+"browser-automation",
+"mcp-servers",
+"video",
+"images-design"
+],
+"freefall": [
+"computer-use"
+],
+"tonen": [
+"planning-tasks",
+"email-agents",
+"vfx-compositing"
+],
+"raycast-agents": [
+"penetration-testing",
+"code-review",
+"parallel-orchestration",
+"browser-automation",
+"stem-separation"
+],
+"layerpx": [
+"planning-tasks",
+"video-editing"
+],
+"agentcall": [
+"voice-phone",
+"computer-use",
+"local-models",
+"subtitles-transcripts"
+],
+"b8grid": [
+"parallel-orchestration",
+"planning-tasks",
+"video-editing"
+],
+"seo-skill": [
+"planning-tasks",
+"marketing-agents",
+"web-scraping",
+"mcp-servers",
+"local-models",
+"terminal-agents"
+],
+"novamira": [
+"video-editing",
+"rules-config"
+],
+"miao": [
+"local-models",
+"terminal-agents",
+"video-editing"
+],
+"ifc-lite": [
+"browser-automation",
+"computer-use",
+"mcp-servers",
+"agent-frameworks",
+"terminal-agents",
+"video-editing",
+"stem-separation"
+],
+"lcm-x": [
+"local-models",
+"stem-separation"
+],
+"mirabase": [
+"planning-tasks",
+"research-agents",
+"local-models"
+],
+"betterdb": [
+"planning-tasks",
+"observability",
+"local-models",
+"video-editing"
+],
+"qa-tech": [
+"testing-qa",
+"planning-tasks",
+"stem-separation",
+"mobile"
+],
+"plumbline": [
+"planning-tasks",
+"voice-phone",
+"sandboxes",
+"mcp-servers"
+],
+"agentapigate": [
+"voice-phone"
+],
+"video2text": [
+"vector-rag",
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"coremate": [
+"voice-phone",
+"marketing-agents"
+],
+"clipprism": [
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"denoisa": [
+"browser-automation",
+"local-models",
+"color-upscaling",
+"dialogue-cleanup",
+"video"
+],
+"airmerce": [],
+"eventory-mcp": [
+"voice-phone",
+"sales-agents",
+"stem-separation",
+"mastering"
+],
+"apptrendkit-mcp": [
+"voice-phone",
+"mobile"
+],
+"propr": [
+"code-review",
+"planning-tasks",
+"sandboxes",
+"local-models",
+"stem-separation"
+],
+"trendvideomaker": [
+"sales-agents",
+"marketing-agents",
+"video-editing",
+"video"
+],
+"unmix-studio": [
+"web-scraping",
+"browser-automation",
+"stem-separation"
+],
+"charagacha": [
+"chat-app-agents",
+"images-design"
+],
+"zombietrendmaker": [
+"video-editing",
+"video"
+],
+"clear-ideas-agent-runtime": [
+"agent-frameworks"
+],
+"nuzza-ai": [
+"video-editing",
+"video"
+],
+"cofounder": [
+"marketing-agents",
+"mobile"
+],
+"eximium": [
+"vector-rag",
+"email-agents",
+"mcp-gateways"
+],
+"loveimage": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"lazybooks": [
+"sales-agents",
+"ai-dubbing-voices"
+],
+"eva-by-agentic-for-business": [
+"workflow-automation",
+"ai-dubbing-voices"
+],
+"songextender": [
+"stem-separation"
+],
+"askcrawl": [
+"research-agents",
+"web-scraping",
+"mcp-servers"
+],
+"img2excel": [
+"web-scraping",
+"video-editing",
+"images-design"
+],
+"imgdesk": [
+"agent-frameworks",
+"video-editing",
+"images-design"
+]
 }

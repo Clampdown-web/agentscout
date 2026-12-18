@@ -459,6 +459,11 @@
   "name": "Agent Verify",
   "pricing": "Free"
  },
+ "agentapigate": {
+  "link": "not checked",
+  "name": "AgentAPIGate",
+  "pricing": "Usage-based"
+ },
  "agentcat": {
   "link": "OK",
   "name": "AgentCat",
@@ -730,7 +735,7 @@
   "pricing": "See site"
  },
  "ai-setups-that-work": {
-  "link": "Error",
+  "link": "OK",
   "name": "AI Setups That Work",
   "pricing": "See site"
  },
@@ -1030,7 +1035,7 @@
   "pricing": "See site"
  },
  "amalgix-document-intelligence": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Amalgix Document Intelligence",
   "pricing": "See site"
  },
@@ -1344,6 +1349,11 @@
   "name": "AppStorePack",
   "pricing": "See site"
  },
+ "apptrendkit-mcp": {
+  "link": "not checked",
+  "name": "AppTrendKit MCP",
+  "pricing": "Free"
+ },
  "appwrite-mcp": {
   "link": "OK",
   "name": "Appwrite MCP",
@@ -1508,6 +1518,11 @@
   "link": "OK",
   "name": "AskAiRank",
   "pricing": "See site"
+ },
+ "askcrawl": {
+  "link": "not checked",
+  "name": "AskCrawl",
+  "pricing": "Usage-based"
  },
  "askeditor": {
   "link": "OK",
@@ -2720,7 +2735,7 @@
   "pricing": "Open source"
  },
  "budowa-ai-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Budowa-AI MCP",
   "pricing": "Free"
  },
@@ -5484,6 +5499,11 @@
   "name": "Evalmee",
   "pricing": "See site"
  },
+ "eventory-mcp": {
+  "link": "not checked",
+  "name": "Eventory MCP",
+  "pricing": "Freemium"
+ },
  "everloot-wow-forever-data": {
   "link": "OK",
   "name": "Everloot: WoW Forever data",
@@ -5915,7 +5935,7 @@
   "pricing": "Open source"
  },
  "financial-data-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Financial Data MCP",
   "pricing": "Freemium"
  },
@@ -6545,7 +6565,7 @@
   "pricing": "Open source"
  },
  "g-maps-crawl": {
-  "link": "OK",
+  "link": "Error",
   "name": "G Maps Crawl",
   "pricing": "Freemium"
  },
@@ -7325,7 +7345,7 @@
   "pricing": "See site"
  },
  "handlediq-find-and-book-home-service": {
-  "link": "OK",
+  "link": "Error",
   "name": "HandledIQ: find and book home service",
   "pricing": "See site"
  },
@@ -10515,7 +10535,7 @@
   "pricing": "See site"
  },
  "mcpfusion": {
-  "link": "OK",
+  "link": "Error",
   "name": "Mcpfusion",
   "pricing": "Open source"
  },
@@ -11699,6 +11719,11 @@
   "name": "NOVA MCP connector for Kommo",
   "pricing": "See site"
  },
+ "novamira": {
+  "link": "not checked",
+  "name": "Novamira",
+  "pricing": "Freemium"
+ },
  "novelist": {
   "link": "OK",
   "name": "Novelist",
@@ -11950,7 +11975,7 @@
   "pricing": "Open source"
  },
  "oleba-mcp-server": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Oleba MCP Server",
   "pricing": "Free"
  },
@@ -13235,7 +13260,7 @@
   "pricing": "See site"
  },
  "polycool-polymarket-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Polycool Polymarket MCP",
   "pricing": "Free"
  },
@@ -14425,7 +14450,7 @@
   "pricing": "See site"
  },
  "repondea-page-monitor": {
-  "link": "Error",
+  "link": "OK",
   "name": "Repondea Page Monitor",
   "pricing": "See site"
  },
