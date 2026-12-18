@@ -2681,7 +2681,8 @@
   "src_kind": "site",
   "long": [
    "Amp is a coding agent and development environment. You can run it in orbs, which let the agent work without supervision from anywhere, or on your own machine with its CLI and runner.",
-   "Our listing describes it as an agentic coding tool for the terminal and editor with usage-based pricing."
+   "Our listing describes it as an agentic coding tool for the terminal and editor with usage-based pricing.",
+   "Individual is 20 dollars a month and includes 20 dollars of credits. Hobby stays free. Checked 18 Dec 2026."
   ],
   "who": "Developers who want an agent they can leave running unsupervised in the cloud or use locally from the terminal.",
   "features": [
@@ -2693,7 +2694,7 @@
   "sources": [
    "https://ampcode.com"
   ],
-  "updated": "2026-10-18"
+  "updated": "2026-12-18"
  },
  "cleric": {
   "kind": "lite",
@@ -5571,7 +5572,7 @@
   "sources": [
    "https://github.com/vercel/ai"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "facts": {
    "repo": "https://github.com/vercel/ai",
    "stars": 27371,
@@ -12346,7 +12347,7 @@
   "sources": [
    "https://github.com/langchain-ai/langsmith-python"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "facts": {
    "repo": "https://github.com/langchain-ai/langsmith-python",
    "stars": 12,
@@ -13018,7 +13019,7 @@
   "sources": [
    "https://elevenlabs.io"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "pricing_v": {
    "free": true,
    "tiers": [
@@ -13156,7 +13157,8 @@
   "src_kind": "site",
   "long": [
    "Retell AI is a platform to build, update, test and deploy AI voice agents.",
-   "Businesses use it to run phone agents for operations and customer service."
+   "Businesses use it to run phone agents for operations and customer service.",
+   "The pricing page lists per-minute rates rather than a seat fee. Checked 18 Dec 2026."
   ],
   "who": "Businesses automating phone calls and support.",
   "features": [
@@ -13168,7 +13170,7 @@
   "sources": [
    "https://www.retellai.com"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "pricing_v": {
    "free": true,
    "tiers": [
@@ -15042,7 +15044,7 @@
   "sources": [
    "https://hiverhq.com"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "pricing_v": {
    "free": false,
    "tiers": [
@@ -15724,7 +15726,8 @@
   "kind": "lite",
   "src_kind": "site",
   "long": [
-   "Lindy is an AI employee that connects to your tools, knows about your company and does real work for the whole team."
+   "Lindy is an AI employee that connects to your tools, knows about your company and does real work for the whole team.",
+   "A new account gets 50 dollars of credits for 7 days, then team credits start at 49.99 dollars a month. Checked 18 Dec 2026."
   ],
   "who": "Teams who want AI assistants for email, meetings and ops.",
   "features": [
@@ -15736,7 +15739,7 @@
   "sources": [
    "https://www.lindy.ai"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "pricing_v": {
    "free": true,
    "tiers": [
@@ -15886,19 +15889,19 @@
   "kind": "lite",
   "src_kind": "site",
   "long": [
-   "Zapier Agents let you create custom AI agents in minutes, equip them with live business data and have them work across 8,000+ apps, on command or on a schedule."
+   "Zapier Agents let you create custom AI agents in minutes, equip them with live business data and have them work across more than 10,000 apps, on command or on a schedule."
   ],
   "who": "Teams who want agents across their business apps.",
   "features": [
    "Custom agents in minutes",
-   "8,000+ apps",
+   "More than 10,000 apps",
    "Live business data"
   ],
   "faq": [],
   "sources": [
    "https://zapier.com/agents"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "pricing_v": {
    "free": true,
    "tiers": [
@@ -16288,7 +16291,8 @@
   "src_kind": "README",
   "long": [
    "The text-to-cad plugin gives your agent local workflows for generating 3D models as STEP, GLB, STL or 3MF files.",
-   "It also does design-for-manufacturing checks and generates engineering drawings."
+   "It also does design-for-manufacturing checks and generates engineering drawings.",
+   "The homepage says the project is open source and free. Checked 18 Dec 2026."
   ],
   "who": "Engineers and makers using agents for CAD.",
   "features": [
@@ -16300,7 +16304,7 @@
   "sources": [
    "https://github.com/earthtojake/text-to-cad"
   ],
-  "updated": "2026-10-18",
+  "updated": "2026-12-18",
   "facts": {
    "repo": "https://github.com/earthtojake/text-to-cad",
    "checked": "2026-10-18",
@@ -19571,7 +19575,7 @@
    "https://myshell.ai"
   ],
   "cite": true,
-  "updated": "2026-10-18"
+  "updated": "2026-12-18"
  },
  "almanax": {
   "kind": "lite",
@@ -45383,6 +45387,586 @@
   ],
   "facts": {
    "checked": "2026-12-17"
+  }
+ },
+ "ateve": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://ateve.ai/",
+   "https://ateve.ai/pricing"
+  ],
+  "long": [
+   "The pricing page lists a free plan, a pay as you go rate, and named monthly plans.",
+   "Image and video search are labeled early access, with no per-request price filled in."
+  ],
+  "who": "Developers who want an agent to look something up on the live web and come back with sources.",
+  "features": [
+   "Web search that returns sources",
+   "A page read turned into clean text",
+   "A hosted connection for coding agents",
+   "A free daily allowance, then per request or a monthly plan"
+  ],
+  "faq": [
+   [
+    "What does the free plan include?",
+    "The pricing page says you can start free with 2,000 requests a day. The plan table lists 1,000 searches and 1,000 page fetches a day on the free plan. Checked 18 Dec 2026."
+   ],
+   [
+    "What do the paid plans cost?",
+    "Pay as you go is 0.005 dollars a search and 0.001 dollars a fetch. Pro is 20 dollars a month, and the two Max plans are 100 and 200 dollars a month. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "freefall": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://freefall.run/",
+   "https://github.com/walidboulanouar/freefall"
+  ],
+  "long": [
+   "The homepage says the app runs on macOS and that Windows and Linux are not available yet.",
+   "Screen frames go to the model you picked, and password fields are not read."
+  ],
+  "who": "Mac users who want a spoken request carried out on screen, with a stop button still in their hands.",
+  "features": [
+   "Voice or typed requests from the menu bar",
+   "Clicks, typing, and scrolling in your apps",
+   "Your own model, including a local one",
+   "A check before send, delete, pay, or a password"
+  ],
+  "faq": [
+   [
+    "Does Freefall charge a subscription?",
+    "No. The homepage says the app has no plan. You pay your model provider, or nothing extra with a local model. Checked 18 Dec 2026."
+   ],
+   [
+    "Is the code open source?",
+    "Yes. The GitHub repository is public under the MIT license."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "tonen": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://tonen.app/",
+   "https://tonen.app/pricing"
+  ],
+  "long": [
+   "The pricing page says the product is free while in beta and that the later prices may still change.",
+   "Reviewers do not need an account, only an email."
+  ],
+  "who": "People shipping a site who want feedback on the live page, not in a separate document.",
+  "features": [
+   "Comments pinned to elements on the live page",
+   "An agent that can read the thread and reply",
+   "Follow mode for a shared review",
+   "A free beta, with proposed paid plans later"
+  ],
+  "faq": [
+   [
+    "What does Tonen cost today?",
+    "It is free while in beta, at 0 euros. The page says project limits do not apply yet. Checked 18 Dec 2026."
+   ],
+   [
+    "What might it cost later?",
+    "The proposed Pro plan is 12 euros a month and Teams is 30 euros a month for three members. Both are marked coming soon, and the prices may change. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "raycast-agents": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://www.raycast.com/agents"
+  ],
+  "long": [
+   "The page says threads stay on your Mac, and prompts go to the provider you connect.",
+   "An iPhone app is in a public test, and a Windows app is not out yet."
+  ],
+  "who": "Mac users who want Claude and ChatGPT in one app, for code and for the rest of the workday.",
+  "features": [
+   "Claude and ChatGPT in the same app",
+   "Browser and computer use while you keep working",
+   "Worktrees and a built-in review of code changes",
+   "Free for one person, team projects in early access"
+  ],
+  "faq": [
+   [
+    "Is Raycast Agents free?",
+    "Yes for one person. Sign in, connect Claude or ChatGPT, and the app itself has no charge. Team features are planned as a paid plan, with no price listed yet. Checked 18 Dec 2026."
+   ],
+   [
+    "Do I need Raycast Pro?",
+    "No. The page says an existing Pro plan is unchanged, and Raycast Agents is free on top of it. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "layerpx": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://layerpx.com/"
+  ],
+  "long": [
+   "Readers on a shared board are free, and editors can see who changed a card.",
+   "The launch-week supporter offer is a single payment for a year of the Office plan."
+  ],
+  "who": "Solo founders and small teams who want one plan that a person and, later, an agent can both work.",
+  "features": [
+   "One plan as a tree, a list, or a board",
+   "A ChatGPT connection that saves the tree",
+   "Free forever for a solo workspace",
+   "A flat monthly price for a team"
+  ],
+  "faq": [
+   [
+    "Is there a free plan?",
+    "Yes. Coworking is free forever, with no card, unlimited boards, and unlimited readers. Checked 18 Dec 2026."
+   ],
+   [
+    "What does the team plan cost?",
+    "The Office plan is 29 dollars a month, flat, not per person. During launch week a year is 149 dollars once, down from 348. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "agentcall": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://agentcall.dev/",
+   "https://github.com/pattern-ai-labs/agentcall"
+  ],
+  "long": [
+   "The site says the agent's own reasoning stays on your machine, and transcripts are streamed rather than kept long term.",
+   "It can answer in the language spoken on the call, up to five languages per meeting."
+  ],
+  "who": "Developers who already have an agent in a coding session and want it present in a live meeting.",
+  "features": [
+   "Joins Meet, Zoom, and Teams",
+   "Voice, a custom video page, or a screen share",
+   "Live transcript with speaker names",
+   "A free block of hours, then an hourly rate"
+  ],
+  "faq": [
+   [
+    "How much meeting time is free?",
+    "Six full hours are included. After that the meeting connection starts at 0.35 dollars an hour. Checked 18 Dec 2026."
+   ],
+   [
+    "Where does the agent run?",
+    "On your machine. AgentCall handles the call itself and says it does not keep a long-term copy of the transcript."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "b8grid": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://b8grid.cloud/",
+   "https://b8grid.cloud/pricing"
+  ],
+  "long": [
+   "The pricing page says every plan includes the code graph, claims, review policy, and the isolated runs.",
+   "Plans differ by limits, not by turning features off."
+  ],
+  "who": "Teams whose coding agents would otherwise edit the same function at the same time.",
+  "features": [
+   "Symbol claims before an edit starts",
+   "A code graph that answers inside a token budget",
+   "A separate machine for each run",
+   "A person's signature on the exact revision"
+  ],
+  "faq": [
+   [
+    "Are agents billed as seats?",
+    "No. The pricing page says agents are 0 dollars on every plan, and people are the ones billed. Checked 18 Dec 2026."
+   ],
+   [
+    "What is charged during the beta?",
+    "Nothing. Billing is off, and no card is asked for. The listed Pro price is 29 dollars a person a month once billing starts. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "seo-skill": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://seoskill.dev/",
+   "https://seoskill.dev/pricing",
+   "https://github.com/iannuttall/seo"
+  ],
+  "long": [
+   "The pricing page says every plan includes unlimited sites for the on-demand questions.",
+   "A card may be requested before the small research credit, and the page says to confirm a paid action before it runs."
+  ],
+  "who": "Marketers and founders who want a coding agent to use Search Console and analytics, not a guess.",
+  "features": [
+   "Search Console, analytics, and crawl data for an agent",
+   "An open-source command line tool and MCP servers",
+   "A hosted connection with free on-demand calls",
+   "Paid plans that add a weekly audit"
+  ],
+  "faq": [
+   [
+    "Is there a free way to use it?",
+    "Yes. On-demand calls on the hosted connection are free, and the code is open source under the Apache license. Checked 18 Dec 2026."
+   ],
+   [
+    "What do paid plans add?",
+    "Plans start at 10 dollars a month and add a weekly site audit. Sending a page to Google on a paid plan is 0.10 dollars. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "novamira": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://novamira.ai/",
+   "https://novamira.ai/pricing/",
+   "https://github.com/use-novamira/novamira"
+  ],
+  "long": [
+   "The pricing page says each site in a multisite install counts toward the license limit.",
+   "Pages the agent creates remain normal WordPress content after Novamira is removed."
+  ],
+  "who": "WordPress site owners who want an agent to edit the real site, not a copy that has to be pasted back.",
+  "features": [
+   "An MCP connection into a live WordPress site",
+   "A free open-source edition with no expiry",
+   "Paid yearly licenses for more sites",
+   "A one-time lifetime license for agencies"
+  ],
+  "faq": [
+   [
+    "Is Novamira free?",
+    "The free edition is 0 euros forever and covers unlimited sites. It is open source. Checked 18 Dec 2026."
+   ],
+   [
+    "What do the paid licenses cost?",
+    "Pro Starter is 69 euros a year for 3 sites. Pro Agency is 149 euros a year, or 299 euros once, for 1,000 sites. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "miao": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://mtty.dev/miao",
+   "https://github.com/mttydev/miao"
+  ],
+  "long": [
+   "The site says Miao is one of two open-source products from the same maker.",
+   "The license note says it includes MIT-licensed code from another coding agent, with credit."
+  ],
+  "who": "Developers who want a terminal coding agent without sending the whole session to a hosted product.",
+  "features": [
+   "A terminal agent on your own models",
+   "Sessions saved on disk",
+   "File edits and shell commands",
+   "Installers for macOS, Linux, and Windows"
+  ],
+  "faq": [
+   [
+    "Does Miao cost money?",
+    "No paid plan is listed. The repository is under the MIT license. Checked 18 Dec 2026."
+   ],
+   [
+    "Where does it run?",
+    "On your machine, in the terminal, on macOS, Linux, or Windows."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "ifc-lite": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://ifclite.dev/",
+   "https://github.com/LTplus-AG/ifc-lite"
+  ],
+  "long": [
+   "The homepage describes the project as open source, written with Rust and a browser runtime.",
+   "A live demo is linked from the front page."
+  ],
+  "who": "Architecture and construction teams who want a building model open in the browser, and available to an agent.",
+  "features": [
+   "Parse, view, query, and edit IFC models",
+   "A browser viewer",
+   "A command line tool and a TypeScript kit",
+   "An MCP server for agents"
+  ],
+  "faq": [
+   [
+    "Is IFC Lite free?",
+    "Yes. It is open source under the Mozilla public license, and the site lists no paid plan. Checked 18 Dec 2026."
+   ],
+   [
+    "Can an agent use the model?",
+    "Yes. The project ships an MCP server so an agent can query and edit the model."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "lcm-x": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://losslesscontext.com/",
+   "https://github.com/electricsheephq/lcm-x"
+  ],
+  "long": [
+   "The homepage describes it as free and open source, and points engineers at the repository for install steps.",
+   "It is presented as memory for one agent, not as a hosted team workspace."
+  ],
+  "who": "Hermes users whose chats run for days and who do not want earlier turns compacted into a lossy summary.",
+  "features": [
+   "A local store of every turn",
+   "Search back through that history",
+   "Nothing deleted to free space",
+   "Built as an add-on for Hermes"
+  ],
+  "faq": [
+   [
+    "Does LCM-X cost money?",
+    "No. The site calls it free and open source, and the repository uses the MIT license. Checked 18 Dec 2026."
+   ],
+   [
+    "Which agent does it work with?",
+    "Hermes. The page describes it as an add-on for that agent."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "mirabase": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://mirabase.io/",
+   "https://mirabase.io/pricing",
+   "https://github.com/mirabase/mirabase"
+  ],
+  "long": [
+   "The pricing page separates the self-hosted engine from the hosted cloud.",
+   "It says paid self-serve plans have not launched."
+  ],
+  "who": "Teams running more than one agent who need a shared, versioned place for the files those agents should read.",
+  "features": [
+   "Versioned spaces for files and knowledge",
+   "A cited slice of context for each task",
+   "An open-source engine you can run yourself",
+   "A hosted service that is free until paid plans exist"
+  ],
+  "faq": [
+   [
+    "Is Mirabase free?",
+    "The engine is open source. Self-serve cloud accounts are on the free plan until paid plans launch, and no paid price is listed. Checked 18 Dec 2026."
+   ],
+   [
+    "Can I run it myself?",
+    "Yes. The engine is under the Apache license and the site documents running it on your own machine."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "betterdb": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://betterdb.com/",
+   "https://www.betterdb.com/pricing",
+   "https://github.com/BetterDB-inc/monitor"
+  ],
+  "long": [
+   "Hosted history is limited on the free cloud plan and longer on the paid plans.",
+   "The pricing page says a self-hosted install does not inherit those hosted retention caps."
+  ],
+  "who": "Engineers responsible for Valkey or Redis who want an agent in the loop without giving it a blank check.",
+  "features": [
+   "A monitor for Valkey and Redis",
+   "A proposed fix you can approve",
+   "An MCP connection for an agent",
+   "A free edition and a per-workspace team plan"
+  ],
+  "faq": [
+   [
+    "What does BetterDB cost right now?",
+    "During early access the price is 0 dollars and Pro and Enterprise features are unlocked. The listed Pro price is 49 dollars a month per workspace after that. Checked 18 Dec 2026."
+   ],
+   [
+    "Is it priced per person?",
+    "No. The page says you are not billed per seat or per instance. Pro is a workspace price."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "qa-tech": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://qa.tech/",
+   "https://qa.tech/pricing"
+  ],
+  "long": [
+   "The pricing page says the starter plan includes web and exploratory testing and pull-request runs.",
+   "Growth and Enterprise prices are custom rather than listed as a number."
+  ],
+  "who": "Teams that want end-to-end checks on each pull request without writing every script by hand.",
+  "features": [
+   "Agents that map user journeys",
+   "A reproduce step for each bug",
+   "Web, mobile, and API coverage on the paid plans",
+   "A free credit balance to start"
+  ],
+  "faq": [
+   [
+    "Can I try QA.tech for free?",
+    "Yes. The free start is 0 dollars, with 10 credits and 1 application. Checked 18 Dec 2026."
+   ],
+   [
+    "What does Starter cost?",
+    "89 dollars a month, with 50 credits, up to 5 users, and up to 2 applications. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "plumbline": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://plumblinesecurity.com/",
+   "https://plumblinesecurity.com/pricing"
+  ],
+  "long": [
+   "The pricing page says payment does not buy a passing result, and a paid server can still fail.",
+   "Verdicts stay in an append-only log that the site says anyone can check."
+  ],
+  "who": "Security reviewers who approve MCP servers, and publishers who need a public record of what a server actually did.",
+  "features": [
+   "A sandbox run of each tool",
+   "A signed verdict in a public log",
+   "A free first review for publishers",
+   "A yearly trust page that rechecks new releases"
+  ],
+  "faq": [
+   [
+    "Is the first review free?",
+    "Yes. The first publisher review is free, with one re-test and a signed log entry. Checked 18 Dec 2026."
+   ],
+   [
+    "What does the trust page cost?",
+    "4,800 dollars a year. Enterprise starts at 15,000 dollars a year. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
+  }
+ },
+ "agentapigate": {
+  "kind": "lite",
+  "src_kind": "site",
+  "cite": true,
+  "updated": "2026-12-18",
+  "sources": [
+   "https://agentapigate.ai/",
+   "https://registry.modelcontextprotocol.io/"
+  ],
+  "long": [
+   "The homepage says a failed or empty response is not billed.",
+   "The official MCP registry lists the server as active."
+  ],
+  "who": "Developers wiring an agent to live web data who want a per-call price instead of a seat license.",
+  "features": [
+   "Live search and social data feeds",
+   "A remote MCP connection",
+   "Per-call prices and no monthly fee",
+   "A small starting credit"
+  ],
+  "faq": [
+   [
+    "Is there a monthly fee?",
+    "The homepage says the monthly fee is 0 dollars. You pay per call. Checked 18 Dec 2026."
+   ],
+   [
+    "What does a new account get?",
+    "0.25 dollars of starting credit. Call prices on the page run from 0.0005 to 0.08 dollars. Checked 18 Dec 2026."
+   ]
+  ],
+  "facts": {
+   "checked": "2026-12-18"
   }
  }
 }

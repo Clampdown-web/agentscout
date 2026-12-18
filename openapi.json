@@ -1250,18 +1250,12 @@
          "type": "string"
         },
         "tool": {
-         "type": [
-          "null",
-          "string"
-         ]
+         "type": "string"
         },
         "page": {
          "type": "string"
         },
         "page_url": {
-         "type": "string"
-        },
-        "summary": {
          "type": "string"
         }
        },
