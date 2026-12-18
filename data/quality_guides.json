@@ -164,7 +164,7 @@
     "anchor": "after-bt-lede",
     "what": [
       "Bot templates are ready-made bots, skills, plugins, and workflows you add somewhere else. This index has {n} rows: {builtin} built-in rows and {community} community catalog entries. Platforms called out on the page include Grok Bot, Claude, Codex, OpenClaw, Cursor, and n8n.",
-      "AgentScout hosts the index and the short description. The Add button opens the publisher's own listing, repo, or marketplace. We do not run those bots for you, and a template is not the same thing as a tool card in the main directory."
+      "AgentScout hosts a page for each of the {n} templates, plus this index. The Add button still opens the publisher's own listing, repo, or marketplace. We do not run those bots for you, and a template is not the same thing as a tool card in the main directory."
     ],
     "who": "Use it when you want a starting bot or skill instead of a blank config: a Grok Bot from the community list, an official Claude or Codex plugin, an OpenClaw skill, a Cursor marketplace entry, or an n8n workflow. If you want a packaged role agent with a fixed price from us, that is the Bot Store, linked from this page, not a template row.",
     "pros": [
@@ -179,7 +179,7 @@
     ],
     "setup": [
       "Pick the platform chip or search for the job (review, inbox, research, support).",
-      "Read the one-line description and the byline. Open the template page on this site if there is one, then use Add.",
+      "Read the one-line description and the byline. Open the template page on this site, then use Add.",
       "Install on the publisher's site with the account that platform already uses. Come back to the row if you need the link again.",
       "If you wanted a maintained pack with a checkout on this site, switch to the Bot Store instead of forcing a template to do that job."
     ],

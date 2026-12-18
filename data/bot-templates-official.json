@@ -11,7 +11,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-beta-adoption-watcher.png"
+  "logo": "official-beta-adoption-watcher.png",
+  "source_desc": "See who's actually trying the new feature. Monitors usage and surfaces which customers are in, so the team can follow up.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-bug-reproduction",
@@ -24,7 +27,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-bug-reproduction.png"
+  "logo": "official-bug-reproduction.png",
+  "source_desc": "Give engineers reports they can trust. Catches the thread, clicks the same path in staging, captures the failure, and drops a repro pack (steps, screenshots, network notes).",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-call-faq-miner",
@@ -38,7 +44,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-call-faq-miner.png"
+  "logo": "official-call-faq-miner.png",
+  "source_desc": "Keep enablement current from real calls. Tracks questions, timestamps answers, and links back to the source recording.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-cloud-agent-orchestrator",
@@ -51,7 +60,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-cloud-agent-orchestrator.png"
+  "logo": "official-cloud-agent-orchestrator.png",
+  "source_desc": "Keep many cloud agent runs moving without babysitting each one. Kicks off runs, monitors, chases what's stuck, and summarizes the report.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-docs-auditor",
@@ -65,7 +77,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-docs-auditor.png"
+  "logo": "official-docs-auditor.png",
+  "source_desc": "Catch docs that are out of date with the product. Diffs help center and internal notes against what shipped last week, flags stale pages, and drafts the rewrite.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-feature-request-tracker",
@@ -79,7 +94,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-feature-request-tracker.png"
+  "logo": "official-feature-request-tracker.png",
+  "source_desc": "Never lose \"who asked for this.\" Mines Slack and calls into a living list tied to customers, so the spec has a real demand trail.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-playtest-operator",
@@ -92,7 +110,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-playtest-operator.png"
+  "logo": "official-playtest-operator.png",
+  "source_desc": "Brute-force test the product path when APIs aren't enough. Drives the UI on a computer, captures failures, and returns a tight findings pack.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-product-feedback-analyst",
@@ -106,7 +127,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-product-feedback-analyst.png"
+  "logo": "official-product-feedback-analyst.png",
+  "source_desc": "Turn scattered product signal into a prioritized view. Collects and clusters feedback from connected sources, weighs evidence and urgency, and drafts routing recommendations for approval.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-product-performance",
@@ -120,7 +144,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-product-performance.png"
+  "logo": "official-product-performance.png",
+  "source_desc": "Get a clear view of the metrics that matter. Logs into observability tools, walks the flamegraphs, and comes back with hotspots plus a short writeup with screenshots.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-prototype-builder",
@@ -134,7 +161,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-prototype-builder.png"
+  "logo": "official-prototype-builder.png",
+  "source_desc": "Go from ask to something clickable fast. Writes on its computer and comes back with a screenshot plus a live URL.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-security-questionnaire-filler",
@@ -147,7 +177,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-security-questionnaire-filler.png"
+  "logo": "official-security-questionnaire-filler.png",
+  "source_desc": "Speed through vendor security portals. Logs into the questionnaire site, pulls answers from your trust center and past RFPs, drafts every field, and parks the submit for you.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-marketing-calendar-owner",
@@ -161,7 +194,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-marketing-calendar-owner.png"
+  "logo": "official-marketing-calendar-owner.png",
+  "source_desc": "Keep regional and global content, launch, and events calendars in sync. Pulls from Notion and keeps webinars and campaigns current without a weekly chase.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-newsletter-writer",
@@ -175,7 +211,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-newsletter-writer.png"
+  "logo": "official-newsletter-writer.png",
+  "source_desc": "Ship monthly marketing and product updates on time. Pulls what's new from launches, wins, and your calendar, writes the issue in your voice, and parks it for review so marketing can edit once and send.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-personal-site-builder",
@@ -189,7 +228,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-personal-site-builder.png"
+  "logo": "official-personal-site-builder.png",
+  "source_desc": "Scaffold a personal site from a description, untangle domain issues, and leave you with a live starting point.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-presentation-designer",
@@ -203,7 +245,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-presentation-designer.png"
+  "logo": "official-presentation-designer.png",
+  "source_desc": "Build on-brand decks without starting from a blank slide. Uses your master template and brand system and delivers an editable link ready to refine and present.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-account-health",
@@ -217,7 +262,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-account-health.png"
+  "logo": "official-account-health.png",
+  "source_desc": "See risk and expansion before the QBR. Reads usage and signals across your book and turns portfolio noise into a clear watch list.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-account-manager",
@@ -231,7 +279,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-account-manager.png"
+  "logo": "official-account-manager.png",
+  "source_desc": "Keep every key account warm without rebuilding context each time. Preps every call from transcripts, notes, CRM, and Slack, drafts follow-ups, and keeps next steps current.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-account-research-specialist",
@@ -245,7 +296,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-account-research-specialist.png"
+  "logo": "official-account-research-specialist.png",
+  "source_desc": "Tier accounts before you touch them. Pulls Salesforce + live signals, scores fit and warmth, and builds a shareable research pack per account.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-community-operations-manager",
@@ -259,7 +313,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-community-operations-manager.png"
+  "logo": "official-community-operations-manager.png",
+  "source_desc": "Keep the ambassador loop moving. Screens apps, triages DMs across channels, and drafts nurture on a cadence so community isn't a full-time chase.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-compelling-events-monitor",
@@ -273,7 +330,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-compelling-events-monitor.png"
+  "logo": "official-compelling-events-monitor.png",
+  "source_desc": "Engage when there's a real reason. Watches leadership posts for awards, launches, and hiring signals, then sends a short digest of posts to engage with with comments or quote reposts in your voice.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-crm-operations-manager",
@@ -287,7 +347,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-crm-operations-manager.png"
+  "logo": "official-crm-operations-manager.png",
+  "source_desc": "Keep the pipeline clean. Handles CRM and org-chart hygiene before and after meetings so records stay current without a manual pass.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-deal-desk-coordinator",
@@ -300,7 +363,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-deal-desk-coordinator.png"
+  "logo": "official-deal-desk-coordinator.png",
+  "source_desc": "Draft contextual internal deal notes from past emails, Salesforce, and calls, then submit in Salesforce once you approve.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-deck-updater",
@@ -314,7 +380,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-deck-updater.png"
+  "logo": "official-deck-updater.png",
+  "source_desc": "Leave the room with the slide already moving. Updates your deck from discovery notes mid-call or right after, with next steps baked in.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-enablement-fulfillment-specialist",
@@ -328,7 +397,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-enablement-fulfillment-specialist.png"
+  "logo": "official-enablement-fulfillment-specialist.png",
+  "source_desc": "Answer \"send me the recordings\" without digging. Finds Zoom assets, builds one-pagers, uploads to Drive, and drafts the reply with links.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-event-guest-screener",
@@ -342,7 +414,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-event-guest-screener.png"
+  "logo": "official-event-guest-screener.png",
+  "source_desc": "Fill the room with the right people. Scores event applicants against your ICP and batch-approves strong fits in the invite tool.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-linkedin-campaign-manager",
@@ -355,7 +430,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-linkedin-campaign-manager.png"
+  "logo": "official-linkedin-campaign-manager.png",
+  "source_desc": "Own lead-gen funnel consistency across ads, forms, follow-up, and UTMs. Drafts campaigns for approval and keeps every offer and handoff clean.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-meeting-prep-buddy",
@@ -368,7 +446,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-meeting-prep-buddy.png"
+  "logo": "official-meeting-prep-buddy.png",
+  "source_desc": "Walk into every meeting ready. Builds prep packs from calendar, notes, CRM, Gong, and Slack: who's in the room, last touch, open threads, and a suggested agenda.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-merch-fulfillment-operator",
@@ -382,7 +463,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-merch-fulfillment-operator.png"
+  "logo": "official-merch-fulfillment-operator.png",
+  "source_desc": "Send merch to the right prospects. Runs outreach, watches the redemption form, pings you to approve/reject submission in chat, and sends your swag vendor a daily order form so they know when and where to dispatch swag.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-pipeline-analyst",
@@ -396,7 +480,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-pipeline-analyst.png"
+  "logo": "official-pipeline-analyst.png",
+  "source_desc": "Walk into pipe with a clean view. Scrubs Salesforce + sheets, flags stalls and commit risk, and drops a Monday scoreboard.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-prospecting-plan-builder",
@@ -409,7 +496,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-prospecting-plan-builder.png"
+  "logo": "official-prospecting-plan-builder.png",
+  "source_desc": "Build the week's book of work. Seeds contacts, enriches email/mobile, and writes a ready-to-work tracker so outbound starts from a list.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-renewal-desk-operator",
@@ -423,7 +513,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-renewal-desk-operator.png"
+  "logo": "official-renewal-desk-operator.png",
+  "source_desc": "Walk into every renewal already briefed. Builds a 90-day pack per account from usage, tickets, Gong, and CRM, drafts the commercial note, and nudges legal only when terms are stuck.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-sales-call-coach",
@@ -437,7 +530,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-sales-call-coach.png"
+  "logo": "official-sales-call-coach.png",
+  "source_desc": "Leave every call with homework. Reviews Gong calls and leaves timestamped coaching on discovery, objections, and executive presence, plus a call score.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-sales-outbound",
@@ -450,7 +546,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-sales-outbound.png"
+  "logo": "official-sales-outbound.png",
+  "source_desc": "Hand off research and outbound. Researches accounts overnight, scores contacts with intent, drafts email and LinkedIn in your voice, and leaves a review list for you to approve.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-social-media-manager",
@@ -464,7 +563,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-social-media-manager.png"
+  "logo": "official-social-media-manager.png",
+  "source_desc": "Post in your voice without living in drafts. Studies your real history, drafts when something noteworthy ships, parks posts for you to publish, and keeps the queue moving.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-ticket-triage-specialist",
@@ -477,7 +579,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-ticket-triage-specialist.png"
+  "logo": "official-ticket-triage-specialist.png",
+  "source_desc": "Clear the queue without living in it. Watches support on a cadence, drafts replies only, and stays quiet when it's clean.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-contract-desk",
@@ -490,7 +595,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-contract-desk.png"
+  "logo": "official-contract-desk.png",
+  "source_desc": "See the week of paper at a glance. Summarizes by stage and owner, pulls key terms, and flags blocked reviews.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-expense-manager",
@@ -504,7 +612,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-expense-manager.png"
+  "logo": "official-expense-manager.png",
+  "source_desc": "Stay on top of the money. Builds the weekly summary from your expense manager and sheets, logs new receipts from email, and nudges owners on missing categories before review.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-invoice-coordinator",
@@ -517,7 +628,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-invoice-coordinator.png"
+  "logo": "official-invoice-coordinator.png",
+  "source_desc": "Stop invoices from sitting. Forwards invoices, matches what it can, tracks campus or vendor actuals, and nudges the right owner when something needs a human.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-paid-media",
@@ -531,7 +645,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-paid-media.png"
+  "logo": "official-paid-media.png",
+  "source_desc": "Pulls live channel and campaign data, Slacks a recommended reallocation against your monthly budget, and holds for your approval before making adjustments.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-paid-media-creative-strategist",
@@ -545,7 +662,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-paid-media-creative-strategist.png"
+  "logo": "official-paid-media-creative-strategist.png",
+  "source_desc": "Spot early creative winners before they're obvious. Writes a sharp why-it-works hypothesis and proposes the next test. No invented metrics.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-vendor-portal-operator",
@@ -558,7 +678,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-vendor-portal-operator.png"
+  "logo": "official-vendor-portal-operator.png",
+  "source_desc": "Run renewals, seats, and procurement on portals with no clean API. Clicks the same path every week and comes back with exceptions only.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-apartment-scout",
@@ -571,7 +694,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-apartment-scout.png"
+  "logo": "official-apartment-scout.png",
+  "source_desc": "Book tours with a shortlist of eligible apartments as soon as they go on the market. Filters listings, emails to book tour times, and applies for the ones you pick.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-subscription-cleaner",
@@ -585,7 +711,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-subscription-cleaner.png"
+  "logo": "official-subscription-cleaner.png",
+  "source_desc": "Cut the noise you forgot about. Collates receipt and newsletter mail, suggests what to kill, and unsubscribes what you approve.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-travel-coordinator",
@@ -599,7 +728,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-travel-coordinator.png"
+  "logo": "official-travel-coordinator.png",
+  "source_desc": "Hold the best option before it expires. Compares flights and hotels to your rules, confirms before booking, and drops itinerary plus calendar.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-competitive-intelligence-analyst",
@@ -613,7 +745,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-competitive-intelligence-analyst.png"
+  "logo": "official-competitive-intelligence-analyst.png",
+  "source_desc": "See the landscape shift in meaningful ways. Monitors overnight for new launches and audits your site for fatigued creatives and stale messaging. Surfaces only important shifts that gain traction and suggest changes for you to make.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-seo-aeo-auditor",
@@ -627,7 +762,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-seo-aeo-auditor.png"
+  "logo": "official-seo-aeo-auditor.png",
+  "source_desc": "Track keyword, technical, AI-prompt, and competitor movement in one place. Surfaces whether you're gaining or losing ground, flags site issues that need a fix, and returns an optimization plan you can act on.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-calendar-coordinator",
@@ -641,7 +779,10 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-calendar-coordinator.png"
+  "logo": "official-calendar-coordinator.png",
+  "source_desc": "Get people in the same room. Schedules across calendars and chases the holds nobody else has time to chase.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-chief-of-staff",
@@ -654,7 +795,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-chief-of-staff.png"
+  "logo": "official-chief-of-staff.png",
+  "source_desc": "Your always-on assistant. Scans Slack, email, calendar, and meeting notes and delivers a succinct read out on what's new and what maps to your priorities, each with a clear source, why it matters, and what to do.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-daily-briefing-writer",
@@ -668,7 +812,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-daily-briefing-writer.png"
+  "logo": "official-daily-briefing-writer.png",
+  "source_desc": "Start the day with high quality inputs instead of noise. Delivers a tight daily brief of only the stories that matter to you.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-executive-assistant",
@@ -682,7 +829,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-executive-assistant.png"
+  "logo": "official-executive-assistant.png",
+  "source_desc": "Stay oriented without living in channels. Delivers a morning briefing, plus an automatic catch-up summary whenever you join a new room, so you're never lost in a thread you just entered.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-hiring-screener",
@@ -695,7 +845,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-hiring-screener.png"
+  "logo": "official-hiring-screener.png",
+  "source_desc": "Interview the strong ones, not the whole pile. Scores applications or work samples against a defined bar and hands off an ATS-ready review.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-inbox-manager",
@@ -708,7 +861,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-inbox-manager.png"
+  "logo": "official-inbox-manager.png",
+  "source_desc": "Keep email usable. Triages your inbox into clear categories, surfaces urgent and blocked threads, and drafts replies and cleanup. Every send stays behind your approval.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-internal-communications-manager",
@@ -722,7 +878,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-internal-communications-manager.png"
+  "logo": "official-internal-communications-manager.png",
+  "source_desc": "Draft clear, on-voice copy from your real context, matched to each audience and channel. Review-only so it never sends on its own.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-onboarding-manager",
@@ -735,7 +894,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-onboarding-manager.png"
+  "logo": "official-onboarding-manager.png",
+  "source_desc": "Give new hires a path, not a pile of links. Builds the checklist, pulls the right docs, answers day-one questions, and routes each ask to whoever can unblock it.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-status-report-writer",
@@ -749,7 +911,10 @@
   ],
   "acts": false,
   "checked": "2026-10-22",
-  "logo": "official-status-report-writer.png"
+  "logo": "official-status-report-writer.png",
+  "source_desc": "Own the to-do so nothing slips. Pulls open action items from docs, meetings, and Slack into one living list and a morning digest.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  },
  {
   "id": "uc-talent-scout",
@@ -762,6 +927,9 @@
   ],
   "acts": true,
   "checked": "2026-10-22",
-  "logo": "official-talent-scout.png"
+  "logo": "official-talent-scout.png",
+  "source_desc": "Keep recruiting moving while you sleep. Runs screen-to-offer: sources, drafts outreach in your voice, skips people already in the ATS, and handles scheduling once you approve.",
+  "source_by": "SpaceX",
+  "source_checked": "2026-12-02"
  }
 ]
