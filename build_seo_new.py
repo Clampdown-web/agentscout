@@ -22,7 +22,7 @@ def run(t):
     if os.path.exists("llms.txt") and os.path.exists("data/bot-templates-community.json"):
         L=open("llms.txt").read(); L=re.sub(r"\n?<!-- cb:start -->.*?<!-- cb:end -->\n?","\n",L,flags=re.S).rstrip()+"\n"
         cb=json.load(open("data/bot-templates-community.json"))
-        L+="\n<!-- cb:start -->\n## Community Grok Bot templates\n\n"+"\n".join(f"- [{e['name']}](https://agentscouthq.com/bot-templates/#{e['id']}): {e['desc']}" for e in cb)+"\n<!-- cb:end -->\n"
+        L+="\n<!-- cb:start -->\n## Community Grok Bot templates\n\n"+"\n".join(f"- [{e['name']}](https://agentscouthq.com/bot-templates/{e['id']}.html): {e['desc']}" for e in cb)+"\n<!-- cb:end -->\n"
         open("llms.txt","w").write(L)
     print("seo overrides:",n,"pages"); crypto_links(t); bt_rename(); long_titles(); answer_blocks(t); mcp_links(); sync_animations(t); unify_all_nav_and_footer()
     import build_openapi
