@@ -24541,7 +24541,7 @@
   {
     "name": "Abacus.AI ChatLLM",
     "url": "https://abacus.ai/",
-    "description": "Abacus.AI ChatLLM is an AI assistant for professionals and enterprises that can chat, build apps, and run agents. The platform can create full-stack web and mobile apps, studio media such as avatars and voice, and always-on cloud agents. Example builds include a store site with payments, a fitness app, and an internal CRM. It is aimed at people who want one assistant for writing, coding, and finished work products.",
+    "description": "Abacus AI ChatLLM is an AI assistant for professionals and enterprises that can chat, build apps, and run agents. The platform can create full-stack web and mobile apps, studio media such as avatars and voice, and always-on cloud agents. Example builds include a store site with payments, a fitness app, and an internal CRM. It is aimed at people who want one assistant for writing, coding, and finished work products.",
     "category": "personal agents",
     "pricing": "Paid",
     "maturity": "Active",
@@ -24554,7 +24554,9 @@
     "copy_source": "directory",
     "pricing_detail": "The public homepage does not list ChatLLM plan prices. Checked 19 Dec 2026.",
     "use_cases": [
-      "write code"
+      "write code",
+      "voice & phone calls",
+      "automate workflows"
     ],
     "website": "https://abacus.ai/",
     "github": "",
@@ -28769,7 +28771,7 @@
   {
     "name": "a0.dev",
     "url": "https://a0.dev/",
-    "description": "a0.dev is an AI builder for mobile apps that can publish to the App Store, Google Play, and the web. An AI coding agent writes and edits the app, with database options and built-in APIs for inference and image generation. One-click publishing handles the store build and listing upload. The same platform includes payments, subscriptions, and a dashboard for users and performance.",
+    "description": "a0 is an AI builder for mobile apps that can publish to the App Store, Google Play, and the web. An AI coding agent writes and edits the app, with database options and built-in APIs for inference and image generation. One-click publishing handles the store build and listing upload. The same platform includes payments, subscriptions, and a dashboard for users and performance.",
     "category": "app builders",
     "pricing": "Paid",
     "maturity": "Active",
@@ -28782,6 +28784,7 @@
     "copy_source": "directory",
     "pricing_detail": "The public pricing page asks you to choose a plan and does not show the plan amounts in the fetched page. Checked 19 Dec 2026.",
     "use_cases": [
+      "write code",
       "automate workflows"
     ],
     "website": "https://a0.dev/",
@@ -32275,7 +32278,7 @@
     "copy_source": "research",
     "pricing_detail": "The shop lists professional and creator plugins plus bundles, and the fetched shop page does not show the prices. A free dxLevel plugin is offered. Checked 19 Dec 2026.",
     "use_cases": [
-      "visual effects",
+      "edit video",
       "clean up audio"
     ],
     "website": "https://www.accentize.com",
@@ -33781,6 +33784,7 @@
     "copy_source": "research",
     "pricing_detail": "Artist is 16.58 dollars a month billed yearly, and Artist Pro is 22 dollars a month billed yearly, both on a rent-to-own plan. Checked 19 Dec 2026.",
     "use_cases": [
+      "sound effects & Foley",
       "voiceover",
       "make music"
     ],
@@ -35099,7 +35103,7 @@
   {
     "name": "AdCreative.ai",
     "url": "https://www.adcreative.ai",
-    "description": "AdCreative.ai generates ad banners, text, product photos, and video ads, then scores which creatives are likely to perform. You can start from a product image, pick a ready-made template, and export sizes for different platforms. The site says the scoring draws on patterns from a large set of past ad spend. It is aimed at teams that need many on-brand variations without a designer for every size.",
+    "description": "AdCreative generates ad banners, text, product photos, and video ads, then scores which creatives are likely to perform. You can start from a product image, pick a ready-made template, and export sizes for different platforms. The site says the scoring draws on patterns from a large set of past ad spend. It is aimed at teams that need many on-brand variations without a designer for every size.",
     "category": "graphic design & branding",
     "pricing": "Paid",
     "maturity": "Active",
@@ -169306,7 +169310,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169331,7 +169335,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169356,7 +169360,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169381,7 +169385,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169406,7 +169410,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169431,7 +169435,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169457,7 +169461,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169483,7 +169487,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169508,7 +169512,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169534,7 +169538,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169559,7 +169563,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169584,7 +169588,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169609,7 +169613,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169636,7 +169640,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -169662,7 +169666,7 @@
   {
     "maturity": "Mature",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "audience": "builders",
@@ -169692,7 +169696,7 @@
   {
     "maturity": "Mature",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "audience": "builders",
@@ -169720,7 +169724,7 @@
   {
     "maturity": "Mature",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "audience": "builders",
@@ -169748,7 +169752,7 @@
   {
     "maturity": "Mature",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "audience": "builders",
@@ -169778,7 +169782,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "audience": "builders",
@@ -169808,7 +169812,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "audience": "builders",
@@ -169838,7 +169842,7 @@
   {
     "maturity": "Mature",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "audience": "builders",
@@ -169867,7 +169871,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-05",
     "added": "2026-12-05",
     "github": "",
@@ -176089,8 +176093,8 @@
     "description": "WickIQ is an AI business partner for small firms that need help finding prospects, writing outreach, and keeping sales work moving. Wick, the assistant inside the product, learns the business, drafts plans, and carries out supported actions after the owner approves them. The LinkedIn Growth Engine connects a member's own account so they can research prospects, run campaigns, and book appointments. Higher memberships add private strategy sessions, and the top plan adds human appointment setting.",
     "pricing_detail": "Growth is 797 dollars a month, Elite is 1,597 dollars a month, and Elite plus Appointments is 2,597 dollars a month. Memberships are month to month. Checked 19 Dec 2026.",
     "use_cases": [
-      "sales & support",
-      "find leads"
+      "research the web",
+      "sales & support"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176116,8 +176120,8 @@
     "description": "ReplyNative is a browser translator for customer chats and web pages. You write a reply in your own language, then translate it in the text box, including by tapping Space three times or sending with Enter. A meaning check lets you read the translation back before it goes out, and you can make the tone more formal, friendlier, or shorter. Teams can share saved replies, and a free trial starts with credits and no card.",
     "pricing_detail": "A free trial includes 2,500 credits, then 1,500 free credits each month. Solo is 7 dollars a month, Pro is 15 dollars a month, and Business is 12 dollars per seat a month with a minimum of 3 seats. Yearly billing lowers those rates. Checked 19 Dec 2026.",
     "use_cases": [
-      "customer support",
-      "translate replies"
+      "automate the browser",
+      "sales & support"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176143,8 +176147,9 @@
     "description": "Seenby Analytics is a lightweight website analytics service that counts people, page views, and the robots that read each page. It reports visits from search engines and AI assistants alongside ordinary traffic, without a cookie banner. The tracking script is small, data is kept in Europe, and you can open the dashboard with no account. History on the free service covers 30 days for each site, and paid plans are not on sale yet.",
     "pricing_detail": "Seenby is free for any number of sites, with 30 days of history, no account, and no card. The makers say paid plans will come later and will be announced before they start. Checked 19 Dec 2026.",
     "use_cases": [
-      "data analysis",
-      "monitor a website"
+      "write code",
+      "research the web",
+      "monitor & evaluate agents"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176159,7 +176164,7 @@
     "maker_email": "seenby@blueping.dev"
   },
   {
-    "name": "Ek भारत.AI",
+    "name": "Ek Bharat AI",
     "slug": "ek-bharat-ai",
     "url": "https://ekbharat.ai/",
     "website": "https://ekbharat.ai/",
@@ -176167,11 +176172,10 @@
     "pricing": "Enterprise",
     "audience": "ready to use",
     "audience_detail": "Indian businesses that want workflow automation, agents, model routing, and GPU capacity from one platform team.",
-    "description": "Ek Bharat.AI is an AI platform for building workflows, agents, and model routing on GPU capacity. A visual studio connects triggers, agents, models, data, and human approvals on one canvas. The same stack can route a request to a chosen model, keep a fallback ready, and ground answers in company documents. The company also offers custom development when a team wants the system built and run for them.",
+    "description": "Ek Bharat AI is an AI platform for building workflows, agents, and model routing on GPU capacity. A visual studio connects triggers, agents, models, data, and human approvals on one canvas. The same stack can route a request to a chosen model, keep a fallback ready, and ground answers in company documents. The company also offers custom development when a team wants the system built and run for them.",
     "pricing_detail": "The public site does not list plan prices. GPU capacity is described as pay-as-you-go, monthly, or dedicated, and project work starts from a contact brief. Checked 19 Dec 2026.",
     "use_cases": [
-      "automate workflows",
-      "build agents"
+      "automate workflows"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176179,11 +176183,11 @@
     "verified": "2026-12-19",
     "added": "2026-12-19",
     "github": "",
-    "logo": "assets/logos/ek-bharat-ai.png",
     "id": 6569,
     "source": "Reviewed submission",
     "copy_source": "maker",
-    "maker_email": "ekai.1bmy@thereisnomoat.fyi"
+    "maker_email": "ekai.1bmy@thereisnomoat.fyi",
+    "logo": "assets/logos/ek-bharat-ai.png"
   },
   {
     "name": "Behavly",
@@ -176197,8 +176201,7 @@
     "description": "Behavly records what signed-in users do on a product site, then writes follow-up email from that activity. A snippet captures pages, clicks, and scroll, and heatmaps show where people got stuck. Behavly Agent can answer questions about those users, lay out a campaign, and draft each email for the person who will read it. Nothing sends until you start the campaign, and mail goes out from your own domain.",
     "pricing_detail": "The Free plan is 0 dollars a month for one site and 100 tracked contacts. Starter is 79 dollars a month, Growth is 249 dollars a month, and Scale is 699 dollars a month. Checked 19 Dec 2026.",
     "use_cases": [
-      "data analysis",
-      "sales & support"
+      "data & analytics"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176251,8 +176254,9 @@
     "description": "botcenter connects a spare Android phone to Claude, ChatGPT, Cursor, or your own code so an agent can read the screen, tap, type, and handle messages. The phone app dials out to the service, and risky actions wait for a tap or a fingerprint on the phone. A kill switch stops every agent at once, and an audit log records what was allowed or blocked. Access is sold per phone, with a short free trial before billing starts.",
     "pricing_detail": "Pro is 9 dollars per phone per month, or 108 dollars per phone per year. Every plan starts with a 7-day free trial, and the first charge is refundable for 14 days. Checked 19 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "control a phone"
+      "write code",
+      "voice & phone calls",
+      "connect tools via MCP"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176277,8 +176281,9 @@
     "description": "supacrm is an open-source CRM built so an AI assistant can look up the people you already talk to. Email, messages, orders, invoices, and tickets land on one page per person, and the assistant can brief you before a call. It does not send messages itself. You can use the hosted app or self-host it on a Postgres database, and the source is published under an open license.",
     "pricing_detail": "The hosted app is free today for a team, with a fair-use limit of one workspace and up to 25 members. Self-hosting is free. Checked 19 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "sales & support"
+      "write code",
+      "voice & phone calls",
+      "connect tools via MCP"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176305,8 +176310,9 @@
     "description": "GoldenFinger tests an AI agent inside realistic pretend websites and reports what the agent actually did. You pick a task, give the agent a link and a short instruction, and read a report on whether it finished the job, broke a rule, or said something untrue. Nothing real is bought or sent. A free plan covers a monthly set of tests, and paid plans add more tests, longer report history, and API or MCP access.",
     "pricing_detail": "The Free plan is 0 dollars for 100 tests a month. Developer is 29 dollars a month for 1,000 tests, and Team is 199 dollars a month for 5,000 tests. A one-time checkout QA pilot is 2,000 dollars. Checked 19 Dec 2026.",
     "use_cases": [
-      "monitor & evaluate agents",
-      "test agents"
+      "write code",
+      "research the web",
+      "connect tools via MCP"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176332,7 +176338,6 @@
     "description": "Fluum watches public sources for signs that a company is about to buy, then names the accounts and people a sales team should look at. It reads tenders, hiring, leadership changes, and other public records, checks a fact against a second source, and sends the signal to Slack or a CRM. The product does not contact companies for you. Pricing is custom and depends on the signals and service a team needs.",
     "pricing_detail": "Fluum pricing is custom, depending on the signals monitored and the service used. A quote starts from a call with the team. Checked 19 Dec 2026.",
     "use_cases": [
-      "find leads",
       "sales & support"
     ],
     "maturity": "Active",
@@ -176359,8 +176364,9 @@
     "description": "Graviola lets an AI agent search professional profiles, shortlist people, and start email outreach from one workspace. You can look up candidates or sales prospects by role, company, and location, then save a shortlist for a project. MCP and API access are included on the free plan, with daily search limits. Paid plans add more contact data, campaigns, and follow-ups.",
     "pricing_detail": "The Free plan is 0 dollars with 20 searches a day. Pro is 40 dollars month to month, or 348 dollars billed yearly. Enterprise pricing is custom on an annual contract. Checked 19 Dec 2026.",
     "use_cases": [
+      "research the web",
       "connect tools via MCP",
-      "find leads"
+      "sales & support"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176386,8 +176392,7 @@
     "description": "SkyVid is an independent studio for making videos and images from text, photos, or reference clips. You can turn a prompt into a clip, animate a still, restyle footage, or make a talking avatar, then spend the same credit balance on image tools. The site lists several third-party models inside its own workspace and is not the official site of those model makers. Plans refresh credits each month, and one-time packs do not expire.",
     "pricing_detail": "Lite is 14.90 dollars a month, Pro is 29.90 dollars a month, and Max is 89.90 dollars a month. Yearly billing lowers the monthly rate. Credit packs start at 19.90 dollars. Checked 19 Dec 2026.",
     "use_cases": [
-      "generate video",
-      "generate images"
+      "edit video"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176413,8 +176418,7 @@
     "description": "Amberleak is a browser studio for AI photo filters and short viral video trends. You pick a tool, add a photo, and download a restyle, restoration, headshot, or trend clip. New accounts get free credits, and video trend previews can be watched before you pay for the full clip. Credit packs never expire, and there is no subscription.",
     "pricing_detail": "New accounts get 25 free credits. Credit packs start at 5 dollars for 500 credits, with 50 percent off the first pack. A full video trend is 6.99 dollars. Checked 19 Dec 2026.",
     "use_cases": [
-      "edit photos",
-      "generate video"
+      "edit photos"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176441,7 +176445,7 @@
     "pricing_detail": "New accounts get 50 free credits, equal to 5 minutes per target language. Creator is 19 dollars a month for 20 minutes, and Studio is 49 dollars a month for 60 minutes. A 30-second try is available without signing in. Checked 19 Dec 2026.",
     "use_cases": [
       "voice & phone calls",
-      "dub video"
+      "monitor & evaluate agents"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176467,8 +176471,7 @@
     "description": "Rapsona turns one photo, or two photos for a duo, into a short rap performance with a new scene, an original beat, and generated vocals. You pick a template, add the photos, and optionally name a topic such as a birthday or a roast. The finished clip is a short vertical video, and a failed run returns the credit. There is no subscription: you pay per video or buy a small pack.",
     "pricing_detail": "One 12-second video costs 5.99 dollars. Packs are 24.90 dollars for 5 videos or 43.99 dollars for 10 videos. Credits never expire. Checked 19 Dec 2026.",
     "use_cases": [
-      "generate video",
-      "make a music video"
+      "make music"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176494,8 +176497,9 @@
     "description": "Kotoba is a browser English conversation tutor for Japanese-speaking learners. You can speak into the microphone or type, practice cafe, travel, and work scenes, and ask for a Japanese hint when a phrase is hard. Sample conversations can be tried without an account. After registration, AI conversations use points, and the site does not store the audio files.",
     "pricing_detail": "Sample conversations are free. Registration grants 30 points, and each AI conversation uses 10 points. The public site does not list a paid point pack. Checked 19 Dec 2026.",
     "use_cases": [
-      "learn a language",
-      "practice speaking"
+      "automate the browser",
+      "voice & phone calls",
+      "sales & support"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176521,8 +176525,7 @@
     "description": "VideoBGcut removes the background from a video in the browser and returns a transparent cutout. You upload an MP4, MOV, or WebM clip, preview the original beside the cutout, and download a transparent WebM. The free tool needs no signup, adds no watermark, and has no daily count limit within the file size and length caps. It works best when a person is clearly visible in the frame.",
     "pricing_detail": "VideoBGcut is free, with no watermark and no signup. One video at a time can be up to 10 minutes, 1 GB, and 1080p. Checked 19 Dec 2026.",
     "use_cases": [
-      "edit video",
-      "remove a background"
+      "video generation"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176548,8 +176551,7 @@
     "description": "CartoonVideoAI turns a written scene or short script into a cartoon clip. You can draft the story for free, watch example styles, and spend credits when you generate images or video. Styles include anime, whiteboard animation, 2D cartoon, and 3D cartoon. The editor shows the credit cost before a clip is made, and subscriptions or a one-time pack add more credits.",
     "pricing_detail": "Drafts and the sample story are free. A one-time pack of 500 credits is 8.99 dollars. Starter is 6.99 dollars a month, Plus is 19.99 dollars a month, and Pro is 39.99 dollars a month. Checked 19 Dec 2026.",
     "use_cases": [
-      "generate video",
-      "make a cartoon"
+      "edit video"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176574,7 +176576,7 @@
     "description": "LaunchRadar reads a company website, turns it into buyer searches, and scores public posts where someone is asking for a similar product or service. It checks Reddit, Hacker News, Bluesky, and X, then emails the matching posts with a score and a reason. You write and post the reply yourself. The tool never posts for you. A free plan sends a weekly digest, and paid plans add daily leads and, on Pro, drafted replies.",
     "pricing_detail": "Free is 0 dollars a month for 1 product and 3 leads a week. Solo is 19 dollars a month, and Pro is 49 dollars a month with a 7-day trial. Checked 19 Dec 2026.",
     "use_cases": [
-      "find leads",
+      "research the web",
       "sales & support"
     ],
     "maturity": "Active",
@@ -176601,8 +176603,7 @@
     "description": "HideMyAI offers a hosted MCP server that lets Claude, Cursor, ChatGPT, and similar tools scan a draft for AI writing patterns. Detection is free, and a rewrite spends word credits while trying to keep facts and numbers intact. You can review the suggested text against the original before you use it. A free starter includes signup credits, and paid plans add a monthly word allowance and API access.",
     "pricing_detail": "A free starter includes signup credits. Pro starts at 5 dollars a month when billed yearly, for 10,000 words a month. Team plans are quoted by sales. Checked 19 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "edit writing"
+      "connect tools via MCP"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176628,8 +176629,8 @@
     "description": "Anticells Red MCP is an open-source server for authorized security research on language-model endpoints. An MCP client starts the Python server locally, then uses research templates to assess a configured target, inspect responses, and save evidence. The tools run on the researcher's machine, and the target can be self-hosted or a hosted service inside the approved scope. The public docs describe installation, a first assessment, and responsible use.",
     "pricing_detail": "The MCP server is open source and free to install from the public repository. Checked 19 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "security research"
+      "research the web",
+      "connect tools via MCP"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176656,8 +176657,9 @@
     "description": "ToneStave splits a song into separate stems so you can hear vocals, drums, bass, piano, or the rest of the mix on their own. You upload an audio file, choose a two, four, or five stem split, and listen to the full result in Studio. A free daily trial lets you preview one song, and a credit unlocks WAV or ZIP downloads. Packs and monthly plans cover people who process more than one song.",
     "pricing_detail": "Guests and free accounts can try one song a day and listen to the full result. Credit packs start at 9.99 dollars for one credit, and subscriptions start at 19.99 dollars a month. Checked 19 Dec 2026.",
     "use_cases": [
-      "split audio",
-      "practice music"
+      "make music",
+      "mix & master",
+      "separate stems"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176680,11 +176682,10 @@
     "pricing": "Freemium",
     "audience": "ready to use",
     "audience_detail": "People who want to turn a photo into a sticker in the browser, with the image staying on the device.",
-    "description": "PhotoToSticker.ai turns a photo into a sticker in the browser by removing the background and adding an outline or holographic finish. The free maker needs no sign-up, adds no watermark, and keeps the photo on the device. You can export a transparent PNG or a print-ready PDF sheet. A one-time Pro pass unlocks more ornaments, larger exports, and batch uploads, and this product is separate from the already listed Photo to Sticker site.",
+    "description": "PhotoToSticker turns a photo into a sticker in the browser by removing the background and adding an outline or holographic finish. The free maker needs no sign-up, adds no watermark, and keeps the photo on the device. You can export a transparent PNG or a print-ready PDF sheet. A one-time Pro pass unlocks more ornaments, larger exports, and batch uploads, and this product is separate from the already listed Photo to Sticker site.",
     "pricing_detail": "The browser maker is free with no sign-up. Pro is a one-time 12 dollar launch price for 12 months, with a regular price of 29 dollars. An AI actions starter pack is 9 dollars for 50 actions. Checked 19 Dec 2026.",
     "use_cases": [
-      "edit photos",
-      "make stickers"
+      "edit photos"
     ],
     "maturity": "Active",
     "featured": false,
@@ -176710,8 +176711,8 @@
     "description": "Vestigee is an AI genealogy platform for building a family tree and searching historical records. The research assistant looks across birth, marriage, census, military, and newspaper records to suggest relatives you may have missed. The same account can restore a damaged photo, colorize a portrait, or pull text from a scanned certificate. A short paid trial opens the full platform, then the subscription continues monthly.",
     "pricing_detail": "Access starts at 1.95 dollars, then the subscription continues at 29.90 dollars a month. You can cancel at any time and keep access through the paid period. Checked 19 Dec 2026.",
     "use_cases": [
-      "research",
-      "edit photos"
+      "research the web",
+      "sales & support"
     ],
     "maturity": "Active",
     "featured": false,
