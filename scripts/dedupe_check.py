@@ -8,12 +8,13 @@ def norm(s): return re.sub(r'[^a-z0-9]','',re.sub(r'\(.*?\)','',s or '').lower()
 def dom(u):
   if not u: return ''
   d=urlparse(u if '//' in u else 'https://'+u).netloc.lower().removeprefix('www.')
-  return '' if d in SHARED or d.endswith('github.io') else d
+  return '' if d in SHARED or d=='github.io' or d.endswith('.github.io') else d
 def repo_of(x):
   out=set()
   for u in (x.get('github'),x.get('repo'),x.get('url')):
-    if u and ('github.com' in u or u.count('/')==1 and '.' not in u.split('/')[0]):
-      p=u.lower().replace('https://github.com/','').strip('/').split('/')
+    host=urlparse(u if '//' in u else 'https://'+u).hostname if u else None
+    if u and (host in ('github.com','www.github.com') or u.count('/')==1 and '.' not in u.split('/')[0]):
+      p=urlparse(u if '//' in u else 'https://'+u).path.lower().strip('/').split('/') if host in ('github.com','www.github.com') else u.lower().strip('/').split('/')
       # A monorepo subfolder (owner/repo/tree/<branch>/<path>) is its own package, e.g. the official MCP reference servers
       out.add('/'.join(p if len(p)>4 and p[2]=='tree' else p[:2]))
   return out

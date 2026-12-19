@@ -71,7 +71,7 @@ test("public hostnames are looked up and bare private IPs are blocked", async ()
   }), { status: 200 }));
   assert.equal(cname.error, undefined);
   assert.ok(cname.addresses.includes("1.1.1.1"));
-  assert.equal(cname.addresses.includes("example.com"), false);
+  assert.equal(cname.addresses.some((a) => a === "example.com"), false);
   const cnamePrivate = await resolveAndCheck("www.example.com", async () => new Response(JSON.stringify({
     Answer: [{ type: 5, data: "internal.example." }, { type: 1, data: "10.0.0.1" }],
   }), { status: 200 }));
