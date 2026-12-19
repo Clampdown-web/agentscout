@@ -37,6 +37,7 @@
     /* Header logo matches the site nav wordmark (nav.sitenav .logo img in styles.css): 28px tall.
        This page is dark-only and does not load styles.css, so apply the dark-mode logo filter here. */
     .brand img{height:28px;width:auto;display:block;filter:invert(1) hue-rotate(180deg)}
+    .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
     .top-acts{display:flex;flex-wrap:wrap;gap:8px}
     .btn{display:inline-flex;align-items:center;justify-content:center;text-align:center;padding:10px 16px;border-radius:10px;text-decoration:none;font-weight:600;border:1px solid var(--line);color:var(--text);background:var(--card);white-space:normal;overflow-wrap:anywhere;max-width:100%;line-height:1.3;min-height:44px}
     .btn.primary{background:var(--text);color:var(--bg);border-color:var(--text)}
@@ -114,7 +115,8 @@
   <div class="wrap">
     <header class="top">
       <a class="brand" href="https://agentscouthq.com/">
-        <img src="logo-wordmark.svg" alt="AgentScout" width="168" height="32">
+        <img src="logo-wordmark.svg" alt="" aria-hidden="true" width="168" height="32">
+        <span class="sr-only">AgentScout</span>
       </a>
       <div class="top-acts">
         <a class="btn primary" href="/submit.html">Submit a tool</a>
