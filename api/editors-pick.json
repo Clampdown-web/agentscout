@@ -1,17 +1,13 @@
 {
- "date": "2026-12-18",
- "slug": "nginx-ui",
- "name": "Nginx Ui",
- "why": "A standout MCP servers tool for builders: nginx Ui is an MCP server that gives agents a way to handle yet another WebUI for Nginx.",
+ "date": "2026-12-19",
+ "slug": "cellionaire",
+ "name": "Cellionaire",
+ "why": "A standout MCP servers tool for builders: read the 1000x1000 Cellionaire pixel wall and create USDC orders for cells; you pay on-chain.",
  "category": "MCP servers",
- "description": "Nginx Ui is an MCP server that gives agents a way to handle yet another WebUI for Nginx.",
- "logo": "https://agentscouthq.com/assets/logos/nginx-ui.png",
- "page": "https://agentscouthq.com/tools/nginx-ui.html",
+ "description": "Read the 1000x1000 Cellionaire pixel wall and create USDC orders for cells; you pay on-chain.",
+ "logo": "https://agentscouthq.com/assets/logos/cellionaire.png",
+ "page": "https://agentscouthq.com/tools/cellionaire.html",
  "history": [
-  {
-   "date": "2026-10-19",
-   "slug": "webclaw"
-  },
   {
    "date": "2026-10-20",
    "slug": "coddo"
@@ -215,6 +211,10 @@
   {
    "date": "2026-12-18",
    "slug": "nginx-ui"
+  },
+  {
+   "date": "2026-12-19",
+   "slug": "cellionaire"
   }
  ]
 }

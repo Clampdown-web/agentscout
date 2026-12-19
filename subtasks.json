@@ -3444,7 +3444,14 @@
 "sales-agents",
 "support-agents"
 ],
-"abacus-ai-chatllm": [],
+"abacus-ai-chatllm": [
+"agent-payments",
+"voice-phone",
+"sales-agents",
+"cloud-coding-agents",
+"personal-assistants",
+"mobile"
+],
 "zowie": [
 "support-agents"
 ],
@@ -4055,7 +4062,11 @@
 "observability"
 ],
 "a0-dev": [
-"no-code-apps",
+"agent-payments",
+"text-to-sql",
+"observability",
+"video-editing",
+"images-design",
 "mobile"
 ],
 "alloy": [
@@ -4583,6 +4594,7 @@
 "images-design"
 ],
 "adobe-firefly": [
+"planning-tasks",
 "video",
 "images-design"
 ],
@@ -4697,9 +4709,11 @@
 ],
 "accentize": [
 "voice-phone",
-"color-upscaling",
+"local-models",
+"ide-agents",
+"video-editing",
 "dialogue-cleanup",
-"ai-dubbing-voices"
+"video"
 ],
 "antinode-clear": [
 "voice-phone",
@@ -4936,7 +4950,10 @@
 ],
 "ace-studio": [
 "voice-phone",
-"ai-dubbing-voices"
+"foley-sfx",
+"ai-dubbing-voices",
+"stem-separation",
+"video"
 ],
 "kits-ai": [
 "voice-phone",
@@ -5084,6 +5101,7 @@
 "images-design"
 ],
 "adobe-express": [
+"planning-tasks",
 "video-editing",
 "video",
 "images-design"
@@ -5141,7 +5159,10 @@
 ],
 "looka": [],
 "adcreative-ai": [
-"marketing-agents"
+"token-costs",
+"marketing-agents",
+"video",
+"images-design"
 ],
 "vectorizer-ai": [
 "planning-tasks",
@@ -5277,7 +5298,8 @@
 "voice-phone"
 ],
 "3d-ai-studio": [
-"images-design"
+"images-design",
+"games"
 ],
 "alpha3d": [
 "images-design"
@@ -5295,7 +5317,9 @@
 "backflip": [
 "images-design"
 ],
-"accurig": [],
+"accurig": [
+"workflow-automation"
+],
 "krikey-ai": [
 "no-code-apps",
 "ide-agents",
@@ -5330,10 +5354,12 @@
 "video-editing"
 ],
 "adobe-lightroom": [
+"planning-tasks",
+"computer-use",
+"agent-frameworks",
 "ide-agents",
-"color-upscaling",
 "video-editing",
-"dialogue-cleanup"
+"mobile"
 ],
 "photoshop-mcp": [
 "mcp-servers"
@@ -23781,5 +23807,132 @@
 "agent-frameworks",
 "video-editing",
 "images-design"
+],
+"imageupscale": [
+"planning-tasks",
+"browser-automation",
+"color-upscaling"
+],
+"wickiq": [
+"planning-tasks",
+"sales-agents",
+"research-agents"
+],
+"replynative": [
+"browser-automation"
+],
+"seenby-analytics": [
+"planning-tasks",
+"search-apis",
+"observability"
+],
+"ek-bharat-ai": [
+"vector-rag",
+"workflow-automation",
+"images-design"
+],
+"behavly": [
+"email-agents"
+],
+"shotviva": [
+"planning-tasks",
+"voice-phone",
+"images-design"
+],
+"botcenter": [
+"voice-phone",
+"computer-use",
+"mobile"
+],
+"supacrm": [
+"text-to-sql",
+"voice-phone",
+"email-agents",
+"sales-agents",
+"ai-dubbing-voices"
+],
+"goldenfinger": [
+"planning-tasks"
+],
+"fluum": [
+"chat-app-agents",
+"sales-agents"
+],
+"graviola": [
+"planning-tasks",
+"email-agents",
+"sales-agents"
+],
+"skyvid": [
+"planning-tasks",
+"token-costs",
+"video-editing",
+"video",
+"images-design"
+],
+"amberleak": [
+"agent-payments",
+"browser-automation",
+"video-editing",
+"video"
+],
+"dubbingnow": [
+"planning-tasks",
+"voice-phone",
+"ai-dubbing-voices",
+"video"
+],
+"rapsona": [
+"video-editing",
+"video"
+],
+"kotoba": [
+"voice-phone",
+"browser-automation"
+],
+"videobgcut": [
+"browser-automation",
+"video-editing",
+"video"
+],
+"cartoonvideoai": [
+"token-costs",
+"ide-agents",
+"video-editing",
+"video",
+"images-design"
+],
+"launchradar": [
+"planning-tasks",
+"email-agents",
+"sales-agents"
+],
+"hidemyai": [
+"planning-tasks",
+"mcp-servers"
+],
+"anticells-red-mcp": [
+"research-agents",
+"agent-auth",
+"local-models",
+"rules-config"
+],
+"tonestave": [
+"planning-tasks",
+"stem-separation",
+"mixing"
+],
+"phototosticker-ai": [
+"vector-rag",
+"browser-automation",
+"stem-separation"
+],
+"vestigee": [
+"research-agents"
+],
+"goxee-dealer-voice-agent": [
+"planning-tasks",
+"voice-phone",
+"video"
 ]
 }
