@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-18T04:29:57Z",
+ "updated": "2026-12-19T04:20:16Z",
  "sources": [
   "TechCrunch",
   "The Verge",
@@ -8,68 +8,60 @@
  ],
  "items": [
   {
-   "title": "CloudFiles Launches MCP Server, Bringing Its Salesforce Document Automation to Claude,…",
-   "source": "Milwaukee Journal Sentinel",
-   "url": "https://news.google.com/rss/articles/CBMi8gFBVV95cUxPMGN5c2FheUoyckxXM1dybE5XdkR6bHdrT0s4dWIyMm5kVzhYSVYwS1NDYnNFLW1td0hKQnZjc1V2QmFZSE50dTZIWXRNYmY4aFRZX0pQRkxtdEtSemVFb2VZalFDVDFlSXhFNWdRZWNPcWx3ZjJ4Y0tQV0drOE94dkczd1FZM3ZKLVRDNzg4bF9FNDI1N1RCNEV6QzBqV0tocmdhci1KTzV2dk9yYnhwSEFVOWRHNXZzQllnZjlZZDhUc2NsZzZDSDQtWU02MjZWUzB1bHc1bWJOdFNXbkI2MnRueHpOTUZFS2UyRUhuNzVlZw?oc=5",
-   "date": "2026-12-18T12:09:03Z",
-   "tool": "agentforce",
-   "page": "news/2026/12/cloudfiles-launches-mcp-server-bringing-its-salesforce-document.html"
+   "title": "Claude Code 2.1.353 – MCP Skills Go GA, Dozens of Fixes",
+   "source": "Meteora Web",
+   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcWlLVEhEMnZ4MDI2bjZHQnpkbnliekJMcTRRUGoxWHlMZWtSbkpPcllZZ3M0TmphemV1d2VRemNmMFZCV0FidHB0ejFoS19UbWtNajVvWUdiVWdwZ2dDNEE4MHlzOEo1WEtPbEQtaGVrdVVkbzNCSDVPOVJfX2Utd1lvclloYndyanlSMzc3dms2TDRyMVdkazFMal9aT1lxMVVtd3h6X3BKQXFu?oc=5",
+   "date": "2026-12-19T11:15:46Z",
+   "tool": "claude-code"
   },
   {
-   "title": "Workshop: Trust, but test your AI agent in n8n",
-   "source": "Superpower Daily",
-   "url": "https://news.google.com/rss/articles/CBMitwFBVV95cUxPU3VsMEI4VmxBNHhLeU4zX2hsZXNOa1hvQVQxSTBtV2FWRFMtQzRuZjFvUDZmZXNrVng5eWtGNkpUMl9iTURyLTJXSXhMLXgtMFZNVUtLc2YtM0hSVXR3VVIyN1ZvN04yVWV1d3EwSGFxYjhmd3pOcVo3alBfYjZZZXYwS1JYR0lzM1FhWmtIYkR1ZWpBZzR0eXNQZVNDRVZfd2NPQ2RJa1hWRUVua3hXSUtaY01SMDA?oc=5",
-   "date": "2026-12-18T10:35:11Z",
-   "tool": "agent",
-   "page": "news/2026/12/workshop-trust-but-test-your-ai-agent-in-n8n.html"
-  },
-  {
-   "title": "Govt to Summon Meta Over WhatsApp’s AI Agent Ban: Vaishnaw",
-   "source": "Deccan Chronicle",
-   "url": "https://news.google.com/rss/articles/CBMi0gFBVV95cUxOWU1FWjdvWGFobDVMQkM2Q3drc0lrSTlaVWw2c0pIMFBnNjVZMVdZNVNlNTlPMjdGcmF0dl9tYkZzWDI4YjBqZEpQakVIZF9RbGlnY0hHLUZnY0pHNW5iOHBhNzdVdTBlc0ZCVjFLQ08zb1lldFpYTDVSUUZ0akM2T0FSa3NVS0pyaFZGd1BKZl92MTNzNThJMnlfWFcwSEdQRG9KZjJDcVhQQ2JpLUR3UmRrVHlNLTRycTAtNXZ6Nk1LTkFiT05kZnRKRnBDUUJpTmfSAdcBQVVfeXFMT3FPRGhXYVB3UGlRM3h3eDNmRjJmU29JYVNxeGhKRGJJSElyVkdtMHFaNTNzZ2hjSlN2cDY4b0tpcWlCR2lINGdQTEt3bXNMSXFVZV9kOUxXM0tNcHNHTXRnLTZLbzVJOS00b2hnOXdLQjJ5TVVvQUNPb25QU25DQmNBaXBmOXFqNFB0WEpQaG1icDRJQXY0WFhJT0lkYllEUXpidWNCdzNHZ2g3SlBua0ozTElRTENBQ196N2hlRXc3S1l4LXNiQmhDTWFPSXpzc2VCT0hLU1E?oc=5",
-   "date": "2026-12-18T10:28:34Z",
-   "tool": "agent",
-   "page": "news/2026/12/govt-to-summon-meta-over-whatsapp-s-ai-agent-ban-vaishnaw.html"
-  },
-  {
-   "title": "John Lewis tests sponsored AI agent in ChatGPT ads",
-   "source": "Marketing Tech News",
-   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxNa0VONk1xd1N0eG9rekpCUnphVmlwaHU5SWtTUG9TRlc4Um9HMHgtY1NCQy1Jcjk2ZVFtczlaZldSRm9aSklTeWtkS0tKbUwxdUtHTmtiaG9UbGpWLVpua19aeF93d1NFZm9IdXcxazR3aWdXV0pXYzhzQ1BnY0NsQk1nTDNWUGRi?oc=5",
-   "date": "2026-12-18T10:14:15Z",
-   "tool": "agent",
-   "page": "news/2026/12/john-lewis-tests-sponsored-ai-agent-in-chatgpt-ads.html"
-  },
-  {
-   "title": "What Is CLAWD Crypto? Base AI Agent Advertises $1 Audits",
-   "source": "Bitcoin Foundation",
-   "url": "https://news.google.com/rss/articles/CBMioAFBVV95cUxQanNsLWNSM3c2Z0ctWTJQMjVYUkZuMG9QZHN4bG5rZFNLSTdZbDRGNE52YmdLaHc4ZzFOWmZka0xxbmJIOVBPX0dxZGpDcHJid2U5MmZ4NkpWZWtUSE9kMTh0T1RUU2FTVGl1ZzBOUWhEQ3NycFJtakFuR0JVMUZ0V0loQ085MXVHZjF6SnhwNjUycjdxTmlPRkdBYUJPRTJD?oc=5",
-   "date": "2026-12-18T09:56:50Z",
-   "tool": "agent",
-   "page": "news/2026/12/what-is-clawd-crypto-base-ai-agent-advertises-1-audits.html"
-  },
-  {
-   "title": "Strix Skills et MCP : pilotez Strix depuis des agents de codage",
-   "source": "OrcaRouter",
-   "url": "https://news.google.com/rss/articles/CBMiZEFVX3lxTE1rMVFfNy1SZ2VOUWpEekxzMFZnNUo1X0NlWF9TTm11TWd6SnRrQzA1cFhKMmN5Y3gwWXdQaldQb2Z0aFAtT29lcXBHa1JVb2ZNUndkdjBwUXY5dFdLU2VFaVRac3k?oc=5",
-   "date": "2026-12-18T09:45:51Z",
-   "tool": "skills",
-   "page": "news/2026/12/strix-skills-et-mcp-pilotez-strix-depuis-des-agents-de-codage.html"
-  },
-  {
-   "title": "South Korea Plans AI Agent Guidelines: Platforms Should Not Use Access Limits to…",
-   "source": "Tech Times",
-   "url": "https://news.google.com/rss/articles/CBMi3wFBVV95cUxORmllSXpkU2dhVXJyN08xMkFGSDhUVGhIRlNtX3lhd3ZQUUNqeW54YjVpYTktMFQ2ZDIzelYtaVlCbklVOXVUTTl2ZlJWTUNoWDFFSGVnNlhZdmU0YUR1ZjRiSDFNalhOWmI5eGY0YVBuQ2xRNXUzaVVFazdScV81cXZRdEtObDlFb0NGQndwSmtPNkNNSHJ4VWVHdFR6Qkx5a041TnpuRzJkUkRxaURxWHljSGJzZXJRSjZHcGo2ZHRzNW9JM2o4Um02VjhnTzBXaEdFVmJoUjBkaXZGT0Uw?oc=5",
-   "date": "2026-12-18T09:26:04Z",
-   "tool": "agent",
-   "page": "news/2026/12/south-korea-plans-ai-agent-guidelines-platforms-should-not-use-access.html"
-  },
-  {
-   "title": "Amazon Connect Adds AI Agent Traces for Chat",
+   "title": "Panzura Nexus MCP Server Opens Files to AI Agents",
    "source": "remio",
-   "url": "https://news.google.com/rss/articles/CBMif0FVX3lxTE5PaGFLTlJ3a2RKbXZBemlHd1FqWEtkOTVXcmE1RGZtY2ZVMFBOdkxZcFhaTXpic203VFRMMHpHSGpBZ29WRTZuNXdLWWI3bUQycHlvTXhnTHFGbmE4ZHRySGlsLUtpUDVINnp3SXFQWk9EQ2d2ZXVkSm1WdWt5RE0?oc=5",
-   "date": "2026-12-18T09:02:25Z",
-   "tool": "remio",
-   "page": "news/2026/12/amazon-connect-adds-ai-agent-traces-for-chat.html"
+   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNk41ZGVBcGNVcUdEQTdMZGxYQnRXZVE1ZDFZaEZ6bHllUG5CZE9kWHp5OFRvOG5wTHJoancxNk9La1BxWU1Hb2dSY2VhSHNZeEVjaUZlUE5jTExsakk3NjY2WU5ob1c4Vms5XzJaVERJMnYtZU8tSEhNQVViWjBtSTF4TE8xdw?oc=5",
+   "date": "2026-12-19T08:49:30Z",
+   "tool": "mcp-server"
+  },
+  {
+   "title": "Claude Code v2.1.353 Makes MCP Skills Generally Available",
+   "source": "remio",
+   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOV1gzN2c2YXRETGRxVXV6LXNHOUJSVHN2NzVCZGtVX1NPU0d1S29OQjRrWkRwUE1UTGMxYjltOGdwMHFJZVJMZUZ1U3BCNFZHRGNMcFRmVk16dzljbVd6b0Z1WjNDQkpnUTRzQ3lhelB1MGxPRjNUM3ZoOEFvWkt3UHY3R2JEVHpITnl4NEtPUm8?oc=5",
+   "date": "2026-12-19T08:49:30Z",
+   "tool": "claude-code"
+  },
+  {
+   "title": "Zoho Campaigns adds native WhatsApp marketing and AI agent integration for Indian…",
+   "source": "MediaNews4U",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVlFpNFlpaklROVlGaXEtN2hyYW0zLU1ibkpjZ2YxQUNBRDAwQXM4R2xWS3hnczU1ODdralNxWTIwN2h3amFPUXhfT1lDS1otbGh1OEprUER3ZEZjMUhCbnc1cUF5SUpmb2ZWQ2NJUmhoZERLbkl3U1RGdDlXajB6el9McENFcnlwdW1tTUdMQzFOMk1vTDZQOXBzVjJ6bjdSZmVpTWJOWFdzdDdIdTJOUnJfTVZHUm00Q1Jqdlhn?oc=5",
+   "date": "2026-12-19T08:22:20Z",
+   "tool": "agent"
+  },
+  {
+   "title": "Robinhood Opens AI Agent Auto-Trading, Grok Can Place Orders Without Human Review",
+   "source": "BigGo Finance",
+   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9rUzMxcDIyUWVEUUxiXzJKU0o5ckNZVjR6U1pUS0k0WXY5STlzYUZsUzl3WDBvSXNtaURZXzhPLUhQZnZ2Q1ZvNzh3R19XSmFCOHRsQWxfeUk0Ty1MWUlJbVJmRTh5cXRfSURhRDZkMjlUcmtqOFE?oc=5",
+   "date": "2026-12-19T07:25:00Z",
+   "tool": "agent"
+  },
+  {
+   "title": "Who Signed Off on That AI Agent's Action?",
+   "source": "HackerNoon",
+   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1UWkNOVkt1NDVCZzdRMHZ0YXk5SlpmUkhmNUlPRW95MEJjT1NnTm93Rk5kdGVhVW9pd0hvTmdBeTV0ZXVPeU9LUm5ZczNnTUkwcU51dUxCWDJYZVBISjNnckdWOVFGN3Y2eW00SHVPVQ?oc=5",
+   "date": "2026-12-19T06:15:49Z",
+   "tool": "agent"
+  },
+  {
+   "title": "Coinbase Unveils AI Agent Plan for Nearly Every App Function",
+   "source": "Bitcoin News",
+   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbXc2aFNsOUNYSjB6YmVXSGlwcVJYcUtZNkNNRnlpZ1BmYm1QdUV1VF84VXFJWUh4dTRLS1BBV2lnMDRxbWVZdDZWT0xfN2lCZElUdFg3eVY2NXFIbnJzbWpnNWI5UmYyVG5GSF9pQk5vWXRsRUY3WGhkQlNnRUwxc0lkcnhuY1Zvc19sMVAwc3FrMmVKOVAyN2dxN1Q?oc=5",
+   "date": "2026-12-19T02:30:00Z",
+   "tool": "agent"
+  },
+  {
+   "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
+   "date": "2026-12-16T22:15:17Z",
+   "tool": "agent"
   }
  ]
 }

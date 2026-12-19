@@ -470,5 +470,37 @@
   "reason": "no response",
   "first_failed": "2026-12-16",
   "queued_on": "2026-12-18"
+ },
+ {
+  "slug": "tiktokapi-io-mcp-server",
+  "name": "TikTokAPI.io MCP Server",
+  "email": null,
+  "reason": "HTTP 410",
+  "first_failed": "2026-12-19",
+  "queued_on": "2026-12-19"
+ },
+ {
+  "slug": "claude-ops",
+  "name": "Claude Ops",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-17",
+  "queued_on": "2026-12-19"
+ },
+ {
+  "slug": "nl-ledger",
+  "name": "NL Ledger",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-19",
+  "queued_on": "2026-12-19"
+ },
+ {
+  "slug": "rogue",
+  "name": "Rogue",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-19",
+  "queued_on": "2026-12-19"
  }
 ]

@@ -61,5 +61,68 @@
     "domains": ["onehop.ai"],
     "declined_on": "2026-12-05",
     "reason": "model reseller gateway"
+  },
+  {
+    "slug": "sipplay",
+    "name": "Sipplay",
+    "domains": ["sipplay.ai"],
+    "declined_on": "2026-12-18",
+    "reason": "AI character romance/roleplay site outside directory scope"
+  },
+  {
+    "slug": "autroly",
+    "name": "Autroly",
+    "domains": ["autroly.com"],
+    "declined_on": "2026-12-18",
+    "reason": "human-reviewed manual consulting service, not a self-serve AI tool"
+  },
+  {
+    "slug": "kling-4-0",
+    "name": "Kling 4.0",
+    "domains": ["kling4.tv"],
+    "declined_on": "2026-12-18",
+    "reason": "unofficial third-party wrapper using Kling AI model branding"
+  },
+  {
+    "slug": "happywanai",
+    "name": "HappyWanAI",
+    "domains": ["happy-wan-ai.com"],
+    "declined_on": "2026-12-18",
+    "reason": "unofficial third-party wrapper using Alibaba HappyWan model branding"
+  },
+  {
+    "slug": "happy-wan-app",
+    "name": "Happy Wan (happy-wan.app)",
+    "domains": ["happy-wan.app"],
+    "declined_on": "2026-12-18",
+    "reason": "unofficial third-party wrapper using Alibaba HappyWan model branding"
+  },
+  {
+    "slug": "happywanhub",
+    "name": "HappyWanHub",
+    "domains": ["happywanhub.com"],
+    "declined_on": "2026-12-18",
+    "reason": "unofficial third-party wrapper using Alibaba HappyWan model branding"
+  },
+  {
+    "slug": "imageupscale-com",
+    "name": "ImageUpscale.com",
+    "domains": ["imageupscale.com"],
+    "declined_on": "2026-12-18",
+    "reason": "duplicate ImageUpscale listing name; imageupscale.app was selected"
+  },
+  {
+    "slug": "orluna-agentfi",
+    "name": "Orluna AgentFi",
+    "domains": ["orluna.xyz"],
+    "declined_on": "2026-12-18",
+    "reason": "crypto token presale landing page, not a live AI agent or tool"
+  },
+  {
+    "slug": "poly-phone-coding",
+    "name": "Poly — Phone Coding",
+    "domains": ["polyhelper.ai"],
+    "declined_on": "2026-12-18",
+    "reason": "workflow guide for using other AI apps, not a live standalone AI tool"
   }
 ]
