@@ -5,6 +5,11 @@ Guard files are the pre-publish audit, its snapshot, the workflow files, the
 guardrail and guard scripts, the declined-submission check, and the publish
 gate. A pull request that does not touch one of those paths passes.
 
+One narrow exception: a change whose only guard file is
+scripts/test_check_declined.py and which strictly appends string-literal
+slugs to the expected list in test_seed_lists_the_declines passes without
+the label. Any other edit to that file still needs it.
+
 A pull request that does touch one passes only when the pull request has the
 label owner-approved and the issue events show that GitHub user Clampdown-web
 added that label. The events come from the issue events API. The token is
@@ -19,6 +24,8 @@ Exit 0 means the pull request may proceed. Exit 1 prints the reason.
 
 from __future__ import annotations
 
+import ast
+import copy
 import json
 import os
 import re
@@ -50,6 +57,7 @@ PREFIX_GUARDS = (
 _SHA = re.compile(r"^[0-9a-f]{40}$")
 _REPOSITORY = re.compile(r"^[A-Za-z0-9_.-]+/[A-Za-z0-9_.-]+$")
 _MAX_PAGES = 50
+DECLINE_TEST = "scripts/test_check_declined.py"
 
 
 class ApprovalError(Exception):
@@ -111,6 +119,94 @@ def changed_paths(repo: Path, base: str, head: str) -> list[str]:
         tail = detail[-1] if detail else f"exit {proc.returncode}"
         raise ApprovalError(f"git diff failed ({tail})")
     return parse_name_status(proc.stdout)
+
+
+def _decline_slug_list(tree: ast.Module) -> ast.List | None:
+    """The expected slug list in test_seed_lists_the_declines, or None.
+
+    It is the list compared against [row["slug"] for row in rows] in an
+    assertEqual call inside that one function. Anything ambiguous (zero or
+    several matches, non-string entries) returns None so the caller fails
+    closed and still requires the label.
+    """
+    functions = [
+        node for node in ast.walk(tree)
+        if isinstance(node, ast.FunctionDef) and node.name == "test_seed_lists_the_declines"
+    ]
+    if len(functions) != 1:
+        return None
+    found = []
+    for node in ast.walk(functions[0]):
+        if not isinstance(node, ast.Call) or len(node.args) != 2 or node.keywords:
+            continue
+        func = node.func
+        if not isinstance(func, ast.Attribute) or func.attr != "assertEqual":
+            continue
+        actual, expected = node.args
+        if not isinstance(actual, ast.ListComp) or not isinstance(expected, ast.List):
+            continue
+        elt = actual.elt
+        if not isinstance(elt, ast.Subscript):
+            continue
+        key = elt.slice
+        if not isinstance(key, ast.Constant) or key.value != "slug":
+            continue
+        if not all(isinstance(item, ast.Constant) and isinstance(item.value, str)
+                   for item in expected.elts):
+            return None
+        found.append(expected)
+    return found[0] if len(found) == 1 else None
+
+
+def append_only_decline_slugs(base_source: str, head_source: str) -> bool:
+    """True only for a strict append of slug literals to the expected list.
+
+    The two modules must be identical as ASTs once that one list is emptied,
+    so any logic, assertion, import, or other-function change fails. The
+    head list must keep every base slug in order and add at least one more
+    at the end; removals, alterations, and mid-list insertions fail.
+    """
+    try:
+        base_tree = ast.parse(base_source)
+        head_tree = ast.parse(head_source)
+    except (SyntaxError, ValueError):
+        return False
+    base_list = _decline_slug_list(base_tree)
+    head_list = _decline_slug_list(head_tree)
+    if base_list is None or head_list is None:
+        return False
+    base_slugs = [item.value for item in base_list.elts]
+    head_slugs = [item.value for item in head_list.elts]
+    if len(head_slugs) <= len(base_slugs):
+        return False
+    if head_slugs[:len(base_slugs)] != base_slugs:
+        return False
+    base_copy = copy.deepcopy(base_tree)
+    head_copy = copy.deepcopy(head_tree)
+    _decline_slug_list(base_copy).elts = []
+    _decline_slug_list(head_copy).elts = []
+    return ast.dump(base_copy) == ast.dump(head_copy)
+
+
+def _file_at(repo: Path, sha: str, path: str) -> str | None:
+    if not _SHA.fullmatch(sha or ""):
+        return None
+    proc = subprocess.run(
+        ["git", "-C", str(repo), "show", f"{sha}:{path}"],
+        capture_output=True, text=True, check=False,
+    )
+    return proc.stdout if proc.returncode == 0 else None
+
+
+def decline_append_only(repo: Path, base: str, head: str, paths: list[str]) -> bool:
+    """The exemption applies only when the decline test is the sole guard file."""
+    if guard_files(paths) != [DECLINE_TEST]:
+        return False
+    base_source = _file_at(repo, base, DECLINE_TEST)
+    head_source = _file_at(repo, head, DECLINE_TEST)
+    if base_source is None or head_source is None:
+        return False
+    return append_only_decline_slugs(base_source, head_source)
 
 
 def _label_names(labels: list) -> set[str]:
@@ -258,10 +354,13 @@ def urllib_fetch(url: str, token: str) -> tuple[int, str, str]:
         raise ApprovalError("GitHub API could not be reached") from None
 
 
-def judge(paths: list[str], repository: str, number: str, token: str, fetch) -> tuple[int, str]:
+def judge(paths: list[str], repository: str, number: str, token: str, fetch,
+          decline_append_only_change: bool = False) -> tuple[int, str]:
     guards = guard_files(paths)
     if not guards:
         return 0, "owner-approval: no guard files changed"
+    if decline_append_only_change and guards == [DECLINE_TEST]:
+        return 0, "owner-approval: append-only decline slug addition, no label needed"
     listed = "\n".join(f"  {path}" for path in guards)
     if not token:
         return 1, "owner-approval: guard files changed and GITHUB_TOKEN is missing\n" + listed
@@ -292,6 +391,12 @@ def main() -> int:
             os.environ.get("PR_NUMBER", ""),
             token,
             urllib_fetch,
+            decline_append_only(
+                REPO,
+                os.environ.get("BASE_SHA", ""),
+                os.environ.get("HEAD_SHA", ""),
+                paths,
+            ),
         )
     except ApprovalError as exc:
         print(_scrub(f"owner-approval: {exc}", token))

@@ -305,6 +305,73 @@ class ApiTests(unittest.TestCase):
         self.assertIn("scripts/publish_gate.py", owner_approval.guard_files(paths))
 
 
+DECLINE_BASE = """import unittest
+
+
+class CheckDeclinedTest(unittest.TestCase):
+    def test_other(self):
+        self.assertEqual(1, 1)
+
+    def test_seed_lists_the_declines(self):
+        rows = []
+        self.assertEqual(
+            [row["slug"] for row in rows],
+            ["affine", "onehop"],
+        )
+        self.assertTrue(rows)
+"""
+
+
+class DeclineAppendOnlyTests(unittest.TestCase):
+    def _judge(self, head, paths=None):
+        def fetch(url, token):
+            raise AssertionError(url)
+
+        return owner_approval.judge(
+            paths or ["scripts/test_check_declined.py", "data/declined_tools.json"],
+            REPO, "7", "", fetch,
+            owner_approval.append_only_decline_slugs(DECLINE_BASE, head),
+        )
+
+    def test_append_only_slug_addition_passes_without_the_label(self):
+        head = DECLINE_BASE.replace('"affine", "onehop"', '"affine", "onehop", "newslug"')
+        self.assertTrue(owner_approval.append_only_decline_slugs(DECLINE_BASE, head))
+        code, message = self._judge(head)
+        self.assertEqual(code, 0, message)
+        self.assertIn("append-only decline slug", message)
+
+    def test_removing_or_altering_a_slug_still_fails(self):
+        for head in (
+            DECLINE_BASE.replace('"affine", "onehop"', '"affine"'),
+            DECLINE_BASE.replace('"onehop"', '"onehop-renamed"'),
+            DECLINE_BASE.replace('"affine", "onehop"', '"affine", "newslug", "onehop"'),
+        ):
+            self.assertFalse(owner_approval.append_only_decline_slugs(DECLINE_BASE, head))
+            code, _message = self._judge(head)
+            self.assertEqual(code, 1)
+
+    def test_editing_logic_or_another_function_still_fails(self):
+        appended = DECLINE_BASE.replace('"affine", "onehop"', '"affine", "onehop", "newslug"')
+        for head in (
+            appended.replace("self.assertTrue(rows)", "self.assertTrue(True)"),
+            appended.replace("self.assertEqual(1, 1)", "self.assertEqual(1, 2)"),
+            appended.replace("import unittest", "import unittest\nimport os"),
+        ):
+            self.assertFalse(owner_approval.append_only_decline_slugs(DECLINE_BASE, head))
+            code, _message = self._judge(head)
+            self.assertEqual(code, 1)
+
+    def test_append_only_addition_plus_another_guard_file_still_fails(self):
+        head = DECLINE_BASE.replace('"affine", "onehop"', '"affine", "onehop", "newslug"')
+        self.assertTrue(owner_approval.append_only_decline_slugs(DECLINE_BASE, head))
+        code, message = self._judge(
+            head,
+            ["scripts/test_check_declined.py", "scripts/guards/owner_approval.py"],
+        )
+        self.assertEqual(code, 1)
+        self.assertIn("scripts/guards/owner_approval.py", message)
+
+
 class WorkflowTests(unittest.TestCase):
     def test_workflow_triggers_on_the_label_events_and_stays_read_only(self):
         text = (ROOT / ".github" / "workflows" / "owner-approval.yml").read_text(encoding="utf-8")
