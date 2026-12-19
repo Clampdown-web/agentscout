@@ -339,3 +339,21 @@ footer.footcols .footpop a{display:inline-flex;align-items:center;justify-conten
   footer.footcols .footpop{gap:2px 14px;padding:10px 14px}
   footer.footcols .footpop-label{flex-basis:70px;font-size:11px}
 }
+/* Mobile footer links: two-column vertical stacked layout (Draft PR #389, Dec 18 2026).
+   Phones and tablets only (<1100px). Desktop keeps the flattened horizontal rows.
+   .footgrid becomes display:contents so the "Popular lists / Cursor alternatives" span
+   and the bordered Popular lists box can sit side by side as two columns. */
+@media(max-width:1099px){
+  footer.footcols .wrap{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:20px;row-gap:22px;align-items:start}
+  footer.footcols .wrap>.nlfoot,footer.footcols .wrap>.footbase{grid-column:1 / -1}
+  footer.footcols .footgrid{display:contents}
+  footer.footcols .footcol{display:flex;flex-flow:column nowrap;align-items:stretch;min-width:0;max-width:none;text-align:left;gap:0}
+  footer.footcols .footcol h2{flex:none;width:auto;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:12px;letter-spacing:.06em;text-align:left}
+  footer.footcols .footcol a{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:6px 0;font-size:14.5px;line-height:1.3;text-align:left;overflow-wrap:anywhere}
+  footer.footcols .footspan{grid-column:1;display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;padding-left:0;gap:0;min-width:0}
+  footer.footcols .footspan::before{content:"More lists";display:block;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:12px;font-weight:650;letter-spacing:.06em;text-transform:uppercase;color:var(--faint)}
+  footer.footcols .footspan a{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:6px 0;font-size:14.5px;text-align:left}
+  footer.footcols .footpop{grid-column:2;display:flex;flex-flow:column nowrap;align-items:stretch;justify-content:flex-start;width:auto;min-width:0;margin:0;padding:0;gap:0;border:0;border-radius:0;background:none;text-align:left}
+  footer.footcols .footpop-label{display:block;flex:none;width:auto;margin:0 0 6px;padding-bottom:6px;border-bottom:1px solid var(--line);font-size:12px;text-align:left}
+  footer.footcols .footpop a{display:flex;align-items:center;justify-content:flex-start;width:100%;min-height:44px;padding:6px 0;font-size:14.5px;line-height:1.3;text-align:left;overflow-wrap:anywhere}
+}
