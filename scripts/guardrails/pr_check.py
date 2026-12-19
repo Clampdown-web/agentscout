@@ -80,6 +80,18 @@ PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
         ["python3", "scripts/guardrails/run_builder.py", "build_featured"],
         ["index.html", "categories"],
     ),
+    # build_fonts.py run() rewrites data/detail.tpl and every HTML page
+    # in place (self-hosted Inter preload + CSP hosts), skipping
+    # outreach-tracker.html, which it never generates. It is idempotent
+    # and timestamp-stable, so re-running it on the PR head proves a
+    # fonts-only change (e.g. a CodeQL URL-check fix) byte-identical, or
+    # fails closed when the rebuild would change any page. The diff
+    # pathspec "*.html" is recursive in git and covers every page the
+    # walk can touch; detail.tpl is the one non-HTML output.
+    "build_fonts.py": (
+        ["python3", "scripts/guardrails/run_builder.py", "build_fonts"],
+        ["*.html", "data/detail.tpl"],
+    ),
     # build_site.py / build_extras.py have no narrow entry point (the full
     # build is out, see above). The badge driver re-applies ONLY the
     # Sponsored-badge insertion -- the one builder change in PR #308 -- to

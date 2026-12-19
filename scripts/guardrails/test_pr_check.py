@@ -655,6 +655,70 @@ class ProofWaiverTest(unittest.TestCase):
         self.assertIn("data/mcp-health/summary.json", failures[0])
         self.assertIn("does not update the pages", failures[0])
 
+    # build_fonts.py has a real PROOF_COMMANDS entry (no fixture
+    # registration): run_builder re-runs its run(), which rewrites every
+    # HTML page plus data/detail.tpl. The fixture builder below mimics
+    # that shape -- a root page, a nested page, and the template -- so
+    # these tests prove the registered command and its diff pathspecs
+    # ("*.html" recursive, plus data/detail.tpl) waive a byte-identical
+    # rebuild and keep the failure when any output would change.
+    FONTS_PAGE = "<!doctype html><html><body><p>fonts</p></body></html>\n"
+    FONTS_TPL = "<html><body>{{detail}}</body></html>\n"
+    FONTS_BUILDER_V1 = (
+        "from pathlib import Path\n\n\n"
+        "def run():\n"
+        f"    Path('index.html').write_text({FONTS_PAGE!r}, encoding='utf-8')\n"
+        f"    Path('tools/page.html').write_text({FONTS_PAGE!r}, encoding='utf-8')\n"
+        f"    Path('data/detail.tpl').write_text({FONTS_TPL!r}, encoding='utf-8')\n"
+    )
+    # Same output as V1, refactored into a helper: the proof must waive.
+    FONTS_BUILDER_V2_SAME = (
+        "from pathlib import Path\n\n\n"
+        "def _write(rel, text):\n"
+        "    Path(rel).write_text(text, encoding='utf-8')\n\n\n"
+        "def run():\n"
+        f"    _write('index.html', {FONTS_PAGE!r})\n"
+        f"    _write('tools/page.html', {FONTS_PAGE!r})\n"
+        f"    _write('data/detail.tpl', {FONTS_TPL!r})\n"
+    )
+    # Nested page output differs: the "*.html" diff must catch it.
+    FONTS_BUILDER_V2_CHANGED = FONTS_BUILDER_V2_SAME.replace(
+        "'tools/page.html', " + repr(FONTS_PAGE),
+        "'tools/page.html', " + repr(FONTS_PAGE.replace("fonts", "fonts v2")),
+    )
+    RUN_BUILDER_STUB = (
+        "import importlib, sys\n"
+        "sys.path.insert(0, '.')\n"
+        "importlib.import_module(sys.argv[1]).run()\n"
+    )
+
+    def _seed_fonts(self) -> None:
+        self.repo.write("README.md", "seed\n")
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.write("scripts/guardrails/run_builder.py", self.RUN_BUILDER_STUB)
+        self.repo.write("build_fonts.py", self.FONTS_BUILDER_V1)
+        self.repo.write("index.html", self.FONTS_PAGE)
+        self.repo.write("tools/page.html", self.FONTS_PAGE)
+        self.repo.write("data/detail.tpl", self.FONTS_TPL)
+        self.repo.commit("seed fonts fixture", YESTERDAY_STAMP)
+
+    def test_build_fonts_identical_rebuild_passes(self) -> None:
+        self._seed_fonts()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("build_fonts.py", self.FONTS_BUILDER_V2_SAME)
+        self.repo.commit("refactor build_fonts, same output", TODAY_STAMP)
+        self.assertEqual(self._failures(), [])
+
+    def test_build_fonts_changed_rebuild_fails(self) -> None:
+        self._seed_fonts()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("build_fonts.py", self.FONTS_BUILDER_V2_CHANGED)
+        self.repo.commit("build_fonts now writes different pages", TODAY_STAMP)
+        failures = self._failures()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("build_fonts.py", failures[0])
+        self.assertIn("does not update the pages", failures[0])
+
 
 class LiveCheckTest(unittest.TestCase):
     def setUp(self) -> None:
