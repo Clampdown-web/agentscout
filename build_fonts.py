@@ -2,6 +2,7 @@
 Replaces the Google Fonts <link>s with a preload of the latin subset and drops the Google hosts from the CSP.
 Idempotent; runs at the end of build_site.py over every HTML page and the detail template."""
 import os,re
+from urllib.parse import urlparse
 OLD=re.compile(r'<link rel="preconnect" href="https://fonts\.googleapis\.com">\s*<link rel="preconnect" href="https://fonts\.gstatic\.com" crossorigin>\s*<link href="https://fonts\.googleapis\.com/css2\?family=Inter[^"]*" rel="stylesheet">|<link href="https://fonts\.googleapis\.com/css2\?family=Inter[^"]*" rel="stylesheet">')
 CSS=re.compile(r'<link rel="stylesheet" href="([^"]*?)styles\.css')
 def fix(s, boost_font=False):
@@ -22,6 +23,6 @@ def run():
         if f=="outreach-tracker.html": continue
         s=open(f).read(); t=fix(s, boost_font=(f=="index.html"))
         if t!=s: open(f,"w").write(t); n+=1
-        if "fonts.googleapis.com" in t: left.append(f)
+        if any(urlparse(h).hostname=="fonts.googleapis.com" for h in re.findall(r'href=["\x27]([^"\x27]+)["\x27]',t)): left.append(f)
     print(f"fonts: self-hosted Inter on {n} files" + (f"; still on Google Fonts: {left[:5]}" if left else ""))
 if __name__=="__main__": run()

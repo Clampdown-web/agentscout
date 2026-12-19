@@ -16,7 +16,7 @@ export function scoreListing({ html = "", llmsStatus = 0, llmsText = "", listed 
   const pitch = meta(html, "description") || meta(html, "og:description");
   const og = meta(html, "og:image");
   const jsonLd = /<script[^>]+type=["']application\/ld\+json["']/i.test(html);
-  const pricing = /(?:\$\s?\d|\bpricing\b|\bfree\b|\b\/mo\b|\bper month\b|\bpaid plan\b)/i.test(html.replace(/<script[\s\S]*?<\/script>/gi, " ").replace(/<style[\s\S]*?<\/style>/gi, " "));
+  const pricing = /(?:\$\s?\d|\bpricing\b|\bfree\b|\b\/mo\b|\bper month\b|\bpaid plan\b)/i.test(html.replace(/<script[\s\S]*?<\/script[^>]*>/gi, " ").replace(/<style[\s\S]*?<\/style[^>]*>/gi, " "));
   const llms = llmsStatus >= 200 && llmsStatus < 300 && String(llmsText || "").trim().length > 20;
   const checks = [
     { id: "title", label: "Title", ok: title.length >= 15 && title.length <= 70, points: 15, fix: title ? `Title is ${title.length} characters. Aim for about 15–70.` : "Add a <title> that says what the tool is." },

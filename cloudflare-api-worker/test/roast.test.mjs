@@ -4,6 +4,13 @@ import worker, { CATALOG_CACHE_TTL_SECONDS, MAX_CATALOG_BYTES, expireCatalogCach
 
 const MAX_BYTES = 512_000;
 
+// Parse URLs and compare components exactly (no substring host/path checks).
+function urlParts(url) { try { return new URL(url); } catch { return null; } }
+function isDnsUrl(url) { const u = urlParts(url); return !!u && u.protocol === "https:" && u.hostname === "cloudflare-dns.com"; }
+function isLlmsUrl(url) { const u = urlParts(url); return !!u && u.pathname === "/llms.txt"; }
+function isCatalogUrl(url) { const u = urlParts(url); return !!u && u.pathname === "/api/tools.json"; }
+function hasExact(list, value) { return list.some((item) => item === value); }
+
 function kv() {
   const store = new Map();
   return {
@@ -56,9 +63,9 @@ describe("roast body limit", { concurrency: false }, () => {
     globalThis.fetch = async (input) => {
       const url = String(input);
       calls.push(url);
-      if (url.startsWith("https://cloudflare-dns.com/")) return dns("1.1.1.1");
-      if (url.endsWith("/llms.txt")) return new Response("missing", { status: 404, headers: { "content-type": "text/plain" } });
-      if (url.includes("/api/tools.json")) return new Response("[]", { status: 200, headers: { "content-type": "application/json" } });
+      if (isDnsUrl(url)) return dns("1.1.1.1");
+      if (isLlmsUrl(url)) return new Response("missing", { status: 404, headers: { "content-type": "text/plain" } });
+      if (isCatalogUrl(url)) return new Response("[]", { status: 200, headers: { "content-type": "application/json" } });
       const stream = new ReadableStream({
         pull(controller) {
           if (state.pulled >= bytes.length) {
@@ -92,9 +99,9 @@ describe("roast body limit", { concurrency: false }, () => {
       assert.equal(body.checks.find((c) => c.id === "jsonld").ok, true);
       assert.equal(body.error, undefined);
       assert.equal(state.cancelled, true);
-      const fetched = calls.filter((url) => !url.startsWith("https://cloudflare-dns.com/"));
-      assert.ok(fetched.includes("https://large.example/"));
-      assert.equal(fetched.includes("https://1.1.1.1/"), false);
+      const fetched = calls.filter((url) => !isDnsUrl(url));
+      assert.ok(hasExact(fetched, "https://large.example/"));
+      assert.equal(hasExact(fetched, "https://1.1.1.1/"), false);
       assert.ok(state.pulled < bytes.length);
       assert.ok(state.pulled <= MAX_BYTES + chunkSize * 2);
     } finally {
@@ -108,7 +115,7 @@ describe("roast body limit", { concurrency: false }, () => {
     globalThis.fetch = async (input) => {
       const url = String(input);
       calls.push(url);
-      if (url.startsWith("https://cloudflare-dns.com/")) return dns("10.0.0.1");
+      if (isDnsUrl(url)) return dns("10.0.0.1");
       throw new Error("fetched " + url);
     };
     try {
@@ -125,7 +132,7 @@ describe("roast body limit", { concurrency: false }, () => {
       const resolvedBody = await resolved.json();
       assert.equal(resolvedBody.error, "That host resolves to a blocked address.");
       assert.ok(calls.length > 0);
-      assert.ok(calls.every((url) => url.startsWith("https://cloudflare-dns.com/")));
+      assert.ok(calls.every((url) => isDnsUrl(url)));
     } finally {
       globalThis.fetch = previous;
     }
@@ -135,8 +142,8 @@ describe("roast body limit", { concurrency: false }, () => {
     const previous = globalThis.fetch;
     globalThis.fetch = async (input) => {
       const url = String(input);
-      if (url.startsWith("https://cloudflare-dns.com/")) return dns("1.1.1.1");
-      if (url.endsWith("/llms.txt") || url.includes("/api/tools.json")) {
+      if (isDnsUrl(url)) return dns("1.1.1.1");
+      if (isLlmsUrl(url) || isCatalogUrl(url)) {
         throw new Error("should not fetch " + url);
       }
       return new Response("", { status: 200, headers: { "content-type": "text/html; charset=utf-8" } });
@@ -179,7 +186,7 @@ describe("roast body limit", { concurrency: false }, () => {
     globalThis.fetch = async (input) => {
       const url = String(input);
       calls.push(url);
-      if (url.startsWith("https://cloudflare-dns.com/")) return dns("1.1.1.1");
+      if (isDnsUrl(url)) return dns("1.1.1.1");
       const response = new Response("<title>Example</title>", { status: 200 });
       Object.defineProperty(response, "peerAddress", { value: "10.0.0.1" });
       return response;
@@ -188,7 +195,7 @@ describe("roast body limit", { concurrency: false }, () => {
       const res = await roast("https://pinned.example/pricing", "203.0.113.44");
       assert.equal(res.status, 400);
       assert.equal((await res.json()).error, "That host resolves to a blocked address.");
-      const fetched = calls.filter((url) => !url.startsWith("https://cloudflare-dns.com/"));
+      const fetched = calls.filter((url) => !isDnsUrl(url));
       assert.deepEqual(fetched, ["https://pinned.example/pricing"]);
     } finally {
       globalThis.fetch = previous;
@@ -201,7 +208,7 @@ describe("roast body limit", { concurrency: false }, () => {
     globalThis.fetch = async (input) => {
       const url = String(input);
       calls.push(url);
-      if (url.startsWith("https://cloudflare-dns.com/")) {
+      if (isDnsUrl(url)) {
         const name = new URL(url).searchParams.get("name");
         return dns(name === "evil.example" ? "10.0.0.1" : "1.1.1.1");
       }
@@ -217,8 +224,8 @@ describe("roast body limit", { concurrency: false }, () => {
       if (url === "https://hop.example/landed") {
         return new Response("<title>Landed</title>", { status: 200, headers: { "content-type": "text/html" } });
       }
-      if (url.endsWith("/llms.txt")) return new Response("missing", { status: 404 });
-      if (url.includes("/api/tools.json")) return new Response("[]", { status: 200, headers: { "content-type": "application/json" } });
+      if (isLlmsUrl(url)) return new Response("missing", { status: 404 });
+      if (isCatalogUrl(url)) return new Response("[]", { status: 200, headers: { "content-type": "application/json" } });
       throw new Error("fetched " + url);
     };
     try {
@@ -231,12 +238,12 @@ describe("roast body limit", { concurrency: false }, () => {
       const followed = await roast("https://hop.example/", "203.0.113.47");
       assert.equal(followed.status, 200);
       assert.equal((await followed.json()).final_url, "https://hop.example/landed");
-      const fetched = calls.filter((url) => !url.startsWith("https://cloudflare-dns.com/") && !url.includes("/api/tools.json"));
-      assert.equal(fetched.includes("https://evil.example/secret"), false);
-      assert.equal(fetched.includes("http://127.0.0.1/latest"), false);
-      assert.ok(fetched.includes("https://hop.example/"));
-      assert.ok(fetched.includes("https://hop.example/landed"));
-      assert.equal(fetched.includes("https://1.1.1.1/landed"), false);
+      const fetched = calls.filter((url) => !isDnsUrl(url) && !isCatalogUrl(url));
+      assert.equal(hasExact(fetched, "https://evil.example/secret"), false);
+      assert.equal(hasExact(fetched, "http://127.0.0.1/latest"), false);
+      assert.ok(hasExact(fetched, "https://hop.example/"));
+      assert.ok(hasExact(fetched, "https://hop.example/landed"));
+      assert.equal(hasExact(fetched, "https://1.1.1.1/landed"), false);
     } finally {
       globalThis.fetch = previous;
     }
@@ -246,9 +253,9 @@ describe("roast body limit", { concurrency: false }, () => {
     const previous = globalThis.fetch;
     globalThis.fetch = async (input) => {
       const url = String(input);
-      if (url.startsWith("https://cloudflare-dns.com/")) return dns("1.1.1.1");
-      if (url.endsWith("/llms.txt")) return new Response("# Title\n\n" + "a".repeat(30), { status: 200, headers: { "content-type": "text/plain" } });
-      if (url.includes("/api/tools.json")) {
+      if (isDnsUrl(url)) return dns("1.1.1.1");
+      if (isLlmsUrl(url)) return new Response("# Title\n\n" + "a".repeat(30), { status: 200, headers: { "content-type": "text/plain" } });
+      if (isCatalogUrl(url)) {
         return new Response(JSON.stringify([{ slug: "example", name: "Example", website: "https://listed.example" }]), {
           status: 200,
           headers: { "content-type": "application/json" },
@@ -383,9 +390,9 @@ describe("roast body limit", { concurrency: false }, () => {
   function catalogFetch(catalog, fetches) {
     return async (input, init) => {
       const url = String(input);
-      if (url.startsWith("https://cloudflare-dns.com/")) return dns("1.1.1.1");
-      if (url.endsWith("/llms.txt")) return new Response("missing", { status: 404 });
-      if (url.includes("/api/tools.json")) {
+      if (isDnsUrl(url)) return dns("1.1.1.1");
+      if (isLlmsUrl(url)) return new Response("missing", { status: 404 });
+      if (isCatalogUrl(url)) {
         fetches.count += 1;
         fetches.inits.push(init);
         if (fetches.hold) await fetches.hold;
