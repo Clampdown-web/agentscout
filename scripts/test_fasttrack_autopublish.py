@@ -330,6 +330,8 @@ class DefaultValidateTest(unittest.TestCase):
 
     def test_missing_add_tools_holds(self):
         sys.modules.pop("add_tools", None)
+        # A None entry makes import fail even when scripts/add_tools.py is on disk.
+        sys.modules["add_tools"] = None
         result = fta.default_validate(record())
         self.assertFalse(result["ok"])
         self.assertIn("not available", result["reasons"][0])
