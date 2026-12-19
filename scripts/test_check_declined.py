@@ -100,6 +100,8 @@ class CheckDeclinedTest(unittest.TestCase):
             [
                 "affine", "scanmysaas", "valuedge", "ai-character-swap", "airapvideomk", "tilla",
                 "webdrift-website-assistant", "common-ground", "onehop",
+                "sipplay", "autroly", "kling-4-0", "happywanai", "happy-wan-app", "happywanhub",
+                "imageupscale-com", "orluna-agentfi", "poly-phone-coding",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}
@@ -119,6 +121,17 @@ class CheckDeclinedTest(unittest.TestCase):
         self.assertEqual(by_slug["onehop"]["reason"], "model reseller gateway")
         self.assertEqual(by_slug["common-ground"]["declined_on"], "2026-12-05")
         self.assertEqual(by_slug["onehop"]["declined_on"], "2026-12-05")
+        self.assertEqual(by_slug["sipplay"]["domains"], ["sipplay.ai"])
+        self.assertEqual(by_slug["autroly"]["domains"], ["autroly.com"])
+        self.assertEqual(by_slug["kling-4-0"]["domains"], ["kling4.tv"])
+        self.assertEqual(by_slug["happywanai"]["domains"], ["happy-wan-ai.com"])
+        self.assertEqual(by_slug["happy-wan-app"]["domains"], ["happy-wan.app"])
+        self.assertEqual(by_slug["happywanhub"]["domains"], ["happywanhub.com"])
+        self.assertEqual(by_slug["imageupscale-com"]["domains"], ["imageupscale.com"])
+        self.assertEqual(by_slug["orluna-agentfi"]["domains"], ["orluna.xyz"])
+        self.assertEqual(by_slug["poly-phone-coding"]["domains"], ["polyhelper.ai"])
+        self.assertEqual(by_slug["sipplay"]["declined_on"], "2026-12-18")
+        self.assertNotIn("imageupscale.app", by_slug["imageupscale-com"]["domains"])
         for row in rows:
             self.assertRegex(row["declined_on"], r"^\d{4}-\d{2}-\d{2}$")
             self.assertTrue(row["reason"].strip())
