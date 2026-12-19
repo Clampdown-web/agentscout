@@ -362,3 +362,10 @@ footer.footcols .footpop a{display:inline-flex;align-items:center;justify-conten
 /* Footer section headings in the AgentScout logo purple ("Scout" wordmark color): #5B5BF7 light, #8E8EFF dark. Owner-approved Dec 18 2026. */
 footer.footcols .footcol h2,footer.footcols .footpop-label{color:#5B5BF7}
 html[data-theme=dark] footer.footcols .footcol h2,html[data-theme=dark] footer.footcols .footpop-label{color:#8E8EFF}
+/* Keep injected scroll buttons in their final place before styles.css and consent.js arrive. */
+html.as-pad .scrollbtns{bottom:calc(var(--as-pad,190px) + 12px + env(safe-area-inset-bottom))}
+@media(orientation:landscape) and (max-height:500px){
+  .scrollbtns{right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));gap:8px}
+  .scrollbtn{width:44px;height:44px;min-width:44px;min-height:44px;font-size:20px;border-radius:12px}
+  html.as-pad .scrollbtns{bottom:calc(var(--as-pad,190px) + 12px + env(safe-area-inset-bottom))}
+}

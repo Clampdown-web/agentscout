@@ -460,7 +460,7 @@
   "pricing": "Free"
  },
  "agentapigate": {
-  "link": "not checked",
+  "link": "OK",
   "name": "AgentAPIGate",
   "pricing": "Usage-based"
  },
@@ -1350,7 +1350,7 @@
   "pricing": "See site"
  },
  "apptrendkit-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "AppTrendKit MCP",
   "pricing": "Free"
  },
@@ -1520,7 +1520,7 @@
   "pricing": "See site"
  },
  "askcrawl": {
-  "link": "not checked",
+  "link": "OK",
   "name": "AskCrawl",
   "pricing": "Usage-based"
  },
@@ -2543,6 +2543,11 @@
   "link": "OK",
   "name": "Bot403",
   "pricing": "See site"
+ },
+ "botcenter": {
+  "link": "OK",
+  "name": "botcenter",
+  "pricing": "Paid"
  },
  "botdoor": {
   "link": "OK",
@@ -5500,7 +5505,7 @@
   "pricing": "See site"
  },
  "eventory-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Eventory MCP",
   "pricing": "Freemium"
  },
@@ -6565,7 +6570,7 @@
   "pricing": "Open source"
  },
  "g-maps-crawl": {
-  "link": "Error",
+  "link": "Not responding",
   "name": "G Maps Crawl",
   "pricing": "Freemium"
  },
@@ -6715,7 +6720,7 @@
   "pricing": "See site"
  },
  "gensprite": {
-  "link": "Error",
+  "link": "OK",
   "name": "Gensprite",
   "pricing": "See site"
  },
@@ -7083,6 +7088,11 @@
   "link": "OK",
   "name": "Graphlog Career",
   "pricing": "See site"
+ },
+ "graviola": {
+  "link": "OK",
+  "name": "Graviola",
+  "pricing": "Freemium"
  },
  "gread": {
   "link": "OK",
@@ -7548,6 +7558,11 @@
   "link": "OK",
   "name": "HideMail",
   "pricing": "See site"
+ },
+ "hidemyai": {
+  "link": "OK",
+  "name": "HideMyAI",
+  "pricing": "Freemium"
  },
  "highseat": {
   "link": "OK",
@@ -11575,7 +11590,7 @@
   "pricing": "Open source + cloud"
  },
  "nl-ledger": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "NL Ledger",
   "pricing": "See site"
  },
@@ -11720,7 +11735,7 @@
   "pricing": "See site"
  },
  "novamira": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Novamira",
   "pricing": "Freemium"
  },
@@ -14830,7 +14845,7 @@
   "pricing": "See site"
  },
  "ryc-yacht-charter-deals": {
-  "link": "OK",
+  "link": "Error",
   "name": "RYC yacht charter deals",
   "pricing": "See site"
  },
@@ -15487,6 +15502,11 @@
  "supabase-mcp": {
   "link": "OK",
   "name": "Supabase MCP",
+  "pricing": "Open source"
+ },
+ "supacrm": {
+  "link": "OK",
+  "name": "supacrm",
   "pricing": "Open source"
  },
  "superanalyst-mcp": {

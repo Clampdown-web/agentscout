@@ -1,7 +1,17 @@
 {
  "tz": "America/Los_Angeles",
  "results": {
+  "0-security": {
+   "url": 200,
+   "github": 200
+  },
+  "11x": {
+   "url": 200
+  },
   "13f-chat": {
+   "url": 200
+  },
+  "1inch-mcp": {
    "url": 200
   },
   "1password-for-agents": {
@@ -10,8 +20,18 @@
   "23step": {
    "url": 200
   },
+  "360-alert": {
+   "url": 200
+  },
   "365-elevator-ai": {
    "url": 200
+  },
+  "3d-ai-studio": {
+   "url": 200
+  },
+  "5ire": {
+   "url": 200,
+   "github": 200
   },
   "8791-digital-sanctuary": {
    "url": 200
@@ -20,7 +40,18 @@
    "url": 200,
    "github": 200
   },
+  "a0-dev": {
+   "url": 200
+  },
   "a13n": {
+   "url": 200,
+   "github": 200
+  },
+  "a2ui": {
+   "url": 200,
+   "github": 200
+  },
+  "aaron-marketing-skills": {
    "url": 200,
    "github": 200
   },
@@ -37,6 +68,9 @@
   "accentize": {
    "url": 200
   },
+  "accordio-ai": {
+   "url": 200
+  },
   "ace-studio": {
    "url": 200
   },
@@ -44,10 +78,21 @@
    "url": 200,
    "github": 200
   },
+  "activeloop": {
+   "url": 200,
+   "github": 200
+  },
+  "activepieces": {
+   "url": 200,
+   "github": 200
+  },
   "actvox": {
    "url": 200
   },
   "ad-studio": {
+   "url": 200
+  },
+  "adcreative-ai": {
    "url": 200
   },
   "aden-hive": {
@@ -59,7 +104,13 @@
   "adobe-express": {
    "url": 200
   },
+  "adobe-illustrator": {
+   "url": 200
+  },
   "adobe-lightroom": {
+   "url": 200
+  },
+  "adobe-podcast": {
    "url": 200
   },
   "adstar": {
@@ -75,6 +126,10 @@
   "aethon-ai": {
    "url": 200
   },
+  "affectui": {
+   "url": 200,
+   "github": 200
+  },
   "ag2": {
    "url": 200,
    "github": 200
@@ -86,6 +141,9 @@
   "agent-browser": {
    "url": 200,
    "github": 200
+  },
+  "agent-deck": {
+   "url": 200
   },
   "agent-desktop": {
    "url": 200,
@@ -116,6 +174,10 @@
    "url": 200,
    "github": 200
   },
+  "agent-safehouse": {
+   "url": 200,
+   "github": 200
+  },
   "agent-scripts": {
    "url": 200,
    "github": 200
@@ -125,6 +187,10 @@
    "github": 200
   },
   "agent-skills": {
+   "url": 200,
+   "github": 200
+  },
+  "agent-skills-addy-osmani": {
    "url": 200,
    "github": 200
   },
@@ -150,6 +216,13 @@
   "agentbox": {
    "url": 200,
    "github": 200
+  },
+  "agentcall": {
+   "url": 200,
+   "github": 200
+  },
+  "agentcard": {
+   "url": 200
   },
   "agente-smart-documents": {
    "url": 200
@@ -183,6 +256,9 @@
   "agenticseek": {
    "url": 200
   },
+  "agentisexchange": {
+   "url": 200
+  },
   "agentjam": {
    "url": 200,
    "github": 200
@@ -194,6 +270,13 @@
    "url": 200
   },
   "agentops": {
+   "url": 200,
+   "github": 200
+  },
+  "agentplace": {
+   "url": 200
+  },
+  "agentplay": {
    "url": 200,
    "github": 200
   },
@@ -215,7 +298,13 @@
    "url": 200,
    "github": 200
   },
+  "agentuniverse": {
+   "url": 200
+  },
   "agi-0-by-agi-inc": {
+   "url": 200
+  },
+  "agiloop": {
    "url": 200
   },
   "agixt": {
@@ -246,6 +335,9 @@
   "ai-fruit-video": {
    "url": 200
   },
+  "ai-haircut": {
+   "url": 200
+  },
   "ai-hairstyle": {
    "url": 200
   },
@@ -263,6 +355,9 @@
    "url": 200
   },
   "ai-minecraft-skin-generator": {
+   "url": 200
+  },
+  "ai-music-mastering": {
    "url": 200
   },
   "ai-picture-checker": {
@@ -299,11 +394,20 @@
   "ai-story-writer": {
    "url": 200
   },
+  "ai-tiny-desk": {
+   "url": 200
+  },
+  "ai-uptown-funk": {
+   "url": 200
+  },
   "ai-website-cloner": {
    "url": 200,
    "github": 200
   },
   "ai-weight-loss-simulator": {
+   "url": 200
+  },
+  "aiartflow": {
    "url": 200
   },
   "aichat-md": {
@@ -319,14 +423,30 @@
    "url": 200,
    "github": 200
   },
+  "aiflowy": {
+   "url": 200,
+   "github": 200
+  },
   "aifontgen": {
    "url": 200
+  },
+  "aigne-framework": {
+   "url": 200,
+   "github": 200
   },
   "aimake-videos": {
    "url": 200
   },
   "aimdoc": {
    "url": 200
+  },
+  "aionui": {
+   "url": 200,
+   "github": 200
+  },
+  "aios": {
+   "url": 200,
+   "github": 200
   },
   "aipass": {
    "url": 200,
@@ -336,6 +456,15 @@
    "url": 200
   },
   "airecon": {
+   "url": 200
+  },
+  "aireiter": {
+   "url": 200
+  },
+  "airjelly": {
+   "url": 200
+  },
+  "airmerce": {
    "url": 200
   },
   "airmusic": {
@@ -348,6 +477,14 @@
   "aisa-shopping": {
    "url": 200
   },
+  "aish": {
+   "url": 200,
+   "github": 200
+  },
+  "aisub": {
+   "url": 200,
+   "github": 200
+  },
   "aiva": {
    "url": 200
   },
@@ -355,6 +492,10 @@
    "url": 200
   },
   "aixbt": {
+   "url": 200,
+   "github": 200
+  },
+  "akeru-bot": {
    "url": 200,
    "github": 200
   },
@@ -378,7 +519,18 @@
    "url": 200,
    "github": 200
   },
+  "almanax": {
+   "url": 200,
+   "github": 200
+  },
   "alphaclaw": {
+   "url": 200
+  },
+  "alphacode": {
+   "url": 200,
+   "github": 200
+  },
+  "alphora": {
    "url": 200
   },
   "alsona": {
@@ -387,7 +539,13 @@
   "amadeus": {
    "url": 200
   },
+  "amberleak": {
+   "url": 200
+  },
   "amd-gaia": {
+   "url": 200
+  },
+  "anamap": {
    "url": 200
   },
   "anarlog": {
@@ -400,12 +558,20 @@
   "anon": {
    "url": 200
   },
+  "antalpha-wallet-guard": {
+   "url": 200,
+   "github": 200
+  },
   "anti-slop": {
    "url": 200,
    "github": 200
   },
+  "anticells-red-mcp": {
+   "url": 200,
+   "github": 200
+  },
   "anus": {
-   "url": 402,
+   "url": 200,
    "github": 200
   },
   "anxinzhuan": {
@@ -446,7 +612,15 @@
    "url": 200,
    "github": 200
   },
+  "arcade": {
+   "url": 200,
+   "github": 200
+  },
   "arcbox": {
+   "url": 200,
+   "github": 200
+  },
+  "archify": {
    "url": 200,
    "github": 200
   },
@@ -493,6 +667,9 @@
   "astrovellum": {
    "url": 200
   },
+  "ateve": {
+   "url": 200
+  },
   "atom": {
    "url": 200
   },
@@ -520,7 +697,22 @@
   "auphonic": {
    "url": 200
   },
+  "aura-autopilot": {
+   "url": 200,
+   "github": 200
+  },
   "autocua": {
+   "url": 200,
+   "github": 200
+  },
+  "autodesk-flow-studio": {
+   "url": 403
+  },
+  "autogen": {
+   "url": 200,
+   "github": 200
+  },
+  "autogpt": {
    "url": 200,
    "github": 200
   },
@@ -562,6 +754,9 @@
   "azyun": {
    "url": 200
   },
+  "b8grid": {
+   "url": 200
+  },
   "baalda": {
    "url": 200,
    "github": 200
@@ -577,10 +772,16 @@
    "url": 200,
    "github": 200
   },
+  "balmas-ai": {
+   "url": 0
+  },
   "bambooai": {
    "url": 200
   },
   "banani": {
+   "url": 200
+  },
+  "bandlab": {
    "url": 200
   },
   "base44": {
@@ -613,11 +814,22 @@
   "beeble": {
    "url": 200
   },
+  "beeftv": {
+   "url": 200,
+   "github": 200
+  },
+  "behavly": {
+   "url": 200
+  },
   "beket-ai": {
    "url": 200
   },
   "bento": {
    "url": 200
+  },
+  "betterdb": {
+   "url": 200,
+   "github": 200
   },
   "betterpic": {
    "url": 200
@@ -626,10 +838,21 @@
    "url": 200
   },
   "bex": {
-   "url": 502,
+   "url": 200,
+   "github": 200
+  },
+  "bidhelm": {
+   "url": 200
+  },
+  "bifrost": {
+   "url": 200,
    "github": 200
   },
   "big-agi": {
+   "url": 200,
+   "github": 200
+  },
+  "bitget-wallet-skill": {
    "url": 200,
    "github": 200
   },
@@ -638,6 +861,10 @@
   },
   "bitquery-mcp": {
    "url": 200
+  },
+  "bitrouter": {
+   "url": 200,
+   "github": 200
   },
   "bland-ai": {
    "url": 200
@@ -651,8 +878,19 @@
   "blockit": {
    "url": 200
   },
+  "blockscope": {
+   "url": 200
+  },
+  "bloom": {
+   "url": 200,
+   "github": 200
+  },
   "blubiu": {
    "url": 200
+  },
+  "bolt": {
+   "url": 200,
+   "github": 200
   },
   "bolts-ai": {
    "url": 0,
@@ -675,7 +913,14 @@
    "url": 200,
    "github": 200
   },
+  "bottube": {
+   "url": 200,
+   "github": 200
+  },
   "braintrust": {
+   "url": 200
+  },
+  "brandmark": {
    "url": 200
   },
   "bria": {
@@ -693,7 +938,13 @@
   "browse": {
    "url": 200
   },
+  "browser-harness": {
+   "url": 200
+  },
   "browser-search": {
+   "url": 200
+  },
+  "browser-use-web-ui": {
    "url": 200
   },
   "browser4": {
@@ -710,12 +961,23 @@
   "bulin47videoai": {
    "url": 403
   },
+  "busabase": {
+   "url": 200,
+   "github": 200
+  },
   "butterbase": {
    "url": 200
+  },
+  "bux": {
+   "url": 200,
+   "github": 200
   },
   "bytechef": {
    "url": 200,
    "github": 200
+  },
+  "byteflow": {
+   "url": 200
   },
   "cadam": {
    "url": 200,
@@ -737,6 +999,13 @@
    "url": 200,
    "github": 200
   },
+  "capcut": {
+   "url": 200
+  },
+  "capcut-cli": {
+   "url": 200,
+   "github": 200
+  },
   "captions": {
    "url": 200
   },
@@ -755,7 +1024,17 @@
   "cartesia-sonic": {
    "url": 200
   },
+  "cartoonvideoai": {
+   "url": 200
+  },
+  "carvideoai": {
+   "url": 200
+  },
   "casdoor": {
+   "url": 200,
+   "github": 200
+  },
+  "catchme": {
    "url": 200,
    "github": 200
   },
@@ -767,7 +1046,14 @@
    "url": 200,
    "github": 200
   },
+  "cc-switch": {
+   "url": 200,
+   "github": 200
+  },
   "cedric": {
+   "url": 200
+  },
+  "celebrity-kitchen-ai": {
    "url": 200
   },
   "celesto": {
@@ -784,6 +1070,12 @@
   "chaingpt": {
    "url": 200,
    "github": 200
+  },
+  "chamelio": {
+   "url": 200
+  },
+  "charagacha": {
+   "url": 200
   },
   "chatcut": {
    "url": 200,
@@ -822,6 +1114,10 @@
    "github": 200
   },
   "chorus": {
+   "url": 200,
+   "github": 200
+  },
+  "chroma": {
    "url": 200,
    "github": 200
   },
@@ -876,16 +1172,36 @@
    "url": 200,
    "github": 200
   },
+  "clawx": {
+   "url": 200,
+   "github": 200
+  },
+  "clay": {
+   "url": 200
+  },
   "cleanbleep": {
+   "url": 200
+  },
+  "clear-ideas-agent-runtime": {
+   "url": 200
+  },
+  "cleric": {
    "url": 200
   },
   "clickpop": {
    "url": 200
   },
+  "cline": {
+   "url": 200,
+   "github": 200
+  },
   "clipdrop": {
    "url": 200
   },
   "clipmivoai": {
+   "url": 200
+  },
+  "clipprism": {
    "url": 200
   },
   "clipshrink": {
@@ -895,6 +1211,10 @@
    "url": 200
   },
   "clipy": {
+   "url": 200,
+   "github": 200
+  },
+  "cloakbrowser": {
    "url": 200,
    "github": 200
   },
@@ -912,7 +1232,15 @@
   "cockpit-ai": {
    "url": 200
   },
+  "cocoindex": {
+   "url": 200,
+   "github": 200
+  },
   "codai": {
+   "url": 200,
+   "github": 200
+  },
+  "coddo": {
    "url": 200,
    "github": 200
   },
@@ -957,6 +1285,12 @@
    "url": 200,
    "github": 200
   },
+  "cofounder": {
+   "url": 200
+  },
+  "cogvideox": {
+   "url": 200
+  },
   "coherta": {
    "url": 200
   },
@@ -964,11 +1298,17 @@
    "url": 200,
    "github": 200
   },
+  "coinbase-agentkit": {
+   "url": 200
+  },
   "colorpagemaker": {
    "url": 200
   },
   "colourlab-ai": {
    "url": 200
+  },
+  "comet": {
+   "url": 403
   },
   "comfyui": {
    "url": 200,
@@ -986,11 +1326,19 @@
   "commentify": {
    "url": 200
   },
+  "commonly": {
+   "url": 200,
+   "github": 200
+  },
   "company-finders": {
    "url": 200
   },
   "compose-skill": {
    "url": 200
+  },
+  "composio": {
+   "url": 200,
+   "github": 200
   },
   "compozy": {
    "url": 200,
@@ -1004,11 +1352,17 @@
    "url": 200,
    "github": 200
   },
+  "conductor": {
+   "url": 200
+  },
   "conduit": {
    "url": 200,
    "github": 200
   },
   "confident-ai": {
+   "url": 200
+  },
+  "consensus": {
    "url": 200
   },
   "contrabass": {
@@ -1018,14 +1372,32 @@
   "contracts-io": {
    "url": 402
   },
+  "contribai": {
+   "url": 200,
+   "github": 200
+  },
+  "convai": {
+   "url": 200
+  },
   "converly-ai-voice-agents": {
    "url": 200
+  },
+  "copilotkit": {
+   "url": 200,
+   "github": 200
   },
   "coral": {
    "url": 200,
    "github": 200
   },
   "cordum": {
+   "url": 200
+  },
+  "core": {
+   "url": 200,
+   "github": 200
+  },
+  "coremate": {
    "url": 200
   },
   "corpusiq": {
@@ -1046,6 +1418,10 @@
    "url": 200,
    "github": 200
   },
+  "craft-agents": {
+   "url": 200,
+   "github": 200
+  },
   "crayonsheet": {
    "url": 200
   },
@@ -1061,6 +1437,9 @@
   "cresta-deputy-agent": {
    "url": 200
   },
+  "crew-ai-by-flightatom": {
+   "url": 200
+  },
   "crew44": {
    "url": 200,
    "github": 200
@@ -1068,12 +1447,19 @@
   "crewdle": {
    "url": 200
   },
+  "crucible": {
+   "url": 200,
+   "github": 200
+  },
   "cumora": {
    "url": 200,
    "github": 200
   },
+  "customgpt-ai": {
+   "url": 200
+  },
   "cut-ai": {
-   "url": 0
+   "url": 502
   },
   "cutbay": {
    "url": 200
@@ -1088,6 +1474,12 @@
   "cybermes": {
    "url": 200
   },
+  "cypress-cloud-mcp": {
+   "url": 200
+  },
+  "daiku": {
+   "url": 200
+  },
   "dark-moon": {
    "url": 200,
    "github": 200
@@ -1099,10 +1491,21 @@
    "url": 200,
    "github": 200
   },
+  "daydreams": {
+   "url": 200,
+   "github": 200
+  },
+  "dbt-charts": {
+   "url": 200,
+   "github": 200
+  },
   "ddscore": {
    "url": 200
   },
   "deartale": {
+   "url": 200
+  },
+  "decagon": {
    "url": 200
   },
   "decionis": {
@@ -1124,6 +1527,9 @@
    "url": 200,
    "github": 200
   },
+  "deepdub": {
+   "url": 200
+  },
   "deepeye": {
    "url": 200,
    "github": 200
@@ -1135,6 +1541,10 @@
   "deepseek-harness-local-android": {
    "url": 200
   },
+  "deeptutor": {
+   "url": 200,
+   "github": 200
+  },
   "delectus-ai": {
    "url": 200
   },
@@ -1142,8 +1552,18 @@
    "url": 200,
    "github": 200
   },
+  "denoisa": {
+   "url": 200
+  },
   "design-com": {
    "url": 200
+  },
+  "designs-ai": {
+   "url": 200
+  },
+  "desktop-cc-gui": {
+   "url": 200,
+   "github": 200
   },
   "dessa-ai": {
    "url": 0,
@@ -1159,7 +1579,15 @@
    "url": 200,
    "github": 200
   },
+  "devspace": {
+   "url": 200,
+   "github": 200
+  },
   "devvm": {
+   "url": 200,
+   "github": 200
+  },
+  "dexter-jp": {
    "url": 200,
    "github": 200
   },
@@ -1178,6 +1606,10 @@
    "github": 200
   },
   "docker-agent": {
+   "url": 200,
+   "github": 200
+  },
+  "dodaios": {
    "url": 200,
    "github": 200
   },
@@ -1209,6 +1641,10 @@
   "dot": {
    "url": 200
   },
+  "dramaclaw": {
+   "url": 200,
+   "github": 200
+  },
   "dramafork": {
    "url": 200
   },
@@ -1232,10 +1668,17 @@
   "dsh-our-free-model": {
    "url": 200
   },
+  "dsh-trading": {
+   "url": 200,
+   "github": 200
+  },
   "dsh-tui": {
    "url": 0,
    "github": 200,
    "note": "nxdomain"
+  },
+  "dubbingnow": {
+   "url": 200
   },
   "duct-ai": {
    "url": 200
@@ -1268,7 +1711,17 @@
    "url": 200,
    "github": 200
   },
+  "edgeever": {
+   "url": 200,
+   "github": 200
+  },
   "edit-image-text-online": {
+   "url": 200
+  },
+  "ek-bharat-ai": {
+   "url": 200
+  },
+  "eko": {
    "url": 200
   },
   "elatoai": {
@@ -1287,6 +1740,13 @@
   },
   "ema": {
    "url": 200
+  },
+  "emastered": {
+   "url": 200
+  },
+  "embabel": {
+   "url": 200,
+   "github": 200
   },
   "embarko": {
    "url": 200,
@@ -1330,6 +1790,13 @@
   "era": {
    "url": 200
   },
+  "eva-by-agentic-for-business": {
+   "url": 200
+  },
+  "eve": {
+   "url": 200,
+   "github": 200
+  },
   "evercall": {
    "url": 200
   },
@@ -1340,7 +1807,15 @@
   "everygenai-photo-to-sketch": {
    "url": 200
   },
+  "everywhere": {
+   "url": 200,
+   "github": 200
+  },
   "evo": {
+   "url": 200,
+   "github": 200
+  },
+  "evolver": {
    "url": 200,
    "github": 200
   },
@@ -1350,7 +1825,13 @@
   "exact": {
    "url": 200
   },
+  "exactly-ai": {
+   "url": 200
+  },
   "excire": {
+   "url": 200
+  },
+  "eximium": {
    "url": 200
   },
   "expero": {
@@ -1372,7 +1853,13 @@
   "fabbo": {
    "url": 200
   },
+  "fabi-ai": {
+   "url": 200
+  },
   "faceloria": {
+   "url": 200
+  },
+  "facetry": {
    "url": 200
   },
   "fadr": {
@@ -1391,11 +1878,22 @@
    "url": 200,
    "github": 200
   },
+  "fellou": {
+   "url": 200
+  },
   "fence": {
    "url": 200
   },
+  "fere-ai": {
+   "url": 200,
+   "github": 200
+  },
   "festivelooks": {
    "url": 200
+  },
+  "feynman": {
+   "url": 200,
+   "github": 200
   },
   "fiftyone-mcp-server": {
    "url": 200,
@@ -1410,6 +1908,12 @@
   "fileaify": {
    "url": 200
   },
+  "filmcraft": {
+   "url": 200
+  },
+  "filterpixel": {
+   "url": 200
+  },
   "filtmall-shopping-skill": {
    "url": 200,
    "github": 200
@@ -1421,12 +1925,23 @@
   "financial-cents-mcp": {
    "url": 200
   },
+  "finceptterminal": {
+   "url": 200,
+   "github": 200
+  },
   "finsight-ai": {
    "url": 404
   },
   "fireworks-tech-graph": {
    "url": 200,
    "github": 200
+  },
+  "fish-audio": {
+   "url": 200,
+   "github": 200
+  },
+  "floatboat": {
+   "url": 200
   },
   "flock": {
    "url": 503,
@@ -1441,6 +1956,9 @@
    "url": 200
   },
   "floowed": {
+   "url": 200
+  },
+  "flora": {
    "url": 200
   },
   "flow-next": {
@@ -1462,6 +1980,9 @@
   "flowvideogen": {
    "url": 200
   },
+  "fluum": {
+   "url": 200
+  },
   "flux-black-forest-labs": {
    "url": 200,
    "github": 200
@@ -1471,6 +1992,9 @@
    "note": "github_404"
   },
   "fomochat": {
+   "url": 200
+  },
+  "footalytics": {
    "url": 200
   },
   "forethought": {
@@ -1510,6 +2034,10 @@
    "url": 200,
    "github": 200
   },
+  "freefall": {
+   "url": 200,
+   "github": 200
+  },
   "freehand": {
    "url": 200,
    "github": 200
@@ -1534,6 +2062,9 @@
    "url": 200
   },
   "garage402": {
+   "url": 404
+  },
+  "gbot": {
    "url": 200
   },
   "gemini-cli": {
@@ -1555,6 +2086,9 @@
   "genex-desktop": {
    "url": 200,
    "github": 200
+  },
+  "genflowai": {
+   "url": 200
   },
   "genoffice": {
    "url": 200,
@@ -1591,6 +2125,10 @@
    "url": 200,
    "github": 200
   },
+  "giselle": {
+   "url": 200,
+   "github": 200
+  },
   "giza": {
    "url": 200,
    "github": 200
@@ -1618,18 +2156,36 @@
    "url": 200,
    "github": 200
   },
+  "goldenfinger": {
+   "url": 200,
+   "github": 200
+  },
+  "goldrush-mcp": {
+   "url": 200
+  },
   "golem": {
    "url": 200,
    "github": 200
   },
   "good-gosh-offer-checker": {
-   "url": 403
+   "url": 202
   },
   "goodcall": {
    "url": 200
   },
+  "google-flow": {
+   "url": 200
+  },
   "google-flow-music": {
    "url": 200
+  },
+  "google-workspace-cli": {
+   "url": 200,
+   "github": 200
+  },
+  "goplus-security-mcp": {
+   "url": 200,
+   "github": 200
   },
   "goraven": {
    "url": 200,
@@ -1639,10 +2195,20 @@
    "url": 200,
    "github": 200
   },
+  "goxee-dealer-voice-agent": {
+   "url": 200
+  },
   "gpt-load": {
    "url": 0,
    "github": 200,
    "note": "nxdomain"
+  },
+  "gpt-pilot": {
+   "url": 200
+  },
+  "gpt-researcher": {
+   "url": 200,
+   "github": 200
   },
   "gptme": {
    "url": 200,
@@ -1652,6 +2218,14 @@
    "url": 200
   },
   "graphai": {
+   "url": 200,
+   "github": 200
+  },
+  "graphicle": {
+   "url": 200,
+   "github": 200
+  },
+  "graphiti": {
    "url": 200,
    "github": 200
   },
@@ -1667,6 +2241,9 @@
   },
   "grok-bot-jev-router": {
    "url": 404
+  },
+  "grok-cli": {
+   "url": 200
   },
   "groundlight": {
    "url": 200,
@@ -1702,8 +2279,15 @@
    "url": 200,
    "github": 200
   },
+  "hamming-ai": {
+   "url": 200
+  },
   "hanflow-bot": {
    "url": 200
+  },
+  "happier": {
+   "url": 200,
+   "github": 200
   },
   "happy-coder": {
    "url": 200,
@@ -1715,6 +2299,16 @@
   "happy-wan": {
    "url": 200
   },
+  "hark-pro": {
+   "url": 200
+  },
+  "hausdraft": {
+   "url": 200
+  },
+  "haystack": {
+   "url": 200,
+   "github": 200
+  },
   "hazana-ai": {
    "url": 200
   },
@@ -1722,6 +2316,13 @@
    "url": 200
   },
   "headshotpro": {
+   "url": 200
+  },
+  "hedera-ai-studio": {
+   "url": 200,
+   "github": 200
+  },
+  "herald-os": {
    "url": 200
   },
   "herascrape": {
@@ -1747,6 +2348,9 @@
   "hexby": {
    "url": 200
   },
+  "heyanon": {
+   "url": 200
+  },
   "heygen": {
    "url": 200
   },
@@ -1754,6 +2358,9 @@
    "url": 200
   },
   "hidden-door": {
+   "url": 200
+  },
+  "hit-the-road-dude-ai": {
    "url": 200
   },
   "hog3": {
@@ -1773,6 +2380,10 @@
    "url": 200,
    "github": 200
   },
+  "honcho": {
+   "url": 200,
+   "github": 200
+  },
   "hostly": {
    "url": 200
   },
@@ -1780,10 +2391,20 @@
    "url": 200,
    "github": 200
   },
+  "html-video": {
+   "url": 200,
+   "github": 200
+  },
+  "html2mp4": {
+   "url": 200
+  },
   "hugo": {
    "url": 200
   },
   "hum-to-search": {
+   "url": 200
+  },
+  "humanflow": {
    "url": 200
   },
   "humanize": {
@@ -1794,6 +2415,10 @@
   "humanmirror-guard": {
    "url": 200
   },
+  "hunk": {
+   "url": 200,
+   "github": 200
+  },
   "huntercode-community": {
    "url": 0,
    "github": 200,
@@ -1802,6 +2427,15 @@
   "hunyuan3d": {
    "url": 200,
    "github": 200
+  },
+  "hunyuanvideo": {
+   "url": 200
+  },
+  "hush": {
+   "url": 200
+  },
+  "hyperbrowser": {
+   "url": 200
   },
   "hyperframes": {
    "url": 200,
@@ -1822,6 +2456,10 @@
   },
   "idol-max": {
    "url": 200
+  },
+  "ifc-lite": {
+   "url": 200,
+   "github": 200
   },
   "ifixai": {
    "url": 200,
@@ -1847,7 +2485,22 @@
   "imagera-code": {
    "url": 200
   },
+  "imagera-studio": {
+   "url": 200
+  },
+  "images-upscale": {
+   "url": 200
+  },
   "imagetolatex": {
+   "url": 200
+  },
+  "imageupscale": {
+   "url": 200
+  },
+  "img2excel": {
+   "url": 200
+  },
+  "imgdesk": {
    "url": 200
   },
   "imgs-ai": {
@@ -1883,6 +2536,10 @@
    "url": 200,
    "github": 200
   },
+  "inkroom": {
+   "url": 200,
+   "github": 200
+  },
   "inno-agent": {
    "url": 200,
    "github": 200
@@ -1899,6 +2556,12 @@
    "github": 200
   },
   "insightfuse": {
+   "url": 200
+  },
+  "instinct": {
+   "url": 200
+  },
+  "intercom-fin": {
    "url": 200
   },
   "interiorstage": {
@@ -1924,11 +2587,19 @@
   "janus": {
    "url": 200
   },
+  "jeecgboot": {
+   "url": 200,
+   "github": 200
+  },
   "jersey-generator": {
    "url": 200
   },
   "jev-api": {
    "url": 200
+  },
+  "jev-social": {
+   "url": 200,
+   "github": 200
   },
   "jido": {
    "url": 200,
@@ -1951,6 +2622,9 @@
    "url": 200,
    "github": 200
   },
+  "jules": {
+   "url": 200
+  },
   "jumper": {
    "url": 200
   },
@@ -1962,6 +2636,9 @@
    "url": 200
   },
   "k8m": {
+   "url": 200
+  },
+  "kadoa": {
    "url": 200
   },
   "kaeso": {
@@ -1982,6 +2659,10 @@
   "kalyvox": {
    "url": 200
   },
+  "kami": {
+   "url": 200,
+   "github": 200
+  },
   "kandev": {
    "url": 200,
    "github": 200
@@ -1995,6 +2676,10 @@
   "kdpbook": {
    "url": 200
   },
+  "kept": {
+   "url": 200,
+   "github": 200
+  },
   "khoj": {
    "url": 200,
    "github": 200
@@ -2007,6 +2692,17 @@
    "url": 200
   },
   "kinomo": {
+   "url": 200
+  },
+  "kiro-crew": {
+   "url": 200,
+   "github": 200
+  },
+  "kition": {
+   "url": 200,
+   "github": 200
+  },
+  "kiwi": {
    "url": 200
   },
   "kling3ai": {
@@ -2034,12 +2730,18 @@
    "url": 200,
    "github": 200
   },
+  "kortix-companyos": {
+   "url": 200
+  },
   "kortix-suna": {
    "url": 200
   },
   "kosha-search": {
    "url": 200,
    "github": 200
+  },
+  "kotoba": {
+   "url": 200
   },
   "krea": {
    "url": 200
@@ -2054,6 +2756,9 @@
    "url": 200,
    "github": 200
   },
+  "kubernetes-mcp-server": {
+   "url": 200
+  },
   "kuration-ai": {
    "url": 200
   },
@@ -2064,6 +2769,9 @@
    "url": 200,
    "github": 200
   },
+  "laika-ai": {
+   "url": 403
+  },
   "lalal-ai": {
    "url": 200
   },
@@ -2072,6 +2780,9 @@
    "github": 200
   },
   "landoffer": {
+   "url": 200
+  },
+  "landr": {
    "url": 200
   },
   "langchain": {
@@ -2091,10 +2802,23 @@
   "largo-ai": {
    "url": 200
   },
+  "larkagentx": {
+   "url": 200,
+   "github": 200
+  },
   "last30days": {
    "url": 200
   },
   "lastbrowser": {
+   "url": 200
+  },
+  "launchradar": {
+   "url": 200
+  },
+  "layer": {
+   "url": 200
+  },
+  "layerpx": {
    "url": 200
   },
   "layrr": {
@@ -2102,6 +2826,13 @@
    "github": 200
   },
   "lazy-ads": {
+   "url": 200,
+   "github": 200
+  },
+  "lazybooks": {
+   "url": 200
+  },
+  "lcm-x": {
    "url": 200,
    "github": 200
   },
@@ -2123,10 +2854,18 @@
    "url": 200,
    "github": 200
   },
+  "lfm": {
+   "url": 200,
+   "github": 200
+  },
   "lianex": {
    "url": 200
   },
   "libredesk": {
+   "url": 200,
+   "github": 200
+  },
+  "libretto": {
    "url": 200,
    "github": 200
   },
@@ -2142,6 +2881,9 @@
    "url": 200
   },
   "lindy": {
+   "url": 200
+  },
+  "linguagacha": {
    "url": 200
   },
   "linkedin-skills": {
@@ -2164,6 +2906,17 @@
   "lobbyclip": {
    "url": 200
   },
+  "lobsterai": {
+   "url": 200,
+   "github": 200
+  },
+  "lobstermatch": {
+   "url": 200
+  },
+  "local-ci": {
+   "url": 200,
+   "github": 200
+  },
   "locals": {
    "url": 200,
    "github": 200
@@ -2171,6 +2924,9 @@
   "lody": {
    "url": 200,
    "github": 200
+  },
+  "logic-pro": {
+   "url": 200
   },
   "look-atlas": {
    "url": 200
@@ -2184,6 +2940,9 @@
   "loquendo": {
    "url": 200
   },
+  "loveimage": {
+   "url": 200
+  },
   "lovevoice": {
    "url": 200
   },
@@ -2191,6 +2950,9 @@
    "url": 200
   },
   "ltx-studio": {
+   "url": 200
+  },
+  "ludo-ai": {
    "url": 200
   },
   "luminar-neo": {
@@ -2245,6 +3007,9 @@
    "url": 200,
    "github": 200
   },
+  "make-it-giant-ai": {
+   "url": 200
+  },
   "makeasong": {
    "url": 200
   },
@@ -2276,6 +3041,9 @@
   "markitdown": {
    "url": 200
   },
+  "marrow-ai": {
+   "url": 200
+  },
   "masterchannel": {
    "url": 200
   },
@@ -2285,6 +3053,14 @@
   },
   "mattermind": {
    "url": 200
+  },
+  "maxkb": {
+   "url": 200,
+   "github": 200
+  },
+  "maxun": {
+   "url": 200,
+   "github": 200
   },
   "mcp-nest": {
    "url": 200
@@ -2302,6 +3078,9 @@
    "github": 200
   },
   "melies-ai": {
+   "url": 200
+  },
+  "melso": {
    "url": 200
   },
   "mem0": {
@@ -2322,6 +3101,10 @@
    "url": 200,
    "github": 200
   },
+  "memmy": {
+   "url": 200,
+   "github": 200
+  },
   "memos": {
    "url": 200,
    "github": 200
@@ -2339,7 +3122,14 @@
   "mercury-3": {
    "url": 200
   },
+  "mercury-agent": {
+   "url": 200,
+   "github": 200
+  },
   "merrows": {
+   "url": 200
+  },
+  "meshcapade": {
    "url": 200
   },
   "meshy": {
@@ -2349,8 +3139,15 @@
   "meta-muse-wonder": {
    "url": 200
   },
+  "metaclaw": {
+   "url": 200
+  },
   "mianvo": {
    "url": 200
+  },
+  "miao": {
+   "url": 200,
+   "github": 200
   },
   "microsoft-agent-skills": {
    "url": 200,
@@ -2377,13 +3174,32 @@
    "url": 200,
    "github": 200
   },
+  "mimo-code": {
+   "url": 200,
+   "github": 200
+  },
   "mindflow": {
+   "url": 200
+  },
+  "mindshub": {
+   "url": 200,
+   "github": 200
+  },
+  "minicode": {
+   "url": 200,
+   "github": 200
+  },
+  "minion-ai": {
    "url": 200
   },
   "miqayel-ai": {
    "url": 200
   },
   "mira": {
+   "url": 200,
+   "github": 200
+  },
+  "mirabase": {
    "url": 200,
    "github": 200
   },
@@ -2417,6 +3233,9 @@
   "mnemoverse": {
    "url": 200
   },
+  "mnml-ai": {
+   "url": 200
+  },
   "mobile-use": {
    "url": 200,
    "github": 200
@@ -2439,6 +3258,9 @@
   "momentrescue": {
    "url": 200
   },
+  "money-tracker-expense-budget": {
+   "url": 200
+  },
   "monkeyai": {
    "url": 200,
    "github": 200
@@ -2452,6 +3274,9 @@
   },
   "morpro": {
    "url": 200
+  },
+  "morse-code-ai-coach": {
+   "url": 403
   },
   "motherduck-mcp": {
    "url": 200
@@ -2471,10 +3296,20 @@
   "move-ai": {
    "url": 200
   },
+  "moveworks": {
+   "url": 200
+  },
   "movmix": {
    "url": 200
   },
+  "movo": {
+   "url": 200,
+   "github": 200
+  },
   "movoa": {
+   "url": 200
+  },
+  "moxo": {
    "url": 200
   },
   "mozhu": {
@@ -2496,6 +3331,9 @@
    "github": 200
   },
   "mumbleflow": {
+   "url": 200
+  },
+  "murf-ai": {
    "url": 200
   },
   "muse-meta": {
@@ -2539,6 +3377,10 @@
   "nanobanana0": {
    "url": 200
   },
+  "nanobot": {
+   "url": 200,
+   "github": 200
+  },
   "needle": {
    "url": 200
   },
@@ -2554,14 +3396,31 @@
   "nest-pixel": {
    "url": 200
   },
+  "neural4d": {
+   "url": 200
+  },
+  "neuraldeskapp": {
+   "url": 200,
+   "github": 200
+  },
   "new-term-radar": {
    "url": 200,
    "github": 200
+  },
+  "nexscope": {
+   "url": 200
   },
   "nexstair-ai": {
    "url": 200
   },
   "next-ai-draw-io": {
+   "url": 200,
+   "github": 200
+  },
+  "next-js-devtools-mcp": {
+   "url": 200
+  },
+  "nextclaw": {
    "url": 200,
    "github": 200
   },
@@ -2574,6 +3433,9 @@
   "nightingale": {
    "url": 200,
    "github": 200
+  },
+  "ninja-ai": {
+   "url": 200
   },
   "nocobase": {
    "url": 200,
@@ -2596,6 +3458,10 @@
   "nooks": {
    "url": 200
   },
+  "nora": {
+   "url": 200,
+   "github": 200
+  },
   "nora3d": {
    "url": 200
   },
@@ -2615,6 +3481,9 @@
   "novera": {
    "url": 404
   },
+  "novu": {
+   "url": 200
+  },
   "nowah": {
    "url": 200
   },
@@ -2629,6 +3498,9 @@
    "github": 200
   },
   "nuteq-ai": {
+   "url": 200
+  },
+  "nuzza-ai": {
    "url": 200
   },
   "nvidia-open-agent-safety-platform": {
@@ -2648,6 +3520,13 @@
   },
   "nynch": {
    "url": 200
+  },
+  "ob1": {
+   "url": 200
+  },
+  "observer": {
+   "url": 200,
+   "github": 200
   },
   "obsidian-second-brain": {
    "url": 200,
@@ -2682,6 +3561,10 @@
   "ofox-chat": {
    "url": 200
   },
+  "oh-my-agent": {
+   "url": 200,
+   "github": 200
+  },
   "oh-my-game": {
    "url": 200,
    "github": 200
@@ -2696,6 +3579,10 @@
   },
   "okdoc-ai": {
    "url": 200
+  },
+  "ollama": {
+   "url": 200,
+   "github": 200
   },
   "ombak": {
    "url": 200
@@ -2738,6 +3625,10 @@
    "url": 200,
    "note": "github_404"
   },
+  "open-agents": {
+   "url": 200,
+   "github": 200
+  },
   "open-analytics": {
    "url": 200,
    "github": 200
@@ -2746,6 +3637,10 @@
    "url": 200
   },
   "open-browser-use": {
+   "url": 200,
+   "github": 200
+  },
+  "open-code-review": {
    "url": 200,
    "github": 200
   },
@@ -2776,6 +3671,17 @@
    "url": 200,
    "github": 200
   },
+  "openabcode": {
+   "url": 200,
+   "github": 200
+  },
+  "openai-codex-cli": {
+   "url": 200,
+   "github": 200
+  },
+  "openart": {
+   "url": 200
+  },
   "openaver": {
    "url": 200
   },
@@ -2787,15 +3693,33 @@
    "url": 200,
    "github": 200
   },
+  "openchoreo": {
+   "url": 200,
+   "github": 200
+  },
+  "opencity-record": {
+   "url": 200
+  },
   "openclacky": {
    "url": 200,
    "github": 200
+  },
+  "openclaude": {
+   "url": 200,
+   "github": 200
+  },
+  "openclaw-cloud": {
+   "url": 200
   },
   "opencomputer": {
    "url": 200,
    "github": 200
   },
   "opencrawl": {
+   "url": 200,
+   "github": 200
+  },
+  "opencreator": {
    "url": 200,
    "github": 200
   },
@@ -2808,6 +3732,10 @@
   },
   "opengame": {
    "url": 200
+  },
+  "openghost": {
+   "url": 200,
+   "github": 200
   },
   "openjudge": {
    "url": 200,
@@ -2822,6 +3750,18 @@
   "openlinker": {
    "url": 200
   },
+  "openlit": {
+   "url": 200,
+   "github": 200
+  },
+  "openmetadata": {
+   "url": 200,
+   "github": 200
+  },
+  "openmontage": {
+   "url": 200,
+   "github": 200
+  },
   "openmotion": {
    "url": 200,
    "github": 200
@@ -2833,7 +3773,22 @@
    "url": 200,
    "github": 200
   },
+  "openpencil": {
+   "url": 200,
+   "github": 200
+  },
   "openpilot": {
+   "url": 200,
+   "github": 200
+  },
+  "openpipe": {
+   "url": 200,
+   "github": 200
+  },
+  "openrath": {
+   "url": 200
+  },
+  "openscience": {
    "url": 200,
    "github": 200
   },
@@ -2842,6 +3797,13 @@
    "github": 200
   },
   "opensrc": {
+   "url": 200,
+   "github": 200
+  },
+  "openstays": {
+   "url": 200
+  },
+  "opensumi": {
    "url": 200,
    "github": 200
   },
@@ -2857,6 +3819,10 @@
    "url": 200,
    "github": 200
   },
+  "openzeppelin-mcp": {
+   "url": 200,
+   "github": 200
+  },
   "opik": {
    "url": 200,
    "github": 200
@@ -2866,6 +3832,14 @@
   },
   "opus-55-video": {
    "url": 200
+  },
+  "orbi": {
+   "url": 200,
+   "github": 200
+  },
+  "orca": {
+   "url": 200,
+   "github": 200
   },
   "orelon": {
    "url": 200
@@ -2895,7 +3869,15 @@
   "osworld": {
    "url": 200
   },
+  "oumi": {
+   "url": 200,
+   "github": 200
+  },
   "outlines": {
+   "url": 200,
+   "github": 200
+  },
+  "ovis": {
    "url": 200,
    "github": 200
   },
@@ -2907,6 +3889,10 @@
   },
   "paper-search-mcp": {
    "url": 200
+  },
+  "paperasse": {
+   "url": 200,
+   "github": 200
   },
   "papermorph": {
    "url": 200,
@@ -2923,6 +3909,14 @@
    "url": 200,
    "github": 200
   },
+  "paritok": {
+   "url": 200,
+   "github": 200
+  },
+  "paseo": {
+   "url": 200,
+   "github": 200
+  },
   "patchwork-tattoos": {
    "url": 200
   },
@@ -2932,8 +3926,19 @@
   "paws-at-you-ai": {
    "url": 200
   },
+  "pawwork": {
+   "url": 200,
+   "github": 200
+  },
   "payguard-youraitools": {
    "url": 200
+  },
+  "peekpanda": {
+   "url": 200
+  },
+  "penguin-harness": {
+   "url": 200,
+   "github": 200
   },
   "pennycompute": {
    "url": 200
@@ -2952,6 +3957,9 @@
   "personalized-song-gifts": {
    "url": 200
   },
+  "persqo": {
+   "url": 200
+  },
   "pete-gabi": {
    "url": 200
   },
@@ -2961,6 +3969,10 @@
   },
   "pharen-hub": {
    "url": 200
+  },
+  "phase": {
+   "url": 200,
+   "github": 200
   },
   "phoenix-ai-harness": {
    "url": 200
@@ -2983,6 +3995,9 @@
   "photoroom": {
    "url": 200
   },
+  "phototosticker-ai": {
+   "url": 200
+  },
   "pi-bolt": {
    "url": 200,
    "github": 200
@@ -2992,6 +4007,10 @@
    "github": 200
   },
   "pi-desktop": {
+   "url": 200,
+   "github": 200
+  },
+  "pi-textbook": {
    "url": 200,
    "github": 200
   },
@@ -3006,6 +4025,9 @@
    "github": 200
   },
   "pilot-harness": {
+   "url": 200
+  },
+  "pimlico-ai": {
    "url": 200
   },
   "pinky": {
@@ -3023,12 +4045,22 @@
    "url": 200,
    "github": 200
   },
+  "pitchly": {
+   "url": 200
+  },
+  "pix": {
+   "url": 200
+  },
   "pixel-agents": {
    "url": 200,
    "github": 200
   },
   "pixelrope": {
    "url": 200
+  },
+  "pixeltable": {
+   "url": 200,
+   "github": 200
   },
   "pixolm": {
    "url": 200
@@ -3050,21 +4082,43 @@
   "playground": {
    "url": 200
   },
+  "playwriter": {
+   "url": 200,
+   "github": 200
+  },
+  "plumbline": {
+   "url": 200
+  },
   "plurai": {
    "url": 200
   },
   "pocket-invoice-mcp": {
    "url": 200
   },
+  "pocketflow": {
+   "url": 200,
+   "github": 200
+  },
   "poki": {
+   "url": 200,
+   "github": 200
+  },
+  "pollinations-ai": {
    "url": 200,
    "github": 200
   },
   "polydraft": {
    "url": 200
   },
+  "pomelu": {
+   "url": 200
+  },
   "pomerado": {
    "url": 200
+  },
+  "ponytail": {
+   "url": 200,
+   "github": 200
   },
   "popfestive": {
    "url": 200
@@ -3084,6 +4138,9 @@
   "postiz": {
    "url": 200,
    "github": 200
+  },
+  "pptagent": {
+   "url": 200
   },
   "pr-lens": {
    "url": 200,
@@ -3125,6 +4182,9 @@
   "prophet-security": {
    "url": 200
   },
+  "propr": {
+   "url": 200
+  },
   "proton": {
    "url": 200,
    "github": 200
@@ -3132,9 +4192,23 @@
   "put-me-in": {
    "url": 200
   },
+  "py-gpt": {
+   "url": 200,
+   "github": 200
+  },
+  "pydantic-deep-agents": {
+   "url": 200,
+   "github": 200
+  },
+  "pyth-pro-mcp": {
+   "url": 200
+  },
   "qa-agent": {
    "url": 200,
    "github": 200
+  },
+  "qa-tech": {
+   "url": 200
   },
   "qknow": {
    "url": 200,
@@ -3145,6 +4219,10 @@
   },
   "qstudy-ai": {
    "url": 200
+  },
+  "qualitylayer": {
+   "url": 200,
+   "github": 200
   },
   "quantdinger": {
    "url": 200,
@@ -3165,6 +4243,9 @@
   "quoteiq": {
    "url": 200
   },
+  "qwen-image": {
+   "url": 200
+  },
   "qwenpaw": {
    "url": 200
   },
@@ -3181,7 +4262,17 @@
   "rapbooth": {
    "url": 200
   },
+  "rapsona": {
+   "url": 200
+  },
   "raven": {
+   "url": 200,
+   "github": 200
+  },
+  "raycast-agents": {
+   "url": 200
+  },
+  "raydo-agent-os": {
    "url": 200,
    "github": 200
   },
@@ -3195,6 +4286,10 @@
   },
   "recruit-crm": {
    "url": 200
+  },
+  "red": {
+   "url": 200,
+   "github": 200
   },
   "reef": {
    "url": 200,
@@ -3252,7 +4347,17 @@
   "rentalot": {
    "url": 200
   },
+  "rep-ai": {
+   "url": 200
+  },
+  "replicate": {
+   "url": 200,
+   "github": 200
+  },
   "replycleverly": {
+   "url": 200
+  },
+  "replynative": {
    "url": 200
   },
   "replyonsite": {
@@ -3268,6 +4373,9 @@
    "url": 200
   },
   "respeecher": {
+   "url": 200
+  },
+  "retell-ai": {
    "url": 200
   },
   "reticle": {
@@ -3302,7 +4410,15 @@
   "robthumbnail": {
    "url": 200
   },
+  "rogue": {
+   "url": 0,
+   "github": 200,
+   "note": "nxdomain"
+  },
   "rogue-agent-union": {
+   "url": 200
+  },
+  "rokoko-vision": {
    "url": 200
   },
   "roomrearrange": {
@@ -3321,6 +4437,10 @@
    "url": 200
   },
   "rowboat": {
+   "url": 200,
+   "github": 200
+  },
+  "rpent": {
    "url": 200,
    "github": 200
   },
@@ -3367,6 +4487,10 @@
    "url": 200,
    "github": 200
   },
+  "sandboxd": {
+   "url": 200,
+   "github": 200
+  },
   "sandlock": {
    "url": 200,
    "github": 200
@@ -3400,6 +4524,10 @@
    "url": 200,
    "github": 200
   },
+  "scienceclaw": {
+   "url": 200,
+   "github": 200
+  },
   "scientific-agent-skills": {
    "url": 200
   },
@@ -3410,8 +4538,16 @@
    "url": 200,
    "github": 200
   },
+  "scrawl": {
+   "url": 200,
+   "github": 200
+  },
   "sd-next": {
    "url": 200
+  },
+  "sdk-js": {
+   "url": 200,
+   "github": 200
   },
   "sealedrun": {
    "url": 200,
@@ -3432,6 +4568,9 @@
   "seedance-2-5": {
    "url": 200
   },
+  "seenby-analytics": {
+   "url": 200
+  },
   "self-agent-vault": {
    "url": 200
   },
@@ -3450,7 +4589,14 @@
    "url": 200,
    "github": 200
   },
+  "sentience": {
+   "url": 200
+  },
   "sentient-os": {
+   "url": 200,
+   "github": 200
+  },
+  "seo-skill": {
    "url": 200,
    "github": 200
   },
@@ -3458,6 +4604,19 @@
    "url": 200
   },
   "sheru-bhai-ai-photo-generator": {
+   "url": 200
+  },
+  "shipyard": {
+   "url": 200,
+   "github": 200
+  },
+  "shortwave": {
+   "url": 200
+  },
+  "shotviva": {
+   "url": 200
+  },
+  "sigma-ai-browser": {
    "url": 200
   },
   "silicon-wage": {
@@ -3477,12 +4636,23 @@
   "sinaps-studio": {
    "url": 200
   },
+  "siyuan": {
+   "url": 200,
+   "github": 200
+  },
   "skales": {
    "url": 200,
    "github": 200
   },
+  "skill-recorder": {
+   "url": 200
+  },
   "skillbox": {
    "url": 200
+  },
+  "skillhub": {
+   "url": 200,
+   "github": 200
   },
   "skillopt": {
    "url": 200,
@@ -3502,6 +4672,12 @@
   "skyvern": {
    "url": 200,
    "github": 200
+  },
+  "skyvid": {
+   "url": 200
+  },
+  "skywork": {
+   "url": 200
   },
   "smitline": {
    "url": 200,
@@ -3525,6 +4701,9 @@
    "url": 200,
    "github": 200
   },
+  "snyk-agent-scan": {
+   "url": 200
+  },
   "social-media-research-skills": {
    "url": 200,
    "github": 200
@@ -3543,6 +4722,10 @@
   "solari": {
    "url": 200
   },
+  "solidcraft": {
+   "url": 200,
+   "github": 200
+  },
   "solmiai": {
    "url": 200
   },
@@ -3552,20 +4735,40 @@
   "songduet": {
    "url": 200
   },
+  "songextender": {
+   "url": 200
+  },
   "songifted": {
+   "url": 200
+  },
+  "sonix": {
    "url": 200
   },
   "sotopia": {
    "url": 200,
    "github": 200
   },
+  "soundraw": {
+   "url": 200
+  },
   "sozoro": {
+   "url": 200,
+   "github": 200
+  },
+  "spec-kitty": {
+   "url": 525,
+   "github": 200
+  },
+  "sphere": {
    "url": 200,
    "github": 200
   },
   "sphinx": {
    "url": 200,
    "github": 200
+  },
+  "spiritt": {
+   "url": 200
   },
   "spitnova": {
    "url": 200
@@ -3586,7 +4789,26 @@
   "sprite-flow": {
    "url": 200
   },
+  "sproutsai": {
+   "url": 200
+  },
+  "squad": {
+   "url": 200,
+   "github": 200
+  },
+  "sqwakie": {
+   "url": 200,
+   "github": 200
+  },
   "stable-audio": {
+   "url": 200,
+   "github": 200
+  },
+  "stack-diagram": {
+   "url": 200,
+   "github": 200
+  },
+  "stagehand": {
    "url": 200,
    "github": 200
   },
@@ -3606,8 +4828,19 @@
   "stivio": {
    "url": 200
   },
+  "stockimg-ai": {
+   "url": 200
+  },
   "stoic-browser": {
    "url": 200
+  },
+  "stop-that-shit": {
+   "url": 200,
+   "github": 200
+  },
+  "storm": {
+   "url": 200,
+   "github": 200
   },
   "strands-box": {
    "url": 200
@@ -3647,6 +4880,10 @@
   "sunoai-music": {
    "url": 200
   },
+  "suparagent": {
+   "url": 200,
+   "github": 200
+  },
   "super-agent-team": {
    "url": 200
   },
@@ -3661,6 +4898,10 @@
    "url": 200
   },
   "superglue": {
+   "url": 200,
+   "github": 200
+  },
+  "superlog": {
    "url": 200,
    "github": 200
   },
@@ -3687,6 +4928,10 @@
    "url": 200,
    "github": 200
   },
+  "swe-agent": {
+   "url": 200,
+   "github": 200
+  },
   "swipt": {
    "url": 200,
    "github": 200
@@ -3707,12 +4952,18 @@
   "synthesizer-v-studio-2": {
    "url": 200
   },
+  "synthflow": {
+   "url": 200
+  },
   "tack": {
    "url": 200
   },
   "tactus": {
    "url": 200,
    "github": 200
+  },
+  "talor": {
+   "url": 200
   },
   "talorys": {
    "url": 200,
@@ -3758,6 +5009,10 @@
   "tavily": {
    "url": 200
   },
+  "tavotto": {
+   "url": 200,
+   "github": 200
+  },
   "team9": {
    "url": 200,
    "github": 200
@@ -3776,6 +5031,17 @@
    "url": 200,
    "github": 200
   },
+  "tensorlake": {
+   "url": 200,
+   "github": 200
+  },
+  "terax": {
+   "url": 200,
+   "github": 200
+  },
+  "terminai": {
+   "url": 200
+  },
   "terravision": {
    "url": 200,
    "github": 200
@@ -3783,17 +5049,29 @@
   "testsprite": {
    "url": 200
   },
+  "texel-studio": {
+   "url": 200,
+   "github": 200
+  },
   "text-match-cut-art": {
    "url": 200
   },
   "texttranscript": {
    "url": 200
   },
+  "the-architect": {
+   "url": 200,
+   "github": 200
+  },
   "the-automated-future-ai-receptionist": {
    "url": 200
   },
   "the-engine": {
    "url": 200
+  },
+  "the-graph-token-api-mcp": {
+   "url": 404,
+   "github": 200
   },
   "thefoundryai": {
    "url": 200
@@ -3846,7 +5124,17 @@
   "token-security": {
    "url": 200
   },
+  "token-tracker": {
+   "url": 200
+  },
   "tokeneconomizer": {
+   "url": 200,
+   "github": 200
+  },
+  "tokenhot": {
+   "url": 200
+  },
+  "tokenrip": {
    "url": 200,
    "github": 200
   },
@@ -3855,6 +5143,12 @@
    "github": 200
   },
   "tollbit": {
+   "url": 200
+  },
+  "tonen": {
+   "url": 200
+  },
+  "tonestave": {
    "url": 200
   },
   "tons-of-skills": {
@@ -3882,7 +5176,19 @@
   "toshi": {
    "url": 200
   },
+  "tourmind-booking-skills": {
+   "url": 200,
+   "github": 200
+  },
   "tov": {
+   "url": 200,
+   "github": 200
+  },
+  "tracecat": {
+   "url": 200,
+   "github": 200
+  },
+  "tracely": {
    "url": 200,
    "github": 200
   },
@@ -3900,7 +5206,21 @@
   "trae": {
    "url": 200
   },
+  "tray-ai": {
+   "url": 200
+  },
   "tree-sitter-language-pack": {
+   "url": 200,
+   "github": 200
+  },
+  "trendradar": {
+   "url": 200,
+   "github": 200
+  },
+  "trendvideomaker": {
+   "url": 200
+  },
+  "trueforge": {
    "url": 200,
    "github": 200
   },
@@ -3953,6 +5273,14 @@
   "twitch-emote-maker": {
    "url": 200
   },
+  "txtai": {
+   "url": 200,
+   "github": 200
+  },
+  "typechat": {
+   "url": 200,
+   "github": 200
+  },
   "typesafe-jev": {
    "url": 200
   },
@@ -3968,6 +5296,16 @@
    "github": 200
   },
   "ui-tars-desktop": {
+   "url": 200
+  },
+  "ui-ux-pro-max": {
+   "url": 200,
+   "github": 200
+  },
+  "uipath": {
+   "url": 200
+  },
+  "ultragamestudio": {
    "url": 200
   },
   "ultrarag": {
@@ -3996,10 +5334,20 @@
    "url": 200,
    "github": 200
   },
+  "universal-modder": {
+   "url": 200
+  },
+  "unmix-studio": {
+   "url": 200
+  },
   "unorouter": {
    "url": 200
   },
   "unreal-agent": {
+   "url": 200,
+   "github": 200
+  },
+  "useagent": {
    "url": 200,
    "github": 200
   },
@@ -4016,13 +5364,24 @@
   "valossa-assistant-mcp": {
    "url": 200
   },
+  "vectoree": {
+   "url": 200
+  },
   "veed": {
    "url": 200
   },
   "veinreader-agent-port": {
    "url": 503
   },
+  "velaterm": {
+   "url": 200,
+   "github": 200
+  },
   "vellum-assistant": {
+   "url": 200,
+   "github": 200
+  },
+  "velocut": {
    "url": 200,
    "github": 200
   },
@@ -4040,6 +5399,9 @@
    "url": 200,
    "github": 200
   },
+  "vestigee": {
+   "url": 200
+  },
   "vezur-ai": {
    "url": 200
   },
@@ -4047,6 +5409,10 @@
    "url": 200
   },
   "viasocket": {
+   "url": 200,
+   "github": 200
+  },
+  "vibe-kanban": {
    "url": 200,
    "github": 200
   },
@@ -4071,7 +5437,13 @@
    "url": 200,
    "github": 200
   },
+  "video2text": {
+   "url": 200
+  },
   "videoany": {
+   "url": 200
+  },
+  "videobgcut": {
    "url": 200
   },
   "videobyprompt": {
@@ -4086,13 +5458,22 @@
   "videoeraser": {
    "url": 200
   },
+  "videoify": {
+   "url": 200
+  },
   "videosi": {
    "url": 200
   },
   "vidlantern": {
    "url": 200
   },
+  "vidmoat": {
+   "url": 200
+  },
   "viewtower": {
+   "url": 200
+  },
+  "viggle": {
    "url": 200
   },
   "virtual-influ": {
@@ -4108,12 +5489,18 @@
   "virvy": {
    "url": 200
   },
+  "visily": {
+   "url": 200
+  },
   "vision-agents": {
    "url": 200,
    "github": 200
   },
   "vision-board-life": {
    "url": 403
+  },
+  "visme": {
+   "url": 200
   },
   "viso-now": {
    "url": 200
@@ -4129,6 +5516,9 @@
    "github": 200
   },
   "voice-ai-for-canva": {
+   "url": 200
+  },
+  "voice-swap": {
    "url": 200
   },
   "voice-to-instrument": {
@@ -4156,6 +5546,9 @@
    "url": 200,
    "github": 200
   },
+  "wabi": {
+   "url": 200
+  },
   "wake": {
    "url": 200,
    "github": 200
@@ -4168,6 +5561,10 @@
   },
   "warmloop": {
    "url": 200
+  },
+  "warp": {
+   "url": 200,
+   "github": 200
   },
   "watermarkremovervideo": {
    "url": 200
@@ -4185,6 +5582,17 @@
   "we0": {
    "url": 200
   },
+  "weartryon": {
+   "url": 200
+  },
+  "weave-router": {
+   "url": 200,
+   "github": 200
+  },
+  "webclaw": {
+   "url": 200,
+   "github": 200
+  },
   "webrouter": {
    "url": 200,
    "github": 200
@@ -4194,6 +5602,10 @@
    "github": 200
   },
   "wechatai": {
+   "url": 200,
+   "github": 200
+  },
+  "weclone": {
    "url": 200,
    "github": 200
   },
@@ -4223,6 +5635,12 @@
    "url": 200,
    "github": 200
   },
+  "wickiq": {
+   "url": 200
+  },
+  "windsurf": {
+   "url": 200
+  },
   "winly": {
    "url": 200
   },
@@ -4237,9 +5655,19 @@
    "url": 200,
    "github": 200
   },
+  "worktrunk": {
+   "url": 200,
+   "github": 200
+  },
   "wren-guard-pro": {
    "url": 200,
    "github": 200
+  },
+  "wren-x402-doctor": {
+   "url": 200
+  },
+  "writenode": {
+   "url": 200
   },
   "writer": {
    "url": 200
@@ -4254,6 +5682,10 @@
   "x9": {
    "url": 200
   },
+  "xiaodou-open-platform": {
+   "url": 200,
+   "github": 200
+  },
   "xiaozhi-esp32": {
    "url": 200,
    "github": 200
@@ -4261,8 +5693,15 @@
   "xignifi": {
    "url": 200
   },
+  "xpander-ai": {
+   "url": 200
+  },
   "xshots": {
    "url": 200
+  },
+  "yao": {
+   "url": 200,
+   "github": 200
   },
   "yearning": {
    "url": 200,
@@ -4282,6 +5721,9 @@
    "url": 200,
    "github": 200
   },
+  "youtube-summarizer": {
+   "url": 200
+  },
   "zapier-agents": {
    "url": 200
   },
@@ -4289,6 +5731,10 @@
    "url": 200
   },
   "zcf": {
+   "url": 200,
+   "github": 200
+  },
+  "zed": {
    "url": 200,
    "github": 200
   },
@@ -4302,6 +5748,10 @@
   "zenskar": {
    "url": 200
   },
+  "zero": {
+   "url": 200,
+   "github": 200
+  },
   "zeroclip": {
    "url": 200
   },
@@ -4312,7 +5762,17 @@
   "zeroscript-free": {
    "url": 200
   },
+  "zeroshot": {
+   "url": 200,
+   "github": 200
+  },
   "zeydo": {
+   "url": 200
+  },
+  "zoivu": {
+   "url": 200
+  },
+  "zombietrendmaker": {
    "url": 200
   },
   "zoo-zookeeper": {
@@ -4331,5 +5791,5 @@
    "github": 200
   }
  },
- "last_run": "2026-12-18 04:22"
+ "last_run": "2026-12-19 04:21"
 }
