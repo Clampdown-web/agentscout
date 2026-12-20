@@ -196,6 +196,39 @@ def run():
         raise AssertionError("missing required feed must raise")
     except RuntimeError as e:
         assert "missing" in str(e), e
+    # 12. TASK-51: visits_30d ingested from the feed, persisted with its as-of, hero prefers newer
+    os.makedirs("data", exist_ok=True)
+    json.dump({"as_of": "2026-12-16", "visits_30d": 14200}, open("data/cloudflare_traffic.json", "w"))
+    json.dump({"visits_7d_total": 2485, "days": 7, "as_of": "2026-12-18", "daily": 274, "visits_30d": 15100},
+              open(b.FEED, "w"))
+    b.DAILY_DIR = os.path.join(d, "no-daily-traffic")
+    assert b._visits({}) == {"avg7": 355, "daily": 274, "as_of": "2026-12-18",
+                             "visits_30d": 15100, "visits_30d_as_of": "2026-12-18"}, b._visits({})
+    json.dump({"visits": {"avg7": 355, "daily": 274, "as_of": "2026-12-18"}}, open("sponsor_page_stats.json", "w"))
+    open("sponsor.html", "w").write(PAGE); b.refresh(tools)
+    saved = json.load(open("sponsor_page_stats.json"))["visits"]
+    assert saved["visits_30d"] == 15100 and saved["visits_30d_as_of"] == "2026-12-18", saved
+    assert b.check_visits_guard()  # written state matches the feed: no stuck-stat alarm
+    hero = b.hero_card({"visits": saved, "followers": {"clampdown19": 2178, "agentscouthq": 20}})
+    assert "15,100" in hero and "14,200" not in hero, hero  # newer saved value beats the static file
+    # fallback: no saved/feed 30-day value -> static file; a newer static file also wins
+    assert b.visits_30d({"visits": {"avg7": 355, "as_of": "2026-12-18"}}) == 15100  # feed still present
+    os.remove(b.FEED)
+    assert b.visits_30d({"visits": {"avg7": 355, "as_of": "2026-12-18"}}) == 14200
+    assert b.visits_30d({"visits": saved}) == 15100
+    json.dump({"as_of": "2026-12-19", "visits_30d": 15400}, open("data/cloudflare_traffic.json", "w"))
+    assert b.visits_30d({"visits": saved}) == 15400
+    # anti-stale: zero/undated feed values never overwrite the saved 30-day total
+    json.dump({"visits_7d_total": 2485, "days": 7, "as_of": "2026-12-19", "visits_30d": 0}, open(b.FEED, "w"))
+    assert b._visits({"visits": saved})["visits_30d"] == 15100
+    # guard: feed carries a newer 30-day total the saved state lacks -> loud failure
+    json.dump({"visits_7d_total": 2485, "days": 7, "as_of": "2026-12-19", "visits_30d": 15400}, open(b.FEED, "w"))
+    json.dump({"visits": dict(saved, as_of="2026-12-19")}, open("sponsor_page_stats.json", "w"))
+    try:
+        b.check_visits_guard()
+        raise AssertionError("unwritten visits_30d must raise")
+    except RuntimeError as e:
+        assert "visits_30d" in str(e), e
     print("test_sponsor_stats OK")
 
 run()

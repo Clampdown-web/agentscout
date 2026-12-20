@@ -13,7 +13,9 @@ Sources (a stat whose source is missing or unreadable keeps its last value and i
              Older manual feed /workspace/data/sponsor-visits.json (scripts/sponsor_stats.py --visits-7d N) is still
              read; whichever source has the newer as-of date wins (on a tie the evening note wins). Since CG-216 the 4 AM
              build routine writes the feed with yesterday's finished full Pacific day from Cloudflare (via its MCP
-             connector) plus "daily", so the pages show yesterday instead of the day before. No token on the box.
+             connector) plus "daily" and "visits_30d", so the pages show yesterday instead of the day before. No token on the box.
+             visits_30d is persisted with its own as-of date (TASK-51); data/cloudflare_traffic.json is only a fallback
+             when the saved value is missing or older.
   followers  X counts for @clampdown19 + @AgentScoutHQ from /workspace/data/30-day-sprint-tracker.json (written each
              morning by scripts/sync_x_followers.py), else data/site_counts.json; only when newer than the stored value.
   tools      len(tools.json) and the /tools/*.html URLs in sitemap.xml, counted at build time.
@@ -186,6 +188,35 @@ def _from_daily(daily_dir=None):
     return None
 
 
+def _visits_30d_candidates(state, feed=None):
+    """(as_of, value) for the 30-day visits total from saved state and the feed, newest last.
+
+    TASK-51: the feed's visits_30d carries the feed as-of date; the saved value carries
+    visits_30d_as_of (falling back to the visits as-of for older state). Zero/missing/
+    undated values never count, so a bad feed cannot overwrite a good number."""
+    old = state.get("visits") or {}
+    out = []
+    v, a = _pos(old.get("visits_30d")), str(old.get("visits_30d_as_of") or old.get("as_of") or "")[:10]
+    if v and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a):
+        out.append((a, v))
+    f = feed if feed is not None else (_read(FEED) if os.path.exists(FEED) else {})
+    v, a = _pos(f.get("visits_30d")), str(f.get("as_of") or "")[:10]
+    if v and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a):
+        out.append((a, v))
+    return sorted(out)
+
+
+def visits_30d(state):
+    """Newest 30-day visits total: saved/feed value wins; data/cloudflare_traffic.json
+    is only a fallback when it is newer (or nothing saved). None when no usable value."""
+    cands = _visits_30d_candidates(state)
+    cf = _read("data/cloudflare_traffic.json")
+    v, a = _pos(cf.get("visits_30d")), str(cf.get("as_of") or "")[:10]
+    if v and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a):
+        cands.append((a, v))
+    return max(cands)[1] if cands else None
+
+
 def _visits(state):
     old = state.get("visits") or {}
     best = None  # (as_of, priority, value)
@@ -200,9 +231,13 @@ def _visits(state):
     d = _from_daily()
     if d and (not best or d["as_of"] >= best[0]):
         best = (d["as_of"], 1, {"avg7": d["avg7"], "daily": d["daily"], "as_of": d["as_of"]})
-    if best and best[0] >= str(old.get("as_of") or ""):
-        return best[2]
-    return old
+    val = best[2] if best and best[0] >= str(old.get("as_of") or "") else dict(old)
+    # TASK-51: carry the newest 30-day total forward whichever source won the 7-day
+    # average, so an evening-note win (no 30-day figure) never drops it.
+    cands = _visits_30d_candidates(state, f)
+    if cands:
+        val["visits_30d_as_of"], val["visits_30d"] = max(cands)
+    return val
 
 
 def _mcp_live(tools, state):
@@ -316,6 +351,14 @@ def check_visits_guard(state_path=STATE, feed_path=None, today=None, require_fre
         raise RuntimeError(
             f"visits write skipped: feed {feed_path} as_of {feed_as_of} is newer than "
             f"{state_path} visits as_of {state_as_of or 'none'}; stats would stay frozen")
+    feed_30d = _pos(f.get("visits_30d"))
+    if feed_30d and feed_as_of > str((_read(state_path).get("visits") or {}).get("visits_30d_as_of") or "")[:10]:
+        # TASK-51: a newer 30-day total in the feed that never reached the saved state
+        # is the stuck-at-14,200 failure; fail loudly instead of publishing it stale.
+        if _pos((_read(state_path).get("visits") or {}).get("visits_30d")) != feed_30d:
+            raise RuntimeError(
+                f"visits_30d write skipped: feed {feed_path} as_of {feed_as_of} has "
+                f"visits_30d {feed_30d} not in {state_path}; 30-day stat would stay frozen")
     if os.path.exists(state_path) and os.path.getmtime(feed_path) > os.path.getmtime(state_path) \
             and feed_as_of >= state_as_of and _pos(f.get("daily")):
         # Same-day feed rewritten after the state write with a daily count the state may lack.
@@ -481,9 +524,8 @@ _HERO_CSS = ("<style>.hero-top{display:flex;align-items:stretch;justify-content:
 
 def hero_card(state):
     v, f = state.get("visits") or {}, state.get("followers") or {}
-    cf = _read("data/cloudflare_traffic.json")
     c, a = _pos(f.get("clampdown19")), _pos(f.get("agentscouthq"))
-    avg, v30 = _pos(v.get("avg7")), _pos(cf.get("visits_30d"))
+    avg, v30 = _pos(v.get("avg7")), visits_30d(state)
     if not (avg and v30 and c and a):
         return ""
     cell = lambda val, lbl: f'<div class="hs-cell"><div class="hs-val">{val}</div><div class="hs-lbl">{lbl}</div></div>'
@@ -499,7 +541,7 @@ def hero_card(state):
 
 def refresh_home(page="index.html", state_path=STATE):
     """Homepage hero stats card beside the headline (owner-approved mockup). Wraps the eyebrow, h1 and lede in a left
-    column once, then inserts or replaces the card. Numbers come from the saved sponsor stats and data/cloudflare_traffic.json."""
+    column once, then inserts or replaces the card. Numbers come from the saved sponsor stats (visits_30d falls back to data/cloudflare_traffic.json only when newer)."""
     if not os.path.exists(page):
         return False
     s = open(page, encoding="utf-8").read()
