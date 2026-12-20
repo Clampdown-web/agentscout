@@ -256,6 +256,7 @@ main.wrap{padding-bottom:96px}
 .save.on svg{fill:currentColor}
 .card.hashrt{padding-right:52px}
 .card>.save.heart{position:absolute;top:12px;right:12px;width:34px;padding:0;justify-content:center;z-index:2}
+.save{justify-content:center}
 .quizcta{margin:14px 0 0;font-size:15px}.quizcta a{color:var(--accent);font-weight:600;text-decoration:none}.quizcta a:hover{text-decoration:underline}
 .quiz{max-width:720px;margin:0 auto}
 .qbox{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px;box-shadow:var(--shadow)}
