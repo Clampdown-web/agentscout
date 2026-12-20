@@ -93,7 +93,18 @@ def load_x_cache(path,cut):
         row=dict(x); row["date"]=d.strftime("%Y-%m-%dT%H:%M:%SZ"); row.setdefault("tool",None); rows.append(row)
     return rows
 
-def main(argv=None,now=None):
+def utc_now(now=None):
+    """News item dates and the Updated stamp are UTC '...Z' strings.
+
+    pacific.now() is PT-aware. Formatting that wall time with a trailing Z
+    made news.html read 8 hours early and shifted the 24-hour / 30-day cutoffs.
+    """
+    when=now or pacific.now()
+    if when.tzinfo is None:
+        when=when.replace(tzinfo=pacific.PT)
+    return when.astimezone(dt.timezone.utc)
+
+def main(argv=None,now=None,root=None):
     ap=argparse.ArgumentParser()
     ap.add_argument("--x",default=None)
     ap.add_argument("--hours",type=int,default=72)
@@ -103,8 +114,8 @@ def main(argv=None,now=None):
     ap.add_argument("--offline",action="store_true",help="Skip RSS fetches and rank only the local cache")
     ap.add_argument("--dry-run",action="store_true",help="Print the selection and do not write news.json")
     a=ap.parse_args(argv)
-    root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    now=now or pacific.now(); cut=now-dt.timedelta(hours=a.hours); out=[]; used=[]
+    root=root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    now=utc_now(now); cut=now-dt.timedelta(hours=a.hours); out=[]; used=[]
     if not a.offline:
         tools=json.load(open(os.path.join(root,"tools.json")))
         names=sorted(((x["name"],x["slug"]) for x in tools if len(x["name"])>3),key=lambda z:-len(z[0]))
@@ -152,4 +163,31 @@ def main(argv=None,now=None):
     res=newest_first(chosen)
     json.dump({"updated":now.strftime("%Y-%m-%dT%H:%M:%SZ"),"sources":used,"items":res},open(os.path.join(root,"news.json"),"w"),indent=1,ensure_ascii=False)
     print(len(res),"items from",used)
+
+def check_news_guard(root=None,now=None,max_age_hours=26):
+    """Fail the morning pipeline if update_news was skipped.
+
+    The Dec 20 2026 morning build regenerated news.html from news-archive.json
+    that had not been refreshed since the Dec 19 run, so the live page kept a
+    Saturday heading. A refresh older than 26 hours is a failed run.
+    """
+    root=root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    now=utc_now(now)
+    try:
+        updated=json.load(open(os.path.join(root,"news-archive.json")))["updated"]
+        stamp=dt.datetime.fromisoformat(str(updated).replace("Z","+00:00"))
+        if stamp.tzinfo is None:
+            stamp=stamp.replace(tzinfo=dt.timezone.utc)
+        else:
+            stamp=stamp.astimezone(dt.timezone.utc)
+    except Exception as e:
+        raise SystemExit(f"news guard: cannot read news-archive.json updated stamp: {e}")
+    age=(now-stamp).total_seconds()/3600
+    if age>max_age_hours:
+        raise SystemExit(
+            f"news guard: news-archive.json updated {updated} is {age:.1f}h old "
+            f"(> {max_age_hours}h); run scripts/update_news.py before the morning build"
+        )
+    print(f"news guard ok: updated {updated} ({age:.1f}h old)")
+
 if __name__=="__main__": main()

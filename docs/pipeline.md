@@ -44,7 +44,7 @@ A maker submission that was declined stays out of the catalog. Append one object
 
 ## Morning pipeline
 
-`python3 scripts/morning_pipeline.py` runs, in order: the listing quality gate (`scripts/guards/listing_quality_gate.py`), recheck, predeploy (`daily_deep_audit.py --predeploy`), the local audit (`daily_deep_audit.py`), the tests (`test_morning_pipeline.py`, `test_refresh_pr_build.py`, `test_publish_gate.py`, `test_morning_audit.py`, `test_listing_quality_gate.py`), then the live audit.
+`python3 scripts/morning_pipeline.py` runs, in order: the visits guard, the news guard (`scripts/update_news.py` `check_news_guard`, which fails if `news-archive.json` is more than 26 hours old), the listing quality gate (`scripts/guards/listing_quality_gate.py`), recheck, predeploy (`daily_deep_audit.py --predeploy`), the local audit (`daily_deep_audit.py`), the tests (`test_morning_pipeline.py`, `test_refresh_pr_build.py`, `test_publish_gate.py`, `test_morning_audit.py`, `test_listing_quality_gate.py`), then the live audit.
 
 The first failing step stops the run with a nonzero exit. One file is written, `reports/pipeline-failure-<YYYY-MM-DD>.md`, using the Pacific date. The last stdout line is:
 
