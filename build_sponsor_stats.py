@@ -257,36 +257,56 @@ def _headline(avg):
     return f"About {int(avg):,}"
 
 
+def _sync_asof(state):
+    """TASK-53: one synced as-of date for every stat card (home/sponsor/submit): the newest
+    stat date in the saved state, so adjacent cards never show clashing Dec 18 vs Dec 19 dates.
+    The visits card still names its last full Cloudflare day inside the note."""
+    dates = []
+    v, f, m = state.get("visits") or {}, state.get("followers") or {}, state.get("mcp_live") or {}
+    for raw in (v.get("as_of"), v.get("visits_30d_as_of"), f.get("as_of"), m.get("as_of")):
+        d = str(raw or "")[:10]
+        if re.fullmatch(r"\d{4}-\d{2}-\d{2}", d):
+            dates.append(d)
+    return _day_iso(max(dates)) if dates else ""
+
+
 def boxes(tools, state):
-    """Return ({key: (bold, note)}, asof_text, new_state). A box with no usable data is omitted (left as is)."""
+    """Return ({key: (bold, note)}, asof_text, new_state). A box with no usable data is omitted (left as is).
+    TASK-53: every note carries the same synced as-of date (_sync_asof) and the visits card
+    includes the 30-day total, so home/sponsor/submit amounts and dates match."""
     new = {k: dict(v) for k, v in state.items() if isinstance(v, dict)}
     out = {}
     v = _visits(state)
     new["visits"] = v
-    if v.get("avg7") and _day_iso(v.get("as_of")):
-        yday = f'{v["daily"]:,} visits on {_day_iso(v["as_of"])}; ' if _pos(v.get("daily")) else ""
-        out["visits"] = (_headline(v["avg7"]),
-                         f'visits a day (Cloudflare). {yday}7-day average about {v["avg7"]:,}, as of {_day_iso(v["as_of"])}.')
     f = _followers(state)
     new["followers"] = f
-    d = _dt(f.get("as_of"))
-    if f.get("clampdown19") and f.get("agentscouthq") and d:
-        c, a = f["clampdown19"], f["agentscouthq"]
-        out["followers"] = (f"{c + a:,}", f"combined X followers: @clampdown19 {c:,} and @AgentScoutHQ {a:,}, as of {_time(d)}.")
     pages, tool_pages = _sitemap()
+    mcp = m = None
     if tools:
-        n = len(tools)
-        if tool_pages:
-            out["tools"] = (f"{n:,}", f"tools in the directory ({tool_pages:,} tool pages in the sitemap).")
         mcp = sum(1 for x in tools if x.get("category") == "MCP servers")
         m = _mcp_live(tools, state)
         new["mcp_live"] = m
+    asof = _sync_asof(new)
+    suffix = f", as of {asof}." if asof else "."
+    if v.get("avg7") and _day_iso(v.get("as_of")):
+        yday = f'{v["daily"]:,} visits on {_day_iso(v["as_of"])}; ' if _pos(v.get("daily")) else ""
+        v30 = visits_30d({"visits": v})
+        total = f'; {v30:,} visits in the last 30 days' if v30 else ""
+        out["visits"] = (_headline(v["avg7"]),
+                         f'visits a day (Cloudflare). {yday}7-day average about {v["avg7"]:,}{total}{suffix}')
+    d = _dt(f.get("as_of"))
+    if f.get("clampdown19") and f.get("agentscouthq") and d:
+        c, a = f["clampdown19"], f["agentscouthq"]
+        out["followers"] = (f"{c + a:,}", f"combined X followers: @clampdown19 {c:,} and @AgentScoutHQ {a:,}{suffix}")
+    if tools:
+        n = len(tools)
+        if tool_pages:
+            out["tools"] = (f"{n:,}", f"tools in the directory ({tool_pages:,} tool pages in the sitemap){suffix}")
         if mcp and m.get("count") and _day_iso(m.get("as_of")):
-            out["mcp"] = (f"{mcp:,}", f'MCP servers tracked; {m["count"]:,} were live on {_day_iso(m["as_of"])}.')
+            out["mcp"] = (f"{mcp:,}", f'MCP servers tracked; {m["count"]:,} were live{suffix}')
     if pages:
-        out["pages"] = (f"{pages:,}", "pages in the sitemap.")
-    return out, (_day_iso(v.get("as_of")) if v.get("avg7") else ""), new
-
+        out["pages"] = (f"{pages:,}", f"pages in the sitemap{suffix}")
+    return out, asof, new
 
 FAQ_RE = re.compile(
     r"As of [A-Z][a-z]{2} \d{1,2}, \d{4}, Cloudflare shows about [\d,]+ visits a day, with a 7-day average of about [\d,]+\. "
@@ -404,12 +424,12 @@ SUBMIT_START = "<!--submit-stats-->"
 SUBMIT_END = "<!--/submit-stats-->"
 SUBMIT_ANCHOR = "<!--nl:inline-->"  # owner placement: under the intro paragraph, right above the AgentScout Weekly card
 _SUBMIT_CSS = ("<style>.submit-stats{margin:14px 0;padding:10px 12px;border:1px solid var(--line);border-radius:12px;background:var(--card)}"
-               ".submit-stats .metrics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}"
+               ".submit-stats .metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:8px}"
                ".submit-stats .metric{border:1px solid var(--line);border-radius:10px;background:var(--bg);padding:10px 12px;min-width:0}"
                ".submit-stats .metric b{display:block;font-size:17px;line-height:1.2}"
                ".submit-stats .metric span{display:block;color:var(--muted);font-size:12px;margin-top:2px}"
                ".submit-stats .source{color:var(--muted);font-size:12px;margin:8px 0 0}"
-               "@media (max-width:640px){.submit-stats .metrics{grid-template-columns:minmax(0,1fr)}}</style>")
+               "</style>")
 DISCLAIMER = ("Traffic figures are measured via Cloudflare Web Analytics (updated {date}). Most current visits come from direct and "
               "returning traffic as our organic search presence grows; we only report verified traffic numbers and never guarantee "
               "clicks or conversions.")
@@ -425,10 +445,10 @@ def _tools(tools):
 
 
 def submit_block(tools, state):
-    """Compact stats block for submit.html from the same sources as the sponsor.html stats bar."""
+    """Stats block for submit.html: all 5 metric cards, same sources/order/styling as sponsor.html (TASK-53)."""
     out, asof, _ = boxes(tools, state)
     cells = []
-    for key in ("visits", "tools", "followers"):
+    for key in ("visits", "followers", "tools", "mcp", "pages"):  # TASK-53: all 5 sponsor cards, same order
         if key in out:
             b, note = out[key]
             cells.append(f'<div class="metric" data-submit-stat="{key}"><b>{b}</b><span>{note}</span></div>')
@@ -535,7 +555,8 @@ def hero_card(state):
             + cell(f"~{avg:,}", "Daily visits<br>(7-day avg)")
             + cell(f"{v30:,}", "Visits<br>(last 30 days)")
             + cell(f"{c + a:,}", "Combined<br>X followers")
-            + '</div><div class="hs-foot"><span>Verified via Cloudflare Analytics</span><span>Updated daily</span></div>'
+            + '</div><div class="hs-foot"><span>Verified via Cloudflare Analytics</span><span>Updated daily'
+            + (f' \u00b7 as of {_sync_asof(state)}' if _sync_asof(state) else '') + '</span></div>'
             f'</aside>{HERO_END}')
 
 

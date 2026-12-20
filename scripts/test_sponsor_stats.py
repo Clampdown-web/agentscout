@@ -44,14 +44,14 @@ def run():
     b.PAGE = "sponsor.html"
     # 1. no feed and no tracker: visits and followers keep their old values and dates
     assert b.refresh(tools); s = open("sponsor.html").read()
-    assert "About 400" in s and "average about 400, as of Dec 1, 2026" in s, s
-    assert "@clampdown19 10 and @AgentScoutHQ 2, as of Dec 1, 2026, 9:00 AM PT" in s
-    assert "<b>2</b><span>MCP servers tracked; 3 were live on Dec 2, 2026.</span>" in s
-    assert "<b>4</b><span>tools in the directory (4 tool pages in the sitemap).</span>" in s
-    assert "<b>5</b><span>pages in the sitemap.</span>" in s
+    assert "About 400" in s and "average about 400, as of Dec 2, 2026" in s, s  # TASK-53 synced date = newest stat (mcp Dec 2)
+    assert "@clampdown19 10 and @AgentScoutHQ 2, as of Dec 2, 2026." in s
+    assert "<b>2</b><span>MCP servers tracked; 3 were live, as of Dec 2, 2026.</span>" in s
+    assert "<b>4</b><span>tools in the directory (4 tool pages in the sitemap), as of Dec 2, 2026.</span>" in s
+    assert "<b>5</b><span>pages in the sitemap, as of Dec 2, 2026.</span>" in s
     assert "NaN" not in s and "None" not in s and "subscriber" not in s
     # CG-211 follow-up: the FAQ answer (visible + JSON-LD) now follows the same visits and follower numbers
-    assert s.count("As of Dec 1, 2026, Cloudflare shows about 400 visits a day, with a 7-day average of about 400.") == 2, s[s.find("How much traffic"):][:600]
+    assert s.count("As of Dec 2, 2026, Cloudflare shows about 400 visits a day, with a 7-day average of about 400.") == 2, s[s.find("How much traffic"):][:600]
     assert s.count("Combined X followers are 12, almost all on @clampdown19 (10); @AgentScoutHQ has 2.") == 2
     # 2. a fresh feed updates visits (exact 7-day average headline)
     json.dump({"visits_7d_total": 2286, "days": 7, "as_of": "2026-12-04"}, open(b.FEED, "w"))
@@ -128,9 +128,9 @@ def run():
     assert b.refresh_submit(tools)
     s = open("submit.html").read()
     assert s.index('Intro.</p>') < s.index("<!--submit-stats-->") < s.index("<!--nl:inline-->"), s
-    assert "545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 9, 2026." in s
+    assert "545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 11, 2026." in s  # TASK-53 synced to followers date
     assert "<b>2,182</b><span>combined X followers" in s
-    assert "Traffic figures are measured via Cloudflare Web Analytics (updated <span data-submit-stat=\"asof\">Dec 9, 2026</span>)" in s
+    assert "Traffic figures are measured via Cloudflare Web Analytics (updated <span data-submit-stat=\"asof\">Dec 11, 2026</span>)" in s
     assert '<form id="sf">free form</form>' in s and '<div id="spkg-block">packages</div>' in s
     assert b.refresh_submit(tools) is False and open("submit.html").read().count("<!--submit-stats-->") == 1
     # 9. menu drawer line under the Sponsor button, idempotent, keeps relative prefixes
@@ -229,6 +229,27 @@ def run():
         raise AssertionError("unwritten visits_30d must raise")
     except RuntimeError as e:
         assert "visits_30d" in str(e), e
+    # 13. TASK-53: submit shows all 5 sponsor cards; amounts/dates synced Dec 19 across pages
+    os.remove(b.FEED)
+    json.dump({"as_of": "2026-12-16", "visits_30d": 14200}, open("data/cloudflare_traffic.json", "w"))
+    json.dump({"visits": {"avg7": 355, "daily": 274, "as_of": "2026-12-18", "visits_30d": 14840, "visits_30d_as_of": "2026-12-18"},
+               "followers": {"clampdown19": 2178, "agentscouthq": 20, "as_of": "2026-12-19T05:03:20-08:00"},
+               "mcp_live": {"count": 3252, "as_of": "2026-12-19"}}, open("sponsor_page_stats.json", "w"))
+    open("sitemap.xml", "w").write("<urlset>" + "".join(f"<url><loc>https://x/tools/t{i}.html</loc></url>" for i in range(6519)) + "".join(f"<url><loc>https://x/p{i}.html</loc></url>" for i in range(7424 - 6519)) + "</urlset>")
+    json.dump({"catalog": {"live": 3252, "mcp_last_checked": "2026-12-19 04:00"}}, open("status.json", "w"))
+    big = [{"category": "MCP servers"}] * 3285 + [{}] * (6520 - 3285)
+    block = b.submit_block(big, json.load(open("sponsor_page_stats.json")))
+    assert block.count('class="metric" data-submit-stat=') == 5, block
+    for want in ("About 355", "14,840 visits in the last 30 days, as of Dec 19, 2026", "<b>2,198</b>", "<b>6,520</b>",
+                 "<b>3,285</b>", "3,252 were live, as of Dec 19, 2026", "<b>7,424</b>",
+                 'data-submit-stat="asof">Dec 19, 2026<'):
+        assert want in block, (want, block)
+    assert "as of Dec 18" not in block and "repeat(auto-fit,minmax(150px,1fr))" in block
+    out, asof, _ = b.boxes(big, json.load(open("sponsor_page_stats.json")))
+    assert asof == "Dec 19, 2026" and list(out) == ["visits", "followers", "tools", "mcp", "pages"]
+    assert all(note.endswith("as of Dec 19, 2026.") for _, note in out.values()), out
+    hero = b.hero_card(json.load(open("sponsor_page_stats.json")))
+    assert "14,840" in hero and "Updated daily \u00b7 as of Dec 19, 2026" in hero, hero
     print("test_sponsor_stats OK")
 
 run()
