@@ -1,17 +1,13 @@
 {
- "date": "2026-12-19",
- "slug": "cellionaire",
- "name": "Cellionaire",
- "why": "A standout MCP servers tool for builders: read the 1000x1000 Cellionaire pixel wall and create USDC orders for cells; you pay on-chain.",
- "category": "MCP servers",
- "description": "Read the 1000x1000 Cellionaire pixel wall and create USDC orders for cells; you pay on-chain.",
- "logo": "https://agentscouthq.com/assets/logos/cellionaire.png",
- "page": "https://agentscouthq.com/tools/cellionaire.html",
+ "date": "2026-12-20",
+ "slug": "dify",
+ "name": "Dify",
+ "why": "A standout no-code builders tool for everyday users: open-source platform for building LLM apps and agents visually.",
+ "category": "no-code builders",
+ "description": "Open-source platform for building LLM apps and agents visually.",
+ "logo": "https://agentscouthq.com/assets/logos/dify.png",
+ "page": "https://agentscouthq.com/tools/dify.html",
  "history": [
-  {
-   "date": "2026-10-20",
-   "slug": "coddo"
-  },
   {
    "date": "2026-10-21",
    "slug": "leonardo-ai"
@@ -215,6 +211,10 @@
   {
    "date": "2026-12-19",
    "slug": "cellionaire"
+  },
+  {
+   "date": "2026-12-20",
+   "slug": "dify"
   }
  ]
 }

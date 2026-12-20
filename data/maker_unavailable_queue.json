@@ -502,5 +502,61 @@
   "reason": "DNS lookup failed (NXDOMAIN)",
   "first_failed": "2026-12-19",
   "queued_on": "2026-12-19"
+ },
+ {
+  "slug": "g-maps-crawl",
+  "name": "G Maps Crawl",
+  "email": null,
+  "reason": "no response",
+  "first_failed": "2026-12-18",
+  "queued_on": "2026-12-20"
+ },
+ {
+  "slug": "mcpfusion",
+  "name": "Mcpfusion",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-18",
+  "queued_on": "2026-12-20"
+ },
+ {
+  "slug": "affixio",
+  "name": "AffixIO",
+  "email": null,
+  "reason": "HTTP 410",
+  "first_failed": "2026-12-20",
+  "queued_on": "2026-12-20"
+ },
+ {
+  "slug": "handlediq-find-and-book-home-service",
+  "name": "HandledIQ: find and book home service",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-18",
+  "queued_on": "2026-12-20"
+ },
+ {
+  "slug": "nexu",
+  "name": "nexu",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-20",
+  "queued_on": "2026-12-20"
+ },
+ {
+  "slug": "reference-to-video",
+  "name": "Reference to Video",
+  "email": null,
+  "reason": "DNS lookup failed (NXDOMAIN)",
+  "first_failed": "2026-12-20",
+  "queued_on": "2026-12-20"
+ },
+ {
+  "slug": "saas-builder",
+  "name": "Saas Builder",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-18",
+  "queued_on": "2026-12-20"
  }
 ]
