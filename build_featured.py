@@ -138,8 +138,8 @@ html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=
 .frow{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frow-1{grid-template-columns:minmax(0,1fr)}
 #makers-grid .fbig{grid-column:1/-1}
-/* Owner Dec 16: 600px cap on real desktop (1281px and up). Phones and tablets, including landscape, fill the Featured box. Logo stays 56px. */
-@media(min-width:1281px){.frow-1{grid-template-columns:minmax(0,600px)}#makers-grid .fbig{max-width:600px;justify-self:start}}
+/* Owner Dec 19: single Featured card fills the full Featured box width at every viewport (portrait + landscape, phone/tablet/desktop); heading + disclaimer centered. Logo stays 56px. */
+#featlist .feat-h,#featlist .fnote{text-align:center}
 .frow-2,.frow-3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .fbig{padding:16px 18px;display:flex;flex-direction:column;gap:10px;box-sizing:border-box}
 .fbig .fmini-top{gap:12px}
