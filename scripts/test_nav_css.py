@@ -135,10 +135,23 @@ def _duplicate_menu_hrefs(rel, text):
     return bad
 
 
+def _frozen_asset_problems():
+    """TASK-55: ASSET_V stays frozen; freshness via Cloudflare .css/.js rule."""
+    bad = []
+    text = open(os.path.join(ROOT, "build_tasks.py"), encoding="utf-8").read()
+    if 'ASSET_V = "202612200447"' not in text:
+        bad.append("ASSET_V must stay frozen at 202612200447 (TASK-55)")
+    return bad
+
+
 class NavCssTest(unittest.TestCase):
     def test_nav_stylesheet_and_live_mcp_endpoint(self):
         bad = problems()
         self.assertEqual(bad, [], "\n".join(bad[:30]))
+
+    def test_asset_v_frozen(self):
+        bad = _frozen_asset_problems()
+        self.assertEqual(bad, [], "\n".join(bad))
 
 
 if __name__ == "__main__":
