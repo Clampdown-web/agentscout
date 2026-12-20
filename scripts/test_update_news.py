@@ -154,6 +154,38 @@ class NewsRankTests(unittest.TestCase):
         self.assertIn("refresh scripts/x_items.json", err.getvalue())
         self.assertIn("0 in the last 24h", out.getvalue())
 
+    def test_pacific_now_is_stamped_in_utc_not_wall_time(self):
+        # 10:05 PT on Dec 20 is 18:05 UTC. Stamping the PT wall clock with Z
+        # made news.html show 10:05 AM as if it were already UTC, 8 hours early.
+        from zoneinfo import ZoneInfo
+        pt_now = dt.datetime(2026, 12, 20, 10, 5, 59, tzinfo=ZoneInfo("America/Los_Angeles"))
+        self.assertEqual(news.utc_now(pt_now).strftime("%Y-%m-%dT%H:%M:%SZ"), "2026-12-20T18:05:59Z")
+        rows = [item(f"today {i}", f"2026-12-20T1{i}:00:00Z", 1, source="Google News") for i in range(4)]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "x_items.json"
+            cache.write_text(json.dumps(rows), encoding="utf-8")
+            Path(tmp, "news-archive.json").write_text(json.dumps({"updated": "", "days": 30, "items": []}), encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                news.main(
+                    ["--x", str(cache), "--offline", "--n", "8"],
+                    now=pt_now,
+                    root=tmp,
+                )
+            archive = json.loads(Path(tmp, "news-archive.json").read_text(encoding="utf-8"))
+            feed = json.loads(Path(tmp, "news.json").read_text(encoding="utf-8"))
+        self.assertEqual(archive["updated"], "2026-12-20T18:05:59Z")
+        self.assertEqual(feed["updated"], "2026-12-20T18:05:59Z")
+        self.assertIn("4 items from", out.getvalue())
+
+    def test_news_guard_fails_on_stale_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "news-archive.json").write_text(
+                json.dumps({"updated": "2026-12-19T04:20:16Z", "items": []}), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                news.check_news_guard(root=tmp, now=dt.datetime(2026, 12, 20, 15, 0, tzinfo=dt.timezone.utc))
+            news.check_news_guard(root=tmp, now=dt.datetime(2026, 12, 19, 12, 0, tzinfo=dt.timezone.utc))
+
 
 if __name__ == "__main__":
     unittest.main()

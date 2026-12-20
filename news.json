@@ -1,75 +1,76 @@
 {
- "updated": "2026-12-19T04:20:16Z",
+ "updated": "2026-12-20T19:14:35Z",
  "sources": [
   "TechCrunch",
   "The Verge",
   "Google News",
-  "Hugging Face"
+  "Hugging Face",
+  "X"
  ],
  "items": [
   {
-   "title": "Claude Code 2.1.353 – MCP Skills Go GA, Dozens of Fixes",
-   "source": "Meteora Web",
-   "url": "https://news.google.com/rss/articles/CBMirAFBVV95cUxOcWlLVEhEMnZ4MDI2bjZHQnpkbnliekJMcTRRUGoxWHlMZWtSbkpPcllZZ3M0TmphemV1d2VRemNmMFZCV0FidHB0ejFoS19UbWtNajVvWUdiVWdwZ2dDNEE4MHlzOEo1WEtPbEQtaGVrdVVkbzNCSDVPOVJfX2Utd1lvclloYndyanlSMzc3dms2TDRyMVdkazFMal9aT1lxMVVtd3h6X3BKQXFu?oc=5",
-   "date": "2026-12-19T11:15:46Z",
-   "tool": "claude-code",
-   "page": "news/2026/12/claude-code-2-1-353-mcp-skills-go-ga-dozens-of-fixes.html"
-  },
-  {
-   "title": "Panzura Nexus MCP Server Opens Files to AI Agents",
-   "source": "remio",
-   "url": "https://news.google.com/rss/articles/CBMihgFBVV95cUxQNk41ZGVBcGNVcUdEQTdMZGxYQnRXZVE1ZDFZaEZ6bHllUG5CZE9kWHp5OFRvOG5wTHJoancxNk9La1BxWU1Hb2dSY2VhSHNZeEVjaUZlUE5jTExsakk3NjY2WU5ob1c4Vms5XzJaVERJMnYtZU8tSEhNQVViWjBtSTF4TE8xdw?oc=5",
-   "date": "2026-12-19T08:49:30Z",
-   "tool": "mcp-server",
-   "page": "news/2026/12/panzura-nexus-mcp-server-opens-files-to-ai-agents.html"
-  },
-  {
-   "title": "Claude Code v2.1.353 Makes MCP Skills Generally Available",
-   "source": "remio",
-   "url": "https://news.google.com/rss/articles/CBMikAFBVV95cUxOV1gzN2c2YXRETGRxVXV6LXNHOUJSVHN2NzVCZGtVX1NPU0d1S29OQjRrWkRwUE1UTGMxYjltOGdwMHFJZVJMZUZ1U3BCNFZHRGNMcFRmVk16dzljbVd6b0Z1WjNDQkpnUTRzQ3lhelB1MGxPRjNUM3ZoOEFvWkt3UHY3R2JEVHpITnl4NEtPUm8?oc=5",
-   "date": "2026-12-19T08:49:30Z",
-   "tool": "claude-code",
-   "page": "news/2026/12/claude-code-v2-1-353-makes-mcp-skills-generally-available.html"
-  },
-  {
-   "title": "Zoho Campaigns adds native WhatsApp marketing and AI agent integration for Indian…",
-   "source": "MediaNews4U",
-   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxPVlFpNFlpaklROVlGaXEtN2hyYW0zLU1ibkpjZ2YxQUNBRDAwQXM4R2xWS3hnczU1ODdralNxWTIwN2h3amFPUXhfT1lDS1otbGh1OEprUER3ZEZjMUhCbnc1cUF5SUpmb2ZWQ2NJUmhoZERLbkl3U1RGdDlXajB6el9McENFcnlwdW1tTUdMQzFOMk1vTDZQOXBzVjJ6bjdSZmVpTWJOWFdzdDdIdTJOUnJfTVZHUm00Q1Jqdlhn?oc=5",
-   "date": "2026-12-19T08:22:20Z",
+   "title": "Video | Meta Muse AI Agent Arrives In India",
+   "source": "NDTV",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE9UOHVER1p3UXhYTVV3d3A5X0VkNXE0Q1AtRUJZd2p2a3lSQjlaeTY0dEFHd3N5VXF0a2FDNEJHZUpHSDlJSmN6ODFDZGk2T1h1My00eEo1TkNseDJFaFZtWFNORkd6U3Fzc2dIM25yUllIRjdvYWR6aWhn?oc=5",
+   "date": "2026-12-20T16:54:34Z",
    "tool": "agent",
-   "page": "news/2026/12/zoho-campaigns-adds-native-whatsapp-marketing-and-ai-agent.html"
+   "page": "news/2026/12/video-meta-muse-ai-agent-arrives-in-india.html"
   },
   {
-   "title": "Robinhood Opens AI Agent Auto-Trading, Grok Can Place Orders Without Human Review",
-   "source": "BigGo Finance",
-   "url": "https://news.google.com/rss/articles/CBMidkFVX3lxTE9rUzMxcDIyUWVEUUxiXzJKU0o5ckNZVjR6U1pUS0k0WXY5STlzYUZsUzl3WDBvSXNtaURZXzhPLUhQZnZ2Q1ZvNzh3R19XSmFCOHRsQWxfeUk0Ty1MWUlJbVJmRTh5cXRfSURhRDZkMjlUcmtqOFE?oc=5",
-   "date": "2026-12-19T07:25:00Z",
-   "tool": "agent",
-   "page": "news/2026/12/robinhood-opens-ai-agent-auto-trading-grok-can-place-orders-without.html"
+   "title": "Best AI Agent Frameworks in 2026: LangGraph, OpenAI Agents SDK, Pydantic AI, Mastra",
+   "source": "MarkTechPost",
+   "url": "https://news.google.com/rss/articles/CBMic0FVX3lxTFBwRXBJZ0tFRHpzdlBEMmlzU0w1RGFoZWl3M2QzdlFycWRkQjJzWUlsazVEdkV2eXNzMGJlLUJHeXRoaHZaV2E1T3dpU1J3Z2pVSDJ4Ni1xXzBnRVZFYmhnVzVkTVZhM1hNQlp5Vko4MGh2MlnSAXNBVV95cUxQcEVwSWdLRUR6c3ZQRDJpc1NMNURhaGVpdzNkM3ZRcnFkZEIyc1lJbGs1RHZFdnlzczBiZS1CR3l0aGh2WldhNU93aVNSd2dqVUgyeDYtcV8wZ0VWRWJoZ1c1ZE1WYTNYTUJaeVZKODBodjJZ?oc=5",
+   "date": "2026-12-20T15:20:41Z",
+   "tool": "pydantic-ai",
+   "page": "news/2026/12/best-ai-agent-frameworks-in-2026-langgraph-openai-agents-sdk-pydantic.html"
   },
   {
-   "title": "Who Signed Off on That AI Agent's Action?",
-   "source": "HackerNoon",
-   "url": "https://news.google.com/rss/articles/CBMib0FVX3lxTE1UWkNOVkt1NDVCZzdRMHZ0YXk5SlpmUkhmNUlPRW95MEJjT1NnTm93Rk5kdGVhVW9pd0hvTmdBeTV0ZXVPeU9LUm5ZczNnTUkwcU51dUxCWDJYZVBISjNnckdWOVFGN3Y2eW00SHVPVQ?oc=5",
-   "date": "2026-12-19T06:15:49Z",
+   "title": "Meta backs down, allows rival AI agent back on WhatsApp in Israel",
+   "source": "Ynetnews",
+   "url": "https://news.google.com/rss/articles/CBMibkFVX3lxTFAzTVZpZy1JS1ZVN1QzVVBTbldRMlN5T2FiaFNod19hUUNQUWdQNDRBU2xJaGZPSnZsMlZieVBva05qcWZwc29xbUVWSnhndkZrQXRFUUZvOE5JTW9BWUhHV2tpX3I1WVdCMVlHVTFn?oc=5",
+   "date": "2026-12-20T15:10:12Z",
    "tool": "agent",
-   "page": "news/2026/12/who-signed-off-on-that-ai-agents-action.html"
+   "page": "news/2026/12/meta-backs-down-allows-rival-ai-agent-back-on-whatsapp-in-israel.html"
   },
   {
-   "title": "Coinbase Unveils AI Agent Plan for Nearly Every App Function",
-   "source": "Bitcoin News",
-   "url": "https://news.google.com/rss/articles/CBMinAFBVV95cUxQbXc2aFNsOUNYSjB6YmVXSGlwcVJYcUtZNkNNRnlpZ1BmYm1QdUV1VF84VXFJWUh4dTRLS1BBV2lnMDRxbWVZdDZWT0xfN2lCZElUdFg3eVY2NXFIbnJzbWpnNWI5UmYyVG5GSF9pQk5vWXRsRUY3WGhkQlNnRUwxc0lkcnhuY1Zvc19sMVAwc3FrMmVKOVAyN2dxN1Q?oc=5",
-   "date": "2026-12-19T02:30:00Z",
+   "title": "AI Agent Use Surges at Work, but Frontier Firms Pull Further Ahead",
+   "source": "Small Business Trends",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxNVVZfQ0EtVGpoeXhPR1dudWtaYU1fLTVxMlVpbGRDTjFseXFMUEJRTDRCc0xMVGRTaXI0c1F6UGxhMDZENjlZV0lxQU5oVVlXS2lMZEVYaEZjWFppSzAwX1pMMjlYTVFYOUM0ZW5GamNLN2NzVFUzcVRrRnlrUmk0OUVIQmpQaDJfTDhkcWhaRTJmSmFQVE9RMQ?oc=5",
+   "date": "2026-12-20T13:14:00Z",
    "tool": "agent",
-   "page": "news/2026/12/coinbase-unveils-ai-agent-plan-for-nearly-every-app-function.html"
+   "page": "news/2026/12/ai-agent-use-surges-at-work-but-frontier-firms-pull-further-ahead.html"
   },
   {
-   "title": "Who’s responsible for what an AI agent does with your money? No one’s sure",
-   "source": "The Verge",
-   "url": "https://www.theverge.com/report/1057810/ai-agents-liability-banking-shopping-law",
-   "date": "2026-12-16T22:15:17Z",
+   "title": "Apple could finally turn Siri into an on-device AI agent that handles chores privately",
+   "source": "Digital Trends",
+   "url": "https://news.google.com/rss/articles/CBMiwgFBVV95cUxPajI1eEZrNGVtVjBacFNBcUhWVUkyTkdDYno3ZWcwdC0xel90TVpKNFhEcW0yLW52cGhyM2hMcDN1MUpPZVdCRTh5WmgxY3pIdV9uZUl6cl9FQ1dKdXJQMk1CSXBRSEpvdFYtM2dmVkxGS3I4enJrdG1hZWVRZWJnTnpEMHFsZ3NEU0UyX0xEbnVaZkJyYXJvRTB3QUxpcjlJeWM2di1xV1YwTHBpUlhBdmE0WDg4aXBzamNRdThSVUxiQQ?oc=5",
+   "date": "2026-12-20T10:29:07Z",
    "tool": "agent",
-   "page": "news/2026/12/who-s-responsible-for-what-an-ai-agent-does-with-your-money-no-one-s.html"
+   "page": "news/2026/12/apple-could-finally-turn-siri-into-an-on-device-ai-agent-that-handles.html"
+  },
+  {
+   "title": "An AI Agent Spent 54 Hours in a Lender on Stolen Machine Credentials",
+   "source": "Security Boulevard",
+   "url": "https://news.google.com/rss/articles/CBMiqwFBVV95cUxNb2ZhTWxqNWh2OGc1dmo1TGhHNVZxWkxtNG5vclFoNGF3TjZIckh1MlRtVjJkVGhTcVBIVE9CWlRoWkRuVDljVUlxeXRqTm1SWGM4M3FLV3FOVTJIZG1LWEJDSDYtNDl2RThPOGdxNmt1ei1aM0plOWZwNlVrdVJ0eFo2QllNUHktTF9EV1B0blp3dXZOenN3OVdOeXJZVVVPVHpEV2pSNkJZbXM?oc=5",
+   "date": "2026-12-20T05:44:03Z",
+   "tool": "agent",
+   "page": "news/2026/12/an-ai-agent-spent-54-hours-in-a-lender-on-stolen-machine-credentials.html"
+  },
+  {
+   "title": "Naver and Kakao Pursue Divergent AI Agent Strategies",
+   "source": "조선일보",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxOQXhzWTF1RW5JTXFfQnpDOTN1YXB1Mjl4RXpUV0lscW5ocEF6bUxKVnlKcmM3bk0zZng2ZkI4Q3ZjWGZod09TOWZkXzJsNHhmOTdKMTNDZlJkanliSHJOSlpJQ1ZtR3VHcEN2cHoxbzVsQk1CbnRuUHJpV1VHcTlsUndtODU0WEEw?oc=5",
+   "date": "2026-12-20T04:48:55Z",
+   "tool": "agent",
+   "page": "news/2026/12/naver-and-kakao-pursue-divergent-ai-agent-strategies.html"
+  },
+  {
+   "title": "detect repeated tool calls in ai agent",
+   "source": "Startup Fortune",
+   "url": "https://news.google.com/rss/articles/CBMiekFVX3lxTE03SFJfa29wdDNhMEJLOTZoSF9FRUI5RG5zVFpDcGsybTNCNWkxTTVJQkJqdHVzWjJNOXdiSlV2U29iQ1pGdGF5U2lFRTBhUVgtbS1oVHowaGQ2U0dKR2VPblFCcEF4Qk9mY1l0OXlJVHM5MU9OT3pENnhR?oc=5",
+   "date": "2026-12-20T04:47:48Z",
+   "tool": "agent",
+   "page": "news/2026/12/detect-repeated-tool-calls-in-ai-agent.html"
   }
  ]
 }

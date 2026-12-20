@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Morning pipeline. The first failing check stops the run.
 
-Steps, in order: the listing quality gate, recheck, predeploy, the local
-audit, tests, then the live audit. A failing step writes reports/pipeline-failure-<Pacific date>.md, prints
+Steps, in order: the visits guard, the news guard, the listing quality gate,
+recheck, predeploy, the local audit, tests, then the live audit. A failing
+step writes reports/pipeline-failure-<Pacific date>.md, prints
 one PIPELINE FAILED line, and returns that step's exit code. Later steps do
 not run, and push is not called.
 
@@ -55,6 +56,7 @@ class Outcome:
 def pipeline_steps() -> list[Step]:
     return [
         Step("visits_guard"),
+        Step("news_guard"),
         Step("listing_quality"),
         Step("recheck"),
         Step("predeploy"),
@@ -84,6 +86,10 @@ def command_for(name: str, root: Path | None = None) -> list[list[str]]:
         # TASK-41/42: fail loudly if the 4 AM visits feed was not written into the saved
         # stats, or is stale (failed Cloudflare pull left the old feed in place).
         return [[py, "-c", "import build_sponsor_stats; build_sponsor_stats.check_visits_guard(require_fresh=True)"]]
+    if name == "news_guard":
+        # Fail loudly if update_news was skipped and news.html would ship a stale
+        # Updated stamp. The Dec 20 2026 morning build shipped Saturday's news.
+        return [[py, "-c", "import sys; sys.path.insert(0, 'scripts'); import update_news; update_news.check_news_guard()"]]
     if name == "listing_quality":
         return [[py, str(base / "scripts" / "guards" / "listing_quality_gate.py")]]
     if name == "recheck":
