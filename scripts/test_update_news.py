@@ -155,5 +155,28 @@ class NewsRankTests(unittest.TestCase):
         self.assertIn("0 in the last 24h", out.getvalue())
 
 
+    def test_pacific_now_is_stamped_in_utc_not_wall_time(self):
+        # TASK-59: pacific.now() is PT-aware; stamping its wall time with "Z"
+        # made Updated read 8h early. 10:05 PT == 18:05 UTC.
+        from zoneinfo import ZoneInfo
+        pt_now = dt.datetime(2026, 12, 20, 10, 5, 59, tzinfo=ZoneInfo("America/Los_Angeles"))
+        rows = [item(f"today {i}", f"2026-12-20T1{i}:00:00Z", 1, source="Google News") for i in range(4)]
+        with tempfile.TemporaryDirectory() as tmp:
+            cache = Path(tmp) / "x_items.json"
+            cache.write_text(json.dumps(rows), encoding="utf-8")
+            out = io.StringIO()
+            with redirect_stdout(out):
+                news.main(["--x", str(cache), "--offline", "--dry-run", "--n", "8"], now=pt_now)
+        self.assertIn("4 in the last 24h (dry-run)", out.getvalue())
+
+    def test_news_guard_fails_on_stale_archive(self):
+        with tempfile.TemporaryDirectory() as tmp:
+            Path(tmp, "news-archive.json").write_text(
+                json.dumps({"updated": "2026-12-19T04:20:16Z", "items": []}), encoding="utf-8")
+            with self.assertRaises(SystemExit):
+                news.check_news_guard(root=tmp, now=dt.datetime(2026, 12, 20, 15, 0, tzinfo=dt.timezone.utc))
+            news.check_news_guard(root=tmp, now=dt.datetime(2026, 12, 19, 12, 0, tzinfo=dt.timezone.utc))
+
+
 if __name__ == "__main__":
     unittest.main()

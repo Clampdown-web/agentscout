@@ -104,7 +104,9 @@ def main(argv=None,now=None):
     ap.add_argument("--dry-run",action="store_true",help="Print the selection and do not write news.json")
     a=ap.parse_args(argv)
     root=os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
-    now=now or pacific.now(); cut=now-dt.timedelta(hours=a.hours); out=[]; used=[]
+    # Item dates are UTC "...Z" strings; pacific.now() is PT-aware, so normalize
+    # to UTC before stamping/cutoffs or the Updated stamp reads 8h early (TASK-59).
+    now=(now or pacific.now()).astimezone(dt.timezone.utc); cut=now-dt.timedelta(hours=a.hours); out=[]; used=[]
     if not a.offline:
         tools=json.load(open(os.path.join(root,"tools.json")))
         names=sorted(((x["name"],x["slug"]) for x in tools if len(x["name"])>3),key=lambda z:-len(z[0]))
@@ -152,4 +154,20 @@ def main(argv=None,now=None):
     res=newest_first(chosen)
     json.dump({"updated":now.strftime("%Y-%m-%dT%H:%M:%SZ"),"sources":used,"items":res},open(os.path.join(root,"news.json"),"w"),indent=1,ensure_ascii=False)
     print(len(res),"items from",used)
+def check_news_guard(root=None,now=None,max_age_hours=26):
+    """TASK-59: fail loudly if the news refresh was skipped, instead of the
+    morning build silently regenerating news.html from stale news-archive.json
+    (Dec 19+20 builds shipped a Dec 18 Updated stamp)."""
+    root=root or os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+    now=(now or pacific.now()).astimezone(dt.timezone.utc)
+    try:
+        updated=json.load(open(os.path.join(root,"news-archive.json")))["updated"]
+        stamp=dt.datetime.fromisoformat(updated.replace("Z","+00:00"))
+    except Exception as e:
+        raise SystemExit(f"news guard: cannot read news-archive.json updated stamp: {e}")
+    age=(now-stamp).total_seconds()/3600
+    if age>max_age_hours:
+        raise SystemExit(f"news guard: news-archive.json updated {updated} is {age:.1f}h old "
+                         f"(> {max_age_hours}h); run scripts/update_news.py before the morning build")
+    print(f"news guard ok: updated {updated} ({age:.1f}h old)")
 if __name__=="__main__": main()
