@@ -335,7 +335,7 @@
   "pricing": "See site"
  },
  "affixio": {
-  "link": "OK",
+  "link": "Error",
   "name": "AffixIO",
   "pricing": "See site"
  },
@@ -2520,7 +2520,7 @@
   "pricing": "See site"
  },
  "bootstrapware-answers": {
-  "link": "OK",
+  "link": "Error",
   "name": "Bootstrapware Answers",
   "pricing": "See site"
  },
@@ -3538,6 +3538,11 @@
   "link": "OK",
   "name": "Clean Notes",
   "pricing": "See site"
+ },
+ "cleanbook-seattle-mcp": {
+  "link": "OK",
+  "name": "CleanBook Seattle MCP",
+  "pricing": "Free"
  },
  "cleanvector": {
   "link": "OK",
@@ -8169,6 +8174,11 @@
   "name": "InstantClips",
   "pricing": "See site"
  },
+ "instockfetch": {
+  "link": "OK",
+  "name": "InStockFetch",
+  "pricing": "Freemium"
+ },
  "insuro": {
   "link": "OK",
   "name": "Insuro",
@@ -9528,6 +9538,11 @@
   "link": "OK",
   "name": "LinkDrop",
   "pricing": "See site"
+ },
+ "linkedcamp": {
+  "link": "OK",
+  "name": "LinkedCamp",
+  "pricing": "Paid"
  },
  "linkedin-mcp-server": {
   "link": "OK",

@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-19T04:54:21-08:00",
- "updated": "2026-12-19T04:54:21-08:00",
- "last_checked": "2026-12-19",
- "count": 6520,
- "total_tools": 6520,
+ "generated": "2026-12-20T06:06:36-08:00",
+ "updated": "2026-12-20T06:06:36-08:00",
+ "last_checked": "2026-12-20",
+ "count": 6538,
+ "total_tools": 6538,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -224356,7 +224356,13 @@
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/research-connect.png",
-   "page": "https://agentscouthq.com/tools/research-connect.html"
+   "page": "https://agentscouthq.com/tools/research-connect.html",
+   "rating": {
+    "average": 5,
+    "count": 1,
+    "approved_reviews": 0,
+    "reviews_api": "https://api.agentscouthq.com/reviews?tool=research-connect"
+   }
   },
   {
    "name": "RestaurantDoctorAI Profit Check",
@@ -265015,7 +265021,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -265060,7 +265066,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -265104,7 +265110,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -265147,7 +265153,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -265187,7 +265193,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -265226,7 +265232,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -265268,7 +265274,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -276006,6 +276012,767 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/goxee-dealer-voice-agent.png",
    "page": "https://agentscouthq.com/tools/goxee-dealer-voice-agent.html"
+  },
+  {
+   "name": "Ciaro Pro",
+   "slug": "ciaro-pro",
+   "url": "https://ciaro.pro/",
+   "website": "https://ciaro.pro/",
+   "github": "",
+   "category": "film & TV production",
+   "description": "Ciaro Pro is a filmmaking workspace that takes a story from script and storyboard through generated shots, sound, and a timeline cut. Teams can share assets, leave review notes, and keep a production moving without jumping between separate tools. A free plan covers one active project, and paid plans add more credits, seats, and delivery tools.",
+   "key_features": [
+    "A free plan includes 1 active project and 50 monthly credits. Indie is 24 dollars a month, Pro is 49 dollars a month, and Studio is 79 dollars a month, with yearly billing saving about 20 percent. Enterprise pricing is custom. Checked 20 Dec 2026.",
+    "Active",
+    "Plan & storyboard",
+    "Edit video",
+    "Separate stems"
+   ],
+   "pricing": "A free plan includes 1 active project and 50 monthly credits. Indie is 24 dollars a month, Pro is 49 dollars a month, and Studio is 79 dollars a month, with yearly billing saving about 20 percent. Enterprise pricing is custom. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "plan & storyboard",
+    "edit video",
+    "separate stems"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/ciaro-pro.png",
+   "page": "https://agentscouthq.com/tools/ciaro-pro.html"
+  },
+  {
+   "name": "faceless-reels.video",
+   "slug": "faceless-reels-video",
+   "url": "https://faceless-reels.video/",
+   "website": "https://faceless-reels.video/",
+   "github": "",
+   "category": "video generation",
+   "description": "faceless-reels.video turns a niche or a single idea into a short narrated video with captions, then can post it to Instagram, TikTok, or YouTube. You pick a voice and visual style once, and a series can keep producing new episodes on the schedule you set. Finished videos can be edited or downloaded, and paid plans include monthly credits for posting.",
+   "key_features": [
+    "Hobby is 19 dollars a month, or 14 dollars a month when billed yearly. Daily is 39 dollars a month, or 29 dollars billed yearly. Pro is 69 dollars a month, or 52 dollars billed yearly. A paid plan is required to generate a video. Checked 20 Dec 2026.",
+    "Active",
+    "Edit video",
+    "Subtitles & transcripts"
+   ],
+   "pricing": "Hobby is 19 dollars a month, or 14 dollars a month when billed yearly. Daily is 39 dollars a month, or 29 dollars billed yearly. Pro is 69 dollars a month, or 52 dollars billed yearly. A paid plan is required to generate a video. Checked 20 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "subtitles & transcripts"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/faceless-reels-video.png",
+   "page": "https://agentscouthq.com/tools/faceless-reels-video.html"
+  },
+  {
+   "name": "LinkedCamp",
+   "slug": "linkedcamp",
+   "url": "https://www.linkedcamp.com/",
+   "website": "https://www.linkedcamp.com/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "LinkedCamp runs LinkedIn and email outreach for lead generation agencies, with each client kept in a separate account. An agency can connect ChatGPT or Claude once, then ask about reply rates, expired sessions, and meetings booked across clients. Built-in agents can draft replies and book meetings, and a person still approves anything that contacts a prospect.",
+   "key_features": [
+    "Pro is 79 dollars a month for one team's own outreach. The Agency plan is 99 dollars a month plus 69 dollars per client account, up to 9 clients. Agency Starter is 499 dollars a month for 5 to 20 clients. Checked 20 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "Pro is 79 dollars a month for one team's own outreach. The Agency plan is 99 dollars a month plus 69 dollars per client account, up to 9 clients. Agency Starter is 499 dollars a month for 5 to 20 clients. Checked 20 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/linkedcamp.png",
+   "page": "https://agentscouthq.com/tools/linkedcamp.html"
+  },
+  {
+   "name": "HIVE402 Futures",
+   "slug": "hive402-futures",
+   "url": "https://futures.hive402.scriptmasterlabs.com/",
+   "website": "https://futures.hive402.scriptmasterlabs.com/",
+   "github": "",
+   "category": "data & analytics",
+   "description": "HIVE402 Futures is a live trust board for paid web endpoints that agents can call. It scores operators from probe results, not from self-reported uptime, and it settles each week against the same pass line. The public board is free to read. A paid lookup returns an operator's recent pass rate, probe count, and latency for an agent that wants the signal in its own flow.",
+   "key_features": [
+    "The public board and the board feed are free. A signal lookup costs 0.001 USDC per query, paid on Base with no account. Checked 20 Dec 2026.",
+    "Active",
+    "Write code",
+    "Voice & phone calls"
+   ],
+   "pricing": "The public board and the board feed are free. A signal lookup costs 0.001 USDC per query, paid on Base with no account. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/hive402-futures.png",
+   "page": "https://agentscouthq.com/tools/hive402-futures.html"
+  },
+  {
+   "name": "Daksh.pro",
+   "slug": "daksh-pro",
+   "url": "https://daksh.pro/",
+   "website": "https://daksh.pro/",
+   "github": "",
+   "category": "video generation",
+   "description": "Daksh.pro is a creative studio for generating images, video, and audio, with design help and an upscaler in the same account. You can browse work from other creators, unlock a prompt, and keep your own assets and credits in a wallet. The FAQ says credits can come from a pack or a subscription, and purchased credits stay available while the account is active.",
+   "key_features": [
+    "The FAQ says generation uses credits, which can be bought in packs or included in a subscription. Purchased credits do not expire while the account is active. Subscription credits last for the active billing period. The public FAQ does not list plan amounts. Checked 20 Dec 2026.",
+    "Active",
+    "Visual effects"
+   ],
+   "pricing": "The FAQ says generation uses credits, which can be bought in packs or included in a subscription. Purchased credits do not expire while the account is active. Subscription credits last for the active billing period. The public FAQ does not list plan amounts. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "crypto",
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "visual effects"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/daksh-pro.png",
+   "page": "https://agentscouthq.com/tools/daksh-pro.html"
+  },
+  {
+   "name": "PlaceMe",
+   "slug": "placeme",
+   "url": "https://tryplaceme.app/",
+   "website": "https://tryplaceme.app/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "PlaceMe places a portrait or product photo into a new setting while trying to keep the original garment, logo, and face pixels intact. You can paste a product link or upload a photo, pick a destination, and export a lookbook-style set. Local previews can start without a login, and paid plans add monthly credits for studio renders.",
+   "key_features": [
+    "Local previews can start free. Starter is 9.99 dollars a month, Studio is 19.99 dollars a month, and Max Studio is 59.99 dollars a month. A one-time starter pack is 9.99 dollars. The pricing page said purchases stay unavailable until checkout is configured. Checked 20 Dec 2026.",
+    "Active",
+    "Edit photos",
+    "Product photos"
+   ],
+   "pricing": "Local previews can start free. Starter is 9.99 dollars a month, Studio is 19.99 dollars a month, and Max Studio is 59.99 dollars a month. A one-time starter pack is 9.99 dollars. The pricing page said purchases stay unavailable until checkout is configured. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos",
+    "product photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/placeme.png",
+   "page": "https://agentscouthq.com/tools/placeme.html"
+  },
+  {
+   "name": "AISoulKeeper",
+   "slug": "aisoulkeeper",
+   "url": "https://aisoulkeeper.com/",
+   "website": "https://aisoulkeeper.com/",
+   "github": "",
+   "category": "memory & RAG",
+   "description": "AISoulKeeper keeps an AI's long-term memory in one file that you can download. You sign up, make a key, and connect ChatGPT, Claude, Gemini, or a coding agent so the same memory opens at the start of a new chat. The service is free, nothing needs to be installed, and the makers say they do not read, sell, or train on the stored memory.",
+   "key_features": [
+    "AISoulKeeper is free. You can download the memory file at any time, and no paid plan is listed on the homepage. Checked 20 Dec 2026.",
+    "Active",
+    "Write code",
+    "Give agents memory"
+   ],
+   "pricing": "AISoulKeeper is free. You can download the memory file at any time, and no paid plan is listed on the homepage. Checked 20 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "give agents memory"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/aisoulkeeper.png",
+   "page": "https://agentscouthq.com/tools/aisoulkeeper.html"
+  },
+  {
+   "name": "Adjutant for Echo",
+   "slug": "adjutant-for-echo",
+   "url": "https://echo.gmportal.net/",
+   "website": "https://echo.gmportal.net/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "Adjutant for Echo is the assistant inside Echo, a Google Voice workspace for calls, messages, and voicemail. After a call it can use the transcript, lead history, and connected records to prepare a follow-up draft or a CRM note for you to approve. Echo can also record and transcribe supported calls, and a Windows companion adds dictation and team dashboards.",
+   "key_features": [
+    "The public site asks teams to book a demo and points to a Kickstarter campaign. It does not list a monthly price. Checked 20 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Sales & support"
+   ],
+   "pricing": "The public site asks teams to book a demo and points to a Kickstarter campaign. It does not list a monthly price. Checked 20 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media",
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/adjutant-for-echo.png",
+   "page": "https://agentscouthq.com/tools/adjutant-for-echo.html"
+  },
+  {
+   "name": "CleanBook Seattle MCP",
+   "slug": "cleanbook-seattle-mcp",
+   "url": "https://seattlecleanbook.com/agents/",
+   "website": "https://seattlecleanbook.com/agents/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "CleanBook Seattle MCP lets ChatGPT, Claude, Cursor, and other assistants estimate a commercial cleaning budget, read buyer guides, and find cleaners by area. A quote request or a company listing is prepared only after the person confirms it by email. The connector needs no account, and it covers business spaces in Washington State rather than home cleaning.",
+   "key_features": [
+    "The CleanBook MCP server is free to add, with no account or sign-in required. Quote requests and company listings still wait for email confirmation. Checked 20 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The CleanBook MCP server is free to add, with no account or sign-in required. Quote requests and company listings still wait for email confirmation. Checked 20 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/cleanbook-seattle-mcp.png",
+   "page": "https://agentscouthq.com/tools/cleanbook-seattle-mcp.html"
+  },
+  {
+   "name": "Voiceslab",
+   "slug": "voiceslab",
+   "url": "https://voiceslab.io/",
+   "website": "https://voiceslab.io/",
+   "github": "",
+   "category": "voice",
+   "description": "Voiceslab clones a voice from a short recording and then reads new text in that voice. You upload or record 10 to 60 seconds of clear speech, name the clone, and generate voiceovers in a chosen language. A free account can make one clone, and paid plans add more characters, API access, and MCP access.",
+   "key_features": [
+    "The Free plan is 0 dollars for 3,000 characters a month and one voice. Basic is 7 dollars a month when billed yearly, and Pro is 14 dollars a month when billed yearly. One-time packs start at 6.99 dollars. Checked 20 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The Free plan is 0 dollars for 3,000 characters a month and one voice. Basic is 7 dollars a month when billed yearly, and Pro is 14 dollars a month when billed yearly. One-time packs start at 6.99 dollars. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/voiceslab.png",
+   "page": "https://agentscouthq.com/tools/voiceslab.html"
+  },
+  {
+   "name": "CogniCrew",
+   "slug": "cognicrew",
+   "url": "https://cognicrew.com/",
+   "website": "https://cognicrew.com/",
+   "github": "",
+   "category": "business agents",
+   "description": "CogniCrew deploys AI employees for commercial real estate, mortgage lending, insurance, title, and fund administration work. Each agent is set up for one operational role, connected to the firm's tools, and run at an oversight level the team chooses. A typical rollout starts with a discovery session and a supervised launch, and every action can stay behind human approval.",
+   "key_features": [
+    "The public site describes a guided deployment and does not list a monthly price. Teams start from a discovery session rather than a self-serve checkout. Checked 20 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The public site describes a guided deployment and does not list a monthly price. Teams start from a discovery session rather than a self-serve checkout. Checked 20 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "business agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/cognicrew.png",
+   "page": "https://agentscouthq.com/tools/cognicrew.html"
+  },
+  {
+   "name": "Pictola",
+   "slug": "pictola",
+   "url": "https://pictola.app/",
+   "website": "https://pictola.app/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "Pictola changes text inside a photo, screenshot, menu, or poster in the browser. You upload a JPG, PNG, or WebP file, click the words to replace, type the new text, and download the result. Signed-in users get free scans each day, and AI Edit uses credits when the background or lettering is harder to match.",
+   "key_features": [
+    "Signed-in users get 20 free scans a day. Credit packs are 14.90 dollars for 50 credits, 26.90 dollars for 120 credits, and 39.90 dollars for 210 credits. Checked 20 Dec 2026.",
+    "Active",
+    "Edit photos"
+   ],
+   "pricing": "Signed-in users get 20 free scans a day. Credit packs are 14.90 dollars for 50 credits, 26.90 dollars for 120 credits, and 39.90 dollars for 210 credits. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/pictola.png",
+   "page": "https://agentscouthq.com/tools/pictola.html"
+  },
+  {
+   "name": "EditLoop",
+   "slug": "editloop",
+   "url": "https://editloopai.com/",
+   "website": "https://editloopai.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "EditLoop is a browser photo editor where you upload a picture, describe the change, and keep editing the result round after round. Parts you did not mention are meant to stay the same, so a background swap can be followed by a smaller fix. You can start with free daily credits, pick from several image models, and download the result before the link expires.",
+   "key_features": [
+    "Free use includes 20 credits a day without an account, or 30 credits a day with a verified email. Basic is 9.90 dollars a month and Pro is 19.90 dollars a month. A one-time pack of 280 credits is 5 dollars. Checked 20 Dec 2026.",
+    "Active",
+    "Edit photos"
+   ],
+   "pricing": "Free use includes 20 credits a day without an account, or 30 credits a day with a verified email. Basic is 9.90 dollars a month and Pro is 19.90 dollars a month. A one-time pack of 280 credits is 5 dollars. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/editloop.png",
+   "page": "https://agentscouthq.com/tools/editloop.html"
+  },
+  {
+   "name": "Orpheus",
+   "slug": "orpheus",
+   "url": "https://useorpheus.com/",
+   "website": "https://useorpheus.com/",
+   "github": "",
+   "category": "agent infra",
+   "description": "Orpheus is a control room for terminal coding agents such as Claude Code, Codex, Gemini CLI, and OpenCode. You pick a team, start the work on a cloud computer or on your own machines, and answer agent questions from a phone. A seven-day trial comes first, then a monthly seat price, and you can connect your own AI logins later.",
+   "key_features": [
+    "A 7-day trial is free and asks for a card. After the trial, the first seat is 250 dollars a month and each added seat is 100 dollars a month. Checked 20 Dec 2026.",
+    "Active",
+    "Write code",
+    "Control a computer",
+    "Voice & phone calls"
+   ],
+   "pricing": "A 7-day trial is free and asks for a card. After the trial, the first seat is 250 dollars a month and each added seat is 100 dollars a month. Checked 20 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "control a computer",
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/orpheus.png",
+   "page": "https://agentscouthq.com/tools/orpheus.html"
+  },
+  {
+   "name": "Leadsets",
+   "slug": "leadsets",
+   "url": "https://www.leadsets.ai/",
+   "website": "https://www.leadsets.ai/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "Leadsets gives an AI agent B2B contact data through a remote MCP server or a REST API. The agent can search people and companies, enrich a record, check a work email, and pull facts from a careers page or homepage. Each result shows why it matched and when the field was last checked, and paid plans start with a free signup allowance.",
+   "key_features": [
+    "Signup includes 1,000 free enrichments and 100 free search records, with no card. Solo is 29 dollars a month, Pro is 99 dollars a month, Team is 399 dollars a month, and Max is 999 dollars a month. Checked 20 Dec 2026.",
+    "Active",
+    "Research the web",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "Signup includes 1,000 free enrichments and 100 free search records, with no card. Solo is 29 dollars a month, Pro is 99 dollars a month, Team is 399 dollars a month, and Max is 999 dollars a month. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/leadsets.png",
+   "page": "https://agentscouthq.com/tools/leadsets.html"
+  },
+  {
+   "name": "image2ai",
+   "slug": "image2ai",
+   "url": "https://image2ai.cloud/",
+   "website": "https://image2ai.cloud/",
+   "github": "",
+   "category": "image generation",
+   "description": "image2ai is an independent image studio for making posters, product shots, thumbnails, and edits from a prompt or a photo. You pick a model, see the credit cost, and generate, with failed runs refunded. It is not the official site of the model makers whose names appear in the menu. Free daily images are available, and paid plans add monthly credits.",
+   "key_features": [
+    "Signup includes 10 credits and 3 free images a day, with no card. Basic is 11.90 dollars a month when billed yearly, Pro is 18.90 dollars a month when billed yearly, and Max starts at 34.90 dollars a month when billed yearly. A starter pack is 9.90 dollars. Checked 20 Dec 2026.",
+    "Active",
+    "Generate images",
+    "Edit photos",
+    "Product photos"
+   ],
+   "pricing": "Signup includes 10 credits and 3 free images a day, with no card. Basic is 11.90 dollars a month when billed yearly, Pro is 18.90 dollars a month when billed yearly, and Max starts at 34.90 dollars a month when billed yearly. A starter pack is 9.90 dollars. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images",
+    "edit photos",
+    "product photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/image2ai.png",
+   "page": "https://agentscouthq.com/tools/image2ai.html"
+  },
+  {
+   "name": "InStockFetch",
+   "slug": "instockfetch",
+   "url": "https://instockfetch.com/target-mcp-server",
+   "website": "https://instockfetch.com/target-mcp-server",
+   "github": "",
+   "category": "MCP servers",
+   "description": "InStockFetch gives Claude, Cursor, VS Code, and Codex live Target store data through a remote MCP server. An agent can check stock near a ZIP code, compare prices, search products, read reviews, and find stores. A free account includes a starter request allowance, and paid plans raise the monthly request cap. The service is independent and is not endorsed by Target.",
+   "key_features": [
+    "A free account includes 100 requests. Starter is 9 dollars a month for 2,000 requests, Growth is 29 dollars a month for 10,000 requests, and Scale is 99 dollars a month for 40,000 requests. Failed calls are not charged. Checked 20 Dec 2026.",
+    "Active",
+    "Write code",
+    "Research the web",
+    "Connect tools via mcp"
+   ],
+   "pricing": "A free account includes 100 requests. Starter is 9 dollars a month for 2,000 requests, Growth is 29 dollars a month for 10,000 requests, and Scale is 99 dollars a month for 40,000 requests. Failed calls are not charged. Checked 20 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "research the web",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/instockfetch.png",
+   "page": "https://agentscouthq.com/tools/instockfetch.html"
+  },
+  {
+   "name": "MyLecture",
+   "slug": "mylecture",
+   "url": "https://www.mylecture.ai/ai-tutor",
+   "website": "https://www.mylecture.ai/ai-tutor",
+   "github": "",
+   "category": "education & tutoring",
+   "description": "MyLecture is a free Windows and Mac app that teaches with a live AI whiteboard tutor. It talks through a topic, draws equations and diagrams, and can start from a homework screenshot, lecture slides, or a PDF. You can interrupt with a question, and the app uses an AI plan or key you already have, so provider limits still apply.",
+   "key_features": [
+    "The MyLecture app is free on Windows and Mac. There is no MyLecture subscription. You connect your own AI plan or API key, and that provider's limits and charges apply. Checked 20 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Make diagrams"
+   ],
+   "pricing": "The MyLecture app is free on Windows and Mac. There is no MyLecture subscription. You connect your own AI plan or API key, and that provider's limits and charges apply. Checked 20 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-20",
+   "added": "2026-12-20",
+   "source": "Reviewed submission",
+   "goals": [
+    "research"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "make diagrams"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mylecture.png",
+   "page": "https://agentscouthq.com/tools/mylecture.html"
   }
  ]
 }

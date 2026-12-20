@@ -47962,5 +47962,607 @@
     "facts": {
       "checked": "2026-12-19"
     }
+  },
+  "ciaro-pro": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://ciaro.pro/",
+      "https://ciaro.pro/pricing"
+    ],
+    "long": [
+      "The free plan includes a story wizard, storyboard images, and a timeline that can export a short MP4.",
+      "Pro adds camera control, lip sync, voice and music generation, and exports that can move into common editing apps."
+    ],
+    "who": "Independent filmmakers, animation teams, and small studios that want one place to plan and cut a film.",
+    "features": [
+      "Script, storyboard, and shot planning in one project",
+      "Timeline editing with generated clips and sound",
+      "Team review links and approvals on the Studio plan",
+      "A free plan with one active project and monthly credits"
+    ],
+    "faq": [
+      [
+        "Is Ciaro Pro free to try?",
+        "Yes. The free plan includes one active project, 50 monthly credits, and two video generation attempts. Checked 20 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Indie is 24 dollars a month, Pro is 49 dollars a month, and Studio is 79 dollars a month. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "faceless-reels-video": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://faceless-reels.video/",
+      "https://faceless-reels.video/pricing"
+    ],
+    "long": [
+      "A series keeps the same narrator, art style, and caption look from one episode to the next.",
+      "You can replace a shot, change a subtitle, or revise the narration before a video is queued to post."
+    ],
+    "who": "Creators who want faceless short videos made and scheduled without filming or recording a voice.",
+    "features": [
+      "Turn a niche or one question into a narrated short video",
+      "Keep voice, visuals, and captions consistent across a series",
+      "Schedule posts to Instagram, TikTok, and YouTube",
+      "Edit or download a finished video before it goes live"
+    ],
+    "faq": [
+      [
+        "Is faceless-reels.video free?",
+        "You can preview samples, voices, and caption styles for free. Generating a video needs a paid plan. Checked 20 Dec 2026."
+      ],
+      [
+        "What do plans cost?",
+        "Hobby starts at 19 dollars a month, or 14 dollars a month when billed yearly. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "linkedcamp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://www.linkedcamp.com/"
+    ],
+    "long": [
+      "Each client LinkedIn account sends from its own dedicated IP, with warm-up and limits based on account age.",
+      "Agency plans can white-label the workspace so reports and login pages carry the agency brand."
+    ],
+    "who": "Lead generation agencies and in-house sales teams that want outreach run from an AI assistant.",
+    "features": [
+      "Separate client accounts with their own inbox and sending IP",
+      "Campaign, reply, and meeting reports through an assistant",
+      "Appointment, reply, and lead-qualifier agents with approval steps",
+      "LinkedIn and email steps in one sequence"
+    ],
+    "faq": [
+      [
+        "Can an assistant message prospects without asking?",
+        "No. Actions that contact a prospect wait for confirmation, and built-in agents start in a preview where you approve each message. Checked 20 Dec 2026."
+      ],
+      [
+        "What does LinkedCamp cost an agency?",
+        "The Agency plan is 99 dollars a month plus 69 dollars per client account, up to 9 clients. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "hive402-futures": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://futures.hive402.scriptmasterlabs.com/"
+    ],
+    "long": [
+      "A probe passes when the endpoint returns a valid payment challenge whose pay-to address matches the listing.",
+      "The staking pool shown in an earlier sketch is not open, and the page says no stakes are accepted."
+    ],
+    "who": "Builders who want a public record of whether a paid endpoint is answering probes before an agent pays it.",
+    "features": [
+      "Live operator scores from probe history",
+      "Weekly settlement against a shared pass line",
+      "A free public board that anyone can audit",
+      "A paid lookup for an operator or endpoint signal"
+    ],
+    "faq": [
+      [
+        "Is the HIVE402 Futures board free?",
+        "Yes. The public board and the board feed stay free. A signal lookup is a small paid query. Checked 20 Dec 2026."
+      ],
+      [
+        "Does a high score mean the paid answer is good?",
+        "No. The score measures whether the payment challenge is healthy, not the quality of the data returned after payment. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "daksh-pro": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://daksh.pro/",
+      "https://daksh.pro/faq"
+    ],
+    "long": [
+      "Creators can submit generated images and prompts for review, then earn credits when other people unlock those prompts.",
+      "The FAQ says generated work can be used commercially, subject to the plan terms and other people's rights."
+    ],
+    "who": "Creators who want image, video, and audio generation plus a gallery of prompts in one account.",
+    "features": [
+      "Image, video, and audio generation in one studio",
+      "A gallery of community work and unlockable prompts",
+      "Credits that can come from a pack or a subscription",
+      "A wallet for assets, credits, and plan status"
+    ],
+    "faq": [
+      [
+        "Do Daksh credits expire?",
+        "Purchased credits do not expire while the account is active. Subscription credits last for the active billing period. Checked 20 Dec 2026."
+      ],
+      [
+        "Can I cancel a Daksh subscription?",
+        "Yes. The FAQ says you can cancel from the Wallet page and keep the plan until the billing period ends. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "placeme": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://tryplaceme.app/",
+      "https://tryplaceme.app/pricing"
+    ],
+    "long": [
+      "The studio is aimed at apparel and product shots where a redrawn label or warped seam would ruin the listing.",
+      "You can compare a before and after view, then export a lossless original or a larger print file."
+    ],
+    "who": "Online sellers and photographers who want product or portrait photos placed into editorial scenes.",
+    "features": [
+      "Place a portrait or product into a new setting",
+      "Keep garment, logo, and face detail from the source photo",
+      "Start from a product link or an uploaded photo",
+      "Monthly studio plans and a one-time credit pack"
+    ],
+    "faq": [
+      [
+        "Can I try PlaceMe without an account?",
+        "The homepage says a live demo and local previews can start with no login. Paid studio renders use credits. Checked 20 Dec 2026."
+      ],
+      [
+        "What do PlaceMe plans cost?",
+        "Starter is 9.99 dollars a month, Studio is 19.99 dollars a month, and Max Studio is 59.99 dollars a month. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "aisoulkeeper": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://aisoulkeeper.com/"
+    ],
+    "long": [
+      "The memory lives outside the chat context, so you can clear a conversation and the assistant can still pick up earlier facts.",
+      "You can ask a connected AI to pack what it already knows, or drop in old chat exports and move them into the file."
+    ],
+    "who": "People who use more than one AI app and want those apps to share the same memory of them.",
+    "features": [
+      "One memory file shared across several AI apps",
+      "A key that lets a connected assistant open the memory",
+      "Download the memory file at any time",
+      "Free to use, with nothing to install"
+    ],
+    "faq": [
+      [
+        "Is AISoulKeeper free?",
+        "Yes. The homepage lists the service as free, and you can download the memory file anytime. Checked 20 Dec 2026."
+      ],
+      [
+        "Do I have to reconnect on every new chat?",
+        "No. After the app is linked or the key is saved, the assistant opens the memory at the start of a conversation. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "adjutant-for-echo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://echo.gmportal.net/"
+    ],
+    "long": [
+      "Echo keeps the existing Google Voice account and puts calling, messages, and voicemail in a Chrome workspace.",
+      "Adjutant can prepare research and draft replies, and the site says sending still waits for your approval."
+    ],
+    "who": "Sales representatives and managers who want Google Voice calls tied to follow-up work and optional CRM updates.",
+    "features": [
+      "A Google Voice workspace for calls, messages, and voicemail",
+      "Call recording and transcripts for later review",
+      "Follow-up drafts and CRM notes that wait for approval",
+      "Optional Monday updates and team dashboards"
+    ],
+    "faq": [
+      [
+        "Does Echo replace Google Voice?",
+        "No. Echo uses the Google Voice account you already have and keeps that service as the phone line. Checked 20 Dec 2026."
+      ],
+      [
+        "Does Adjutant send email without approval?",
+        "The site says assisted messages wait for review, so you can inspect a draft before it goes out. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "cleanbook-seattle-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://seattlecleanbook.com/agents/"
+    ],
+    "long": [
+      "Read-only tools can estimate a monthly cleaning range, search guides, and list companies by service and area.",
+      "Nothing is sent to a cleaning company, and no listing is published, until the person opens the confirmation email."
+    ],
+    "who": "Office managers, assistants, and cleaning companies working with commercial spaces in Seattle and nearby Washington areas.",
+    "features": [
+      "Estimate a monthly commercial cleaning budget",
+      "Search and read CleanBook buyer guides",
+      "Find listed cleaners by service and area",
+      "Prepare quote requests that wait for email confirmation"
+    ],
+    "faq": [
+      [
+        "Is the CleanBook MCP server free?",
+        "Yes. The agents page says no account or sign-in is needed to add the connector. Checked 20 Dec 2026."
+      ],
+      [
+        "Can an assistant send a quote request on its own?",
+        "No. CleanBook emails a confirmation link, and nothing goes to a company until that link is confirmed. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "voiceslab": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://voiceslab.io/",
+      "https://voiceslab.io/pricing"
+    ],
+    "long": [
+      "The clone is meant to keep tone, accent, and speaking style across 24 languages.",
+      "Paid plans add file transcription and API or MCP access for teams that generate speech outside the dashboard."
+    ],
+    "who": "Podcasters, marketers, and teams who want new speech generated in a familiar voice.",
+    "features": [
+      "Clone a voice from a short clear recording",
+      "Generate speech in 24 languages",
+      "A free plan with one voice and a monthly character allowance",
+      "API and MCP access on paid plans"
+    ],
+    "faq": [
+      [
+        "Is Voiceslab free to try?",
+        "Yes. A free account can create one voice clone and generate up to 3,000 characters, with no card required. Checked 20 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Basic is 7 dollars a month when billed yearly, and Pro is 14 dollars a month when billed yearly. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "cognicrew": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://cognicrew.com/"
+    ],
+    "long": [
+      "Oversight can stay at full human review, move to approve-then-run, or allow controlled autonomous work inside set guardrails.",
+      "The site says client data is not used to train models, and every agent action is kept in an audit trail."
+    ],
+    "who": "Operations leaders in commercial real estate, lending, insurance, and title firms.",
+    "features": [
+      "Role-specific AI employees for regulated finance workflows",
+      "Three oversight levels, from full human review to guarded autonomy",
+      "A guided rollout that starts with discovery and a supervised launch",
+      "An audit trail on every agent action"
+    ],
+    "faq": [
+      [
+        "How much control does a team keep?",
+        "Each AI employee can stay at full human oversight, move to approve-then-run, or work with guarded autonomy. Checked 20 Dec 2026."
+      ],
+      [
+        "Does CogniCrew list a public price?",
+        "No. The public site describes deployment and does not list a monthly plan price. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "pictola": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://pictola.app/"
+    ],
+    "long": [
+      "Manual Edit is meant for clear text on a simple background, while AI Edit is for stylized lettering that needs a closer blend.",
+      "The site says edited images can be used commercially when you have the right to use the source photo."
+    ],
+    "who": "Shop owners, marketers, and anyone who needs to correct or replace words on an existing image.",
+    "features": [
+      "Replace text on menus, posters, screenshots, and product photos",
+      "Manual Edit for simple replacements",
+      "AI Edit for harder backgrounds and stylized lettering",
+      "Free daily scans after sign-in, with no watermark"
+    ],
+    "faq": [
+      [
+        "Can I change text in an image for free?",
+        "Signed-in users get 20 free scans a day. AI Edit uses paid credits. Checked 20 Dec 2026."
+      ],
+      [
+        "What do Pictola credits cost?",
+        "Packs are 14.90 dollars for 50 credits, 26.90 dollars for 120 credits, and 39.90 dollars for 210 credits. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "editloop": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://editloopai.com/",
+      "https://editloopai.com/pricing"
+    ],
+    "long": [
+      "Continue editing uses the last result as the next input, so you can make one change at a time.",
+      "Background removal is free within a daily limit, while upscaling and layer splits use credits."
+    ],
+    "who": "Creators and sellers who want prompt-based photo edits without a full design app.",
+    "features": [
+      "Edit a photo by describing the change",
+      "Keep editing the last result in another round",
+      "Choose from several image models before a run",
+      "Free daily credits, plus monthly plans and a credit pack"
+    ],
+    "faq": [
+      [
+        "How many free edits does EditLoop give?",
+        "Without an account you get 20 credits a day. A verified email raises that to 30 credits a day. Checked 20 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Basic is 9.90 dollars a month and Pro is 19.90 dollars a month. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "orpheus": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://useorpheus.com/"
+    ],
+    "long": [
+      "Cloud teams can keep working when a laptop is closed, and AI use in that cloud is prepaid with credit packs.",
+      "On your own computers, Orpheus uses the coding-agent logins you already pay for and does not ask you to open ports."
+    ],
+    "who": "Developers and small teams who already run terminal coding agents and want one board for decisions.",
+    "features": [
+      "One window for several terminal coding agents",
+      "Cloud computers or a connector to your own machines",
+      "Phone answers when an agent is waiting on a decision",
+      "A 7-day trial, then a monthly seat price"
+    ],
+    "faq": [
+      [
+        "Is Orpheus free to try?",
+        "Yes. The trial lasts 7 days, costs nothing that day, and asks for a card. Checked 20 Dec 2026."
+      ],
+      [
+        "What does Orpheus cost after the trial?",
+        "The first seat is 250 dollars a month, and each added seat is 100 dollars a month. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "leadsets": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://www.leadsets.ai/"
+    ],
+    "long": [
+      "Email checks come back as verified, catch-all, unknown, or invalid, rather than treating every address as good.",
+      "Paid plans use fair-use windows instead of a per-record credit bill, and unused search does not count when no data comes back."
+    ],
+    "who": "Founders, outbound teams, and agent builders who need prospect lists with match reasons and fresh check dates.",
+    "features": [
+      "People and company search from an assistant",
+      "Work-email verification with a labeled status",
+      "Hiring and website facts pulled into structured records",
+      "A free signup allowance, then monthly plans"
+    ],
+    "faq": [
+      [
+        "Is Leadsets free to try?",
+        "Yes. Signup includes 1,000 enrichments and 100 search records, with no card. Checked 20 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Solo is 29 dollars a month, Pro is 99 dollars a month, Team is 399 dollars a month, and Max is 999 dollars a month. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "image2ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://image2ai.cloud/",
+      "https://image2ai.cloud/pricing"
+    ],
+    "long": [
+      "Everyday jobs such as posters with readable text, product backgrounds, and object removal each have a starting prompt.",
+      "Images made with credits can be used commercially, while the daily free images are not licensed for commercial use."
+    ],
+    "who": "Sellers, marketers, and designers who need usable images with readable text and a known credit cost.",
+    "features": [
+      "Text-to-image and photo edits in one workspace",
+      "Credit cost shown on the generate button before a run",
+      "Failed generations refunded automatically",
+      "Free daily images, plus monthly plans and credit packs"
+    ],
+    "faq": [
+      [
+        "Is image2ai the official site of those image models?",
+        "No. The FAQ says image2ai is independent and is not affiliated with the model makers. Checked 20 Dec 2026."
+      ],
+      [
+        "What do image2ai plans cost?",
+        "Yearly billing lists Basic at 11.90 dollars a month, Pro at 18.90 dollars a month, and Max from 34.90 dollars a month. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "instockfetch": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://instockfetch.com/target-mcp-server",
+      "https://instockfetch.com/pricing"
+    ],
+    "long": [
+      "Each successful tool call counts as one request and shares the same quota as the REST API.",
+      "Store quantities can be capped, and the product pages say stock and prices can change after a lookup."
+    ],
+    "who": "Developers building shopping or pickup helpers that need live Target stock and store details.",
+    "features": [
+      "Store stock near a ZIP code",
+      "Product search, prices, and reviews",
+      "Nearby store lookup with hours and distance",
+      "A free starter allowance, then monthly request plans"
+    ],
+    "faq": [
+      [
+        "Is InStockFetch affiliated with Target?",
+        "No. The site says InStockFetch is independent and not endorsed by Target. Checked 20 Dec 2026."
+      ],
+      [
+        "What does InStockFetch cost?",
+        "A free account includes 100 requests. Starter is 9 dollars a month, Growth is 29 dollars a month, and Scale is 99 dollars a month. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
+  },
+  "mylecture": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-20",
+    "sources": [
+      "https://www.mylecture.ai/ai-tutor"
+    ],
+    "long": [
+      "The tutor can mark up a map, photo, or diagram while it speaks, and practice questions check whether the method stuck.",
+      "Speech recognition runs on the computer, and you can type or hold Space to ask a follow-up."
+    ],
+    "who": "Students and self-learners who want a spoken lesson with a whiteboard rather than a plain chat answer.",
+    "features": [
+      "Live spoken lessons with a whiteboard",
+      "Teach from a PDF, slides, notes, or a homework screenshot",
+      "Interrupt at any time with a typed or spoken question",
+      "A free desktop app that uses your own AI account"
+    ],
+    "faq": [
+      [
+        "Is the MyLecture AI tutor free?",
+        "Yes. The app is free on Windows and Mac. You connect your own AI plan or key, and that provider's limits apply. Checked 20 Dec 2026."
+      ],
+      [
+        "Can it teach from my own notes?",
+        "Yes. You can attach a PDF, lecture slides, notes, or a screenshot, and the tutor builds the lesson from that material. Checked 20 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-20"
+    }
   }
 }

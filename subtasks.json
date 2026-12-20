@@ -23934,5 +23934,95 @@
 "planning-tasks",
 "voice-phone",
 "video"
+],
+"ciaro-pro": [
+"planning-tasks",
+"storyboards-previs",
+"stem-separation"
+],
+"faceless-reels-video": [
+"planning-tasks",
+"voice-phone",
+"subtitles-transcripts",
+"video-editing",
+"video",
+"images-design"
+],
+"linkedcamp": [
+"email-agents",
+"sales-agents",
+"stem-separation"
+],
+"hive402-futures": [
+"voice-phone"
+],
+"daksh-pro": [
+"agent-wallets",
+"color-upscaling",
+"video",
+"images-design"
+],
+"placeme": [
+"planning-tasks",
+"agent-auth",
+"local-models"
+],
+"aisoulkeeper": [
+"agent-memory"
+],
+"adjutant-for-echo": [
+"voice-phone",
+"sales-agents",
+"observability",
+"subtitles-transcripts"
+],
+"cleanbook-seattle-mcp": [
+"email-agents"
+],
+"voiceslab": [
+"planning-tasks",
+"voice-phone",
+"dialogue-cleanup",
+"ai-dubbing-voices"
+],
+"cognicrew": [
+"multi-agent"
+],
+"pictola": [
+"browser-automation",
+"video-editing"
+],
+"editloop": [
+"trading-agents",
+"browser-automation",
+"ide-agents",
+"video-editing",
+"images-design"
+],
+"orpheus": [
+"voice-phone",
+"agent-auth",
+"local-models",
+"terminal-agents"
+],
+"leadsets": [
+"planning-tasks",
+"email-agents",
+"mcp-servers"
+],
+"image2ai": [
+"planning-tasks",
+"video-editing",
+"images-design"
+],
+"instockfetch": [
+"planning-tasks",
+"mcp-servers",
+"ide-agents"
+],
+"mylecture": [
+"planning-tasks",
+"vector-rag",
+"images-design"
 ]
 }
