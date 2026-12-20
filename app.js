@@ -262,7 +262,8 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",syn
 /* Heart (favorite) button on every static tool card; binds document clicks if the page didn't. */
 (function(){function hearts(root){(root||document).querySelectorAll('a.card[href*="tools/"]').forEach(function(a){if(a.querySelector(".save"))return;var m=a.getAttribute("href").match(/tools\/([^\/]+)\.html/);if(!m)return;a.classList.add("hashrt");a.insertAdjacentHTML("beforeend",AS.saveBtn(m[1]).replace('class="save','class="save heart'))})}
 window.ASHearts=hearts;
-function init(){hearts();if(!AS._bound)AS.bind(document);document.querySelectorAll("[data-saved-count]").forEach(function(n){n.textContent=AS.savedCount()})}
+function menuSaved(){var a=document.querySelector('nav a.hide[href$="saved.html"]');if(!a||a.dataset.savedMenu)return;a.dataset.savedMenu="1";a.className="mrow";a.innerHTML='<span class="mico" aria-hidden="true"><svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg></span><span>Saved (<span data-saved-count>0</span>)</span>';var rows=a.parentNode.querySelectorAll(":scope > a.mrow");for(var i=0;i<rows.length;i++){if(rows[i]!==a&&rows[i].textContent.trim()==="Home"){rows[i].after(a);break}}}
+function init(){menuSaved();hearts();if(!AS._bound)AS.bind(document);document.querySelectorAll("[data-saved-count]").forEach(function(n){n.textContent=AS.savedCount()})}
 document.readyState==="loading"?document.addEventListener("DOMContentLoaded",init):init()})();
 /* Standard site tool card for JS-rendered lists (quiz, saved, free-tools). Same markup as the built category/task cards.
    AS.sponsored is the slug set in data/sponsored_links.json. */
