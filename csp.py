@@ -27,6 +27,7 @@ Third parties this policy allows, and why:
   compile WebAssembly: the header allows it, and the meta has to as well or
   the stricter policy blocks it. Tool pages still omit it.
 - www.googletagmanager.com: gtag.js injected by the GA4 snippet.
+- analytics.ahrefs.com: Ahrefs Web Analytics script and the beacon it sends.
 - *.google-analytics.com and *.analytics.google.com: GA4 collection.
 - static.cloudflareinsights.com and cloudflareinsights.com: Cloudflare Web
   Analytics beacon injected in front of GitHub Pages. Not present in our HTML.
@@ -48,11 +49,11 @@ import re
 
 POLICY = (
     "default-src 'self'; "
-    "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com; "
+    "script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; "
     "style-src 'self' 'unsafe-inline'; "
     "font-src 'self'; "
     "img-src 'self' data: blob: https:; "
-    "connect-src 'self' https://api.agentscouthq.com https://votes.agentscouthq.com https://agentscout-image.agentscouthq.workers.dev https://agentscout.beehiiv.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com; "
+    "connect-src 'self' https://api.agentscouthq.com https://votes.agentscouthq.com https://agentscout-image.agentscouthq.workers.dev https://agentscout.beehiiv.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; "
     "frame-src https://challenges.cloudflare.com https://agentscout.beehiiv.com; "
     "object-src 'none'; "
     "base-uri 'self'; "

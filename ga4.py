@@ -42,6 +42,9 @@ def skip(path, s):
     return "</head>" not in s
 def apply(s, path="x.html"):
     import csp
+    import ahrefs
+    # Ahrefs tag first, including pages this module does not tag (sponsor, redirects).
+    s = ahrefs.apply(s, path)
     # Snippet first, then the canonical meta policy (csp.py). Pages ga4 does not
     # tag (redirect stubs) still get the policy and noopener when they are real documents.
     if not skip(path, s):

@@ -14,6 +14,7 @@ to change a target. Targets may be .html pages or directory URLs ending in "/".
 """
 import json, os, html, re
 import csp
+import ahrefs
 B = "https://agentscouthq.com/"
 
 def load():
@@ -48,6 +49,7 @@ def page(src, dst, title=None, description=None):
 <meta http-equiv="refresh" content="0;url={e(rel)}">
 <link rel="canonical" href="{e(abs_dst)}">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
+{ahrefs.TAG}
 <script>location.replace({json.dumps(rel)})</script>
 </head><body>
 <p>This page has moved to <a href="{e(rel)}">{e(name)}</a>.</p>

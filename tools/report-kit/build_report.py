@@ -1207,6 +1207,7 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
   <meta name="viewport" content="width=device-width, initial-scale=1">{referrer}{csp_meta}{robots}
   <title>AgentScout MCP Server Test Report — {esc(t['listed_name'])}</title>
   <link rel="stylesheet" href="{esc(css_href)}">
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="2gidVjTCm6uEqYs8/OXvyg" async></script>
 </head>
 <body>
 {webbar}{''.join(filled)}

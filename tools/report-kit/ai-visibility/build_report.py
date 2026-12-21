@@ -763,6 +763,7 @@ def render_html(m: dict, web: dict | None = None) -> str:
   <meta name="viewport" content="width=device-width, initial-scale=1">{referrer}{csp_meta}{robots}
   <title>{esc(title)}</title>
   <link rel="stylesheet" href="{esc(css_href)}">
+  <script src="https://analytics.ahrefs.com/analytics.js" data-key="2gidVjTCm6uEqYs8/OXvyg" async></script>
 </head>
 <body>
 {webbar}{chr(10).join(sheets)}
