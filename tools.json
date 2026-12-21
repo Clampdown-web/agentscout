@@ -177712,5 +177712,40 @@
     "id": 6627,
     "source": "Reviewed submission",
     "copy_source": "maker"
+  },
+  {
+    "name": "TestMu Embody",
+    "slug": "testmu-embody",
+    "url": "https://www.testmuai.com/embody/",
+    "website": "https://www.testmuai.com/embody/",
+    "category": "MCP servers",
+    "pricing": "Freemium",
+    "audience": "builders",
+    "audience_detail": "People whose AI agent needs a real Mac, a real phone, a simulator, or an emulator, and who want the machine released when the task ends.",
+    "description": "TestMu Embody gives AI agents real machines on demand, including Linux and macOS desktops, real iPhones and Android phones, and iOS simulators and Android emulators. Agents can run commands, see and control the screen, and pay per minute. Each task gets its own isolated machine, so the work stays off your laptop and your accounts. When the job ends, the agent releases the machine and billing for that session stops. It works with the agent you already run, including Claude Code, Cursor, Codex, and Claude Desktop.",
+    "pricing_detail": "The Free plan gives 500 credits once with no card. Starter is $9 a month, Builder is $49, and Team is $149, or $7, $39, and $119 a month when billed annually. An agent can start a 60-minute trial with 500 credits after asking you. Checked 21 Dec 2026.",
+    "use_cases": [
+      "control a computer",
+      "run code safely",
+      "connect tools via MCP"
+    ],
+    "logo": "assets/logos/testmu-embody.png",
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-21",
+    "added": "2026-12-21",
+    "github": "https://github.com/LambdaTest/embody",
+    "source": "Maker submission",
+    "maker_submitted": true,
+    "submitted": "2026-12-21",
+    "fast_track": true,
+    "id": 6628,
+    "docs_url": "https://github.com/LambdaTest/embody",
+    "docs_label": "MCP setup",
+    "socials": [
+      "https://x.com/testmuai"
+    ],
+    "payment_id": "pi_3Up7PXKVzDFIUga81G3E7d5o"
   }
 ]

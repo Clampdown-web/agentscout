@@ -49241,5 +49241,56 @@
     "facts": {
       "checked": "2026-12-21"
     }
+  },
+  "testmu-embody": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://www.testmuai.com/embody/",
+      "https://github.com/LambdaTest/embody"
+    ],
+    "long": [
+      "TestMu Embody is an agent sandbox from TestMu AI, the company formerly known as LambdaTest. An agent asks for the machine a task needs, gets a session to work in, and hands the machine back when the job is done.",
+      "A coding agent can write on Linux, start a Mac for an iOS build, try the app in a simulator, and finish on a real iPhone. A computer-use agent can open a desktop, read the screen, and drive the mouse and keyboard until the task is finished."
+    ],
+    "who": "Builders whose agents need a Mac, a real phone, a simulator, or an emulator, not only a Linux shell.",
+    "features": [
+      "Linux and macOS desktops, real iPhones and Android phones, iOS simulators, and Android emulators",
+      "Agents can run commands and see and control the screen",
+      "Each session gets its own isolated machine, released when the task ends",
+      "Pay per minute with credits, plus a free plan that needs no card",
+      "Works with Claude Code, Cursor, Codex, Claude Desktop, and other MCP clients"
+    ],
+    "pros": [
+      "One service covers desktops, real phones, and simulators, so an agent can pick the machine the task actually needs.",
+      "Sessions stay isolated, and releasing the machine stops that session from using more credits.",
+      "A free plan and a short trial let you try a machine before you pay.",
+      "The agent can tap, click, and type on the screen, which helps with bugs that only show up on real hardware."
+    ],
+    "cons": [
+      "The Free plan includes 500 credits once, so longer or repeated runs will need a paid plan or a top-up.",
+      "Real phones come from a shared pool and can wait until a device is free.",
+      "The latest Mac models are reserved for the higher paid plans."
+    ],
+    "faq": [
+      [
+        "What machines can an agent use?",
+        "The product page lists Linux and macOS desktops, real iPhones and Android phones, iOS simulators, and Android emulators. The agent can run commands and see and control the screen on those machines."
+      ],
+      [
+        "What does it cost?",
+        "The Free plan gives 500 credits once with no card. Starter is $9 a month, Builder is $49, and Team is $149, or $7, $39, and $119 a month when billed annually. Sessions are charged per minute with credits, and releasing a machine stops that charge. Checked 21 Dec 2026."
+      ],
+      [
+        "Does an agent need an account to start?",
+        "Only to go past the free trial. An agent can start a 60-minute trial with 500 credits after asking you. To keep going, a person signs in and claims the account. Real phones need an account."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21",
+      "site": "https://www.testmuai.com/embody/"
+    }
   }
 }
