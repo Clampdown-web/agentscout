@@ -1,17 +1,17 @@
 {
  "catalog": {
-  "mcp_servers": 3291,
+  "mcp_servers": 3292,
   "live": 3253,
   "down": 38,
   "checked": 3291,
-  "not_yet_checked": 0,
+  "not_yet_checked": 1,
   "directory_last_checked": "2026-12-21",
   "mcp_last_checked": "2026-12-21 04:26",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-21",
-    "note": "3,253 of 3,291 checked servers live, 38 down",
+    "note": "3,253 of 3,291 checked servers live, 38 down, +1 listed, not yet checked",
     "time": "04:26"
    },
    {
@@ -48235,6 +48235,13 @@
      "time": "04:20"
     }
    ]
+  },
+  {
+   "slug": "testmu-embody",
+   "name": "TestMu Embody",
+   "page": "https://agentscouthq.com/tools/testmu-embody.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "textbee",

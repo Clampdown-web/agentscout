@@ -285,6 +285,7 @@ UC_SET.update({
 "texttranscript":["subtitles & transcripts"],
 "folkbench-switch":["write code"],
 "getkg-ai-summarizer":["research the web"],
+"testmu-embody":["control a computer","run code safely","connect tools via MCP"],  # Dec 21 2026: "iPhones" and "Android phones" matched voice & phone calls. This is an agent machine sandbox, not a calling product.
 "octocheck":["research the web"],
 "carioapp":["design graphics","generate images"],
 })
