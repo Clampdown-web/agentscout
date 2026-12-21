@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-21T05:02:10-08:00",
- "updated": "2026-12-21T05:02:10-08:00",
+ "generated": "2026-12-21T08:17:30-08:00",
+ "updated": "2026-12-21T08:17:30-08:00",
  "last_checked": "2026-12-21",
- "count": 6557,
- "total_tools": 6557,
+ "count": 6558,
+ "total_tools": 6558,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -277565,6 +277565,52 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/umevo.png",
    "page": "https://agentscouthq.com/tools/umevo.html"
+  },
+  {
+   "name": "TestMu Embody",
+   "slug": "testmu-embody",
+   "url": "https://www.testmuai.com/embody/",
+   "website": "https://www.testmuai.com/embody/",
+   "github": "https://github.com/LambdaTest/embody",
+   "category": "MCP servers",
+   "description": "TestMu Embody gives AI agents real machines on demand, including Linux and macOS desktops, real iPhones and Android phones, and iOS simulators and Android emulators. Agents can run commands, see and control the screen, and pay per minute. Each task gets its own isolated machine, so the work stays off your laptop and your accounts. When the job ends, the agent releases the machine and billing for that session stops. It works with the agent you already run, including Claude Code, Cursor, Codex, and Claude Desktop.",
+   "key_features": [
+    "The Free plan gives 500 credits once with no card. Starter is $9 a month, Builder is $49, and Team is $149, or $7, $39, and $119 a month when billed annually. An agent can start a 60-minute trial with 500 credits after asking you. Checked 21 Dec 2026.",
+    "Active",
+    "Control a computer",
+    "Run code safely",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The Free plan gives 500 credits once with no card. Starter is $9 a month, Builder is $49, and Team is $149, or $7, $39, and $119 a month when billed annually. An agent can start a 60-minute trial with 500 credits after asking you. Checked 21 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-21",
+   "added": "2026-12-21",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "control a computer",
+    "run code safely",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/testmu-embody.png",
+   "page": "https://agentscouthq.com/tools/testmu-embody.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-21"
   }
  ]
 }
