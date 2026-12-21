@@ -48564,5 +48564,682 @@
     "facts": {
       "checked": "2026-12-20"
     }
+  },
+  "why4": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://why4.app/",
+      "https://why4.app/pricing"
+    ],
+    "long": [
+      "The suite also includes a youth profile for ages 6 to 18, plus specialist versions for sales and management.",
+      "Paid plans add white-label reports, a multi-user dashboard, and API access with webhooks."
+    ],
+    "who": "HR professionals, coaches, recruiters, and training organizations that run people assessments.",
+    "features": [
+      "Behavioral, emotional, and cultural intelligence assessments",
+      "AI matching of people to roles and change-management tools",
+      "Team and 360 reviews with PDF reports",
+      "Free trial with no card, plus Studio and Enterprise plans"
+    ],
+    "faq": [
+      [
+        "Can I try Why4 for free?",
+        "Yes. The free trial includes tests and platform access, and it does not ask for a card. Checked 21 Dec 2026."
+      ],
+      [
+        "What does the Studio plan cost?",
+        "Studio is 900 dollars a month before tax, with 3 users and 50 tests. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "lead-scorer-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://lead-scorer.com/",
+      "https://lead-scorer.com/docs/mcp"
+    ],
+    "long": [
+      "A free start can find a first batch of scored leads from a LinkedIn profile and two sentences about the offer.",
+      "Paid plans add the outreach agents, enrichment, and scoring, while the approval step stays in place."
+    ],
+    "who": "Solo founders and indie makers who want scored outbound drafts without handing send control to the agent.",
+    "features": [
+      "Finds and scores decision-makers against a written offer",
+      "Drafts LinkedIn and email messages from stated facts",
+      "Waits for approval before any message is sent",
+      "MCP access on the free CRM plan"
+    ],
+    "faq": [
+      [
+        "Is Lead Scorer free?",
+        "The LinkedIn CRM and MCP access are free. Outreach agents and scoring need a paid plan or credit pack. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 99 euros a month. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    },
+    "mcp": {
+      "endpoint": "https://mcp.lead-scorer.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "OAuth 2.1 recommended; bearer MCP API key as a fallback",
+      "docs": "https://lead-scorer.com/docs/mcp"
+    }
+  },
+  "logscout-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://logscout.co/",
+      "https://logscout.co/pricing",
+      "https://logscout.co/docs/ai-agents"
+    ],
+    "long": [
+      "Claude apps can connect with a sign-in, and other clients can use a read-only token.",
+      "An assistant can search, tail, and count logs, but it cannot change settings, alerts, or stored data."
+    ],
+    "who": "Developers running Heroku or other web apps who want searchable logs and assistant access while debugging.",
+    "features": [
+      "Hosted search, tail, and alerts for app logs",
+      "Read-only MCP access for Claude, Codex, and Cursor",
+      "Free plan with 2 GB of logs per app per day",
+      "Paid plans with longer search history"
+    ],
+    "faq": [
+      [
+        "Is LogScout free?",
+        "Yes. The free plan includes 2 GB of logs per app per day and 14 days of search. Checked 21 Dec 2026."
+      ],
+      [
+        "Can an assistant change my logs?",
+        "No. MCP access is read-only and cannot change settings, alerts, or data. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    },
+    "mcp": {
+      "endpoint": "https://logscout.co/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Claude sign-in, or a read-only bearer token",
+      "docs": "https://logscout.co/docs/ai-agents"
+    }
+  },
+  "motionuikit": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://motionuikit.io/",
+      "https://motionuikit.io/pricing",
+      "https://motionuikit.io/docs/mcp"
+    ],
+    "long": [
+      "Installed items land as source files the team can edit, with no runtime lock-in to the library.",
+      "The free plan includes website copy, the command-line tool, AI prompts, and MCP access within daily limits."
+    ],
+    "who": "Designers and developers shipping marketing sites who want animated sections without building every motion from scratch.",
+    "features": [
+      "Animated components, sections, templates, and backgrounds",
+      "Copy, command-line install, or AI website prompts",
+      "MCP search, preview, and install for coding agents",
+      "Free plan plus quarterly, yearly, and lifetime licenses"
+    ],
+    "faq": [
+      [
+        "Is MotionUIKit free?",
+        "Yes. The free plan includes free assets, daily limits, and MCP access. Checked 21 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Launch pricing listed 69 dollars every 3 months, 99 dollars a year, and 199 dollars lifetime. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    },
+    "mcp": {
+      "endpoint": "https://motionuikit.io/api/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Browser sign-in, or an access token header",
+      "docs": "https://motionuikit.io/docs/mcp"
+    }
+  },
+  "hypedesk": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://hypedesk.io/",
+      "https://hypedesk.io/agents"
+    ],
+    "long": [
+      "Each record notes the link a live listing actually gives, the badge rules, and the submission form fields.",
+      "The assistant is told not to vote, write reviews, type a password, or pay on the maker's behalf."
+    ],
+    "who": "Indie makers and small agencies launching a product who want a checked list of promotion places.",
+    "features": [
+      "Checked launch platforms, directories, newsletters, and subreddits",
+      "Assistant drafts that wait for approval",
+      "Daily rechecks of the database",
+      "One payment for 12 months, with a 14-day refund"
+    ],
+    "faq": [
+      [
+        "Does HypeDesk have a free plan?",
+        "The public site sells Pro and Agency as one-time 12-month plans. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 49 dollars once for 12 months, with a 14-day refund. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    },
+    "mcp": {
+      "endpoint": "https://hypedesk.io/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "OAuth 2.1 sign-in, no API key",
+      "docs": "https://hypedesk.io/agents"
+    }
+  },
+  "geoask": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://geoask.ai/",
+      "https://geoask.ai/pricing"
+    ],
+    "long": [
+      "A report separates website mentions, source citations, and question coverage instead of collapsing them into one score.",
+      "The free trial is one test per account and does not include ongoing monitoring."
+    ],
+    "who": "Small businesses, indie makers, and store owners who want a first look at AI search visibility.",
+    "features": [
+      "Free one-time AI visibility report",
+      "Competitor and cited-page view for tested questions",
+      "Paid monitoring with custom prompts",
+      "Checks aimed at ChatGPT, with other assistants listed on the site"
+    ],
+    "faq": [
+      [
+        "Is GeoAsk free?",
+        "Yes. Each account gets one free visibility test. Ongoing monitoring needs a paid plan. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 29 dollars a month. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "synctag": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://www.synctag.com/",
+      "https://www.synctag.com/pricing"
+    ],
+    "long": [
+      "Desktop apps cover macOS and Windows, and a Chrome extension can expand a tag on most websites.",
+      "A tag can hold a saved reply, a file, a vault item, or a short pipeline that drafts a note."
+    ],
+    "who": "People who reuse the same replies, files, and prompts across desktop apps and the browser.",
+    "features": [
+      "Short typed words that expand into saved content",
+      "Private, team, and published tags",
+      "Desktop apps and a Chrome extension",
+      "Free plan with no subscription"
+    ],
+    "faq": [
+      [
+        "Is Synctag free?",
+        "Yes. The pricing page says every feature on that page is free, with no subscription. Checked 21 Dec 2026."
+      ],
+      [
+        "Do public tags cost anything?",
+        "Private tags are free. Creating a public tag for the marketplace can require paying for the trigger name. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "slidereply": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://slidereply.com/",
+      "https://slidereply.com/pricing"
+    ],
+    "long": [
+      "The same keyword flow can run on posts, story replies, and live comments on paid plans.",
+      "Paid plans can collect an email or phone number in the DM and export the lead list."
+    ],
+    "who": "Instagram creators, coaches, and small brands who lose leads in a pile of comments.",
+    "features": [
+      "Keyword comments that trigger a DM",
+      "Optional follow ask before the link is sent",
+      "Free plan with 2,500 DMs a month",
+      "Paid AI replies, follow-ups, and lead capture"
+    ],
+    "faq": [
+      [
+        "Is SlideReply free?",
+        "Yes. The free plan includes 2,500 DMs a month on one account, with no card. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 9.99 dollars a month. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "fimg": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://fimg.app/",
+      "https://fimg.app/pricing",
+      "https://fimg.app/mcp"
+    ],
+    "long": [
+      "Specialized generators cover anime, avatars, product photos, posters, and similar jobs.",
+      "MCP access uses the paid models and the same credit balance as the website."
+    ],
+    "who": "People making social graphics, product concepts, and illustrations who want a free start.",
+    "features": [
+      "Free prompt or photo generation with no sign-up",
+      "No watermark and commercial use on every plan",
+      "Paid models, upscaling, and background tools",
+      "MCP access for assistants on paid credits"
+    ],
+    "faq": [
+      [
+        "Is fimg free?",
+        "Yes. The free generator needs no sign-up and includes a daily image allowance. Checked 21 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Lite is 9 dollars a month, Pro is 19 dollars a month, and Max is 39 dollars a month. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    },
+    "mcp": {
+      "endpoint": "https://fimg.app/api/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Browser sign-in, no API key",
+      "docs": "https://fimg.app/mcp"
+    }
+  },
+  "ghost-mannequin-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://ghostmannequinai.com/",
+      "https://ghostmannequinai.com/pricing"
+    ],
+    "long": [
+      "Most photos are ready in under a minute, at 1K size in 4:5, 1:1, 3:4, or 2:3.",
+      "The free first image is for trying the result. Commercial store use is listed on the paid plans."
+    ],
+    "who": "Shopify, Amazon, Etsy, and resale sellers who need catalog photos without a studio mannequin.",
+    "features": [
+      "Hollow mannequin photos from everyday clothing shots",
+      "White background and store-friendly aspect ratios",
+      "First photo free with no login",
+      "Paid plans and one-time credit packs"
+    ],
+    "faq": [
+      [
+        "Can I try Ghost Mannequin AI for free?",
+        "Yes. The first photo is free with no sign-up. Checked 21 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Yearly billing listed Pro at 7.50 dollars a month and higher plans above that. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "ormi-ai-receptionist": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://ormi.com/features/phone-texting",
+      "https://ormi.com/pricing",
+      "https://ormi.com/"
+    ],
+    "long": [
+      "Calls and texts stay on the customer record, and a technician can see the same thread in the field app.",
+      "The receptionist can answer in English, or in English and Spanish, and each AI call ends after 5 minutes."
+    ],
+    "who": "Contractors who want fewer missed calls and one place for customer texts.",
+    "features": [
+      "Business number that rings a chosen cell",
+      "Shared inbox for customer texts",
+      "AI receptionist for missed and after-hours calls",
+      "Service requests created from AI-answered calls"
+    ],
+    "faq": [
+      [
+        "Is the AI Receptionist included in the base plan?",
+        "No. It is 49 dollars a month and needs the Ormi Phone add-on. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Ormi itself cost?",
+        "The main plan is 25 dollars per field technician a month. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "datex": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://datex.website/",
+      "https://datex.website/pricing"
+    ],
+    "long": [
+      "A screenshot analyzer reads the conversation and suggests a next move from that context.",
+      "Free web use keeps saved lines in the browser, while Pro can keep chats across browsers on the same account."
+    ],
+    "who": "People using dating apps who want a suggested reply grounded in the current chat.",
+    "features": [
+      "Reply help from a pasted message or screenshot",
+      "Free tools for openers, bios, and a short compatibility quiz",
+      "Two free web generations with no card",
+      "Pro plan for fuller reads and saved chats"
+    ],
+    "faq": [
+      [
+        "Is DateX free to try?",
+        "Yes. The web free plan allows two successful generations and does not ask for a card. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "DateX Pro is 24.99 dollars a month or 169.99 dollars a year on the web. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "neomundi": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://neomundi.io/"
+    ],
+    "long": [
+      "The product is described as a flight recorder for AI, aimed at review, evaluation, and audit evidence.",
+      "It can sit beside LangChain, OpenTelemetry, MLflow, LiteLLM, and OpenAI Agents rather than replacing those tools."
+    ],
+    "who": "Operations, evaluation, and audit teams that need a measurement trail for AI answers.",
+    "features": [
+      "Runtime measurement of AI answers",
+      "Rules that send questionable answers for review",
+      "Signed evidence a third party can verify",
+      "Connections to existing AI and observability tools"
+    ],
+    "faq": [
+      [
+        "Can I buy NeoMundi on a public price list?",
+        "The public site asks teams to discuss a pilot and does not list a monthly price. Checked 21 Dec 2026."
+      ],
+      [
+        "What does NeoMundi produce?",
+        "It measures answers, can route them for review, and can produce signed evidence for an audit. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "imagetoppt": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://imagetoppt.app/",
+      "https://imagetoppt.app/pricing"
+    ],
+    "long": [
+      "One credit converts one image into one editable slide, and a batch can hold up to 10 images.",
+      "Editing text in the browser preview and exporting again does not use another credit."
+    ],
+    "who": "People rebuilding slides from screenshots, whiteboard photos, or scanned pages.",
+    "features": [
+      "Image to editable PowerPoint conversion",
+      "Native text boxes, shapes, and tables",
+      "Free starter credits with no card",
+      "Monthly plans and one-time credit packs"
+    ],
+    "faq": [
+      [
+        "Is ImageToPPT free to try?",
+        "Yes. A Google sign-in gives 5 free credits plus a daily check-in credit, with no card. Checked 21 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Monthly plans are 29, 59, and 99 dollars. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "videoupscalerai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://www.videoupscalerai.io/",
+      "https://www.videoupscalerai.io/pricing"
+    ],
+    "long": [
+      "A signed-in free user gets a few more daily tokens than a visitor with no account.",
+      "Paid use can reach 4K and clips of up to a minute, depending on the plan or pack."
+    ],
+    "who": "People cleaning up short clips for social posts, archives, or camera footage.",
+    "features": [
+      "Browser upscaling with no install",
+      "Free daily 1080p tokens",
+      "Paid 2K and 4K output",
+      "Unblur, sharpen, denoise, and frame tools"
+    ],
+    "faq": [
+      [
+        "Is VideoUpscalerAI free?",
+        "Yes. Free daily tokens cover short clips at 720p or 1080p. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 9.99 dollars a month. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "valo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://getvalo.dev/"
+    ],
+    "long": [
+      "A project view keeps chats on one side and a live map of the project's files on the other.",
+      "Keyguard stores passwords in an encrypted vault on the device so the assistant can use them without seeing them."
+    ],
+    "who": "Developers who switch between local models and hosted coding assistants.",
+    "features": [
+      "Local models and hosted assistants in one workspace",
+      "Screen control for a browser or desktop app",
+      "Encrypted password vault that stays off the chat",
+      "Free start with two months of Pro"
+    ],
+    "faq": [
+      [
+        "Is Valo free?",
+        "Yes. It is free to use with no account. New installs include two months of Pro. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 12.99 dollars a month after the trial. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "cheeky": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://www.cheeky-fit.com/",
+      "https://www.cheeky-fit.com/faq"
+    ],
+    "long": [
+      "Closet photos are tagged by garment type, color, and fabric, then used for outfit suggestions from clothes the person already owns.",
+      "Virtual try-on is in beta and makes a preview image, not a real fitting."
+    ],
+    "who": "Shoppers who want help dressing from their own closet and buying from brands that sell direct.",
+    "features": [
+      "Photo closet with AI tagging and search",
+      "Daily weather-aware outfit suggestions",
+      "Style chat, color help, and photo size estimates",
+      "Brand-direct marketplace with free app download"
+    ],
+    "faq": [
+      [
+        "Is Cheeky free?",
+        "Yes. The app is free to download, and closet tools are free to start. Checked 21 Dec 2026."
+      ],
+      [
+        "Does Cheeky charge brands a commission?",
+        "The FAQ says brands keep the full sale price on new goods. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "ghostcheck": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://ghostcheck-pro.vercel.app/"
+    ],
+    "long": [
+      "The paste stays in the browser tab. Only package names and versions are sent out, and the secrets check runs locally.",
+      "Pro can watch the shell commands Claude Code or Codex wants to run and stop the high-risk ones before they execute."
+    ],
+    "who": "Developers who use Claude Code, Codex, or another coding agent and want a check before packages install.",
+    "features": [
+      "Flags invented, look-alike, and brand-new package names",
+      "Checks vulnerable versions against published advisories",
+      "Finds leaked keys in the browser without uploading the paste",
+      "Lifetime Pro license with an agent command guard"
+    ],
+    "faq": [
+      [
+        "Is Ghostcheck free?",
+        "Yes. The web scanner is free, with a soft limit of 5 scans a day. Checked 21 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is a one-time 5 dollar lifetime license. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
+  },
+  "umevo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-21",
+    "sources": [
+      "https://www.umevo.ai/",
+      "https://www.umevo.ai/collections/all"
+    ],
+    "long": [
+      "Note Plus can attach magnetically to a phone for call recording, and Note ONE is the higher-priced recorder in the current lineup.",
+      "A workflow can transcribe, summarize, and email a recording after it uploads, without opening the app."
+    ],
+    "who": "Executives, salespeople, clinicians, lawyers, educators, and creators who want meeting notes from a dedicated recorder.",
+    "features": [
+      "Pocket recorders for meetings and phone calls",
+      "Transcripts, speaker labels, summaries, and mind maps",
+      "Auto workflows that email notes after upload",
+      "Support for more than 140 languages"
+    ],
+    "faq": [
+      [
+        "Do I need a subscription to transcribe?",
+        "The site advertises unlimited free transcription with the device, with paid upgrades for extra AI features. Checked 21 Dec 2026."
+      ],
+      [
+        "What do the recorders cost?",
+        "Current listed prices were 59 dollars, 109 dollars, and 136 dollars. Checked 21 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-21"
+    }
   }
 }

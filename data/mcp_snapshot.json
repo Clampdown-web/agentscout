@@ -6955,7 +6955,7 @@
   "pricing": "See site"
  },
  "godavaii-health-ai": {
-  "link": "OK",
+  "link": "Error",
   "name": "GoDavaii Health AI",
   "pricing": "See site"
  },
@@ -7879,6 +7879,11 @@
   "name": "Hypamoon",
   "pricing": "See site"
  },
+ "hypedesk": {
+  "link": "OK",
+  "name": "HypeDesk",
+  "pricing": "Paid"
+ },
  "hypefox": {
   "link": "OK",
   "name": "HypeFox",
@@ -8525,7 +8530,7 @@
   "pricing": "See site"
  },
  "jump-on-the-trend": {
-  "link": "OK",
+  "link": "Error",
   "name": "Jump on the Trend",
   "pricing": "See site"
  },
@@ -9269,6 +9274,11 @@
   "name": "Lead Green",
   "pricing": "Open source"
  },
+ "lead-scorer-mcp": {
+  "link": "OK",
+  "name": "Lead Scorer MCP",
+  "pricing": "Freemium"
+ },
  "leadbot-ai": {
   "link": "OK",
   "name": "LeadBot AI",
@@ -9747,6 +9757,11 @@
  "logo-dev-mcp": {
   "link": "OK",
   "name": "Logo.dev MCP",
+  "pricing": "Freemium"
+ },
+ "logscout-mcp": {
+  "link": "OK",
+  "name": "LogScout MCP",
   "pricing": "Freemium"
  },
  "loice": {
@@ -12710,7 +12725,7 @@
   "pricing": "Open source"
  },
  "parahuman": {
-  "link": "OK",
+  "link": "Error",
   "name": "Parahuman",
   "pricing": "See site"
  },
