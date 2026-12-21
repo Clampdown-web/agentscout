@@ -25,4 +25,7 @@ regexes = [
   '''^weekly_visitors_ga4$''',
   # Synthetic fixture written by scripts/test_morning_audit.py. Not a credential.
   '''^abcdef0123456789abcdef0123456789$''',
+  # Ahrefs Web Analytics data-key. It is the public site id in the analytics.js
+  # snippet on every page, not a credential.
+  '''^2gidVjTCm6uEqYs8/OXvyg$''',
 ]

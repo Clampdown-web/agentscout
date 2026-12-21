@@ -83,7 +83,6 @@ SOURCE_OUTPUTS = {
     "build_listlogos.py": BROAD,
     "build_growth.py": BROAD,
     "csp.py": BROAD,
-    "ahrefs.py": BROAD,
     "as_boot.py": BROAD,
     "relevance.py": BROAD,
     "quality_picks.py": BROAD,
