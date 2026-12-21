@@ -2,7 +2,7 @@
 <html lang="en"><head>
 <meta charset="utf-8">
 <meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="color-scheme" content="dark light"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.agentscouthq.com https://votes.agentscouthq.com https://agentscout-image.agentscouthq.workers.dev https://agentscout.beehiiv.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com; frame-src https://challenges.cloudflare.com https://agentscout.beehiiv.com; object-src 'none'; base-uri 'self'; form-action 'self' https://agentscout.beehiiv.com">
+<meta name="color-scheme" content="dark light"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.agentscouthq.com https://votes.agentscouthq.com https://agentscout-image.agentscouthq.workers.dev https://agentscout.beehiiv.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; frame-src https://challenges.cloudflare.com https://agentscout.beehiiv.com; object-src 'none'; base-uri 'self'; form-action 'self' https://agentscout.beehiiv.com">
 <script>(function(){try{var t=localStorage.getItem("agentscout-theme")}catch(e){}try{var tq=new URLSearchParams(location.search).get("theme");if(tq==="light"||tq==="dark")t=tq}catch(e){}if(t!=="dark"&&t!=="light")t="dark";document.documentElement.dataset.theme=t;window.asToggleTheme=function(){var n=document.documentElement.dataset.theme==="dark"?"light":"dark";document.documentElement.dataset.theme=n;try{localStorage.setItem("agentscout-theme",n)}catch(e){}}})()</script>
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <link rel="icon" type="image/svg+xml" href="../favicon.svg"><link rel="apple-touch-icon" href="../logo-square.png"><link rel="manifest" href="/manifest.json">
@@ -10,6 +10,7 @@
 <link rel="preload" href="../assets/fonts/inter-latin.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="../styles.css?v=202612190746">
 <link rel="alternate" type="application/rss+xml" title="AgentScout" href="https://agentscouthq.com/feed.xml">
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="2gidVjTCm6uEqYs8/OXvyg" async></script>
 <title>{{NAME}}: what it does, pricing and alternatives · AgentScout</title>
 <meta name="description" content="{{META}}">
 <link rel="canonical" href="https://agentscouthq.com/tools/{{SLUG}}.html">

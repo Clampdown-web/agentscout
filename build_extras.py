@@ -1388,6 +1388,9 @@ def _apply_featured():
             import build_redirects
             catalog_redirect_guard.install(build_redirects)
             build_redirects.run()
+        # Redirects are rewritten after ga4.apply_all, so stamp Ahrefs again.
+        if _os.path.exists("ahrefs.py"):
+            import ahrefs; ahrefs.apply_all()
         if _os.path.exists("llms.txt"):
             import build_seo; build_seo.llms_extra()
         _os.chdir(_here)

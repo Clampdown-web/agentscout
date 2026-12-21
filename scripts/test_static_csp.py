@@ -38,6 +38,7 @@ REQUIRED = (
     "'unsafe-inline'",
     "https://challenges.cloudflare.com",
     "https://www.googletagmanager.com",
+    "https://analytics.ahrefs.com",
     "https://static.cloudflareinsights.com",
     "https://api.agentscouthq.com",
     "https://votes.agentscouthq.com",
@@ -74,6 +75,7 @@ class StaticCspTest(unittest.TestCase):
         for bit in (
             "default-src 'self'",
             "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' https://challenges.cloudflare.com",
+            "https://analytics.ahrefs.com",
             "connect-src",
             "https://challenges.cloudflare.com",
             "https://api.agentscouthq.com",
