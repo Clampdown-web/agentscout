@@ -1,17 +1,13 @@
 {
- "date": "2026-12-20",
- "slug": "dify",
- "name": "Dify",
- "why": "A standout no-code builders tool for everyday users: open-source platform for building LLM apps and agents visually.",
- "category": "no-code builders",
- "description": "Open-source platform for building LLM apps and agents visually.",
- "logo": "https://agentscouthq.com/assets/logos/dify.png",
- "page": "https://agentscouthq.com/tools/dify.html",
+ "date": "2026-12-21",
+ "slug": "gemini-mcp",
+ "name": "Gemini Mcp",
+ "why": "A standout MCP servers tool for builders: gemini Mcp is an MCP server that gives agents a way to handle gemini 3 MCP server with 30+ tools: images, video, research, TTS, code.",
+ "category": "MCP servers",
+ "description": "Gemini Mcp is an MCP server that gives agents a way to handle gemini 3 MCP server with 30+ tools: images, video, research, TTS, code.",
+ "logo": "https://agentscouthq.com/assets/logos/gemini-mcp.png",
+ "page": "https://agentscouthq.com/tools/gemini-mcp.html",
  "history": [
-  {
-   "date": "2026-10-21",
-   "slug": "leonardo-ai"
-  },
   {
    "date": "2026-10-22",
    "slug": "wan-2-2"
@@ -215,6 +211,10 @@
   {
    "date": "2026-12-20",
    "slug": "dify"
+  },
+  {
+   "date": "2026-12-21",
+   "slug": "gemini-mcp"
   }
  ]
 }
