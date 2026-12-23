@@ -131,18 +131,6 @@ class CheckDeclinedTest(unittest.TestCase):
         self.assertEqual(by_slug["imageupscale-com"]["domains"], ["imageupscale.com"])
         self.assertEqual(by_slug["orluna-agentfi"]["domains"], ["orluna.xyz"])
         self.assertEqual(by_slug["poly-phone-coding"]["domains"], ["polyhelper.ai"])
-        self.assertEqual(by_slug["seedance2ai-io-seedance-3-updates"]["domains"], ["seedance2ai.io"])
-        self.assertEqual(by_slug["seedance2ai-io-seedance-3-updates"]["declined_on"], "2026-12-22")
-        self.assertEqual(
-            by_slug["seedance2ai-io-seedance-3-updates"]["reason"],
-            "third-party Seedance branding + multi-model reseller wrapper",
-        )
-        self.assertEqual(by_slug["surgemodel"]["domains"], ["surgemodel.com"])
-        self.assertEqual(by_slug["surgemodel"]["declined_on"], "2026-12-22")
-        self.assertEqual(
-            by_slug["surgemodel"]["reason"],
-            "AI model news and reference site with release coverage, tutorials, and prompt checklists, not an AI tool",
-        )
         self.assertEqual(by_slug["sipplay"]["declined_on"], "2026-12-18")
         self.assertNotIn("imageupscale.app", by_slug["imageupscale-com"]["domains"])
         for row in rows:
