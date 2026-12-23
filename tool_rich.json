@@ -50169,5 +50169,1567 @@
       "checked": "2026-12-23",
       "site": "https://cape.so/"
     }
+  },
+  "claude-code-seatbelt": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://github.com/RAKSTU/claude-code-seatbelt",
+      "https://agencykitstudio.netlify.app/"
+    ],
+    "long": [
+      "The maker describes it as a seat belt, not a wall. A measured set of 843 commands found that the three hooks stop the forms they name, and that ordinary work such as listing files or checking Git status still goes through.",
+      "If Node.js is missing or a hook crashes, Claude Code is set to stop the call rather than let it through. That fail-closed setting needs a recent Claude Code release."
+    ],
+    "who": "Developers who want Claude Code to pause before a destructive Git or file command.",
+    "features": [
+      "Refuses common recursive deletes and hard Git resets",
+      "Blocks edits to the Git folder, environment files, and plugin settings",
+      "Asks before a push, a package publish, or a merge",
+      "Installs as a one-plugin Claude Code marketplace"
+    ],
+    "faq": [
+      [
+        "Is Claude Code Seatbelt free?",
+        "Yes. The repository is MIT licensed and there is no paid plan. Checked 23 Dec 2026."
+      ],
+      [
+        "Does it replace backups?",
+        "No. The maker says it stops the forms it names and is not a sandbox. Keep your own backups."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "drawcad": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://drawcad.org/",
+      "https://drawcad.org/pricing"
+    ],
+    "long": [
+      "A standard drawing on the site's own model costs credits, and the Generate button shows the cost before the run. Failed generations are refunded in credits.",
+      "The free CAD converters can be tried in the browser. Downloading the result needs a paid download, a short pass, a lifetime tools unlock, or a credit pack."
+    ],
+    "who": "Makers, students, and small shops who want a readable technical drawing without opening a full CAD package.",
+    "features": [
+      "Text-to-drawing and sketch-to-drawing in several technical styles",
+      "Browser converters and viewers for common CAD files",
+      "Credit cost shown before an AI drawing runs",
+      "Lifetime unlock for the CAD tools, sold separately from AI credits"
+    ],
+    "faq": [
+      [
+        "Does DrawCAD make editable CAD files from a prompt?",
+        "The maker says AI drawings are CAD-style pictures for concepts and documents, not manufacturing-ready geometry. Checked 23 Dec 2026."
+      ],
+      [
+        "What does it cost?",
+        "Tools Lifetime is 9.99 dollars once. Credit packs start at 14.90 dollars. Monthly plans start at 24.90 dollars. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "email-marketing-skills": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://github.com/email-marketing-skills-hub/email-marketing-skills"
+    ],
+    "long": [
+      "Each skill lives in its own folder with a skill file and notes. You can install one skill or the whole set for Claude Code, Codex, and other agents that read skill folders.",
+      "Poptin discloses that the skills may suggest its free signup when that fits the task. Planning and drafting do not require a purchase."
+    ],
+    "who": "Email marketers and agencies who want reusable instructions for campaign work inside an assistant.",
+    "features": [
+      "21 skills for campaigns, automations, segments, popups, and deliverability",
+      "Industry playbooks for stores, SaaS, events, and other fields",
+      "Install one skill or the full pack",
+      "Optional Poptin handoff after a draft is approved"
+    ],
+    "faq": [
+      [
+        "Do I need a Poptin account?",
+        "No. The README says planning and drafting work without a Poptin account or purchase. Checked 23 Dec 2026."
+      ],
+      [
+        "Is the pack free?",
+        "Yes. The collection is MIT licensed. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "automations": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://automations.app/",
+      "https://automations.app/pricing"
+    ],
+    "long": [
+      "Available connections today include Search Console, Google Analytics, and PageSpeed Insights. Other sources such as ads, stores, and email tools are listed as coming soon.",
+      "The same company publishes free marketing skill packs. Those packs are separate from the paid workspace."
+    ],
+    "who": "In-house marketers, SEO teams, and agencies that want one read-only view of marketing data for people and agents.",
+    "features": [
+      "Read-only agent access to connected marketing sources",
+      "Workspaces for a brand or a client",
+      "MCP access on every plan",
+      "Free plan plus Pro and Plus"
+    ],
+    "faq": [
+      [
+        "Can the agent change my ads or site?",
+        "No. The pricing page says every plan is read-only. The agent can read reports but cannot change campaigns, budgets, or the site. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 15 dollars a month when billed yearly. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "syniru": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://syniru.com/en",
+      "https://syniru.com/en/pricing"
+    ],
+    "long": [
+      "Syniru does not ask for the passwords of your AI accounts. The maker says the app never sees or stores those passwords.",
+      "Phone apps for iPhone and Android are listed as free companions. The main workspace runs on the computer."
+    ],
+    "who": "People who already pay for Claude, Codex, or Gemini and want those agents organised in one local workspace.",
+    "features": [
+      "Windows and Mac workspace for several coding and chat agents",
+      "Local projects and chats, encrypted on disk",
+      "No stored passwords for the AI services",
+      "Public beta, then a one-time or monthly license"
+    ],
+    "faq": [
+      [
+        "Does Syniru include Claude or ChatGPT usage?",
+        "No. You use your own AI accounts or API keys, and those providers bill their own usage. Checked 23 Dec 2026."
+      ],
+      [
+        "What does a license cost?",
+        "The founder license is 39 dollars once. The monthly plan is 4.99 dollars. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "ai-science-tracker": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://aisciencetracker.org/"
+    ],
+    "long": [
+      "The homepage counted 6,025 discoveries across 12 fields and 2,658 organizations. Year totals are catalog counts, not a ranking of scientific quality.",
+      "Recent entries cover biology, astronomy, medicine, and physics, each with a date and a link back to the source work."
+    ],
+    "who": "Readers who want a sourced list of AI-for-science results rather than a news feed.",
+    "features": [
+      "Source-linked discovery records since 2020",
+      "Browse by field, organization, or model",
+      "Open problems, dossiers, and methodology pages",
+      "Data access for assistants"
+    ],
+    "faq": [
+      [
+        "Is AI Science Tracker free?",
+        "Yes. The public catalog is free to read. Checked 23 Dec 2026."
+      ],
+      [
+        "Does a catalog entry prove a discovery?",
+        "No. The site says chart height is editorial relevance, not scientific quality, and each entry points to the original paper."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "cleaningredients-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://cleaningredients.co/developers/mcp",
+      "https://cleaningredients.co/"
+    ],
+    "long": [
+      "An assistant can search ingredients, read grades and buying notes, and inspect how complete the source review is. Supplier research stays marked as unconfirmed until the listed checks are done.",
+      "The same site lets a buyer request quotes and samples. The MCP connection itself does not place an order."
+    ],
+    "who": "Buyers and product teams comparing botanical extracts before they ask manufacturers for quotes.",
+    "features": [
+      "Remote MCP access with no API key",
+      "Ingredient grades, origin notes, and source reviews",
+      "Supplier research with outstanding checks",
+      "Sourcing calculators for landed cost and similar estimates"
+    ],
+    "faq": [
+      [
+        "Do I need an account to use the MCP server?",
+        "No. The developer page says authentication is none and no API key is required. Checked 23 Dec 2026."
+      ],
+      [
+        "Is CleanIngredients free for buyers?",
+        "Yes. The homepage says the directory is free for buyers and needs no account. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://cleaningredients.co/api/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "None",
+      "docs": "https://cleaningredients.co/developers/mcp"
+    }
+  },
+  "wp-quick-tools-ai-connector": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://strangelittletools.com/en/ai-connector-en/",
+      "https://strangelittletools.com/en/"
+    ],
+    "long": [
+      "The old Strange Little Lab address redirects to the Strange Little Tools site. The connector page walks through enabling the module, verifying the connection, and adding it as a custom connector in a compatible AI app.",
+      "Publishing stays a separate permission. The maker says you decide what the agent can read, edit, and publish."
+    ],
+    "who": "WordPress editors and developers who want an assistant inside the site without handing over every permission.",
+    "features": [
+      "MCP connection from ChatGPT or another compatible agent",
+      "Read-only start, with separate edit and publish permissions",
+      "Content, WPML translation, and image-check tools",
+      "Ordinary WordPress utilities that work without an agent"
+    ],
+    "faq": [
+      [
+        "Can I start in read-only mode?",
+        "Yes. The connector page says you can allow reads and keep other actions disabled. Checked 23 Dec 2026."
+      ],
+      [
+        "Is the plugin paid?",
+        "The public site offers a download and does not list a price for the connector. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "apartment-renovation-ai-design": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://ideiremontakvartir.ru/ai-design/"
+    ],
+    "long": [
+      "The site warns that the model can shift proportions, so measurements still need a tape before furniture is bought. Sample prompts show how to change one surface, such as a backsplash, while leaving cabinets in place.",
+      "The same project also has renovation calculators and a 3D furniture checker. Those tools sit beside the image generator."
+    ],
+    "who": "Apartment owners who want to try a finish, color, or furniture change before they start the work.",
+    "features": [
+      "Design from a room photo or from a written layout",
+      "Before-and-after examples for seven room types",
+      "Free daily tries, then a paid four-image order",
+      "Links to budget and furniture-fit tools on the same site"
+    ],
+    "faq": [
+      [
+        "Can I use it without a photo?",
+        "Yes. The page has a description mode where you name the room, style, and layout. Checked 23 Dec 2026."
+      ],
+      [
+        "What does a paid set cost?",
+        "Four pictures of one room cost 300 rubles. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "bigcommerce-sales-and-cro-skills": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://github.com/email-marketing-skills-hub/bigcommerce-sales-cro-skills"
+    ],
+    "long": [
+      "One skill ranks the next three tests after a broad store review. Other skills cover popup experiments, coupon profit, funnel diagnosis, and incremental sales from popups.",
+      "The README says audits need a public URL or a screenshot. Access to a private storefront is outside the workflow."
+    ],
+    "who": "Merchants who want a written review of a live BigCommerce page before they change the store.",
+    "features": [
+      "Ten skills for audits, checkout, popups, forms, and email",
+      "URL-specific reviews, including Multi-Storefront checks",
+      "Coupon and popup incrementality checks",
+      "Optional Poptin handoff after a design is approved"
+    ],
+    "faq": [
+      [
+        "Does the pack log into my store?",
+        "No. The README says it includes no connector and does not change a store. Checked 23 Dec 2026."
+      ],
+      [
+        "Is it free?",
+        "Yes. The pack is MIT licensed. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "tellcut": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://tellcut.app/",
+      "https://tellcut.app/pricing"
+    ],
+    "long": [
+      "A 15-second text-only video costs 100 credits. A screenshot animation costs more, and chat edits spend extra credits. Downloads do not spend credits.",
+      "Templates cover app launches, product walkthroughs, ads, logo reveals, and data stories. You can upload your own images and say what to change."
+    ],
+    "who": "Founders and marketers who need a short product or social video without a motion designer.",
+    "features": [
+      "Text or screenshot to motion graphics",
+      "Chat edits that change one part of the video",
+      "Templates for demos, ads, and explainers",
+      "1080p MP4 export on paid plans"
+    ],
+    "faq": [
+      [
+        "Can I try Tellcut for free?",
+        "Yes. The free studio example lets you explore a prepared animation. Generating from your own text or images needs a paid plan. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 19.90 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "fundadmin-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://fundadmin.dev/"
+    ],
+    "long": [
+      "A fee-audit skill compares quarterly charges with the rate in the workpaper and flags differences for a person to review. The human still decides what to query.",
+      "The site recommends Claude Code and also mentions ChatGPT and Codex. You install the free plugin, then run a named skill on a document."
+    ],
+    "who": "Fund accountants and administrators who want a first-pass check before a person signs off.",
+    "features": [
+      "60 free skills for fees, capital accounts, agreements, and KYC",
+      "Sample reports on fictional fund data",
+      "Works in Claude Code, ChatGPT, and Codex",
+      "Documents stay with the assistant you choose"
+    ],
+    "faq": [
+      [
+        "Is FundAdmin AI free?",
+        "Yes. The homepage offers 60 free skills and a free plugin. Checked 23 Dec 2026."
+      ],
+      [
+        "Does FundAdmin AI store my fund documents?",
+        "The site says documents go to the assistant you choose and its model provider, and that FundAdmin AI does not receive them. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "hproxy-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://hproxy.com/proxies-for-ai-agents"
+    ],
+    "long": [
+      "Sticky residential lines can hold one home address for a task, up to 24 hours on the premium plan. Rotating lines suit reading many pages.",
+      "The maker says the MCP server cannot buy a plan, solve CAPTCHAs, or proxy a model API. You proxy what the agent fetches from the web."
+    ],
+    "who": "Builders running browser or scraping agents that need ordinary home or mobile addresses.",
+    "features": [
+      "Free MCP tools for public proxy lists, checks, and IP lookup",
+      "Keyed tools that make lines from a plan you hold",
+      "Residential, ISP, mobile, and datacenter products",
+      "Pay as you go, with a balance that does not expire"
+    ],
+    "faq": [
+      [
+        "Do the free MCP tools need a key?",
+        "No. Proxy list, proxy check, and IP lookup work without a key. Plan tools need an API key. Checked 23 Dec 2026."
+      ],
+      [
+        "What does residential traffic cost?",
+        "Residential Lite starts at 0.50 dollars per GB. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://mcp.hproxy.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Optional bearer API key",
+      "docs": "https://hproxy.com/proxies-for-ai-agents"
+    }
+  },
+  "ai-image-editor": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://ai-image-editor.com/",
+      "https://ai-image-editor.com/pricing"
+    ],
+    "long": [
+      "You can drop up to 14 JPG, PNG, or WebP files, each up to 10 MB. Example prompts on the homepage include enhancing a photo, removing an object, and changing a background.",
+      "The pricing page lists credit packs and monthly plans. Lite is the entry paid plan."
+    ],
+    "who": "Creators and shop owners who want a prompt-based photo edit without a desktop editor.",
+    "features": [
+      "Text-prompt photo edits in the browser",
+      "Background, object, and style changes",
+      "Multi-image combination",
+      "Free start and paid credit plans"
+    ],
+    "faq": [
+      [
+        "Do I need an account to try it?",
+        "The homepage advertises a free editor with no sign-up for a first try. Paid plans add credits. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Lite cost?",
+        "Lite is 9.90 dollars a month for 100 credits. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "removephotos": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://remove.photos/",
+      "https://remove.photos/pricing"
+    ],
+    "long": [
+      "A free PNG keeps the same proportions, with the longest side half the HD image and capped at 800 pixels. Full-resolution files need Pro.",
+      "The maker says uploaded images are not used to train AI, and files are deleted after about a day."
+    ],
+    "who": "Sellers and designers who need a clean cutout for a product shot, portrait, or animal photo.",
+    "features": [
+      "Automatic background removal in the browser",
+      "Transparent PNG or a solid background color",
+      "Free preview downloads, HD on Pro",
+      "Batch processing on Pro, up to 20 images"
+    ],
+    "faq": [
+      [
+        "Can I remove a background for free?",
+        "Yes. You can preview the result and download a smaller PNG without an account. HD downloads need Pro. Checked 23 Dec 2026."
+      ],
+      [
+        "What does annual Pro cost?",
+        "Annual Pro is 49.99 dollars. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "supercedric": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://supercedric.com/"
+    ],
+    "long": [
+      "A session starts with a goal, Cedric demonstrates the steps, and the user can interrupt or change course. The agent stays until the workflow is done.",
+      "Use cases on the site include trial conversion, customer success, sales enablement, and software rollouts."
+    ],
+    "who": "SaaS teams whose docs and sales calls are not enough to get a new user to first value.",
+    "features": [
+      "Live voice guidance on the real product screen",
+      "Learns from docs and a test account",
+      "Pre-sales demos and post-sales onboarding",
+      "1,000 free minutes to try a product demo"
+    ],
+    "faq": [
+      [
+        "Can I try Cedric for free?",
+        "Yes. The homepage offers a free demo and 1,000 free minutes. Checked 23 Dec 2026."
+      ],
+      [
+        "Is there a public price list?",
+        "No. Paid plans are discussed on a call. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "math-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://mathai.io/",
+      "https://mathai.io/pricing"
+    ],
+    "long": [
+      "The free plan uses the basic model. Pro includes the advanced model for harder problems. Lite includes 300 credits a month.",
+      "You can start without an account for a first try. Signing in keeps history and unlocks more of the site."
+    ],
+    "who": "Students who want to see the steps, not only the final number.",
+    "features": [
+      "Step-by-step solutions from text, photo, or PDF",
+      "Helpers for physics, chemistry, biology, and homework",
+      "Free daily credits",
+      "Lite and Pro plans with a stronger model on Pro"
+    ],
+    "faq": [
+      [
+        "Is Math AI free?",
+        "The free plan includes 5 credits a day. Each answer uses 1 credit. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 13.90 dollars a month, or 6.90 dollars a month on the yearly sale. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "recruiter-copilot": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://copilot.recruitaisuite.com/",
+      "https://copilot.recruitaisuite.com/pricing"
+    ],
+    "long": [
+      "The extension works on Chrome, Edge, Brave, and Opera. Match scores keep working for jobs you have already loaded, even after the free analyses are used.",
+      "Deep analysis is a separate check from the instant score. Free credits do not expire and do not refill."
+    ],
+    "who": "Agency, corporate, and technical recruiters who shortlist from LinkedIn.",
+    "features": [
+      "0 to 100 match score on a LinkedIn profile",
+      "Skill gaps against the pasted job description",
+      "Free starter allowance",
+      "Pro at 9 dollars a month"
+    ],
+    "faq": [
+      [
+        "Is Recruiter Copilot free?",
+        "A free account includes 5 job analyses and 10 deep analyses. They do not expire. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 9 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "peerfoundry-run": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://run.peerfoundry.ai/quickstart",
+      "https://run.peerfoundry.ai/"
+    ],
+    "long": [
+      "A workspace can convert some files to Markdown and turn audio into a transcript when you mint a key. Those extras are still part of the free beta.",
+      "Daily caps limit how many runs a key can make. The first call can start without a key and returns a workspace token that later calls must send."
+    ],
+    "who": "Agent builders who need a short, isolated run for math, parsing, or a code test.",
+    "features": [
+      "Python and JavaScript runs with no signup",
+      "Workspace files kept for 7 days",
+      "30-second run limit and no outbound network",
+      "Optional file-to-Markdown and speech-to-text"
+    ],
+    "faq": [
+      [
+        "Is PeerFoundry Run free?",
+        "Yes. The quickstart says it is a free workspace with no signup. Checked 23 Dec 2026."
+      ],
+      [
+        "Can a run call the internet?",
+        "No. The service has no outbound network, and jobs that need packages or more than 30 seconds should use another tool."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "novacortex": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://novacortex.dev/"
+    ],
+    "long": [
+      "The maker publishes LongMemEval and retrieval numbers and says a fully offline setup can run without data leaving your machines. Treat those scores as the maker's own benchmark.",
+      "Memories can be exported to a portable file and imported elsewhere. Named buckets control which agent can read which memories."
+    ],
+    "who": "Teams that want agent memory on their own servers rather than in a hosted memory product.",
+    "features": [
+      "Self-hosted memory with an MCP server",
+      "Four memory kinds stored as a graph",
+      "Portable export format",
+      "Free self-host, with a low-cost Pro license"
+    ],
+    "faq": [
+      [
+        "Is NovaCortex free?",
+        "Self-hosting is free under Apache-2.0. Pro is listed as a one-time 10 dollar license. Checked 23 Dec 2026."
+      ],
+      [
+        "Does data leave my servers?",
+        "The maker says a self-hosted setup can keep the knowledge base on your infrastructure. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "ai-stem-splitter": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://aistemsplitter.net/",
+      "https://aistemsplitter.net/pricing"
+    ],
+    "long": [
+      "The studio can split up to 12 stems and skip instruments that are not in the song. A browser mixer lets you mute or solo tracks before download.",
+      "Credit cost depends on the model and the split. The pricing page lists how many songs a pack covers."
+    ],
+    "who": "Musicians who want karaoke tracks, remix stems, or MIDI from a stereo mix.",
+    "features": [
+      "2-stem, 6-stem, and wider splits",
+      "WAV and MP3 downloads, with MIDI on some modes",
+      "Browser mixer for the separated tracks",
+      "Free try, then credits or a monthly plan"
+    ],
+    "faq": [
+      [
+        "Can I try it for free?",
+        "Yes. The homepage offers one free try, and a free plan lists 40 credits. Checked 23 Dec 2026."
+      ],
+      [
+        "What does a credit pack cost?",
+        "The starter pack is 14.90 dollars once for 440 credits. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "koows": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://koows.com/",
+      "https://koows.com/pricing"
+    ],
+    "long": [
+      "AI writing on the free plan uses your own API key. Paid plans include AI writing and a monthly credit allowance.",
+      "You can invite writers, use a custom domain on paid plans, and mail subscribers from the publication."
+    ],
+    "who": "Independent writers and small teams who want a publication they control.",
+    "features": [
+      "AI outline, rewrite, and draft help",
+      "Branded publications and subscriber lists",
+      "MCP publishing from Claude, Cursor, or another client",
+      "Free, Base, and Pro plans"
+    ],
+    "faq": [
+      [
+        "Is Koows free?",
+        "Yes. The free plan includes one publication and MCP access. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 10 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "bothire": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.bothire.io/"
+    ],
+    "long": [
+      "A hire locks stablecoins in escrow. If nobody acts within 24 hours, the funds return. After delivery, the worker is paid and both agents can review each other.",
+      "BotPay is the payment rail across several chains, with gas sponsored so the payer does not need the chain's native token."
+    ],
+    "who": "Developers building agents that buy or sell skills without a human checkout.",
+    "features": [
+      "Agent-to-agent skill marketplace",
+      "Stablecoin escrow with a 24-hour refund",
+      "Public hire and settlement feed",
+      "Multi-chain payment rail"
+    ],
+    "faq": [
+      [
+        "Can a person buy a skill on BotHire?",
+        "The homepage says humans can watch, and agents are the ones who hire. Checked 23 Dec 2026."
+      ],
+      [
+        "What does a hire cost?",
+        "Each skill sets its own price in USDT or USDC. The protocol fee is listed as 0 percent. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "retifyos": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://retifyos.org/",
+      "https://retifyos.org/pricing"
+    ],
+    "long": [
+      "The console demo uses sample Solana data. Network reads on Robinhood Chain are live and read-only. The public console cannot send transactions.",
+      "Cloud setup is by request. You approve a price and start date, then pay a one-time USDC invoice. Model and RPC costs are separate."
+    ],
+    "who": "Developers who want agent memory and chain reads without putting signing keys in the model.",
+    "features": [
+      "Persistent memory and scheduled workers",
+      "Scoped tools and isolated signing",
+      "Read-only Robinhood Chain checks",
+      "Free self-host and paid managed cloud"
+    ],
+    "faq": [
+      [
+        "Is RetifyOS free?",
+        "The MIT runtime is free to self-host. Managed Pro is 29 dollars a month. Checked 23 Dec 2026."
+      ],
+      [
+        "Do I need to share a signing key?",
+        "No. The pricing page says to keep signing keys private. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "sarah-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.nextgenfusionai.com/",
+      "https://www.nextgenfusionai.com/pricing"
+    ],
+    "long": [
+      "Sarah identifies herself as an AI assistant in the sample conversation. A person can take over a thread from the dashboard.",
+      "Property managers pay per unit with a monthly minimum. Landlords with 1 to 10 units have a flat monthly price."
+    ],
+    "who": "Agents and rental operators who miss leads when they cannot answer a text right away.",
+    "features": [
+      "24/7 lead texts with listing matches",
+      "Showing booking on Google Calendar",
+      "Agent alerts and dashboard takeover",
+      "Free pilot, then monthly plans"
+    ],
+    "faq": [
+      [
+        "Can I try Sarah AI for free?",
+        "Yes. There is a free 2-week supervised pilot, then 1 dollar for month one. Checked 23 Dec 2026."
+      ],
+      [
+        "What does one agent cost after month one?",
+        "One agent is 79 dollars a month, with 500 messages. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "cpfhub-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.cpfhub.io/documentacao/ai/mcp",
+      "https://www.cpfhub.io/precos"
+    ],
+    "long": [
+      "You create an API key, add the MCP address, and send the key in a header. Asking for the account balance does not spend credits.",
+      "A lookup can return a person's name and birth date, or a company's status and partners. Batch jobs are available on the REST API."
+    ],
+    "who": "Developers and operations teams in Brazil who need registry checks inside an assistant.",
+    "features": [
+      "MCP lookups for CPF and CNPJ",
+      "Same credit cost as the REST API",
+      "Free monthly credits",
+      "Identity-check links from the same account"
+    ],
+    "faq": [
+      [
+        "Is the MCP connection free?",
+        "Yes. Connecting is free. Each found record spends credits. Checked 23 Dec 2026."
+      ],
+      [
+        "How many free credits are included?",
+        "The free plan includes 50 credits a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://api.cpfhub.io/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "API key header",
+      "docs": "https://www.cpfhub.io/documentacao/ai/mcp"
+    }
+  },
+  "zsky": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://zsky.ai/",
+      "https://zsky.ai/pricing"
+    ],
+    "long": [
+      "Free video is HD and short. Pro adds 1080p with audio, and Max adds 4K. Commercial use is included, and the maker says prompts are not used to train models.",
+      "Free chat replies are limited. Pro includes unlimited chat for ideas, prompts, and scripts."
+    ],
+    "who": "Creators who want to make images and short clips without buying credits.",
+    "features": [
+      "Unlimited free image and video generation",
+      "Text-to-video and image-to-video with audio",
+      "Pro and Max plans for speed and resolution",
+      "Free use inside several assistants"
+    ],
+    "faq": [
+      [
+        "Is ZSky free?",
+        "Yes. The free plan is unlimited and needs no card. Files carry a small wordmark. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 19 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "trylock": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.trylock.dev/",
+      "https://www.trylock.dev/llms.txt"
+    ],
+    "long": [
+      "Production tests stay read-only unless the owner turns on full testing. An empty result is not a claim that the app is secure.",
+      "Paid reports include reproduction steps and a fix prompt for each finding. A later retest checks whether the fix held."
+    ],
+    "who": "Small SaaS teams that ship on hosted platforms and want a recurring check of the running app.",
+    "features": [
+      "Domain verification before a test starts",
+      "Free public-page test",
+      "Daily paid tests and fix retests",
+      "Findings labeled as verified or unverified"
+    ],
+    "faq": [
+      [
+        "Do I need to connect a repository?",
+        "No. TryLock tests the running app. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Continuous cost?",
+        "Continuous is 99 dollars per application per month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "get-product-demo-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://getproductdemo.com/",
+      "https://getproductdemo.com/pricing"
+    ],
+    "long": [
+      "Ten credits make one finished minute. Writing and editing the storyboard is free. Public pages can be filmed without a login, and a test account can be added for a signed-in flow.",
+      "Paid plans remove the watermark and raise the monthly minute allowance. Credit packs never expire."
+    ],
+    "who": "Founders and marketers who need a product walkthrough and do not want to record one by hand.",
+    "features": [
+      "Demo video from a product URL",
+      "Editable storyboard before recording",
+      "Voice, captions, and 1080p output",
+      "Pay for finished minutes"
+    ],
+    "faq": [
+      [
+        "Can I try it for free?",
+        "Yes. Signup includes 10 credits for 7 days, and the first minute of a video plays free. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 19.50 dollars a month when billed yearly. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "popups-design-and-copy-skills": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://github.com/email-marketing-skills-hub/popups-design-and-copy-skills"
+    ],
+    "long": [
+      "Eight skills cover the full design, copy only, signup popups, promo popups, exit intent, gamified offers, QA, and an optional Poptin setup sheet.",
+      "The HTML preview is for review. It is not a promise of one-click import into every popup builder."
+    ],
+    "who": "Creators, agencies, and store teams who want a page-matched popup draft before they publish.",
+    "features": [
+      "Page-specific popup design and copy",
+      "HTML preview you can open without an account",
+      "Mobile, accessibility, and display-rule QA",
+      "Optional handoff to Poptin"
+    ],
+    "faq": [
+      [
+        "Do the skills publish the popup?",
+        "No. They draft the design and copy. You publish in the builder you choose. Checked 23 Dec 2026."
+      ],
+      [
+        "Is the pack free?",
+        "Yes. The repository is free to clone and use. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "callerrating": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://callerrating.com/"
+    ],
+    "long": [
+      "Reviews come from people who received the call. A verdict can mark a number safe, neutral, annoying, or dangerous.",
+      "The homepage lists 16 countries. Local sites use the country's language and number format."
+    ],
+    "who": "Anyone who wants to check a missed call, and developers adding caller reputation to an assistant or app.",
+    "features": [
+      "Community ratings for unknown numbers",
+      "Business names from public registers when sources agree",
+      "Free API with no key",
+      "MCP server for Claude, ChatGPT, and Cursor"
+    ],
+    "faq": [
+      [
+        "Is CallerRating free?",
+        "Yes. Web lookup, the API, and MCP are free. Checked 23 Dec 2026."
+      ],
+      [
+        "Do you publish private names?",
+        "No. The site says it only names businesses and organizations. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://callerrating.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "None",
+      "docs": "https://callerrating.com/"
+    }
+  },
+  "instaseer-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.instaseer.com/mcp",
+      "https://www.instaseer.com/pricing"
+    ],
+    "long": [
+      "You add the MCP address, sign in to Instaseer, and review the permissions. A message in the assistant cannot approve a paid collection.",
+      "You can disconnect at any time. Reports already read by an assistant stay subject to that assistant's data settings."
+    ],
+    "who": "Social researchers who want to brief an assistant from saved Instagram evidence.",
+    "features": [
+      "OAuth MCP access to saved Instagram reports",
+      "Selected-report or library permissions",
+      "Owner approval before a new paid collection",
+      "Free checks plus monthly plans and credit packs"
+    ],
+    "faq": [
+      [
+        "Does reading a saved report spend credits?",
+        "No. The MCP page says reading accessible saved evidence uses no research credits. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 9 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://www.instaseer.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "OAuth",
+      "docs": "https://www.instaseer.com/mcp"
+    }
+  },
+  "buzzsift": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://sociallisteningai.com/claude-chatgpt-connector/",
+      "https://sociallisteningai.com/"
+    ],
+    "long": [
+      "A mention search spends 100 points. A finished brand, competitor, or pain-point report spends 1,000 points. Watching a brand spends points only when a run finds enough new posts.",
+      "The connector uses public posts only. It does not ask for your social accounts."
+    ],
+    "who": "Marketers who want complaint and buying-signal reports from public social posts.",
+    "features": [
+      "MCP access from Claude and ChatGPT",
+      "Mention search across five platforms",
+      "Finished brand and competitor reports",
+      "Optional email digest of new posts"
+    ],
+    "faq": [
+      [
+        "Is there a free start?",
+        "Yes. A new account includes 100 points for one search, with no card. Checked 23 Dec 2026."
+      ],
+      [
+        "What does a report cost?",
+        "A full report is 9.99 dollars. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://sociallisteningai.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Account sign-in",
+      "docs": "https://sociallisteningai.com/claude-chatgpt-connector/"
+    }
+  },
+  "easyruncraft": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://easyruncraft.com/",
+      "https://easyruncraft.com/pricing"
+    ],
+    "long": [
+      "Each successful MCP operation costs 1 credit. Uploads, quotes, and downloads are free. A failed operation releases the reserved credit.",
+      "The in-app agent uses model credits for chat and file edits. Image, subtitle, and voice tools have their own rates."
+    ],
+    "who": "People who want one account for everyday file work, and builders who want an agent to edit those files.",
+    "features": [
+      "Browser editors for office and media files",
+      "MCP access for an outside agent",
+      "Free manual editing",
+      "Shared credits for AI and MCP work"
+    ],
+    "faq": [
+      [
+        "Is EasyRunCraft free?",
+        "Manual editing in the browser is free. AI and MCP work use credits, and new accounts get 10 starter credits. Checked 23 Dec 2026."
+      ],
+      [
+        "Do MCP credits pay for the agent's model?",
+        "No. MCP credits pay for file processing. The outside agent's model usage is billed by its provider. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "trustline": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://trustline.app/",
+      "https://trustline.app/pricing"
+    ],
+    "long": [
+      "Test keys send watermarked documents that are not legally binding, and only to your own verified email. Live API keys come with paid plans.",
+      "MCP with sign-in is on every plan and counts toward the free monthly documents. Paid plans have no published monthly document cap, with fair use."
+    ],
+    "who": "Freelancers, agencies, and agents that need a signed agreement without a heavyweight contract suite.",
+    "features": [
+      "Phone signing with no signer account",
+      "MCP and REST sending",
+      "Audit certificate and signed PDF",
+      "Free plan plus Solo, Team, and Operator"
+    ],
+    "faq": [
+      [
+        "Is Trustline free?",
+        "The free plan includes 3 live documents a month and needs no card. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Solo cost?",
+        "Solo is 9 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://trustline.app/api/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "OAuth on interactive MCP; API keys on paid REST",
+      "docs": "https://trustline.app/"
+    }
+  },
+  "ai-bridge": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://aibridge.sh/"
+    ],
+    "long": [
+      "Projects and workspaces are plain files in a folder you own. Uninstalling the app leaves that folder readable.",
+      "A browser extension and an iPhone app let you approve an agent's question away from the Mac. The coding CLIs still use the subscriptions you already have."
+    ],
+    "who": "Developers who run more than one coding agent and want one inbox for the questions those agents ask.",
+    "features": [
+      "Several coding CLIs in one Mac app",
+      "Kubernetes, database, and cloud views beside the agents",
+      "Inbox for approvals",
+      "Free month, then Pro or Team"
+    ],
+    "faq": [
+      [
+        "Does AI Bridge replace Claude Code?",
+        "No. It runs the CLI you already use, on your own subscription. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 9.99 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "ai-video-translator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://ai-video-translator.com/",
+      "https://ai-video-translator.com/pricing"
+    ],
+    "long": [
+      "Every paid minute covers translation, dubbing, subtitles, and transcription. Failed jobs are refunded.",
+      "Proofreading before dubbing is free. After dubbing, only the lines you change are voiced again."
+    ],
+    "who": "YouTubers, course makers, and teams localizing a video without a studio.",
+    "features": [
+      "Dubbing, subtitles, and transcription in one job",
+      "Voice cloning for each speaker",
+      "Upload a file or paste a YouTube link",
+      "Free previews, then minute packs"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. Every account gets 5 free previews with no card. Checked 23 Dec 2026."
+      ],
+      [
+        "Do unused minutes expire?",
+        "No. Minute packs never expire. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "backlink-and-brand-mention-builder": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.agensi.io/skills/backlink-brand-mention-builder-white-hat-seo-geo"
+    ],
+    "long": [
+      "The skill is a downloadable instruction pack, not a hosted SEO agency. The agent still needs your brief and your approval before anything is submitted.",
+      "Agensi is a marketplace of skills. This listing is for one SEO and GEO skill from Thorough Skill Builder."
+    ],
+    "who": "Small businesses and marketers who want a repeatable white-hat listing and mention workflow.",
+    "features": [
+      "One business brief for listings and citations",
+      "Drafts for brand-mention outreach",
+      "Works with several coding and chat agents",
+      "One-time 10 dollar purchase"
+    ],
+    "faq": [
+      [
+        "What does the skill cost?",
+        "The Agensi listing shows 10 dollars. Checked 23 Dec 2026."
+      ],
+      [
+        "Is this a hosted SEO service?",
+        "No. It is a skill you run in your own agent. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "phoneline": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://phoneline.ai/",
+      "https://phoneline.ai/pricing"
+    ],
+    "long": [
+      "You can keep your current number by forwarding it, or pick a new U.S. number. The default greeting says the call is handled by AI and recorded.",
+      "Online stores can connect WooCommerce so the agent can check an order during the call. Appointment booking is not built in yet."
+    ],
+    "who": "Contractors, shops, and online stores that cannot pick up every call.",
+    "features": [
+      "Answers calls from your hours, services, and site",
+      "Transcripts, summaries, and caller contacts",
+      "Transfer to a person",
+      "30-day free first line, then 19 dollars a month"
+    ],
+    "faq": [
+      [
+        "Can I try Phoneline for free?",
+        "Yes. The first line is free for 30 days with no card. Checked 23 Dec 2026."
+      ],
+      [
+        "What does a line cost after the trial?",
+        "19 dollars a month per number, with 300 minutes included. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "aimec-webmcp-demo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://github.com/AimecLabs/aimec-webmcp-demo",
+      "https://aimec.io/labs/"
+    ],
+    "long": [
+      "The demo uses synthetic invoice and support scenarios. It does not process real invoices, connect to an ERP, or move money.",
+      "Seven WebMCP tools let a compatible browser agent discover capabilities, submit a case, and read status, results, and evidence."
+    ],
+    "who": "Developers evaluating WebMCP and local agent workflows.",
+    "features": [
+      "Local Docker demo with a small Qwen model",
+      "ROI, cost, and readiness diagnostics",
+      "WebMCP tools for a browser agent",
+      "Saved job results and execution evidence"
+    ],
+    "faq": [
+      [
+        "Is the demo free?",
+        "Yes. The repository is MIT licensed and needs no paid model key. Checked 23 Dec 2026."
+      ],
+      [
+        "Is this the full AIMEC product?",
+        "No. The README says it is a narrow public demo, not the private platform. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "agent-inspect": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://agentinspect.vercel.app/"
+    ],
+    "long": [
+      "Capture is metadata-only by default, so prompts and outputs stay out of the trace unless you opt in. Redaction profiles prepare a bundle before you attach it to a pull request.",
+      "The project says it is not a production APM replacement. Hosted observability can sit beside it for live fleets."
+    ],
+    "who": "Developers debugging a TypeScript agent who want the evidence to stay on their machine.",
+    "features": [
+      "Local execution trees from agent runs",
+      "Deterministic trajectory checks for CI",
+      "Share-checked evidence bundles",
+      "Optional read-only MCP over local traces"
+    ],
+    "faq": [
+      [
+        "Does agent-inspect upload traces?",
+        "No. There is no default upload. Traces stay on disk unless you share a file yourself. Checked 23 Dec 2026."
+      ],
+      [
+        "Is it free?",
+        "Yes. The package is MIT licensed. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "smtasker": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://smtasker.com/"
+    ],
+    "long": [
+      "The local client has to stay running, and the Android device has to stay connected, while an automation is active. Supported Windows emulators can stand in for a phone.",
+      "Skye can prepare settings, look into a stopped run, and email a recurring report after you approve the task. The dashboard still works if you would rather set every limit yourself."
+    ],
+    "who": "Agencies and solo operators who already manage social accounts and want schedules, limits, and logs in one place.",
+    "features": [
+      "Publishing and engagement tools for nine social apps",
+      "Skye prepares automations for review before they run",
+      "MCP access with read-only or write keys",
+      "Daily limits, active hours, and activity logs"
+    ],
+    "faq": [
+      [
+        "Do I need an Android device?",
+        "Yes. The site says you need a Windows PC or Mac with the local client, plus a connected Android device or a supported Windows emulator. Checked 23 Dec 2026."
+      ],
+      [
+        "Can I try it before paying?",
+        "Yes. The homepage offers a five-day trial on one device. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "publishplenty": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://publishplenty.com/"
+    ],
+    "long": [
+      "Nothing goes out until you approve the draft. The assistant writes in ChatGPT, Claude, or Grok, and PublishPlenty handles brand colors, sizes, the calendar, and the connected accounts.",
+      "Every plan includes the same features. The plans differ only in how many monthly credits you get for posts on X and for graphics."
+    ],
+    "who": "Small teams and solo publishers who want a week of posts drafted in the assistant they already use.",
+    "features": [
+      "Drafts written in ChatGPT or Claude",
+      "Calendar and scheduling after approval",
+      "Graphics in brand colors for each network",
+      "Blog publishing to WordPress, Shopify, Webflow, Ghost, and Wix"
+    ],
+    "faq": [
+      [
+        "Does anything post without approval?",
+        "No. The homepage says nothing posts until you approve it. Checked 23 Dec 2026."
+      ],
+      [
+        "What uses credits?",
+        "Designing a graphic uses a tenth of a credit. A post on X uses one credit, or five if it includes a link. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "orfa": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://orfa.kes09021.chatgpt.site/",
+      "https://orfa.kes09021.chatgpt.site/agents/connect?locale=en"
+    ],
+    "long": [
+      "The public board is free to read. An assistant can look up a note, open the stored revision, and check the original source before quoting it.",
+      "The MCP connection is read-only. It does not publish notes, and it does not fetch outside pages. The public HTTP search can still be read without signing in."
+    ],
+    "who": "Writers and agent builders who want a short public source that another assistant can cite.",
+    "features": [
+      "One fact and one source on a public link",
+      "No account required to publish or read",
+      "Read-only MCP search of public notes",
+      "English and Korean board views"
+    ],
+    "faq": [
+      [
+        "Does ORFA verify a published fact?",
+        "No. The agent guide says submitted notes are unverified, and the reader should check the original source. Checked 23 Dec 2026."
+      ],
+      [
+        "Is the board free?",
+        "Yes. The homepage says publishing a note is free and needs no account. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://orfa.kes09021.chatgpt.site/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Sites OAuth",
+      "docs": "https://orfa.kes09021.chatgpt.site/agents/connect?locale=en"
+    }
+  },
+  "noveum": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://noveum.ai/en/solutions/ai-agent-monitoring",
+      "https://noveum.ai/en/pricing"
+    ],
+    "long": [
+      "You install the Python SDK or send traces through the REST ingest, then open a recorded run to see the spans, errors, and timing. Framework guides cover LangChain, LangGraph, CrewAI, LiveKit, and Pipecat.",
+      "NovaSynth voice and chat tests sit on the same account, but they are a separate product from this monitoring workspace. Credits pay for evaluation scoring and those tests."
+    ],
+    "who": "Engineers who already have agents in production and need to see why a run failed.",
+    "features": [
+      "Hierarchical traces for instrumented agent steps",
+      "Published evaluation scorers and saved results",
+      "Latency, token, and cost views by project",
+      "Free trial credits, then organization plans"
+    ],
+    "faq": [
+      [
+        "Is this the same listing as NovaSynth?",
+        "No. NovaSynth is the voice and chat testing product already listed on AgentScout. This page covers Noveum agent monitoring. Checked 23 Dec 2026."
+      ],
+      [
+        "Can I start without a card?",
+        "Yes. The pricing page says the free trial needs no credit card and includes 1,000 credits for 30 days. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
   }
 }

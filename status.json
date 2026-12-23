@@ -1,17 +1,17 @@
 {
  "catalog": {
-  "mcp_servers": 3299,
+  "mcp_servers": 3305,
   "live": 3264,
   "down": 35,
   "checked": 3299,
-  "not_yet_checked": 0,
+  "not_yet_checked": 6,
   "directory_last_checked": "2026-12-23",
   "mcp_last_checked": "2026-12-23 04:21",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-23",
-    "note": "3,264 of 3,299 checked servers live, 35 down",
+    "note": "3,264 of 3,299 checked servers live, 35 down, +6 listed, not yet checked",
     "time": "04:21"
    },
    {
@@ -10976,6 +10976,13 @@
    ]
   },
   {
+   "slug": "cleaningredients-mcp",
+   "name": "CleanIngredients MCP",
+   "page": "https://agentscouthq.com/tools/cleaningredients-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "cleanvector",
    "name": "CleanVector",
    "page": "https://agentscouthq.com/tools/cleanvector.html",
@@ -12925,6 +12932,13 @@
      "time": "04:20"
     }
    ]
+  },
+  {
+   "slug": "cpfhub-mcp-server",
+   "name": "CPFHub MCP Server",
+   "page": "https://agentscouthq.com/tools/cpfhub-mcp-server.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "cr-acompare",
@@ -23892,6 +23906,13 @@
    ]
   },
   {
+   "slug": "hproxy-mcp",
+   "name": "HProxy MCP",
+   "page": "https://agentscouthq.com/tools/hproxy-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "hptsu-mcp",
    "name": "Hptsu Mcp",
    "page": "https://agentscouthq.com/tools/hptsu-mcp.html",
@@ -25157,6 +25178,13 @@
      "time": "04:16"
     }
    ]
+  },
+  {
+   "slug": "instaseer-mcp",
+   "name": "Instaseer MCP",
+   "page": "https://agentscouthq.com/tools/instaseer-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "instockfetch",
@@ -38111,6 +38139,13 @@
    ]
   },
   {
+   "slug": "orfa",
+   "name": "ORFA",
+   "page": "https://agentscouthq.com/tools/orfa.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "organiq",
    "name": "Organiq",
    "page": "https://agentscouthq.com/tools/organiq.html",
@@ -50303,6 +50338,13 @@
      "time": "04:17"
     }
    ]
+  },
+  {
+   "slug": "wp-quick-tools-ai-connector",
+   "name": "WP Quick Tools AI Connector",
+   "page": "https://agentscouthq.com/tools/wp-quick-tools-ai-connector.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "wraps-js",
