@@ -459,6 +459,8 @@ for x in t:
         elif isinstance(node,list):
             for v in node: _scrub(v)
     _scrub(ld)
+    import build_machine_schema as _machine_schema
+    ld,_= _machine_schema.ensure_tool_graph(ld,x,out)
     out=out.replace("</head>",'<script type="application/ld+json">'+json.dumps(ld,ensure_ascii=False).replace("<","\\u003c")+"</script></head>",1)
     import tool_banner
     out=tool_banner.ensure(out)  # Bot Store strip from data/detail.tpl, on every new tool page

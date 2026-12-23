@@ -280,6 +280,16 @@ def _ld():
                 ],
             },
             {
+                "@type": "Article",
+                "headline": H1,
+                "description": DESC,
+                "url": CANON,
+                "datePublished": CHECKED,
+                "dateModified": CHECKED,
+                "author": {"@type": "Organization", "name": "AgentScout", "url": B},
+                "publisher": {"@type": "Organization", "name": "AgentScout", "url": B},
+            },
+            {
                 "@type": "BreadcrumbList",
                 "itemListElement": [
                     {"@type": "ListItem", "position": 1, "name": "AgentScout", "item": B},
