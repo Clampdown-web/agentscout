@@ -172,7 +172,8 @@ FREE_RE = re.compile(r"open[- ]?source|open weights|open[- ]weight|open standard
 
 def free_tool_items(tools):
     """Same rule as build_extras.free_tool_items. API rows have no maturity field;
-    the archived/discontinued note is in the description instead."""
+    build_api copies maturity into key_features, and some discontinued listings
+    also put that note in the description."""
     def pricing(tool):
         return tool.get("pricing_detail") or tool.get("pricing") or ""
     out = []
@@ -181,6 +182,11 @@ def free_tool_items(tools):
         status = (tool.get("maturity") or "") + " " + pr
         if not tool.get("maturity"):
             status += " " + (tool.get("description") or "")
+            features = tool.get("key_features") or []
+            if isinstance(features, list):
+                status += " " + " ".join(str(item) for item in features)
+            elif features:
+                status += " " + str(features)
         if FREE_RE.search(pr) and not re.search(r"discontinu|archived|shut down", status, re.I):
             out.append(tool)
     return out
