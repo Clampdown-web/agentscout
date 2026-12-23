@@ -35,11 +35,11 @@ def _html(rel: str) -> str:
 
 
 def _visible(html: str) -> str:
-    return re.sub(r"<script\b[^>]*>.*?</script>", "", html, flags=re.S | re.I)
+    return re.sub(r"(?is)<script\b.*?</script\b[^>]*>", "", html)
 
 
 def _itemlist(html: str) -> dict:
-    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script\b[^>]*>', html, re.S):
         data = json.loads(raw)
         nodes = data.get("@graph") if isinstance(data, dict) else None
         if not isinstance(nodes, list):

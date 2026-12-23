@@ -34,7 +34,7 @@ TASK_SLUGS = ("connecting-tools-mcp", "writing-code")
 
 
 def _itemlist_len(html: str) -> int:
-    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', html, re.S):
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script\b[^>]*>', html, re.S):
         try:
             data = json.loads(raw)
         except Exception:
@@ -85,7 +85,7 @@ def cap_itemlist_file(path: str) -> None:
             return match.group(0)
         return '<script type="application/ld+json">' + json.dumps(data, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
-    Path(path).write_text(re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl, html, flags=re.S), encoding="utf-8")
+    Path(path).write_text(re.sub(r'<script type="application/ld\+json">(.*?)</script\b[^>]*>', repl, html, flags=re.S), encoding="utf-8")
 
 
 def merge_chrome(old: str, new: str, path: str) -> str:
@@ -110,7 +110,7 @@ def merge_chrome(old: str, new: str, path: str) -> str:
             main = re.sub(r"<main\b", '<main data-pagefind-body', main, count=1)
     main = re.sub(r'(<h1\b)(?![^>]*data-pagefind-weight)', r'\1 data-pagefind-weight="10"', main, count=1)
 
-    retry = _extract(old, r'<script id="fx-retry">.*?</script>')
+    retry = _extract(old, r'<script id="fx-retry">.*?</script\b[^>]*>')
     if retry and 'id="fx-retry"' not in main:
         main = re.sub(r"(<main\b[^>]*>)", r"\1" + retry, main, count=1)
 
@@ -144,7 +144,7 @@ def merge_chrome(old: str, new: str, path: str) -> str:
 
     # Replace the CollectionPage JSON-LD graph with the generator's capped ItemList, then restore FAQ extras.
     new_ld = None
-    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script>', new, re.S):
+    for raw in re.findall(r'<script type="application/ld\+json">(.*?)</script\b[^>]*>', new, re.S):
         try:
             data = json.loads(raw)
         except Exception:
@@ -183,9 +183,9 @@ def merge_chrome(old: str, new: str, path: str) -> str:
         payload["@graph"] = graph
         return '<script type="application/ld+json">' + json.dumps(payload, ensure_ascii=False).replace("</", "<\\/") + "</script>"
 
-    merged = re.sub(r'<script type="application/ld\+json">(.*?)</script>', repl_ld, merged, flags=re.S)
+    merged = re.sub(r'<script type="application/ld\+json">(.*?)</script\b[^>]*>', repl_ld, merged, flags=re.S)
 
-    faq = _extract(old, r'<script type="application/ld\+json" data-quality-faq>.*?</script>')
+    faq = _extract(old, r'<script type="application/ld\+json" data-quality-faq>.*?</script\b[^>]*>')
     if faq and "data-quality-faq" not in merged:
         merged = merged.replace("</head>", faq + "</head>", 1)
 
