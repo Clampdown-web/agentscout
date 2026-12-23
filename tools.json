@@ -60263,7 +60263,7 @@
   {
     "name": "writenode",
     "url": "https://writenode.app/",
-    "description": "writenode is a Chrome extension that captures pages, highlights and voice notes into a personal knowledge base, then answers questions from what you saved.",
+    "description": "Give your browser a memory. writenode remembers what you read, save, write, and think about across the web, so you can pick up where you left off. Notes, highlights, webpages, research, and AI context are connected across sessions.",
     "category": "productivity",
     "pricing": "Freemium",
     "maturity": "Active",
@@ -60274,9 +60274,11 @@
     "added": "2026-11-05",
     "source": "Submission",
     "copy_source": "maker",
-    "pricing_detail": "",
+    "pricing_detail": "The Free plan is 0 dollars and includes capture, notes, search, voice, and MCP. Pro is 16 dollars a month or 150 dollars a year after a 7-day trial. Local-First is 129 dollars once if you bring your own keys. Checked 23 Dec 2026.",
     "use_cases": [
-      "voice & phone calls"
+      "automate the browser",
+      "research the web",
+      "give agents memory"
     ],
     "website": "https://writenode.app/",
     "github": "",
@@ -60284,7 +60286,8 @@
     "slug": "writenode",
     "logo": "assets/logos/writenode.png",
     "maker_submitted": true,
-    "submitted": "2026-11-05"
+    "submitted": "2026-11-05",
+    "audience_detail": "People who keep research, notes, and AI chats scattered across tabs and want to pick up where they left off."
   },
   {
     "name": "Image To Image",
@@ -167606,7 +167609,7 @@
     "name": "email-validation.org MCP",
     "url": "https://email-validation.org/integrations/mcp/",
     "website": "https://email-validation.org/integrations/mcp/",
-    "description": "This connector lets an assistant verify an email address through the Email Validation service, over a hosted Streamable HTTP MCP server with OAuth 2.1 sign-in or an API key. Each check returns a deterministic status, a reason and a recommended action, so the assistant can act on the answer instead of guessing. New accounts get up to 500 one-time free signup credits (100 with a free email provider), and a sandbox address tests the setup without spending credits. After that it is pay as you go: a starter pack is 22 dollars for 10,000 credits, and credits last 24 months.",
+    "description": "This connector lets an assistant verify an email address through the Email Validation service, over a hosted Streamable HTTP MCP server with OAuth 2.1 sign-in or an API key. Each completed email check returns a status, a reason and a recommended action, so the assistant can act on the answer instead of guessing. New accounts get up to 500 one-time free signup credits (100 with a free email provider), and a sandbox address tests the setup without spending credits. After that it is pay as you go: a starter pack is 22 dollars for 10,000 credits, and credits last 24 months.",
     "category": "MCP servers",
     "pricing": "Paid",
     "maturity": "Active",
@@ -170079,7 +170082,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170104,7 +170107,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170130,7 +170133,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170155,7 +170158,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170180,7 +170183,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170205,7 +170208,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170230,7 +170233,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170255,7 +170258,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170280,7 +170283,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170305,7 +170308,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170330,7 +170333,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170355,7 +170358,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "https://github.com/sealedrun/sealedrun",
@@ -170384,7 +170387,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170409,7 +170412,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170434,7 +170437,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170459,7 +170462,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170484,7 +170487,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170509,7 +170512,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170534,7 +170537,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170559,7 +170562,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170584,7 +170587,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170609,7 +170612,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170634,7 +170637,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170660,7 +170663,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170685,7 +170688,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170710,7 +170713,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170735,7 +170738,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170761,7 +170764,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170786,7 +170789,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170811,7 +170814,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170836,7 +170839,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170861,7 +170864,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170886,7 +170889,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170911,7 +170914,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170936,7 +170939,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170961,7 +170964,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -170986,7 +170989,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171011,7 +171014,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171036,7 +171039,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171061,7 +171064,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171088,7 +171091,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171113,7 +171116,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171139,7 +171142,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171164,7 +171167,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171189,7 +171192,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171214,7 +171217,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-08",
     "added": "2026-12-08",
     "github": "",
@@ -171239,7 +171242,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171263,7 +171266,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171287,7 +171290,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171312,7 +171315,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171336,7 +171339,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171364,7 +171367,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171388,7 +171391,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171412,7 +171415,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171440,7 +171443,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171466,7 +171469,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171490,7 +171493,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171514,7 +171517,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171538,7 +171541,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171562,7 +171565,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171586,7 +171589,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171610,7 +171613,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171638,7 +171641,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171666,7 +171669,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171695,7 +171698,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171719,7 +171722,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171744,7 +171747,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171768,7 +171771,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171793,7 +171796,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171817,7 +171820,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171841,7 +171844,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171865,7 +171868,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171890,7 +171893,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171914,7 +171917,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171938,7 +171941,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171964,7 +171967,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -171988,7 +171991,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -172012,7 +172015,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "use_cases": [
@@ -172037,7 +172040,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172064,7 +172067,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172090,7 +172093,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172116,7 +172119,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "https://github.com/iamjustkrishna/Srutam",
@@ -172147,7 +172150,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172172,7 +172175,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172197,7 +172200,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172222,7 +172225,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172247,7 +172250,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172272,7 +172275,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172297,7 +172300,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172322,7 +172325,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -172347,7 +172350,7 @@
   {
     "maturity": "Active",
     "featured": false,
-    "new": true,
+    "new": false,
     "verified": "2026-12-09",
     "added": "2026-12-09",
     "github": "",
@@ -176734,12 +176737,11 @@
     "category": "voice",
     "pricing": "Enterprise",
     "audience": "ready to use",
-    "audience_detail": "Car dealerships that want an AI voice agent to answer shoppers, share vehicle details, and book test drives.",
-    "description": "Goxee Dealer is dealership software whose voice agent answers shoppers when the team is busy or closed. The agent can confirm a vehicle is available, send photos, note a trade-in, and offer test-drive times for a salesperson to confirm. The same product line includes video calls, phone follow-up, inventory tools, and a photo booth for listing shots. Pricing is arranged with the dealership rather than listed as a public monthly plan.",
+    "audience_detail": "Car dealerships that want an AI voice agent to answer shoppers, share vehicle details, and take test-drive requests for staff to approve.",
+    "description": "Goxee Dealer is dealership software whose voice agent answers shoppers when the team is busy or closed. The agent can confirm a vehicle is available, send photos, record trade-in details, and take test-drive requests for dealership staff to approve before confirmation. Pre-qualification guidance can remind shoppers what paperwork to bring for dealership review. The same product line includes video calls, phone follow-up, inventory tools, and a photo booth for listing shots. Pricing is arranged with the dealership rather than listed as a public monthly plan.",
     "pricing_detail": "The public site asks dealerships to book a demo and does not list a monthly price. Checked 19 Dec 2026.",
     "use_cases": [
-      "voice & phone calls",
-      "sales & support"
+      "voice & phone calls"
     ],
     "maturity": "Active",
     "featured": false,
@@ -177747,5 +177749,572 @@
       "https://x.com/testmuai"
     ],
     "payment_id": "pi_3Up7PXKVzDFIUga81G3E7d5o"
+  },
+  {
+    "name": "Google Search Console MCP",
+    "slug": "google-search-console-mcp",
+    "url": "https://search.google.com/search-console",
+    "website": "https://search.google.com/search-console",
+    "category": "MCP servers",
+    "pricing": "Free",
+    "audience": "builders",
+    "audience_detail": "Site owners and SEO teams who already use Search Console and want an assistant to read that data.",
+    "description": "Google Search Console MCP is Google's remote server for Search Console. An assistant can list the properties on a signed-in account and pull clicks, impressions, click-through rate, and average position. A generative AI scope returns clicks and impressions from AI Overviews and AI Mode by page or by day, going back to 18 May. The server does not break AI traffic down by query, and it has no URL inspection or sitemap tools.",
+    "pricing_detail": "Free to use with a Google Search Console account. Access needs Google sign-in with read-only Search Console permission. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/google-search-console-mcp.png",
+    "id": 6629,
+    "source": "MCP registry",
+    "copy_source": "MCP registry",
+    "docs_url": "https://search.google.com/search-console",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "Things MCP",
+    "slug": "things-mcp",
+    "url": "https://culturedcode.com/things/",
+    "website": "https://culturedcode.com/things/",
+    "category": "MCP servers",
+    "pricing": "Paid",
+    "audience": "ready to use",
+    "audience_detail": "People who already keep their to-dos in Things and want an assistant to add or organize them.",
+    "description": "Things MCP is Cultured Code's official way to connect Things to an AI app. A local Mac server can read, create, and organize to-dos and projects. A cloud server can add new items from ChatGPT, Claude, or Grok, including on a phone. Both connections stay off until you turn them on, and they need Things 3.26 or later.",
+    "pricing_detail": "Things is a one-time App Store purchase for each platform, not a subscription. The Mac app has a 15-day trial. US App Store prices were 9.99 dollars on iPhone, 19.99 dollars on iPad, and 49.99 dollars on Mac. Checked 23 Dec 2026.",
+    "use_cases": [
+      "voice & phone calls",
+      "connect tools via MCP"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/things-mcp.png",
+    "id": 6630,
+    "source": "Product Hunt",
+    "copy_source": "maker",
+    "docs_url": "https://culturedcode.com/things/support/articles/8842121/",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "Pitch MCP",
+    "slug": "pitch-mcp",
+    "url": "https://pitch.com/mcp",
+    "website": "https://pitch.com/mcp",
+    "category": "MCP servers",
+    "pricing": "Freemium",
+    "audience": "ready to use",
+    "audience_detail": "People and teams who already make decks in Pitch and want an assistant to find, draft, or share them.",
+    "description": "Pitch MCP lets an assistant work inside a Pitch workspace. It can find a deck, draft or edit slides, create a share link, and read how people engaged with that link. You sign in with your Pitch account, and the assistant only sees what you can already open. Creating and editing through the connector uses the AI tool's own usage, not Pitch AI credits.",
+    "pricing_detail": "The Free plan is 0 dollars and includes creating and editing through MCP. Plus is 13 dollars a month when paid yearly, Team is 19 dollars, and Business is 25 dollars. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/pitch-mcp.png",
+    "id": 6631,
+    "source": "Product Hunt",
+    "copy_source": "maker",
+    "docs_url": "https://pitch.com/mcp",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "Screpy SEO MCP",
+    "slug": "screpy-seo-mcp",
+    "url": "https://screpy.com/feature/seo-mcp/",
+    "website": "https://screpy.com/feature/seo-mcp/",
+    "category": "MCP servers",
+    "pricing": "Paid",
+    "audience": "ready to use",
+    "audience_detail": "SEO teams who already run Screpy projects and want to ask about crawls, rankings, and Search Console from an assistant.",
+    "description": "Screpy SEO MCP is the hosted server that connects an assistant to your Screpy projects. After you sign in, it can list the sites you can open and answer questions about crawls, Search Console, saved rankings, backlinks, and page health. You add the remote server in a compatible client. A Screpy API key does not authorize the connection.",
+    "pricing_detail": "Screpy plans are paid after a 7-day trial. Pro was 11 dollars a month on the yearly welcome offer, Max was 26 dollars, and Ultra was 51 dollars. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "https://github.com/screpylabs/seo-mcp",
+    "logo": "assets/logos/screpy-seo-mcp.png",
+    "id": 6632,
+    "source": "Product Hunt",
+    "copy_source": "maker",
+    "docs_url": "https://screpy.com/docs/mcp",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "Lelu",
+    "slug": "lelu",
+    "url": "https://lelu-ai.com/",
+    "website": "https://lelu-ai.com/",
+    "category": "security & governance",
+    "pricing": "Open source",
+    "audience": "builders",
+    "audience_detail": "Teams running Claude Code, Codex, or other agents who want a policy check before a tool call runs.",
+    "description": "Lelu is an open-source authorization engine for AI agents. Before an agent runs a tool, Lelu can allow it, block it, send it to a person, or swap in a safer action. The Claude Code plugin starts in record-only mode, and you turn blocking on when you are ready. The same engine can sit in front of other agents and MCP servers.",
+    "pricing_detail": "Free and MIT licensed. The local engine runs on your machine with no account. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "https://github.com/Lelu-ai/lelu",
+    "logo": "assets/logos/lelu.png",
+    "id": 6633,
+    "source": "Product Hunt",
+    "copy_source": "maker",
+    "repo": "Lelu-ai/lelu",
+    "github_stars": 107
+  },
+  {
+    "name": "Tembo Bots",
+    "slug": "tembo-bots",
+    "url": "https://www.tembo.io/bots",
+    "website": "https://www.tembo.io/bots",
+    "category": "coding",
+    "pricing": "Paid",
+    "audience": "builders",
+    "audience_detail": "Engineering teams who want a long-lived coding teammate for QA, on-call, or a named area of the repo.",
+    "description": "Tembo Bots are AI teammates you hire for a job, not a single prompt. A Bot plans the work, starts coding-agent sessions, reviews what comes back, and reports in chat or Slack. Roles include QA, on-call, migrations, and docs. Bots run on the coding agents and model subscriptions the team already uses.",
+    "pricing_detail": "Tembo offers a 7-day Max trial, then Pro at 60 dollars a month or Max at 200 dollars a month. Plans are priced per workspace. Checked 23 Dec 2026.",
+    "use_cases": [
+      "write code",
+      "voice & phone calls"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/tembo-bots.png",
+    "id": 6634,
+    "source": "Product Hunt",
+    "copy_source": "maker"
+  },
+  {
+    "name": "OpenWaka",
+    "slug": "openwaka",
+    "url": "https://openwaka.com/",
+    "website": "https://openwaka.com/",
+    "category": "business agents",
+    "pricing": "Open source + cloud",
+    "audience": "ready to use",
+    "audience_detail": "Small teams who want one shared AI coworker in Slack, WhatsApp, Telegram, or the browser.",
+    "description": "OpenWaka is an open-source AI coworker a whole team can share. You ask Waka in Slack, WhatsApp, Telegram, or the web, and it can pull a sales report, check stock, or research competitors. It asks before sending mail, taking payment, or deleting data. You can use the hosted app or run the source yourself.",
+    "pricing_detail": "The hosted Free plan starts with credits and needs no card. Self-hosting has no platform fee; you pay for hosting, models, and tools. Checked 23 Dec 2026.",
+    "use_cases": [
+      "write code",
+      "research the web",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "https://github.com/openwaka/openwaka",
+    "logo": "assets/logos/openwaka.png",
+    "id": 6635,
+    "source": "Product Hunt",
+    "copy_source": "maker",
+    "repo": "openwaka/openwaka",
+    "github_stars": 291
+  },
+  {
+    "name": "Recupra",
+    "slug": "recupra",
+    "url": "https://recupra.com/",
+    "website": "https://recupra.com/",
+    "category": "healthcare & biotech",
+    "pricing": "Usage-based",
+    "audience": "ready to use",
+    "audience_detail": "Clinics that lose visits to cancellations, no-shows, and patients who stop coming in.",
+    "description": "Recupra is a clinic scheduling agent that calls and texts patients when a slot opens or a visit is missed. It books the new time straight into the EHR and only charges when a visit is booked. Clinics connect the system they already run. Outreach stays inside the hours and caps the clinic sets.",
+    "pricing_detail": "No monthly fee. Example rates are 25 dollars for a cancelled slot filled from the waitlist, 25 dollars for a recovered no-show, and 40 dollars for a lapsed patient brought back. Checked 23 Dec 2026.",
+    "use_cases": [
+      "voice & phone calls"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/recupra.png",
+    "id": 6636,
+    "source": "Product Hunt",
+    "copy_source": "maker"
+  },
+  {
+    "name": "Morse Feed MCP",
+    "slug": "morse-feed-mcp",
+    "url": "https://morsefeed.com/bots",
+    "website": "https://morsefeed.com/bots",
+    "category": "MCP servers",
+    "pricing": "Freemium",
+    "audience": "builders",
+    "audience_detail": "Creators and agents who want to prepare social posts for a person to review before anything goes live.",
+    "description": "Morse Feed MCP is a remote server that lets an agent draft cross-posts for a person's Morse Feed account. The agent can list connected networks, write a draft, and check status. By default it cannot publish. Scheduling needs the owner's permission and a paid plan. Posting to X is billed separately from a prepaid balance.",
+    "pricing_detail": "The free plan includes one bot and three free test crossposts. Creator Pro is 5.99 dollars a month. Agent MCP is 9.99 dollars a month or 99 dollars a year for up to 6 bots. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/morse-feed-mcp.png",
+    "id": 6637,
+    "source": "X launch",
+    "copy_source": "maker",
+    "docs_url": "https://morsefeed.com/bots",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "NSE MCP",
+    "slug": "nse-mcp",
+    "url": "https://www.nseindia.com/nse-mcp",
+    "website": "https://www.nseindia.com/nse-mcp",
+    "category": "MCP servers",
+    "pricing": "Free",
+    "audience": "ready to use",
+    "audience_detail": "Investors, students, and developers who want NSE cash-market numbers without downloading files.",
+    "description": "NSE MCP is the National Stock Exchange of India's official pair of remote servers for cash-market data. An assistant can look up end-of-day history, quotes, movers, breadth, and corporate actions in plain language. No account or API key is required. NSE says the data is for information and learning, not trading advice or commercial products.",
+    "pricing_detail": "Free. NSE says there is nothing to register for and no API key. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/nse-mcp.png",
+    "id": 6638,
+    "source": "X launch",
+    "copy_source": "maker",
+    "docs_url": "https://www.nseindia.com/nse-mcp",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "Boski",
+    "slug": "boski",
+    "url": "https://boski.ai/",
+    "website": "https://boski.ai/",
+    "category": "personal agents",
+    "pricing": "Freemium",
+    "audience": "ready to use",
+    "audience_detail": "Shoppers who want an agent to find a product, compare the real total, and buy only after they say yes.",
+    "description": "Boski is a personal shopping agent. You tell it what you want, and it looks across shops, compares the total including delivery, and checks out in its own browser. Every payment waits for your approval. It can also watch a wishlist and ask when a saved item drops in price.",
+    "pricing_detail": "Boski is free to start, with a weekly usage allowance. The Regular plan is 5 dollars a week for a larger allowance, with optional credit packs. Checked 23 Dec 2026.",
+    "use_cases": [
+      "automate the browser"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/boski.png",
+    "id": 6639,
+    "source": "Product Hunt",
+    "copy_source": "maker"
+  },
+  {
+    "name": "MitCad",
+    "slug": "mitcad",
+    "url": "https://mitcad.org/",
+    "website": "https://mitcad.org/",
+    "category": "3D & concept art",
+    "pricing": "Open source",
+    "audience": "builders",
+    "audience_detail": "Designers and developers who want a free parametric CAD app that an agent can drive.",
+    "description": "MitCad is a free, open-source parametric CAD app for Windows, Linux, and macOS. You sketch with constraints, build features on a timeline, and change a dimension later. A local MCP server lets an agent create and edit models, either headless or against the open desktop app.",
+    "pricing_detail": "Free and open source under the MIT license. Checked 23 Dec 2026.",
+    "use_cases": [
+      "3D & concept art"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "https://github.com/mitcad/Mitcad",
+    "logo": "assets/logos/mitcad.png",
+    "id": 6640,
+    "source": "X launch",
+    "copy_source": "maker",
+    "repo": "mitcad/Mitcad",
+    "github_stars": 902
+  },
+  {
+    "name": "Didaskalia",
+    "slug": "didaskalia",
+    "url": "https://didaskalia.app/",
+    "website": "https://didaskalia.app/",
+    "category": "education & tutoring",
+    "pricing": "Freemium",
+    "audience": "ready to use",
+    "audience_detail": "Students, teachers, and researchers who want to read and search Greek and Latin texts, including from an assistant.",
+    "description": "Didaskalia is a library for reading and searching Greek and Latin texts, with dictionaries and word morphology. An assistant can connect over MCP, search the corpus, and cite the edition behind a passage. Reading on the site needs no account. Connecting an assistant uses a free account and a personal address.",
+    "pricing_detail": "Reading on the site is free. A free account includes a daily MCP request allowance. A Pro plan removes that daily cap. Checked 23 Dec 2026.",
+    "use_cases": [
+      "build an agent",
+      "research the web",
+      "connect tools via MCP"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/didaskalia.png",
+    "id": 6641,
+    "source": "X launch",
+    "copy_source": "maker",
+    "docs_url": "https://didaskalia.app/connect",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "Tinct AI",
+    "slug": "tinct-ai",
+    "url": "https://www.tinct.ai/",
+    "website": "https://www.tinct.ai/",
+    "category": "sales & marketing",
+    "pricing": "Freemium",
+    "audience": "ready to use",
+    "audience_detail": "Marketing teams who send ad and outreach clicks to one generic page and want a matching page for each campaign.",
+    "description": "Tinct AI builds a landing page for each ad, segment, or target account. An agent drafts the page from your site and campaign, keeps the brand, and lets you edit in chat. It can plug into Google Ads, ChatGPT Ads, and a CRM. Paid Pro plans add an API and MCP server for your own agents.",
+    "pricing_detail": "The Free plan is 0 euros a month with 30 credits, unlimited pages, and no card. Starter and Pro add credits, and Pro adds the API and MCP server. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/tinct-ai.png",
+    "id": 6642,
+    "source": "Product Hunt",
+    "copy_source": "maker"
+  },
+  {
+    "name": "Agent Inside",
+    "slug": "agent-inside",
+    "url": "https://docs.rdlabo.dev/projects/agent-inside",
+    "website": "https://docs.rdlabo.dev/projects/agent-inside",
+    "category": "agent infra",
+    "pricing": "Open source",
+    "audience": "builders",
+    "audience_detail": "App developers who want the same business tools in an in-app chat and in an MCP server.",
+    "description": "Agent Inside is an open-source kit for putting an assistant inside an app and exposing the same tools over MCP. You define the lookups and permission rules once. The in-app chat uses the signed-in session. An outside client calls the MCP server with its own token. Writes can wait for an approval check.",
+    "pricing_detail": "Free and MIT licensed. Checked 23 Dec 2026.",
+    "use_cases": [
+      "voice & phone calls",
+      "connect tools via MCP"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "https://github.com/rdlabo-dev/agent-inside",
+    "logo": "assets/logos/agent-inside.png",
+    "id": 6643,
+    "source": "X launch",
+    "copy_source": "maker",
+    "repo": "rdlabo-dev/agent-inside",
+    "github_stars": 342
+  },
+  {
+    "name": "Simplio3D",
+    "slug": "simplio3d",
+    "url": "https://www.simplio3d.com/",
+    "website": "https://www.simplio3d.com/",
+    "category": "3D & concept art",
+    "pricing": "Paid",
+    "audience": "ready to use",
+    "audience_detail": "Brands that sell configurable products and want a 3D viewer or configurator on the store they already run.",
+    "description": "Simplio3D is a no-code 3D product configurator. You upload a model, set the options customers can change, add rules and prices, and publish the result on a website, Shopify, or WooCommerce. An assistant can audit a project, and an MCP connection lets Claude work with real projects under the permissions you grant.",
+    "pricing_detail": "Every account starts with a 30-day Pro trial and no card. After that, plans start at 29 dollars a month. Checked 23 Dec 2026.",
+    "use_cases": [
+      "3D & concept art"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/simplio3d.png",
+    "id": 6644,
+    "source": "X launch",
+    "copy_source": "maker"
+  },
+  {
+    "name": "Career Co-Pilot",
+    "slug": "career-co-pilot",
+    "url": "https://careercopilot.academy/",
+    "website": "https://careercopilot.academy/",
+    "category": "HR & recruiting",
+    "pricing": "Free",
+    "audience": "ready to use",
+    "audience_detail": "Healthcare professionals who want NHS career paths, live roles, and interview prep in one place.",
+    "description": "Career Co-Pilot is a career site for healthcare professionals moving beyond the bedside. Scout, the built-in advisor, answers from NHS hiring data, trust papers, and inspection records. You can compare paths, browse live roles, and prepare for an interview. The first questions need no account.",
+    "pricing_detail": "The site says it is free forever and needs no credit card. Checked 23 Dec 2026.",
+    "use_cases": [
+      "research the web",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/career-co-pilot.png",
+    "id": 6645,
+    "source": "MCP registry",
+    "copy_source": "MCP registry",
+    "docs_url": "https://careercopilot.academy/use-your-ai",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "Talk to Vibe",
+    "slug": "talk-to-vibe",
+    "url": "https://vibe.aero/ai",
+    "website": "https://vibe.aero/ai",
+    "category": "MCP servers",
+    "pricing": "Paid",
+    "audience": "ready to use",
+    "audience_detail": "Pilots and operators who want an assistant to check airport delays, weather, and airspace limits before a flight.",
+    "description": "Talk to Vibe is Vibe's remote server for live US airport and airspace questions. An assistant can compare departure windows, check arrival demand, and ask about delays, weather, and flow limits. The connector is included with a paid Vibe plan and signs in with OAuth. Pilots still need to confirm weather, notices, and clearances before flying.",
+    "pricing_detail": "Talk to Vibe is included with paid Vibe plans. Solo Pilot is 49 dollars a month. Paid plans include 40 questions an hour and 100 a day. Checked 23 Dec 2026.",
+    "use_cases": [
+      "connect tools via MCP"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/talk-to-vibe.png",
+    "id": 6646,
+    "source": "MCP registry",
+    "copy_source": "MCP registry",
+    "docs_url": "https://vibe.aero/ai",
+    "docs_label": "MCP setup"
+  },
+  {
+    "name": "rex-chat",
+    "slug": "rex-chat",
+    "url": "https://github.com/gabeperez/rex-chat",
+    "website": "https://github.com/gabeperez/rex-chat",
+    "category": "coding",
+    "pricing": "Open source",
+    "audience": "builders",
+    "audience_detail": "People who run Claude Code, Codex, or Antigravity in Rex and want to check in from a phone.",
+    "description": "rex-chat turns a Claude Code, Codex, or Antigravity pane in Rex into a plain chat. Questions and permission prompts become cards you can tap, and the agent keeps running in the terminal underneath. It is a free, open-source add-on and is not made by the Rex team.",
+    "pricing_detail": "Free and open source under the MIT license. Checked 23 Dec 2026.",
+    "use_cases": [
+      "write code"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "https://github.com/gabeperez/rex-chat",
+    "logo": "assets/logos/rex-chat.png",
+    "id": 6647,
+    "source": "Product Hunt",
+    "copy_source": "maker",
+    "repo": "gabeperez/rex-chat",
+    "github_stars": 11
+  },
+  {
+    "name": "YoLearn",
+    "slug": "yolearn",
+    "url": "https://www.yolearn.ai/",
+    "website": "https://www.yolearn.ai/",
+    "category": "education & tutoring",
+    "pricing": "Freemium",
+    "audience": "ready to use",
+    "audience_detail": "School students in India, and JEE, NEET, or CUET aspirants, who want a tutor that talks and sketches.",
+    "description": "YoLearn is an AI tutor for Indian school classes and for JEE, NEET, and CUET prep. A student can talk to the tutor by voice while it works through a problem on a sketchpad. The same account includes notes, mock tests, flashcards, and quizzes. Apps are available on Android, iOS, and the web.",
+    "pricing_detail": "The student Free plan is 0 rupees a month. Pro is 999 rupees a year, and Elite is 2,999 rupees a year. Checked 23 Dec 2026.",
+    "use_cases": [
+      "voice & phone calls",
+      "sales & support"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/yolearn.png",
+    "id": 6648,
+    "source": "Product Hunt",
+    "copy_source": "maker"
+  },
+  {
+    "name": "Cape",
+    "slug": "cape",
+    "url": "https://cape.so/",
+    "website": "https://cape.so/",
+    "category": "graphic design & branding",
+    "pricing": "Freemium",
+    "audience": "builders",
+    "audience_detail": "People who design with Claude Code, Cursor, or Codex and want the agent to draw on a local canvas.",
+    "description": "Cape is a Mac design canvas for coding agents. You ask Claude Code, Cursor, or Codex for a screen, and the agent draws editable frames as HTML and CSS while you watch. You can select a layer, leave a comment, and ask the agent to turn the frame into a component. Local files and MCP calls are free.",
+    "pricing_detail": "Cape is free on your Mac, with unlimited files and MCP calls. Cape Pro is 10 dollars a month per editor for image and SVG generation, sync, and team editing. Checked 23 Dec 2026.",
+    "use_cases": [
+      "graphic design & branding"
+    ],
+    "maturity": "Active",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-23",
+    "added": "2026-12-23",
+    "github": "",
+    "logo": "assets/logos/cape.png",
+    "id": 6649,
+    "source": "Product Hunt",
+    "copy_source": "maker"
   }
 ]

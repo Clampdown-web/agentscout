@@ -124,5 +124,19 @@
     "domains": ["polyhelper.ai"],
     "declined_on": "2026-12-18",
     "reason": "workflow guide for using other AI apps, not a live standalone AI tool"
+  },
+  {
+    "slug": "seedance2ai-io-seedance-3-updates",
+    "name": "Seedance2AI.io — Seedance 3 Updates",
+    "domains": ["seedance2ai.io"],
+    "declined_on": "2026-12-22",
+    "reason": "third-party Seedance branding + multi-model reseller wrapper"
+  },
+  {
+    "slug": "surgemodel",
+    "name": "SurgeModel",
+    "domains": ["surgemodel.com"],
+    "declined_on": "2026-12-22",
+    "reason": "AI model news and reference site with release coverage, tutorials, and prompt checklists, not an AI tool"
   }
 ]
