@@ -52,7 +52,7 @@ class WorkflowGuideTests(unittest.TestCase):
         blocks = re.findall(r'<script type="application/ld\+json">(.*?)</script>', self.page)
         graph = json.loads(blocks[-1])["@graph"]
         types = {node["@type"] for node in graph}
-        self.assertEqual(types, {"HowTo", "FAQPage", "BreadcrumbList"})
+        self.assertEqual(types, {"HowTo", "FAQPage", "Article", "BreadcrumbList"})
         howto = next(node for node in graph if node["@type"] == "HowTo")
         self.assertEqual(len(howto["step"]), 8)
         for step in howto["step"]:

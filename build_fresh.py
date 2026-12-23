@@ -79,7 +79,7 @@ def redate_from_sitemap():
         s=s0=open(p,encoding="utf-8").read()
         tag=f'<p class="updated">Updated <time datetime="{d}">{_fmt(d)}</time></p>'
         s=re.sub(r'<p class="updated">.*?</p>',lambda m:tag,s,count=1,flags=re.S)
-        s=_ld(s,d,("WebPage","CollectionPage"),existing_only=True)
+        s=_ld(s,d,("WebPage","CollectionPage","Article"),existing_only=True)
         if s!=s0: open(p,"w",encoding="utf-8").write(s); n+=1
     return n
 def run(t,include_noindex=False,dates_only=False):
@@ -108,11 +108,11 @@ def run(t,include_noindex=False,dates_only=False):
         if dates_only:
             tag=f'<p class="updated">Updated <time datetime="{date}">{_fmt(date)}</time></p>' if date else ""
             s,n=re.subn(r'<p class="updated">.*?</p>',lambda m:tag,s,count=1,flags=re.S); c["updated" if n else "no_line"]+=1
-            s=_ld(s,date,("WebPage","CollectionPage"),existing_only=True)
+            s=_ld(s,date,("WebPage","CollectionPage","Article"),existing_only=True)
             if s!=s0: open(f,"w").write(s)
             continue
         s,ok=_upd(s,date); c["updated" if ok else "no_lede"]+=1
-        s=_ld(s,date,("WebPage","CollectionPage"))
+        s=_ld(s,date,("WebPage","CollectionPage","Article"))
         if kind in ("cat","best"):
             order=_slugs(s,bys)
             if kind=="cat": order=[k for k in order if bys[k] in listed] or [x["slug"] for x in listed]

@@ -36,6 +36,7 @@ class SeoFollowTests(unittest.TestCase):
                     if isinstance(about, dict):
                         types.append(about.get("@type"))
             self.assertIn("SoftwareApplication", types, slug)
+            self.assertIn("Product", types, slug)
             self.assertIn("BreadcrumbList", types, slug)
 
     def test_category_itemlists_match_linked_tools(self):
