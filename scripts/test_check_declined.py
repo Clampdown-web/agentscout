@@ -102,6 +102,7 @@ class CheckDeclinedTest(unittest.TestCase):
                 "webdrift-website-assistant", "common-ground", "onehop",
                 "sipplay", "autroly", "kling-4-0", "happywanai", "happy-wan-app", "happywanhub",
                 "imageupscale-com", "orluna-agentfi", "poly-phone-coding",
+                "seedance2ai-io-seedance-3-updates", "surgemodel",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}

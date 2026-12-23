@@ -1,12 +1,12 @@
 {
  "date": "2026-12-23",
- "slug": "agenvoy",
- "name": "Agenvoy",
- "why": "A standout MCP servers tool for builders: agenvoy is an MCP server that gives agents a way to handle local AI agent harness in Go that runs 24/7 with auto-built tools.",
+ "slug": "suprsend-mcp",
+ "name": "SuprSend MCP",
+ "why": "A standout MCP servers tool for builders: suprSend's official hosted MCP server gives AI agents and coding assistants access to a SuprSend notification workspace.",
  "category": "MCP servers",
- "description": "Agenvoy is an MCP server that gives agents a way to handle local AI agent harness in Go that runs 24/7 with auto-built tools.",
- "logo": "https://agentscouthq.com/assets/logos/agenvoy.png",
- "page": "https://agentscouthq.com/tools/agenvoy.html",
+ "description": "SuprSend's official hosted MCP server gives AI agents and coding assistants access to a SuprSend notification workspace. An agent can look up and manage users and lists, inspect and edit notification workflows and templates, and read delivery data across email, SMS, push, Slack and in-app inbox channels without leaving the chat or editor.",
+ "logo": "https://agentscouthq.com/assets/logos/suprsend-mcp.png",
+ "page": "https://agentscouthq.com/tools/suprsend-mcp.html",
  "history": [
   {
    "date": "2026-10-24",
@@ -210,7 +210,7 @@
   },
   {
    "date": "2026-12-23",
-   "slug": "agenvoy"
+   "slug": "suprsend-mcp"
   }
  ]
 }

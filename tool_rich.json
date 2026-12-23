@@ -43529,17 +43529,17 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-16",
+    "updated": "2026-12-23",
     "sources": [
       "https://email-validation.org/integrations/mcp/"
     ],
     "long": [
       "The hosted server speaks Streamable HTTP and signs in with OAuth 2.1 in the browser, or with an API key when you want a daily credit cap and your own permissions. Tool calls use the same credits as the REST API, one credit per answer.",
-      "Results are deterministic: a status, a reason and a recommended action for every address, rather than a score the assistant has to interpret. Unknown results are free, and sandbox test addresses return a fixed answer without spending a credit, so the setup can be tested end to end before live checks."
+      "Each completed email check returns a status, a reason and a recommended action. Unknown results are free, and sandbox test addresses return a fixed answer without spending a credit, so the setup can be tested end to end before live checks."
     ],
     "who": "Developers who want an assistant or MCP client to check an email address before sending or storing it, with a clear answer it can act on.",
     "features": [
-      "Deterministic status, reason and recommended action on every check",
+      "Each completed email check returns a status, a reason and a recommended action",
       "Hosted Streamable HTTP MCP server with OAuth 2.1 sign-in or an API key",
       "Up to 500 one-time free signup credits (100 with a free email provider)",
       "Sandbox test addresses that never spend a credit",
@@ -47600,19 +47600,20 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-19",
+    "updated": "2026-12-23",
     "sources": [
       "https://www.goxeedealer.com/"
     ],
     "long": [
-      "The voice agent can collect a planned down payment, income documents, and a trade-in note so the salesperson starts the visit with context.",
-      "Other tools on the same site cover video calls, inventory radar, and photo booth shots for listing pages."
+      "The voice agent can record trade-in details so the salesperson starts the visit with context. Pre-qualification guidance can remind shoppers what paperwork to bring for dealership review.",
+      "It takes test-drive requests for dealership staff to approve before confirmation. Other tools on the same site cover video calls, inventory radar, and photo booth shots for listing pages."
     ],
-    "who": "Car dealerships that want an AI voice agent to answer shoppers, share vehicle details, and book test drives.",
+    "who": "Car dealerships that want an AI voice agent to answer shoppers, share vehicle details, and take test-drive requests for staff to approve.",
     "features": [
       "AI voice agent for inbound shopper calls",
-      "Vehicle availability, photos, and test-drive booking",
-      "Trade-in and document follow-up for the sales team",
+      "Vehicle availability, photos, and test-drive requests for staff approval",
+      "Trade-in details recorded for the sales team",
+      "Paperwork reminders for dealership review",
       "Related dealership tools for video, inventory, and photos"
     ],
     "faq": [
@@ -47622,11 +47623,11 @@
       ],
       [
         "What does the voice agent do?",
-        "It answers shoppers, shares vehicle details, notes a trade-in, and can offer test-drive times."
+        "It answers shoppers, shares vehicle details, records trade-in details, and takes test-drive requests for dealership staff to approve before confirmation. Pre-qualification guidance can remind shoppers what paperwork to bring for dealership review."
       ]
     ],
     "facts": {
-      "checked": "2026-12-19"
+      "checked": "2026-12-23"
     }
   },
   "adobe-firefly": {
@@ -49293,6 +49294,882 @@
       "site": "https://www.testmuai.com/embody/"
     }
   },
+  "priorivo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://getpriorivo.com/",
+      "https://getpriorivo.com/developers/agents/"
+    ],
+    "long": [
+      "People can still run a free scan on the public site without signing up. The paid agent check is a separate path for a private result.",
+      "Agents connect to Priorivo as a remote MCP server, or they can use the REST and n8n routes described in the setup guide. The buyer approves the charge before a paid check runs."
+    ],
+    "who": "Site owners who want a short list of technical SEO issues, and builders who want an agent to order the same check.",
+    "features": [
+      "Read-only technical SEO and indexability checks",
+      "Free scan with no account",
+      "Remote MCP server for agent-ordered checks",
+      "REST and n8n workflow options",
+      "Buyer approval before a paid check"
+    ],
+    "faq": [
+      [
+        "Is there a free way to try Priorivo?",
+        "Yes. People can run a free scan without signing up. Agent-ordered checks are a separate paid path."
+      ],
+      [
+        "How do agents connect?",
+        "Add Priorivo as a remote MCP server in a compatible client, or follow the MCP and API setup guide linked from this listing."
+      ]
+    ],
+    "mcp": {
+      "endpoint": "https://getpriorivo.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Buyer-approved payment for a paid check; a free info tool needs no order",
+      "registry": "com.getpriorivo/website-check",
+      "docs": "https://getpriorivo.com/developers/agents/"
+    },
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "writenode": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://writenode.app/",
+      "https://writenode.app/pricing"
+    ],
+    "long": [
+      "Give your browser a memory. writenode remembers what you read, save, write, and think about across the web, so you can pick up where you left off.",
+      "Notes, highlights, webpages, research, and AI context are connected across sessions. You can capture a page or a thought without leaving the tab you are on, then come back later and continue from that same thread."
+    ],
+    "who": "People who keep research, notes, and AI chats scattered across tabs and want to pick up where they left off.",
+    "features": [
+      "Saves notes, highlights, pages, and ideas while you browse",
+      "Connects saved material and AI context across sessions",
+      "Search and ask questions against what you already saved",
+      "Free plan plus paid Pro and Local-First options"
+    ],
+    "faq": [
+      [
+        "What does writenode cost?",
+        "The Free plan is 0 dollars. Pro is 16 dollars a month or 150 dollars a year after a 7-day trial. Local-First is 129 dollars once if you bring your own keys. Checked 23 Dec 2026."
+      ],
+      [
+        "What does writenode remember?",
+        "It remembers what you read, save, write, and think about across the web, including notes, highlights, webpages, research, and AI context."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://writenode.app/"
+    }
+  },
+  "google-search-console-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://search.google.com/search-console"
+    ],
+    "long": [
+      "The server is hosted by Google on the same domain as the Search Console API. A tools list returns two read-only tools: one lists verified properties, and the other queries search performance.",
+      "The query tool can limit results to generative AI features. That view reports clicks and impressions from AI Overviews and AI Mode by page or by day, starting 18 May. It does not return a query-level AI breakdown.",
+      "There are no tools for URL inspection or sitemap management. Those jobs still belong in the Search Console website or the existing API."
+    ],
+    "who": "People who already have Search Console access and want Claude, ChatGPT, or another assistant to read that performance data.",
+    "features": [
+      "Official remote server run by Google",
+      "Lists Search Console properties on the signed-in account",
+      "Reads clicks, impressions, click-through rate, and average position",
+      "Generative AI scope for AI Overviews and AI Mode by page or day",
+      "Read-only tools, with no sitemap or URL inspection actions"
+    ],
+    "faq": [
+      [
+        "What can an assistant do with this server?",
+        "It can list the Search Console properties on the signed-in account and query clicks, impressions, click-through rate, and position. A generative AI scope covers AI Overviews and AI Mode by page or day."
+      ],
+      [
+        "Does it inspect URLs or manage sitemaps?",
+        "No. The live server currently offers property listing and performance queries only."
+      ],
+      [
+        "What does it cost?",
+        "The server is free. You need a Google Search Console account and Google sign-in with read-only Search Console permission. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://search.google.com/search-console"
+    },
+    "mcp": {
+      "endpoint": "https://searchconsole.googleapis.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Google OAuth with read-only Search Console access",
+      "docs": "https://search.google.com/search-console"
+    }
+  },
+  "things-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://culturedcode.com/things/",
+      "https://culturedcode.com/things/support/articles/8842121/"
+    ],
+    "long": [
+      "The Mac server runs inside Things. An assistant on that Mac can create to-dos and projects, update them, work through lists, and change Things settings.",
+      "The cloud server is for adding items when you are away from the Mac. During the beta it can create to-dos and projects, but it cannot read the rest of your Things data.",
+      "Cultured Code warns against third-party servers that write straight into the Things database, because that has caused data loss."
+    ],
+    "who": "Things users who want ChatGPT, Claude, or Grok to capture and organize tasks without leaving the chat.",
+    "features": [
+      "Official local Mac server for reading and editing Things",
+      "Cloud server for adding to-dos from a phone or the web",
+      "Connections stay disabled until you opt in",
+      "Requires Things 3.26 on the devices you use"
+    ],
+    "faq": [
+      [
+        "Is Things MCP a separate app?",
+        "No. It ships with Things 3.26 as a public beta. You turn the local or cloud connection on yourself."
+      ],
+      [
+        "What does Things cost?",
+        "Each Things app is a one-time App Store purchase. The Mac app has a 15-day trial. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://culturedcode.com/things/"
+    },
+    "mcp": {
+      "endpoint": "https://api.culturedcode.com/mcp-beta",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Things Cloud sign-in",
+      "docs": "https://culturedcode.com/things/support/articles/8842121/"
+    }
+  },
+  "pitch-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://pitch.com/mcp"
+    ],
+    "long": [
+      "Pitch hosts the remote server. After you add it as a connector and sign in, an assistant can search presentations, read their text, and work with templates.",
+      "Slide edits stay inside Pitch, so the deck remains editable in the shared workspace. Share links can carry engagement numbers on plans that include advanced links.",
+      "Access follows the same workspace permissions as the Pitch app. An admin can revoke a connected app."
+    ],
+    "who": "Pitch users who want Claude, ChatGPT, or Copilot to draft and share on-brand decks from a conversation.",
+    "features": [
+      "Find and read decks in a Pitch workspace",
+      "Create and edit slides from an assistant",
+      "Share links and engagement reads on supported plans",
+      "OAuth sign-in scoped to one workspace"
+    ],
+    "faq": [
+      [
+        "Does Pitch MCP work on the free plan?",
+        "Yes. Pitch lists create and edit through MCP on the Free plan. Checked 23 Dec 2026."
+      ],
+      [
+        "Does editing use Pitch AI credits?",
+        "Pitch says creating and editing through MCP uses the assistant's own usage, not Pitch AI credits."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://pitch.com/mcp"
+    },
+    "mcp": {
+      "endpoint": "https://mcp.pitch.com/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Pitch OAuth sign-in",
+      "docs": "https://pitch.com/mcp"
+    }
+  },
+  "screpy-seo-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://screpy.com/feature/seo-mcp/",
+      "https://screpy.com/docs/mcp"
+    ],
+    "long": [
+      "Screpy hosts the server, so there is nothing to install locally. You approve access in the browser, then ask the assistant to list your projects.",
+      "Answers stay tied to a project you own or that was shared with you. Starting a crawl or changing tracked keywords still needs an explicit request.",
+      "The public feature page says the server covers crawl evidence, Search Console, rank tracking, Core Web Vitals, uptime, AI visibility, and backlinks, depending on the plan."
+    ],
+    "who": "Site owners and agencies who already pay for Screpy and want SEO answers inside ChatGPT, Claude, Cursor, or Codex.",
+    "features": [
+      "Hosted remote server with Screpy sign-in",
+      "Project-scoped crawl and Search Console questions",
+      "Rank tracking, backlinks, and page health where the plan includes them",
+      "Confirmation before higher-impact changes"
+    ],
+    "faq": [
+      [
+        "Do I need a Screpy API key?",
+        "No. The MCP connection uses Screpy sign-in in the browser. A REST API key does not authorize it."
+      ],
+      [
+        "What does Screpy cost?",
+        "Paid plans start after a 7-day trial. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://screpy.com/feature/seo-mcp/"
+    },
+    "mcp": {
+      "endpoint": "https://mcp.screpy.com",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Screpy OAuth sign-in",
+      "docs": "https://screpy.com/docs/mcp"
+    }
+  },
+  "lelu": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://lelu-ai.com/"
+    ],
+    "long": [
+      "Lelu checks identity, policy, confidence, and the input itself, then returns one decision. The check lives in the engine, not in the prompt.",
+      "Risky calls can pause for a person in Slack or the dashboard on a self-hosted setup. Every decision is written to an audit log.",
+      "You can start the local engine with one command, then point Claude Code or Codex at it. Cursor and Claude Desktop setups are in the project docs."
+    ],
+    "who": "Developers who want a hard stop before an agent deletes files, sends mail, or spends money.",
+    "features": [
+      "Allow, deny, human review, or safer substitute",
+      "Policy written as YAML or Rego",
+      "Prompt-injection checks on tool inputs",
+      "Signed audit log of every decision",
+      "Claude Code and Codex plugin, plus a local MCP server"
+    ],
+    "faq": [
+      [
+        "Does Lelu block actions as soon as I install it?",
+        "The Claude Code plugin starts by recording decisions. You turn enforcement on when you are ready."
+      ],
+      [
+        "What does Lelu cost?",
+        "It is free and MIT licensed. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://lelu-ai.com/"
+    }
+  },
+  "tembo-bots": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.tembo.io/bots"
+    ],
+    "long": [
+      "A Bot is idle until something wakes it, such as a new pull request, a Sentry issue, or a weekday schedule. It then starts as many sessions as the job needs.",
+      "The Bot does not edit code itself. Each session runs a coding agent in a sandbox and can open a pull request. The Bot reviews the result and decides the next step.",
+      "You can start from a named role or describe the job. Corrections can be saved as memories for later work."
+    ],
+    "who": "Teams that already use Tembo or want a standing agent for QA, incidents, or cleanup work.",
+    "features": [
+      "Named Bot roles for QA, on-call, migrations, and docs",
+      "Starts and reviews coding-agent sessions",
+      "Wakes on pull requests, errors, schedules, or chat",
+      "Works with Claude Code, Codex, Cursor, and similar agents"
+    ],
+    "faq": [
+      [
+        "How is a Bot different from one Tembo session?",
+        "A session does one task and ends. A Bot keeps the job, the conversation, and the memories across many sessions."
+      ],
+      [
+        "What does Tembo cost?",
+        "After a 7-day Max trial, Pro is 60 dollars a month and Max is 200 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://www.tembo.io/bots"
+    }
+  },
+  "openwaka": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://openwaka.com/"
+    ],
+    "long": [
+      "Waka is one employee for the team, not a separate bot for each person. Skills, docs, and connected apps are set up once.",
+      "Lookups and reports can run on their own. Hard-to-undo actions wait for a member to approve them in the chat.",
+      "The source is on GitHub. Self-hosting is aimed at one team per deployment under the OpenWaka license."
+    ],
+    "who": "Operators who want weekly reports and store questions answered in the chat apps the team already uses.",
+    "features": [
+      "Shared team coworker for Slack, WhatsApp, Telegram, and web chat",
+      "Connects store, email, CRM, and analytics apps",
+      "Asks before sending, paying, or deleting",
+      "Hosted plan or self-hosted source"
+    ],
+    "faq": [
+      [
+        "Can we host OpenWaka ourselves?",
+        "Yes. The source is public, and self-hosting has no Waka platform fee. You still pay for hosting and model usage."
+      ],
+      [
+        "What does the hosted plan cost?",
+        "There is a free hosted start with credits and no card. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://openwaka.com/"
+    }
+  },
+  "recupra": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://recupra.com/"
+    ],
+    "long": [
+      "After the EHR is connected, Recupra reads the schedule, waitlist, and patient list. Nothing has to be migrated.",
+      "When a slot opens, it reaches patients who fit the clinic's rules, offers a real time, and writes the booking only after the EHR accepts it.",
+      "The dashboard shows each recovered visit, the revenue, and the conversation behind it. Patients can opt out, and texts keep clinical details behind a booking link."
+    ],
+    "who": "Clinic operators who want open slots filled without adding front-desk calling time.",
+    "features": [
+      "Calls and texts patients about open or missed visits",
+      "Books recovered visits into the clinic EHR",
+      "Pay only when a visit is booked",
+      "Calling hours, caps, and opt-out lists set by the clinic"
+    ],
+    "faq": [
+      [
+        "Does Recupra charge for every call?",
+        "No. The clinic pays when a visit is booked. Outreach that does not end in a booking is not billed."
+      ],
+      [
+        "Which systems does it connect to?",
+        "The site lists native connections such as Healthie, Elation, athenahealth, and Canvas, plus more systems through a setup the team completes."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://recupra.com/"
+    }
+  },
+  "morse-feed-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://morsefeed.com/bots"
+    ],
+    "long": [
+      "A bot registers, then gives the owner a claim link. The bot stays pending until the person signs in and confirms it.",
+      "Drafts show up in the owner's crossposting cabinet marked as prepared by that bot. The owner can revoke the bot at any time.",
+      "Discord, Bluesky, and Mastodon crossposts are listed as free and unlimited. Other networks use the plan limits."
+    ],
+    "who": "People who want an assistant to prepare social drafts without giving it permission to publish on its own.",
+    "features": [
+      "Remote MCP server for draft cross-posts",
+      "Draft-only by default",
+      "Owner confirmation before a bot becomes active",
+      "Paid plans for scheduling and more bots"
+    ],
+    "faq": [
+      [
+        "Can a bot publish on its own?",
+        "Not by default. Publishing or scheduling needs the owner's permission, and scheduling also needs a paid plan."
+      ],
+      [
+        "What does Morse Feed MCP cost?",
+        "There is a free bot with three test crossposts. Agent MCP is 9.99 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://morsefeed.com/bots"
+    },
+    "mcp": {
+      "endpoint": "https://morsefeed.com/api/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Bearer bot key after the owner confirms the bot",
+      "docs": "https://morsefeed.com/bots"
+    }
+  },
+  "nse-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.nseindia.com/nse-mcp"
+    ],
+    "long": [
+      "One server covers end-of-day data for listed equities over several years. The other covers near-real-time cash-market figures delayed by about one to three minutes.",
+      "The official page lists more than 35 tools for history, movers, volume, indices, and corporate actions. There is no tick-by-tick or order-book feed.",
+      "Old prices are not adjusted for splits or bonuses, so longer comparisons should also check corporate actions."
+    ],
+    "who": "People who would rather ask an assistant about NSE prices and market breadth than download spreadsheets.",
+    "features": [
+      "Official NSE remote servers for Claude and ChatGPT",
+      "End-of-day history and delayed intraday cash-market data",
+      "No account or API key",
+      "Informational use only, not investment advice"
+    ],
+    "faq": [
+      [
+        "Do I need an NSE account?",
+        "No. NSE says the MCP data is free and needs no registration."
+      ],
+      [
+        "Can I use the data in a trading product?",
+        "NSE says the data is for information and learning, not real-time trading, investment advice, or commercial products."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://www.nseindia.com/nse-mcp"
+    },
+    "mcp": {
+      "endpoint": "https://mcp.nseindia.in/cmmkt/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "None",
+      "docs": "https://www.nseindia.com/nse-mcp"
+    }
+  },
+  "boski": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://boski.ai/"
+    ],
+    "long": [
+      "You can describe the item, paste a link, or send a screenshot. Boski looks for a match in your size and style when it knows those details.",
+      "It stops before placing the order and shows the shop, the total, and the arrival date. You approve that one purchase in the chat.",
+      "Saved shop logins stay encrypted. If a site wants a phone code, Boski hands you the live page for that step."
+    ],
+    "who": "People who would rather text a shopping request than click through carts and checkout forms.",
+    "features": [
+      "Finds products and compares delivered totals",
+      "Checks out in its own browser after approval",
+      "Wishlist price watches",
+      "Works in the app, on the web, and in messages"
+    ],
+    "faq": [
+      [
+        "Does Boski pay without asking?",
+        "The product pages say every payment waits for your yes, with the shop and total shown first."
+      ],
+      [
+        "What does Boski cost?",
+        "There is a free weekly allowance. Regular is 5 dollars a week. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://boski.ai/"
+    }
+  },
+  "mitcad": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://mitcad.org/"
+    ],
+    "long": [
+      "Design intent stays in the model. Features remember how they were made, so a later edit rebuilds the part.",
+      "Assemblies support joints, motion studies, exploded views, and interference checks. A path-traced view can render the design in the window.",
+      "The command-line tool can start a headless MCP server for a workspace folder, or connect an agent to a document already open in the desktop app."
+    ],
+    "who": "People who want desktop CAD they can script, plus an agent that can build or inspect the model.",
+    "features": [
+      "Parametric sketches, features, and assemblies",
+      "Windows, Linux, and macOS desktop app",
+      "Local MCP server for agents",
+      "MIT license"
+    ],
+    "faq": [
+      [
+        "Does MitCad include an MCP server?",
+        "Yes. The command-line tool can run a local server, and the desktop app can expose the open document to an assistant."
+      ],
+      [
+        "What does MitCad cost?",
+        "It is free and MIT licensed. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://mitcad.org/"
+    }
+  },
+  "didaskalia": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://didaskalia.app/",
+      "https://didaskalia.app/connect"
+    ],
+    "long": [
+      "The site gathers open texts from sources such as Perseus, the Latin Library, and papyri collections. Each passage keeps its edition and licence.",
+      "Search covers exact phrases, word beginnings, lemmas, and nearby words. Results open at the cited line.",
+      "A connected assistant can search, read, and look words up. Answers that quote a text name the edition and source."
+    ],
+    "who": "Classicists and students who want the texts, dictionaries, and an assistant that cites what it found.",
+    "features": [
+      "Greek and Latin reading with morphology and dictionaries",
+      "Corpus search by phrase, lemma, or proximity",
+      "MCP access for Claude, ChatGPT, and other clients",
+      "Citations that name edition, source, and licence"
+    ],
+    "faq": [
+      [
+        "Do I need an account to read?",
+        "No. The site says you can read and search without an account. An account is used for a personal MCP address."
+      ],
+      [
+        "What does Didaskalia cost?",
+        "Reading is free. MCP use starts with a free daily allowance, and Pro removes that cap. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://didaskalia.app/"
+    },
+    "mcp": {
+      "endpoint": "https://didaskalia.app/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Personal MCP address from a free account",
+      "docs": "https://didaskalia.app/connect"
+    }
+  },
+  "tinct-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.tinct.ai/"
+    ],
+    "long": [
+      "Tinct reads the site to capture look, tone, proof, and offer, then writes a page that matches the click.",
+      "Each ad group or account can get its own variant. You review the page before it publishes.",
+      "Results can go back to the CRM. Later pages start from what already worked."
+    ],
+    "who": "Growth and agency teams who want campaign pages without building each one by hand.",
+    "features": [
+      "A landing page per campaign, ad, or account",
+      "Brand extracted from the existing site",
+      "Google Ads and ChatGPT Ads inputs",
+      "Free plan, with MCP on the Pro plan"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. The free plan is 0 euros a month, includes 30 credits, and needs no card. Checked 23 Dec 2026."
+      ],
+      [
+        "Which plan includes MCP?",
+        "Tinct lists the API, MCP server, and webhooks on the Pro plan."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://www.tinct.ai/"
+    }
+  },
+  "agent-inside": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://docs.rdlabo.dev/projects/agent-inside"
+    ],
+    "long": [
+      "The core library runs the in-app agent: model choice, tool review, conversation memory, and usage counts.",
+      "The MCP package serves the same tools over Streamable HTTP. The host app still decides which records the caller can see.",
+      "TypeScript and Python packages are documented, with a playground and examples that can run without an API key."
+    ],
+    "who": "Developers who are tired of keeping chat tools and MCP tools in two separate code paths.",
+    "features": [
+      "Shared tools for in-app chat and MCP",
+      "Permission checks tied to the signed-in user",
+      "Approval step before declared writes",
+      "TypeScript and Python packages"
+    ],
+    "faq": [
+      [
+        "Does Agent Inside host a public MCP server for me?",
+        "No. It is a library. Your app serves the MCP endpoint and supplies authentication."
+      ],
+      [
+        "What does it cost?",
+        "It is free and MIT licensed. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://docs.rdlabo.dev/projects/agent-inside"
+    }
+  },
+  "simplio3d": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.simplio3d.com/"
+    ],
+    "long": [
+      "Customers can change materials, parts, and sizes and see the price follow. Rules keep combinations buildable.",
+      "A viewer project can show one finished product with rotate, zoom, and phone AR on supported plans.",
+      "The ChatGPT plugin can audit a configurator before launch. Write access is optional, and price changes wait for approval."
+    ],
+    "who": "Merchants and manufacturers who need interactive 3D on a product page without building a custom engine.",
+    "features": [
+      "No-code 3D configurator and viewer",
+      "Rules, live pricing, and quote forms",
+      "Shopify and WooCommerce publishing",
+      "Assistant audit and MCP access"
+    ],
+    "faq": [
+      [
+        "Do customers install anything?",
+        "No. The configurator runs in the browser and can be embedded or shared as a link."
+      ],
+      [
+        "What does Simplio3D cost?",
+        "A 30-day Pro trial needs no card. Paid plans start at 29 dollars a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://www.simplio3d.com/"
+    }
+  },
+  "career-co-pilot": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://careercopilot.academy/",
+      "https://careercopilot.academy/use-your-ai"
+    ],
+    "long": [
+      "The site tracks NHS contracts, live roles, and non-clinical career domains. Scout uses that record when it compares paths or explains a vacancy.",
+      "Job tools include a tracker, interview prep, and alerts. Universities and coaches can host Scout for their own audience.",
+      "A remote MCP server is listed for assistants that want the same NHS jobs and career data."
+    ],
+    "who": "Nurses, doctors, and other healthcare staff exploring non-clinical NHS roles.",
+    "features": [
+      "Live NHS roles and career-path comparison",
+      "Scout answers from hiring and trust data",
+      "Interview prep and application tracking",
+      "Remote MCP server for assistants"
+    ],
+    "faq": [
+      [
+        "Do I need an account to ask Scout?",
+        "The site says no account is needed for the first questions."
+      ],
+      [
+        "What does Career Co-Pilot cost?",
+        "The homepage says free forever, with no credit card. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://careercopilot.academy/"
+    },
+    "mcp": {
+      "endpoint": "https://careercopilot.academy/api/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "None for public tools",
+      "docs": "https://careercopilot.academy/use-your-ai"
+    }
+  },
+  "talk-to-vibe": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://vibe.aero/ai"
+    ],
+    "long": [
+      "Vibe already publishes a live delays map. The MCP server lets Claude, ChatGPT, or Grok ask those same operational questions.",
+      "Private aircraft data stays off unless you opt in for a verified aircraft. Access can be revoked per connected app.",
+      "A separate developer API exists for products that need structured flight data. Conversation use does not require that API."
+    ],
+    "who": "Pilots and dispatch teams who want a spoken or typed briefing from live Vibe data.",
+    "features": [
+      "Remote MCP server for live airport and airspace questions",
+      "OAuth sign-in with Vibe",
+      "Included with paid Vibe plans",
+      "Question caps shared across connected assistants"
+    ],
+    "faq": [
+      [
+        "Is Talk to Vibe free?",
+        "No. Vibe includes it with paid plans. Solo Pilot is 49 dollars a month. Checked 23 Dec 2026."
+      ],
+      [
+        "Can I treat the answer as a clearance?",
+        "No. Vibe says to confirm weather, notices, advisories, and clearances before flying."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://vibe.aero/ai"
+    },
+    "mcp": {
+      "endpoint": "https://vibe.aero/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "Vibe OAuth sign-in",
+      "docs": "https://vibe.aero/ai"
+    }
+  },
+  "rex-chat": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://github.com/gabeperez/rex-chat"
+    ],
+    "long": [
+      "The chat view hides the raw terminal stream so a session is easier to follow on a phone.",
+      "Permission prompts and questions show up as cards. On-screen keys cover arrows, Enter, and Escape.",
+      "Photos and videos open in the phone viewer, and you can get a notice when the agent replies or needs you."
+    ],
+    "who": "Rex users who want to steer a coding agent from a phone without reading a full terminal pane.",
+    "features": [
+      "Chat view for Claude Code, Codex, and Antigravity in Rex",
+      "Tappable permission and question cards",
+      "Phone notices when the agent replies or waits",
+      "Independent open-source add-on"
+    ],
+    "faq": [
+      [
+        "Is rex-chat made by the Rex team?",
+        "No. The launch notes say it is an independent add-on."
+      ],
+      [
+        "What does it cost?",
+        "It is free and open source. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://github.com/gabeperez/rex-chat"
+    }
+  },
+  "yolearn": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.yolearn.ai/"
+    ],
+    "long": [
+      "Lessons follow the school or exam syllabus. The tutor explains out loud and draws on the sketchpad instead of only returning text.",
+      "Practice tools include mock tests, flashcards, and quizzes. Progress tracking covers streaks and subject scores.",
+      "The free plan includes limited Snap and Solve uses, limited tutor chat, and a short live-class trial."
+    ],
+    "who": "Students who want spoken explanations and worked examples aligned to the Indian syllabus.",
+    "features": [
+      "Voice tutor with a digital sketchpad",
+      "Syllabus-aligned notes, quizzes, and mock tests",
+      "Android, iOS, and web apps",
+      "Free plan plus Pro and Elite"
+    ],
+    "faq": [
+      [
+        "Who is YoLearn for?",
+        "The site describes it as a tutor for Classes 1 to 12 and for JEE, NEET, and CUET aspirants."
+      ],
+      [
+        "What does YoLearn cost?",
+        "There is a free student plan. Pro is 999 rupees a year and Elite is 2,999 rupees a year. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://www.yolearn.ai/"
+    }
+  },
+  "cape": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://cape.so/"
+    ],
+    "long": [
+      "A project holds pages, and a page holds frames. Each frame is a self-contained HTML document with its CSS inline.",
+      "Cape runs an MCP server on the Mac. The agent can read the canvas, draw, and change frames while you watch.",
+      "Designs live in a folder on the Mac. You can start without an account. Pro adds generation, sync across Macs, and team editing."
+    ],
+    "who": "Designers and developers who want agent-made screens they can still edit by hand.",
+    "features": [
+      "Native Mac canvas for coding agents",
+      "Frames stored as HTML and CSS",
+      "Local MCP server with free unlimited calls",
+      "Comments and markup the agent can read"
+    ],
+    "faq": [
+      [
+        "Does Cape run on Windows?",
+        "The download page says Windows and Linux are coming soon. The current app needs a recent Mac."
+      ],
+      [
+        "What does Cape cost?",
+        "Local use is free. Cape Pro is 10 dollars a month per editor. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23",
+      "site": "https://cape.so/"
+    }
+  },
   "claude-code-seatbelt": {
     "kind": "lite",
     "src_kind": "site",
@@ -49388,6 +50265,40 @@
       [
         "Is the pack free?",
         "Yes. The collection is MIT licensed. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "automations": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://automations.app/",
+      "https://automations.app/pricing"
+    ],
+    "long": [
+      "Available connections today include Search Console, Google Analytics, and PageSpeed Insights. Other sources such as ads, stores, and email tools are listed as coming soon.",
+      "The same company publishes free marketing skill packs. Those packs are separate from the paid workspace."
+    ],
+    "who": "In-house marketers, SEO teams, and agencies that want one read-only view of marketing data for people and agents.",
+    "features": [
+      "Read-only agent access to connected marketing sources",
+      "Workspaces for a brand or a client",
+      "MCP access on every plan",
+      "Free plan plus Pro and Plus"
+    ],
+    "faq": [
+      [
+        "Can the agent change my ads or site?",
+        "No. The pricing page says every plan is read-only. The agent can read reports but cannot change campaigns, budgets, or the site. Checked 23 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 15 dollars a month when billed yearly. Checked 23 Dec 2026."
       ]
     ],
     "facts": {
@@ -49562,6 +50473,39 @@
       [
         "What does a paid set cost?",
         "Four pictures of one room cost 300 rubles. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
+  "bigcommerce-sales-and-cro-skills": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://github.com/email-marketing-skills-hub/bigcommerce-sales-cro-skills"
+    ],
+    "long": [
+      "One skill ranks the next three tests after a broad store review. Other skills cover popup experiments, coupon profit, funnel diagnosis, and incremental sales from popups.",
+      "The README says audits need a public URL or a screenshot. Access to a private storefront is outside the workflow."
+    ],
+    "who": "Merchants who want a written review of a live BigCommerce page before they change the store.",
+    "features": [
+      "Ten skills for audits, checkout, popups, forms, and email",
+      "URL-specific reviews, including Multi-Storefront checks",
+      "Coupon and popup incrementality checks",
+      "Optional Poptin handoff after a design is approved"
+    ],
+    "faq": [
+      [
+        "Does the pack log into my store?",
+        "No. The README says it includes no connector and does not change a store. Checked 23 Dec 2026."
+      ],
+      [
+        "Is it free?",
+        "Yes. The pack is MIT licensed. Checked 23 Dec 2026."
       ]
     ],
     "facts": {
@@ -50079,6 +51023,46 @@
       "checked": "2026-12-23"
     }
   },
+  "cpfhub-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.cpfhub.io/documentacao/ai/mcp",
+      "https://www.cpfhub.io/precos"
+    ],
+    "long": [
+      "You create an API key, add the MCP address, and send the key in a header. Asking for the account balance does not spend credits.",
+      "A lookup can return a person's name and birth date, or a company's status and partners. Batch jobs are available on the REST API."
+    ],
+    "who": "Developers and operations teams in Brazil who need registry checks inside an assistant.",
+    "features": [
+      "MCP lookups for CPF and CNPJ",
+      "Same credit cost as the REST API",
+      "Free monthly credits",
+      "Identity-check links from the same account"
+    ],
+    "faq": [
+      [
+        "Is the MCP connection free?",
+        "Yes. Connecting is free. Each found record spends credits. Checked 23 Dec 2026."
+      ],
+      [
+        "How many free credits are included?",
+        "The free plan includes 50 credits a month. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    },
+    "mcp": {
+      "endpoint": "https://api.cpfhub.io/mcp",
+      "transport": "Streamable HTTP (remote)",
+      "auth": "API key header",
+      "docs": "https://www.cpfhub.io/documentacao/ai/mcp"
+    }
+  },
   "zsky": {
     "kind": "lite",
     "src_kind": "site",
@@ -50474,6 +51458,39 @@
       "checked": "2026-12-23"
     }
   },
+  "backlink-and-brand-mention-builder": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-23",
+    "sources": [
+      "https://www.agensi.io/skills/backlink-brand-mention-builder-white-hat-seo-geo"
+    ],
+    "long": [
+      "The skill is a downloadable instruction pack, not a hosted SEO agency. The agent still needs your brief and your approval before anything is submitted.",
+      "Agensi is a marketplace of skills. This listing is for one SEO and GEO skill from Thorough Skill Builder."
+    ],
+    "who": "Small businesses and marketers who want a repeatable white-hat listing and mention workflow.",
+    "features": [
+      "One business brief for listings and citations",
+      "Drafts for brand-mention outreach",
+      "Works with several coding and chat agents",
+      "One-time 10 dollar purchase"
+    ],
+    "faq": [
+      [
+        "What does the skill cost?",
+        "The Agensi listing shows 10 dollars. Checked 23 Dec 2026."
+      ],
+      [
+        "Is this a hosted SEO service?",
+        "No. It is a skill you run in your own agent. Checked 23 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-23"
+    }
+  },
   "phoneline": {
     "kind": "lite",
     "src_kind": "site",
@@ -50569,146 +51586,6 @@
       [
         "Is it free?",
         "Yes. The package is MIT licensed. Checked 23 Dec 2026."
-      ]
-    ],
-    "facts": {
-      "checked": "2026-12-23"
-    }
-  },
-  "automations": {
-    "kind": "lite",
-    "src_kind": "site",
-    "cite": true,
-    "updated": "2026-12-23",
-    "sources": [
-      "https://automations.app/",
-      "https://automations.app/pricing"
-    ],
-    "long": [
-      "Available connections today include Search Console, Google Analytics, and PageSpeed Insights. Other sources such as ads, stores, and email tools are listed as coming soon.",
-      "The same company publishes free marketing skill packs. Those packs are separate from the paid workspace."
-    ],
-    "who": "In-house marketers, SEO teams, and agencies that want one read-only view of marketing data for people and agents.",
-    "features": [
-      "Read-only agent access to connected marketing sources",
-      "Workspaces for a brand or a client",
-      "MCP access on every plan",
-      "Free plan plus Pro and Plus"
-    ],
-    "faq": [
-      [
-        "Can the agent change my ads or site?",
-        "No. The pricing page says every plan is read-only. The agent can read reports but cannot change campaigns, budgets, or the site. Checked 23 Dec 2026."
-      ],
-      [
-        "What does Pro cost?",
-        "Pro is 15 dollars a month when billed yearly. Checked 23 Dec 2026."
-      ]
-    ],
-    "facts": {
-      "checked": "2026-12-23"
-    }
-  },
-  "bigcommerce-sales-and-cro-skills": {
-    "kind": "lite",
-    "src_kind": "site",
-    "cite": true,
-    "updated": "2026-12-23",
-    "sources": [
-      "https://github.com/email-marketing-skills-hub/bigcommerce-sales-cro-skills"
-    ],
-    "long": [
-      "One skill ranks the next three tests after a broad store review. Other skills cover popup experiments, coupon profit, funnel diagnosis, and incremental sales from popups.",
-      "The README says audits need a public URL or a screenshot. Access to a private storefront is outside the workflow."
-    ],
-    "who": "Merchants who want a written review of a live BigCommerce page before they change the store.",
-    "features": [
-      "Ten skills for audits, checkout, popups, forms, and email",
-      "URL-specific reviews, including Multi-Storefront checks",
-      "Coupon and popup incrementality checks",
-      "Optional Poptin handoff after a design is approved"
-    ],
-    "faq": [
-      [
-        "Does the pack log into my store?",
-        "No. The README says it includes no connector and does not change a store. Checked 23 Dec 2026."
-      ],
-      [
-        "Is it free?",
-        "Yes. The pack is MIT licensed. Checked 23 Dec 2026."
-      ]
-    ],
-    "facts": {
-      "checked": "2026-12-23"
-    }
-  },
-  "cpfhub-mcp-server": {
-    "kind": "lite",
-    "src_kind": "site",
-    "cite": true,
-    "updated": "2026-12-23",
-    "sources": [
-      "https://www.cpfhub.io/documentacao/ai/mcp",
-      "https://www.cpfhub.io/precos"
-    ],
-    "long": [
-      "You create an API key, add the MCP address, and send the key in a header. Asking for the account balance does not spend credits.",
-      "A lookup can return a person's name and birth date, or a company's status and partners. Batch jobs are available on the REST API."
-    ],
-    "who": "Developers and operations teams in Brazil who need registry checks inside an assistant.",
-    "features": [
-      "MCP lookups for CPF and CNPJ",
-      "Same credit cost as the REST API",
-      "Free monthly credits",
-      "Identity-check links from the same account"
-    ],
-    "faq": [
-      [
-        "Is the MCP connection free?",
-        "Yes. Connecting is free. Each found record spends credits. Checked 23 Dec 2026."
-      ],
-      [
-        "How many free credits are included?",
-        "The free plan includes 50 credits a month. Checked 23 Dec 2026."
-      ]
-    ],
-    "facts": {
-      "checked": "2026-12-23"
-    },
-    "mcp": {
-      "endpoint": "https://api.cpfhub.io/mcp",
-      "transport": "Streamable HTTP (remote)",
-      "auth": "API key header",
-      "docs": "https://www.cpfhub.io/documentacao/ai/mcp"
-    }
-  },
-  "backlink-and-brand-mention-builder": {
-    "kind": "lite",
-    "src_kind": "site",
-    "cite": true,
-    "updated": "2026-12-23",
-    "sources": [
-      "https://www.agensi.io/skills/backlink-brand-mention-builder-white-hat-seo-geo"
-    ],
-    "long": [
-      "The skill is a downloadable instruction pack, not a hosted SEO agency. The agent still needs your brief and your approval before anything is submitted.",
-      "Agensi is a marketplace of skills. This listing is for one SEO and GEO skill from Thorough Skill Builder."
-    ],
-    "who": "Small businesses and marketers who want a repeatable white-hat listing and mention workflow.",
-    "features": [
-      "One business brief for listings and citations",
-      "Drafts for brand-mention outreach",
-      "Works with several coding and chat agents",
-      "One-time 10 dollar purchase"
-    ],
-    "faq": [
-      [
-        "What does the skill cost?",
-        "The Agensi listing shows 10 dollars. Checked 23 Dec 2026."
-      ],
-      [
-        "Is this a hosted SEO service?",
-        "No. It is a skill you run in your own agent. Checked 23 Dec 2026."
       ]
     ],
     "facts": {

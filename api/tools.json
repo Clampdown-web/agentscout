@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-23T05:32:19-08:00",
- "updated": "2026-12-23T05:32:19-08:00",
+ "generated": "2026-12-23T06:23:29-08:00",
+ "updated": "2026-12-23T06:23:29-08:00",
  "last_checked": "2026-12-23",
- "count": 6603,
- "total_tools": 6603,
+ "count": 6624,
+ "total_tools": 6624,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -94186,13 +94186,15 @@
    "website": "https://writenode.app/",
    "github": "",
    "category": "productivity",
-   "description": "writenode is a Chrome extension that captures pages, highlights and voice notes into a personal knowledge base, then answers questions from what you saved.",
+   "description": "Give your browser a memory. writenode remembers what you read, save, write, and think about across the web, so you can pick up where you left off. Notes, highlights, webpages, research, and AI context are connected across sessions.",
    "key_features": [
-    "Freemium",
+    "The Free plan is 0 dollars and includes capture, notes, search, voice, and MCP. Pro is 16 dollars a month or 150 dollars a year after a 7-day trial. Local-First is 129 dollars once if you bring your own keys. Checked 23 Dec 2026.",
     "Active",
-    "Voice & phone calls"
+    "Automate the browser",
+    "Research the web",
+    "Give agents memory"
    ],
-   "pricing": "Freemium",
+   "pricing": "The Free plan is 0 dollars and includes capture, notes, search, voice, and MCP. Pro is 16 dollars a month or 150 dollars a year after a 7-day trial. Local-First is 129 dollars once if you bring your own keys. Checked 23 Dec 2026.",
    "price_tag": "freemium",
    "platforms": [
     "Web"
@@ -94201,7 +94203,6 @@
    "added": "2026-11-05",
    "source": "Submission",
    "goals": [
-    "media",
     "writing"
    ],
    "skill": "no-code",
@@ -94214,7 +94215,9 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "voice & phone calls"
+    "automate the browser",
+    "research the web",
+    "give agents memory"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/writenode.png",
@@ -261432,7 +261435,7 @@
    "website": "https://email-validation.org/integrations/mcp/",
    "github": "",
    "category": "MCP servers",
-   "description": "This connector lets an assistant verify an email address through the Email Validation service, over a hosted Streamable HTTP MCP server with OAuth 2.1 sign-in or an API key. Each check returns a deterministic status, a reason and a recommended action, so the assistant can act on the answer instead of guessing. New accounts get up to 500 one-time free signup credits (100 with a free email provider), and a sandbox address tests the setup without spending credits. After that it is pay as you go: a starter pack is 22 dollars for 10,000 credits, and credits last 24 months.",
+   "description": "This connector lets an assistant verify an email address through the Email Validation service, over a hosted Streamable HTTP MCP server with OAuth 2.1 sign-in or an API key. Each completed email check returns a status, a reason and a recommended action, so the assistant can act on the answer instead of guessing. New accounts get up to 500 one-time free signup credits (100 with a free email provider), and a sandbox address tests the setup without spending credits. After that it is pay as you go: a starter pack is 22 dollars for 10,000 credits, and credits last 24 months.",
    "key_features": [
     "Paid, pay as you go. New accounts get up to 500 one-time free signup credits (100 with a free email provider); the sandbox is a free test address, not an ongoing free live plan. A starter credit pack is 22 dollars for 10,000 credits, larger packs lower the per-check cost, and credits expire after 24 months. Unknown results are free and do not use a credit. Checked 16 Dec 2026.",
     "Active",
@@ -275978,12 +275981,11 @@
    "website": "https://www.goxeedealer.com/",
    "github": "",
    "category": "voice",
-   "description": "Goxee Dealer is dealership software whose voice agent answers shoppers when the team is busy or closed. The agent can confirm a vehicle is available, send photos, note a trade-in, and offer test-drive times for a salesperson to confirm. The same product line includes video calls, phone follow-up, inventory tools, and a photo booth for listing shots. Pricing is arranged with the dealership rather than listed as a public monthly plan.",
+   "description": "Goxee Dealer is dealership software whose voice agent answers shoppers when the team is busy or closed. The agent can confirm a vehicle is available, send photos, record trade-in details, and take test-drive requests for dealership staff to approve before confirmation. Pre-qualification guidance can remind shoppers what paperwork to bring for dealership review. The same product line includes video calls, phone follow-up, inventory tools, and a photo booth for listing shots. Pricing is arranged with the dealership rather than listed as a public monthly plan.",
    "key_features": [
     "The public site asks dealerships to book a demo and does not list a monthly price. Checked 19 Dec 2026.",
     "Active",
-    "Voice & phone calls",
-    "Sales & support"
+    "Voice & phone calls"
    ],
    "pricing": "The public site asks dealerships to book a demo and does not list a monthly price. Checked 19 Dec 2026.",
    "price_tag": "paid",
@@ -276006,8 +276008,7 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "voice & phone calls",
-    "sales & support"
+    "voice & phone calls"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/goxee-dealer-voice-agent.png",
@@ -277611,6 +277612,884 @@
    "page": "https://agentscouthq.com/tools/testmu-embody.html",
    "maker_submitted": true,
    "submitted": "2026-12-21"
+  },
+  {
+   "name": "Google Search Console MCP",
+   "slug": "google-search-console-mcp",
+   "url": "https://search.google.com/search-console",
+   "website": "https://search.google.com/search-console",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Google Search Console MCP is Google's remote server for Search Console. An assistant can list the properties on a signed-in account and pull clicks, impressions, click-through rate, and average position. A generative AI scope returns clicks and impressions from AI Overviews and AI Mode by page or by day, going back to 18 May. The server does not break AI traffic down by query, and it has no URL inspection or sitemap tools.",
+   "key_features": [
+    "Free to use with a Google Search Console account. Access needs Google sign-in with read-only Search Console permission. Checked 23 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "Free to use with a Google Search Console account. Access needs Google sign-in with read-only Search Console permission. Checked 23 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "MCP registry",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/google-search-console-mcp.png",
+   "page": "https://agentscouthq.com/tools/google-search-console-mcp.html"
+  },
+  {
+   "name": "Things MCP",
+   "slug": "things-mcp",
+   "url": "https://culturedcode.com/things/",
+   "website": "https://culturedcode.com/things/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Things MCP is Cultured Code's official way to connect Things to an AI app. A local Mac server can read, create, and organize to-dos and projects. A cloud server can add new items from ChatGPT, Claude, or Grok, including on a phone. Both connections stay off until you turn them on, and they need Things 3.26 or later.",
+   "key_features": [
+    "Things is a one-time App Store purchase for each platform, not a subscription. The Mac app has a 15-day trial. US App Store prices were 9.99 dollars on iPhone, 19.99 dollars on iPad, and 49.99 dollars on Mac. Checked 23 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Things is a one-time App Store purchase for each platform, not a subscription. The Mac app has a 15-day trial. US App Store prices were 9.99 dollars on iPhone, 19.99 dollars on iPad, and 49.99 dollars on Mac. Checked 23 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/things-mcp.png",
+   "page": "https://agentscouthq.com/tools/things-mcp.html"
+  },
+  {
+   "name": "Pitch MCP",
+   "slug": "pitch-mcp",
+   "url": "https://pitch.com/mcp",
+   "website": "https://pitch.com/mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Pitch MCP lets an assistant work inside a Pitch workspace. It can find a deck, draft or edit slides, create a share link, and read how people engaged with that link. You sign in with your Pitch account, and the assistant only sees what you can already open. Creating and editing through the connector uses the AI tool's own usage, not Pitch AI credits.",
+   "key_features": [
+    "The Free plan is 0 dollars and includes creating and editing through MCP. Plus is 13 dollars a month when paid yearly, Team is 19 dollars, and Business is 25 dollars. Checked 23 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The Free plan is 0 dollars and includes creating and editing through MCP. Plus is 13 dollars a month when paid yearly, Team is 19 dollars, and Business is 25 dollars. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/pitch-mcp.png",
+   "page": "https://agentscouthq.com/tools/pitch-mcp.html"
+  },
+  {
+   "name": "Screpy SEO MCP",
+   "slug": "screpy-seo-mcp",
+   "url": "https://screpy.com/feature/seo-mcp/",
+   "website": "https://screpy.com/feature/seo-mcp/",
+   "github": "https://github.com/screpylabs/seo-mcp",
+   "category": "MCP servers",
+   "description": "Screpy SEO MCP is the hosted server that connects an assistant to your Screpy projects. After you sign in, it can list the sites you can open and answer questions about crawls, Search Console, saved rankings, backlinks, and page health. You add the remote server in a compatible client. A Screpy API key does not authorize the connection.",
+   "key_features": [
+    "Screpy plans are paid after a 7-day trial. Pro was 11 dollars a month on the yearly welcome offer, Max was 26 dollars, and Ultra was 51 dollars. Checked 23 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Screpy plans are paid after a 7-day trial. Pro was 11 dollars a month on the yearly welcome offer, Max was 26 dollars, and Ultra was 51 dollars. Checked 23 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/screpy-seo-mcp.png",
+   "page": "https://agentscouthq.com/tools/screpy-seo-mcp.html"
+  },
+  {
+   "name": "Lelu",
+   "slug": "lelu",
+   "url": "https://lelu-ai.com/",
+   "website": "https://lelu-ai.com/",
+   "github": "https://github.com/Lelu-ai/lelu",
+   "category": "security & governance",
+   "description": "Lelu is an open-source authorization engine for AI agents. Before an agent runs a tool, Lelu can allow it, block it, send it to a person, or swap in a safer action. The Claude Code plugin starts in record-only mode, and you turn blocking on when you are ready. The same engine can sit in front of other agents and MCP servers.",
+   "key_features": [
+    "Free and MIT licensed. The local engine runs on your machine with no account. Checked 23 Dec 2026.",
+    "Active",
+    "107 GitHub stars",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Free and MIT licensed. The local engine runs on your machine with no account. Checked 23 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "Lelu-ai/lelu",
+   "github_stars": 107,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/lelu.png",
+   "page": "https://agentscouthq.com/tools/lelu.html"
+  },
+  {
+   "name": "Tembo Bots",
+   "slug": "tembo-bots",
+   "url": "https://www.tembo.io/bots",
+   "website": "https://www.tembo.io/bots",
+   "github": "",
+   "category": "coding",
+   "description": "Tembo Bots are AI teammates you hire for a job, not a single prompt. A Bot plans the work, starts coding-agent sessions, reviews what comes back, and reports in chat or Slack. Roles include QA, on-call, migrations, and docs. Bots run on the coding agents and model subscriptions the team already uses.",
+   "key_features": [
+    "Tembo offers a 7-day Max trial, then Pro at 60 dollars a month or Max at 200 dollars a month. Plans are priced per workspace. Checked 23 Dec 2026.",
+    "Active",
+    "Write code",
+    "Voice & phone calls"
+   ],
+   "pricing": "Tembo offers a 7-day Max trial, then Pro at 60 dollars a month or Max at 200 dollars a month. Plans are priced per workspace. Checked 23 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/tembo-bots.png",
+   "page": "https://agentscouthq.com/tools/tembo-bots.html"
+  },
+  {
+   "name": "OpenWaka",
+   "slug": "openwaka",
+   "url": "https://openwaka.com/",
+   "website": "https://openwaka.com/",
+   "github": "https://github.com/openwaka/openwaka",
+   "category": "business agents",
+   "description": "OpenWaka is an open-source AI coworker a whole team can share. You ask Waka in Slack, WhatsApp, Telegram, or the web, and it can pull a sales report, check stock, or research competitors. It asks before sending mail, taking payment, or deleting data. You can use the hosted app or run the source yourself.",
+   "key_features": [
+    "The hosted Free plan starts with credits and needs no card. Self-hosting has no platform fee; you pay for hosting, models, and tools. Checked 23 Dec 2026.",
+    "Active",
+    "291 GitHub stars",
+    "Write code",
+    "Research the web",
+    "Sales & support"
+   ],
+   "pricing": "The hosted Free plan starts with credits and needs no card. Self-hosting has no platform fee; you pay for hosting, models, and tools. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "openwaka/openwaka",
+   "github_stars": 291,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "write code",
+    "research the web",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/openwaka.png",
+   "page": "https://agentscouthq.com/tools/openwaka.html"
+  },
+  {
+   "name": "Recupra",
+   "slug": "recupra",
+   "url": "https://recupra.com/",
+   "website": "https://recupra.com/",
+   "github": "",
+   "category": "healthcare & biotech",
+   "description": "Recupra is a clinic scheduling agent that calls and texts patients when a slot opens or a visit is missed. It books the new time straight into the EHR and only charges when a visit is booked. Clinics connect the system they already run. Outreach stays inside the hours and caps the clinic sets.",
+   "key_features": [
+    "No monthly fee. Example rates are 25 dollars for a cancelled slot filled from the waitlist, 25 dollars for a recovered no-show, and 40 dollars for a lapsed patient brought back. Checked 23 Dec 2026.",
+    "Active",
+    "Voice & phone calls"
+   ],
+   "pricing": "No monthly fee. Example rates are 25 dollars for a cancelled slot filled from the waitlist, 25 dollars for a recovered no-show, and 40 dollars for a lapsed patient brought back. Checked 23 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/recupra.png",
+   "page": "https://agentscouthq.com/tools/recupra.html"
+  },
+  {
+   "name": "Morse Feed MCP",
+   "slug": "morse-feed-mcp",
+   "url": "https://morsefeed.com/bots",
+   "website": "https://morsefeed.com/bots",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Morse Feed MCP is a remote server that lets an agent draft cross-posts for a person's Morse Feed account. The agent can list connected networks, write a draft, and check status. By default it cannot publish. Scheduling needs the owner's permission and a paid plan. Posting to X is billed separately from a prepaid balance.",
+   "key_features": [
+    "The free plan includes one bot and three free test crossposts. Creator Pro is 5.99 dollars a month. Agent MCP is 9.99 dollars a month or 99 dollars a year for up to 6 bots. Checked 23 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The free plan includes one bot and three free test crossposts. Creator Pro is 5.99 dollars a month. Agent MCP is 9.99 dollars a month or 99 dollars a year for up to 6 bots. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "X launch",
+   "goals": [
+    "automation",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/morse-feed-mcp.png",
+   "page": "https://agentscouthq.com/tools/morse-feed-mcp.html"
+  },
+  {
+   "name": "NSE MCP",
+   "slug": "nse-mcp",
+   "url": "https://www.nseindia.com/nse-mcp",
+   "website": "https://www.nseindia.com/nse-mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "NSE MCP is the National Stock Exchange of India's official pair of remote servers for cash-market data. An assistant can look up end-of-day history, quotes, movers, breadth, and corporate actions in plain language. No account or API key is required. NSE says the data is for information and learning, not trading advice or commercial products.",
+   "key_features": [
+    "Free. NSE says there is nothing to register for and no API key. Checked 23 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "Free. NSE says there is nothing to register for and no API key. Checked 23 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "X launch",
+   "goals": [
+    "automation",
+    "crypto"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/nse-mcp.png",
+   "page": "https://agentscouthq.com/tools/nse-mcp.html"
+  },
+  {
+   "name": "Boski",
+   "slug": "boski",
+   "url": "https://boski.ai/",
+   "website": "https://boski.ai/",
+   "github": "",
+   "category": "personal agents",
+   "description": "Boski is a personal shopping agent. You tell it what you want, and it looks across shops, compares the total including delivery, and checks out in its own browser. Every payment waits for your approval. It can also watch a wishlist and ask when a saved item drops in price.",
+   "key_features": [
+    "Boski is free to start, with a weekly usage allowance. The Regular plan is 5 dollars a week for a larger allowance, with optional credit packs. Checked 23 Dec 2026.",
+    "Active",
+    "Automate the browser"
+   ],
+   "pricing": "Boski is free to start, with a weekly usage allowance. The Regular plan is 5 dollars a week for a larger allowance, with optional credit packs. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/boski.png",
+   "page": "https://agentscouthq.com/tools/boski.html"
+  },
+  {
+   "name": "MitCad",
+   "slug": "mitcad",
+   "url": "https://mitcad.org/",
+   "website": "https://mitcad.org/",
+   "github": "https://github.com/mitcad/Mitcad",
+   "category": "3D & concept art",
+   "description": "MitCad is a free, open-source parametric CAD app for Windows, Linux, and macOS. You sketch with constraints, build features on a timeline, and change a dimension later. A local MCP server lets an agent create and edit models, either headless or against the open desktop app.",
+   "key_features": [
+    "Free and open source under the MIT license. Checked 23 Dec 2026.",
+    "Active",
+    "902 GitHub stars"
+   ],
+   "pricing": "Free and open source under the MIT license. Checked 23 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "X launch",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "mitcad/Mitcad",
+   "github_stars": 902,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "3D & concept art"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mitcad.png",
+   "page": "https://agentscouthq.com/tools/mitcad.html"
+  },
+  {
+   "name": "Didaskalia",
+   "slug": "didaskalia",
+   "url": "https://didaskalia.app/",
+   "website": "https://didaskalia.app/",
+   "github": "",
+   "category": "education & tutoring",
+   "description": "Didaskalia is a library for reading and searching Greek and Latin texts, with dictionaries and word morphology. An assistant can connect over MCP, search the corpus, and cite the edition behind a passage. Reading on the site needs no account. Connecting an assistant uses a free account and a personal address.",
+   "key_features": [
+    "Reading on the site is free. A free account includes a daily MCP request allowance. A Pro plan removes that daily cap. Checked 23 Dec 2026.",
+    "Active",
+    "Build an agent",
+    "Research the web",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Reading on the site is free. A free account includes a daily MCP request allowance. A Pro plan removes that daily cap. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "X launch",
+   "goals": [
+    "research"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "build an agent",
+    "research the web",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/didaskalia.png",
+   "page": "https://agentscouthq.com/tools/didaskalia.html"
+  },
+  {
+   "name": "Tinct AI",
+   "slug": "tinct-ai",
+   "url": "https://www.tinct.ai/",
+   "website": "https://www.tinct.ai/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "Tinct AI builds a landing page for each ad, segment, or target account. An agent drafts the page from your site and campaign, keeps the brand, and lets you edit in chat. It can plug into Google Ads, ChatGPT Ads, and a CRM. Paid Pro plans add an API and MCP server for your own agents.",
+   "key_features": [
+    "The Free plan is 0 euros a month with 30 credits, unlimited pages, and no card. Starter and Pro add credits, and Pro adds the API and MCP server. Checked 23 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The Free plan is 0 euros a month with 30 credits, unlimited pages, and no card. Starter and Pro add credits, and Pro adds the API and MCP server. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/tinct-ai.png",
+   "page": "https://agentscouthq.com/tools/tinct-ai.html"
+  },
+  {
+   "name": "Agent Inside",
+   "slug": "agent-inside",
+   "url": "https://docs.rdlabo.dev/projects/agent-inside",
+   "website": "https://docs.rdlabo.dev/projects/agent-inside",
+   "github": "https://github.com/rdlabo-dev/agent-inside",
+   "category": "agent infra",
+   "description": "Agent Inside is an open-source kit for putting an assistant inside an app and exposing the same tools over MCP. You define the lookups and permission rules once. The in-app chat uses the signed-in session. An outside client calls the MCP server with its own token. Writes can wait for an approval check.",
+   "key_features": [
+    "Free and MIT licensed. Checked 23 Dec 2026.",
+    "Active",
+    "342 GitHub stars",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Free and MIT licensed. Checked 23 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "X launch",
+   "goals": [
+    "automation",
+    "crypto",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "rdlabo-dev/agent-inside",
+   "github_stars": 342,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agent-inside.png",
+   "page": "https://agentscouthq.com/tools/agent-inside.html"
+  },
+  {
+   "name": "Simplio3D",
+   "slug": "simplio3d",
+   "url": "https://www.simplio3d.com/",
+   "website": "https://www.simplio3d.com/",
+   "github": "",
+   "category": "3D & concept art",
+   "description": "Simplio3D is a no-code 3D product configurator. You upload a model, set the options customers can change, add rules and prices, and publish the result on a website, Shopify, or WooCommerce. An assistant can audit a project, and an MCP connection lets Claude work with real projects under the permissions you grant.",
+   "key_features": [
+    "Every account starts with a 30-day Pro trial and no card. After that, plans start at 29 dollars a month. Checked 23 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Every account starts with a 30-day Pro trial and no card. After that, plans start at 29 dollars a month. Checked 23 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "X launch",
+   "goals": [
+    "media",
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "3D & concept art"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/simplio3d.png",
+   "page": "https://agentscouthq.com/tools/simplio3d.html"
+  },
+  {
+   "name": "Career Co-Pilot",
+   "slug": "career-co-pilot",
+   "url": "https://careercopilot.academy/",
+   "website": "https://careercopilot.academy/",
+   "github": "",
+   "category": "HR & recruiting",
+   "description": "Career Co-Pilot is a career site for healthcare professionals moving beyond the bedside. Scout, the built-in advisor, answers from NHS hiring data, trust papers, and inspection records. You can compare paths, browse live roles, and prepare for an interview. The first questions need no account.",
+   "key_features": [
+    "The site says it is free forever and needs no credit card. Checked 23 Dec 2026.",
+    "Active",
+    "Research the web",
+    "Sales & support"
+   ],
+   "pricing": "The site says it is free forever and needs no credit card. Checked 23 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "MCP registry",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/career-co-pilot.png",
+   "page": "https://agentscouthq.com/tools/career-co-pilot.html"
+  },
+  {
+   "name": "Talk to Vibe",
+   "slug": "talk-to-vibe",
+   "url": "https://vibe.aero/ai",
+   "website": "https://vibe.aero/ai",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Talk to Vibe is Vibe's remote server for live US airport and airspace questions. An assistant can compare departure windows, check arrival demand, and ask about delays, weather, and flow limits. The connector is included with a paid Vibe plan and signs in with OAuth. Pilots still need to confirm weather, notices, and clearances before flying.",
+   "key_features": [
+    "Talk to Vibe is included with paid Vibe plans. Solo Pilot is 49 dollars a month. Paid plans include 40 questions an hour and 100 a day. Checked 23 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Talk to Vibe is included with paid Vibe plans. Solo Pilot is 49 dollars a month. Paid plans include 40 questions an hour and 100 a day. Checked 23 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "MCP registry",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/talk-to-vibe.png",
+   "page": "https://agentscouthq.com/tools/talk-to-vibe.html"
+  },
+  {
+   "name": "rex-chat",
+   "slug": "rex-chat",
+   "url": "https://github.com/gabeperez/rex-chat",
+   "website": "https://github.com/gabeperez/rex-chat",
+   "github": "https://github.com/gabeperez/rex-chat",
+   "category": "coding",
+   "description": "rex-chat turns a Claude Code, Codex, or Antigravity pane in Rex into a plain chat. Questions and permission prompts become cards you can tap, and the agent keeps running in the terminal underneath. It is a free, open-source add-on and is not made by the Rex team.",
+   "key_features": [
+    "Free and open source under the MIT license. Checked 23 Dec 2026.",
+    "Active",
+    "11 GitHub stars",
+    "Write code"
+   ],
+   "pricing": "Free and open source under the MIT license. Checked 23 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "gabeperez/rex-chat",
+   "github_stars": 11,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/rex-chat.png",
+   "page": "https://agentscouthq.com/tools/rex-chat.html"
+  },
+  {
+   "name": "YoLearn",
+   "slug": "yolearn",
+   "url": "https://www.yolearn.ai/",
+   "website": "https://www.yolearn.ai/",
+   "github": "",
+   "category": "education & tutoring",
+   "description": "YoLearn is an AI tutor for Indian school classes and for JEE, NEET, and CUET prep. A student can talk to the tutor by voice while it works through a problem on a sketchpad. The same account includes notes, mock tests, flashcards, and quizzes. Apps are available on Android, iOS, and the web.",
+   "key_features": [
+    "The student Free plan is 0 rupees a month. Pro is 999 rupees a year, and Elite is 2,999 rupees a year. Checked 23 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Sales & support"
+   ],
+   "pricing": "The student Free plan is 0 rupees a month. Pro is 999 rupees a year, and Elite is 2,999 rupees a year. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "media",
+    "research"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/yolearn.png",
+   "page": "https://agentscouthq.com/tools/yolearn.html"
+  },
+  {
+   "name": "Cape",
+   "slug": "cape",
+   "url": "https://cape.so/",
+   "website": "https://cape.so/",
+   "github": "",
+   "category": "graphic design & branding",
+   "description": "Cape is a Mac design canvas for coding agents. You ask Claude Code, Cursor, or Codex for a screen, and the agent draws editable frames as HTML and CSS while you watch. You can select a layer, leave a comment, and ask the agent to turn the frame into a component. Local files and MCP calls are free.",
+   "key_features": [
+    "Cape is free on your Mac, with unlimited files and MCP calls. Cape Pro is 10 dollars a month per editor for image and SVG generation, sync, and team editing. Checked 23 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Cape is free on your Mac, with unlimited files and MCP calls. Cape Pro is 10 dollars a month per editor for image and SVG generation, sync, and team editing. Checked 23 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-23",
+   "added": "2026-12-23",
+   "source": "Product Hunt",
+   "goals": [
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "graphic design & branding"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/cape.png",
+   "page": "https://agentscouthq.com/tools/cape.html"
   },
   {
    "name": "Claude Code Seatbelt",

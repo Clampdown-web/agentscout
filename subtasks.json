@@ -9069,8 +9069,9 @@
 ],
 "nafy-ai": [],
 "writenode": [
-"vector-rag",
-"voice-phone"
+"agent-memory",
+"research-agents",
+"browser-automation"
 ],
 "image-to-image": [
 "ide-agents",
@@ -24116,6 +24117,103 @@
 "sandboxes",
 "stem-separation",
 "mobile"
+],
+"google-search-console-mcp": [],
+"things-mcp": [
+"voice-phone",
+"local-models"
+],
+"pitch-mcp": [
+"video-editing",
+"vocal-tuning"
+],
+"screpy-seo-mcp": [
+"marketing-agents",
+"web-scraping",
+"agent-auth"
+],
+"lelu": [
+"trading-agents",
+"agent-auth",
+"mcp-servers"
+],
+"tembo-bots": [
+"ai-sre",
+"testing-qa",
+"planning-tasks",
+"voice-phone",
+"chat-app-agents"
+],
+"openwaka": [
+"agent-payments",
+"chat-app-agents",
+"sales-agents",
+"research-agents"
+],
+"recupra": [
+"voice-phone"
+],
+"morse-feed-mcp": [
+"planning-tasks",
+"guardrails",
+"stem-separation"
+],
+"nse-mcp": [
+"trading-agents"
+],
+"boski": [
+"agent-payments",
+"browser-automation"
+],
+"mitcad": [
+"browser-automation",
+"computer-use",
+"mcp-servers",
+"local-models",
+"video-editing"
+],
+"didaskalia": [
+"agent-frameworks",
+"video-editing"
+],
+"tinct-ai": [
+"planning-tasks",
+"sales-agents",
+"marketing-agents",
+"mcp-servers",
+"video-editing"
+],
+"agent-inside": [
+"voice-phone",
+"guardrails",
+"mcp-servers",
+"rules-config"
+],
+"simplio3d": [
+"guardrails",
+"no-code-apps",
+"rules-config"
+],
+"career-co-pilot": [
+"research-agents"
+],
+"talk-to-vibe": [
+"planning-tasks"
+],
+"rex-chat": [
+"guardrails",
+"terminal-agents"
+],
+"yolearn": [
+"voice-phone",
+"mobile"
+],
+"cape": [
+"voice-phone",
+"computer-use",
+"local-models",
+"video-editing",
+"images-design"
 ],
 "claude-code-seatbelt": [
 "guardrails",

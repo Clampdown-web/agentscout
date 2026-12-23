@@ -11,7 +11,7 @@
  },
  "scope": {
   "artifact_date": "2026-12-23",
-  "artifact_tools": 6603
+  "artifact_tools": 6624
  },
  "not_measured": [],
  "subject": "current-live",
@@ -28,9 +28,9 @@
  "pages": [
   {
    "url": "https://agentscouthq.com/",
-   "lcp_ms": 436.0,
+   "lcp_ms": 556.0,
    "cls": 0.03805634418806434,
-   "ttfb_ms": 79.1000000005588,
+   "ttfb_ms": 201.89999999850988,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -38,9 +38,9 @@
   },
   {
    "url": "https://agentscouthq.com/bot-store/",
-   "lcp_ms": 228.0,
+   "lcp_ms": 340.0,
    "cls": 0.0,
-   "ttfb_ms": 130.40000000037253,
+   "ttfb_ms": 215.5,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -48,9 +48,9 @@
   },
   {
    "url": "https://agentscouthq.com/videos/",
-   "lcp_ms": 348.0,
+   "lcp_ms": 524.0,
    "cls": 0.0,
-   "ttfb_ms": 169.69999999925494,
+   "ttfb_ms": 287.5,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -58,9 +58,9 @@
   },
   {
    "url": "https://agentscouthq.com/bot-templates/",
-   "lcp_ms": 428.0,
+   "lcp_ms": 420.0,
    "cls": 0.024266006319519775,
-   "ttfb_ms": 236.29999999981374,
+   "ttfb_ms": 154.2000000011176,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -68,9 +68,9 @@
   },
   {
    "url": "https://agentscouthq.com/mcp/",
-   "lcp_ms": 328.0,
+   "lcp_ms": 428.0,
    "cls": 0.0,
-   "ttfb_ms": 192.70000000018626,
+   "ttfb_ms": 242.0,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -78,9 +78,9 @@
   },
   {
    "url": "https://agentscouthq.com/tools/noteboxd.html",
-   "lcp_ms": 328.0,
+   "lcp_ms": 336.0,
    "cls": 0.0006741759535659435,
-   "ttfb_ms": 158.0,
+   "ttfb_ms": 146.5,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -88,9 +88,9 @@
   },
   {
    "url": "https://agentscouthq.com/submit.html?notrack=1",
-   "lcp_ms": 240.0,
+   "lcp_ms": 340.0,
    "cls": 0.00538139558481145,
-   "ttfb_ms": 64.70000000018626,
+   "ttfb_ms": 140.0,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
