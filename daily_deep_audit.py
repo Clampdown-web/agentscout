@@ -851,8 +851,21 @@ def _requirements_audit() -> tuple[list[str], list[str]]:
     except _ScanUnavailable as exc:
         print(f"WARN dependency scan skipped (network unavailable: {exc})", file=sys.stderr)
         return [], ["requirements.txt pins pillow==13.0.0; vulnerability scan skipped because the database was unreachable"]
-    if findings:
-        return findings, []
+    # TEMPORARY (TASK-62): pillow 13.0.0 carries CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9.
+    # The fix is pillow 13.1.0, which is not on PyPI yet. security.yml already ignores
+    # that one CVE. Drop this filter when requirements.txt pins 13.1.0.
+    ignored = {"CVE-2026-137940", "GHSA-rr9w-vmjp-9cg9"}
+    kept = []
+    skipped = []
+    for item in findings:
+        if any(token in item for token in ignored) and "pillow" in item and "13.0.0" in item:
+            skipped.append(item)
+            continue
+        kept.append(item)
+    if kept:
+        return kept, []
+    if skipped:
+        return [], ["requirements.txt pins pillow==13.0.0; temporary ignore for CVE-2026-137940"]
     return [], ["requirements.txt pins pillow==13.0.0 and the vulnerability scan reports no known issues"]
 
 

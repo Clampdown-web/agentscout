@@ -335,7 +335,7 @@
   "pricing": "See site"
  },
  "affixio": {
-  "link": "Error",
+  "link": "OK",
   "name": "AffixIO",
   "pricing": "See site"
  },
@@ -1035,7 +1035,7 @@
   "pricing": "See site"
  },
  "amalgix-document-intelligence": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Amalgix Document Intelligence",
   "pricing": "See site"
  },
@@ -6575,7 +6575,7 @@
   "pricing": "Open source"
  },
  "g-maps-crawl": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "G Maps Crawl",
   "pricing": "Freemium"
  },
@@ -6955,7 +6955,7 @@
   "pricing": "See site"
  },
  "godavaii-health-ai": {
-  "link": "Error",
+  "link": "OK",
   "name": "GoDavaii Health AI",
   "pricing": "See site"
  },
@@ -7028,6 +7028,11 @@
   "link": "OK",
   "name": "Google Maps Scraper",
   "pricing": "See site"
+ },
+ "google-search-console-mcp": {
+  "link": "OK",
+  "name": "Google Search Console MCP",
+  "pricing": "Free"
  },
  "google-tag-manager-mcp-server": {
   "link": "OK",
@@ -7670,7 +7675,7 @@
   "pricing": "Open source"
  },
  "homeshared": {
-  "link": "OK",
+  "link": "Error",
   "name": "HomeShared",
   "pricing": "See site"
  },
@@ -9025,7 +9030,7 @@
   "pricing": "See site"
  },
  "kosmodrom": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Kosmodrom",
   "pricing": "See site"
  },
@@ -11114,6 +11119,11 @@
   "name": "Morse Code Translator",
   "pricing": "Free"
  },
+ "morse-feed-mcp": {
+  "link": "OK",
+  "name": "Morse Feed MCP",
+  "pricing": "Freemium"
+ },
  "mosaiden-souq": {
   "link": "OK",
   "name": "Mosaiden Souq \u2014 \u0633\u0648\u0642 \u0627\u0644\u0645\u0633\u0627\u0639\u062f\u064a\u0646",
@@ -11620,7 +11630,7 @@
   "pricing": "Open source + cloud"
  },
  "nl-ledger": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "NL Ledger",
   "pricing": "See site"
  },
@@ -11803,6 +11813,11 @@
   "link": "OK",
   "name": "Npcpy",
   "pricing": "Open source"
+ },
+ "nse-mcp": {
+  "link": "OK",
+  "name": "NSE MCP",
+  "pricing": "Free"
  },
  "nuberea": {
   "link": "OK",
@@ -13078,6 +13093,11 @@
   "link": "OK",
   "name": "PiPic Integration Guide",
   "pricing": "See site"
+ },
+ "pitch-mcp": {
+  "link": "OK",
+  "name": "Pitch MCP",
+  "pricing": "Freemium"
  },
  "pitchboost": {
   "link": "OK",
@@ -14989,6 +15009,11 @@
   "name": "ScrapingBee",
   "pricing": "See site"
  },
+ "screpy-seo-mcp": {
+  "link": "OK",
+  "name": "Screpy SEO MCP",
+  "pricing": "Paid"
+ },
  "scrumboy": {
   "link": "OK",
   "name": "Scrumboy",
@@ -15629,6 +15654,11 @@
   "name": "Talk to Figma MCP",
   "pricing": "Open source"
  },
+ "talk-to-vibe": {
+  "link": "OK",
+  "name": "Talk to Vibe",
+  "pricing": "Paid"
+ },
  "tanatasa-beauty-mcp": {
   "link": "OK",
   "name": "Tanatasa Beauty MCP",
@@ -15705,7 +15735,7 @@
   "pricing": "Open source"
  },
  "testmu-embody": {
-  "link": "not checked",
+  "link": "OK",
   "name": "TestMu Embody",
   "pricing": "Freemium"
  },
@@ -15728,6 +15758,11 @@
   "link": "OK",
   "name": "Thesvg",
   "pricing": "Open source"
+ },
+ "things-mcp": {
+  "link": "OK",
+  "name": "Things MCP",
+  "pricing": "Paid"
  },
  "thiri-chord-intelligence": {
   "link": "OK",
