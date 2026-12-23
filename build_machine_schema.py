@@ -62,11 +62,21 @@ CREDIT_CONTEXT_RE = re.compile(
     r"free\s+credits?\s*\("
     r")"
 )
+AMOUNT = r"(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)"
 PLAN_PRICE_RE = re.compile(
-    r"(?:US)?\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)"
-    r"(?:\s*/\s*(?:mo|month|user|seat|yr|year)|\s+(?:a|per)\s+month)",
+    rf"(?:(?:US)?\$|USD\s*)\s*{AMOUNT}"
+    r"(?:\s*/\s*(?:mo|month|user|seat|yr|year)|\s+(?:a|per)\s+month|\s+monthly\b)",
     re.I,
 )
+MONTHLY_PREFIX_RE = re.compile(
+    rf"(?i)\bmonthly\s+(?:(?:US)?\$|USD\s*)\s*{AMOUNT}"
+)
+PAREN_MONTHLY_RE = re.compile(r"\(([^)]*\bmonthly\b[^)]*)\)", re.I)
+YEARLY_MONTHLY_OFFER_RE = re.compile(
+    rf"(?i)(?:(?:US)?\$|USD\s*)\s*{AMOUNT}\s*/\s*(?:user/)?mo(?:nth)?\s+yearly\s*"
+    rf"\(\s*(?:(?:US)?\$|USD\s*)\s*{AMOUNT}\s+monthly\)"
+)
+OPTIONAL_ADDON_RE = re.compile(r"(?i)\boptional\b.{0,48}\badd-?ons?\b")
 NON_USD_RE = re.compile(r"(?i)\b(usdc|usdt|eur|€|gbp|£)\b")
 
 
@@ -156,7 +166,9 @@ def _zero_is_fee_trial_or_credit(text):
     blob = text or ""
     for match in re.finditer(r"\$0(?!\.\d)", blob):
         window = blob[max(0, match.start() - 36) : match.end() + 36].lower()
-        if re.search(r"fee|trial|preview|credit|no \$0|until", window):
+        if re.search(r"fee|trial|preview|no \$0|until", window):
+            return True
+        if re.search(r"\$0\s+(?:of\s+|in\s+)?(?:free\s+)?credits?", window):
             return True
     return False
 
@@ -174,15 +186,19 @@ def _positive_ongoing_free(text):
         window = blob[max(0, match.start() - 28) : match.end() + 28]
         if NEGATED_FREE_RE.search(window):
             continue
-        after = blob[match.end() : match.end() + 28]
-        if re.search(r"(?i)^\s*(\d+[-\s]?(hour|day|second)|trial|preview|demo|credits?|azure\b)", after):
+        after = blob[match.end() : match.end() + 36]
+        if re.search(r"(?i)^\s*(\d+[-\s]?(hour|day|second)|trial|preview|demo|credits?|azure\b|starter\s+(?:credits?|access))", after):
             continue
         if match.group(0).lower().startswith("$0") and _zero_is_fee_trial_or_credit(window):
             continue
         return True
-    if re.search(r"(?i)\$0(?!\.\d)", blob) and not _zero_is_fee_trial_or_credit(blob) and not NEGATED_FREE_RE.search(blob):
-        if re.search(r"(?i)free\s+(plan|tier)|\$0(?!\.\d)\s*/\s*mo|free forever", blob):
-            return True
+    if re.search(r"(?i)\b\d+\s+free\s+\w+\s+a\s+day\b|\bfree daily quota\b|\bfree allowance\b", blob):
+        return True
+    for match in re.finditer(r"\$0(?!\.\d)", blob):
+        window = blob[max(0, match.start() - 36) : match.end() + 36]
+        if _zero_is_fee_trial_or_credit(window) or NEGATED_FREE_RE.search(window):
+            continue
+        return True
     return False
 
 
@@ -210,8 +226,11 @@ def genuinely_free(tool):
 
 
 def offer_is_trial(offer):
-    blob = f"{offer.get('name') or ''} {offer.get('description') or ''}"
-    return bool(TRIAL_TIER_RE.search(blob))
+    """Skip a copied offer only when a $0 tier name itself says trial or preview."""
+    price = str(offer.get("price", "")).strip()
+    if price not in {"0", "0.0", "0.00"}:
+        return False
+    return bool(TRIAL_TIER_RE.search(str(offer.get("name") or "")))
 
 
 def offer_is_free_plan(offer):
@@ -233,19 +252,65 @@ class _Span:
 
 
 def _annual_equivalent(text, match):
-    after = text[match.end() : match.end() + 28]
-    if re.match(r"(?i)\s*(/\s*mo(?:nth)?\s+)?(yearly|annually|annual)\b", after):
-        return True
-    if re.match(r"(?i)\s*when billed yearly\b", after):
-        return True
+    after = text[match.end() : match.end() + 48]
+    before = text[max(0, match.start() - 28) : match.start()]
     left = text.rfind("(", 0, match.start())
     if left != -1 and ")" not in text[left : match.start()]:
         right = text.find(")", match.end())
         if right != -1:
             chunk = text[left : right + 1]
+            if re.search(r"(?i)\bmonthly\b", chunk) and not re.search(r"(?i)yearly|annually|annual", chunk):
+                return False
             if re.search(r"(?i)yearly|annually|annual", chunk):
                 return True
+    if re.match(r"(?i)\s*(?:billed\s+)?monthly\b", after):
+        return False
+    paren = re.match(r"\s*\(([^)]*)\)", after)
+    if paren:
+        inner = paren.group(1)
+        if re.search(r"\$", inner) and re.search(r"(?i)yearly|annually|annual", inner):
+            return False
+    if re.match(r"(?i)\s*(/\s*mo(?:nth)?\s+)?(yearly|annually|annual)\b", after):
+        return True
+    if re.match(r"(?i)\s*(?:/\s*mo(?:nth)?\s+)?(?:when\s+)?billed\s+(yearly|annually|annual)\b", after):
+        return True
+    if re.search(r"(?i)\b(annual|yearly|annually)\s*$", before):
+        return True
+    if re.match(r"(?i)\s+and\b", after):
+        clause = re.split(r"[;.]", after, maxsplit=1)[0]
+        outside = re.sub(r"\([^)]*\)", "", clause)
+        if re.search(r"(?i)billed\s+(yearly|annually|annual)", outside):
+            return True
+    prior = text[max(0, match.start() - 36) : match.start()]
+    if re.search(r"(?i)(yearly|annual|annually|/yr|/year)\s*\(?\s*$", prior):
+        return True
     return False
+
+
+def _norm_price(price):
+    price = str(price or "").replace(",", "")
+    if re.fullmatch(r"\d+\.0+", price):
+        return price.split(".", 1)[0]
+    return price
+
+
+def _optional_addon(text, start):
+    left = max(text.rfind(".", 0, start), text.rfind(";", 0, start))
+    right_dot = text.find(".", start)
+    right_semi = text.find(";", start)
+    ends = [n for n in (right_dot, right_semi) if n != -1]
+    right = min(ends) if ends else len(text)
+    return bool(OPTIONAL_ADDON_RE.search(text[left + 1 : right]))
+
+
+def _prefer_monthly_offer(offer):
+    item = deepcopy(offer)
+    desc = str(item.get("description") or "")
+    price = str(item.get("price") or "").strip()
+    match = YEARLY_MONTHLY_OFFER_RE.search(desc)
+    if match and price == match.group(1).replace(",", ""):
+        item["price"] = match.group(2).replace(",", "")
+    return item
 
 
 def plan_prices(text):
@@ -256,22 +321,91 @@ def plan_prices(text):
     """
     monthly = []
     annual = []
+    addon = []
+    annual_clause = {}
     blob = text or ""
+    zero = {"0", "0.0", "0.00"}
+
+    def clause_of(start):
+        def separator(index):
+            char = blob[index]
+            if char in ";,":
+                return True
+            if char != ".":
+                return False
+            before = blob[index - 1] if index else ""
+            after = blob[index + 1] if index + 1 < len(blob) else ""
+            return not (before.isdigit() and after.isdigit())
+
+        left = 0
+        for index in range(start - 1, -1, -1):
+            if separator(index):
+                left = index + 1
+                break
+        right = len(blob)
+        for index in range(start, len(blob)):
+            if separator(index):
+                right = index
+                break
+        return blob[left:right]
+
+    def add(price, match, force_monthly=False):
+        window = _window(blob, match.start(), match.end(), 36).lower()
+        if "until" in window and price in {"0", "0.0"}:
+            return
+        if price in zero and _zero_is_fee_trial_or_credit(window):
+            return
+        if _optional_addon(blob, match.start()):
+            if price not in addon:
+                addon.append(price)
+            return
+        if force_monthly or not _annual_equivalent(blob, match):
+            if price not in monthly:
+                monthly.append(price)
+            return
+        if price not in annual:
+            annual.append(price)
+        annual_clause[price] = clause_of(match.start())
+
     for match in PLAN_PRICE_RE.finditer(blob):
-        amount = PRICE_RE.search(match.group(0))
+        amount = re.search(AMOUNT, match.group(0))
         probe = _Span(match.start() + amount.start(), match.start() + amount.end()) if amount else match
         if _is_credit_amount(blob, probe):
             continue
-        window = _window(blob, match.start(), match.end(), 36).lower()
-        if "until" in window and match.group(1).replace(",", "") in {"0", "0.0"}:
+        add(_norm_price(match.group(1)), match)
+    for match in MONTHLY_PREFIX_RE.finditer(blob):
+        add(_norm_price(match.group(1)), match, force_monthly=True)
+    for match in PAREN_MONTHLY_RE.finditer(blob):
+        if re.search(r"(?i)yearly|annually|annual", match.group(1)):
             continue
-        if match.group(1).replace(",", "") in {"0", "0.0", "0.00"} and _zero_is_fee_trial_or_credit(window):
-            continue
-        price = match.group(1).replace(",", "")
-        bucket = annual if _annual_equivalent(blob, match) else monthly
-        if price not in bucket:
-            bucket.append(price)
-    chosen = monthly or annual
+        for amount in re.finditer(rf"(?:(?:US)?\$|USD\s*)\s*{AMOUNT}", match.group(1)):
+            add(_norm_price(amount.group(1)), _Span(match.start(1) + amount.start(), match.start(1) + amount.end()), force_monthly=True)
+
+    paid_monthly = [p for p in monthly if p not in zero]
+    paid_annual = [p for p in annual if p not in zero]
+    if paid_monthly:
+        # Keep a yearly-only plan price. Drop it only when the same clause
+        # also states the standard monthly rate.
+        kept_annual = []
+        for price in paid_annual:
+            clause = annual_clause.get(price, "")
+            if re.search(r"(?i)(?:^|\b)or\b", clause) and paid_monthly:
+                continue
+            if re.search(r"(?i)billed\s+monthly|\bmonthly path\b", clause):
+                continue
+            if any(
+                other != price and re.search(rf"(?<![\d.]){re.escape(other)}(?![\d.])", clause)
+                for other in paid_monthly
+            ):
+                continue
+            kept_annual.append(price)
+        chosen = paid_monthly + kept_annual
+    else:
+        chosen = paid_annual
+    if not chosen and addon:
+        chosen = [p for p in addon if p not in zero]
+    if any(p in zero for p in monthly + annual):
+        chosen = ["0"] + chosen
     chosen.sort(key=lambda value: float(value))
     return chosen
 
@@ -296,7 +430,7 @@ def truthful_offers(tool, about=None):
     availability = _availability(tool)
     existing = _offer_list((about or {}).get("offers"))
     priced = [o for o in existing if str(o.get("price", "")).strip() != ""]
-    kept = [o for o in priced if not offer_is_trial(o)]
+    kept = [_prefer_monthly_offer(o) for o in priced if not offer_is_trial(o)]
     if kept:
         return _with_availability(kept, availability)
 

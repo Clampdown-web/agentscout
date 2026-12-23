@@ -128,6 +128,17 @@ class MachineSchemaTests(unittest.TestCase):
         tool = self._tool(slug)
         return schema.product_node(tool, {}, "")
 
+    def _about_from_page(self, slug):
+        html = (ROOT / "tools" / f"{slug}.html").read_text(encoding="utf-8")
+        for node in nodes_of(html):
+            if node.get("@type") == "WebPage" and isinstance(node.get("about"), dict):
+                return node["about"]
+        return {}
+
+    def _product_from_page_data(self, slug):
+        tool = self._tool(slug)
+        return schema.product_node(tool, self._about_from_page(slug), "")
+
     def test_paid_only_freemium_is_not_zero(self):
         for slug, expected in (("agents24x7", "19"), ("nowah", "24.99"), ("ugcfy-ai", "59")):
             product = self._product_from_catalog(slug)
@@ -259,6 +270,65 @@ class MachineSchemaTests(unittest.TestCase):
             prices = self._prices(product)
             self.assertIn(price, prices, slug)
             self.assertNotIn(rejected[slug], prices, slug)
+
+    def test_trial_filter_keeps_paid_and_named_free_tiers(self):
+        expected = {
+            "customgpt-ai": ["99", "499"],
+            "massvai": ["0", "25", "49"],
+            "neverapply": ["0", "29", "49"],
+            "w-b-weave": ["0", "60"],
+            "zenml": ["0", "39"],
+        }
+        paid = {"name": "Pro", "price": "60", "description": "from $60/mo · 30-day free trial"}
+        free = {"name": "Free", "price": "0", "description": "$0 · live preview"}
+        trial = {"name": "Alsona Trial", "price": "0", "description": "$0 · 7 days"}
+        self.assertFalse(schema.offer_is_trial(paid))
+        self.assertFalse(schema.offer_is_trial(free))
+        self.assertTrue(schema.offer_is_trial(trial))
+        for slug, prices in expected.items():
+            product = self._product_from_page_data(slug)
+            self.assertEqual(self._prices(product), prices, slug)
+
+    def test_starter_credits_are_not_a_free_tier(self):
+        expected = {
+            "happy-wan": ["29.90"],
+            "vezur-ai": ["19"],
+            "sora2-hub": ["9.99", "49.99", "99.99"],
+        }
+        for slug, prices in expected.items():
+            product = self._product_from_page_data(slug)
+            self.assertEqual(self._prices(product), prices, slug)
+            self.assertNotIn("0", self._prices(product), slug)
+            self.assertIs(product.get("isAccessibleForFree"), False, slug)
+
+    def test_annual_rate_loses_to_monthly_even_when_listed_first(self):
+        expected = {
+            "emastered": ["39"],
+            "kruqond": ["19"],
+            "reverse-image-location-geosolver": ["19.99"],
+            "baserow": ["0", "12", "22"],
+            "fish-audio": ["0", "15"],
+        }
+        rejected = {
+            "emastered": "15",
+            "kruqond": "15",
+            "reverse-image-location-geosolver": "5.83",
+            "baserow": "10",
+            "fish-audio": "11",
+        }
+        for slug, prices in expected.items():
+            product = self._product_from_page_data(slug)
+            got = self._prices(product)
+            self.assertEqual(got, prices, slug)
+            self.assertNotIn(rejected[slug], got, slug)
+        baserow = self._prices(self._product_from_page_data("baserow"))
+        self.assertNotIn("18", baserow)
+
+    def test_optional_addon_is_not_the_base_plan(self):
+        product = self._product_from_catalog("hanflow-bot")
+        prices = self._prices(product)
+        self.assertEqual(prices, ["10"])
+        self.assertNotIn("2", prices)
 
     def test_all_jsonld_parses(self):
         paths = list((ROOT / "tools").glob("*.html"))
