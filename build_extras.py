@@ -1316,12 +1316,53 @@ def newsletter_page():
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Newsletter","item":canon}]}]}
     open("newsletter.html","w").write(shell("",title,desc,canon,body,ld)); return canon
 FREE_RE=re.compile(r"open[- ]?source|open weights|open[- ]weight|open standard|\bfree\b|freemium",re.I)
+SLIM_SSR=50
+SLIM_ITEMLIST=100
+SLIM_TASKS={"connecting-tools-mcp","writing-code"}
 def free_tool_items(t):
     """Directory listings whose maker-stated pricing (pricing_detail, else pricing) says open source,
     open weights/standard, free, free tier/plan or freemium. Discontinued or archived listings are left out."""
     pr=lambda x:(x.get("pricing_detail") or x.get("pricing") or "")
     return [x for x in t if FREE_RE.search(pr(x)) and not re.search(r"discontinu|archived|shut down",(x.get("maturity") or "")+" "+pr(x),re.I)]
-def free_tools(t):
+def itemlist_elements(items, cap=SLIM_ITEMLIST, start=1):
+    """JSON-LD ListItem rows, capped. Callers keep numberOfItems as the full count."""
+    return [{"@type":"ListItem","position":start+i,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(items[:cap])]
+def slim_more_html(shown, total, noun="tools"):
+    return (f'<p id="slim-morep" style="margin:16px 0 8px"><button type="button" class="btn" id="slim-more">Show more {noun}</button>'
+            f'<span class="muted" id="slim-more-note" style="margin-left:8px;font-size:14px">Showing {shown:,} of {total:,}. The rest load on this page when you ask.</span></p>')
+SLIM_JS=r'''<script id="slim-load">(function(){
+var specEl=document.getElementById("slim-list"),btn=document.getElementById("slim-more");
+if(!specEl||!btn)return;
+var spec=JSON.parse(specEl.textContent),busy=false;
+function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c];});}
+function logoPath(x){var L=x.logo||"",o="https://agentscouthq.com/";if(L.indexOf(o)===0)L=L.slice(o.length);if(L.indexOf("http")===0)return L;return (spec.depth||"")+L;}
+function cardHtml(x){var d=spec.depth||"../",letter=esc((x.name||"?").trim().charAt(0).toUpperCase());
+var img=x.logo?'<img src="'+esc(logoPath(x))+'" alt="'+esc(x.name)+' logo" width="40" height="40" loading="lazy" decoding="async" data-rt>':"";
+var open=((x.pricing||"").toLowerCase().indexOf("open")===0)?1:0;
+return '<a class="card tile" data-s="'+esc(x.slug)+'" data-p="'+esc(x.price_tag||"unknown")+'" data-o="'+open+'" data-a="'+esc(x.added||x.date_added||"")+'" data-g="'+(x.github_stars!=null?x.github_stars:-1)+'" href="'+d+'tools/'+esc(x.slug)+'.html"><div class="ct"><span class="ico"><span aria-hidden="true" data-l="'+letter+'"></span>'+img+'</span><div class="tn"><h3>'+esc(x.name)+'</h3><div class="badges"><span class="b cat">'+esc(x.category||"")+'</span><span class="b">'+esc(x.pricing||"")+'</span></div></div></div><p class="hook">'+esc(x.description||"")+"</p></a>";}
+function rowHtml(x){var letter=esc((x.name||"?").trim().charAt(0).toUpperCase());
+var img=x.logo?'<img src="'+esc(logoPath(x))+'" alt="'+esc(x.name)+' logo" width="24" height="24" loading="lazy" decoding="async" data-rt>':"";
+return '<li style="margin:0 0 10px"><a href="tools/'+esc(x.slug)+'.html" style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle;max-width:100%"><span class="ico sm"><span aria-hidden="true" data-l="'+letter+'"></span>'+img+'</span><b>'+esc(x.name)+'</b></a> <span class="b" style="font-size:12px">'+esc(x.pricing||"")+'</span><br><span style="color:var(--muted);font-size:14px">'+esc(x.description||"")+"</span></li>";}
+btn.addEventListener("click",function(){
+if(busy)return;busy=true;btn.disabled=true;btn.textContent="Loading…";
+fetch(spec.api,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("bad");return r.json();}).then(function(doc){
+var by={},shown={};(doc.tools||[]).forEach(function(x){if(x&&x.slug)by[x.slug]=x;});
+(spec.shown||[]).forEach(function(s){shown[s]=1;});
+(spec.sections||[]).forEach(function(sec){
+var box=document.getElementById(sec.box);if(!box)return;var html="";
+(sec.slugs||[]).forEach(function(slug){if(shown[slug])return;var x=by[slug];if(!x)return;html+=spec.kind==="rows"?rowHtml(x):cardHtml(x);shown[slug]=1;});
+if(html)box.insertAdjacentHTML("beforeend",html);
+});
+btn.hidden=true;btn.style.display="none";if(btn.parentNode)btn.parentNode.removeChild(btn);
+var note=document.getElementById("slim-more-note");
+if(note)note.textContent="Showing all "+(spec.total||"")+" "+(spec.noun||"tools")+".";
+}).catch(function(){busy=false;btn.disabled=false;btn.textContent="Show more "+(spec.noun||"tools");});
+});
+})();</script>'''
+def slim_payload(kind, api, depth, sections, shown, total, noun="tools"):
+    blob=json.dumps({"kind":kind,"api":api,"depth":depth,"sections":sections,"shown":shown,"total":total,"noun":noun},ensure_ascii=False,separators=(",",":"))
+    return f'<script type="application/json" id="slim-list">{blob}</script>'+SLIM_JS
+def free_tools(t, patch_vision=True):
     """Free-tools hub: AgentScout's own free tools first, then every directory listing whose maker-stated pricing
     (pricing_detail, else pricing; the same value as "pricing" in api/tools.json) says open source, open weights/standard,
     free, free tier/plan or freemium. Listings marked discontinued or archived are left out."""
@@ -1343,23 +1384,40 @@ def free_tools(t):
           '<a class="btn primary" href="mcp/connect.html">Connect the MCP server</a></div>')
     jump=" · ".join(f'<a href="#{catslug(c)}">{e(c)} ({n})</a>' for c,n in cats.most_common())
     sec=""
+    shown=0
+    shown_slugs=[]
+    slim_sections=[]
+    hw=__import__("build_api").HW
     for c,n in cats.most_common():
+        rows=sorted([x for x in items if x["category"]==c],key=lambda x:(x.get("slug") in hw,-(x.get("github_stars") or 0),x["name"].lower()))
+        budget=max(0, SLIM_SSR-shown)
+        vis, rest=rows[:budget], rows[budget:]
+        shown+=len(vis)
+        shown_slugs.extend(x["slug"] for x in vis)
         li="".join(f'<li style="margin:0 0 10px"><a href="tools/{x["slug"]}.html" style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle;max-width:100%">{ico24(x)}<b>{e(x["name"])}</b></a> <span class="b" style="font-size:12px">{e(pr(x))}</span><br><span style="color:var(--muted);font-size:14px">{e(x["description"])}</span></li>'
-                   for x in sorted([x for x in items if x["category"]==c],key=lambda x:(x.get("slug") in __import__("build_api").HW,-(x.get("github_stars") or 0),x["name"].lower())))
-        sec+=f'<h2 id="{catslug(c)}" class="has-cico" style="font-size:18px;margin:32px 0 10px">{cico(c)}{e(c[0].upper()+c[1:])} <span style="color:var(--muted);font-weight:400">({n})</span></h2><p style="margin:0 0 10px;font-size:14px"><a href="categories/{catslug(c)}.html">All {e(c)} tools →</a></p><ul style="list-style:none;padding:0;margin:0" data-pg>{li}</ul>'
+                   for x in vis)
+        box=f"slim-{catslug(c)}"
+        sec+=f'<h2 id="{catslug(c)}" class="has-cico" style="font-size:18px;margin:32px 0 10px">{cico(c)}{e(c[0].upper()+c[1:])} <span style="color:var(--muted);font-weight:400">({n})</span></h2><p style="margin:0 0 10px;font-size:14px"><a href="categories/{catslug(c)}.html">All {e(c)} tools →</a></p><ul id="{box}" style="list-style:none;padding:0;margin:0" data-pg>{li}</ul>'
+        if rest: slim_sections.append({"box":box,"slugs":[x["slug"] for x in rest]})
+    slim=""
+    if slim_sections:
+        slim=slim_more_html(shown, n_free)+slim_payload("rows","api/tools.json","",slim_sections,shown_slugs,n_free,"tools")
     body=('<div class="crumb"><a href="./">AgentScout</a> / Free tools</div><section class="calm"><h1 style="text-align:left">Free AI agent tools</h1>'
           f'<p class="lede" style="margin-left:0;text-align:left">Free tools built by AgentScout, plus {n_free} free and open-source AI agent tools from our directory, grouped by category.</p>'
           '<figure style="margin:18px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)"><video autoplay loop muted playsinline preload="metadata" poster="assets/animations/agentscout-bot-constellation-poster.png" style="display:block;width:100%;height:auto;max-width:100%;aspect-ratio:1200/640"><source src="assets/animations/agentscout-bot-constellation.mp4" type="video/mp4"></video></figure>'
           '<h2 style="font-size:18px;margin:24px 0 4px">Featured: free from AgentScout</h2>'+feat+'<h2 id="agentscout-tools" style="font-size:18px;margin:28px 0 10px">'+BUILT_BY("")+'</h2><p style="font-size:14px;color:var(--muted);margin:0 0 12px">Calculators and generators that run entirely in your browser. No sign-up, no API key, nothing sent to a server.</p><div class="grid">'+__import__("build_free_tools").hub_cards()+'</div>'+
           f'<h2 style="font-size:18px;margin:32px 0 8px">Free and open-source tools in the directory</h2><p style="font-size:14px;color:var(--muted)">Included when the pricing the maker states says open source, open weights or open standard, free, a free tier or plan, or freemium. Open-source tools can still have paid cloud plans or need a paid model API key. Check each official site.</p><p style="font-size:14px">{jump}</p>'
-          +sec+'<p class="disclose">Facts come from our directory listings; pricing is as each maker states it and can change. Listings marked discontinued are left out. Within each category, tools are sorted by GitHub stars where known.</p></section>')
+          +slim+sec+'<p class="disclose">Facts come from our directory listings; pricing is as each maker states it and can change. Listings marked discontinued are left out. Within each category, tools are sorted by GitHub stars where known.</p></section>')
+    listed=[y for c,_ in cats.most_common() for y in sorted([z for z in items if z["category"]==c],key=lambda z:(-(z.get("github_stars") or 0),z["name"].lower()))]
+    item_els=[{"@type":"ListItem","position":1,"name":"AgentScout AI Image Generator","url":B+"generate.html"},{"@type":"ListItem","position":2,"name":"AgentScout MCP server","url":B+"mcp/connect.html"}]+itemlist_elements(listed, cap=max(0, SLIM_ITEMLIST-2), start=3)
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B},
         "hasPart":[{"@type":"WebApplication","name":"AgentScout AI Image Generator","url":B+"generate.html","isAccessibleForFree":True,"applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"AgentScout MCP server","url":B+"mcp/connect.html","isAccessibleForFree":True,"applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]+[{"@type":"WebApplication","name":"AgentScout "+n,"url":f"{B}free-tools/{sl}.html","isAccessibleForFree":True,"applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}} for sl,n,_,_ in __import__("build_free_tools").TOOLS]},
-        {"@type":"ItemList","numberOfItems":len(items)+2,"itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout AI Image Generator","url":B+"generate.html"},{"@type":"ListItem","position":2,"name":"AgentScout MCP server","url":B+"mcp/connect.html"}]+[{"@type":"ListItem","position":i+3,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate([y for c,_ in cats.most_common() for y in sorted([z for z in items if z["category"]==c],key=lambda z:(-(z.get("github_stars") or 0),z["name"].lower()))])]},
+        {"@type":"ItemList","numberOfItems":len(items)+2,"itemListElement":item_els[:SLIM_ITEMLIST]},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Free tools","item":canon}]},{"@type":"VideoObject","name":"AgentScout One-Stop AI Agent, Bot Template & Free Calculator Constellation","description":f"Animated orbital node constellation showcasing AgentScout's {_c['bot_templates']} ready-made bot templates, 19 zero-signup browser calculators, {_c['mcp_servers']}+ MCP servers, and open-source AI agents.","thumbnailUrl":B+"assets/animations/agentscout-bot-constellation-poster.png","contentUrl":B+"assets/animations/agentscout-bot-constellation.mp4","uploadDate":"2026-10-26T18:00:00-07:00","duration":"PT20S"}]}
     open("free-tools.html","w").write(shell("",title,desc,canon,body,ld))
-    p="categories/vision.html"; v=open(p).read()
-    if "gencall" not in v: v=v.replace('</p><div class="grid">','</p><a class="gencall" href="../generate.html">✨ Try AgentScout\'s free AI image generator →</a><div class="grid">',1); open(p,"w").write(v)
+    if patch_vision:
+        p="categories/vision.html"; v=open(p).read()
+        if "gencall" not in v: v=v.replace('</p><div class="grid">','</p><a class="gencall" href="../generate.html">✨ Try AgentScout\'s free AI image generator →</a><div class="grid">',1); open(p,"w").write(v)
     return canon
 
 # Featured listings: re-apply featured.json after any generator run that imports this module,
