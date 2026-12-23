@@ -129,7 +129,7 @@ class MachineSchemaTests(unittest.TestCase):
         return schema.product_node(tool, {}, "")
 
     def test_paid_only_freemium_is_not_zero(self):
-        for slug, expected in (("agents24x7", "10"), ("nowah", "24.99"), ("ugcfy-ai", "59")):
+        for slug, expected in (("agents24x7", "19"), ("nowah", "24.99"), ("ugcfy-ai", "59")):
             product = self._product_from_catalog(slug)
             offers = product["offers"]
             offer = offers[0] if isinstance(offers, list) else offers
@@ -182,6 +182,83 @@ class MachineSchemaTests(unittest.TestCase):
         offer = opencomputer["offers"][0] if isinstance(opencomputer["offers"], list) else opencomputer["offers"]
         self.assertEqual(str(offer["price"]), "20")
         self.assertNotEqual(str(offer["price"]), "10")
+
+    def _prices(self, product):
+        offers = product.get("offers")
+        rows = offers if isinstance(offers, list) else ([offers] if isinstance(offers, dict) else [])
+        return [str(row.get("price")) for row in rows]
+
+    def test_negated_free_and_fee_notes_are_not_zero(self):
+        cases = {
+            "c1k-me": None,
+            "vibe-video": None,
+            "reference-to-video": "4.99",
+            "my-faceless-reels": "20",
+            "crealo-ai": None,
+            "token-verdict": None,
+            "bland-ai": "299",
+            "imgs-ai": "49.99",
+            "microsoft-copilot-studio": None,
+            "blendcanvas": "12",
+            "monolithos": "39",
+            "zambo": "0.99",
+            "puremidi": None,
+        }
+        for slug, expected in cases.items():
+            product = self._product_from_catalog(slug)
+            prices = self._prices(product)
+            self.assertNotIn("0", prices, slug)
+            self.assertIs(product.get("isAccessibleForFree"), False, slug)
+            if expected:
+                self.assertIn(expected, prices, slug)
+
+    def test_copied_trial_tiers_are_not_free_offers(self):
+        pages = {
+            "alsona": "99",
+            "contextbolt-seo": "35",
+            "tradeos-ai": "9",
+            "clawcall": "4.99",
+        }
+        for slug, expected in pages.items():
+            html = (ROOT / "tools" / f"{slug}.html").read_text(encoding="utf-8")
+            product = next(n for n in nodes_of(html) if n.get("@type") == "Product")
+            prices = self._prices(product)
+            self.assertNotIn("0", prices, slug)
+            self.assertIn(expected, prices, slug)
+            self.assertIs(product.get("isAccessibleForFree"), False, slug)
+            blob = json.dumps(product.get("offers"))
+            self.assertNotRegex(blob, r"(?i)trial|preview")
+
+    def test_standard_monthly_beats_annual_equivalent(self):
+        expected = {
+            "agents24x7": "19",
+            "opusclip": "15",
+            "beeble": "19",
+            "boords": "39",
+            "descript": "24",
+            "happyscribe-mcp": "17",
+            "lazy-ads": "24",
+            "motion-control": "14.90",
+            "saturation": "40",
+            "soundraw": "16.99",
+        }
+        rejected = {
+            "agents24x7": "10",
+            "opusclip": "14.50",
+            "beeble": "16",
+            "boords": "26",
+            "descript": "16",
+            "happyscribe-mcp": "8.50",
+            "lazy-ads": "19",
+            "motion-control": "13.41",
+            "saturation": "32",
+            "soundraw": "11.04",
+        }
+        for slug, price in expected.items():
+            product = self._product_from_catalog(slug)
+            prices = self._prices(product)
+            self.assertIn(price, prices, slug)
+            self.assertNotIn(rejected[slug], prices, slug)
 
     def test_all_jsonld_parses(self):
         paths = list((ROOT / "tools").glob("*.html"))

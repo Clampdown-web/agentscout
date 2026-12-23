@@ -136,6 +136,56 @@ def _is_credit_amount(text, match):
     return False
 
 
+NEGATED_FREE_RE = re.compile(
+    r"(?i)("
+    r"\b(no|not|without)\b.{0,28}\bfree\s+(tier|plan)\b|"
+    r"\bno\s+\$0\s+plan\b|"
+    r"\bnot an ongoing free plan\b|"
+    r"\bthere is no free\b"
+    r")"
+)
+TRIAL_TIER_RE = re.compile(r"(?i)\b(trial|preview)\b")
+ANNUAL_EQUIV_RE = re.compile(
+    r"(?i)(billed\s+(yearly|annually|annual)|annual(?:ly)?\s+billing|"
+    r"/\s*mo(?:nth)?\s+(yearly|annually|annual)|when billed yearly|"
+    r"yearly-equivalent|/\s*mo\s+yearly)"
+)
+
+
+def _zero_is_fee_trial_or_credit(text):
+    blob = text or ""
+    for match in re.finditer(r"\$0(?!\.\d)", blob):
+        window = blob[max(0, match.start() - 36) : match.end() + 36].lower()
+        if re.search(r"fee|trial|preview|credit|no \$0|until", window):
+            return True
+    return False
+
+
+def _positive_ongoing_free(text):
+    blob = text or ""
+    if not blob or NEGATED_FREE_RE.search(blob):
+        # A negated phrase can sit next to a real free plan, so keep scanning
+        # unless the only free language is the negation itself.
+        pass
+    for match in re.finditer(
+        r"(?i)free\s+(plan|tier|forever)|(?:^|[;,:.(]\s*)free\b|\$0(?!\.\d)\s*/\s*mo|free\s+to\s+(use|self-host)|individuals are free|free and open source|\bfree daily quota\b|\bfree allowance\b",
+        blob,
+    ):
+        window = blob[max(0, match.start() - 28) : match.end() + 28]
+        if NEGATED_FREE_RE.search(window):
+            continue
+        after = blob[match.end() : match.end() + 28]
+        if re.search(r"(?i)^\s*(\d+[-\s]?(hour|day|second)|trial|preview|demo|credits?|azure\b)", after):
+            continue
+        if match.group(0).lower().startswith("$0") and _zero_is_fee_trial_or_credit(window):
+            continue
+        return True
+    if re.search(r"(?i)\$0(?!\.\d)", blob) and not _zero_is_fee_trial_or_credit(blob) and not NEGATED_FREE_RE.search(blob):
+        if re.search(r"(?i)free\s+(plan|tier)|\$0(?!\.\d)\s*/\s*mo|free forever", blob):
+            return True
+    return False
+
+
 def genuinely_free(tool):
     """True only for free, open-source, or an explicit ongoing free tier."""
     pricing, detail, blob = _pricing_blob(tool)
@@ -154,15 +204,20 @@ def genuinely_free(tool):
         return True
     if re.search(r"(?i)\$0(?!\.\d)\s+until\b", blob):
         return False
-    if ONGOING_FREE_RE.search(detail) or ONGOING_FREE_RE.search(pricing):
-        # "Free trial" and credit-only notes are not an ongoing free plan.
-        if TRIAL_OR_PREVIEW_RE.search(detail) and not re.search(
-            r"(?i)free\s+(plan|tier|forever)|\$0(?!\.\d)|free\s+to\s+(use|self-host)",
-            detail,
-        ):
-            return False
-        return True
-    return False
+    if NEGATED_FREE_RE.search(blob) and not _positive_ongoing_free(detail or pricing):
+        return False
+    return _positive_ongoing_free(detail) or _positive_ongoing_free(pricing)
+
+
+def offer_is_trial(offer):
+    blob = f"{offer.get('name') or ''} {offer.get('description') or ''}"
+    return bool(TRIAL_TIER_RE.search(blob))
+
+
+def offer_is_free_plan(offer):
+    if str(offer.get("price", "")).strip() not in {"0", "0.0", "0.00"}:
+        return False
+    return not offer_is_trial(offer)
 
 
 class _Span:
@@ -177,9 +232,30 @@ class _Span:
         return self._end
 
 
+def _annual_equivalent(text, match):
+    after = text[match.end() : match.end() + 28]
+    if re.match(r"(?i)\s*(/\s*mo(?:nth)?\s+)?(yearly|annually|annual)\b", after):
+        return True
+    if re.match(r"(?i)\s*when billed yearly\b", after):
+        return True
+    left = text.rfind("(", 0, match.start())
+    if left != -1 and ")" not in text[left : match.start()]:
+        right = text.find(")", match.end())
+        if right != -1:
+            chunk = text[left : right + 1]
+            if re.search(r"(?i)yearly|annually|annual", chunk):
+                return True
+    return False
+
+
 def plan_prices(text):
-    """USD subscription/plan prices, excluding credits, trials, and fee notes."""
-    prices = []
+    """USD subscription/plan prices, excluding credits, trials, and fee notes.
+
+    When both a standard monthly price and an annual-billed monthly equivalent
+    are present, only the standard monthly prices are returned.
+    """
+    monthly = []
+    annual = []
     blob = text or ""
     for match in PLAN_PRICE_RE.finditer(blob):
         amount = PRICE_RE.search(match.group(0))
@@ -189,11 +265,15 @@ def plan_prices(text):
         window = _window(blob, match.start(), match.end(), 36).lower()
         if "until" in window and match.group(1).replace(",", "") in {"0", "0.0"}:
             continue
+        if match.group(1).replace(",", "") in {"0", "0.0", "0.00"} and _zero_is_fee_trial_or_credit(window):
+            continue
         price = match.group(1).replace(",", "")
-        if price not in prices:
-            prices.append(price)
-    prices.sort(key=lambda value: float(value))
-    return prices
+        bucket = annual if _annual_equivalent(blob, match) else monthly
+        if price not in bucket:
+            bucket.append(price)
+    chosen = monthly or annual
+    chosen.sort(key=lambda value: float(value))
+    return chosen
 
 
 def _make_offer(tool, about, price, availability):
@@ -216,8 +296,9 @@ def truthful_offers(tool, about=None):
     availability = _availability(tool)
     existing = _offer_list((about or {}).get("offers"))
     priced = [o for o in existing if str(o.get("price", "")).strip() != ""]
-    if priced:
-        return _with_availability(priced, availability)
+    kept = [o for o in priced if not offer_is_trial(o)]
+    if kept:
+        return _with_availability(kept, availability)
 
     pricing, detail, blob = _pricing_blob(tool)
     if pricing.lower() in SKIP_PRICE and (not detail or detail.lower() in SKIP_PRICE):
@@ -281,12 +362,10 @@ def product_node(tool, about=None, html="", page_url=None):
     offers = truthful_offers(tool, about)
     if offers:
         node["offers"] = offers[0] if len(offers) == 1 else offers
-    if genuinely_free(tool) or (
-        offers and any(str(o.get("price")) in {"0", "0.0", "0.00"} for o in offers)
-        and (about or {}).get("offers")
-    ):
+    free_plan = bool(offers) and any(offer_is_free_plan(o) for o in offers)
+    if genuinely_free(tool) or free_plan:
         node["isAccessibleForFree"] = True
-    elif offers:
+    else:
         node["isAccessibleForFree"] = False
     return node
 
