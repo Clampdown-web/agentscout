@@ -121,13 +121,39 @@ def _grid(items,task=None):
     nd=sum(1 for x in items if build_extras.is_disc(x))
     bar=(build_extras.disc_toggle()+'<p class="count">'+build_extras.disc_count_html(len(items), nd)+'</p>') if nd else ""
     r=build_subtasks.sections(items,task=task)
-    if not r: return bar+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(items))}</div>'
+    slim=task in build_extras.SLIM_TASKS and len(items)>build_extras.SLIM_SSR
+    if not r:
+        rows=build_extras.newfirst(items)
+        vis=rows[:build_extras.SLIM_SSR] if slim else rows
+        grid=bar+f'<div class="grid" data-pg id="slim-all">{"".join(card(x) for x in vis)}</div>'
+        if slim:
+            rest=[x["slug"] for x in rows[build_extras.SLIM_SSR:]]
+            grid+=build_extras.slim_more_html(len(vis), len(items))+build_extras.slim_payload("cards","../api/tools.json","../",[{"box":"slim-all","slugs":rest}],[x["slug"] for x in vis],len(items))
+        return grid
     secs,other=r
     chips='<div class="badges stchips" role="navigation" aria-label="Sub-tasks" style="margin:10px 0 4px">'+"".join(f'<a class="b uc" href="#st-{sl}">{e(l[0].upper()+l[1:])} ({len(v):,})</a>' for sl,l,v in secs)+(f'<a class="b uc" href="#st-more">More tools ({len(other):,})</a>' if other else "")+('<a class="b uc" href="#repos">GitHub repos</a>' if len(build_subtasks.repo_rows(items)[0])>=3 else "")+'</div>'
     sp={(p_,sub):sl for sl,p_,sub,_ in SUBP}
     h=lambda i,l,n:f'<h2 id="st-{i}" style="font-size:18px;margin:32px 0 10px;scroll-margin-top:84px">{e(l)} <span style="color:var(--muted);font-weight:400">({n:,})</span>'+(f' <a href="{sp[(task,i)]}.html" style="font-size:14px;font-weight:500;margin-left:6px">See the full list →</a>' if (task,i) in sp else "")+'</h2>'
-    out=bar+chips+"".join(h(sl,l[0].upper()+l[1:],len(v))+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(v))}</div>' for sl,l,v in secs)
-    if other: out+=h("more","More tools",len(other))+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(other))}</div>'
+    if not slim:
+        out=bar+chips+"".join(h(sl,l[0].upper()+l[1:],len(v))+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(v))}</div>' for sl,l,v in secs)
+        if other: out+=h("more","More tools",len(other))+f'<div class="grid" data-pg>{"".join(card(x) for x in build_extras.newfirst(other))}</div>'
+        return out
+    shown=0
+    shown_slugs=[]
+    slim_sections=[]
+    out=bar+chips
+    blocks=[(sl,l[0].upper()+l[1:],build_extras.newfirst(v)) for sl,l,v in secs]
+    if other: blocks.append(("more","More tools",build_extras.newfirst(other)))
+    for sl,lab,rows in blocks:
+        budget=max(0, build_extras.SLIM_SSR-shown)
+        vis, rest=rows[:budget], rows[budget:]
+        shown+=len(vis)
+        shown_slugs.extend(x["slug"] for x in vis)
+        box=f"slim-st-{sl}"
+        out+=h(sl,lab,len(rows))+f'<div class="grid" data-pg id="{box}">{"".join(card(x) for x in vis)}</div>'
+        if rest: slim_sections.append({"box":box,"slugs":[x["slug"] for x in rest]})
+    if slim_sections:
+        out+=build_extras.slim_more_html(shown, len(items))+build_extras.slim_payload("cards","../api/tools.json","../",slim_sections,shown_slugs,len(items))
     return out
 SUBP=[]
 def _existing_sets():
@@ -228,9 +254,10 @@ def _cta_after_main(s, d):
         s = s[:m.start()] + s[m.end():]
         return s.replace("</main>", "</main>\n" + arc, 1)
     return s[:m.start()] + arc + s[m.end():]
-def _subpages_write(m):
+def _subpages_write(m, only=None):
     urls=[]
     for sl,p_,sub,its in SUBP:
+        if only is not None and sl not in only: continue
         T,pitems=m[p_]; plabel=T[1]; lab=_sublabel(sub); n=len(its); canon=f"{B}tasks/{sl}.html"
         its=sorted(its,key=lambda x:(not x.get("featured"),-(x.get("github_stars") or 0),x["name"].lower()))
         h1=subtask_h1(p_,sub,lab,plabel)
@@ -253,7 +280,7 @@ def _subpages_write(m):
         body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Tasks</a> / <a href="{p_}.html">{e(_cap(plabel))}</a> / {e(_cap(lab))}</div><section class="calm"><h1 style="text-align:left">{e(h1)}</h1>'
               f'<p class="lede" style="margin-left:0;text-align:left">{intro}</p><div class="grid">{"".join(card(x) for x in its)}</div>{ai_ref_cta_html("../")}{build_subtasks.repo_table(its)}{faqh}{sibh}<p class="disclose">Tools are grouped by what each says it does. Missing one? <a href="../submit.html">Submit it free</a>.</p></section>')
         ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":h1,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B}},
-            {"@type":"ItemList","numberOfItems":n,"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(its)]},
+            {"@type":"ItemList","numberOfItems":n,"itemListElement":build_extras.itemlist_elements(its, cap=(build_extras.SLIM_ITEMLIST if n>build_extras.SLIM_ITEMLIST else n))},
             {"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in faq]},
             {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Tasks","item":B+"tasks/"},{"@type":"ListItem","position":3,"name":_cap(plabel),"item":f"{B}tasks/{p_}.html"},{"@type":"ListItem","position":4,"name":_cap(lab),"item":canon}]}]}
         import build_machine_schema as _machine_schema
@@ -300,7 +327,7 @@ def pages(t):
               '<p>The list is the shelf. <a href="../guides/how-to-choose-a-browser-for-ai-agents.html">How to choose a browser for AI agents</a> covers when you need a real browser, local versus cloud, and how a browser MCP server connects.</p>' if s=="browsing-the-web" else "")+f'<p class="tcount" style="margin:0 0 6px;font-size:14px;color:var(--muted)">{n:,} tools: {e(build_subtasks.price_line(items))}.</p>'+(_ang["pointer"] if _ang else "")+_MEDIA_PTR.get(s,"")+
               f'{_grid(items,s)}{ai_ref_cta_html("../")}{build_subtasks.repo_table(items)}{relh}<p class="disclose">Tools are matched to tasks by category, use cases and what each tool says it does. Missing one? <a href="../submit.html">Submit it free</a>.</p></section>')
         ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":h1,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B}},
-            {"@type":"ItemList","numberOfItems":n,"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(items)]},
+            {"@type":"ItemList","numberOfItems":n,"itemListElement":build_extras.itemlist_elements(items, cap=(build_extras.SLIM_ITEMLIST if s in build_extras.SLIM_TASKS else n))},
             {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Tasks","item":B+"tasks/"},{"@type":"ListItem","position":3,"name":_cap(label),"item":canon}]}]}
         if phone_faq:
             ld["@graph"].append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in phone_faq]})
@@ -315,6 +342,47 @@ def pages(t):
     open("tasks/index.html","w").write(shell("../",title,desc,canon,body,ld)); urls.insert(0,canon)
     urls+=_subpages_write(m)
     urls.append(submit_page(t)); urls.append(about_page(t)); urls.append(privacy_page(t)); urls.append(refunds_page()); return urls
+def write_selected(t, slugs, sub_slugs=None):
+    """Rewrite only the named task pages (and optional subtask pages). Does not dump subtasks.json or touch other tasks."""
+    os.makedirs("tasks",exist_ok=True)
+    m=mapping(t)
+    global SUBP
+    SUBP=build_subtasks.subpages(m,t,_existing_sets())
+    want=set(slugs)
+    for s,(T,items) in m.items():
+        if s not in want: continue
+        _,label,_,_,_,intro=T; n=len(items); canon=f"{B}tasks/{s}.html"
+        h1=f"{task_title(s,label)} (2026)"
+        title=f"{task_title(s,label)} (2026) · AgentScout"
+        desc=f"Compare {n:,} AI agents and tools for {label}, including {', '.join(x['name'] for x in items[:3])}. Link-checked, with pricing as makers state it."[:158]
+        _ang=_TASK_ANGLE.get(s)
+        if _ang: h1,title,desc=_ang["h1"],_ang["title"]+" · AgentScout",_ang["desc"](n,items)
+        rel=[(s2,T2) for s2,(T2,i2) in m.items() if s2!=s and len(set(id(a) for a in i2)&set(id(a) for a in items))>=2]
+        rel=sorted(rel,key=lambda r:-len(set(id(a) for a in m[r[0]][1])&set(id(a) for a in items)))
+        if s in ORIG: rel=[r for r in rel if r[0] in ORIG][:8]+[r for r in rel if r[0] not in ORIG][:3]
+        else: rel=rel[:8]
+        relh='<h2 style="font-size:16px;margin:32px 0 10px">Related tasks</h2><div class="badges">'+"".join(f'<a class="b uc" href="{s2}.html">{e(_cap(T2[1]))} ({len(m[s2][1])})</a>' for s2,T2 in rel)+'<a class="b uc" href="./">All tasks →</a></div>'
+        if s not in ORIG:
+            from collections import Counter
+            cc=Counter(x["category"] for x in items).most_common()
+            relh='<h2 style="font-size:16px;margin:32px 0 10px">Browse these categories</h2><div class="badges">'+"".join(f'<a class="b uc" href="../categories/{build_extras.catslug(c)}.html">{e(c)} ({k})</a>' for c,k in cc)+'</div>'+relh
+        phone_extra=""
+        phone_faq=[]
+        body=(f'<div class="crumb"><a href="../">AgentScout</a> / <a href="./">Tasks</a> / {e(_cap(label))}</div><section class="calm"><h1 style="text-align:left">{e(h1)}</h1>{phone_extra}'
+              f'<p class="lede" style="margin-left:0;text-align:left">{e(intro)} We list {n:,} tools for {e(label)} below, each with a link-checked page, pricing as the maker states it and alternatives.</p>'+
+              f'<p class="tcount" style="margin:0 0 6px;font-size:14px;color:var(--muted)">{n:,} tools: {e(build_subtasks.price_line(items))}.</p>'+(_ang["pointer"] if _ang else "")+_MEDIA_PTR.get(s,"")+
+              f'{_grid(items,s)}{ai_ref_cta_html("../")}{build_subtasks.repo_table(items)}{relh}<p class="disclose">Tools are matched to tasks by category, use cases and what each tool says it does. Missing one? <a href="../submit.html">Submit it free</a>.</p></section>')
+        ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":h1,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B}},
+            {"@type":"ItemList","numberOfItems":n,"itemListElement":build_extras.itemlist_elements(items, cap=(build_extras.SLIM_ITEMLIST if s in build_extras.SLIM_TASKS else n))},
+            {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Tasks","item":B+"tasks/"},{"@type":"ListItem","position":3,"name":_cap(label),"item":canon}]}]}
+        if phone_faq:
+            ld["@graph"].append({"@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":a}} for q,a in phone_faq]})
+        import build_machine_schema as _machine_schema
+        ld,_=_machine_schema.ensure_task_graph(ld, body, canon, items)
+        open(f"tasks/{s}.html","w").write(shell("../",title,desc,canon,body,ld))
+    if sub_slugs:
+        _subpages_write(m, only=set(sub_slugs))
+    return m
 def submit_categories(t):
     """Category <option value> list for /submit.html and /categories.json."""
     extra = [
