@@ -1,5 +1,8 @@
 # Python packages used to build the static site (logos, OG images, link checks).
-# pillow 12.x is vulnerable. 13.0.0 is the exact release installed and tested.
+# pillow 13.0.0 is the latest release and the exact version installed and tested.
+# CVE-2026-137940 (ImageMath crash) is fixed in 13.1.0, not yet on PyPI;
+# security.yml carries a temporary pip-audit ignore for that one CVE.
+# Bump to 13.1.0 and drop the ignore as soon as it ships.
 # The other pins are the versions that audit found clean.
 pillow==13.0.0
 lxml==6.2.1

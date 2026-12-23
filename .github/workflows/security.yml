@@ -73,7 +73,12 @@ jobs:
       - name: Audit pinned requirements
         run: |
           python -m pip install --disable-pip-version-check pip-audit==2.10.1
-          python -m pip_audit -r requirements.txt
+          # TEMPORARY (TASK-62): ignore CVE-2026-137940 / GHSA-rr9w-vmjp-9cg9 in pillow 13.0.0.
+          # The fix, pillow 13.1.0, is scheduled for Jan 2, 2027 and is not on PyPI yet.
+          # The repo has zero uses of PIL.ImageMath, the module this CVE affects.
+          # Remove this ignore (and the matching note in requirements.txt) as soon as
+          # pillow==13.1.0 is available on PyPI, and update daily_deep_audit.py too.
+          python -m pip_audit -r requirements.txt --ignore-vuln CVE-2026-137940
       - name: Publish audit regression
         run: |
           python3 scripts/test_publish_gate.py
