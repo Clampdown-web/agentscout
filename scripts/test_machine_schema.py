@@ -330,6 +330,27 @@ class MachineSchemaTests(unittest.TestCase):
         self.assertEqual(prices, ["10"])
         self.assertNotIn("2", prices)
 
+    def test_extra_seat_storage_and_channel_addons_are_not_base_plans(self):
+        expected = {
+            "dusk-bot": ["0", "30"],
+            "lightcraft-jetset": ["29.95"],
+            "merrows": ["0", "99"],
+        }
+        rejected = {
+            "dusk-bot": ["20"],
+            "lightcraft-jetset": ["8", "19.95"],
+            "merrows": ["29", "49", "69"],
+        }
+        for slug, prices in expected.items():
+            product = self._product_from_catalog(slug)
+            got = self._prices(product)
+            self.assertEqual(got, prices, slug)
+            for price in rejected[slug]:
+                self.assertNotIn(price, got, slug)
+        self.assertIs(self._product_from_catalog("dusk-bot").get("isAccessibleForFree"), True)
+        self.assertIs(self._product_from_catalog("merrows").get("isAccessibleForFree"), True)
+        self.assertIs(self._product_from_catalog("lightcraft-jetset").get("isAccessibleForFree"), False)
+
     def test_all_jsonld_parses(self):
         paths = list((ROOT / "tools").glob("*.html"))
         paths += list((ROOT / "tasks").glob("*.html"))

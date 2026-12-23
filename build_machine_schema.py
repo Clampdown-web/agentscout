@@ -77,6 +77,17 @@ YEARLY_MONTHLY_OFFER_RE = re.compile(
     rf"\(\s*(?:(?:US)?\$|USD\s*)\s*{AMOUNT}\s+monthly\)"
 )
 OPTIONAL_ADDON_RE = re.compile(r"(?i)\boptional\b.{0,48}\badd-?ons?\b")
+ADDON_CLAUSE_RE = re.compile(
+    r"(?i)("
+    r"\boptional\b.{0,48}\badd-?ons?\b|"
+    r"\badd-?ons?\b|"
+    r"\bextra\s+(?:seat|member|user)s?\b|"
+    r"\beach\s+extra\b|"
+    r"\bper\s+extra\s+(?:seat|member|user)\b|"
+    r"^\s*storage\b|"
+    r"\bstorage\s+add-?on\b"
+    r")"
+)
 NON_USD_RE = re.compile(r"(?i)\b(usdc|usdt|eur|€|gbp|£)\b")
 
 
@@ -294,13 +305,39 @@ def _norm_price(price):
     return price
 
 
+def _span_bounds(text, start, separators):
+    def separator(index):
+        char = text[index]
+        if char in separators:
+            return True
+        if char != "." or "." not in separators:
+            return False
+        before = text[index - 1] if index else ""
+        after = text[index + 1] if index + 1 < len(text) else ""
+        return not (before.isdigit() and after.isdigit())
+
+    left = 0
+    for index in range(start - 1, -1, -1):
+        if separator(index):
+            left = index + 1
+            break
+    right = len(text)
+    for index in range(start, len(text)):
+        if separator(index):
+            right = index
+            break
+    return left, right
+
+
 def _optional_addon(text, start):
-    left = max(text.rfind(".", 0, start), text.rfind(";", 0, start))
-    right_dot = text.find(".", start)
-    right_semi = text.find(";", start)
-    ends = [n for n in (right_dot, right_semi) if n != -1]
-    right = min(ends) if ends else len(text)
-    return bool(OPTIONAL_ADDON_RE.search(text[left + 1 : right]))
+    """True for add-on, extra-seat, extra-member, and storage add-on prices."""
+    left, right = _span_bounds(text, start, ".;,")
+    if ADDON_CLAUSE_RE.search(text[left:right]):
+        return True
+    sent_left, sent_right = _span_bounds(text, start, ".;")
+    sentence = text[sent_left:sent_right]
+    addon_at = re.search(r"(?i)\badd-?ons?\b", sentence)
+    return bool(addon_at and start >= sent_left + addon_at.start())
 
 
 def _prefer_monthly_offer(offer):
