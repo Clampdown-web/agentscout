@@ -1,17 +1,17 @@
 {
  "catalog": {
-  "mcp_servers": 3292,
+  "mcp_servers": 3298,
   "live": 3253,
   "down": 38,
   "checked": 3291,
-  "not_yet_checked": 1,
-  "directory_last_checked": "2026-12-21",
+  "not_yet_checked": 7,
+  "directory_last_checked": "2026-12-23",
   "mcp_last_checked": "2026-12-21 04:26",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-21",
-    "note": "3,253 of 3,291 checked servers live, 38 down, +1 listed, not yet checked",
+    "note": "3,253 of 3,291 checked servers live, 38 down, +7 listed, not yet checked",
     "time": "04:26"
    },
    {
@@ -10970,6 +10970,13 @@
    ]
   },
   {
+   "slug": "cleaningredients-mcp",
+   "name": "CleanIngredients MCP",
+   "page": "https://agentscouthq.com/tools/cleaningredients-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "cleanvector",
    "name": "CleanVector",
    "page": "https://agentscouthq.com/tools/cleanvector.html",
@@ -12919,6 +12926,13 @@
      "time": "04:20"
     }
    ]
+  },
+  {
+   "slug": "cpfhub-mcp-server",
+   "name": "CPFHub MCP Server",
+   "page": "https://agentscouthq.com/tools/cpfhub-mcp-server.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "cr-acompare",
@@ -23860,6 +23874,13 @@
    ]
   },
   {
+   "slug": "hproxy-mcp",
+   "name": "HProxy MCP",
+   "page": "https://agentscouthq.com/tools/hproxy-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "hptsu-mcp",
    "name": "Hptsu Mcp",
    "page": "https://agentscouthq.com/tools/hptsu-mcp.html",
@@ -25125,6 +25146,13 @@
      "time": "04:18"
     }
    ]
+  },
+  {
+   "slug": "instaseer-mcp",
+   "name": "Instaseer MCP",
+   "page": "https://agentscouthq.com/tools/instaseer-mcp.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "instockfetch",
@@ -38041,6 +38069,13 @@
    ]
   },
   {
+   "slug": "orfa",
+   "name": "ORFA",
+   "page": "https://agentscouthq.com/tools/orfa.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "organiq",
    "name": "Organiq",
    "page": "https://agentscouthq.com/tools/organiq.html",
@@ -50167,6 +50202,13 @@
    ]
   },
   {
+   "slug": "wp-quick-tools-ai-connector",
+   "name": "WP Quick Tools AI Connector",
+   "page": "https://agentscouthq.com/tools/wp-quick-tools-ai-connector.html",
+   "status": "not yet checked",
+   "unverified": true
+  },
+  {
    "slug": "wraps-js",
    "name": "Wraps Js",
    "page": "https://agentscouthq.com/tools/wraps-js.html",
@@ -50598,9 +50640,9 @@
  ],
  "link_health": {
   "checked_today": {
-   "new": 569,
-   "failing": 78,
-   "weekly": 808
+   "new": 0,
+   "failing": 0,
+   "weekly": 0
   },
   "classification": {
    "ok": 6088,

@@ -24116,5 +24116,235 @@
 "sandboxes",
 "stem-separation",
 "mobile"
+],
+"claude-code-seatbelt": [
+"guardrails",
+"video-editing",
+"rules-config"
+],
+"drawcad": [
+"token-costs",
+"vector-rag",
+"browser-automation"
+],
+"email-marketing-skills": [
+"email-agents",
+"marketing-agents",
+"rules-config"
+],
+"automations": [
+"planning-tasks",
+"email-agents",
+"marketing-agents"
+],
+"syniru": [
+"planning-tasks",
+"computer-use"
+],
+"ai-science-tracker": [
+"research-agents"
+],
+"cleaningredients-mcp": [
+"research-agents",
+"web-scraping"
+],
+"wp-quick-tools-ai-connector": [
+"video-editing",
+"images-design"
+],
+"apartment-renovation-ai-design": [
+"images-design"
+],
+"bigcommerce-sales-and-cro-skills": [
+"agent-payments",
+"email-agents",
+"sales-agents",
+"rules-config"
+],
+"tellcut": [
+"planning-tasks",
+"video-editing",
+"video"
+],
+"fundadmin-ai": [
+"vector-rag",
+"rules-config"
+],
+"hproxy-mcp": [
+"planning-tasks",
+"observability",
+"mcp-gateways",
+"mobile"
+],
+"ai-image-editor": [
+"trading-agents",
+"planning-tasks",
+"browser-automation",
+"ide-agents",
+"vfx-compositing",
+"color-upscaling",
+"video-editing",
+"images-design"
+],
+"removephotos": [
+"browser-automation",
+"color-upscaling",
+"dialogue-cleanup"
+],
+"supercedric": [
+"voice-phone",
+"sales-agents",
+"computer-use",
+"workflow-automation"
+],
+"math-ai": [
+"planning-tasks",
+"vector-rag"
+],
+"recruiter-copilot": [
+"browser-automation",
+"rules-config"
+],
+"peerfoundry-run": [
+"voice-phone",
+"sales-agents",
+"sandboxes",
+"agent-frameworks"
+],
+"novacortex": [
+"agent-memory",
+"vector-rag",
+"computer-use",
+"mcp-servers",
+"local-models"
+],
+"ai-stem-splitter": [
+"planning-tasks",
+"sales-agents",
+"stem-separation"
+],
+"koows": [
+"planning-tasks"
+],
+"bothire": [
+"agent-wallets",
+"agent-payments",
+"mcp-gateways",
+"rules-config"
+],
+"retifyos": [
+"agent-wallets",
+"agent-memory",
+"planning-tasks",
+"stem-separation"
+],
+"sarah-ai": [
+"planning-tasks",
+"sales-agents"
+],
+"cpfhub-mcp-server": [
+"planning-tasks",
+"agent-auth",
+"mcp-servers"
+],
+"zsky": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"trylock": [
+"code-review",
+"planning-tasks"
+],
+"get-product-demo-ai": [
+"agent-payments",
+"storyboards-previs",
+"video-editing",
+"ai-dubbing-voices",
+"video"
+],
+"popups-design-and-copy-skills": [
+"workflow-automation",
+"images-design",
+"rules-config"
+],
+"callerrating": [
+"voice-phone",
+"mcp-servers",
+"local-models"
+],
+"instaseer-mcp": [
+"token-costs",
+"research-agents",
+"guardrails",
+"agent-frameworks",
+"stem-separation"
+],
+"buzzsift": [
+"mcp-servers"
+],
+"easyruncraft": [
+"token-costs",
+"vector-rag",
+"browser-automation",
+"ide-agents",
+"video-editing",
+"video",
+"images-design"
+],
+"trustline": [
+"planning-tasks",
+"vector-rag",
+"voice-phone"
+],
+"ai-bridge": [
+"parallel-orchestration",
+"planning-tasks",
+"text-to-sql",
+"chat-app-agents"
+],
+"ai-video-translator": [
+"voice-phone",
+"subtitles-transcripts",
+"ai-dubbing-voices",
+"video"
+],
+"backlink-and-brand-mention-builder": [
+"research-agents",
+"local-models"
+],
+"phoneline": [
+"voice-phone",
+"subtitles-transcripts"
+],
+"aimec-webmcp-demo": [
+"browser-automation",
+"local-models"
+],
+"agent-inspect": [
+"observability",
+"mcp-servers",
+"agent-frameworks",
+"local-models"
+],
+"smtasker": [
+"planning-tasks",
+"voice-phone",
+"marketing-agents",
+"mobile"
+],
+"publishplenty": [
+"planning-tasks",
+"voice-phone",
+"images-design"
+],
+"orfa": [],
+"noveum": [
+"planning-tasks",
+"vector-rag",
+"voice-phone",
+"observability",
+"evals",
+"stem-separation"
 ]
 }
