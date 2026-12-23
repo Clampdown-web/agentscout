@@ -26,11 +26,48 @@ ORG_PUBLISHER = {
     "logo": {"@type": "ImageObject", "url": B + "logo-square.png"},
 }
 LD_RE = re.compile(r'<script type="application/ld\+json">(.*?)</script>', re.S)
-PRICE_RE = re.compile(r"\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)")
+PRICE_RE = re.compile(r"(?:US)?\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)")
 FREE_PRICING = re.compile(
     r"(?i)^(open(\s|-)?source|open(\s|-)?weights|open(\s|-)?standard|free\b|source-available)"
 )
 SKIP_PRICE = {"", "see site", "unknown", "not verified", "n/a", "none"}
+ONGOING_FREE_RE = re.compile(
+    r"(?i)("
+    r"free\s+(plan|tier|forever)|"
+    r"\$0(?!\.\d)(?:\s*/\s*mo(?:nth)?|\s+forever|\s+a\s+month)?|"
+    r"\bfree\s*\$0\b|"
+    r"(?:^|[;,:]\s*)free\b(?!\s+(trial|preview|demo|credits?))|"
+    r"\bfree\s+to\s+(use|self-host)\b|"
+    r"\bindividuals are free\b|"
+    r"\bfree and open source\b|"
+    r"\b\d+\s+free\s+\w+\s+a\s+day\b|"
+    r"\bfree daily quota\b|"
+    r"\bfree allowance\b"
+    r")"
+)
+TRIAL_OR_PREVIEW_RE = re.compile(
+    r"(?i)\b(free\s+trial|free\s+preview|free\s+demo|preview-only|\d+[-\s]?day\s+(free\s+)?trial|\d+\s+days?\s+free)\b"
+)
+CREDIT_CONTEXT_RE = re.compile(
+    r"(?i)("
+    r"free\s+(usage|credits?)|"
+    r"starter\s+credits?|"
+    r"sign-?up\s+credits?|"
+    r"trial\s+credits?|"
+    r"welcome\s+credits?|"
+    r"data\s+credits|"
+    r"onboarding\s+bonus|"
+    r"credits?\s*\(\s*\$|"
+    r"\$\s*[\d,.]+\s+(of\s+|in\s+)?(free\s+)?(usage|credits?)|"
+    r"free\s+credits?\s*\("
+    r")"
+)
+PLAN_PRICE_RE = re.compile(
+    r"(?:US)?\$\s*(\d{1,3}(?:,\d{3})*(?:\.\d+)?|\d+(?:\.\d+)?)"
+    r"(?:\s*/\s*(?:mo|month|user|seat|yr|year)|\s+(?:a|per)\s+month)",
+    re.I,
+)
+NON_USD_RE = re.compile(r"(?i)\b(usdc|usdt|eur|€|gbp|£)\b")
 
 
 def schema_text(value):
@@ -75,6 +112,105 @@ def _with_availability(offers, availability):
     return out
 
 
+def _pricing_blob(tool):
+    pricing = str(tool.get("pricing") or "").strip()
+    detail = str(tool.get("pricing_detail") or "").strip()
+    return pricing, detail, (pricing + " " + detail).strip()
+
+
+def _window(text, start, end, radius=48):
+    return text[max(0, start - radius) : min(len(text), end + radius)]
+
+
+def _is_credit_amount(text, match):
+    before = text[max(0, match.start() - 28) : match.start()]
+    after = text[match.end() : min(len(text), match.end() + 32)]
+    if re.search(r"(?i)^\s*(/\s*(mo|month|yr|year)|a month|per month)", after):
+        return False
+    if re.search(r"(?i)^\s*(of\s+|in\s+)?(free\s+|starter\s+|sign-?up\s+|trial\s+|welcome\s+|data\s+)?(usage|credits?)\b", after):
+        return True
+    if re.search(r"(?i)(free|starter|sign-?up|trial|welcome|data)\s+(usage|credits?)\s*(\(|of|in|:)?\s*$", before):
+        return True
+    if re.search(r"(?i)credits?\s*\(\s*$", before):
+        return True
+    return False
+
+
+def genuinely_free(tool):
+    """True only for free, open-source, or an explicit ongoing free tier."""
+    pricing, detail, blob = _pricing_blob(tool)
+    pricing_l = pricing.lower()
+    if pricing_l in SKIP_PRICE and (not detail or detail.lower() in SKIP_PRICE):
+        return False
+    if FREE_PRICING.search(pricing) or pricing_l in {
+        "free",
+        "open source",
+        "open source + cloud",
+        "open weights",
+        "open standard",
+        "source-available",
+        "source-available + cloud",
+    }:
+        return True
+    if re.search(r"(?i)\$0(?!\.\d)\s+until\b", blob):
+        return False
+    if ONGOING_FREE_RE.search(detail) or ONGOING_FREE_RE.search(pricing):
+        # "Free trial" and credit-only notes are not an ongoing free plan.
+        if TRIAL_OR_PREVIEW_RE.search(detail) and not re.search(
+            r"(?i)free\s+(plan|tier|forever)|\$0(?!\.\d)|free\s+to\s+(use|self-host)",
+            detail,
+        ):
+            return False
+        return True
+    return False
+
+
+class _Span:
+    def __init__(self, start, end):
+        self._start = start
+        self._end = end
+
+    def start(self):
+        return self._start
+
+    def end(self):
+        return self._end
+
+
+def plan_prices(text):
+    """USD subscription/plan prices, excluding credits, trials, and fee notes."""
+    prices = []
+    blob = text or ""
+    for match in PLAN_PRICE_RE.finditer(blob):
+        amount = PRICE_RE.search(match.group(0))
+        probe = _Span(match.start() + amount.start(), match.start() + amount.end()) if amount else match
+        if _is_credit_amount(blob, probe):
+            continue
+        window = _window(blob, match.start(), match.end(), 36).lower()
+        if "until" in window and match.group(1).replace(",", "") in {"0", "0.0"}:
+            continue
+        price = match.group(1).replace(",", "")
+        if price not in prices:
+            prices.append(price)
+    prices.sort(key=lambda value: float(value))
+    return prices
+
+
+def _make_offer(tool, about, price, availability):
+    pricing, detail, _blob = _pricing_blob(tool)
+    offer = {
+        "@type": "Offer",
+        "price": price,
+        "priceCurrency": "USD",
+        "availability": availability,
+        "description": detail or pricing,
+    }
+    url = str((about or {}).get("url") or tool.get("website") or tool.get("url") or "")
+    if url.startswith("http"):
+        offer["url"] = url
+    return offer
+
+
 def truthful_offers(tool, about=None):
     """Return Offer objects built only from existing listing or schema fields."""
     availability = _availability(tool)
@@ -83,48 +219,37 @@ def truthful_offers(tool, about=None):
     if priced:
         return _with_availability(priced, availability)
 
-    pricing = str(tool.get("pricing") or "").strip()
-    detail = str(tool.get("pricing_detail") or pricing).strip()
-    blob = (pricing + " " + detail).strip()
-    if pricing.lower() in SKIP_PRICE and detail.lower() in SKIP_PRICE:
+    pricing, detail, blob = _pricing_blob(tool)
+    if pricing.lower() in SKIP_PRICE and (not detail or detail.lower() in SKIP_PRICE):
+        return []
+    if NON_USD_RE.search(blob) and not plan_prices(detail or blob):
         return []
 
-    if FREE_PRICING.search(pricing) or FREE_PRICING.search(detail) or pricing.lower() in {
-        "free",
-        "freemium",
-        "open source",
-        "open source + cloud",
-        "open weights",
-        "open standard",
-        "source-available",
-        "source-available + cloud",
-    }:
-        offer = {
-            "@type": "Offer",
-            "price": "0",
-            "priceCurrency": "USD",
-            "availability": availability,
-            "description": detail or pricing,
-        }
-        url = str((about or {}).get("url") or tool.get("website") or tool.get("url") or "")
-        if url.startswith("http"):
-            offer["url"] = url
-        return [offer]
+    offers = []
+    if genuinely_free(tool):
+        offers.append(_make_offer(tool, about, "0", availability))
 
-    match = PRICE_RE.search(blob)
-    if match:
-        offer = {
-            "@type": "Offer",
-            "price": match.group(1).replace(",", ""),
-            "priceCurrency": "USD",
-            "availability": availability,
-            "description": detail or pricing,
-        }
-        url = str((about or {}).get("url") or tool.get("website") or tool.get("url") or "")
-        if url.startswith("http"):
-            offer["url"] = url
-        return [offer]
-    return []
+    plans = [p for p in plan_prices(detail or blob) if p not in {"0", "0.0", "0.00"}]
+    usage_like = pricing.lower() in {"usage-based", "usage based"} or bool(
+        re.search(r"(?i)pay[- ]as[- ]you[- ]go|usage-based|per (call|request|build|generation)", blob)
+    )
+    if plans:
+        offers.append(_make_offer(tool, about, plans[0], availability))
+    elif not offers and not usage_like:
+        # A lone dollar amount is usable only when it is a real plan price,
+        # never a credit, trial allotment, or uncollected-fee note.
+        for match in PRICE_RE.finditer(detail or blob):
+            price = match.group(1).replace(",", "")
+            if price in {"0", "0.0", "0.00"}:
+                continue
+            if _is_credit_amount(detail or blob, match):
+                continue
+            window = _window(detail or blob, match.start(), match.end(), 36).lower()
+            if "until" in window or "trial" in window:
+                continue
+            offers.append(_make_offer(tool, about, price, availability))
+            break
+    return offers
 
 
 def product_image(slug, html=""):
@@ -156,10 +281,13 @@ def product_node(tool, about=None, html="", page_url=None):
     offers = truthful_offers(tool, about)
     if offers:
         node["offers"] = offers[0] if len(offers) == 1 else offers
-    if about.get("isAccessibleForFree") is True or (
-        offers and all(str(o.get("price")) == "0" for o in offers)
+    if genuinely_free(tool) or (
+        offers and any(str(o.get("price")) in {"0", "0.0", "0.00"} for o in offers)
+        and (about or {}).get("offers")
     ):
         node["isAccessibleForFree"] = True
+    elif offers:
+        node["isAccessibleForFree"] = False
     return node
 
 
@@ -291,8 +419,17 @@ def ensure_tool_graph(data, tool, html=""):
         return data, False
     changed = False
     about = _about(nodes)
-    if not _has_type(nodes, "Product"):
-        nodes.append(product_node(tool, about, html))
+    fresh = product_node(tool, about, html)
+    replaced = False
+    for i, node in enumerate(nodes):
+        if isinstance(node, dict) and node.get("@type") == "Product":
+            if node != fresh:
+                nodes[i] = fresh
+                changed = True
+            replaced = True
+            break
+    if not replaced:
+        nodes.append(fresh)
         changed = True
     if "<h2" in html and re.search(r"<h2[^>]*>What is ", html) and not _has_type(nodes, "Article"):
         published, modified = _page_dates(html, tool.get("added"), tool.get("verified"))

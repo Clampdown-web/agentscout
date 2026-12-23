@@ -8,6 +8,11 @@ import unittest
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
+sys_path_inserted = False
+import sys
+if str(ROOT) not in sys.path:
+    sys.path.insert(0, str(ROOT))
+import build_machine_schema as schema
 
 
 def graphs(html):
@@ -114,6 +119,69 @@ class MachineSchemaTests(unittest.TestCase):
             blob = json.dumps(article)
             self.assertNotIn("@clampdown", blob)
             self.assertNotIn("clampdown19", blob)
+
+    def _tool(self, slug):
+        rows = json.loads((ROOT / "tools.json").read_text(encoding="utf-8"))
+        return next(row for row in rows if row.get("slug") == slug)
+
+    def _product_from_catalog(self, slug):
+        tool = self._tool(slug)
+        return schema.product_node(tool, {}, "")
+
+    def test_paid_only_freemium_is_not_zero(self):
+        for slug, expected in (("agents24x7", "10"), ("nowah", "24.99"), ("ugcfy-ai", "59")):
+            product = self._product_from_catalog(slug)
+            offers = product["offers"]
+            offer = offers[0] if isinstance(offers, list) else offers
+            self.assertNotEqual(str(offer["price"]), "0", slug)
+            self.assertEqual(str(offer["price"]), expected, slug)
+            self.assertIs(product.get("isAccessibleForFree"), False, slug)
+
+    def test_trial_only_freemium_is_not_zero(self):
+        for slug, expected in (
+            ("bolts-ai", "19"),
+            ("filterpixel", "14.99"),
+            ("let-s-enhance", "9"),
+            ("predis-ai", "40"),
+            ("wellsaid", "10"),
+            ("staticbox", "5"),
+            ("eney", "14.99"),
+        ):
+            product = self._product_from_catalog(slug)
+            offers = product.get("offers")
+            self.assertTrue(offers, slug)
+            offer = offers[0] if isinstance(offers, list) else offers
+            self.assertNotEqual(str(offer["price"]), "0", slug)
+            self.assertEqual(str(offer["price"]), expected, slug)
+            self.assertIsNot(product.get("isAccessibleForFree"), True, slug)
+
+    def test_sml_swapgate_omits_uncollected_zero_fee(self):
+        product = self._product_from_catalog("sml-swapgate")
+        self.assertNotIn("offers", product)
+        self.assertIsNot(product.get("isAccessibleForFree"), True)
+
+    def test_free_credit_amounts_are_not_product_prices(self):
+        for slug in ("extend-mcp", "bowmark", "desearch", "openany", "vectoree", "wavespeed-mcp"):
+            product = self._product_from_catalog(slug)
+            offers = product.get("offers")
+            if not offers:
+                continue
+            rows = offers if isinstance(offers, list) else [offers]
+            prices = {str(row.get("price")) for row in rows}
+            self.assertNotIn("100", prices, slug)
+            self.assertNotIn("10", prices, slug)
+            self.assertNotIn("5", prices, slug)
+            self.assertNotIn("3", prices, slug)
+            self.assertNotIn("1", prices, slug)
+            self.assertNotIn("0.50", prices, slug)
+        superagnt = self._product_from_catalog("superagnt")
+        offer = superagnt["offers"][0] if isinstance(superagnt["offers"], list) else superagnt["offers"]
+        self.assertEqual(str(offer["price"]), "49")
+        self.assertNotEqual(str(offer["price"]), "3")
+        opencomputer = self._product_from_catalog("opencomputer")
+        offer = opencomputer["offers"][0] if isinstance(opencomputer["offers"], list) else opencomputer["offers"]
+        self.assertEqual(str(offer["price"]), "20")
+        self.assertNotEqual(str(offer["price"]), "10")
 
     def test_all_jsonld_parses(self):
         paths = list((ROOT / "tools").glob("*.html"))
