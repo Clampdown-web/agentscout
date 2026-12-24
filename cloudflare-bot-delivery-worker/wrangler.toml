@@ -2,7 +2,17 @@ name = "agentscout-bot-delivery"
 main = "src/index.js"
 compatibility_date = "2026-12-23"
 # Grok deploy step: custom domain delivery.agentscouthq.com, KV binding DELIVERY_KV,
-# secrets STRIPE_WEBHOOK_SECRET / DELIVERY_WEBHOOK_URL / DELIVERY_WEBHOOK_SECRET.
+# secrets STRIPE_WEBHOOK_SECRET / DELIVERY_WEBHOOK_URL / DELIVERY_WEBHOOK_SECRET /
+# DOWNLOAD_SIGNING_SECRET. Create the private R2 bucket below (no public access),
+# run scripts/upload_bot_zips_to_r2.sh, then deploy and verify a signed download
+# before any Phase 2 removal of the public ZIPs.
 # [[kv_namespaces]]
 # binding = "DELIVERY_KV"
 # id = "<created at deploy>"
+
+[[r2_buckets]]
+binding = "BOT_ZIPS_BUCKET"
+bucket_name = "agentscout-bot-zips"
+
+[vars]
+DOWNLOAD_TTL_SECONDS = "604800"
