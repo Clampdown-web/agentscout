@@ -1,0 +1,8 @@
+name = "agentscout-bot-delivery"
+main = "src/index.js"
+compatibility_date = "2026-12-23"
+# Grok deploy step: custom domain delivery.agentscouthq.com, KV binding DELIVERY_KV,
+# secrets STRIPE_WEBHOOK_SECRET / DELIVERY_WEBHOOK_URL / DELIVERY_WEBHOOK_SECRET.
+# [[kv_namespaces]]
+# binding = "DELIVERY_KV"
+# id = "<created at deploy>"

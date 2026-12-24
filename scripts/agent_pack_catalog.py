@@ -172,7 +172,7 @@ def agent(**kwargs):
     kwargs["flagship_checkout_url"] = rail["url"]
     kwargs["flagship_checkout_label"] = rail["label"]
     kwargs["price"] = agent_price(kwargs)
-    kwargs["checkout_url"] = PACK_TIERS["tier_1"]["url"]
+    kwargs["checkout_url"] = PACK_TIERS["tier_1"]["url"] + "?client_reference_id=" + kwargs["slug"]  # TASK-34: webhook maps slug -> ZIP
     kwargs["checkout_label"] = PACK_TIERS["tier_1"]["label"]
     return kwargs
 
