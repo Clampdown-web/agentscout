@@ -91,3 +91,16 @@ test("webhook delivers signed expiring URL when secret set",async()=>{
     const exp=Number(new URL(order.zips[0]).searchParams.get("exp"));
     assert.ok(exp>t+6*24*3600 && exp<=t+7*24*3600+5,"~7 day TTL");
   } finally { globalThis.fetch=orig; }});
+test("download guards: malformed % 404, prototype key 404, non-digit exp 401",async()=>{
+  const env={DOWNLOAD_SIGNING_SECRET:"dl_secret_test",
+    BOT_ZIPS_BUCKET:{get:async()=>({body:"PK",size:2})}};
+  let r=await worker.fetch(new Request("https://delivery.agentscouthq.com/download/%E0%A4%A"),env);
+  assert.equal(r.status,404);
+  r=await worker.fetch(new Request("https://delivery.agentscouthq.com/download/toString"),env);
+  assert.equal(r.status,404);
+  r=await worker.fetch(new Request("https://delivery.agentscouthq.com/download/constructor"),env);
+  assert.equal(r.status,404);
+  for (const bad of ["", "123.5", " 123", "12a", "-5"]) {
+    r=await worker.fetch(new Request(`https://delivery.agentscouthq.com/download/copywriter?exp=${encodeURIComponent(bad)}&sig=${"0".repeat(64)}`),env);
+    assert.equal(r.status,401, `exp=${JSON.stringify(bad)}`);
+  }});

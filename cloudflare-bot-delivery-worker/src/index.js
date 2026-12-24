@@ -66,10 +66,14 @@ export async function verifyDownloadToken(slug, exp, sig, secret, nowSec) {
   return "ok";
 }
 async function handleDownload(url, env) {
-  const slug = decodeURIComponent(url.pathname.slice("/download/".length));
-  if (!slug || slug.includes("/") || !BOT_ZIP_KEYS[slug])
+  let slug;
+  try { slug = decodeURIComponent(url.pathname.slice("/download/".length)); }
+  catch { return new Response("not found", {status: 404}); }
+  if (!slug || slug.includes("/") || !Object.hasOwn(BOT_ZIP_KEYS, slug))
     return new Response("not found", {status: 404});
-  const exp = Number(url.searchParams.get("exp"));
+  const rawExp = url.searchParams.get("exp") || "";
+  if (!/^\d+$/.test(rawExp)) return new Response("invalid token", {status: 401});
+  const exp = Number(rawExp);
   const verdict = await verifyDownloadToken(slug, exp, url.searchParams.get("sig"),
     env.DOWNLOAD_SIGNING_SECRET, Math.floor(Date.now() / 1000));
   if (verdict === "invalid") return new Response("invalid token", {status: 401});

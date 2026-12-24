@@ -6,9 +6,9 @@ compatibility_date = "2026-12-23"
 # DOWNLOAD_SIGNING_SECRET. Create the private R2 bucket below (no public access),
 # run scripts/upload_bot_zips_to_r2.sh, then deploy and verify a signed download
 # before any Phase 2 removal of the public ZIPs.
-# [[kv_namespaces]]
-# binding = "DELIVERY_KV"
-# id = "<created at deploy>"
+[[kv_namespaces]]
+binding = "DELIVERY_KV"
+id = "4b8ffa27e5164b81a179c714a52e3472"
 
 [[r2_buckets]]
 binding = "BOT_ZIPS_BUCKET"
