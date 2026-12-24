@@ -25,11 +25,12 @@ for needle in (".sp-tape-item.open .sp-tape-label{color:#5EEAD4", "@keyframes sp
 assert "sp-tape-pulse" not in css and "sp-tape-pulse" not in _sp
 # TASK-67: 46px top-rail space reserved from first paint (no refresh jump),
 # cleared atomically by .has-sp-tape; identical in styles.css and sponsor.html.
-for needle in ("body{padding-top:46px;background:linear-gradient(#0E1015 0 45px,#2A2F3A 45px 46px,var(--bg) 46px)}",
-               "body.has-sp-tape{padding-top:0;background:var(--bg)}",
-               "html[data-theme=light] body{background:linear-gradient(#F4F5F7 0 45px,#D8DCE3 45px 46px,var(--bg) 46px)}",
-               "@media(scripting:none){body{padding-top:0;background:var(--bg)}}",
-               "@media print{.sp-tape{display:none}body{padding-top:0;background:var(--bg)}"):
+for needle in ("body{padding-top:46px}",
+               'body:not(.has-sp-tape)::before{content:"";position:absolute;top:0;left:0;right:0;box-sizing:border-box;height:46px;background:#0E1015;border-bottom:1px solid #2A2F3A;pointer-events:none;z-index:55}',
+               "html[data-theme=light] body:not(.has-sp-tape)::before{background:#F4F5F7;border-bottom-color:#D8DCE3}",
+               "body.has-sp-tape{padding-top:0}",
+               "@media(scripting:none){body{padding-top:0}body:not(.has-sp-tape)::before{content:none}}",
+               "@media print{.sp-tape{display:none!important}body{padding-top:0}body:not(.has-sp-tape)::before{content:none}"):
     assert needle in css, needle
     assert needle in _sp, needle
 for needle in [
@@ -64,7 +65,7 @@ for s in cfg["slots"]:
 page = open("submit.html").read()
 sponsor_page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $150/month",
-               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
+               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:116px;margin-top:36px}"]:
     assert needle in page, needle
 # TASK-66: sponsor.html no longer holds the slots/policy, only a link to submit.html.
 assert 'id="rail-slots"' not in sponsor_page and 'id="sponsor-ad-policy"' not in sponsor_page
@@ -114,6 +115,14 @@ probe["stripe_checkout_url"] = ""
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20T2" in build_sponsor_rail.slot_card(probe, t2)
 # app.js ignores checkout_url when deciding whether to re-render the rails.
 assert "railView(cfg.slots)" in js
+# TASK-67 FOUC guards: inline layout only in app.js, reduced-motion duplicate half stays hidden.
+for needle in ['matchMedia("(prefers-reduced-motion: reduce)")',
+               'tape.style.boxSizing="border-box";tape.style.height="46px"',
+               'tape.style.overflowX="auto";tape.style.overflowY="hidden"',
+               'track.style.display="flex";track.style.width="max-content";track.style.whiteSpace="nowrap"',
+               'half.style.display=(h===1&&rm)?"none":"flex"',
+               'a.style.display="flex";a.style.alignItems="center";a.style.height="46px";a.style.whiteSpace="nowrap"']:
+    assert needle in js, needle
 assert 'classList.remove("has-sp-tape")' not in js
 # Owner-approved 3-step signup copy and Sponsor Rail Ad Policy.
 for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($150/mo)",

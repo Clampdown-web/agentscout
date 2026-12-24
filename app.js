@@ -452,6 +452,8 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
   function item(cfg,slot,dup){
     var a=document.createElement("a");
     a.className="sp-tape-item"+(slot.name?"":" open");
+    /* TASK-67 FOUC guard: layout only, never colours (theme toggle stays in CSS). */
+    a.style.display="flex";a.style.alignItems="center";a.style.height="46px";a.style.whiteSpace="nowrap";
     if(dup){a.setAttribute("aria-hidden","true");a.tabIndex=-1;}
     if(slot.name){
       a.href=slot.url;a.target="_blank";a.rel="sponsored nofollow noopener noreferrer";
@@ -476,15 +478,20 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
   function rail(cfg,which){
     var slots=(cfg.slots||[]).filter(function(s){return s.rail===which;});
     if(!slots.length)return null;
+    var rm=!!(window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches);
     var tape=document.createElement("div");
     tape.className="sp-tape "+which;
+    tape.style.boxSizing="border-box";tape.style.height="46px";
+    if(rm){tape.style.overflowX="auto";tape.style.overflowY="hidden";}else{tape.style.overflow="hidden";}
     tape.setAttribute("role","complementary");
     tape.setAttribute("aria-label","Sponsors");
     var track=document.createElement("div");
     track.className="sp-tape-track";
+    track.style.display="flex";track.style.width="max-content";track.style.whiteSpace="nowrap";
     for(var h=0;h<2;h++){
       var half=document.createElement("div");
       half.className="sp-tape-half";
+      half.style.display=(h===1&&rm)?"none":"flex";half.style.height="46px";half.style.flex="none";half.style.alignItems="center";half.style.whiteSpace="nowrap";
       if(h===1)half.setAttribute("aria-hidden","true");
       /* Repeat the slot sequence so one half always fills wide screens. */
       for(var r=0;r<4;r++){
