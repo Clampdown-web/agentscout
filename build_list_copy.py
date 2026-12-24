@@ -189,11 +189,11 @@ def _fit(text):
 
 def generic_quick(rows, ranked_by_stars):
     picks = intent_picks(rows, 4)
-    how = "GitHub stars on each listing" if ranked_by_stars else "listing maturity, then GitHub stars"
+    how = "our picks first, then by GitHub stars on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
     if not picks:
         return _fit(
             "Picked from our listings by the job each maker states. "
-            f"The table stays ranked by {how}. Pricing is what each maker states. "
+            f"The table puts {how}. Pricing is what each maker states. "
             "No vendor paid for a position."
         )
     order = []
@@ -203,17 +203,19 @@ def generic_quick(rows, ranked_by_stars):
             bucket[lab] = []
             order.append(lab)
         bucket[lab].append(x.get("name") or "")
-    parts = [f"{_join(bucket[lab])} for {lab}" for lab in order]
+    # Semicolons between picks and "and" inside a label keep the tags from
+    # gluing into one comma run ("X for write code, research the web, Y for...").
+    parts = [f"{_join(bucket[lab])} for {lab.replace(', ', ' and ')}" for lab in order]
     text = (
-        f"Picked from our listings: {_join(parts)}. "
-        f"The table stays ranked by {how}. Pricing is what each maker states. "
+        f"Picked from our listings: {'; '.join(parts)}. "
+        f"The table puts {how}. Pricing is what each maker states. "
         "No vendor paid for a position."
     )
     if _words(text) > 70:
         names = _join([x.get("name") or "" for x, _lab in picks[:4]])
         text = (
             f"Picked from our listings: {names}. "
-            f"Each name is a job fit from the listing, and the table stays ranked by {how}. "
+            f"Each name is a job fit from the listing, and the table puts {how}. "
             "Pricing is what each maker states. No vendor paid for a position."
         )
     return _fit(text)
@@ -227,18 +229,18 @@ _VOICE_QA = (
 )
 _NOCODE_QA = (
     "The best no code ai agent builder for most teams is n8n, Make, Gumloop, Lindy, Relevance AI, "
-    "Dify or Langflow, ranked by GitHub stars. n8n, Make, Gumloop and Langflow work with hundreds of apps. "
+    "Dify or Langflow, with our picks first, then by GitHub stars. n8n, Make, Gumloop and Langflow work with hundreds of apps. "
     "A no code ai agent platform can be hosted or self-hosted: n8n, Dify and Langflow list self-hosting. "
     "Check the listing for the current pricing."
 )
 _OBS_QA = (
     "The best ai evaluation and observability platform for most teams is Langfuse, LangSmith, "
-    "Arize Phoenix, Braintrust or MLflow, ranked by GitHub stars. For llm observability tools open source, "
+    "Arize Phoenix, Braintrust or MLflow, with our picks first, then by GitHub stars. For llm observability tools open source, "
     "the picks on this page are Langfuse, Arize Phoenix, MLflow and Opik. Every one of these tools is "
     "open-source except Braintrust, LangSmith and AgentOps. Pricing is what each maker states."
 )
 _BUSINESS_QA = (
-    "The best ai agents for business on this page are ready-made business agents, ranked by GitHub stars. "
+    "The best ai agents for business on this page are ready-made business agents, with our picks first, then by GitHub stars. "
     "For a platform for enterprise ai agents, the names on this page are DocsGPT, holaOS and Magic. "
     "For a small business, Don't Be Michael is the pick on this page that names small businesses. "
     "Check the listing for the current pricing."
@@ -291,7 +293,7 @@ def _mcp_client_qa(path, rows):
         return ""
     text = (
         f"{lead}{n:,} listings on this page work with it. "
-        f"The top picks, ranked by GitHub stars, are {picks}. "
+        f"The top picks, with our picks first, then by GitHub stars, are {picks}. "
         "For the best MCP servers for AI agents 2026 overall, see the MCP servers category page, "
         "which lists every MCP server in the directory."
     )
@@ -509,7 +511,7 @@ def generic_choose(rows, ranked_by_stars):
         lab = best_for_label(x)
         if lab and lab not in labels:
             labels.append(lab)
-    how = "GitHub stars on each listing" if ranked_by_stars else "listing maturity, then GitHub stars"
+    how = "our picks first, then by GitHub stars on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
     bullets = []
     if labels:
         bullets.append(f"Job fit. The listings here mention {_join(labels[:3])}. Pick the job that matches the work.")
@@ -520,12 +522,12 @@ def generic_choose(rows, ranked_by_stars):
     else:
         bullets.append("Pricing. The pricing column is what each maker states, and it can change.")
     bullets.append("What the listing names. Prefer a listing that names the apps, models or data it uses.")
-    bullets.append(f"The table order is {how}. No vendor paid for a position.")
+    bullets.append(f"The table order puts {how}. No vendor paid for a position.")
     return bullets[:5]
 
 
 def generic_faq(rows, ranked_by_stars):
-    how = "GitHub stars recorded on each listing" if ranked_by_stars else "listing maturity, then GitHub stars"
+    how = "our picks first, then by GitHub stars recorded on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
     return (
         (
             "How were the names in the quick answer chosen?",
@@ -534,7 +536,7 @@ def generic_faq(rows, ranked_by_stars):
         ),
         (
             "How is the table ranked?",
-            f"The table is ranked by {how}. Stars measure attention on GitHub, not whether a tool fits your job.",
+            f"The table puts {how}. Stars measure attention on GitHub, not whether a tool fits your job.",
         ),
         (
             "Which of these are open source?",
@@ -562,7 +564,7 @@ def _voice_faq():
         ),
         (
             "What are the best ai voice agent platforms 2026?",
-            "This page is the 2026 list. The top picks, ranked by GitHub stars, are Vapi, Retell AI, Synthflow "
+            "This page is the 2026 list. The top picks, with our picks first, then by GitHub stars, are Vapi, Retell AI, Synthflow "
             "and Bland AI. All four are hosted platforms that answer phone calls.",
         ),
         (
@@ -632,7 +634,7 @@ def _nocode_faq():
         (
             "What is the best no code ai agent builder?",
             "The best no code ai agent builder for most teams is n8n, Make, Gumloop, Lindy, Relevance AI, "
-            "Dify or Langflow, ranked by GitHub stars. n8n, Make, Gumloop and Langflow work with hundreds of apps. "
+            "Dify or Langflow, with our picks first, then by GitHub stars. n8n, Make, Gumloop and Langflow work with hundreds of apps. "
             "Lindy and Relevance AI are AI assistants that talk to apps. Dify and Langflow are open-source tools you can run yourself.",
         ),
         (
@@ -648,7 +650,7 @@ def _nocode_faq():
         ),
         (
             "What are the best no-code ai agent builders 2026?",
-            "This page is the 2026 list. The top picks, ranked by GitHub stars, are n8n, Make, Gumloop, Lindy, "
+            "This page is the 2026 list. The top picks, with our picks first, then by GitHub stars, are n8n, Make, Gumloop, Lindy, "
             "Relevance AI, Dify and Langflow. Stars measure popularity, not fit, so compare a few against your own job.",
         ),
         (
@@ -696,7 +698,7 @@ def _obs_faq():
         (
             "What are the best AI runtime monitoring tools worth evaluating?",
             "Langfuse, LangSmith, Arize Phoenix, Helicone, Braintrust, MLflow and Opik are the runtime monitoring "
-            "tools on this page, ranked by GitHub stars. They record what an agent did, so you can find failures "
+            "tools on this page, with our picks first, then by GitHub stars. They record what an agent did, so you can find failures "
             "and score answers. Langfuse, Arize Phoenix, MLflow and Opik are listed as open source.",
         ),
         (
@@ -719,7 +721,7 @@ def _obs_faq():
         ),
         (
             "What are the best ai evaluation and observability tools?",
-            "The best ai evaluation and observability tools on this page, ranked by GitHub stars, are Langfuse, "
+            "The best ai evaluation and observability tools on this page, with our picks first, then by GitHub stars, are Langfuse, "
             "LangSmith, Arize Phoenix, Braintrust and MLflow. They mention tracing and evaluation or evals in their listings.",
         ),
         (
@@ -773,7 +775,7 @@ def _business_faq():
     return (
         (
             "What are the best ai agents for business?",
-            "The best ai agents for business on this page, ranked by GitHub stars and listing maturity, are "
+            "The best ai agents for business on this page, with our picks first, then by GitHub stars and listing maturity, are "
             "Paperclip, Kortix CompanyOS and DocsGPT, out of 20 tools listed below. "
             "For an enterprise platform, DocsGPT, holaOS and Magic are the names on this page.",
         ),
@@ -833,19 +835,19 @@ def _mcp_client_faq(path, rows):
     client_q = {
         "best/mcp-servers-for-cursor.html": (
             "What are the best MCP servers for Cursor?",
-            f"The top picks on this page, ranked by GitHub stars, are {picks}. "
+            f"The top picks on this page, with our picks first, then by GitHub stars, are {picks}. "
             f"{n:,} listings on this page work with Grok Build (formerly Cursor). "
             "Check each listing for the setup the maker names.",
         ),
         "best/mcp-servers-for-claude-code.html": (
             "What are the best MCP servers for Claude Code?",
-            f"The top picks on this page, ranked by GitHub stars, are {picks}. "
+            f"The top picks on this page, with our picks first, then by GitHub stars, are {picks}. "
             f"{n:,} listings on this page name Claude Code. "
             "Check each listing for the setup the maker names.",
         ),
         "best/mcp-servers-for-codex.html": (
             "What are the best MCP servers for Codex?",
-            f"The top picks on this page, ranked by GitHub stars, are {picks}. "
+            f"The top picks on this page, with our picks first, then by GitHub stars, are {picks}. "
             f"{n:,} listings on this page name Codex. "
             "Check each listing for the setup the maker names.",
         ),
@@ -858,7 +860,7 @@ def _mcp_client_faq(path, rows):
             (
                 "What are the best MCP servers for Claude Code 2026?",
                 "This page is the 2026 list. "
-                f"The top picks, ranked by GitHub stars, are {picks}. "
+                f"The top picks, with our picks first, then by GitHub stars, are {picks}. "
                 f"{n:,} listings on this page name Claude Code.",
             )
         )
@@ -1092,7 +1094,7 @@ _BROWSING_QA = (
     "The browser tools for ai agents on this page cover computer use, desktop control and scraping. "
     "For a cloud browser for ai agents, the guide names Browserbase, Steel and Browser Use Cloud: "
     "hosted browsers you rent by the hour or by plan. The tools on this page are mostly desktop and "
-    "computer-use agents, ranked by GitHub stars. Every entry below links to its listing, so check "
+    "computer-use agents, with our picks first, then by GitHub stars. Every entry below links to its listing, so check "
     "the listing for the current pricing."
 )
 
@@ -1270,7 +1272,7 @@ def block_lead(path, rows, all_items):
     if path == "s/open-source-workflow-automation-tools.html":
         top = [x.get("name") or "" for x in rows[:3] if x.get("name")]
         return (
-            "These are the top open source workflow automation tools in our directory, ranked by GitHub stars: "
+            "These are the top open source workflow automation tools in our directory, with our picks first, then by GitHub stars: "
             f"{_join(top)}. For an ai agent workflow open source pick, Langflow is the open-source agent builder on this page. "
             "For no code workflow automation software, n8n and Make are the no-code workflow tools in our directory."
         )

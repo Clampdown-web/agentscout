@@ -243,7 +243,7 @@ def best_block(path, rows, all_items, date, ranked_by_stars, by, skip_faq=False)
         y, m, d = date.split("-")
         pretty = f"{months[int(m)]} {int(d)}, {y}"
         dt = date
-    how = "GitHub stars on each listing" if ranked_by_stars else "listing maturity, then GitHub stars"
+    how = "our picks first, then by GitHub stars on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
     rows = LC.exclude_self(path, rows)
     stats = ""
     total = None
@@ -713,6 +713,14 @@ def run(t):
             if plain:
                 answers.append((f, plain))
             s2 = _merge_faq(_place_best_block(s, b), faq)
+            # Pages with their own FAQ keep it (skip_faq); update the old
+            # pure-star ranking claim there too, visible text and JSON-LD alike.
+            s2 = s2.replace("The table is ranked by GitHub stars recorded on each listing.",
+                            "The table puts our picks first, then by GitHub stars recorded on each listing.")
+            s2 = s2.replace(", ranked by GitHub stars,", ", with our picks first, then by GitHub stars,")
+            s2 = s2.replace(", ranked by GitHub stars.", ", with our picks first, then by GitHub stars.")
+            s2 = s2.replace(", ranked by GitHub stars and listing maturity,",
+                            ", with our picks first, then by GitHub stars and listing maturity,")
         else:
             b = block(rows, all_items, d, ranked, f)
             if "<!--ci:aeo-->" in s:

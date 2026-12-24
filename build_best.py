@@ -70,7 +70,7 @@ def rank(items,how):
     if how=="stars": return sorted(items,key=lambda x:(has(x),st(x),x["name"].lower()))
     return sorted(items,key=lambda x:(MAT(x),has(x),st(x),x["name"].lower()))
 def method(how,asof):
-    if how=="stars": return f"Ranked by GitHub stars as recorded on each AgentScout listing (link checks {asof}). Tools without a tracked public repo come after, in alphabetical order. Stars measure developer popularity, not quality or fit for your job, so read each listing before you choose. No paid placements."
+    if how=="stars": return f"Our picks first, then by GitHub stars as recorded on each AgentScout listing (link checks {asof}). Tools without a tracked public repo come after, in alphabetical order. Stars measure developer popularity, not quality or fit for your job, so read each listing before you choose. No paid placements."
     return "Most tools here are commercial products without public GitHub repos, so we rank by the maturity stated on each listing: Mature first, then Active, then newer launches. Within each group, tools with more tracked GitHub stars come first, then alphabetical order. This is not a quality score. No paid placements."
 def item(i,x):
     gs=f'<span class="b">★ {x["github_stars"]:,} GitHub stars</span>' if x.get("github_stars") is not None else ""
@@ -112,7 +112,7 @@ def hub(t,made,alt=()):
     desc=f"{len(made)+len(OLD)} ranked and curated best-of lists from AgentScout: coding agents, agent frameworks, MCP servers, browser, voice, crypto and free AI agents."
     tiles="".join(f'<a class="card" href="{s}.html"><div class="ct"><h3>{e(h)}</h3></div><p>Top {n}, ranked</p></a>' for _,h,n,s in made)
     old="".join(f'<a class="card" href="{s}.html"><div class="ct"><h3>{e(h)}</h3></div><p>Curated list</p></a>' for s,h in OLD)
-    old+='<a class="card" href="best-mcp-servers-2026.html"><div class="ct"><h3>Best MCP servers 2026</h3></div><p>Ranked by GitHub stars, live status from status.json</p></a>'
+    old+='<a class="card" href="best-mcp-servers-2026.html"><div class="ct"><h3>Best MCP servers 2026</h3></div><p>Our picks first, then by GitHub stars, live status from status.json</p></a>'
     old+='<a class="card" href="mcp-server-directories.html"><div class="ct"><h3>Best MCP server directories</h3></div><p>Glama, PulseMCP, Smithery and the rest</p></a>'
     import build_tasks as _bt
     _sh=_bt.start_here_html("best")
@@ -152,7 +152,7 @@ def pages(t):
     print("best-of:",len(made),"new ranked pages +hub;",len(glob.glob("best/*.html"))-1,"best pages total")
     return urls
 MCP2026_CAP=25
-MCP2026_RULE=("Ranked by GitHub stars recorded on each AgentScout listing. "
+MCP2026_RULE=("Our picks first, then by GitHub stars recorded on each AgentScout listing. "
     "Servers without a tracked public star count come after those with one, then A to Z. "
     "Live, down, or not-yet-checked status and the last-checked time are copied from status.json. "
     "No paid placements.")
@@ -206,18 +206,18 @@ def mcp_2026_page(t):
     names=", ".join(top)
     checked_bit=f"status.json last checked {checked}" + (f" ({tz})" if tz else "")
     qa=(f"The top picks on this list are {names}. "
-        f"They lead {len(ranked)} MCP servers ranked by GitHub stars recorded on each AgentScout listing. "
+        f"They lead {len(ranked)} MCP servers with our picks first, then by GitHub stars recorded on each AgentScout listing. "
         f"{checked_bit}. No vendor paid for a position.")
     faq=[
         (f"What are the best MCP servers in 2026?",
-         f"On this page, ranked only by GitHub stars recorded on each AgentScout listing, the top servers are {names}. "
+         f"On this page, with our picks first, then by GitHub stars recorded on each AgentScout listing, the top servers are {names}. "
          f"Each row's status and last-checked time are the values in status.json ({checked_bit})."),
         ("How are these MCP servers ranked?", MCP2026_RULE),
         ("Where does the live status come from?",
          f"From status.json, not from a separate estimate. {checked_bit}. "
          "A row says live, down, or not yet checked only when status.json says that."),
         ("Did anyone pay for a place on this list?",
-         "No. Paid placements are not part of this ranking. Order is GitHub stars on the listing, then servers without a tracked star count, then A to Z."),
+         "No. Paid placements are not part of this ranking. Order is our picks first, then GitHub stars on the listing, then servers without a tracked star count, then A to Z."),
     ]
     import build_list_copy as _list_copy
     faq.extend(_list_copy.mcp_extra_faq())
@@ -291,7 +291,7 @@ def _write_best_chrome(path, title, desc, canon, body, ld):
 def _link_mcp_2026(n):
     href="best-mcp-servers-2026.html"
     card=(f'<a class="card" href="{href}"><div class="ct"><h3>Best MCP servers 2026</h3></div>'
-          f'<p>Top {n}, ranked by GitHub stars and live status</p></a>')
+          f'<p>Top {n}, our picks first, then by GitHub stars and live status</p></a>')
     if os.path.exists("best/index.html"):
         s=open("best/index.html").read()
         if href not in s:
