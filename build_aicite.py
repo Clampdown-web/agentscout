@@ -727,6 +727,9 @@ def pages(t):
     urls.append(build_status.write_dashboard(t))
     urls.append(connect_page(t))
     agent_cards(t)
+    # pages() rewrites pricing, status, and connect without the reach block.
+    # Stamp immediately so a rerun cannot publish those pages bare.
+    stamp_mcp_pages(t)
     return urls
 MCP_URL="https://mcp.agentscouthq.com/mcp"  # public read-only MCP server (custom domain + worker agentscout-mcp)
 MCP_TOOLS=[("search_tools","Search by keyword, with optional category, pricing (free, freemium, paid), open-source and runs_locally filters. Up to 25 results."),

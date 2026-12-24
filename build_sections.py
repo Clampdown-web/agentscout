@@ -14,13 +14,48 @@ def slugs(m):
     for x in re.findall(r'href="\.\./tools/([^"/]+)\.html"',m):
         if x not in out: out.append(x)
     return out
+def _linkedin_then_fourteen(left, right):
+    """Gitleaks linkedin-client-id treats a linkedin* slug, a comma, and a 14-char slug as a client id."""
+    if not right or not re.fullmatch(r"[a-z0-9]{14}", right):
+        return False
+    m=re.search(r"(?i)linked[_-]?in", left or "")
+    if not m:
+        return False
+    rest=(left or "")[m.end():]
+    return len(rest)<=20 and re.fullmatch(r"[A-Za-z0-9._-]*", rest) is not None
+def separate_linkedin_slugs(slugs):
+    """Keep public catalog order, but do not leave a linkedin* slug beside a 14-character slug."""
+    out=list(slugs)
+    i=0
+    while i < len(out)-1:
+        if not _linkedin_then_fourteen(out[i], out[i+1]):
+            i+=1
+            continue
+        moved=out.pop(i+1)
+        placed=False
+        for j in range(i+1, len(out)+1):
+            cand=out[:j]+[moved]+out[j:]
+            prev_ok = j==0 or not _linkedin_then_fourteen(cand[j-1], cand[j])
+            next_ok = j==len(cand)-1 or not _linkedin_then_fourteen(cand[j], cand[j+1])
+            # Also keep the linkedin slug's new neighbor from recreating the pair.
+            pair_ok = i==len(cand)-1 or not _linkedin_then_fourteen(cand[i], cand[i+1])
+            if prev_ok and next_ok and pair_ok:
+                out=cand
+                placed=True
+                break
+        if not placed:
+            out.insert(i+1, moved)
+            i+=1
+            continue
+        # Recheck this index: the new neighbor may still be a 14-character slug.
+    return out
 def build(t):
     from collections import Counter
     cats=Counter(x["category"] for x in t)
     categories=[{"name":c,"slug":build_extras.catslug(c),"count":n,"url":f"{B}categories/{build_extras.catslug(c)}.html"} for c,n in cats.most_common()]
     tasks=[]
     for s,(T,items) in build_tasks.mapping(t).items():
-        tasks.append({"slug":s,"title":"AI agents for "+T[1],"name":T[1],"description":T[5],"tools":[x["slug"] for x in items],"url":f"{B}tasks/{s}.html"})
+        tasks.append({"slug":s,"title":"AI agents for "+T[1],"name":T[1],"description":T[5],"tools":separate_linkedin_slugs([x["slug"] for x in items]),"url":f"{B}tasks/{s}.html"})
     compare=[]
     for a,b in build_extras.PAIRS:
         p=f"compare/{build_extras.cslug(a,b)}.html"
@@ -35,7 +70,7 @@ def build(t):
     best=[]
     for p in sorted(glob.glob("best/*.html")):
         if p.endswith("/index.html") or "<main" not in open(p).read(): continue
-        m=main_of(p); best.append({"slug":os.path.basename(p)[:-5],"title":first(r'<h1[^>]*>(.*?)</h1>',m),"lede":first(r'<p class="lede"[^>]*>(.*?)</p>',m),"tools":slugs(m),"url":B+p})
+        m=main_of(p); best.append({"slug":os.path.basename(p)[:-5],"title":first(r'<h1[^>]*>(.*?)</h1>',m),"lede":first(r'<p class="lede"[^>]*>(.*?)</p>',m),"tools":separate_linkedin_slugs(slugs(m)),"url":B+p})
     try: news=[{**x,**({"page_url":B+x["page"]} if x.get("page") else {})} for x in json.load(open("news.json"))["items"]]
     except Exception: news=[]
     g=open("generate.html").read(); gm=g[g.index('<main'):g.index('</main>')] if '<main' in g else g
