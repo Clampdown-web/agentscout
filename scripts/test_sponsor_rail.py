@@ -12,9 +12,17 @@ import build_sponsor_rail
 cfg = build_sponsor_rail.load()
 assert [s["id"] for s in cfg["slots"]] == ["T1", "T2", "T3", "B1", "B2", "B3"]
 taken = {s["id"]: s["name"] for s in cfg["slots"] if s["name"]}
-assert taken == {"T1": "TestMu Embody", "B1": "StaticBox"}, taken
+# Owner correction (Dec 24, 2026): TestMu Embody and StaticBox were mock-up placeholders only.
+# All six rail slots are open until a sponsor buys one.
+assert taken == {}, taken
+assert all(not s["url"] and not s["logo"] for s in cfg["slots"])
 
 css = open("styles.css").read()
+# The open-slot shimmer CSS must be identical in styles.css and sponsor.html's inline rail CSS.
+_sp = open("sponsor.html").read()
+for needle in (".sp-tape-item.open .sp-tape-label{color:#5EEAD4", "@keyframes sp-tape-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}"):
+    assert needle in _sp, needle
+assert "sp-tape-pulse" not in css and "sp-tape-pulse" not in _sp
 for needle in [
     ".sp-tape{height:46px",
     ".sp-tape.top{position:sticky;top:0;z-index:55;border-bottom:1px solid #2A2F3A}",
@@ -24,15 +32,20 @@ for needle in [
     "animation:sp-tape-scroll 70s linear infinite",
     ".sp-tape-item:not(.open) .sp-tape-label{max-width:160px",
     "@media(max-width:420px){.sp-tape-item:not(.open) .sp-tape-label{max-width:130px}}",
-    "animation:sp-tape-pulse",
+    "@keyframes sp-tape-shimmer",
+    ".sp-tape-item.open .sp-tape-label{color:#5EEAD4",
+    "drop-shadow(0 0 8px rgba(45,212,191,.55))",
+    "html[data-theme=light] .sp-tape-item.open .sp-tape-label{color:#0F766E",
+    "-webkit-text-fill-color:#5EEAD4",
+    "html[data-theme=light] .sp-tape-item.open .sp-tape-label{-webkit-text-fill-color:#0F766E",
+    "background-clip:text",
     "prefers-reduced-motion:reduce",
     "html[data-theme=light] .sp-tape",
 ]:
     assert needle in css, needle
 
 js = open("app.js").read()
-for needle in ["sp-tape ", "data/sponsor_rail.json", "sponsor.html#rail-slots",
-               "TestMu Embody", "StaticBox", "sponsored nofollow"]:
+for needle in ["sp-tape ", "data/sponsor_rail.json", "sponsor.html#rail-slots", "sponsored nofollow"]:
     assert needle in js, needle
 # Embedded fallback must mirror the config file.
 for s in cfg["slots"]:
@@ -41,12 +54,70 @@ for s in cfg["slots"]:
 
 page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $150/month",
-               "TestMu Embody", "StaticBox", "Taken",
                "background:#171A22", "background:#0E1015",
                ".sp-tape{height:46px"]:
     assert needle in page, needle
-assert page.count("Take this slot") == 4
-assert page.count("mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20") == 4
+assert page.count("Take this slot") == 6
+assert "rail-slot taken" not in page and ">Taken<" not in page
+# Live $150/month per-slot Stripe Payment Links (Dec 24, 2026).
+LIVE = {
+    "T1": "https://buy.stripe.com/bJe6oI2CL9xB9l3eTVe7m0p",
+    "T2": "https://buy.stripe.com/eVqaEY1yHcJN54N4fhe7m0q",
+    "T3": "https://buy.stripe.com/4gM5kEdhpbFJeFnaDFe7m0r",
+    "B1": "https://buy.stripe.com/bJeaEY5OXeRVbtbfXZe7m0s",
+    "B2": "https://buy.stripe.com/fZu7sM7X5aBFbtb9zBe7m0t",
+    "B3": "https://buy.stripe.com/00w5kEeltfVZ68R7rte7m0u",
+}
+assert {s["id"]: s.get("checkout_url") for s in cfg["slots"]} == LIVE
+assert len(set(LIVE.values())) == 6
+for sid, url in LIVE.items():
+    assert url in page, sid  # every slot's exact live link is on sponsor.html
+import re
+buttons = {}
+for art in re.findall(r'<article class="rail-slot open".*?</article>', page, flags=re.S):
+    sid = re.search(r'rail-slot-id">(\w\d) · ', art).group(1)
+    buttons[sid] = re.search(r'href="([^"]+)"[^>]*>Take this slot', art).group(1)
+assert set(buttons) == {"T1", "T2", "T3", "B1", "B2", "B3"}, buttons
+for sid, href in buttons.items():
+    assert href == LIVE[sid] + "?client_reference_id=rail-" + sid.lower(), (sid, href)
+assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20" not in page
+assert "until the checkout link is live" not in page
+# No placeholder checkout URLs anywhere in the rail config, page, or renderer.
+for f in ("data/sponsor_rail.json", "sponsor.html", "build_sponsor_rail.py", "app.js"):
+    txt = open(f).read().lower()
+    for bad in ("buy.stripe.com/placeholder", "buy.stripe.com/test", "checkout_url_here", "stripe_placeholder"):
+        assert bad not in txt, (f, bad)
+# Per-slot checkout_url wins; a slot without one falls back to top-level stripe_checkout_url; mailto only if neither.
+probe = json.loads(json.dumps(cfg))
+t2 = next(s for s in probe["slots"] if s["id"] == "T2")
+assert build_sponsor_rail.checkout_for(probe, t2) == LIVE["T2"]
+t2.pop("checkout_url")
+probe["stripe_checkout_url"] = "https://buy.stripe.com/fallbackExample"
+assert build_sponsor_rail.checkout_for(probe, t2) == "https://buy.stripe.com/fallbackExample"
+assert LIVE["T3"] in build_sponsor_rail.slot_card(probe, next(s for s in probe["slots"] if s["id"] == "T3"))
+assert "fallbackExample" in build_sponsor_rail.slot_card(probe, t2)
+probe["stripe_checkout_url"] = ""
+assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20T2" in build_sponsor_rail.slot_card(probe, t2)
+# app.js ignores checkout_url when deciding whether to re-render the rails.
+assert "railView(cfg.slots)" in js
+# Owner-approved 3-step signup copy and Sponsor Rail Ad Policy.
+for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($150/mo)",
+               "How it works — live in 3 steps:", "Pick a slot &amp; check out",
+               "Send your assets", "Quick policy check &amp; go live",
+               "7-day Emerald Launch Report", "AgentScout Sponsor Rail Ad Policy",
+               "2. Prohibited Content", "No partial-month or prorated refunds",
+               "The AgentScout Team", "mailto:support@agentscouthq.com"]:
+    assert needle in page, needle
+assert "Draft for" not in page and "Owner Review Notes" not in page
+refunds = open("refunds.html").read()
+assert refunds.count("$150/month recurring Sponsor Rail Slots") == 2
+assert "After it starts, the refund is prorated for the time left" in refunds
+# No mock-up placeholder sponsors anywhere in the rails.
+for f, txt in (("app.js", js), ("sponsor.html", page), ("data/sponsor_rail.json", open("data/sponsor_rail.json").read())):
+    for bad in ("TestMu", "StaticBox", "testmu-embody", "assets/logos/staticbox"):
+        assert bad not in txt, (f, bad)
+fb = js[js.index("var FALLBACK="):js.index("];", js.index("var FALLBACK="))]
+assert fb.count('name:""') == 6, fb
 # Existing sponsor elements preserved.
 for needle in ["buy.stripe.com", "application/ld+json", 'data-stat="visits"']:
     assert needle in page, needle

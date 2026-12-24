@@ -436,10 +436,10 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
   if(window.__asSponsorRail)return;
   window.__asSponsorRail=1;
   var FALLBACK={price_usd:150,billing:"month",slots:[
-    {id:"T1",rail:"top",name:"TestMu Embody",url:"https://www.testmuai.com/embody/?ref=agentscout_rail",logo:"assets/logos/testmu-embody.png"},
+    {id:"T1",rail:"top",name:"",url:"",logo:""},
     {id:"T2",rail:"top",name:"",url:"",logo:""},
     {id:"T3",rail:"top",name:"",url:"",logo:""},
-    {id:"B1",rail:"bottom",name:"StaticBox",url:"https://staticbox.dev/?ref=agentscout_rail",logo:"assets/logos/staticbox.png"},
+    {id:"B1",rail:"bottom",name:"",url:"",logo:""},
     {id:"B2",rail:"bottom",name:"",url:"",logo:""},
     {id:"B3",rail:"bottom",name:"",url:"",logo:""}]};
   var base="";
@@ -447,6 +447,8 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
     var src=(document.currentScript&&document.currentScript.getAttribute("src"))||"";
     base=src.replace(/app\.js(\?.*)?$/,"");
   }catch(e){}
+  /* Per-slot checkout_url (live $150/month Stripe links) is used only by sponsor.html; ignore it here. */
+  function railView(slots){return (slots||[]).map(function(s){return [s.id,s.rail,s.name||"",s.url||"",s.logo||""];});}
   function item(cfg,slot,dup){
     var a=document.createElement("a");
     a.className="sp-tape-item"+(slot.name?"":" open");
@@ -507,7 +509,7 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
       fetch(base+"data/sponsor_rail.json",{cache:"no-cache"})
         .then(function(r){return r.ok?r.json():null;})
         .then(function(cfg){
-          if(!cfg||JSON.stringify([cfg.price_usd,cfg.slots])===JSON.stringify([FALLBACK.price_usd,FALLBACK.slots]))return;
+          if(!cfg||JSON.stringify([cfg.price_usd,railView(cfg.slots)])===JSON.stringify([FALLBACK.price_usd,railView(FALLBACK.slots)]))return;
           document.querySelectorAll(".sp-tape").forEach(function(el){el.remove();});
           document.body.classList.remove("has-sp-tape");
           render(cfg);
