@@ -52,6 +52,48 @@ def _read(path):
         return {}
 
 
+def _optional_count(v):
+    """Integer metric, or None when the value is missing. Zero is a real count."""
+    if isinstance(v, bool) or v is None or v == "":
+        return None
+    try:
+        return int(v)
+    except (TypeError, ValueError):
+        return None
+
+
+def _snapshot_gsc_impressions(snap):
+    """GSC 7-day impressions from one daily snapshot, or None when the snapshot has none."""
+    if not isinstance(snap, dict):
+        return None
+    nested = None
+    gsc = snap.get("gsc")
+    if isinstance(gsc, dict):
+        week = gsc.get("7d")
+        if isinstance(week, dict):
+            nested = week.get("impressions")
+    for v in (nested, snap.get("gsc_impressions_7d"), snap.get("gsc_7d_impressions")):
+        n = _optional_count(v)
+        if n is not None:
+            return n
+    return None
+
+
+def fresh_gsc_impressions_7d(cur=None, snap=None):
+    """GSC 7-day impressions from the current scoreboard or daily snapshot.
+
+    A missing figure stays missing. The last published api/metrics.json is
+    never reused, so a mid-October total cannot ride forward as if it were new.
+    """
+    cur = cur or {}
+    snap = snap or {}
+    for v in (cur.get("gsc_impressions_7d"), cur.get("gsc_7d_impressions")):
+        n = _optional_count(v)
+        if n is not None:
+            return n
+    return _snapshot_gsc_impressions(snap)
+
+
 def _ts(v):
     try:
         d = datetime.fromisoformat(str(v).replace("Z", "+00:00"))
@@ -127,7 +169,9 @@ def followers():
 
 def analytics():
     """Pageviews and Search Console impressions from the newest snapshot.
-    The last published api/metrics.json is the fallback. No frozen literal."""
+    The last published api/metrics.json is the fallback for pageviews and
+    visitors. GSC 7-day impressions are published only when the current
+    scoreboard or daily snapshot has a figure; otherwise the field is null."""
     prev = _read(METRICS)
     sb = {}
     for p in (
@@ -180,14 +224,7 @@ def analytics():
         fallback_key="active_users_30d",
     )
     arrivals = pick(cur.get("weekly_external_arrivals_tracker_7d"), fallback_key="weekly_external_arrivals")
-    gsc = pick(
-        cur.get("gsc_impressions_7d"),
-        cur.get("gsc_7d_impressions"),
-        (snap.get("gsc") or {}).get("7d", {}).get("impressions") if isinstance(snap.get("gsc"), dict) else None,
-        snap.get("gsc_impressions_7d"),
-        snap.get("gsc_7d_impressions"),
-        fallback_key="gsc_impressions_7d",
-    )
+    gsc = fresh_gsc_impressions_7d(cur, snap)
     return {
         "pageviews_7d": weekly_pv,
         "weekly_page_views": weekly_pv,
@@ -388,8 +425,8 @@ def mirror_site_metrics(counts, metrics=None):
         "x_combined_followers": int(fol.get("combined") or 0),
         "pageviews_30d": int(metrics.get("pageviews_30d") or a["pageviews_30d"] or 0),
         "weekly_page_views": int(metrics.get("weekly_page_views") or a["weekly_page_views"] or 0),
-        "gsc_7d_impressions": int(metrics.get("gsc_impressions_7d") or a["gsc_impressions_7d"] or 0),
-        "gsc_impressions_7d": int(metrics.get("gsc_impressions_7d") or a["gsc_impressions_7d"] or 0),
+        "gsc_7d_impressions": _optional_count(a.get("gsc_impressions_7d")),
+        "gsc_impressions_7d": _optional_count(a.get("gsc_impressions_7d")),
         "updated_at": pt.isoformat(timespec="seconds"),
         "updated_display": pt.strftime("%b %-d, %Y"),
         "source": PATH,
