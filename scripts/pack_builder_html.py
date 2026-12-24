@@ -187,7 +187,7 @@ def pack_section_html() -> str:
             f'{chips}'
             f'</ul>'
             f'<div class="ap-card-actions">'
-            f'<a class="ap-buy" href="{_e(PACK_TIERS["tier_1"]["url"])}" target="_blank" rel="noopener noreferrer">Buy $35</a>'
+            f'<a class="ap-buy" href="{_e(PACK_TIERS["tier_1"]["url"] + "?client_reference_id=" + card["slug"])}" target="_blank" rel="noopener noreferrer">Buy $35</a>'
             f'{__import__("build_sponsor").pay_note("../")}'
             f'<button type="button" class="ap-preview" data-preview="{_e(card["slug"])}">Preview Skills &amp; Routines</button>'
             f'<a class="ap-details" href="/bot-store/{_e(card["slug"])}/">Full Pack Details →</a>'
@@ -349,7 +349,7 @@ def pack_section_html() -> str:
       summary.title = quote.nudge || quote.label;
       pay.classList.remove("is-off");
       pay.removeAttribute("aria-disabled");
-      pay.href = quote.url || ("mailto:support@agentscouthq.com?subject=" + encodeURIComponent("AI Agent Pack order") + "&body=" + encodeURIComponent(note()));
+      pay.href = quote.url ? quote.url + "?client_reference_id=" + (rows.length === 25 ? "all25" : rows.map(function(a){ return a.slug; }).join("_")) : ("mailto:support@agentscouthq.com?subject=" + encodeURIComponent("AI Agent Pack order") + "&body=" + encodeURIComponent(note()));
       if (quote.url) { pay.target = "_blank"; pay.rel = "noopener noreferrer"; }
       else { pay.removeAttribute("target"); pay.removeAttribute("rel"); }
       pay.textContent = "Checkout $" + money(quote.price) + " →";
