@@ -19,23 +19,23 @@ END = "<!--rail-slots:end-->"
 ANCHOR = '<h2 id="free-form"'
 
 
-RAIL_CSS = """    #rail-slots{scroll-margin-top:62px}
+RAIL_CSS = """    #rail-slots{scroll-margin-top:62px;margin-top:36px}
     .rail-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
     @media(max-width:700px){.rail-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
     @media(max-width:420px){.rail-slots{grid-template-columns:1fr}}
-    .rail-slot{background:#171A22;border:1px solid #2A2F3A;border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
-    .rail-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#A9B0BE}
-    .rail-slot-name{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:#E8EAF0;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+    .rail-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+    .rail-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
+    .rail-slot-name{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .rail-slot-name img{width:20px;height:20px;border-radius:4px;flex-shrink:0}
     .rail-slot-state{margin:auto 0 0}
     .rail-steps{color:var(--muted);margin:0 0 18px;padding-left:20px}
     .rail-steps li{margin:0 0 6px}
-    .rail-signup h3,.rail-policy h3{font-size:clamp(19px,3vw,24px);margin:26px 0 8px;color:#E8EAF0}
-    .rail-policy{background:#171A22;border:1px solid #2A2F3A;border-radius:16px;padding:4px 18px 14px;margin:18px 0;scroll-margin-top:62px}
-    .rail-policy h4{font-size:17px;margin:20px 0 6px;color:#E8EAF0}
+    .rail-signup h3,.rail-policy h3{font-size:clamp(19px,3vw,24px);margin:26px 0 8px;color:var(--text)}
+    .rail-policy{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px 14px;margin:18px 0;scroll-margin-top:62px}
+    .rail-policy h4{font-size:17px;margin:20px 0 6px;color:var(--text)}
     .rail-policy ul,.rail-policy ol{padding-left:20px;margin:6px 0 10px}
     .rail-policy li{margin:0 0 6px}
-    .rail-policy code,.rail-signup code{font-size:.92em;color:#E8EAF0}
+    .rail-policy code,.rail-signup code{font-size:.92em;color:var(--text)}
 """
 
 def load():
@@ -172,6 +172,7 @@ def policy_html():
         <li><b>Policy-violation removals:</b> If a live slot is removed after launch because it violates this policy (for example, swapping a clean landing page for prohibited or deceptive content), no refund is issued for the active billing period.</li>
         <li><b>EU and UK buyers:</b> By completing checkout, you agree that delivery starts right away, which ends the 14-day statutory cancellation right. Our pre-launch decline and outage refund guarantees above still apply.</li>
       </ul>
+      <p>Full terms: <a href="refunds.html">refund policy</a>.</p>
       <p><b>Questions or slot changes?</b> Email <b>The AgentScout Team</b> at {MAIL}.</p>
     </div>"""
 

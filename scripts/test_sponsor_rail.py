@@ -55,7 +55,7 @@ for s in cfg["slots"]:
 page = open("submit.html").read()
 sponsor_page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $150/month",
-               "background:#171A22", ".rail-slots{", "#rail-slots{scroll-margin-top:62px}"]:
+               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
     assert needle in page, needle
 # TASK-66: sponsor.html no longer holds the slots/policy, only a link to submit.html.
 assert 'id="rail-slots"' not in sponsor_page and 'id="sponsor-ad-policy"' not in sponsor_page
@@ -113,6 +113,10 @@ for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($
                "2. Prohibited Content", "No partial-month or prorated refunds",
                "The AgentScout Team", "mailto:support@agentscouthq.com"]:
     assert needle in page, needle
+rail_slice = page[page.index("<!--rail-slots:start-->"):page.index("<!--rail-slots:end-->")]
+assert 'href="refunds.html"' in rail_slice
+assert "background:var(--card)" in page and "color:var(--text)" in page
+assert ".rail-slot{background:#171A22" not in page and "color:#E8EAF0" not in rail_slice
 assert "Draft for" not in page and "Owner Review Notes" not in page
 refunds = open("refunds.html").read()
 assert refunds.count("$150/month recurring Sponsor Rail Slots") == 2
