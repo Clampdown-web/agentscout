@@ -107,6 +107,40 @@ class SourceRulesTest(unittest.TestCase):
         self.assertIsNone(pages.source_outputs("build_openapi.py"))
         self.assertIsNone(pages.source_outputs("build_og_neon.py"))
 
+    def test_non_html_outputs_are_not_page_sources(self) -> None:
+        non_html = [
+            "build_counts.py",
+            "build_api.py",
+            "data/site_counts.json",
+            "data/site_metrics.json",
+            "data/fast_track_hold.json",
+            "data/cloudflare_traffic.json",
+            "api/metrics.json",
+            "api/tools.json",
+            "cloudflare-api-worker/src/worker.js",
+            "cloudflare-mcp-worker/worker.js",
+            "cloudflare-stripe-worker/README.md",
+            "cloudflare-image-worker-patches/entry.js",
+            "mcp-server/src/products_snapshot.json",
+            ".well-known/openapi.yaml",
+        ]
+        for path in non_html:
+            self.assertIsNone(pages.source_outputs(path), path)
+            self.assertTrue(pages.is_non_html_source(path), path)
+
+    def test_html_builders_still_require_paired_pages(self) -> None:
+        self.assertEqual(pages.source_outputs("build_site.py"), pages.BROAD)
+        self.assertEqual(pages.source_outputs("build_best.py"), ("best/", "sitemap.xml"))
+        self.assertEqual(pages.source_outputs("build_sponsor.py"), ("sponsor.html",))
+        self.assertEqual(pages.source_outputs("build_tasks.py")[0], "tasks/")
+        self.assertEqual(pages.source_outputs("build_news.py"), ("news/", "news.html", "sitemap.xml"))
+        self.assertEqual(pages.source_outputs("build_bot_store.py"), ("bot-store/", "sitemap.xml"))
+        self.assertEqual(pages.source_outputs("build_bot_templates.py"), ("bot-templates/", "sitemap.xml"))
+        self.assertEqual(pages.source_outputs("scripts/pack_pages.py"), ("bot-store/", "sitemap.xml"))
+        self.assertEqual(pages.source_outputs("build_fonts.py"), pages.BROAD)
+        self.assertEqual(pages.source_outputs("build_lastmod.py"), ("sitemap.xml",))
+        self.assertEqual(pages.source_outputs("data/lastmod.json"), ("sitemap.xml",))
+
     def test_lookalike_host_is_not_a_tool_slug(self) -> None:
         self.assertEqual(pages.tool_slug_from_url(f"{SITE}/tools/kurodyne.html"), "kurodyne")
         self.assertIsNone(pages.tool_slug_from_url("https://agentscouthq.com.evil.com/tools/kurodyne.html"))
@@ -546,6 +580,37 @@ class PullRequestDiffTest(unittest.TestCase):
         self.repo.write(".github/workflows/guardrails.yml", "name: guardrails\n")
         self.repo.commit("tooling only", TODAY_STAMP)
         self.assertEqual(self._failures(), [])
+
+    def test_counts_metrics_and_api_without_html_or_sitemap_pass(self) -> None:
+        self._seed_main()
+        self._start_pr()
+        self.repo.write("build_counts.py", "# counts writer\n")
+        self.repo.write("data/site_metrics.json", '{"gsc_impressions_7d": null}\n')
+        self.repo.write("data/site_counts.json", '{"tools": 1}\n')
+        self.repo.write("api/metrics.json", '{"gsc_impressions_7d": null}\n')
+        self.repo.commit("metrics and counts only", TODAY_STAMP)
+        self.assertEqual(self._failures(), [])
+
+    def test_cloudflare_worker_without_html_or_sitemap_passes(self) -> None:
+        self._seed_main()
+        self._start_pr()
+        self.repo.write("cloudflare-api-worker/src/worker.js", "export default { fetch() {} }\n")
+        self.repo.write("cloudflare-mcp-worker/worker.js", "export default { fetch() {} }\n")
+        self.repo.write("cloudflare-mcp-worker/catalog_snapshot.json", '{"tools": []}\n')
+        self.repo.write("mcp-server/src/products_snapshot.json", '{"products": []}\n')
+        self.repo.commit("worker files only", TODAY_STAMP)
+        self.assertEqual(self._failures(), [])
+
+    def test_html_builder_without_html_fails(self) -> None:
+        self._seed_main()
+        self._start_pr()
+        self.repo.write("build_site.py", "# site builder\n")
+        self.repo.commit("build_site.py only", TODAY_STAMP)
+        failures = self._failures()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("build_site.py", failures[0])
+        self.assertIn("does not update the pages", failures[0])
+        self.assertIn("published *.html", failures[0])
 
 
 FIXTURE_BUILDER_V1 = '''#!/usr/bin/env python3
@@ -1029,6 +1094,10 @@ class WorkflowWiringTest(unittest.TestCase):
         self.assertIn("Built HTML is included", template)
         self.assertIn("sitemap.xml is updated", template)
         self.assertIn("New indexable pages in this PR:", template)
+        owner = (ROOT / ".github/workflows/owner-approval.yml").read_text(encoding="utf-8")
+        self.assertIn("scripts/guards/owner_approval.py", owner)
+        self.assertIn("python3 scripts/guards/test_owner_approval.py", owner)
+        self.assertNotIn("pull_request_target", owner)
 
 
 

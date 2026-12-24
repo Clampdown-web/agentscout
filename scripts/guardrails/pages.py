@@ -2,9 +2,14 @@
 
 A full rebuild is not run in CI. build_site.py calls the network, rewrites
 tools.json, and stamps the Pacific date, and later passes rewrite the HTML, so
-a fresh run would not match the committed pages. The pull-request check uses a
-paired-output heuristic instead: a changed generator or data file must land
-with the HTML or sitemap that file is known to write.
+a fresh run would not match the committed pages. The pull-request check uses
+output-aware classification instead: each changed file is judged by the
+artifact it writes.
+
+HTML-generating builders and page data must land with the HTML they write,
+and with sitemap.xml when indexable URLs or lastmod change. JSON, API,
+metrics, Worker, and other non-HTML files are validated by their own tests
+and JSON checks. They do not require a published page or sitemap change.
 """
 
 from __future__ import annotations
@@ -25,8 +30,10 @@ PAID_TIERS = frozenset({"fast_track", "category_pin", "featured_49", "sponsor", 
 HEURISTIC = (
     "This check does not rebuild the site in CI. build_site.py calls the network, "
     "rewrites tools.json, and stamps the Pacific date, and later passes rewrite the HTML, "
-    "so a fresh run would not match the committed pages. The check looks for the generated "
-    "HTML or sitemap the changed file is supposed to write."
+    "so a fresh run would not match the committed pages. The check classifies each changed "
+    "file by the output it writes. HTML-generating builders and page data must land with "
+    "the HTML or sitemap they write. JSON, API, metrics, Worker, and other non-HTML files "
+    "do not require a page change."
 )
 
 # A token of "*" means any published HTML page or sitemap.
@@ -45,6 +52,19 @@ SKIP_SOURCE_PREFIXES = (
     "data/fonts/",
     "scripts/guardrails/",
 )
+
+# JSON, API, metrics, Worker, and other non-HTML trees. Their own tests and
+# JSON checks validate them. A change here must not demand *.html or sitemap.xml.
+NON_HTML_PREFIXES = (
+    "api/",
+    "mcp-server/",
+    ".well-known/",
+    "cloudflare-api-worker/",
+    "cloudflare-mcp-worker/",
+    "cloudflare-stripe-worker/",
+    "cloudflare-image-worker-patches/",
+)
+
 SKIP_SOURCE_EXACT = {
     "data/relevance_report.json",
     "data/logo_review.json",
@@ -60,6 +80,26 @@ SKIP_SOURCE_EXACT = {
     "build_openapi.py",
     "build_og_neon.py",
     "build_logocheck.py",
+    # Counts and metrics writers. They publish JSON. HTML totals are checked
+    # by scripts/check_counts.py and the catalog tests, not by a page pairing.
+    "build_counts.py",
+    "build_api.py",
+    "data/site_counts.json",
+    "data/site_metrics.json",
+    "data/cloudflare_traffic.json",
+    "data/30-day-sprint-tracker.json",
+    # Generated caches, snapshots, and operational logs. Not page sources.
+    "data/og_cache.json",
+    "data/mcp_snapshot.json",
+    "data/mcp_history.json",
+    "data/mcp_test_report.json",
+    "data/anim_state.json",
+    "data/seo-vitals-latest.json",
+    "data/ai_visibility_check.json",
+    "data/link_health.json",
+    "data/maker_unavailable_queue.json",
+    "openapi.json",
+    "openapi.yaml",
     # Removed Dec 15, 2026 (Fast-Track auto-publish pause deleted). The
     # deleted file never wrote HTML; only the publish scripts read it.
     "data/fast_track_hold.json",
@@ -115,7 +155,6 @@ SOURCE_OUTPUTS = {
     "data/takedown_blocklist.json": ("tools/", "sitemap.xml"),
     "data/quality_tool_extras.json": ("tools/", "sitemap.xml"),
     "data/search.inc": ("index.html", "search/", "sitemap.xml"),
-    "data/site_counts.json": ("index.html", "about.html", "sitemap.xml"),
     "data/sponsor_bar.json": ("sponsor.html", "index.html"),
     "data/sponsor_stats.json": ("sponsor.html",),
     "data/competitor_listing_prices.json": ("sponsor.html",),
@@ -124,6 +163,17 @@ SOURCE_OUTPUTS = {
     "data/bt-links.json": ("bot-templates/", "sitemap.xml"),
     "data/bt-strip.inc": ("bot-templates/", "index.html"),
     "data/absorbed_sets.json": ("s/", "for/", "sitemap.xml"),
+    "data/bot-templates-cats.json": ("bot-templates/", "sitemap.xml"),
+    "data/noindex_list.json": BROAD,
+    "data/declined_tools.json": ("tools/", "sitemap.xml"),
+    "data/trending.json": ("trending.html", "index.html"),
+    "data/verified_facts_allowlist.json": ("tools/", "sitemap.xml"),
+    "data/verified_facts_dates.json": ("tools/", "sitemap.xml"),
+    "data/mcp_link_status.json": ("mcp/", "sitemap.xml"),
+    "data/mcp_live_tools.json": ("mcp/", "sitemap.xml"),
+    "data/sponsor-visits.json": ("sponsor.html",),
+    "data/tool_link_status.json": ("tools/", "sitemap.xml"),
+    "data/lastmod.json": ("sitemap.xml",),
     "build_prompts.py": ("prompts/", "sitemap.xml"),
     "build_news.py": ("news/", "news.html", "sitemap.xml"),
     "build_best.py": ("best/", "sitemap.xml"),
@@ -162,11 +212,22 @@ SOURCE_OUTPUTS = {
     "build_aeo.py": ("best/", "mcp/", "s/", "sitemap.xml"),
     "build_lastmod.py": ("sitemap.xml",),
     "build_seo_follow.py": ("sitemap.xml", "tools/", "best/"),
-    "build_counts.py": ("index.html", "sitemap.xml"),
+    "build_aicite.py": ("mcp/", "sitemap.xml"),
+    "build_alternatives.py": ("best/", "sitemap.xml"),
+    "build_bot_template_pages.py": ("bot-templates/", "sitemap.xml"),
+    "build_list_copy.py": ("best/", "s/", "sitemap.xml"),
+    "build_lovable.py": ("tools/lovable.html", "sitemap.xml"),
+    "build_machine_schema.py": BROAD,
+    "build_mcp_directories.py": ("best/", "sitemap.xml"),
+    "build_noindex_list.py": BROAD,
+    "build_sponsor_stats.py": ("sponsor.html",),
+    "build_title_brand.py": BROAD,
     "scripts/pack_pages.py": ("bot-store/", "sitemap.xml"),
+    "scripts/pack_builder_html.py": ("bot-store/", "bot-templates/", "sitemap.xml"),
     "scripts/write_lovable_page.py": ("tools/lovable.html", "sitemap.xml"),
     "scripts/update_news.py": ("news/", "news.html", "sitemap.xml"),
     "scripts/update_latest_issue.py": ("newsletter.html", "index.html", "sitemap.xml"),
+    "scripts/build_sitemaps.py": ("sitemap.xml",),
 }
 
 # Fields the page build does not write into HTML or the sitemap. A tools.json
@@ -367,10 +428,37 @@ def tools_json_metadata_only(old_raw: str | None, new_raw: str | None) -> bool:
     return True
 
 
+def normalize_repo_path(path: str) -> str:
+    rel = (path or "").replace("\\", "/")
+    if rel.startswith("./"):
+        rel = rel[2:]
+    return rel
+
+
+def is_non_html_source(path: str) -> bool:
+    """True when a changed file writes JSON, API, metrics, Worker, or other non-HTML output."""
+    rel = normalize_repo_path(path)
+    if rel in SKIP_SOURCE_EXACT:
+        return True
+    if rel.startswith(SKIP_SOURCE_PREFIXES) or rel.startswith(NON_HTML_PREFIXES):
+        return True
+    top = rel.split("/", 1)[0]
+    if top.startswith("cloudflare-"):
+        return True
+    return False
+
+
 def source_outputs(path: str) -> tuple[str, ...] | None:
-    """Output prefixes a changed source must refresh, or None when it is not a page source."""
-    rel = path.replace("\\", "/")
-    if rel in SKIP_SOURCE_EXACT or rel.startswith(SKIP_SOURCE_PREFIXES):
+    """Output prefixes a changed source must refresh, or None when it is not a page source.
+
+    Classification is the single source of truth:
+    - JSON / API / metrics / Worker / non-HTML builders and data return None.
+    - HTML-generating builders and page data return the pages or sitemap they write.
+    - An unknown root build_*.py still fails closed as a sitewide HTML source.
+    - An unknown data file is not treated as a page source unless it is listed above.
+    """
+    rel = normalize_repo_path(path)
+    if is_non_html_source(rel):
         return None
     if rel.startswith("data/mcp-health/"):
         return BROAD
@@ -382,10 +470,10 @@ def source_outputs(path: str) -> tuple[str, ...] | None:
         return ("bot-templates/", "sitemap.xml")
     if rel.startswith("scripts/pack_src/") and rel.endswith(".py"):
         return ("bot-store/", "sitemap.xml")
+    if rel.startswith("scripts/pack_") and rel.endswith(".py"):
+        return ("bot-store/", "bot-templates/", "sitemap.xml")
     name = rel.rsplit("/", 1)[-1]
     if "/" not in rel and name.endswith(".py") and (name == "build.py" or name.startswith("build_")):
-        return BROAD
-    if rel.startswith("data/") and rel.endswith((".json", ".tpl", ".inc")):
         return BROAD
     return None
 

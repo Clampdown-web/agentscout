@@ -8,6 +8,11 @@ is not a new page. Owner decision, 2 Dec 2026: there is no daily cap on new
 indexable pages, free or paid. The count is reported in the pull request and
 does not fail this check.
 
+Source pairing is output-aware. pages.source_outputs is the single source of
+truth: HTML-generating builders and page data must land with the HTML they
+write, and with sitemap.xml when indexable URLs or lastmod change. JSON, API,
+metrics, Worker, and other non-HTML files do not require a page change.
+
 It also runs scripts/lint_listing_copy.py on listing fields added or
 changed in the PR (description, pricing_detail, long, features, FAQ answers),
 and scripts/lint_seo_terms.py so a rewrite cannot drop product, client,
