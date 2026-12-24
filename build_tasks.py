@@ -1221,7 +1221,7 @@ def sitewide(t):
         if True:  # one of each header pill: Bot Store, Image Gen, Free tools, MCP, AI bot templates, Get Featured
             s=_cluster_nav(s, d)
             s=_cluster_foot(s, d)
-        _full_same = '["https://x.com/clampdown19", "https://x.com/AgentScoutHQ", "https://agentscout.beehiiv.com/", "https://github.com/clampdown19/agentscout", "https://github.com/Clampdown-web/agentscout"]'
+        _full_same = '["https://x.com/clampdown19", "https://x.com/AgentScoutHQ", "https://agentscout.beehiiv.com/", "https://github.com/Clampdown-web/agentscout"]'
         s=s.replace('"sameAs": ["https://x.com/AgentScoutHQ"]', '"sameAs": ' + _full_same)
         s=s.replace('"sameAs":["https://x.com/AgentScoutHQ"]', '"sameAs": ' + _full_same)
         s=s.replace('"sameAs": ["https://x.com/AgentScoutHQ", "https://x.com/clampdown19"]', '"sameAs": ' + _full_same)
@@ -1293,7 +1293,7 @@ H2='style="font-size:19px;margin:32px 0 8px"'
 def _page(fn,crumb,title,desc,h1,lede,inner,ld_type="WebPage"):
     canon=B+fn
     _alt=["Agent Scout","AgentScoutHQ","agentscouthq.com","com.agentscouthq/directory"]
-    _same=["https://x.com/clampdown19","https://x.com/AgentScoutHQ","https://agentscout.beehiiv.com/","https://github.com/clampdown19/agentscout","https://github.com/Clampdown-web/agentscout","https://registry.modelcontextprotocol.io/v0/servers?search=com.agentscouthq/directory","https://glama.ai/mcp/connectors/com.agentscouthq/directory","https://mcpservers.org/servers/agentscouthq-com-mcp-connect-html","https://sourceweft.com/mcp/com.agentscouthq%2Fdirectory","https://protogrid.dev/servers/com.agentscouthq/directory","https://mcpcollection.com/server/agentscout-mcp"]
+    _same=["https://x.com/clampdown19","https://x.com/AgentScoutHQ","https://agentscout.beehiiv.com/","https://github.com/Clampdown-web/agentscout","https://registry.modelcontextprotocol.io/v0/servers?search=com.agentscouthq/directory","https://glama.ai/mcp/connectors/com.agentscouthq/directory","https://mcpservers.org/servers/agentscouthq-com-mcp-connect-html","https://sourceweft.com/mcp/com.agentscouthq%2Fdirectory","https://protogrid.dev/servers/com.agentscouthq/directory","https://mcpcollection.com/server/agentscout-mcp"]
     body=(f'<div class="crumb"><a href="./">AgentScout</a> / {e(crumb)}</div><section class="calm prose">'
           f'<h1 style="text-align:left">{e(h1)}</h1><p class="lede" style="margin-left:0;text-align:left">{lede}</p>{inner}</section>')
     ld={"@context":"https://schema.org","@graph":[{"@type":ld_type,"name":title,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","alternateName":_alt,"url":B,"sameAs":_same},**({"mainEntity":{"@type":"Organization","name":"AgentScout","alternateName":_alt,"url":B,"identifier":"com.agentscouthq/directory","sameAs":_same}} if ld_type=="AboutPage" else {})},
