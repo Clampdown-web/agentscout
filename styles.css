@@ -1536,6 +1536,15 @@ html[data-theme=dark] footer.footcols .footcol h2,html[data-theme=dark] footer.f
 .sp-tape{height:46px;overflow:hidden;background:#0E1015;color:#E8EAF0;font:12.5px/1 ui-monospace,SFMono-Regular,Menlo,Consolas,monospace}
 .sp-tape.top{position:sticky;top:0;z-index:55;border-bottom:1px solid #2A2F3A}
 .sp-tape.bottom{position:fixed;left:0;right:0;bottom:0;z-index:60;border-top:1px solid #2A2F3A}
+/* TASK-67: reserve the 46px top rail from first paint so app.js inserting
+   .sp-tape.top never nudges the header down. The reserved strip is painted in
+   the rail's own colours; app.js adds .has-sp-tape in the same synchronous
+   update that prepends the rail, clearing the reservation atomically. */
+body{padding-top:46px}
+body:not(.has-sp-tape)::before{content:"";position:absolute;top:0;left:0;right:0;box-sizing:border-box;height:46px;background:#0E1015;border-bottom:1px solid #2A2F3A;pointer-events:none;z-index:55}
+html[data-theme=light] body:not(.has-sp-tape)::before{background:#F4F5F7;border-bottom-color:#D8DCE3}
+body.has-sp-tape{padding-top:0}
+@media(scripting:none){body{padding-top:0}body:not(.has-sp-tape)::before{content:none}}
 body.has-sp-tape{padding-bottom:46px}
 body.has-sp-tape nav.sitenav{top:46px}
 body.has-sp-tape .scrollbtns{bottom:calc(70px + env(safe-area-inset-bottom))}
@@ -1553,4 +1562,4 @@ html[data-theme=light] .sp-tape.bottom{border-top-color:#D8DCE3}
 html[data-theme=light] .sp-tape-item.open{color:#0F766E}html[data-theme=light] .sp-tape-item.open .sp-tape-label{color:#0F766E;background:linear-gradient(110deg,#0F766E 0%,#0D9488 32%,#5EEAD4 50%,#0D9488 68%,#0F766E 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
 @media(max-width:420px){.sp-tape-item:not(.open) .sp-tape-label{max-width:130px}}
 @media(prefers-reduced-motion:reduce){.sp-tape{overflow-x:auto}.sp-tape-track{animation:none}.sp-tape-half[aria-hidden="true"]{display:none}.sp-tape-item.open .sp-tape-label{animation:none;background:none;-webkit-text-fill-color:#5EEAD4;color:#5EEAD4}html[data-theme=light] .sp-tape-item.open .sp-tape-label{-webkit-text-fill-color:#0F766E;color:#0F766E}}
-@media print{.sp-tape{display:none}body.has-sp-tape{padding-bottom:0}}
+@media print{.sp-tape{display:none!important}body{padding-top:0}body:not(.has-sp-tape)::before{content:none}body.has-sp-tape{padding-bottom:0}}
