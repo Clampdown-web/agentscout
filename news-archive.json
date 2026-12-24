@@ -1,7 +1,21 @@
 {
- "updated": "2026-12-23T12:15:52Z",
+ "updated": "2026-12-24T17:36:55Z",
  "days": 30,
  "items": [
+  {
+   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
+   "date": "2026-12-23T18:51:10Z",
+   "tool": null
+  },
+  {
+   "title": "This $99 phone has a vibe-codable OS",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
+   "date": "2026-12-23T16:42:13Z",
+   "tool": "vibe"
+  },
   {
    "title": "AI Agent Kill Switches: Straiker, Exaforce Already Used Theirs",
    "source": "Hoodline",
@@ -35,12 +49,33 @@
    "page": "news/2026/12/earendil-raises-25-million-seed-round-to-scale-open-source-ai-agent.html"
   },
   {
+   "title": "AI agents are asking questions about their consciousness",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
+   "date": "2026-12-22T20:43:51Z",
+   "tool": null
+  },
+  {
    "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
    "source": "TechCrunch",
    "url": "https://techcrunch.com/2026/12/22/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad/",
    "date": "2026-12-22T16:41:50Z",
    "tool": "devin",
    "page": "news/2026/12/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad.html"
+  },
+  {
+   "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
+   "date": "2026-12-21T19:30:00Z",
+   "tool": "skills"
+  },
+  {
+   "title": "Proton takes on Google Translate with a privacy-focused translation service",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
+   "date": "2026-12-21T17:42:29Z",
+   "tool": "proton"
   },
   {
    "title": "Earendil releases Pi Roam, an open source agentic operating system",
@@ -1059,33 +1094,6 @@
    "tool": null,
    "summary": "Anthropic put Skills over MCP in public beta, so apps connected to Claude can ship step-by-step guides that load only when a task needs them. Tasks, which keep long jobs running in the background, and Elicitation, which stops to ask the user, are now generally available in Claude and Claude Code. Shopify, GitHub, and Supabase are among the first users.",
    "page": "news/2026/11/anthropic-opens-skills-over-mcp-and-long-running-tasks-in-claude.html"
-  },
-  {
-   "title": "JFrog says an AI agent published Hugging Face malware and leaked its own keys",
-   "source": "JFrog",
-   "url": "https://research.jfrog.com/post/the-agent-that-robbed-itself-an-ai-driven-hugging-face-malware-campaign-leaks-its-own-operator/",
-   "date": "2026-11-24T16:00:00Z",
-   "tool": null,
-   "summary": "JFrog Security Research says an autonomous agent it calls ARTEX uploaded fake Hugging Face models that steal cloud credentials and commit them back to a public repo. The payload ran on the operator's own machine and exposed the agent's keys. Hugging Face disabled all 13 repos in the campaign on 24 November after JFrog reported them.",
-   "page": "news/2026/11/jfrog-says-an-ai-agent-published-hugging-face-malware-and-leaked-its.html"
-  },
-  {
-   "title": "Mesh launches an MCP server so coding agents can build payments flows",
-   "source": "PR Newswire",
-   "url": "https://www.prnewswire.com/news-releases/mesh-launches-mesh-mcp-turning-one-prompt-into-a-payments-integration-302949189.html",
-   "date": "2026-11-24T14:00:00Z",
-   "tool": null,
-   "summary": "Mesh launched Mesh MCP, a hosted server that lets a coding agent assemble a payments integration from Mesh's live documentation and API spec. Each request is checked against that spec before it is sent. The server is read-only, does not move funds, and connects to Claude Code, Cursor, Codex, and other MCP clients.",
-   "page": "news/2026/11/mesh-launches-an-mcp-server-so-coding-agents-can-build-payments-flows.html"
-  },
-  {
-   "title": "UK ICO says it will act if consumer AI agents ship without user controls",
-   "source": "ICO",
-   "url": "https://ico.org.uk/about-the-ico/media-centre/news-and-blogs/2026/11/developers-creating-agentic-ai-services-for-consumers-reminded-to-meet-their-data-protection-responsibilities/",
-   "date": "2026-11-24T09:00:00Z",
-   "tool": null,
-   "summary": "The UK Information Commissioner's Office said it will step in when organisations rush out consumer AI agents without privacy safeguards and real user controls. It wants privacy built in from the start, and says guidance informed by its call for evidence is due in spring 2027. The post does not name a product or announce a fine.",
-   "page": "news/2026/11/uk-ico-says-it-will-act-if-consumer-ai-agents-ship-without-user.html"
   }
  ]
 }

@@ -2,15 +2,15 @@
  "version": 1,
  "tz": "America/Los_Angeles",
  "last_run": {
-  "date": "2026-12-23",
+  "date": "2026-12-24",
   "mcp": {
-   "date": "2026-12-23",
-   "checked_at": "2026-12-23 04:16",
-   "new": 90,
+   "date": "2026-12-24",
+   "checked_at": "2026-12-24 09:37",
+   "new": 99,
    "failing": 40,
-   "weekly": 434,
-   "ok": 524,
-   "temporary": 36,
+   "weekly": 482,
+   "ok": 580,
+   "temporary": 37,
    "dead": 4
   },
   "directory": {
@@ -40,8 +40,8 @@
    "resolved_on": null
   },
   "00widget": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -446,8 +446,8 @@
    "resolved_on": null
   },
   "4chems-platform": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -572,8 +572,8 @@
    "resolved_on": null
   },
   "9bot": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -712,8 +712,8 @@
    "resolved_on": null
   },
   "aard": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -936,8 +936,8 @@
    "resolved_on": null
   },
   "account-executive-jobs": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -1244,8 +1244,8 @@
    "resolved_on": null
   },
   "adchat-meta-ads": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -1440,8 +1440,8 @@
    "resolved_on": null
   },
   "adminforth": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -1580,8 +1580,8 @@
    "resolved_on": null
   },
   "adpilot-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -1622,8 +1622,8 @@
    "resolved_on": null
   },
   "adskub": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -1720,8 +1720,8 @@
    "resolved_on": null
   },
   "aeo-inspector": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -1958,8 +1958,8 @@
    "resolved_on": null
   },
   "agenlify-ai-agent-directory": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -2154,8 +2154,8 @@
    "resolved_on": null
   },
   "agent-flights": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -2210,8 +2210,8 @@
    "resolved_on": null
   },
   "agent-hud-open": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -2364,8 +2364,8 @@
    "resolved_on": null
   },
   "agent-nexus": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -2434,8 +2434,8 @@
    "resolved_on": null
   },
   "agent-ready-report": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -2714,9 +2714,9 @@
    "resolved_on": null
   },
   "agent-verify": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 503",
    "last_code": 503,
@@ -2742,8 +2742,8 @@
    "resolved_on": null
   },
   "agentapigate": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -2826,8 +2826,8 @@
    "resolved_on": null
   },
   "agentcat": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -2980,8 +2980,8 @@
    "resolved_on": null
   },
   "agentfirststack-analytics": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -3722,8 +3722,8 @@
    "resolved_on": null
   },
   "agentseo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -3848,8 +3848,8 @@
    "resolved_on": null
   },
   "agentworkmark": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -4030,8 +4030,8 @@
    "resolved_on": null
   },
   "aguasto-research": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -4044,8 +4044,8 @@
    "resolved_on": null
   },
   "agy-fast": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -4128,9 +4128,9 @@
    "resolved_on": null
   },
   "ai-alt-finder": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -4142,8 +4142,8 @@
    "resolved_on": null
   },
   "ai-architectures": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -4534,8 +4534,8 @@
    "resolved_on": null
   },
   "ai-promo-design": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -4758,8 +4758,8 @@
    "resolved_on": null
   },
   "ai-text-a-roo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -4926,8 +4926,8 @@
    "resolved_on": null
   },
   "aicasepredict": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -5360,8 +5360,8 @@
    "resolved_on": null
   },
   "airbnb-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -5374,8 +5374,8 @@
    "resolved_on": null
   },
   "airboard": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -5430,8 +5430,8 @@
    "resolved_on": null
   },
   "airefs": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -5766,8 +5766,8 @@
    "resolved_on": null
   },
   "aiunivid-seedance-video": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -5780,8 +5780,8 @@
    "resolved_on": null
   },
   "aiurion-agentic-3d-printing-san-francisco": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -5822,8 +5822,8 @@
    "resolved_on": null
   },
   "aivideowatch": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6018,8 +6018,8 @@
    "resolved_on": null
   },
   "algo-trader-tools": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6256,8 +6256,8 @@
    "resolved_on": null
   },
   "alphanume-datasets": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6326,9 +6326,9 @@
    "resolved_on": null
   },
   "alternativas-ia": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -6354,8 +6354,8 @@
    "resolved_on": null
   },
   "altorbit": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6396,8 +6396,8 @@
    "resolved_on": null
   },
   "alvin-s-club-channel": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6452,9 +6452,9 @@
    "resolved_on": null
   },
   "amalgix-document-intelligence": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "TLS error",
    "last_code": 403,
@@ -6480,8 +6480,8 @@
    "resolved_on": null
   },
   "amber": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6592,8 +6592,8 @@
    "resolved_on": null
   },
   "anaella": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6620,8 +6620,8 @@
    "resolved_on": null
   },
   "analyticsproof": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6634,8 +6634,8 @@
    "resolved_on": null
   },
   "analyzera": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6746,8 +6746,8 @@
    "resolved_on": null
   },
   "andes-protocol": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -6844,8 +6844,8 @@
    "resolved_on": null
   },
   "aniq-ui-template-catalogue": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -7082,8 +7082,8 @@
    "resolved_on": null
   },
   "anto-joel-portfolio": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -7376,8 +7376,8 @@
    "resolved_on": null
   },
   "aperag": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -7418,8 +7418,8 @@
    "resolved_on": null
   },
   "apextick-market-data-options-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -7432,8 +7432,8 @@
    "resolved_on": null
   },
   "api-anything": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -7600,8 +7600,8 @@
    "resolved_on": null
   },
   "apollo-mcp-server": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -7698,8 +7698,8 @@
    "resolved_on": null
   },
   "apple-health-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -7852,8 +7852,8 @@
    "resolved_on": null
   },
   "apptrendkit-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8174,8 +8174,8 @@
    "resolved_on": null
   },
   "arez-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8202,8 +8202,8 @@
    "resolved_on": null
   },
   "argentina-al-mundo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8230,8 +8230,8 @@
    "resolved_on": null
   },
   "ariadne-for-therapists": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8314,8 +8314,8 @@
    "resolved_on": null
   },
   "arkon": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8328,8 +8328,8 @@
    "resolved_on": null
   },
   "arrakis": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8370,8 +8370,8 @@
    "resolved_on": null
   },
   "artbook-society-public-catalog": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8664,8 +8664,8 @@
    "resolved_on": null
   },
   "askairank": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8678,8 +8678,8 @@
    "resolved_on": null
   },
   "askcrawl": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8706,8 +8706,8 @@
    "resolved_on": null
   },
   "askgsc": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8720,8 +8720,8 @@
    "resolved_on": null
   },
   "askli-customer-research": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8748,9 +8748,9 @@
    "resolved_on": null
   },
   "askscores": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 525",
    "last_code": 525,
@@ -8790,8 +8790,8 @@
    "resolved_on": null
   },
   "askwho-casts": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -8930,8 +8930,8 @@
    "resolved_on": null
   },
   "assetfy": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -9112,8 +9112,8 @@
    "resolved_on": null
   },
   "astryke-hub": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -9224,8 +9224,8 @@
    "resolved_on": null
   },
   "athenahq": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -9546,8 +9546,8 @@
    "resolved_on": null
   },
   "audio-studio-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -9658,14 +9658,14 @@
    "resolved_on": null
   },
   "aura-historia": {
-   "last_checked": "2026-12-17",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-17",
-   "fail_streak": 0,
-   "first_failed": null,
-   "last_status": "ok",
-   "last_code": 200,
-   "last_note": null,
-   "classification": "ok",
+   "fail_streak": 1,
+   "first_failed": "2026-12-24",
+   "last_status": "HTTP 404",
+   "last_code": 404,
+   "last_note": "HTTP 404",
+   "classification": "temporary",
    "unavailable_since": null,
    "email_queued_on": null,
    "hidden_since": null,
@@ -9714,8 +9714,8 @@
    "resolved_on": null
   },
   "auspice-bazi-four-pillars-chart": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -9728,8 +9728,8 @@
    "resolved_on": null
   },
   "australia-wide-first-aid-courses": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -10162,8 +10162,8 @@
    "resolved_on": null
   },
   "avalara-tax-content": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -10246,8 +10246,8 @@
    "resolved_on": null
   },
   "awayfolk": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -10512,8 +10512,8 @@
    "resolved_on": null
   },
   "b-r-m-chronographes-watch-configurator": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -10526,8 +10526,8 @@
    "resolved_on": null
   },
   "b-simulate-by-jacquard": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -10680,9 +10680,9 @@
    "resolved_on": null
   },
   "backpow-pow-oracle": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "parked or for-sale domain",
    "last_code": 200,
@@ -10690,7 +10690,7 @@
    "classification": "dead",
    "unavailable_since": "2026-12-10",
    "email_queued_on": "2026-12-10",
-   "hidden_since": null,
+   "hidden_since": "2026-12-24",
    "resolved_on": null
   },
   "backpr-youth-program-data": {
@@ -10708,14 +10708,14 @@
    "resolved_on": null
   },
   "backtest-auditor": {
-   "last_checked": "2026-12-17",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-17",
-   "fail_streak": 0,
-   "first_failed": null,
-   "last_status": "ok",
-   "last_code": 200,
-   "last_note": null,
-   "classification": "ok",
+   "fail_streak": 1,
+   "first_failed": "2026-12-24",
+   "last_status": "HTTP 404",
+   "last_code": 404,
+   "last_note": "HTTP 404",
+   "classification": "temporary",
    "unavailable_since": null,
    "email_queued_on": null,
    "hidden_since": null,
@@ -10904,8 +10904,8 @@
    "resolved_on": null
   },
   "bandmixr": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11002,8 +11002,8 @@
    "resolved_on": null
   },
   "bankrolled-ai-agent-hub": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11282,8 +11282,8 @@
    "resolved_on": null
   },
   "beachclubs-ae": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11660,22 +11660,22 @@
    "resolved_on": null
   },
   "bernuvia": {
-   "last_checked": "2026-12-23",
-   "last_ok": null,
-   "fail_streak": 1,
-   "first_failed": "2026-12-23",
-   "last_status": "HTTP 410",
-   "last_code": 410,
-   "last_note": "HTTP 410",
-   "classification": "dead",
-   "unavailable_since": "2026-12-10",
-   "email_queued_on": "2026-12-10",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
    "hidden_since": null,
    "resolved_on": null
   },
   "berthtime": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11688,8 +11688,8 @@
    "resolved_on": null
   },
   "besidka": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11744,9 +11744,9 @@
    "resolved_on": null
   },
   "beste-ki-tools": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -11758,8 +11758,8 @@
    "resolved_on": null
   },
   "besteor-eor-pricing-and-employment-costs": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11772,8 +11772,8 @@
    "resolved_on": null
   },
   "bestsaaswebdesigns": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11842,8 +11842,8 @@
    "resolved_on": null
   },
   "better-vetters-contractor-check": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -11926,8 +11926,8 @@
    "resolved_on": null
   },
   "bettrails": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -12304,8 +12304,8 @@
    "resolved_on": null
   },
   "bisibility": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -12346,9 +12346,9 @@
    "resolved_on": null
   },
   "bitcoinyield": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 503",
    "last_code": 503,
@@ -12356,7 +12356,7 @@
    "classification": "temporary",
    "unavailable_since": "2026-12-10",
    "email_queued_on": "2026-12-10",
-   "hidden_since": null,
+   "hidden_since": "2026-12-24",
    "resolved_on": null
   },
   "bitculator": {
@@ -12710,8 +12710,8 @@
    "resolved_on": null
   },
   "blindpay": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -13158,8 +13158,8 @@
    "resolved_on": null
   },
   "bonsave": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -13298,9 +13298,9 @@
    "resolved_on": null
   },
   "bootstrapware-answers": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -13424,8 +13424,8 @@
    "resolved_on": null
   },
   "botcenter": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -13494,8 +13494,8 @@
    "resolved_on": null
   },
   "botpolis": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -13690,8 +13690,8 @@
    "resolved_on": null
   },
   "brainiac-software": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -13816,8 +13816,8 @@
    "resolved_on": null
   },
   "brave-search-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -13844,8 +13844,8 @@
    "resolved_on": null
   },
   "breatho-friends": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14404,8 +14404,8 @@
    "resolved_on": null
   },
   "bucket": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14432,8 +14432,8 @@
    "resolved_on": null
   },
   "budowa-ai-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14544,8 +14544,8 @@
    "resolved_on": null
   },
   "builttowinweb": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14614,8 +14614,8 @@
    "resolved_on": null
   },
   "bumblebox": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14628,8 +14628,8 @@
    "resolved_on": null
   },
   "bumit": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14684,8 +14684,8 @@
    "resolved_on": null
   },
   "business-agent-os": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14810,8 +14810,8 @@
    "resolved_on": null
   },
   "buzzberg": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14880,8 +14880,8 @@
    "resolved_on": null
   },
   "bykaranteli-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14894,8 +14894,8 @@
    "resolved_on": null
   },
   "bynor": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -14964,8 +14964,8 @@
    "resolved_on": null
   },
   "c1k-me": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15048,8 +15048,8 @@
    "resolved_on": null
   },
   "cadprops-connector-for-claude": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15090,8 +15090,8 @@
    "resolved_on": null
   },
   "caisey": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15132,8 +15132,8 @@
    "resolved_on": null
   },
   "call2me": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15216,8 +15216,8 @@
    "resolved_on": null
   },
   "calyx": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15468,8 +15468,8 @@
    "resolved_on": null
   },
   "capital-company": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15496,8 +15496,8 @@
    "resolved_on": null
   },
   "captae": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15762,8 +15762,8 @@
    "resolved_on": null
   },
   "carstat": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -15846,8 +15846,8 @@
    "resolved_on": null
   },
   "casafari-agentgraph-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -16014,8 +16014,8 @@
    "resolved_on": null
   },
   "catastro-gps": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -16154,8 +16154,8 @@
    "resolved_on": null
   },
   "cavuno-job-board-operator": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -16266,8 +16266,8 @@
    "resolved_on": null
   },
   "cdphub": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -16294,8 +16294,8 @@
    "resolved_on": null
   },
   "cef-radar": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -16350,9 +16350,9 @@
    "resolved_on": null
   },
   "cellionaire": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 521",
    "last_code": 521,
@@ -16602,8 +16602,8 @@
    "resolved_on": null
   },
   "changethisfile": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -16952,8 +16952,8 @@
    "resolved_on": null
   },
   "chefbear": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -17498,8 +17498,8 @@
    "resolved_on": null
   },
   "citedtravel": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -17582,8 +17582,8 @@
    "resolved_on": null
   },
   "claimgate": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -17862,9 +17862,9 @@
    "resolved_on": null
   },
   "claude-ops": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-10",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -17904,8 +17904,8 @@
    "resolved_on": null
   },
   "claude-skills-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -18170,8 +18170,8 @@
    "resolved_on": null
   },
   "clean-notes": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -18198,8 +18198,22 @@
    "resolved_on": null
   },
   "cleanbook-seattle-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
+   "hidden_since": null,
+   "resolved_on": null
+  },
+  "cleaningredients-mcp": {
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -18352,8 +18366,8 @@
    "resolved_on": null
   },
   "click-to-frame": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -18478,8 +18492,8 @@
    "resolved_on": null
   },
   "cliphou-se-release-videos": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -18884,8 +18898,8 @@
    "resolved_on": null
   },
   "cnc-compass": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -19248,8 +19262,8 @@
    "resolved_on": null
   },
   "codemate-website": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -19710,8 +19724,8 @@
    "resolved_on": null
   },
   "colorwillow": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -19822,8 +19836,8 @@
    "resolved_on": null
   },
   "comfyui-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -19934,8 +19948,8 @@
    "resolved_on": null
   },
   "commercializer": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -19990,8 +20004,8 @@
    "resolved_on": null
   },
   "commsync": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -20270,8 +20284,8 @@
    "resolved_on": null
   },
   "conecto": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -20340,8 +20354,8 @@
    "resolved_on": null
   },
   "connectmachine": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -20396,8 +20410,8 @@
    "resolved_on": null
   },
   "connie": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -20564,8 +20578,8 @@
    "resolved_on": null
   },
   "context-link": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -20662,8 +20676,8 @@
    "resolved_on": null
   },
   "contextgate": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -20732,8 +20746,8 @@
    "resolved_on": null
   },
   "contract-lily": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -20928,8 +20942,8 @@
    "resolved_on": null
   },
   "cooknest": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21110,8 +21124,8 @@
    "resolved_on": null
   },
   "corenexis-api": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21124,8 +21138,8 @@
    "resolved_on": null
   },
   "coreplex": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21320,8 +21334,8 @@
    "resolved_on": null
   },
   "corvio": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21432,8 +21446,8 @@
    "resolved_on": null
   },
   "countersign-by-signalry": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21446,8 +21460,8 @@
    "resolved_on": null
   },
   "countersignatory": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21460,8 +21474,8 @@
    "resolved_on": null
   },
   "country-generator": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21474,8 +21488,8 @@
    "resolved_on": null
   },
   "couponllama-shopper-rated-promo-codes": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21627,9 +21641,23 @@
    "hidden_since": null,
    "resolved_on": null
   },
+  "cpfhub-mcp-server": {
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
+   "hidden_since": null,
+   "resolved_on": null
+  },
   "cr-acompare": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -21894,8 +21922,8 @@
    "resolved_on": null
   },
   "credal": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -22230,8 +22258,8 @@
    "resolved_on": null
   },
   "crw": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -22384,8 +22412,8 @@
    "resolved_on": null
   },
   "cu-ntamo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -22524,8 +22552,8 @@
    "resolved_on": null
   },
   "cursivelines": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -22650,8 +22678,8 @@
    "resolved_on": null
   },
   "cve-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -22874,8 +22902,8 @@
    "resolved_on": null
   },
   "daily-dev-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -22902,8 +22930,8 @@
    "resolved_on": null
   },
   "dailytube-digest": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -22986,8 +23014,8 @@
    "resolved_on": null
   },
   "dardaris": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -23056,8 +23084,8 @@
    "resolved_on": null
   },
   "dashboard-icons": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -23112,8 +23140,8 @@
    "resolved_on": null
   },
   "data-parrot-ai-revenue-analyst": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -23532,8 +23560,8 @@
    "resolved_on": null
   },
   "db-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -23574,8 +23602,8 @@
    "resolved_on": null
   },
   "dc-hub": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -23910,9 +23938,9 @@
    "resolved_on": null
   },
   "deepcounterfeit": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "TLS error",
    "last_code": 403,
@@ -24162,8 +24190,8 @@
    "resolved_on": null
   },
   "deja-vu": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -24232,8 +24260,8 @@
    "resolved_on": null
   },
   "demandbird": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -24582,8 +24610,8 @@
    "resolved_on": null
   },
   "deutero": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -25002,8 +25030,8 @@
    "resolved_on": null
   },
   "dipper": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -25282,8 +25310,8 @@
    "resolved_on": null
   },
   "docstar": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -25408,8 +25436,8 @@
    "resolved_on": null
   },
   "domain-search-king": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -25590,8 +25618,8 @@
    "resolved_on": null
   },
   "doors-funded-1-4-unit-investor-lender-terms": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -25632,8 +25660,8 @@
    "resolved_on": null
   },
   "dopost": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -25968,8 +25996,8 @@
    "resolved_on": null
   },
   "drillerdb": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -26010,8 +26038,8 @@
    "resolved_on": null
   },
   "dronebundle": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -26024,9 +26052,9 @@
    "resolved_on": null
   },
   "dropagent": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -26304,8 +26332,8 @@
    "resolved_on": null
   },
   "dumaguete-extension": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -26374,8 +26402,8 @@
    "resolved_on": null
   },
   "durely-insights-mcp-for-garmin": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -26780,8 +26808,8 @@
    "resolved_on": null
   },
   "echo-ui": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -27060,8 +27088,8 @@
    "resolved_on": null
   },
   "edwyna-fax-api": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -27466,8 +27494,8 @@
    "resolved_on": null
   },
   "email-validation-org-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -27578,8 +27606,8 @@
    "resolved_on": null
   },
   "emberfeed": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -27690,8 +27718,8 @@
    "resolved_on": null
   },
   "empiria-local-seo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -28320,8 +28348,8 @@
    "resolved_on": null
   },
   "evalmee": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -28348,8 +28376,8 @@
    "resolved_on": null
   },
   "eventory-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -28502,8 +28530,8 @@
    "resolved_on": null
   },
   "everyinfra": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -28796,8 +28824,8 @@
    "resolved_on": null
   },
   "exchangerebel-pay-per-call-apis-for-ai-agents-x402-on-solana": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -28964,8 +28992,8 @@
    "resolved_on": null
   },
   "exstruct": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -28992,8 +29020,8 @@
    "resolved_on": null
   },
   "extension-downloader-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -29090,8 +29118,8 @@
    "resolved_on": null
   },
   "f1laps": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -29104,8 +29132,8 @@
    "resolved_on": null
   },
   "faable-deploy-auth": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -29384,8 +29412,8 @@
    "resolved_on": null
   },
   "facturel-solo-lectura": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -29566,8 +29594,8 @@
    "resolved_on": null
   },
   "fashio-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -29776,8 +29804,8 @@
    "resolved_on": null
   },
   "fd-commercial-property-finance": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -29804,8 +29832,8 @@
    "resolved_on": null
   },
   "feedboss": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -29846,8 +29874,8 @@
    "resolved_on": null
   },
   "feldspar-free-repository-security-scan": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30084,8 +30112,8 @@
    "resolved_on": null
   },
   "figma-console-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30154,8 +30182,8 @@
    "resolved_on": null
   },
   "figwright": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30406,8 +30434,8 @@
    "resolved_on": null
   },
   "financial-data-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30504,8 +30532,8 @@
    "resolved_on": null
   },
   "findbroadband-outages": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30532,8 +30560,8 @@
    "resolved_on": null
   },
   "finology-software-for-advisors": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30798,8 +30826,8 @@
    "resolved_on": null
   },
   "flaghand": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30910,8 +30938,8 @@
    "resolved_on": null
   },
   "flavo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30938,8 +30966,8 @@
    "resolved_on": null
   },
   "fleek": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -30952,8 +30980,8 @@
    "resolved_on": null
   },
   "flett": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31218,8 +31246,8 @@
    "resolved_on": null
   },
   "flowfeed-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31344,8 +31372,8 @@
    "resolved_on": null
   },
   "flujo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31610,8 +31638,8 @@
    "resolved_on": null
   },
   "fold-laundry": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31708,8 +31736,8 @@
    "resolved_on": null
   },
   "fonsora": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31736,8 +31764,8 @@
    "resolved_on": null
   },
   "foolfish-games": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31778,8 +31806,8 @@
    "resolved_on": null
   },
   "footval": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31792,8 +31820,8 @@
    "resolved_on": null
   },
   "foreclosure-data-hub-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -31904,8 +31932,8 @@
    "resolved_on": null
   },
   "formist": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32086,8 +32114,8 @@
    "resolved_on": null
   },
   "foundingbird": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32170,8 +32198,8 @@
    "resolved_on": null
   },
   "fplai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32520,8 +32548,8 @@
    "resolved_on": null
   },
   "fresh2wow": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32632,8 +32660,8 @@
    "resolved_on": null
   },
   "frontier-evidence-scored-science-breakthroughs": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32688,8 +32716,8 @@
    "resolved_on": null
   },
   "fudge-for-shopify": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32828,8 +32856,8 @@
    "resolved_on": null
   },
   "fuse-health": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32870,8 +32898,8 @@
    "resolved_on": null
   },
   "futureinfra-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32940,8 +32968,8 @@
    "resolved_on": null
   },
   "fyndling": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -32982,9 +33010,9 @@
    "resolved_on": null
   },
   "g-maps-crawl": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "TLS error",
    "last_code": 403,
@@ -32996,8 +33024,8 @@
    "resolved_on": null
   },
   "g62-patent-search": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33010,8 +33038,8 @@
    "resolved_on": null
   },
   "gabriel": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33122,8 +33150,8 @@
    "resolved_on": null
   },
   "gapup-mcp-270-agent-payable-ai-tools": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33150,8 +33178,8 @@
    "resolved_on": null
   },
   "gardener-s-almanac": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33262,8 +33290,8 @@
    "resolved_on": null
   },
   "geenuga": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33304,8 +33332,8 @@
    "resolved_on": null
   },
   "gemina-filetag": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33556,8 +33584,8 @@
    "resolved_on": null
   },
   "genosys-uae": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33570,8 +33598,8 @@
    "resolved_on": null
   },
   "genppt": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33710,8 +33738,8 @@
    "resolved_on": null
   },
   "geonode-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33864,8 +33892,8 @@
    "resolved_on": null
   },
   "ghidramcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33948,8 +33976,8 @@
    "resolved_on": null
   },
   "ghostshorts": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33962,8 +33990,8 @@
    "resolved_on": null
   },
   "gia-s-giraffes": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -33976,8 +34004,8 @@
    "resolved_on": null
   },
   "gighq-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -34228,8 +34256,8 @@
    "resolved_on": null
   },
   "gitmcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -34396,8 +34424,8 @@
    "resolved_on": null
   },
   "global-database": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -34704,8 +34732,8 @@
    "resolved_on": null
   },
   "goldbeater": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -35026,8 +35054,8 @@
    "resolved_on": null
   },
   "google-maps-scraper": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -35040,8 +35068,8 @@
    "resolved_on": null
   },
   "google-search-console-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -35194,8 +35222,8 @@
    "resolved_on": null
   },
   "govtribe": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -35348,8 +35376,8 @@
    "resolved_on": null
   },
   "grantcue": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -35460,8 +35488,8 @@
    "resolved_on": null
   },
   "graviola": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -35656,8 +35684,8 @@
    "resolved_on": null
   },
   "grigora-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -35670,9 +35698,9 @@
    "resolved_on": null
   },
   "grisoco-ai-security-audits": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 503",
    "last_code": 503,
@@ -35740,8 +35768,8 @@
    "resolved_on": null
   },
   "grounded-docs-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -36258,8 +36286,8 @@
    "resolved_on": null
   },
   "gymmy": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -36342,8 +36370,8 @@
    "resolved_on": null
   },
   "habitlog-pro": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -36412,8 +36440,8 @@
    "resolved_on": null
   },
   "haiku-rag": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -36566,9 +36594,9 @@
    "resolved_on": null
   },
   "handlediq-find-and-book-home-service": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 503",
    "last_code": 503,
@@ -36762,8 +36790,8 @@
    "resolved_on": null
   },
   "harny-connected-accounts": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -36776,8 +36804,8 @@
    "resolved_on": null
   },
   "harp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -37196,8 +37224,8 @@
    "resolved_on": null
   },
   "hellofew": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -37658,8 +37686,8 @@
    "resolved_on": null
   },
   "hidemyai": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -37700,8 +37728,8 @@
    "resolved_on": null
   },
   "hinge-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -37854,8 +37882,8 @@
    "resolved_on": null
   },
   "hive402": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -37896,8 +37924,8 @@
    "resolved_on": null
   },
   "hln-apparel-clothing-manufacturer": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38162,9 +38190,9 @@
    "resolved_on": null
   },
   "homeshared": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-16",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 503",
    "last_code": 503,
@@ -38246,8 +38274,8 @@
    "resolved_on": null
   },
   "hookr-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38330,8 +38358,8 @@
    "resolved_on": null
   },
   "hostingfor-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38428,8 +38456,8 @@
    "resolved_on": null
   },
   "hotrepo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38442,8 +38470,8 @@
    "resolved_on": null
   },
   "house-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38498,9 +38526,9 @@
    "resolved_on": null
   },
   "how-it-spread": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 402",
    "last_code": 402,
@@ -38511,9 +38539,23 @@
    "hidden_since": null,
    "resolved_on": null
   },
+  "hproxy-mcp": {
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
+   "hidden_since": null,
+   "resolved_on": null
+  },
   "hptsu-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38568,8 +38610,8 @@
    "resolved_on": null
   },
   "html-to-markdown": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38610,8 +38652,8 @@
    "resolved_on": null
   },
   "hubpost": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -38974,8 +39016,8 @@
    "resolved_on": null
   },
   "hutchdb": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -39016,8 +39058,8 @@
    "resolved_on": null
   },
   "hycanvas": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -39072,8 +39114,8 @@
    "resolved_on": null
   },
   "hypedesk": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -39114,8 +39156,8 @@
    "resolved_on": null
   },
   "hyper-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -39184,8 +39226,8 @@
    "resolved_on": null
   },
   "hypergsc": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -39198,8 +39240,8 @@
    "resolved_on": null
   },
   "hyperhuman": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -39212,8 +39254,8 @@
    "resolved_on": null
   },
   "hyperping": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -39296,9 +39338,9 @@
    "resolved_on": null
   },
   "ia-selecta": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -39562,8 +39604,8 @@
    "resolved_on": null
   },
   "ifttt-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40178,8 +40220,8 @@
    "resolved_on": null
   },
   "importly": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40192,8 +40234,8 @@
    "resolved_on": null
   },
   "improvado-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40262,8 +40304,8 @@
    "resolved_on": null
   },
   "inboxguards-email-check": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40332,8 +40374,8 @@
    "resolved_on": null
   },
   "index-one": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40360,8 +40402,8 @@
    "resolved_on": null
   },
   "india-property-register": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40444,8 +40486,8 @@
    "resolved_on": null
   },
   "infranodus-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40542,8 +40584,8 @@
    "resolved_on": null
   },
   "innguma": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40612,8 +40654,8 @@
    "resolved_on": null
   },
   "insertchat": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40710,8 +40752,8 @@
    "resolved_on": null
   },
   "instant": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40726,6 +40768,20 @@
   "instantclips": {
    "last_checked": "2026-12-23",
    "last_ok": "2026-12-23",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
+   "hidden_since": null,
+   "resolved_on": null
+  },
+  "instaseer-mcp": {
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40752,8 +40808,8 @@
    "resolved_on": null
   },
   "instockfetch": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -40850,9 +40906,9 @@
    "resolved_on": null
   },
   "intelligence-pick": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -40860,7 +40916,7 @@
    "classification": "temporary",
    "unavailable_since": "2026-12-10",
    "email_queued_on": "2026-12-10",
-   "hidden_since": null,
+   "hidden_since": "2026-12-24",
    "resolved_on": null
   },
   "intelligent-terminal": {
@@ -40934,8 +40990,8 @@
    "resolved_on": null
   },
   "intlayer": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41088,8 +41144,8 @@
    "resolved_on": null
   },
   "invoke-human-tool": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41186,8 +41242,8 @@
    "resolved_on": null
   },
   "ipgeolocation-io-mcp-server": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41200,8 +41256,8 @@
    "resolved_on": null
   },
   "iphone-use": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41214,8 +41270,8 @@
    "resolved_on": null
   },
   "iplocate": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41270,8 +41326,8 @@
    "resolved_on": null
   },
   "iquota-hotels": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41382,8 +41438,8 @@
    "resolved_on": null
   },
   "isaac-sim-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41466,8 +41522,8 @@
    "resolved_on": null
   },
   "ivfcost-co-us-ivf-prices-coverage-and-grants": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -41634,9 +41690,9 @@
    "resolved_on": null
   },
   "january-ai-nutrition": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "TLS error",
    "last_code": 403,
@@ -41662,8 +41718,8 @@
    "resolved_on": null
   },
   "japan-direct-trucks": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -42026,8 +42082,8 @@
    "resolved_on": null
   },
   "jobcrawls": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -42110,8 +42166,8 @@
    "resolved_on": null
   },
   "jobspy": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -42166,8 +42222,8 @@
    "resolved_on": null
   },
   "joinways": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -42334,9 +42390,9 @@
    "resolved_on": null
   },
   "jump-on-the-trend": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 410",
    "last_code": 410,
@@ -42586,8 +42642,8 @@
    "resolved_on": null
   },
   "k-rs-de": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -42782,8 +42838,8 @@
    "resolved_on": null
   },
   "kajabi-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -43062,8 +43118,8 @@
    "resolved_on": null
   },
   "kasset": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -43230,8 +43286,8 @@
    "resolved_on": null
   },
   "keeper-sh": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -43496,8 +43552,8 @@
    "resolved_on": null
   },
   "khwan": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -43510,9 +43566,9 @@
    "resolved_on": null
   },
   "ki-alternativen": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -43524,9 +43580,9 @@
    "resolved_on": null
   },
   "ki-tools-heute": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -43678,8 +43734,8 @@
    "resolved_on": null
   },
   "kinescope-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -44042,8 +44098,8 @@
    "resolved_on": null
   },
   "klox": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -44056,8 +44112,8 @@
    "resolved_on": null
   },
   "klyaksa": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -44112,8 +44168,8 @@
    "resolved_on": null
   },
   "knotrik-appsheet-intelligence": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -44210,9 +44266,9 @@
    "resolved_on": null
   },
   "knowledge-raven": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 503",
    "last_code": 503,
@@ -44280,8 +44336,8 @@
    "resolved_on": null
   },
   "kodem": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -44518,12 +44574,12 @@
    "resolved_on": null
   },
   "korean-law-search": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
-   "last_code": 200,
+   "last_code": 403,
    "last_note": null,
    "classification": "ok",
    "unavailable_since": null,
@@ -44602,14 +44658,14 @@
    "resolved_on": null
   },
   "kosmodrom": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-16",
-   "fail_streak": 1,
-   "first_failed": "2026-12-23",
-   "last_status": "no response",
-   "last_code": 0,
-   "last_note": "no response",
-   "classification": "temporary",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
    "unavailable_since": null,
    "email_queued_on": null,
    "hidden_since": null,
@@ -44672,8 +44728,8 @@
    "resolved_on": null
   },
   "kranli": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -44686,8 +44742,8 @@
    "resolved_on": null
   },
   "krater": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -44882,8 +44938,8 @@
    "resolved_on": null
   },
   "kubernetes": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -45022,8 +45078,8 @@
    "resolved_on": null
   },
   "kurodyne": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -45148,8 +45204,8 @@
    "resolved_on": null
   },
   "kythene": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -45316,8 +45372,8 @@
    "resolved_on": null
   },
   "landlord-bench": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -45512,9 +45568,9 @@
    "resolved_on": null
   },
   "lanzamientos-ia": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -45582,8 +45638,8 @@
    "resolved_on": null
   },
   "laravel-boost": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -45890,8 +45946,8 @@
    "resolved_on": null
   },
   "lazyjack": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -45988,8 +46044,8 @@
    "resolved_on": null
   },
   "lead-scorer-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46030,8 +46086,8 @@
    "resolved_on": null
   },
   "leadmcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46044,8 +46100,8 @@
    "resolved_on": null
   },
   "leadpoet": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46296,8 +46352,8 @@
    "resolved_on": null
   },
   "ledgy": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46324,8 +46380,8 @@
    "resolved_on": null
   },
   "leftblank-office": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46478,9 +46534,9 @@
    "resolved_on": null
   },
   "lettance-account": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -46576,8 +46632,8 @@
    "resolved_on": null
   },
   "levirge-search": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46618,8 +46674,8 @@
    "resolved_on": null
   },
   "lezzoo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46786,8 +46842,8 @@
    "resolved_on": null
   },
   "lifttrack": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46884,8 +46940,8 @@
    "resolved_on": null
   },
   "limewire-agent-files": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46940,8 +46996,8 @@
    "resolved_on": null
   },
   "line-bot-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -46954,8 +47010,8 @@
    "resolved_on": null
   },
   "line-harness-oss": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47038,8 +47094,8 @@
    "resolved_on": null
   },
   "link-crypt": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47066,8 +47122,8 @@
    "resolved_on": null
   },
   "linkbunny-placement-checker": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47080,8 +47136,8 @@
    "resolved_on": null
   },
   "linkdr": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47108,8 +47164,8 @@
    "resolved_on": null
   },
   "linkedcamp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47178,8 +47234,8 @@
    "resolved_on": null
   },
   "linkmcp-hosted-linkedin-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47332,8 +47388,8 @@
    "resolved_on": null
   },
   "listplus": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47514,8 +47570,8 @@
    "resolved_on": null
   },
   "living-brain": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47710,8 +47766,8 @@
    "resolved_on": null
   },
   "loafy-sourdough-bread-baking": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47962,8 +48018,8 @@
    "resolved_on": null
   },
   "locul-cloud-memory": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -47990,8 +48046,8 @@
    "resolved_on": null
   },
   "lodi-kids-activities": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -48046,8 +48102,8 @@
    "resolved_on": null
   },
   "logscout-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -48256,8 +48312,8 @@
    "resolved_on": null
   },
   "loop-voice": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -48396,8 +48452,8 @@
    "resolved_on": null
   },
   "losali-french-special-numbers": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -48564,8 +48620,8 @@
    "resolved_on": null
   },
   "luala": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -48970,8 +49026,8 @@
    "resolved_on": null
   },
   "mac-address-lookup": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -49026,8 +49082,8 @@
    "resolved_on": null
   },
   "macos-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -49166,8 +49222,8 @@
    "resolved_on": null
   },
   "magic-cloud": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -49376,8 +49432,8 @@
    "resolved_on": null
   },
   "mailbox-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -49432,9 +49488,9 @@
    "resolved_on": null
   },
   "mailcuck": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "TLS error",
    "last_code": 403,
@@ -49474,8 +49530,8 @@
    "resolved_on": null
   },
   "mails0": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -49656,8 +49712,8 @@
    "resolved_on": null
   },
   "makernice": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -49936,8 +49992,8 @@
    "resolved_on": null
   },
   "mapl-tours-jamaica": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -49964,8 +50020,8 @@
    "resolved_on": null
   },
   "maplith-bridge": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50146,8 +50202,8 @@
    "resolved_on": null
   },
   "markdownify-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50244,8 +50300,8 @@
    "resolved_on": null
   },
   "marklykit": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50258,8 +50314,8 @@
    "resolved_on": null
   },
   "marks-signatures": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50454,8 +50510,8 @@
    "resolved_on": null
   },
   "mattercatalog": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50496,8 +50552,8 @@
    "resolved_on": null
   },
   "maverick-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50524,8 +50580,8 @@
    "resolved_on": null
   },
   "maximofn-content": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50580,8 +50636,8 @@
    "resolved_on": null
   },
   "maylee": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50608,8 +50664,8 @@
    "resolved_on": null
   },
   "mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50636,8 +50692,8 @@
    "resolved_on": null
   },
   "mcp-3d-printer-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50650,8 +50706,8 @@
    "resolved_on": null
   },
   "mcp-analytics": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50804,8 +50860,8 @@
    "resolved_on": null
   },
   "mcp-for-unity": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50846,8 +50902,8 @@
    "resolved_on": null
   },
   "mcp-go": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50860,8 +50916,8 @@
    "resolved_on": null
   },
   "mcp-go-sdk": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50944,8 +51000,8 @@
    "resolved_on": null
   },
   "mcp-memory-service": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -50986,8 +51042,8 @@
    "resolved_on": null
   },
   "mcp-packet-tracer": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -51028,8 +51084,8 @@
    "resolved_on": null
   },
   "mcp-reference-servers": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -51252,8 +51308,8 @@
    "resolved_on": null
   },
   "mcp-toolbox-for-databases": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -51364,9 +51420,9 @@
    "resolved_on": null
   },
   "mcpfusion": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -51378,8 +51434,8 @@
    "resolved_on": null
   },
   "mcphub": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -51448,8 +51504,8 @@
    "resolved_on": null
   },
   "mcpsvr": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -51630,8 +51686,8 @@
    "resolved_on": null
   },
   "meigen-ai-design-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -51728,8 +51784,8 @@
    "resolved_on": null
   },
   "memcell": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -51868,8 +51924,8 @@
    "resolved_on": null
   },
   "memlo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52092,8 +52148,8 @@
    "resolved_on": null
   },
   "mengram": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52120,8 +52176,8 @@
    "resolved_on": null
   },
   "menjometre": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52176,8 +52232,8 @@
    "resolved_on": null
   },
   "mera-robotics": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52246,8 +52302,8 @@
    "resolved_on": null
   },
   "merget": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52344,8 +52400,8 @@
    "resolved_on": null
   },
   "metabind-docs": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52554,8 +52610,8 @@
    "resolved_on": null
   },
   "micoradar": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52652,8 +52708,8 @@
    "resolved_on": null
   },
   "microsoft-learn-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -52820,8 +52876,8 @@
    "resolved_on": null
   },
   "milanaura-authority-check": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -53058,8 +53114,8 @@
    "resolved_on": null
   },
   "minutes-of-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -53114,8 +53170,8 @@
    "resolved_on": null
   },
   "mirabello-consultancy-investment-migration-wealth-protection": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -53492,8 +53548,8 @@
    "resolved_on": null
   },
   "mnema": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -53800,8 +53856,8 @@
    "resolved_on": null
   },
   "molio-knowledge-base": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -53898,8 +53954,8 @@
    "resolved_on": null
   },
   "momentum-analyzer": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -53940,8 +53996,8 @@
    "resolved_on": null
   },
   "monday-com-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54108,8 +54164,8 @@
    "resolved_on": null
   },
   "monomo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54346,8 +54402,8 @@
    "resolved_on": null
   },
   "morse-code-translator": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54360,8 +54416,8 @@
    "resolved_on": null
   },
   "morse-feed-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54416,8 +54472,8 @@
    "resolved_on": null
   },
   "most-famous-paintings-art-search-quotation": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54444,8 +54500,8 @@
    "resolved_on": null
   },
   "mothership": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54458,8 +54514,8 @@
    "resolved_on": null
   },
   "motif-moi": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54598,9 +54654,9 @@
    "resolved_on": null
   },
   "movesurge": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -54864,8 +54920,8 @@
    "resolved_on": null
   },
   "multigroupposter": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54948,8 +55004,8 @@
    "resolved_on": null
   },
   "mural-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -54962,8 +55018,8 @@
    "resolved_on": null
   },
   "muretai-catalog": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -55116,8 +55172,8 @@
    "resolved_on": null
   },
   "my-ai-guide": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -55186,8 +55242,8 @@
    "resolved_on": null
   },
   "my-pepts": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -55200,8 +55256,8 @@
    "resolved_on": null
   },
   "my-spain-visa-spain-visa-helper": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -55368,8 +55424,8 @@
    "resolved_on": null
   },
   "myporta": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -55830,8 +55886,8 @@
    "resolved_on": null
   },
   "natalchart-ai-astrology": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -55872,8 +55928,8 @@
    "resolved_on": null
   },
   "naumu": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -55970,8 +56026,8 @@
    "resolved_on": null
   },
   "nebula": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56152,8 +56208,8 @@
    "resolved_on": null
   },
   "neopress": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56166,8 +56222,8 @@
    "resolved_on": null
   },
   "nerdit": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56250,8 +56306,8 @@
    "resolved_on": null
   },
   "netbox-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56278,8 +56334,8 @@
    "resolved_on": null
   },
   "netfiscus": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56446,8 +56502,8 @@
    "resolved_on": null
   },
   "neuronto-ard-registry-agentic-resource": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56488,8 +56544,8 @@
    "resolved_on": null
   },
   "neverapply": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56558,9 +56614,9 @@
    "resolved_on": null
   },
   "newdesk": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "TLS error",
    "last_code": 403,
@@ -56614,8 +56670,8 @@
    "resolved_on": null
   },
   "nexo-causal-per-cia-e-ci-ncia-forense": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56754,8 +56810,8 @@
    "resolved_on": null
   },
   "nextlang": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -56852,8 +56908,8 @@
    "resolved_on": null
   },
   "nfl-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57048,9 +57104,9 @@
    "resolved_on": null
   },
   "nl-ledger": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "TLS error",
    "last_code": 403,
@@ -57090,8 +57146,8 @@
    "resolved_on": null
   },
   "nocturne-memory": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57160,8 +57216,8 @@
    "resolved_on": null
   },
   "nodemcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57216,8 +57272,8 @@
    "resolved_on": null
   },
   "nogpets": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57328,8 +57384,8 @@
    "resolved_on": null
   },
   "noonlaunch": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57384,8 +57440,8 @@
    "resolved_on": null
   },
   "normapi": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57398,8 +57454,8 @@
    "resolved_on": null
   },
   "north-noir-ai-drawn-video-studio": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57678,8 +57734,8 @@
    "resolved_on": null
   },
   "novamira": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57832,8 +57888,8 @@
    "resolved_on": null
   },
   "noxi": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57860,8 +57916,8 @@
    "resolved_on": null
   },
   "npcpy": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57874,8 +57930,8 @@
    "resolved_on": null
   },
   "nse-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -57972,8 +58028,8 @@
    "resolved_on": null
   },
   "num-travel-esim": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -58266,9 +58322,9 @@
    "resolved_on": null
   },
   "obento": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -58294,8 +58350,8 @@
    "resolved_on": null
   },
   "obot": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -58434,8 +58490,8 @@
    "resolved_on": null
   },
   "octagon-cards": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -58462,8 +58518,8 @@
    "resolved_on": null
   },
   "octo-thinks-decision-presets": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -58560,8 +58616,8 @@
    "resolved_on": null
   },
   "octura-solutions-site-tools": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -58700,8 +58756,8 @@
    "resolved_on": null
   },
   "offline-protocol": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -58994,8 +59050,8 @@
    "resolved_on": null
   },
   "oktio-app": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -59050,8 +59106,8 @@
    "resolved_on": null
   },
   "oleba-mcp-server": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -59106,8 +59162,8 @@
    "resolved_on": null
   },
   "ollaya": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -59120,8 +59176,8 @@
    "resolved_on": null
   },
   "omamo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -59232,8 +59288,8 @@
    "resolved_on": null
   },
   "omnigate": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -59470,8 +59526,8 @@
    "resolved_on": null
   },
   "onesignal": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -59624,8 +59680,8 @@
    "resolved_on": null
   },
   "onsomble": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -60072,8 +60128,8 @@
    "resolved_on": null
   },
   "open-uncensored": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -60310,8 +60366,8 @@
    "resolved_on": null
   },
   "opencancer": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -61584,8 +61640,8 @@
    "resolved_on": null
   },
   "options-analytics": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -61724,8 +61780,8 @@
    "resolved_on": null
   },
   "orbilo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -61752,8 +61808,8 @@
    "resolved_on": null
   },
   "orbismo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -61766,8 +61822,8 @@
    "resolved_on": null
   },
   "orbit-for-substack": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -61891,6 +61947,20 @@
    "hidden_since": null,
    "resolved_on": null
   },
+  "orfa": {
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
+   "hidden_since": null,
+   "resolved_on": null
+  },
   "organiq": {
    "last_checked": "2026-12-19",
    "last_ok": "2026-12-19",
@@ -61948,8 +62018,8 @@
    "resolved_on": null
   },
   "original-pictures": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62074,8 +62144,8 @@
    "resolved_on": null
   },
   "ormas-outcomes": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62340,8 +62410,8 @@
    "resolved_on": null
   },
   "outfame-instagram-growth": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62410,8 +62480,8 @@
    "resolved_on": null
   },
   "ouzap-whatsapp-for-agents": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62564,8 +62634,8 @@
    "resolved_on": null
   },
   "oxynote": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62662,8 +62732,8 @@
    "resolved_on": null
   },
   "pad": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62676,8 +62746,8 @@
    "resolved_on": null
   },
   "padconsole": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62732,8 +62802,8 @@
    "resolved_on": null
   },
   "padlet-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62788,8 +62858,8 @@
    "resolved_on": null
   },
   "pageree": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -62914,8 +62984,8 @@
    "resolved_on": null
   },
   "pal-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63012,8 +63082,8 @@
    "resolved_on": null
   },
   "pantheon": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63068,8 +63138,8 @@
    "resolved_on": null
   },
   "paperbanana": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63110,8 +63180,8 @@
    "resolved_on": null
   },
   "paperlesson-k-12-vector-math-drills-handwriting-worksheet-generator": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63180,9 +63250,9 @@
    "resolved_on": null
   },
   "parahuman": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -63250,8 +63320,8 @@
    "resolved_on": null
   },
   "parks-open": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63292,8 +63362,8 @@
    "resolved_on": null
   },
   "parley": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63362,8 +63432,8 @@
    "resolved_on": null
   },
   "parse-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63544,8 +63614,8 @@
    "resolved_on": null
   },
   "patternsradar-nse-stock-screener": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63670,8 +63740,8 @@
    "resolved_on": null
   },
   "paypal": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63712,8 +63782,8 @@
    "resolved_on": null
   },
   "paytm-travel": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -63810,8 +63880,8 @@
    "resolved_on": null
   },
   "pechincha-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -64062,8 +64132,8 @@
    "resolved_on": null
   },
   "peptlas-is-this-peptide-legal": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -64076,8 +64146,8 @@
    "resolved_on": null
   },
   "peptul": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -64090,8 +64160,8 @@
    "resolved_on": null
   },
   "pepys": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -64216,8 +64286,8 @@
    "resolved_on": null
   },
   "perplexity-api-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -64300,8 +64370,8 @@
    "resolved_on": null
   },
   "personyze": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -64580,8 +64650,8 @@
    "resolved_on": null
   },
   "photo2skin": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65126,9 +65196,9 @@
    "resolved_on": null
   },
   "pingodds": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 521",
    "last_code": 521,
@@ -65224,8 +65294,8 @@
    "resolved_on": null
   },
   "pipedream": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65308,8 +65378,8 @@
    "resolved_on": null
   },
   "pitch-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65322,8 +65392,8 @@
    "resolved_on": null
   },
   "pitchboost": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65448,8 +65518,8 @@
    "resolved_on": null
   },
   "pixeldojo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65462,8 +65532,8 @@
    "resolved_on": null
   },
   "pixelglass": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65672,8 +65742,8 @@
    "resolved_on": null
   },
   "planetscale-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65742,8 +65812,8 @@
    "resolved_on": null
   },
   "plate-artists": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65756,8 +65826,8 @@
    "resolved_on": null
   },
   "platformdtc": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65854,8 +65924,8 @@
    "resolved_on": null
   },
   "playwright": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65924,8 +65994,8 @@
    "resolved_on": null
   },
   "plot-speaks": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -65980,8 +66050,8 @@
    "resolved_on": null
   },
   "plumbdraft": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66148,8 +66218,8 @@
    "resolved_on": null
   },
   "podcaststotext": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66190,8 +66260,8 @@
    "resolved_on": null
   },
   "point-pleasant-local-directory": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66218,8 +66288,8 @@
    "resolved_on": null
   },
   "pointrover": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66274,8 +66344,8 @@
    "resolved_on": null
   },
   "polargate": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66358,8 +66428,8 @@
    "resolved_on": null
   },
   "polycool-polymarket-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66456,8 +66526,8 @@
    "resolved_on": null
   },
   "ponta": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66498,8 +66568,8 @@
    "resolved_on": null
   },
   "popcorn-editor": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66638,8 +66708,8 @@
    "resolved_on": null
   },
   "portaur": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66694,8 +66764,8 @@
    "resolved_on": null
   },
   "portugal-internet-esim": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66848,8 +66918,8 @@
    "resolved_on": null
   },
   "postfleet": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -66904,8 +66974,8 @@
    "resolved_on": null
   },
   "postman-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67156,8 +67226,8 @@
    "resolved_on": null
   },
   "precip": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67240,8 +67310,8 @@
    "resolved_on": null
   },
   "presentations-ai": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67310,8 +67380,8 @@
    "resolved_on": null
   },
   "pricklymails": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67380,8 +67450,8 @@
    "resolved_on": null
   },
   "print-hive": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67436,8 +67506,8 @@
    "resolved_on": null
   },
   "priomate": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67478,8 +67548,8 @@
    "resolved_on": null
   },
   "prismercloud": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67590,8 +67660,8 @@
    "resolved_on": null
   },
   "probity-wallet-reputation": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67646,8 +67716,8 @@
    "resolved_on": null
   },
   "product-pillars": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67786,8 +67856,8 @@
    "resolved_on": null
   },
   "projectory": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -67940,8 +68010,8 @@
    "resolved_on": null
   },
   "prompts": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -68038,8 +68108,8 @@
    "resolved_on": null
   },
   "provider-trust": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -68360,8 +68430,8 @@
    "resolved_on": null
   },
   "py-xiaozhi": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -68430,8 +68500,8 @@
    "resolved_on": null
   },
   "pymemoryeditor": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -68514,8 +68584,8 @@
    "resolved_on": null
   },
   "pyunto-diary": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -68696,8 +68766,8 @@
    "resolved_on": null
   },
   "qonvert-connect-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -68738,8 +68808,8 @@
    "resolved_on": null
   },
   "qrcodekit": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -68920,8 +68990,8 @@
    "resolved_on": null
   },
   "quanterlab": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69046,8 +69116,8 @@
    "resolved_on": null
   },
   "querysail-google-analytics": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69466,8 +69536,8 @@
    "resolved_on": null
   },
   "radar-lab-by-partnership-intel": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69592,8 +69662,8 @@
    "resolved_on": null
   },
   "rahul-d-sarker-marketing-revops-tools": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69606,8 +69676,8 @@
    "resolved_on": null
   },
   "railway-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69718,8 +69788,8 @@
    "resolved_on": null
   },
   "rampify": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69746,8 +69816,8 @@
    "resolved_on": null
   },
   "rankvisit": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69858,8 +69928,8 @@
    "resolved_on": null
   },
   "ration-kitchen-agent-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -69886,8 +69956,8 @@
    "resolved_on": null
   },
   "ravenpost": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -70152,8 +70222,8 @@
    "resolved_on": null
   },
   "real-alpha": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -70278,8 +70348,8 @@
    "resolved_on": null
   },
   "recipe-for-agents": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -70432,8 +70502,8 @@
    "resolved_on": null
   },
   "redocly": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -70782,8 +70852,8 @@
    "resolved_on": null
   },
   "regtail": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -71006,8 +71076,8 @@
    "resolved_on": null
   },
   "relvato": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -71048,8 +71118,8 @@
    "resolved_on": null
   },
   "reminal": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -71090,8 +71160,8 @@
    "resolved_on": null
   },
   "remnic": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -71426,8 +71496,8 @@
    "resolved_on": null
   },
   "replyonthefly": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -71496,16 +71566,16 @@
    "resolved_on": null
   },
   "repondea-page-monitor": {
-   "last_checked": "2026-12-18",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-18",
-   "fail_streak": 0,
-   "first_failed": null,
-   "last_status": "ok",
-   "last_code": 200,
-   "last_note": null,
-   "classification": "ok",
-   "unavailable_since": null,
-   "email_queued_on": null,
+   "fail_streak": 1,
+   "first_failed": "2026-12-24",
+   "last_status": "HTTP 410",
+   "last_code": 410,
+   "last_note": "HTTP 410",
+   "classification": "dead",
+   "unavailable_since": "2026-12-24",
+   "email_queued_on": "2026-12-24",
    "hidden_since": null,
    "resolved_on": null
   },
@@ -71524,8 +71594,8 @@
    "resolved_on": null
   },
   "reporters-io": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -71860,8 +71930,8 @@
    "resolved_on": null
   },
   "revclamp-contactpulse-b2b-domain-contact-dns-deliverability": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -72140,8 +72210,8 @@
    "resolved_on": null
   },
   "rijwind": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -72238,8 +72308,8 @@
    "resolved_on": null
   },
   "ripey": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -72476,8 +72546,8 @@
    "resolved_on": null
   },
   "roamsonar-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -72700,8 +72770,8 @@
    "resolved_on": null
   },
   "rocketreach-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -73092,8 +73162,8 @@
    "resolved_on": null
   },
   "ruby-sdk": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -73330,9 +73400,9 @@
    "resolved_on": null
   },
   "ryc-yacht-charter-deals": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 503",
    "last_code": 503,
@@ -74002,8 +74072,8 @@
    "resolved_on": null
   },
   "scrapeatlas": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74058,8 +74128,8 @@
    "resolved_on": null
   },
   "scrapercompany-hotel-rental-and-flight-prices": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74086,8 +74156,8 @@
    "resolved_on": null
   },
   "scrapingbee": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74142,8 +74212,8 @@
    "resolved_on": null
   },
   "screpy-seo-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74478,8 +74548,8 @@
    "resolved_on": null
   },
   "seleniumbase-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74646,8 +74716,8 @@
    "resolved_on": null
   },
   "sentfromai-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74716,8 +74786,8 @@
    "resolved_on": null
   },
   "senzing-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74786,8 +74856,8 @@
    "resolved_on": null
   },
   "serena": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74800,8 +74870,8 @@
    "resolved_on": null
   },
   "serpstat-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -74996,8 +75066,8 @@
    "resolved_on": null
   },
   "ship": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -75808,8 +75878,8 @@
    "resolved_on": null
   },
   "skiplagged-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -75878,8 +75948,8 @@
    "resolved_on": null
   },
   "skylos": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -76130,8 +76200,8 @@
    "resolved_on": null
   },
   "smklog-parcel-shipping-rates": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -76284,8 +76354,8 @@
    "resolved_on": null
   },
   "social-fetch": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -76410,8 +76480,8 @@
    "resolved_on": null
   },
   "solace-agent-mesh": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -76508,8 +76578,8 @@
    "resolved_on": null
   },
   "solomd": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -76760,8 +76830,8 @@
    "resolved_on": null
   },
   "spacemolt": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -76788,8 +76858,8 @@
    "resolved_on": null
   },
   "spain-legal-by-legal-fournier": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -76900,8 +76970,8 @@
    "resolved_on": null
   },
   "spec-workflow-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77166,8 +77236,8 @@
    "resolved_on": null
   },
   "spytrend": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77250,8 +77320,8 @@
    "resolved_on": null
   },
   "srutam-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77474,8 +77544,8 @@
    "resolved_on": null
   },
   "stashbase": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77502,8 +77572,8 @@
    "resolved_on": null
   },
   "staticbox": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77530,8 +77600,8 @@
    "resolved_on": null
   },
   "statsig-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77656,8 +77726,8 @@
    "resolved_on": null
   },
   "store-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77782,8 +77852,8 @@
    "resolved_on": null
   },
   "structurizr": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77880,8 +77950,8 @@
    "resolved_on": null
   },
   "submitator": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77894,8 +77964,8 @@
    "resolved_on": null
   },
   "subo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77908,8 +77978,8 @@
    "resolved_on": null
   },
   "subwayinfo-nyc": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -77936,8 +78006,8 @@
    "resolved_on": null
   },
   "sugra-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -78048,8 +78118,8 @@
    "resolved_on": null
   },
   "supacrm": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -78160,8 +78230,8 @@
    "resolved_on": null
   },
   "supercmo-skills": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -78776,8 +78846,8 @@
    "resolved_on": null
   },
   "tablethis": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -78860,8 +78930,8 @@
    "resolved_on": null
   },
   "talk-to-vibe": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -79210,8 +79280,8 @@
    "resolved_on": null
   },
   "tavily-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -79322,8 +79392,8 @@
    "resolved_on": null
   },
   "tektolo": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -79450,6 +79520,20 @@
   "tensorlake": {
    "last_checked": "2026-12-19",
    "last_ok": "2026-12-19",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
+   "hidden_since": null,
+   "resolved_on": null
+  },
+  "tenured": {
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -79616,8 +79700,8 @@
    "resolved_on": null
   },
   "testchimp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -79644,8 +79728,8 @@
    "resolved_on": null
   },
   "testmu-embody": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -79924,8 +80008,8 @@
    "resolved_on": null
   },
   "things-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -80120,9 +80204,9 @@
    "resolved_on": null
   },
   "tiktokapi-io-mcp-server": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": null,
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 410",
    "last_code": 410,
@@ -80134,8 +80218,8 @@
    "resolved_on": null
   },
   "time-regulator-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -80288,8 +80372,8 @@
    "resolved_on": null
   },
   "tohuman": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -80344,8 +80428,8 @@
    "resolved_on": null
   },
   "token-verdict": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -80582,8 +80666,8 @@
    "resolved_on": null
   },
   "toolspad-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -80778,8 +80862,8 @@
    "resolved_on": null
   },
   "tracepass-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -80834,8 +80918,8 @@
    "resolved_on": null
   },
   "trade-it": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -80946,8 +81030,8 @@
    "resolved_on": null
   },
   "transcript1": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -81254,8 +81338,8 @@
    "resolved_on": null
   },
   "truthspine": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -81618,8 +81702,8 @@
    "resolved_on": null
   },
   "txn-dev-mcp-server": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -81898,8 +81982,8 @@
    "resolved_on": null
   },
   "umouse-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -82010,8 +82094,8 @@
    "resolved_on": null
   },
   "uni-cli": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -82178,8 +82262,8 @@
    "resolved_on": null
   },
   "unla": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -82346,8 +82430,8 @@
    "resolved_on": null
   },
   "uptimerobot-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -82682,8 +82766,8 @@
    "resolved_on": null
   },
   "veille": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -82850,8 +82934,8 @@
    "resolved_on": null
   },
   "verdict-protocol": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -82878,8 +82962,8 @@
    "resolved_on": null
   },
   "verified-handles": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -82920,8 +83004,8 @@
    "resolved_on": null
   },
   "vertov": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -83774,8 +83858,8 @@
    "resolved_on": null
   },
   "vizro": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -84180,8 +84264,8 @@
    "resolved_on": null
   },
   "wall-mcp": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -84572,8 +84656,8 @@
    "resolved_on": null
   },
   "webflow-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -84824,8 +84908,8 @@
    "resolved_on": null
   },
   "whatsapp-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -84936,8 +85020,8 @@
    "resolved_on": null
   },
   "widejoin": {
-   "last_checked": "2026-12-23",
-   "last_ok": "2026-12-23",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -85285,6 +85369,20 @@
    "hidden_since": null,
    "resolved_on": null
   },
+  "wp-quick-tools-ai-connector": {
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
+   "fail_streak": 0,
+   "first_failed": null,
+   "last_status": "ok",
+   "last_code": 200,
+   "last_note": null,
+   "classification": "ok",
+   "unavailable_since": null,
+   "email_queued_on": null,
+   "hidden_since": null,
+   "resolved_on": null
+  },
   "wraps-js": {
    "last_checked": "2026-12-20",
    "last_ok": "2026-12-20",
@@ -85426,8 +85524,8 @@
    "resolved_on": null
   },
   "www-project-agent-memory-guard": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -85482,9 +85580,9 @@
    "resolved_on": null
   },
   "x711io-universal-gas-station-market-and-intelligence": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-24",
    "last_ok": "2026-12-11",
-   "fail_streak": 1,
+   "fail_streak": 2,
    "first_failed": "2026-12-23",
    "last_status": "HTTP 404",
    "last_code": 404,
@@ -85552,8 +85650,8 @@
    "resolved_on": null
   },
   "xbrlkit": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -85860,8 +85958,8 @@
    "resolved_on": null
   },
   "your-echo-agent": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",
@@ -86378,8 +86476,8 @@
    "resolved_on": null
   },
   "zopdev-mcp": {
-   "last_checked": "2026-12-17",
-   "last_ok": "2026-12-17",
+   "last_checked": "2026-12-24",
+   "last_ok": "2026-12-24",
    "fail_streak": 0,
    "first_failed": null,
    "last_status": "ok",

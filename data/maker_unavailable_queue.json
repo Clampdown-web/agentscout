@@ -606,5 +606,13 @@
   "reason": "HTTP 404",
   "first_failed": "2026-12-19",
   "queued_on": "2026-12-21"
+ },
+ {
+  "slug": "repondea-page-monitor",
+  "name": "Repondea Page Monitor",
+  "email": null,
+  "reason": "HTTP 410",
+  "first_failed": "2026-12-24",
+  "queued_on": "2026-12-24"
  }
 ]
