@@ -13,7 +13,7 @@ def _restore_sponsor():
         import build_sponsor_stats; build_sponsor_stats.refresh()
     except Exception as _e:
         print("sponsor stats refresh skipped:", _e)
-    try:  # TASK-65: sponsor.html #rail-slots section from data/sponsor_rail.json
+    try:  # TASK-66: submit.html #rail-slots section from data/sponsor_rail.json
         import build_sponsor_rail; build_sponsor_rail.refresh()
     except Exception as _e:
         print("sponsor rail refresh skipped:", _e)
