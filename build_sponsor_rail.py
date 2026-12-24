@@ -110,7 +110,7 @@ def steps_html():
     """Owner-approved Three-Step Self-Serve Signup Copy (Dec 24, 2026)."""
     return f"""    <div class="rail-signup">
       <h3>Sponsor Rail — Sitewide Placement ($150/mo)</h3>
-      <p>Put your AI tool or MCP server in front of builders across all 7,500+ AgentScout pages (6,624+ tools, 3,305+ MCP servers). Only <b>6 fixed slots</b> exist sitewide: <b>Top Rail (<code>T1</code>–<code>T3</code>)</b> and <b>Bottom Rail (<code>B1</code>–<code>B3</code>)</b>. Each slot shows your 20×20 official icon and short brand label linking directly to your site (<code>rel="sponsored noopener"</code>).</p>
+      <p>Put your AI tool or MCP server in front of builders across all 7,500+ AgentScout pages (6,640+ tools, 3,303+ MCP servers). Only <b>6 fixed slots</b> exist sitewide: <b>Top Rail (<code>T1</code>–<code>T3</code>)</b> and <b>Bottom Rail (<code>B1</code>–<code>B3</code>)</b>. Each slot shows your 20×20 official icon and short brand label linking directly to your site (<code>rel="sponsored noopener"</code>).</p>
       <p><b>How it works — live in 3 steps:</b></p>
       <ol class="rail-steps">
         <li><b>Pick a slot &amp; check out</b><br>Choose an open slot (<code>T1</code>–<code>T3</code> on the Top Rail or <code>B1</code>–<code>B3</code> on the Bottom Rail) and complete the <b>$150/month</b> recurring Stripe checkout. Cancel anytime before your next renewal.</li>

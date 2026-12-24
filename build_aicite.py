@@ -24,6 +24,11 @@ def mcp(t):
         tools,_=load_api_tools()
         A={a["slug"]:a for a in tools}
     except Exception: A={}
+    try:
+        import build_counts
+        t = build_counts._visible_tools(t)
+    except Exception:
+        pass
     return sorted([{**A.get(x["slug"],{}),**x} for x in t if x.get("category")=="MCP servers"],key=lambda x:x["name"].lower())
 def ptype(x):
     p=(x.get("pricing") or "").lower(); tag=(x.get("price_tag") or "").lower()

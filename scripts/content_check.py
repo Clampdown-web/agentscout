@@ -229,6 +229,21 @@ def sitemap_text(root):
     return _X.sitemap_all_text(str(root))
 
 
+def _hidden_slugs(root: Path) -> set[str]:
+    """Slugs the daily link check has hidden. Those pages stay, noindex, and leave the sitemap."""
+    path = root / "data" / "link_health.json"
+    if not path.is_file():
+        return set()
+    try:
+        health = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    tools = health.get("tools") if isinstance(health, dict) else None
+    if not isinstance(tools, dict):
+        return set()
+    return {slug for slug, row in tools.items() if isinstance(row, dict) and row.get("hidden_since")}
+
+
 def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
     """Every tools.json page is indexable and listed, except Kagi Search (id 5699).
 
@@ -251,6 +266,7 @@ def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
             break
     if not found:
         bad.append("tools.json has no tool id 5699 (Kagi Search)")
+    hidden = _hidden_slugs(root)
     for row in tools:
         if not isinstance(row, dict):
             continue
@@ -269,6 +285,12 @@ def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
                 bad.append(f"tools/{slug}.html (id 5699) is missing noindex")
             if listed:
                 bad.append(f"sitemap includes tools/{slug}.html (id 5699)")
+            continue
+        if slug in hidden:
+            if not noindex:
+                bad.append(f"tools/{slug}.html is hidden and missing noindex")
+            if listed:
+                bad.append(f"sitemap includes hidden tools/{slug}.html")
             continue
         if noindex:
             bad.append(f"tools/{slug}.html is noindex")
@@ -353,14 +375,16 @@ def problems(root: Path | None = None) -> list[str]:
         catalog = json.loads(tools_path.read_text(encoding="utf-8"))
         if isinstance(catalog, dict):
             catalog = catalog.get("tools") or []
-        only = [row for row in catalog if row.get("catalog_only")]
+        hidden = _hidden_slugs(ROOT)
+        visible = [row for row in catalog if row.get("slug") not in hidden]
+        only = [row for row in visible if row.get("catalog_only")]
         counts_path = ROOT / "data" / "site_counts.json"
         if counts_path.is_file():
             counted = json.loads(counts_path.read_text(encoding="utf-8"))
-            if counted.get("tools") != len(catalog):
-                bad.append(f"site_counts.tools is {counted.get('tools')}, tools.json has {len(catalog)}")
+            if counted.get("tools") != len(visible):
+                bad.append(f"site_counts.tools is {counted.get('tools')}, visible catalog has {len(visible)}")
             if counted.get("catalog_only") != len(only):
-                bad.append(f"site_counts.catalog_only is {counted.get('catalog_only')}, tools.json has {len(only)}")
+                bad.append(f"site_counts.catalog_only is {counted.get('catalog_only')}, visible catalog has {len(only)}")
         sitemap = sitemap_text(ROOT)
         bad.extend(tool_index_problems(ROOT, catalog, sitemap))
         by_kind["catalog_only"].append("checked")

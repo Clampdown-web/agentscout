@@ -275,7 +275,12 @@ NOINDEX_SEARCH=set()
 INDEX_SEARCH={"open-source-local-ai-agents","open-source-ai-sre-agents"}
 def site_stats(t):
     """Directory-wide numbers for stat callouts, computed from tools.json at build time (never hand-written)."""
-    return {"total":len(t),"categories":len({x["category"] for x in t})}
+    try:
+        import build_counts
+        counts = build_counts.require(t)
+        return {"total": int(counts.get("tools") or len(t)), "categories": int(counts.get("categories") or len({x["category"] for x in t}))}
+    except Exception:
+        return {"total":len(t),"categories":len({x["category"] for x in t})}
 def search_pages(t,m,asof):
     made=[]; inT=lambda x:(lambda s:s in m and x in m[s][1])
     for s,h,q,f,intro,task,best in S:

@@ -54,6 +54,13 @@ def _counts():
     if missing:
         raise SystemExit("status.json catalog is missing " + ", ".join(missing))
     n, live, down = catalog["mcp_servers"], catalog["live"], catalog["down"]
+    try:
+        import build_counts
+        visible = int((build_counts.load() or {}).get("mcp_servers") or 0)
+        if visible:
+            n = visible
+    except Exception:
+        pass
     if not all(isinstance(x, int) for x in (n, live, down)):
         raise SystemExit("status.json catalog counts are not integers")
     return {

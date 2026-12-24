@@ -52136,40 +52136,6 @@
       "checked": "2026-12-24"
     }
   },
-  "black-and-white-ai-photo": {
-    "kind": "lite",
-    "src_kind": "site",
-    "cite": true,
-    "updated": "2026-12-24",
-    "sources": [
-      "https://blackandwhiteaiphoto.com/",
-      "https://blackandwhiteaiphoto.com/pricing"
-    ],
-    "long": [
-      "The free download is a watermark-free JPEG up to 1,800 pixels on the long edge. AI portraits are a smaller original file and can change facial details.",
-      "The pricing page says credits last 12 months in the same browser, and unused packs can be refunded within 14 days."
-    ],
-    "who": "People making a black and white portrait, headshot, or photo-booth strip from a selfie.",
-    "features": [
-      "Free on-device black and white conversion",
-      "Name overlay, crop, and batch convert",
-      "Photo booth strips and silhouette filter",
-      "Optional paid AI studio portraits"
-    ],
-    "faq": [
-      [
-        "Do I need an account for the free portrait?",
-        "No. The free editor needs no sign-up and adds no watermark. Checked 24 Dec 2026."
-      ],
-      [
-        "What does the AI studio change?",
-        "It restyles lighting and backdrop. The site warns that AI can change facial details, unlike the free editor."
-      ]
-    ],
-    "facts": {
-      "checked": "2026-12-24"
-    }
-  },
   "meshmypic": {
     "kind": "lite",
     "src_kind": "site",
@@ -52367,6 +52333,40 @@
       [
         "What does a typical call cost?",
         "Most routes are 0.02 USDC. A test group of popular routes is 0.005 USDC until 4 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "black-white-ai-photo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://blackandwhiteaiphoto.com/",
+      "https://blackandwhiteaiphoto.com/pricing"
+    ],
+    "long": [
+      "The free download is a watermark-free JPEG up to 1,800 pixels on the long edge. AI portraits are a smaller original file and can change facial details.",
+      "The pricing page says credits last 12 months in the same browser, and unused packs can be refunded within 14 days."
+    ],
+    "who": "People making a black and white portrait, headshot, or photo-booth strip from a selfie.",
+    "features": [
+      "Free on-device black and white conversion",
+      "Name overlay, crop, and batch convert",
+      "Photo booth strips and silhouette filter",
+      "Optional paid AI studio portraits"
+    ],
+    "faq": [
+      [
+        "Do I need an account for the free portrait?",
+        "No. The free editor needs no sign-up and adds no watermark. Checked 24 Dec 2026."
+      ],
+      [
+        "What does the AI studio change?",
+        "It restyles lighting and backdrop. The site warns that AI can change facial details, unlike the free editor."
       ]
     ],
     "facts": {

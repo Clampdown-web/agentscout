@@ -482,7 +482,12 @@ build_reviews.run(t)  # ratings & reviews section + JSON-LD (real data only)
 # Keep homepage static counts in sync with tools.json
 def _sync_index_counts():
     import re, json as _j, datetime as _dt
-    n = len(_j.load(open("tools.json")))
+    try:
+        n = int(_j.load(open("data/site_counts.json")).get("tools") or 0)
+    except Exception:
+        n = 0
+    if not n:
+        n = len(_j.load(open("tools.json")))
     s = open("index.html").read()
     try:
         _api=_j.load(open("api/tools.json"))

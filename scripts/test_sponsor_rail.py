@@ -25,12 +25,12 @@ for needle in (".sp-tape-item.open .sp-tape-label{color:#5EEAD4", "@keyframes sp
 assert "sp-tape-pulse" not in css and "sp-tape-pulse" not in _sp
 # TASK-67: 46px top-rail space reserved from first paint (no refresh jump),
 # cleared atomically by .has-sp-tape; identical in styles.css and sponsor.html.
-for needle in ("body{padding-top:46px}",
+for needle in ("body{padding-top:46px;padding-bottom:46px}",
                'body:not(.has-sp-tape)::before{content:"";position:absolute;top:0;left:0;right:0;box-sizing:border-box;height:46px;background:#0E1015;border-bottom:1px solid #2A2F3A;pointer-events:none;z-index:55}',
                "html[data-theme=light] body:not(.has-sp-tape)::before{background:#F4F5F7;border-bottom-color:#D8DCE3}",
                "body.has-sp-tape{padding-top:0}",
-               "@media(scripting:none){body{padding-top:0}body:not(.has-sp-tape)::before{content:none}}",
-               "@media print{.sp-tape{display:none!important}body{padding-top:0}body:not(.has-sp-tape)::before{content:none}"):
+               "@media(scripting:none){body{padding-top:0;padding-bottom:0}body:not(.has-sp-tape)::before{content:none}}",
+               "@media print{.sp-tape{display:none!important}body{padding-top:0;padding-bottom:0}body:not(.has-sp-tape)::before{content:none}"):
     assert needle in css, needle
     assert needle in _sp, needle
 for needle in [
@@ -65,7 +65,7 @@ for s in cfg["slots"]:
 page = open("submit.html").read()
 sponsor_page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $150/month",
-               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:116px;margin-top:36px}"]:
+               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
     assert needle in page, needle
 # TASK-66: sponsor.html no longer holds the slots/policy, only a link to submit.html.
 assert 'id="rail-slots"' not in sponsor_page and 'id="sponsor-ad-policy"' not in sponsor_page

@@ -130,6 +130,19 @@ def catalog_counts(tools: object) -> tuple[int, int]:
         rows = tools.get("tools") or []
     if not isinstance(rows, list):
         return 0, 0
+    hidden = set()
+    try:
+        import sys
+        from pathlib import Path
+        scripts = str(Path(__file__).resolve().parent)
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        import link_health
+        hidden = link_health.hidden_slugs()
+    except Exception:
+        hidden = set()
+    if hidden:
+        rows = [row for row in rows if not (isinstance(row, dict) and row.get("slug") in hidden)]
     mcp = sum(1 for row in rows if isinstance(row, dict) and row.get("category") == "MCP servers")
     return len(rows), mcp
 

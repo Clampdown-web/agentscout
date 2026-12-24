@@ -664,7 +664,12 @@ def write_dashboard(tools):
     canon = B + "mcp/status/"
     qa_bits = []
     if checked:
-        qa_bits.append(f"{live:,} of {checked_n:,} checked servers live. +{miss:,} listed, not yet checked. {total:,} MCP servers are in the directory.")
+        try:
+            import build_counts
+            directory_n = int((build_counts.load() or {}).get("mcp_servers") or total)
+        except Exception:
+            directory_n = total
+        qa_bits.append(f"{live:,} of {checked_n:,} checked servers live. +{miss:,} listed, not yet checked. {directory_n:,} MCP servers are in the directory.")
         qa_bits.append(f"Last updated {pretty or checked} Pacific.")
     else:
         qa_bits.append("The MCP link check has no timestamp on file yet.")

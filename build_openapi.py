@@ -263,6 +263,18 @@ def sync_catalog_snapshot(src="api/tools.json", dest="cloudflare-mcp-worker/cata
     _c = build_counts.load() or {}
     _live = json.load(open("tools.json", encoding="utf-8"))  # expected counts come from the live catalog, not hardcoded numbers (Oct 29 2026)
     _live = _live if isinstance(_live, list) else _live.get("tools", [])
+    # Hidden listings leave api/tools.json, so the snapshot compares against the visible catalog.
+    try:
+        import sys
+        from pathlib import Path
+        _scripts = str(Path(__file__).resolve().parent / "scripts")
+        if _scripts not in sys.path:
+            sys.path.insert(0, _scripts)
+        import link_health as _lh
+        _hidden = _lh.hidden_slugs()
+    except Exception:
+        _hidden = set()
+    _live = [t for t in _live if t.get("slug") not in _hidden]
     _lcats = {(t.get("category") or "") for t in _live if t.get("category")}
     _lmcp = sum(1 for t in _live if t.get("category") == "MCP servers")
     if len(tools) != len(_live) or len(cats) != len(_lcats) or mcp != _lmcp:
