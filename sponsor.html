@@ -66,6 +66,12 @@
     .rail-slot-state{margin:auto 0 0}
     .rail-steps{color:var(--muted);margin:0 0 18px;padding-left:20px}
     .rail-steps li{margin:0 0 6px}
+    .rail-signup h3,.rail-policy h3{font-size:clamp(19px,3vw,24px);margin:26px 0 8px;color:#E8EAF0}
+    .rail-policy{background:#171A22;border:1px solid #2A2F3A;border-radius:16px;padding:4px 18px 14px;margin:18px 0;scroll-margin-top:62px}
+    .rail-policy h4{font-size:17px;margin:20px 0 6px;color:#E8EAF0}
+    .rail-policy ul,.rail-policy ol{padding-left:20px;margin:6px 0 10px}
+    .rail-policy li{margin:0 0 6px}
+    .rail-policy code,.rail-signup code{font-size:.92em;color:#E8EAF0}
     .source{font-size:13px;color:var(--muted);margin:8px 0 0}
     h2{font-size:clamp(22px,4vw,30px);margin:36px 0 8px}
     h3{font-size:20px;margin:0 0 6px}
@@ -133,15 +139,14 @@
     .sp-tape-item{display:flex;align-items:center;gap:8px;height:46px;padding:0 20px;white-space:nowrap;color:inherit;text-decoration:none}
     .sp-tape-item img{width:20px;height:20px;border-radius:4px;flex-shrink:0}
     .sp-tape-item:not(.open) .sp-tape-label{max-width:160px;overflow:hidden;text-overflow:ellipsis}
-    .sp-tape-item.open{color:#A9B0BE;animation:sp-tape-pulse 2.4s ease-in-out infinite}
+    .sp-tape-item.open{color:#5EEAD4;font-weight:600}.sp-tape-item.open .sp-tape-label{color:#5EEAD4;background:linear-gradient(110deg,#2DD4BF 0%,#5EEAD4 32%,#FFFFFF 50%,#5EEAD4 68%,#2DD4BF 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:drop-shadow(0 0 8px rgba(45,212,191,.55));animation:sp-tape-shimmer 2.8s linear infinite}@keyframes sp-tape-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}
     @keyframes sp-tape-scroll{to{transform:translateX(-50%)}}
-    @keyframes sp-tape-pulse{0%,100%{opacity:.6}50%{opacity:1}}
     html[data-theme=light] .sp-tape{background:#F4F5F7;color:#171A22}
     html[data-theme=light] .sp-tape.top{border-bottom-color:#D8DCE3}
     html[data-theme=light] .sp-tape.bottom{border-top-color:#D8DCE3}
-    html[data-theme=light] .sp-tape-item.open{color:#5B6472}
+    html[data-theme=light] .sp-tape-item.open{color:#0F766E}html[data-theme=light] .sp-tape-item.open .sp-tape-label{color:#0F766E;background:linear-gradient(110deg,#0F766E 0%,#0D9488 32%,#5EEAD4 50%,#0D9488 68%,#0F766E 100%);background-size:220% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;filter:none}
     @media(max-width:420px){.sp-tape-item:not(.open) .sp-tape-label{max-width:130px}}
-    @media(prefers-reduced-motion:reduce){.sp-tape{overflow-x:auto}.sp-tape-track{animation:none}.sp-tape-half[aria-hidden="true"]{display:none}.sp-tape-item.open{animation:none;opacity:1}}
+    @media(prefers-reduced-motion:reduce){.sp-tape{overflow-x:auto}.sp-tape-track{animation:none}.sp-tape-half[aria-hidden="true"]{display:none}.sp-tape-item.open .sp-tape-label{animation:none;background:none;-webkit-text-fill-color:#5EEAD4;color:#5EEAD4}html[data-theme=light] .sp-tape-item.open .sp-tape-label{-webkit-text-fill-color:#0F766E;color:#0F766E}}
     @media print{.sp-tape{display:none}body.has-sp-tape{padding-bottom:0}}
       </style>
   <script type="application/ld+json">{"@context": "https://schema.org", "@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com/", "logo": "https://agentscouthq.com/logo-square.png", "sameAs": ["https://x.com/clampdown19", "https://x.com/AgentScoutHQ", "https://agentscout.beehiiv.com/", "https://github.com/Clampdown-web/agentscout"], "contactPoint": {"@type": "ContactPoint", "contactType": "submissions and support", "email": "support@agentscouthq.com"}}</script>
@@ -305,18 +310,75 @@
     <h2 id="rail-slots">Sponsor Rail Slots — $150/month</h2>
     <p class="note">Six fixed slots in the scrolling sponsor rails at the top and bottom of every page: three on the top rail (T1–T3), three on the bottom rail (B1–B3). Each slot shows your logo and name, clearly marked as sponsored, and links to your site. Sponsorship never changes rankings or review scores.</p>
     <div class="rail-slots">
-      <article class="rail-slot taken"><p class="rail-slot-id">T1 · Top Rail</p><p class="rail-slot-name"><img src="assets/logos/testmu-embody.png" alt="" width="20" height="20">TestMu Embody</p><p class="rail-slot-state"><span class="pill">Taken</span></p></article>
-      <article class="rail-slot open"><p class="rail-slot-id">T2 · Top Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20T2%20(%24150%2Fmonth)">Take this slot</a></p></article>
-      <article class="rail-slot open"><p class="rail-slot-id">T3 · Top Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20T3%20(%24150%2Fmonth)">Take this slot</a></p></article>
-      <article class="rail-slot taken"><p class="rail-slot-id">B1 · Bottom Rail</p><p class="rail-slot-name"><img src="assets/logos/staticbox.png" alt="" width="20" height="20">StaticBox</p><p class="rail-slot-state"><span class="pill">Taken</span></p></article>
-      <article class="rail-slot open"><p class="rail-slot-id">B2 · Bottom Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20B2%20(%24150%2Fmonth)">Take this slot</a></p></article>
-      <article class="rail-slot open"><p class="rail-slot-id">B3 · Bottom Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20B3%20(%24150%2Fmonth)">Take this slot</a></p></article>
+      <article class="rail-slot open" data-checkout-url="https://buy.stripe.com/bJe6oI2CL9xB9l3eTVe7m0p"><p class="rail-slot-id">T1 · Top Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="https://buy.stripe.com/bJe6oI2CL9xB9l3eTVe7m0p?client_reference_id=rail-t1">Take this slot</a></p></article>
+      <article class="rail-slot open" data-checkout-url="https://buy.stripe.com/eVqaEY1yHcJN54N4fhe7m0q"><p class="rail-slot-id">T2 · Top Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="https://buy.stripe.com/eVqaEY1yHcJN54N4fhe7m0q?client_reference_id=rail-t2">Take this slot</a></p></article>
+      <article class="rail-slot open" data-checkout-url="https://buy.stripe.com/4gM5kEdhpbFJeFnaDFe7m0r"><p class="rail-slot-id">T3 · Top Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="https://buy.stripe.com/4gM5kEdhpbFJeFnaDFe7m0r?client_reference_id=rail-t3">Take this slot</a></p></article>
+      <article class="rail-slot open" data-checkout-url="https://buy.stripe.com/bJeaEY5OXeRVbtbfXZe7m0s"><p class="rail-slot-id">B1 · Bottom Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="https://buy.stripe.com/bJeaEY5OXeRVbtbfXZe7m0s?client_reference_id=rail-b1">Take this slot</a></p></article>
+      <article class="rail-slot open" data-checkout-url="https://buy.stripe.com/fZu7sM7X5aBFbtb9zBe7m0t"><p class="rail-slot-id">B2 · Bottom Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="https://buy.stripe.com/fZu7sM7X5aBFbtb9zBe7m0t?client_reference_id=rail-b2">Take this slot</a></p></article>
+      <article class="rail-slot open" data-checkout-url="https://buy.stripe.com/00w5kEeltfVZ68R7rte7m0u"><p class="rail-slot-id">B3 · Bottom Rail</p><p class="rail-slot-name">$150/month</p><p class="rail-slot-state"><a class="btn primary" href="https://buy.stripe.com/00w5kEeltfVZ68R7rte7m0u?client_reference_id=rail-b3">Take this slot</a></p></article>
     </div>
-    <ol class="rail-steps">
-      <li>Pick an open slot above and check out (or email us with the slot ID until the checkout link is live).</li>
-      <li>Send your product name, link, and logo to support@agentscouthq.com.</li>
-      <li>We add you to the rail config and your slot goes live on the next site build.</li>
-    </ol>
+    <div class="rail-signup">
+      <h3>Sponsor Rail — Sitewide Placement ($150/mo)</h3>
+      <p>Put your AI tool or MCP server in front of builders across all 7,500+ AgentScout pages (6,624+ tools, 3,305+ MCP servers). Only <b>6 fixed slots</b> exist sitewide: <b>Top Rail (<code>T1</code>–<code>T3</code>)</b> and <b>Bottom Rail (<code>B1</code>–<code>B3</code>)</b>. Each slot shows your 20×20 official icon and short brand label linking directly to your site (<code>rel="sponsored noopener"</code>).</p>
+      <p><b>How it works — live in 3 steps:</b></p>
+      <ol class="rail-steps">
+        <li><b>Pick a slot &amp; check out</b><br>Choose an open slot (<code>T1</code>–<code>T3</code> on the Top Rail or <code>B1</code>–<code>B3</code> on the Bottom Rail) and complete the <b>$150/month</b> recurring Stripe checkout. Cancel anytime before your next renewal.</li>
+        <li><b>Send your assets</b><br>Submit your official product name (max 18–22 characters), a clean square logo/icon, and your HTTPS destination URL via the post-checkout details form — or email them to <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>.</li>
+        <li><b>Quick policy check &amp; go live</b><br>We review every slot against our Ad Policy and take yours live across all 7,500+ AgentScout pages <b>within 24 hours</b>. Every new slot includes a <b>7-day Emerald Launch Report</b> covering your first week of impressions and clicks.</li>
+      </ol>
+      <p class="note"><em>Slots are clearly labeled as sponsored and never affect organic directory rankings or review scores. By checking out, you agree to the <a href="#sponsor-ad-policy">Sponsor Rail Ad Policy</a> below. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right.</em></p>
+    </div>
+    <div class="rail-policy" id="sponsor-ad-policy">
+      <h3>AgentScout Sponsor Rail Ad Policy</h3>
+      <p>This policy applies to AgentScout's 6 fixed sitewide Sponsor Rail Slots (<code>T1</code>–<code>T3</code> Top Rail and <code>B1</code>–<code>B3</code> Bottom Rail). It is written in plain language so you know exactly what we approve, what we reject, and how billing works.</p>
+      <h4>1. What Sponsors Can &amp; Can't Say (Rail Labels &amp; Linked Pages)</h4>
+      <p><b>Rail Labels &amp; Icons</b></p>
+      <ul>
+        <li><b>Official brand or product name only:</b> Use your real product or company name (e.g., <code>Acme AI</code>, <code>VectorMCP</code>).</li>
+        <li><b>Keep it short:</b> Labels are capped at <b>18–22 characters</b> (and a fixed max width) so the scrolling rail stays clean and readable on mobile and desktop.</li>
+        <li><b>No spammy copy:</b> No fake urgency (<code>LIMITED TIME</code>, <code>ACT NOW</code>), clickbait, ALL-CAPS shouting, emoji clutter, superlatives (<code>#1 BEST AI</code>), or unverified claims.</li>
+        <li><b>Clean official icon:</b> Provide a legible, high-contrast square logo or icon (rendered at <b>20×20px</b>). No flashing graphics, deceptive UI elements (like fake notification badges or play buttons), or third-party trademarks you don't own.</li>
+      </ul>
+      <p><b>Linked Landing Pages</b></p>
+      <ul>
+        <li><b>Match the label:</b> Your destination URL must go directly to the product or brand named in your rail label.</li>
+        <li><b>Working HTTPS page:</b> Links must resolve cleanly over <code>https://</code> to a live, functional page that clearly explains what your product does.</li>
+        <li><b>No deceptive behavior:</b> No cloaking, bait-and-switch redirects, pop-up or back-button traps, forced downloads, auto-playing audio, or phishing/malware payloads.</li>
+        <li><b>Destination changes:</b> If you want to update your icon, label, or destination URL mid-subscription, email <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>. Updates go through the same quick policy check before going live.</li>
+      </ul>
+      <p><b>Disclosure &amp; Editorial Independence</b></p>
+      <ul>
+        <li>Every Sponsor Rail slot is clearly labeled as sponsored and uses <code>rel="sponsored noopener"</code> on the outbound link.</li>
+        <li>Paid placements never influence organic directory rankings, <code>/best/</code> or <code>/compare/</code> editorial inclusion, or review scores.</li>
+      </ul>
+      <h4>2. Prohibited Content</h4>
+      <p>AgentScout is an independent directory for AI builders, developers, and teams. We do not accept Sponsor Rail placements promoting:</p>
+      <ul>
+        <li><b>Illegal, regulated, or harmful goods and services:</b> Anything unlawful under applicable law, including weapons, illicit drugs, counterfeit goods, or services designed to facilitate harm or fraud.</li>
+        <li><b>Adult or NSFW content:</b> Pornography, explicit AI companion/NSFW generators, or adult-only services.</li>
+        <li><b>Gambling and betting:</b> Online casinos, sportsbooks, prediction/betting schemes, or real-money wagering platforms.</li>
+        <li><b>Crypto scams and unregistered investment schemes:</b> Token pumps, meme-coin promotions, "guaranteed return" trading bots, or unregistered financial/investment schemes.</li>
+        <li><b>Malware, spyware, and abuse tools:</b> Credential harvesters, unauthorized scrapers, account-takeover tools, DDoS services, or software designed to bypass security controls without authorization.</li>
+        <li><b>Hate, harassment, or deceptive impersonation:</b> Content promoting hate speech, harassment, doxxing, or impersonating another brand, product, or person.</li>
+        <li><b>Non-AI spam and link farms:</b> Parked domains, SEO link farms, thin affiliate wrappers, or unrelated sites with no genuine relevance to AI tools, MCP servers, or software builders.</li>
+      </ul>
+      <p><b>Enforcement:</b> The AgentScout Team reserves the right to reject any submission before launch—or remove an active slot at any time—if it violates this policy, changes its landing page to prohibited content after approval, or otherwise degrades reader trust.</p>
+      <h4>3. Billing, Cancellation &amp; Refund Terms ($150/Month Recurring Slots)</h4>
+      <ul>
+        <li><b>Recurring billing:</b> Each Sponsor Rail slot is a <b>$150/month</b> recurring subscription billed automatically via Stripe Checkout on your monthly renewal date.</li>
+        <li><b>Cancel anytime:</b> You can cancel before your next renewal date through the <b>Stripe Customer Portal</b> (linked in your receipt email) or by emailing <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>. When you cancel, your slot stays live through the end of your current paid billing period and will not renew.</li>
+        <li><b>No partial-month or prorated refunds:</b> Once a billing cycle starts and your slot goes live, we do not issue partial-month or prorated refunds.</li>
+        <li><b>When we issue a full refund:</b> You receive a <b>100% full refund</b> only if:
+          <ol>
+            <li>The AgentScout Team declines your submission during pre-launch policy review before your slot goes live, <b>or</b></li>
+            <li>A technical outage on AgentScout prevents us from delivering your slot as promised.</li>
+          </ol>
+        </li>
+        <li><b>Policy-violation removals:</b> If a live slot is removed after launch because it violates this policy (for example, swapping a clean landing page for prohibited or deceptive content), no refund is issued for the active billing period.</li>
+        <li><b>EU and UK buyers:</b> By completing checkout, you agree that delivery starts right away, which ends the 14-day statutory cancellation right. Our pre-launch decline and outage refund guarantees above still apply.</li>
+      </ul>
+      <p><b>Questions or slot changes?</b> Email <b>The AgentScout Team</b> at <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>.</p>
+    </div>
 <!--rail-slots:end-->
 
     <h2>Questions</h2>

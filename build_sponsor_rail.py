@@ -36,20 +36,40 @@ def load():
                 raise SystemExit(f"sponsor_rail.json: {s['id']} logo missing: {s.get('logo')}")
     if cfg.get("price_usd") != 150 or cfg.get("billing") != "month":
         raise SystemExit("sponsor_rail.json: price must stay 150/month unless the owner changes it")
+    top = (cfg.get("stripe_checkout_url") or "").strip()
+    if top and not top.startswith("https://buy.stripe.com/"):
+        raise SystemExit("sponsor_rail.json: stripe_checkout_url must be a https://buy.stripe.com/ link")
+    seen = {}
+    for s in slots:
+        c = (s.get("checkout_url") or "").strip()
+        if c and not c.startswith("https://buy.stripe.com/"):
+            raise SystemExit(f"sponsor_rail.json: {s['id']} checkout_url must be a https://buy.stripe.com/ link")
+        eff = c or top
+        if eff:
+            if eff in seen:
+                raise SystemExit(f"sponsor_rail.json: {s['id']} and {seen[eff]} share one checkout link")
+            seen[eff] = s["id"]
     return cfg
+
+
+def checkout_for(cfg, s):
+    """Per-slot live Payment Link, falling back to the top-level stripe_checkout_url."""
+    return (s.get("checkout_url") or "").strip() or (cfg.get("stripe_checkout_url") or "").strip()
 
 
 def slot_card(cfg, s):
     price = cfg["price_usd"]
     rail_label = "Top Rail" if s["rail"] == "top" else "Bottom Rail"
+    own = checkout_for(cfg, s)
+    data = f' data-checkout-url="{html.escape(own, quote=True)}"' if own else ""
     if s.get("name"):
         return (
-            f'<article class="rail-slot taken"><p class="rail-slot-id">{s["id"]} · {rail_label}</p>'
+            f'<article class="rail-slot taken"{data}><p class="rail-slot-id">{s["id"]} · {rail_label}</p>'
             f'<p class="rail-slot-name"><img src="{html.escape(s["logo"])}" alt="" width="20" height="20">'
             f'{html.escape(s["name"])}</p>'
             f'<p class="rail-slot-state"><span class="pill">Taken</span></p></article>'
         )
-    checkout = (cfg.get("stripe_checkout_url") or "").strip()
+    checkout = checkout_for(cfg, s)
     if checkout:
         href = checkout + ("&" if "?" in checkout else "?") + f"client_reference_id=rail-{s['id'].lower()}"
     else:
@@ -58,10 +78,83 @@ def slot_card(cfg, s):
             f"Sponsor%20Rail%20Slot%20{s['id']}%20(%24{price}%2Fmonth)"
         )
     return (
-        f'<article class="rail-slot open"><p class="rail-slot-id">{s["id"]} · {rail_label}</p>'
+        f'<article class="rail-slot open"{data}><p class="rail-slot-id">{s["id"]} · {rail_label}</p>'
         f'<p class="rail-slot-name">${price}/month</p>'
         f'<p class="rail-slot-state"><a class="btn primary" href="{html.escape(href, quote=True)}">Take this slot</a></p></article>'
     )
+
+
+MAIL = '<a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>'
+
+
+def steps_html():
+    """Owner-approved Three-Step Self-Serve Signup Copy (Dec 24, 2026)."""
+    return f"""    <div class="rail-signup">
+      <h3>Sponsor Rail — Sitewide Placement ($150/mo)</h3>
+      <p>Put your AI tool or MCP server in front of builders across all 7,500+ AgentScout pages (6,624+ tools, 3,305+ MCP servers). Only <b>6 fixed slots</b> exist sitewide: <b>Top Rail (<code>T1</code>–<code>T3</code>)</b> and <b>Bottom Rail (<code>B1</code>–<code>B3</code>)</b>. Each slot shows your 20×20 official icon and short brand label linking directly to your site (<code>rel="sponsored noopener"</code>).</p>
+      <p><b>How it works — live in 3 steps:</b></p>
+      <ol class="rail-steps">
+        <li><b>Pick a slot &amp; check out</b><br>Choose an open slot (<code>T1</code>–<code>T3</code> on the Top Rail or <code>B1</code>–<code>B3</code> on the Bottom Rail) and complete the <b>$150/month</b> recurring Stripe checkout. Cancel anytime before your next renewal.</li>
+        <li><b>Send your assets</b><br>Submit your official product name (max 18–22 characters), a clean square logo/icon, and your HTTPS destination URL via the post-checkout details form — or email them to {MAIL}.</li>
+        <li><b>Quick policy check &amp; go live</b><br>We review every slot against our Ad Policy and take yours live across all 7,500+ AgentScout pages <b>within 24 hours</b>. Every new slot includes a <b>7-day Emerald Launch Report</b> covering your first week of impressions and clicks.</li>
+      </ol>
+      <p class="note"><em>Slots are clearly labeled as sponsored and never affect organic directory rankings or review scores. By checking out, you agree to the <a href="#sponsor-ad-policy">Sponsor Rail Ad Policy</a> below. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right.</em></p>
+    </div>"""
+
+
+def policy_html():
+    """Owner-approved AgentScout Sponsor Rail Ad Policy (Dec 24, 2026)."""
+    return f"""    <div class="rail-policy" id="sponsor-ad-policy">
+      <h3>AgentScout Sponsor Rail Ad Policy</h3>
+      <p>This policy applies to AgentScout's 6 fixed sitewide Sponsor Rail Slots (<code>T1</code>–<code>T3</code> Top Rail and <code>B1</code>–<code>B3</code> Bottom Rail). It is written in plain language so you know exactly what we approve, what we reject, and how billing works.</p>
+      <h4>1. What Sponsors Can &amp; Can't Say (Rail Labels &amp; Linked Pages)</h4>
+      <p><b>Rail Labels &amp; Icons</b></p>
+      <ul>
+        <li><b>Official brand or product name only:</b> Use your real product or company name (e.g., <code>Acme AI</code>, <code>VectorMCP</code>).</li>
+        <li><b>Keep it short:</b> Labels are capped at <b>18–22 characters</b> (and a fixed max width) so the scrolling rail stays clean and readable on mobile and desktop.</li>
+        <li><b>No spammy copy:</b> No fake urgency (<code>LIMITED TIME</code>, <code>ACT NOW</code>), clickbait, ALL-CAPS shouting, emoji clutter, superlatives (<code>#1 BEST AI</code>), or unverified claims.</li>
+        <li><b>Clean official icon:</b> Provide a legible, high-contrast square logo or icon (rendered at <b>20×20px</b>). No flashing graphics, deceptive UI elements (like fake notification badges or play buttons), or third-party trademarks you don't own.</li>
+      </ul>
+      <p><b>Linked Landing Pages</b></p>
+      <ul>
+        <li><b>Match the label:</b> Your destination URL must go directly to the product or brand named in your rail label.</li>
+        <li><b>Working HTTPS page:</b> Links must resolve cleanly over <code>https://</code> to a live, functional page that clearly explains what your product does.</li>
+        <li><b>No deceptive behavior:</b> No cloaking, bait-and-switch redirects, pop-up or back-button traps, forced downloads, auto-playing audio, or phishing/malware payloads.</li>
+        <li><b>Destination changes:</b> If you want to update your icon, label, or destination URL mid-subscription, email {MAIL}. Updates go through the same quick policy check before going live.</li>
+      </ul>
+      <p><b>Disclosure &amp; Editorial Independence</b></p>
+      <ul>
+        <li>Every Sponsor Rail slot is clearly labeled as sponsored and uses <code>rel="sponsored noopener"</code> on the outbound link.</li>
+        <li>Paid placements never influence organic directory rankings, <code>/best/</code> or <code>/compare/</code> editorial inclusion, or review scores.</li>
+      </ul>
+      <h4>2. Prohibited Content</h4>
+      <p>AgentScout is an independent directory for AI builders, developers, and teams. We do not accept Sponsor Rail placements promoting:</p>
+      <ul>
+        <li><b>Illegal, regulated, or harmful goods and services:</b> Anything unlawful under applicable law, including weapons, illicit drugs, counterfeit goods, or services designed to facilitate harm or fraud.</li>
+        <li><b>Adult or NSFW content:</b> Pornography, explicit AI companion/NSFW generators, or adult-only services.</li>
+        <li><b>Gambling and betting:</b> Online casinos, sportsbooks, prediction/betting schemes, or real-money wagering platforms.</li>
+        <li><b>Crypto scams and unregistered investment schemes:</b> Token pumps, meme-coin promotions, "guaranteed return" trading bots, or unregistered financial/investment schemes.</li>
+        <li><b>Malware, spyware, and abuse tools:</b> Credential harvesters, unauthorized scrapers, account-takeover tools, DDoS services, or software designed to bypass security controls without authorization.</li>
+        <li><b>Hate, harassment, or deceptive impersonation:</b> Content promoting hate speech, harassment, doxxing, or impersonating another brand, product, or person.</li>
+        <li><b>Non-AI spam and link farms:</b> Parked domains, SEO link farms, thin affiliate wrappers, or unrelated sites with no genuine relevance to AI tools, MCP servers, or software builders.</li>
+      </ul>
+      <p><b>Enforcement:</b> The AgentScout Team reserves the right to reject any submission before launch—or remove an active slot at any time—if it violates this policy, changes its landing page to prohibited content after approval, or otherwise degrades reader trust.</p>
+      <h4>3. Billing, Cancellation &amp; Refund Terms ($150/Month Recurring Slots)</h4>
+      <ul>
+        <li><b>Recurring billing:</b> Each Sponsor Rail slot is a <b>$150/month</b> recurring subscription billed automatically via Stripe Checkout on your monthly renewal date.</li>
+        <li><b>Cancel anytime:</b> You can cancel before your next renewal date through the <b>Stripe Customer Portal</b> (linked in your receipt email) or by emailing {MAIL}. When you cancel, your slot stays live through the end of your current paid billing period and will not renew.</li>
+        <li><b>No partial-month or prorated refunds:</b> Once a billing cycle starts and your slot goes live, we do not issue partial-month or prorated refunds.</li>
+        <li><b>When we issue a full refund:</b> You receive a <b>100% full refund</b> only if:
+          <ol>
+            <li>The AgentScout Team declines your submission during pre-launch policy review before your slot goes live, <b>or</b></li>
+            <li>A technical outage on AgentScout prevents us from delivering your slot as promised.</li>
+          </ol>
+        </li>
+        <li><b>Policy-violation removals:</b> If a live slot is removed after launch because it violates this policy (for example, swapping a clean landing page for prohibited or deceptive content), no refund is issued for the active billing period.</li>
+        <li><b>EU and UK buyers:</b> By completing checkout, you agree that delivery starts right away, which ends the 14-day statutory cancellation right. Our pre-launch decline and outage refund guarantees above still apply.</li>
+      </ul>
+      <p><b>Questions or slot changes?</b> Email <b>The AgentScout Team</b> at {MAIL}.</p>
+    </div>"""
 
 
 def section_html(cfg):
@@ -73,11 +166,8 @@ def section_html(cfg):
     <div class="rail-slots">
       {cards}
     </div>
-    <ol class="rail-steps">
-      <li>Pick an open slot above and check out (or email us with the slot ID until the checkout link is live).</li>
-      <li>Send your product name, link, and logo to support@agentscouthq.com.</li>
-      <li>We add you to the rail config and your slot goes live on the next site build.</li>
-    </ol>
+{steps_html()}
+{policy_html()}
 {END}
 """
 
