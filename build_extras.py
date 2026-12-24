@@ -1104,7 +1104,7 @@ def mcp_client_copy(client, named, cat):
     count_sentence=(
         f"As of {when}, AgentScout lists {tools_n} tools, including {mcp_n} MCP servers. "
         f"These {n} listings say in their own listing or docs that they work with {e(client)} "
-        f"({n_mcp} are MCP servers), sorted by GitHub stars."
+        f"({n_mcp} are MCP servers), with our picks first, then sorted by GitHub stars."
     )
     desc=(
         f"{n} listings work with {client} ({n_mcp} are MCP servers). "

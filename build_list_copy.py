@@ -189,7 +189,7 @@ def _fit(text):
 
 def generic_quick(rows, ranked_by_stars):
     picks = intent_picks(rows, 4)
-    how = "our picks first, then by GitHub stars on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
+    how = "our picks first, then sorts by GitHub stars on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
     if not picks:
         return _fit(
             "Picked from our listings by the job each maker states. "
@@ -511,7 +511,7 @@ def generic_choose(rows, ranked_by_stars):
         lab = best_for_label(x)
         if lab and lab not in labels:
             labels.append(lab)
-    how = "our picks first, then by GitHub stars on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
+    how = "our picks first, then sorts by GitHub stars on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
     bullets = []
     if labels:
         bullets.append(f"Job fit. The listings here mention {_join(labels[:3])}. Pick the job that matches the work.")
@@ -527,7 +527,7 @@ def generic_choose(rows, ranked_by_stars):
 
 
 def generic_faq(rows, ranked_by_stars):
-    how = "our picks first, then by GitHub stars recorded on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
+    how = "our picks first, then sorts by GitHub stars recorded on each listing" if ranked_by_stars else "listing maturity first, then by GitHub stars"
     return (
         (
             "How were the names in the quick answer chosen?",
@@ -688,7 +688,7 @@ def _nocode_faq():
         ),
         (
             "Did anyone pay to be listed first?",
-            "No vendor paid for a position. The table is ordered by GitHub stars on each listing, which is popularity, not a paid rank.",
+            "No vendor paid for a position. The table puts our picks first, then sorts by GitHub stars on each listing, which is popularity, not a paid rank.",
         ),
     )
 
