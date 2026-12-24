@@ -1,5 +1,5 @@
 {
-  "_note": "TASK-65 sponsor rails: 6 fixed slots, 3 per rail. Taken slots need name, url and logo; open slots render the pulsing '+ your product' CTA. Each slot has its own live $150/month Stripe Payment Link in checkout_url; a slot without checkout_url falls back to the top-level stripe_checkout_url, and if neither is set the open slot falls back to a mailto with the slot id. app.js renders the rails from this file (with an identical embedded fallback); build_sponsor_rail.py renders the sponsor.html #rail-slots section from it.",
+  "_note": "TASK-65 sponsor rails: 6 fixed slots, 3 per rail. Taken slots need name, url and logo; open slots render the pulsing '+ your product' CTA. Each slot has its own live $150/month Stripe Payment Link in checkout_url; a slot without checkout_url falls back to the top-level stripe_checkout_url, and if neither is set the open slot falls back to a mailto with the slot id. app.js renders the rails from this file (with an identical embedded fallback); build_sponsor_rail.py renders the submit.html #rail-slots section from it.",
   "billing": "month",
   "price_usd": 150,
   "slots": [

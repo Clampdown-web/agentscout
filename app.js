@@ -465,7 +465,7 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
       label.className="sp-tape-label";label.textContent=slot.name;
       a.appendChild(label);
     }else{
-      a.href=base+"sponsor.html#rail-slots";
+      a.href=base+"submit.html#rail-slots";
       var cta=document.createElement("span");
       cta.className="sp-tape-label";
       cta.textContent="+ your product · $"+(cfg.price_usd||150)+"/month";

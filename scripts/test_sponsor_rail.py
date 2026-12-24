@@ -1,4 +1,4 @@
-"""TASK-65 sponsor rails: config, CSS, JS renderer and sponsor.html section agree."""
+"""TASK-65/66 sponsor rails: config, CSS, JS renderer and submit.html section agree."""
 import json
 import os
 import sys
@@ -45,18 +45,23 @@ for needle in [
     assert needle in css, needle
 
 js = open("app.js").read()
-for needle in ["sp-tape ", "data/sponsor_rail.json", "sponsor.html#rail-slots", "sponsored nofollow"]:
+for needle in ["sp-tape ", "data/sponsor_rail.json", "submit.html#rail-slots", "sponsored nofollow"]:
     assert needle in js, needle
 # Embedded fallback must mirror the config file.
 for s in cfg["slots"]:
     if s["name"]:
         assert s["url"] in js and s["logo"] in js, s["id"]
 
-page = open("sponsor.html").read()
+page = open("submit.html").read()
+sponsor_page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $150/month",
-               "background:#171A22", "background:#0E1015",
-               ".sp-tape{height:46px"]:
+               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
     assert needle in page, needle
+# TASK-66: sponsor.html no longer holds the slots/policy, only a link to submit.html.
+assert 'id="rail-slots"' not in sponsor_page and 'id="sponsor-ad-policy"' not in sponsor_page
+assert "submit.html#rail-slots" in sponsor_page
+for needle in ["background:#171A22", "background:#0E1015", ".sp-tape{height:46px"]:
+    assert needle in sponsor_page, needle
 assert page.count("Take this slot") == 6
 assert "rail-slot taken" not in page and ">Taken<" not in page
 # Live $150/month per-slot Stripe Payment Links (Dec 24, 2026).
@@ -71,7 +76,7 @@ LIVE = {
 assert {s["id"]: s.get("checkout_url") for s in cfg["slots"]} == LIVE
 assert len(set(LIVE.values())) == 6
 for sid, url in LIVE.items():
-    assert url in page, sid  # every slot's exact live link is on sponsor.html
+    assert url in page, sid  # every slot's exact live link is on submit.html
 import re
 buttons = {}
 for art in re.findall(r'<article class="rail-slot open".*?</article>', page, flags=re.S):
@@ -83,7 +88,7 @@ for sid, href in buttons.items():
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20" not in page
 assert "until the checkout link is live" not in page
 # No placeholder checkout URLs anywhere in the rail config, page, or renderer.
-for f in ("data/sponsor_rail.json", "sponsor.html", "build_sponsor_rail.py", "app.js"):
+for f in ("data/sponsor_rail.json", "sponsor.html", "submit.html", "build_sponsor_rail.py", "app.js"):
     txt = open(f).read().lower()
     for bad in ("buy.stripe.com/placeholder", "buy.stripe.com/test", "checkout_url_here", "stripe_placeholder"):
         assert bad not in txt, (f, bad)
@@ -108,23 +113,31 @@ for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($
                "2. Prohibited Content", "No partial-month or prorated refunds",
                "The AgentScout Team", "mailto:support@agentscouthq.com"]:
     assert needle in page, needle
+rail_slice = page[page.index("<!--rail-slots:start-->"):page.index("<!--rail-slots:end-->")]
+assert 'href="refunds.html"' in rail_slice
+assert "background:var(--card)" in page and "color:var(--text)" in page
+assert ".rail-slot{background:#171A22" not in page and "color:#E8EAF0" not in rail_slice
 assert "Draft for" not in page and "Owner Review Notes" not in page
 refunds = open("refunds.html").read()
 assert refunds.count("$150/month recurring Sponsor Rail Slots") == 2
 assert "After it starts, the refund is prorated for the time left" in refunds
+assert refunds.count("submit.html#sponsor-ad-policy") == 2
+assert "sponsor.html#sponsor-ad-policy" not in refunds
 # No mock-up placeholder sponsors anywhere in the rails.
-for f, txt in (("app.js", js), ("sponsor.html", page), ("data/sponsor_rail.json", open("data/sponsor_rail.json").read())):
+for f, txt in (("app.js", js), ("sponsor.html", sponsor_page), ("submit.html", page), ("data/sponsor_rail.json", open("data/sponsor_rail.json").read())):
     for bad in ("TestMu", "StaticBox", "testmu-embody", "assets/logos/staticbox"):
         assert bad not in txt, (f, bad)
 fb = js[js.index("var FALLBACK="):js.index("];", js.index("var FALLBACK="))]
 assert fb.count('name:""') == 6, fb
-# Existing sponsor elements preserved.
+# Existing sponsor/submit elements preserved.
 for needle in ["buy.stripe.com", "application/ld+json", 'data-stat="visits"']:
+    assert needle in sponsor_page, needle
+for needle in ["buy.stripe.com", 'id="free-form"', 'id="sf"']:
     assert needle in page, needle
 
 # Section regeneration is idempotent.
-before = open("sponsor.html").read()
+before = open("submit.html").read()
 build_sponsor_rail.refresh()
-assert open("sponsor.html").read() == before
+assert open("submit.html").read() == before
 
 print("test_sponsor_rail: ok")
