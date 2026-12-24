@@ -428,3 +428,91 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
     if(q.get("menu")==="open")openMenu();
   }catch(e){}
 })();
+
+/* TASK-65 sponsor rails: 46px scrolling top/bottom tapes from data/sponsor_rail.json.
+   Embedded fallback mirrors the config so the rails render even if the fetch fails;
+   the fetch (same-origin) picks up slot changes without an app.js edit. */
+(function(){
+  if(window.__asSponsorRail)return;
+  window.__asSponsorRail=1;
+  var FALLBACK={price_usd:150,billing:"month",slots:[
+    {id:"T1",rail:"top",name:"TestMu Embody",url:"https://www.testmuai.com/embody/?ref=agentscout_rail",logo:"assets/logos/testmu-embody.png"},
+    {id:"T2",rail:"top",name:"",url:"",logo:""},
+    {id:"T3",rail:"top",name:"",url:"",logo:""},
+    {id:"B1",rail:"bottom",name:"StaticBox",url:"https://staticbox.dev/?ref=agentscout_rail",logo:"assets/logos/staticbox.png"},
+    {id:"B2",rail:"bottom",name:"",url:"",logo:""},
+    {id:"B3",rail:"bottom",name:"",url:"",logo:""}]};
+  var base="";
+  try{
+    var src=(document.currentScript&&document.currentScript.getAttribute("src"))||"";
+    base=src.replace(/app\.js(\?.*)?$/,"");
+  }catch(e){}
+  function item(cfg,slot,dup){
+    var a=document.createElement("a");
+    a.className="sp-tape-item"+(slot.name?"":" open");
+    if(dup){a.setAttribute("aria-hidden","true");a.tabIndex=-1;}
+    if(slot.name){
+      a.href=slot.url;a.target="_blank";a.rel="sponsored nofollow noopener noreferrer";
+      a.setAttribute("aria-label","Sponsored: "+slot.name);
+      if(slot.logo){
+        var img=document.createElement("img");
+        img.src=base+slot.logo;img.alt="";img.width=20;img.height=20;img.loading="lazy";
+        a.appendChild(img);
+      }
+      var label=document.createElement("span");
+      label.className="sp-tape-label";label.textContent=slot.name;
+      a.appendChild(label);
+    }else{
+      a.href=base+"sponsor.html#rail-slots";
+      var cta=document.createElement("span");
+      cta.className="sp-tape-label";
+      cta.textContent="+ your product · $"+(cfg.price_usd||150)+"/month";
+      a.appendChild(cta);
+    }
+    return a;
+  }
+  function rail(cfg,which){
+    var slots=(cfg.slots||[]).filter(function(s){return s.rail===which;});
+    if(!slots.length)return null;
+    var tape=document.createElement("div");
+    tape.className="sp-tape "+which;
+    tape.setAttribute("role","complementary");
+    tape.setAttribute("aria-label","Sponsors");
+    var track=document.createElement("div");
+    track.className="sp-tape-track";
+    for(var h=0;h<2;h++){
+      var half=document.createElement("div");
+      half.className="sp-tape-half";
+      if(h===1)half.setAttribute("aria-hidden","true");
+      /* Repeat the slot sequence so one half always fills wide screens. */
+      for(var r=0;r<4;r++){
+        for(var i=0;i<slots.length;i++)half.appendChild(item(cfg,slots[i],h===1||r>0));
+      }
+      track.appendChild(half);
+    }
+    tape.appendChild(track);
+    return tape;
+  }
+  function render(cfg){
+    if(!cfg||!cfg.slots||document.querySelector(".sp-tape"))return;
+    var top=rail(cfg,"top"),bottom=rail(cfg,"bottom");
+    if(!top&&!bottom)return;
+    if(top)document.body.insertBefore(top,document.body.firstChild);
+    if(bottom)document.body.appendChild(bottom);
+    document.body.classList.add("has-sp-tape");
+  }
+  function start(){
+    render(FALLBACK);
+    try{
+      fetch(base+"data/sponsor_rail.json",{cache:"no-cache"})
+        .then(function(r){return r.ok?r.json():null;})
+        .then(function(cfg){
+          if(!cfg||JSON.stringify([cfg.price_usd,cfg.slots])===JSON.stringify([FALLBACK.price_usd,FALLBACK.slots]))return;
+          document.querySelectorAll(".sp-tape").forEach(function(el){el.remove();});
+          document.body.classList.remove("has-sp-tape");
+          render(cfg);
+        }).catch(function(){});
+    }catch(e){}
+  }
+  document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start):start();
+})();
