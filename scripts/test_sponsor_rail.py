@@ -23,6 +23,15 @@ _sp = open("sponsor.html").read()
 for needle in (".sp-tape-item.open .sp-tape-label{color:#5EEAD4", "@keyframes sp-tape-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}"):
     assert needle in _sp, needle
 assert "sp-tape-pulse" not in css and "sp-tape-pulse" not in _sp
+# TASK-67: 46px top-rail space reserved from first paint (no refresh jump),
+# cleared atomically by .has-sp-tape; identical in styles.css and sponsor.html.
+for needle in ("body{padding-top:46px;background:linear-gradient(#0E1015 0 45px,#2A2F3A 45px 46px,var(--bg) 46px)}",
+               "body.has-sp-tape{padding-top:0;background:var(--bg)}",
+               "html[data-theme=light] body{background:linear-gradient(#F4F5F7 0 45px,#D8DCE3 45px 46px,var(--bg) 46px)}",
+               "@media(scripting:none){body{padding-top:0;background:var(--bg)}}",
+               "@media print{.sp-tape{display:none}body{padding-top:0;background:var(--bg)}"):
+    assert needle in css, needle
+    assert needle in _sp, needle
 for needle in [
     ".sp-tape{height:46px",
     ".sp-tape.top{position:sticky;top:0;z-index:55;border-bottom:1px solid #2A2F3A}",
@@ -105,6 +114,7 @@ probe["stripe_checkout_url"] = ""
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20T2" in build_sponsor_rail.slot_card(probe, t2)
 # app.js ignores checkout_url when deciding whether to re-render the rails.
 assert "railView(cfg.slots)" in js
+assert 'classList.remove("has-sp-tape")' not in js
 # Owner-approved 3-step signup copy and Sponsor Rail Ad Policy.
 for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($150/mo)",
                "How it works — live in 3 steps:", "Pick a slot &amp; check out",

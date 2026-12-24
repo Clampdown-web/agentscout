@@ -511,7 +511,6 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
         .then(function(cfg){
           if(!cfg||JSON.stringify([cfg.price_usd,railView(cfg.slots)])===JSON.stringify([FALLBACK.price_usd,railView(FALLBACK.slots)]))return;
           document.querySelectorAll(".sp-tape").forEach(function(el){el.remove();});
-          document.body.classList.remove("has-sp-tape");
           render(cfg);
         }).catch(function(){});
     }catch(e){}
