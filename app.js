@@ -507,7 +507,7 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
       fetch(base+"data/sponsor_rail.json",{cache:"no-cache"})
         .then(function(r){return r.ok?r.json():null;})
         .then(function(cfg){
-          if(!cfg||JSON.stringify(cfg.slots)===JSON.stringify(FALLBACK.slots))return;
+          if(!cfg||JSON.stringify([cfg.price_usd,cfg.slots])===JSON.stringify([FALLBACK.price_usd,FALLBACK.slots]))return;
           document.querySelectorAll(".sp-tape").forEach(function(el){el.remove();});
           document.body.classList.remove("has-sp-tape");
           render(cfg);

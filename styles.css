@@ -1544,7 +1544,7 @@ body.has-sp-tape .scrollbtns{bottom:calc(70px + env(safe-area-inset-bottom))}
 .sp-tape-half{display:flex;align-items:center;height:46px;flex:none}
 .sp-tape-item{display:flex;align-items:center;gap:8px;height:46px;padding:0 20px;white-space:nowrap;color:inherit;text-decoration:none}
 .sp-tape-item img{width:20px;height:20px;border-radius:4px;flex-shrink:0}
-.sp-tape-item .sp-tape-label{max-width:160px;overflow:hidden;text-overflow:ellipsis}
+.sp-tape-item:not(.open) .sp-tape-label{max-width:160px;overflow:hidden;text-overflow:ellipsis}
 .sp-tape-item.open{color:#A9B0BE;animation:sp-tape-pulse 2.4s ease-in-out infinite}
 @keyframes sp-tape-scroll{to{transform:translateX(-50%)}}
 @keyframes sp-tape-pulse{0%,100%{opacity:.6}50%{opacity:1}}
@@ -1552,6 +1552,6 @@ html[data-theme=light] .sp-tape{background:#F4F5F7;color:#171A22}
 html[data-theme=light] .sp-tape.top{border-bottom-color:#D8DCE3}
 html[data-theme=light] .sp-tape.bottom{border-top-color:#D8DCE3}
 html[data-theme=light] .sp-tape-item.open{color:#5B6472}
-@media(max-width:420px){.sp-tape-item .sp-tape-label{max-width:130px}}
+@media(max-width:420px){.sp-tape-item:not(.open) .sp-tape-label{max-width:130px}}
 @media(prefers-reduced-motion:reduce){.sp-tape{overflow-x:auto}.sp-tape-track{animation:none}.sp-tape-half[aria-hidden="true"]{display:none}.sp-tape-item.open{animation:none;opacity:1}}
 @media print{.sp-tape{display:none}body.has-sp-tape{padding-bottom:0}}
