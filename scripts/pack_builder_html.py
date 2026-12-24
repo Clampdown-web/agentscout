@@ -143,7 +143,7 @@ def pack_section_html() -> str:
         ensure_ascii=False,
     ).replace("<", "\\u003c")
     tier_pills = "".join(
-        f'<a class="ap-tier" data-ap-tier="{row["count"]}" href="{_e(row["url"])}" target="_blank" rel="noopener noreferrer">{_e(TIER_PILLS[row["count"]])}</a>'
+        f'<a class="ap-tier" data-ap-tier="{row["count"]}" href="{_e(row["url"] + ("?client_reference_id=all25" if row["count"] == 25 else ""))}" target="_blank" rel="noopener noreferrer">{_e(TIER_PILLS[row["count"]])}</a>'
         for row in tiers
     )
     items = []

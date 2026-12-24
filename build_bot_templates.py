@@ -367,7 +367,7 @@ def made_by_agentscout_html(total=None):
         '<p style="margin-top:4px">General-purpose uptime and inbox monitor for <code>{{YOUR_COMPANY}}</code>. It checks <code>{{YOUR_DOMAIN}}</code> on a schedule, triages the support inbox, and recovers failed routines. Built for Grok Bot (also compatible with Claude Code, Cursor &amp; Codex).</p></div>'
         '<ul class="mba-list"><li>Scheduled HTTP uptime checks for <code>{{YOUR_DOMAIN}}</code></li><li>Support-inbox triage for <code>{{YOUR_COMPANY}}</code></li><li>Routine failure recovery</li><li>Includes <code>README-QUICKSTART.md</code> (5-minute step-by-step setup guide for Grok Bot, Claude Code, Cursor &amp; OpenAI Codex)</li></ul>'
         '<div class="mba-actions">'
-        '<a class="mba-btn" href="https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#84cc16,#a3e635);color:#081202;box-shadow:0 4px 16px rgba(132,204,22,.45)">Buy AgentScout Operations / Monitoring Bot ($39) →</a>'
+        '<a class="mba-btn" href="https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03?client_reference_id=ops-monitor" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#84cc16,#a3e635);color:#081202;box-shadow:0 4px 16px rgba(132,204,22,.45)">Buy AgentScout Operations / Monitoring Bot ($39) →</a>'
         '<a class="mba-btn" href="https://x.com/clampdown19" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,.07);color:#ecfccb;border:1px solid #84cc16">Pay $39 on X Money (@clampdown19)</a>'
         '</div>'
         + pay_note("../") +
@@ -379,7 +379,7 @@ def made_by_agentscout_html(total=None):
         '<p style="margin-top:4px">General-purpose technical SEO and Core Web Vitals auditor for <code>{{YOUR_DOMAIN}}</code>. It reviews page speed, titles, canonicals, and structured data for <code>{{YOUR_COMPANY}}</code>. Built for Grok Bot (also compatible with Claude Code, Cursor &amp; Codex).</p></div>'
         '<ul class="mba-list"><li>Core Web Vitals (LCP, INP, CLS) on <code>{{YOUR_DOMAIN}}</code></li><li>Titles, canonicals, indexability, and structured data</li><li>Search Console query and page deltas</li><li>Includes <code>README-QUICKSTART.md</code> (5-minute step-by-step setup guide for Grok Bot, Claude Code, Cursor &amp; OpenAI Codex)</li></ul>'
         '<div class="mba-actions">'
-        '<a class="mba-btn" href="https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#eab308,#facc15);color:#141002;box-shadow:0 4px 16px rgba(234,179,8,.45)">Buy AgentScout SEO &amp; AEO Growth Auditor Bot ($59) →</a>'
+        '<a class="mba-btn" href="https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05?client_reference_id=seo-aeo" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#eab308,#facc15);color:#141002;box-shadow:0 4px 16px rgba(234,179,8,.45)">Buy AgentScout SEO &amp; AEO Growth Auditor Bot ($59) →</a>'
         '<a class="mba-btn" href="https://x.com/clampdown19" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,.07);color:#fef9c3;border:1px solid #eab308">Pay $59 on X Money (@clampdown19)</a>'
         '</div>'
         + pay_note("../") +
@@ -391,7 +391,7 @@ def made_by_agentscout_html(total=None):
         '<p style="margin-top:4px">General-purpose competitor and launch tracker for <code>{{YOUR_COMPANY}}</code>. It watches rival products, pricing pages, and public launches, then files a morning brief. Built for Grok Bot (also compatible with Claude Code, Cursor &amp; Codex).</p></div>'
         '<ul class="mba-list"><li>Rival launches, pricing pages, and positioning for <code>{{YOUR_COMPANY}}</code></li><li>Public launch notes with source URLs</li><li>Morning brief, including stale claims on <code>{{YOUR_DOMAIN}}</code></li><li>Includes <code>README-QUICKSTART.md</code> (5-minute step-by-step setup guide for Grok Bot, Claude Code, Cursor &amp; OpenAI Codex)</li></ul>'
         '<div class="mba-actions">'
-        '<a class="mba-btn" href="https://buy.stripe.com/4gM8wQelt11568RaDFe7m06" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#f97316,#fb923c);color:#140702;box-shadow:0 4px 16px rgba(249,115,22,.45)">Buy AgentScout Market &amp; Launch Intel Bot ($59) →</a>'
+        '<a class="mba-btn" href="https://buy.stripe.com/4gM8wQelt11568RaDFe7m06?client_reference_id=market-intel" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#f97316,#fb923c);color:#140702;box-shadow:0 4px 16px rgba(249,115,22,.45)">Buy AgentScout Market &amp; Launch Intel Bot ($59) →</a>'
         '<a class="mba-btn" href="https://x.com/clampdown19" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,.07);color:#ffedd5;border:1px solid #f97316">Pay $59 on X Money (@clampdown19)</a>'
         '</div>'
         + pay_note("../") +
@@ -403,7 +403,7 @@ def made_by_agentscout_html(total=None):
         '<p style="margin-top:4px">General-purpose executive coordinator for <code>{{YOUR_COMPANY}}</code>. It reads the uptime, SEO, and competitor briefs and writes the daily plan for the team. Built for Grok Bot (also compatible with Claude Code, Cursor &amp; Codex).</p></div>'
         '<ul class="mba-list"><li>Assigns follow-ups across the ops, SEO, and market bots</li><li>Daily executive brief for <code>{{YOUR_COMPANY}}</code></li><li>Owner queue for decisions that still need a person</li><li>Includes <code>README-QUICKSTART.md</code> (5-minute step-by-step setup guide for Grok Bot, Claude Code, Cursor &amp; OpenAI Codex)</li></ul>'
         '<div class="mba-actions">'
-        '<a class="mba-btn" href="https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#ef4444,#f87171);color:#fff;box-shadow:0 4px 16px rgba(239,68,68,.45)">Buy AgentScout CEO Coordinator Bot ($69) →</a>'
+        '<a class="mba-btn" href="https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07?client_reference_id=ceo-coordinator" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#ef4444,#f87171);color:#fff;box-shadow:0 4px 16px rgba(239,68,68,.45)">Buy AgentScout CEO Coordinator Bot ($69) →</a>'
         '<a class="mba-btn" href="https://x.com/clampdown19" target="_blank" rel="noopener noreferrer" style="background:rgba(255,255,255,.07);color:#fee2e2;border:1px solid #ef4444">Pay $69 on X Money (@clampdown19)</a>'
         '</div>'
         + pay_note("../") +
@@ -418,7 +418,7 @@ def made_by_agentscout_html(total=None):
         '<ul class="mba-list"><li>What\'s inside every .zip: <code>README-QUICKSTART.md</code> (5-minute step-by-step setup guide for Grok Bot, Claude Code, Cursor &amp; OpenAI Codex)</li><li>4-Bot Bundle also includes <code>README-TEAM-BUNDLE.md</code></li></ul>'
         '</div>'
         '<div class="mba-bundle-ctas">'
-        '<a class="mba-btn" href="https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#10b981,#34d399);color:#031811;padding:10px 18px;box-shadow:0 6px 20px rgba(16,185,129,.45)">Buy All 4 Bots Together — $149 (Save $77) →</a>'
+        '<a class="mba-btn" href="https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08?client_reference_id=bundle-4" target="_blank" rel="noopener noreferrer" style="background:linear-gradient(135deg,#10b981,#34d399);color:#031811;padding:10px 18px;box-shadow:0 6px 20px rgba(16,185,129,.45)">Buy All 4 Bots Together — $149 (Save $77) →</a>'
         '<a class="mba-btn" href="https://x.com/clampdown19" target="_blank" rel="noopener noreferrer" style="background:rgba(12,10,6,.9);color:#d1fae5;border:1px solid #10b981">Pay $149 via X Money (@clampdown19)</a>'
         + pay_note("../") +
         '<a class="mba-btn" href="../bot-store/" style="background:rgba(255,255,255,.08);color:#ecfccb;border:1px solid rgba(163,230,53,.5)">Full Bot Store Details →</a>'
