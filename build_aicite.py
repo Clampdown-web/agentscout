@@ -24,6 +24,11 @@ def mcp(t):
         tools,_=load_api_tools()
         A={a["slug"]:a for a in tools}
     except Exception: A={}
+    try:
+        import build_counts
+        t = build_counts._visible_tools(t)
+    except Exception:
+        pass
     return sorted([{**A.get(x["slug"],{}),**x} for x in t if x.get("category")=="MCP servers"],key=lambda x:x["name"].lower())
 def ptype(x):
     p=(x.get("pricing") or "").lower(); tag=(x.get("price_tag") or "").lower()
@@ -56,6 +61,12 @@ def mcp_uptime_line(t=None):
 REACH_OK=("OK","Reachable, blocks automated checks")
 def mcp_reachability(t=None):
     if t is None: t=json.load(open("tools.json"))
+    # Hidden listings leave the public directory, so the published check uses the visible set.
+    try:
+        import build_counts
+        t=build_counts._visible_tools(t)
+    except Exception:
+        pass
     listed=[x for x in t if x.get("category")=="MCP servers"]
     try: raw=json.load(open(LS))
     except Exception: raw={}
@@ -722,6 +733,9 @@ def pages(t):
     urls.append(build_status.write_dashboard(t))
     urls.append(connect_page(t))
     agent_cards(t)
+    # pages() rewrites pricing, status, and connect without the reach block.
+    # Stamp immediately so a rerun cannot publish those pages bare.
+    stamp_mcp_pages(t)
     return urls
 MCP_URL="https://mcp.agentscouthq.com/mcp"  # public read-only MCP server (custom domain + worker agentscout-mcp)
 MCP_TOOLS=[("search_tools","Search by keyword, with optional category, pricing (free, freemium, paid), open-source and runs_locally filters. Up to 25 results."),

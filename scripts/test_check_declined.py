@@ -103,6 +103,10 @@ class CheckDeclinedTest(unittest.TestCase):
                 "sipplay", "autroly", "kling-4-0", "happywanai", "happy-wan-app", "happywanhub",
                 "imageupscale-com", "orluna-agentfi", "poly-phone-coding",
                 "seedance2ai-io-seedance-3-updates", "surgemodel",
+                "modalcube-tools", "scorexml", "ofone-os", "talk-to-gina",
+                "pww", "all-ad-specs", "cubes-2048", "apiany",
+                "chatgpt-image-2", "chatgpt-image-io", "solarxlist", "budtrader",
+                "bidproof", "pvzgame-app", "ecom-outpost", "civrobuild",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}

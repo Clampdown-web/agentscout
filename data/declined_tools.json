@@ -138,5 +138,117 @@
     "domains": ["surgemodel.com"],
     "declined_on": "2026-12-22",
     "reason": "AI model news and reference site with release coverage, tutorials, and prompt checklists, not an AI tool"
+  },
+  {
+    "slug": "modalcube-tools",
+    "name": "ModalCube Tools",
+    "domains": ["modalcube.com"],
+    "declined_on": "2026-12-23",
+    "reason": "Simplified Chinese free toolbox of mostly non-AI utilities for B2B exporters and website projects"
+  },
+  {
+    "slug": "scorexml",
+    "name": "ScoreXML",
+    "domains": ["scorexml.com"],
+    "declined_on": "2026-12-23",
+    "reason": "PDF/photo to MusicXML sheet-music scanner using optical music recognition, not marketed as an AI tool"
+  },
+  {
+    "slug": "ofone-os",
+    "name": "OfONE OS",
+    "domains": ["businessofone.ai"],
+    "declined_on": "2026-12-23",
+    "reason": "paid consulting engagement ($2,500-$3,500 audit, $15,000-$25,000 install), not a self-serve AI tool"
+  },
+  {
+    "slug": "talk-to-gina",
+    "name": "Talk To Gina",
+    "domains": ["talktogina.ai"],
+    "declined_on": "2026-12-23",
+    "reason": "managed AI hub set up by vendor team via setup call/demo/invite, no self-serve signup"
+  },
+  {
+    "slug": "pww",
+    "name": "PWW",
+    "domains": ["pww.com"],
+    "declined_on": "2026-12-24",
+    "reason": "investment review for stocks and ETFs, not an AI agent tool"
+  },
+  {
+    "slug": "all-ad-specs",
+    "name": "All Ad Specs",
+    "domains": ["alladspecs.com"],
+    "declined_on": "2026-12-24",
+    "reason": "ad specification reference directory, not an AI tool"
+  },
+  {
+    "slug": "cubes-2048",
+    "name": "Cubes 2048",
+    "domains": ["cubes-2048.io"],
+    "declined_on": "2026-12-24",
+    "reason": "browser 2048 game, not an AI tool"
+  },
+  {
+    "slug": "apiany",
+    "name": "ApiAny",
+    "domains": ["apiany.ai"],
+    "declined_on": "2026-12-24",
+    "reason": "model reseller gateway"
+  },
+  {
+    "slug": "chatgpt-image-2",
+    "name": "ChatGPT Image 2",
+    "domains": ["chatgpt-image-2.com"],
+    "declined_on": "2026-12-24",
+    "reason": "unofficial third-party wrapper using ChatGPT and GPT Image branding"
+  },
+  {
+    "slug": "chatgpt-image-io",
+    "name": "ChatGPT Image IO",
+    "domains": ["chatgptimage.io"],
+    "declined_on": "2026-12-24",
+    "reason": "unofficial third-party wrapper using ChatGPT and GPT Image branding"
+  },
+  {
+    "slug": "solarxlist",
+    "name": "SolarXList",
+    "domains": ["solarxlist.org"],
+    "declined_on": "2026-12-24",
+    "reason": "solar company directory, not an AI tool"
+  },
+  {
+    "slug": "budtrader",
+    "name": "BudTrader",
+    "domains": ["budtrader.com"],
+    "declined_on": "2026-12-24",
+    "reason": "B2B cannabis marketplace, not an AI tool"
+  },
+  {
+    "slug": "bidproof",
+    "name": "BidProof",
+    "domains": ["bidproof.com"],
+    "declined_on": "2026-12-24",
+    "reason": "solar quote and contract review service, not an AI tool"
+  },
+  {
+    "slug": "pvzgame-app",
+    "name": "PVZGAME.APP",
+    "domains": ["pvzgame.app"],
+    "declined_on": "2026-12-24",
+    "reason": "game download site, not an AI tool"
+  },
+  {
+    "slug": "ecom-outpost",
+    "name": "Ecom Outpost",
+    "domains": ["ecomoutpost.com"],
+    "declined_on": "2026-12-24",
+    "reason": "independent store shopping directory, not an AI tool"
+  },
+  {
+    "slug": "civrobuild",
+    "name": "CivroBuild",
+    "domains": ["civrobuild.com"],
+    "declined_on": "2026-12-24",
+    "reason": "construction management software, not an AI tool"
   }
 ]

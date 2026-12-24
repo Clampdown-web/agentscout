@@ -427,6 +427,8 @@ def _md_clean(val):
 
 def write_llms_full(t):
     """Generate /llms-full.txt: comprehensive single-file Markdown context for AI assistants, search engines, and RAG pipelines."""
+    import build_counts
+    t = build_counts._visible_tools(t)
     import build_extras as X
     try:
         api_data = json.load(open("api/tools.json"))

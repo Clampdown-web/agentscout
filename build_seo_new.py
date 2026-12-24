@@ -89,8 +89,9 @@ def answer_blocks(t):
     import datetime
     from zoneinfo import ZoneInfo
     today=datetime.datetime.now(ZoneInfo("America/Los_Angeles")); d=today.strftime("%B %-d, %Y")
-    n=len(t); nc=len({x["category"] for x in t}); nmcp=sum(1 for x in t if x["category"]=="MCP servers")
     import build_counts as _bc
+    _c=_bc.require(t)
+    n=int(_c.get("tools") or len(t)); nc=int(_c.get("categories") or len({x["category"] for x in t})); nmcp=int(_c.get("mcp_servers") or sum(1 for x in t if x["category"]=="MCP servers"))
     ht=_bc.headline_tools_label(n); hm=_bc.headline_mcp_label(nmcp); nrev=_bc.indexable_tool_pages()
     f="index.html"
     if os.path.exists(f):

@@ -1735,7 +1735,7 @@
   "pricing": "Open source"
  },
  "aura-historia": {
-  "link": "OK",
+  "link": "Error",
   "name": "Aura Historia",
   "pricing": "See site"
  },
@@ -1934,18 +1934,13 @@
   "name": "Backpack",
   "pricing": "See site"
  },
- "backpow-pow-oracle": {
-  "link": "OK",
-  "name": "BackPow PoW Oracle",
-  "pricing": "See site"
- },
  "backpr-youth-program-data": {
   "link": "OK",
   "name": "BackPR youth program data",
   "pricing": "See site"
  },
  "backtest-auditor": {
-  "link": "OK",
+  "link": "Error",
   "name": "Backtest Auditor",
   "pricing": "See site"
  },
@@ -2130,7 +2125,7 @@
   "pricing": "Open source"
  },
  "bernuvia": {
-  "link": "Error",
+  "link": "OK",
   "name": "Bernuvia",
   "pricing": "See site"
  },
@@ -2303,11 +2298,6 @@
   "link": "OK",
   "name": "Bitbybit CAD MCP",
   "pricing": "Open source"
- },
- "bitcoinyield": {
-  "link": "Error",
-  "name": "BitcoinYield",
-  "pricing": "See site"
  },
  "bitculator": {
   "link": "OK",
@@ -3545,7 +3535,7 @@
   "pricing": "Free"
  },
  "cleaningredients-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "CleanIngredients MCP",
   "pricing": "Free"
  },
@@ -4195,7 +4185,7 @@
   "pricing": "Free"
  },
  "cpfhub-mcp-server": {
-  "link": "not checked",
+  "link": "OK",
   "name": "CPFHub MCP Server",
   "pricing": "Freemium"
  },
@@ -7785,7 +7775,7 @@
   "pricing": "See site"
  },
  "hproxy-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "HProxy MCP",
   "pricing": "Usage-based"
  },
@@ -8200,7 +8190,7 @@
   "pricing": "See site"
  },
  "instaseer-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Instaseer MCP",
   "pricing": "Freemium"
  },
@@ -8217,11 +8207,6 @@
  "intangible-asset-valuation-mcp-server": {
   "link": "OK",
   "name": "Intangible Asset Valuation MCP Server",
-  "pricing": "See site"
- },
- "intelligence-pick": {
-  "link": "Error",
-  "name": "Intelligence Pick",
   "pricing": "See site"
  },
  "intlayer": {
@@ -9050,7 +9035,7 @@
   "pricing": "See site"
  },
  "kosmodrom": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Kosmodrom",
   "pricing": "See site"
  },
@@ -12420,7 +12405,7 @@
   "pricing": "Open source"
  },
  "orfa": {
-  "link": "not checked",
+  "link": "OK",
   "name": "ORFA",
   "pricing": "Free"
  },
@@ -14540,7 +14525,7 @@
   "pricing": "See site"
  },
  "repondea-page-monitor": {
-  "link": "OK",
+  "link": "Error",
   "name": "Repondea Page Monitor",
   "pricing": "See site"
  },
@@ -15734,6 +15719,11 @@
   "name": "Telemem",
   "pricing": "Open source"
  },
+ "tenured": {
+  "link": "OK",
+  "name": "Tenured",
+  "pricing": "Freemium"
+ },
  "teracrawl": {
   "link": "OK",
   "name": "Teracrawl",
@@ -16380,7 +16370,7 @@
   "pricing": "Open source"
  },
  "wp-quick-tools-ai-connector": {
-  "link": "not checked",
+  "link": "OK",
   "name": "WP Quick Tools AI Connector",
   "pricing": "Free"
  },

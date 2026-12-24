@@ -223,7 +223,7 @@ $("ms").addEventListener("input",run);run();'''
     faq=[("Where does the Claude Desktop config file live?","On macOS it is ~/Library/Application Support/Claude/claude_desktop_config.json and on Windows %APPDATA%\\Claude\\claude_desktop_config.json. You can also open it from Claude Desktop's Settings → Developer → Edit Config. Restart Claude Desktop after saving."),
          ("What is the difference between the Cursor and VS Code formats?","Cursor's mcp.json uses a top-level mcpServers object, like Claude Desktop. VS Code's .vscode/mcp.json uses a top-level servers object and a type field (stdio or http) for each server."),
          ("Does this tool install or run anything?","No. It only formats text in your browser. You still need Node.js (for npx servers) or whatever runtime each server needs, and you should only add servers you trust."),
-         ("Where do I find MCP servers?",f"Browse the {sum(1 for x in t if x['category']=='MCP servers')} MCP servers in the AgentScout directory, or the free MCP servers list.")]
+         ("Where do I find MCP servers?",f"Browse the {__import__('build_counts').require(t)['mcp_servers']} MCP servers in the AgentScout directory, or the free MCP servers list.")]
     return wrap("mcp-config-builder","MCP config builder","Add your MCP servers once and get config you can paste into Claude Desktop, Cursor, VS Code and Claude Code. See also the <a href=\"../categories/mcp-servers.html\">MCP servers category</a>.",inner,faq,js,t)
 def llmstxt(t):
     inner=(f'<div {BOX}><label {LAB} for="ln">Site or project name</label><input id="ln" {INP} value="Acme Docs" maxlength="100">'
@@ -539,7 +539,7 @@ APPS=[("GitHub",r"github"),("GitLab",r"gitlab"),("Slack",r"slack"),("Discord",r"
  ("Docker",r"docker"),("Kubernetes",r"kubernetes|k8s"),("AWS",r"aws|amazon web services"),("Cloudflare",r"cloudflare"),("Browser / web automation",r"browser|playwright|puppeteer|chrome"),("Web search",r"web search|search api|search engine"),
  ("Files on my computer",r"filesystem|file system|local files"),("Obsidian",r"obsidian"),("Zapier",r"zapier"),("Shopify",r"shopify"),("HubSpot",r"hubspot"),("Salesforce",r"salesforce")]
 def mcppick(t):
-    pool=[x for x in t if x["category"]=="MCP servers"]
+    pool=[x for x in __import__('build_counts')._visible_tools(t) if x["category"]=="MCP servers"]
     def txt(x): return " ".join([x["name"],x["description"]]+x.get("use_cases",[])+x.get("tags",[])).lower()
     import re as _re
     apps=[[n,p,sum(1 for x in pool if _re.search(r"\b("+p+r")\b",txt(x)))] for n,p in APPS]

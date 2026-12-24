@@ -236,8 +236,26 @@ def analytics():
     }
 
 
+def _visible_tools(tools):
+    """Hidden listings leave the public directory, so published totals skip them."""
+    try:
+        import sys
+        from pathlib import Path
+        scripts = str(Path(__file__).resolve().parent / "scripts")
+        if scripts not in sys.path:
+            sys.path.insert(0, scripts)
+        import link_health as _lh
+        hidden = _lh.hidden_slugs()
+    except Exception:
+        hidden = set()
+    if not hidden:
+        return tools
+    return [row for row in tools if row.get("slug") not in hidden]
+
+
 def compute(tools=None, pages=None, bot_templates=None):
     tools = load_tools() if tools is None else tools
+    tools = _visible_tools(tools)
     items = free_items(tools)
     free_cats = {x.get("category") for x in items if x.get("category") and x.get("category") != "other"}
     used = {x.get("category") for x in tools if x.get("category") and x.get("category") != "other"}
@@ -274,10 +292,11 @@ def load():
 
 
 def require(tools=None):
-    """Return site_counts, recomputing when the tool list length has moved."""
+    """Return site_counts, recomputing when the visible tool list length has moved."""
     tools = load_tools() if tools is None else tools
+    visible = _visible_tools(tools)
     cur = load()
-    if not cur or cur.get("tools") != len(tools) or "free_tools" not in cur or "catalog_only" not in cur:
+    if not cur or cur.get("tools") != len(visible) or "free_tools" not in cur or "catalog_only" not in cur:
         return write(tools)
     return cur
 

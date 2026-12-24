@@ -1,17 +1,13 @@
 {
- "date": "2026-12-23",
- "slug": "suprsend-mcp",
- "name": "SuprSend MCP",
- "why": "A standout MCP servers tool for builders: suprSend's official hosted MCP server gives AI agents and coding assistants access to a SuprSend notification workspace.",
- "category": "MCP servers",
- "description": "SuprSend's official hosted MCP server gives AI agents and coding assistants access to a SuprSend notification workspace. An agent can look up and manage users and lists, inspect and edit notification workflows and templates, and read delivery data across email, SMS, push, Slack and in-app inbox channels without leaving the chat or editor.",
- "logo": "https://agentscouthq.com/assets/logos/suprsend-mcp.png",
- "page": "https://agentscouthq.com/tools/suprsend-mcp.html",
+ "date": "2026-12-24",
+ "slug": "pixelcut",
+ "name": "Pixelcut",
+ "why": "A standout photography & photo editing tool for everyday users: background remover and product photo maker for small sellers.",
+ "category": "photography & photo editing",
+ "description": "Background remover and product photo maker for small sellers.",
+ "logo": "https://agentscouthq.com/assets/logos/pixelcut.png",
+ "page": "https://agentscouthq.com/tools/pixelcut.html",
  "history": [
-  {
-   "date": "2026-10-24",
-   "slug": "sigma-ai-browser"
-  },
   {
    "date": "2026-10-25",
    "slug": "promeai"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-23",
    "slug": "suprsend-mcp"
+  },
+  {
+   "date": "2026-12-24",
+   "slug": "pixelcut"
   }
  ]
 }

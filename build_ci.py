@@ -19,7 +19,16 @@ SKILLS=[
  ("onetake","Claude Code (copy into your skills folder)",["git clone https://github.com/feitangyuan/onetake.git ~/.claude/skills/onetake"],"https://github.com/feitangyuan/onetake"),
  ("antalpha-wallet-guard","ClawHub",["clawhub install antalpha-wallet-guard"],"https://github.com/AntalphaAI/wallet-guard"),
 ]
-def mcp_n(t): return sum(1 for x in t if x["category"]=="MCP servers")
+def mcp_n(t):
+    try:
+        import build_counts
+        n = int((build_counts.require(t) or {}).get("mcp_servers") or 0)
+        if n:
+            return n
+    except Exception:
+        pass
+    return sum(1 for x in t if x["category"]=="MCP servers")
+
 def _blk(s,tag,html_,anchor,after=True):
     s=re.sub(rf"<!--ci:{tag}-->.*?<!--/ci:{tag}-->","",s,flags=re.S)
     b=f"<!--ci:{tag}-->{html_}<!--/ci:{tag}-->"

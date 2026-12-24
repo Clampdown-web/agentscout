@@ -90,11 +90,18 @@ def build_document(tools):
     by_slug = raw.get("checked_by_slug") or {}
     full_pass = str(raw.get("full_pass") or "").strip() or checked
     events = _history_events()
-    mcp = [x for x in tools if x.get("category") == "MCP servers"]
+    try:
+        import build_counts
+        visible = {row.get("slug") for row in build_counts._visible_tools(tools)}
+    except Exception:
+        visible = {row.get("slug") for row in tools}
+    mcp_all = [x for x in tools if x.get("category") == "MCP servers"]
+    mcp = [x for x in mcp_all if x.get("slug") in visible]
     by_name = {x["name"]: x["slug"] for x in mcp}
     servers = []
+    hidden_rows = []
     counts = {"live": 0, "down": 0, "not yet checked": 0}
-    for x in sorted(mcp, key=lambda z: z["slug"]):
+    for x in sorted(mcp_all, key=lambda z: z["slug"]):
         codes = results.get(x["slug"])
         item = {
             "slug": x["slug"],
@@ -132,8 +139,11 @@ def build_document(tools):
         history.extend(reversed(own))
         if history:
             item["history"] = history[:8]
-        counts[status] = counts.get(status, 0) + 1
-        servers.append(item)
+        if x.get("slug") in visible:
+            counts[status] = counts.get(status, 0) + 1
+            servers.append(item)
+        else:
+            hidden_rows.append(item)
     checked_count = counts["live"] + counts["down"]
     catalog = {
         "mcp_servers": len(mcp),
@@ -160,7 +170,7 @@ def build_document(tools):
     return {
         "catalog": catalog,
         "servers": servers,
-        "by_slug": {s["slug"]: s for s in servers},
+        "by_slug": {s["slug"]: s for s in servers + hidden_rows},
         "by_name": by_name,
     }
 
@@ -664,7 +674,12 @@ def write_dashboard(tools):
     canon = B + "mcp/status/"
     qa_bits = []
     if checked:
-        qa_bits.append(f"{live:,} of {checked_n:,} checked servers live. +{miss:,} listed, not yet checked. {total:,} MCP servers are in the directory.")
+        try:
+            import build_counts
+            directory_n = int((build_counts.load() or {}).get("mcp_servers") or total)
+        except Exception:
+            directory_n = total
+        qa_bits.append(f"{live:,} of {checked_n:,} checked servers live. +{miss:,} listed, not yet checked. {directory_n:,} MCP servers are in the directory.")
         qa_bits.append(f"Last updated {pretty or checked} Pacific.")
     else:
         qa_bits.append("The MCP link check has no timestamp on file yet.")

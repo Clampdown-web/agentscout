@@ -3704,5 +3704,19 @@
    "Added Talk to Vibe (pricing: Paid).",
    "Added Things MCP (pricing: Paid)."
   ]
+ },
+ {
+  "date": "2026-12-24",
+  "changes": [
+   "Aura Historia link status changed from OK to Error.",
+   "Backtest Auditor link status changed from OK to Error.",
+   "Bernuvia link status changed from Error to OK.",
+   "Kosmodrom link status changed from Not responding to OK.",
+   "Repondea Page Monitor link status changed from OK to Error.",
+   "Added Tenured (pricing: Freemium).",
+   "Removed BackPow PoW Oracle.",
+   "Removed BitcoinYield.",
+   "Removed Intelligence Pick."
+  ]
  }
 ]

@@ -192,9 +192,26 @@ def free_tool_items(tools):
     return out
 
 
+def _hidden_slugs():
+    path = ROOT / "data" / "link_health.json"
+    if not path.is_file():
+        return set()
+    try:
+        health = json.loads(path.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError):
+        return set()
+    rows = health.get("tools") if isinstance(health, dict) else None
+    if not isinstance(rows, dict):
+        return set()
+    return {slug for slug, row in rows.items() if isinstance(row, dict) and row.get("hidden_since")}
+
+
 def category_index(tools):
+    hidden = _hidden_slugs()
     out = {}
     for tool in tools:
+        if tool.get("slug") in hidden:
+            continue
         cat = tool.get("category")
         if not cat:
             continue
@@ -243,10 +260,13 @@ def catalog_only_problems(tools, counts):
     """Directory totals include catalog_only rows. Those pages are indexable, except Kagi Search."""
     bad = []
     only = [row for row in tools if row.get("catalog_only")]
-    if counts.get("tools") != len(tools):
-        bad.append(f"site_counts.tools is {counts.get('tools')}, tools.json has {len(tools)}")
-    if counts.get("catalog_only") != len(only):
-        bad.append(f"site_counts.catalog_only is {counts.get('catalog_only')}, tools.json has {len(only)}")
+    hidden = _hidden_slugs()
+    visible = [row for row in tools if row.get("slug") not in hidden]
+    only_visible = [row for row in only if row.get("slug") not in hidden]
+    if counts.get("tools") != len(visible):
+        bad.append(f"site_counts.tools is {counts.get('tools')}, visible catalog has {len(visible)}")
+    if counts.get("catalog_only") != len(only_visible):
+        bad.append(f"site_counts.catalog_only is {counts.get('catalog_only')}, visible catalog has {len(only_visible)}")
     if str(ROOT / "scripts") not in sys.path:
         sys.path.insert(0, str(ROOT / "scripts"))
     import content_check

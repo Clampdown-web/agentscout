@@ -51731,5 +51731,646 @@
     "facts": {
       "checked": "2026-12-23"
     }
+  },
+  "print-on-demand-seller-toolkit": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://www.agensi.io/bundles/print-on-demand-seller-toolkit"
+    ],
+    "long": [
+      "The three skills work from the seller's own numbers and files. The listing says they do not need a paid API or a separate subscription.",
+      "A sample payout session on the page shows matched, overdue, pending, and unexpected deposits, and it warns that an exception is not proof a marketplace owes money."
+    ],
+    "who": "Print-on-demand sellers who want payout, margin, and print-file checks inside Claude, ChatGPT, Cursor, or another agent that can load Agensi skills.",
+    "features": [
+      "Margin and cash-float audit before the first payout",
+      "Marketplace payout reconciliation against deposits",
+      "PNG print preflight against supplier specs",
+      "One-time bundle price with later skill updates included"
+    ],
+    "faq": [
+      [
+        "Can I buy the skills separately?",
+        "Yes. Each skill is also sold on its own page. The bundle packages the three together at a lower combined price. Checked 24 Dec 2026."
+      ],
+      [
+        "Which agents can load the skills?",
+        "The listing says the skills use the open skill format and work with Claude Code, Cursor, Codex CLI, Gemini CLI, GitHub Copilot, and Windsurf."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "merior-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://ai.merior.ro/en",
+      "https://ai.merior.ro/en/pricing"
+    ],
+    "long": [
+      "The pricing page sizes plans by catalog or page count, indexed languages, and a monthly AI-response allowance. Extra products and extra languages raise the monthly price.",
+      "Appointment requests are included. Booking straight into a calendar is a paid add-on, and the page says that calendar booking works on the website, not on WhatsApp."
+    ],
+    "who": "Online stores and company websites that want shoppers to find a product or ask for an appointment in chat, then hand the request to a person.",
+    "features": [
+      "Catalog search from a shopper's own words",
+      "Answers drawn from the site's pages",
+      "Human handoff with the conversation context",
+      "Plans with or without included model usage"
+    ],
+    "faq": [
+      [
+        "Do I need my own model key?",
+        "You can bring an OpenAI key, or pay the higher monthly price that includes AI responses. Extra responses after the allowance are billed per reply. Checked 24 Dec 2026."
+      ],
+      [
+        "Is there a setup fee?",
+        "Yes. The pricing page lists an initial setup fee for each plan, with a launch discount for the first five companies until 28 February 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "vamithreat": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://vamithreat.com/"
+    ],
+    "long": [
+      "An interactive tour on the site walks through a fictitious smart-valve case, from documents and a live target to threats, attack paths, and a mitigation plan.",
+      "The vendor says the product is model-agnostic. Local models can run in Germany, while some hosted providers process in the United States under standard contractual clauses."
+    ],
+    "who": "Security engineers and product teams who need a structured threat model, including systems that call tools or run agents.",
+    "features": [
+      "Data-flow diagrams from architecture, code, or a live target",
+      "STRIDE and MAESTRO threat review",
+      "MITRE ATT&CK mapping and mitigation plans",
+      "Choice of hosted or bring-your-own models"
+    ],
+    "faq": [
+      [
+        "Can I try it without a sales call?",
+        "The site offers an interactive replica with demo data and a free 30-minute session. A public price list is not published. Checked 24 Dec 2026."
+      ],
+      [
+        "Does it cover agent systems?",
+        "Yes. The product page describes threat modeling for agentic AI, including tool-execution hijacking and excessive agency."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "empty-spaces": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://emptyspaces.ai/",
+      "https://emptyspaces.ai/pricing"
+    ],
+    "long": [
+      "The same AP agent is offered from QuickBooks Online up to Oracle and SAP. Enterprise and multi-entity groups get a custom quote.",
+      "The product pages also list GL coding, exception handling, posting, and an AP dashboard, plus free calculators and accounts-payable checks."
+    ],
+    "who": "Small businesses, mid-market AP teams, and accounting firms that want bills checked before they reach the ledger.",
+    "features": [
+      "Inbox bill capture and line-item math checks",
+      "Duplicate detection and purchase-order matching",
+      "Approval routing for exceptions",
+      "Posting to QuickBooks, NetSuite, Sage Intacct, and larger ERPs"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. The pricing page offers a 7-day trial covering the first 10 bills. Checked 24 Dec 2026."
+      ],
+      [
+        "How is a small QuickBooks team billed?",
+        "The SMB plan is 150 dollars a month billed yearly, plus 0.99 dollars per bill, with unlimited seats."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "munaluma": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://munaluma.com/"
+    ],
+    "long": [
+      "If you do not know the birth time, the profile form has an option for that, and the bot uses the details you do know.",
+      "You can chat in English, Spanish, Brazilian Portuguese, or Russian. Sample conversations on the site show chart, transit, and compatibility questions."
+    ],
+    "who": "People who want a conversational reading on Telegram rather than a static horoscope page.",
+    "features": [
+      "Birth-chart questions in a Telegram chat",
+      "Transit notes for a chosen day or two dates",
+      "Compatibility after both people agree",
+      "Optional memory of earlier conversations"
+    ],
+    "faq": [
+      [
+        "Where do I see the price?",
+        "The site says each package price and its terms appear in the Telegram chat before you confirm payment. Checked 24 Dec 2026."
+      ],
+      [
+        "Can a contact see my birth details?",
+        "No. After both people agree, each person asks in their own chat. Birth details and personal messages stay private from the contact."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "dropjingle": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://dropjingle.com/",
+      "https://dropjingle.com/pricing"
+    ],
+    "long": [
+      "Voices speak English and Spanish, including a bilingual voice. The site says it does not clone celebrity voices.",
+      "Paid renders include a non-exclusive worldwide license for releases, radio, podcasts, and ads. Effect chains are for preview; the download is the clean voice."
+    ],
+    "who": "DJs and producers who want a spoken drop or tag without booking a voice session.",
+    "features": [
+      "Eight original studio voices",
+      "Free in-browser preview before you buy credits",
+      "Producer tags, radio IDs, podcast intros, and jingles",
+      "One-time credit packs with a commercial license"
+    ],
+    "faq": [
+      [
+        "Is DropJingle a subscription?",
+        "No. Preview is free, and studio voice renders use one-time credit packs that do not expire. Checked 24 Dec 2026."
+      ],
+      [
+        "Can I use a paid drop commercially?",
+        "Yes. Paid renders include a non-exclusive worldwide license under the site terms."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "codeyy": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://codeyy.ai/en/",
+      "https://codeyy.ai/en/pricing"
+    ],
+    "long": [
+      "Charges are in US dollars. The pricing page also shows approximate Saudi riyal and UAE dirham amounts.",
+      "Text tasks funded through your own AI provider account are billed by that provider. Codeyy credits cover the builder's own work and hosting."
+    ],
+    "who": "Makers who want to start from a short description in Arabic or English and ship a site, app, or game.",
+    "features": [
+      "Arabic and English project prompts",
+      "Live preview before publishing",
+      "Free plan with website publishing",
+      "Pro credits, stronger models, and team collaboration"
+    ],
+    "faq": [
+      [
+        "Can I start for free?",
+        "Yes. The free plan includes a live preview and website publishing, with one concurrent build. Checked 24 Dec 2026."
+      ],
+      [
+        "What does Pro add?",
+        "Pro is 20 dollars a month with 2,500 credits, advanced build models, team collaboration, and four concurrent builds."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "cilo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://cilo.sh/",
+      "https://cilo.sh/docs"
+    ],
+    "long": [
+      "Blocks cover tables, charts, chat, approvals, and traces, plus Cilo's own pieces such as a data table, stepper, and file upload.",
+      "The setup notes list coding agents including Claude Code, Codex, Cursor, and others that can follow the install steps."
+    ],
+    "who": "Developers whose coding agent builds product screens and needs a shared set of interface blocks.",
+    "features": [
+      "More than 1,100 free shadcn blocks",
+      "Agent search and install of a matching block",
+      "MCP setup for coding agents",
+      "MIT-licensed source files in your own project"
+    ],
+    "faq": [
+      [
+        "Is Cilo free?",
+        "Yes. The site says the components are free, MIT licensed, and need no account. Checked 24 Dec 2026."
+      ],
+      [
+        "Does an agent have to invent the UI?",
+        "No. With Cilo connected, the agent can search the registry and add a designed block that follows the project's style."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "tenured": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://asktenured.com"
+    ],
+    "long": [
+      "The homepage lists 437 lessons and 2,255 experts, and it shows side-by-side task runs with and without Tenured connected.",
+      "You can sign in with OAuth in compatible MCP clients, or verify an email to get a free API key for scripts. The vendor says Tenured does not read your codebase."
+    ],
+    "who": "Builders using Claude Code, Codex, Cursor, ChatGPT, or another MCP client who want specialist advice before the agent starts.",
+    "features": [
+      "Cited lessons across product, design, marketing, sales, engineering, and video",
+      "Dated notes that link to original sources",
+      "Free agent connection through MCP",
+      "Pro plan for additional courses"
+    ],
+    "faq": [
+      [
+        "Is Tenured free?",
+        "The public catalog and agent connection are free. Pro is 9.99 dollars a month for more courses. Checked 24 Dec 2026."
+      ],
+      [
+        "How is this different from web search?",
+        "The vendor says agents often skip search or land on vendor pages. Tenured returns a short lesson from selected specialists, with sources attached."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "cinetech": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://www.cinetech.ai/",
+      "https://www.cinetech.ai/pricing"
+    ],
+    "long": [
+      "Later breakdowns cost credits based on script length, and the pricing page says a feature script is about 8 dollars in credits.",
+      "Storyboarding includes AI panel generation. Scheduling covers stripboards, day-out-of-days, and call sheets. Budgeting is listed from 25 dollars a month."
+    ],
+    "who": "Independent filmmakers and small production teams who want breakdown, schedule, and shot-list tools in one place.",
+    "features": [
+      "Script breakdown with a free first run",
+      "Shot lists, scheduling, and call sheets",
+      "Storyboards with AI panel generation",
+      "Modular plans or a Solo and Team bundle"
+    ],
+    "faq": [
+      [
+        "Can I try Cinetech for free?",
+        "Yes. A free account includes a demo production and the first script breakdown. Checked 24 Dec 2026."
+      ],
+      [
+        "How do credits work?",
+        "Credits pay for AI steps such as breakdowns. The site shows the exact price before a breakdown runs."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "ai-check": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://aicheck.co/",
+      "https://aicheck.co/pricing"
+    ],
+    "long": [
+      "Document checks preview the extracted text so you can see which passage is being scored. Image checks look at JPEG, PNG, or WebP files.",
+      "The FAQ says the daily allowance resets at midnight UTC, and API, CLI, and MCP checks share the same account limit."
+    ],
+    "who": "People reviewing essays, articles, or images who want a scored result and a plain explanation, not only a yes or no.",
+    "features": [
+      "Text, document, and image checks",
+      "Explanation of the signs behind a result",
+      "Free daily check without an account",
+      "API, command line, and MCP access on the same allowance"
+    ],
+    "faq": [
+      [
+        "Can I use AI Check for free?",
+        "Yes. Guests get 1 check per day, and a free account keeps that daily check plus saved history. Checked 24 Dec 2026."
+      ],
+      [
+        "Do MCP checks use a separate quota?",
+        "No. Website, API, command line, and MCP checks count toward the same daily allowance."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "orlino": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://orlino.ai/",
+      "https://orlino.ai/pricing/"
+    ],
+    "long": [
+      "The site lists coding, spreadsheets, images, writing, scheduled tasks, and connected tools among the jobs Orlino can take on.",
+      "Unused monthly credits do not roll over. Extra credit top-ups are not currently sold."
+    ],
+    "who": "Individuals who want one assistant for mixed work and personal tasks, on the web or desktop.",
+    "features": [
+      "Specialist modes for slides, photos, trips, and files",
+      "Browser and desktop apps",
+      "One-time welcome credits for new users",
+      "Monthly or annual membership with a credit allowance"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "New users get 200 credits valid for 14 days. It is a one-time welcome, not a monthly free plan. Checked 24 Dec 2026."
+      ],
+      [
+        "What is the difference between monthly and annual?",
+        "Both include 6,000 credits each month. Monthly is 10 dollars. Annual is 96 dollars paid upfront."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "meshmypic": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://meshmypic.com/",
+      "https://meshmypic.com/pricing"
+    ],
+    "long": [
+      "Use-case pages cover game props, 3D printing checks, Roblox assets, product visualization, and film blockouts.",
+      "A detailed reconstruction costs more credits than a standard run. Failed cloud jobs follow the site's credit rules on the pricing page."
+    ],
+    "who": "Hobbyists and makers who need a mesh from a photo or prompt, plus free local tools to inspect the file.",
+    "features": [
+      "Photo to GLB, OBJ, or STL",
+      "Text, sketch, and multi-view 3D generation",
+      "Free local viewer, converter, and mesh simplifier",
+      "One-time credit packs for cloud runs"
+    ],
+    "faq": [
+      [
+        "Are any MeshMyPic tools free?",
+        "Yes. Local tools such as the viewer and converter are free. Cloud generation uses credit packs. Checked 24 Dec 2026."
+      ],
+      [
+        "Which files can I download?",
+        "The image-to-3D page offers GLB, OBJ geometry, or STL for slicer checks."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "talemiro": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://talemiro.com/en",
+      "https://talemiro.com/pricing"
+    ],
+    "long": [
+      "The English page walks through a quote reminder: you ask, Talemiro proposes a time, and the reminder is set only after you confirm.",
+      "Credits measure usage, not message count. Longer tasks can hit the daily cap even when monthly credits remain. Unused free credits expire at renewal."
+    ],
+    "who": "Freelancers and small operators with a Turkiye WhatsApp number who want follow-ups and tasks handled in chat.",
+    "features": [
+      "Task and quote-follow-up reminders in WhatsApp",
+      "Confirm-before-save summaries",
+      "Appointment, expense, and stock notes",
+      "Free monthly credits plus optional paid plans"
+    ],
+    "faq": [
+      [
+        "Who can sign up?",
+        "You need a verified Turkiye WhatsApp number. No payment card is required for the free credits. Checked 24 Dec 2026."
+      ],
+      [
+        "What do paid plans cost?",
+        "Start is 15 dollars a month, Standard is 39 dollars, and High usage is 79 dollars."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "barz-studio": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://barzvideo.com/",
+      "https://barzvideo.com/pricing"
+    ],
+    "long": [
+      "Manual editing and a free 720p export of up to 3 minutes need no account. Sign-in unlocks one free full song up to 8 minutes.",
+      "Automatic lyrics have daily limits, including on paid plans. Changing the audio file can require another pass."
+    ],
+    "who": "Musicians who want a lyric video for a finished track, with optional help recognizing or drafting the words.",
+    "features": [
+      "Browser editor for audio or phone video",
+      "Optional automatic lyric recognition",
+      "Free watermarked 720p export",
+      "One-time song pass or monthly plan for clean 1080p"
+    ],
+    "faq": [
+      [
+        "Does Barz generate the song?",
+        "No. You bring your own music. Barz makes the lyric video and does not generate vocals, beats, or AI footage. Checked 24 Dec 2026."
+      ],
+      [
+        "What does the free export include?",
+        "Free exports are 720p with a watermark. A 4.99 dollar Song Pass unlocks 1080p with no watermark for one track."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "ai-pose-gallery": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://aiposegallery.com/",
+      "https://aiposegallery.com/pricing"
+    ],
+    "long": [
+      "The homepage currently shows dozens of free references, with categories such as standing, seated, action, and fashion.",
+      "Video generation is listed as not available yet. Files stay in the browser until you generate."
+    ],
+    "who": "Artists who need a pose reference, and creators who want an AI image that follows a chosen pose.",
+    "features": [
+      "Free downloadable pose references",
+      "AI pose generator from a photo or a pose alone",
+      "Guest free generations with daily limits",
+      "One-time credit packs that do not expire"
+    ],
+    "faq": [
+      [
+        "Is the pose gallery free?",
+        "Yes. Browsing and downloading the free references does not require a paid pack. Checked 24 Dec 2026."
+      ],
+      [
+        "How do paid generations work?",
+        "Signed-in generations use credits bought once. Starter is 4.99 dollars for 5 credits."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "translator-max": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://www.translatormax.com/"
+    ],
+    "long": [
+      "History and favorites stay in the browser unless you choose otherwise. The FAQ says private history is not exposed across devices without consent.",
+      "Pro also unlocks the custom translator creator. Visitors who use a creator's tools get an ad-free view while that creator stays subscribed."
+    ],
+    "who": "People who need a quick translation with control over tone, plus document export for TXT, Markdown, or PDF.",
+    "features": [
+      "Streaming translation across 65 or more languages",
+      "Five tone modes and an optional context hint",
+      "Layout-preserving PDF, Markdown, and TXT translation",
+      "Custom translator builder on the Pro plan"
+    ],
+    "faq": [
+      [
+        "Is the translator free?",
+        "Yes. The free plan covers everyday translation with ads. Pro is 3.99 dollars a month. Checked 24 Dec 2026."
+      ],
+      [
+        "Can I translate a PDF without losing layout?",
+        "Yes. The site says you can drop a PDF, Markdown, or TXT file onto the translator and export a layout-preserving PDF."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "beggar-bot-x402-apis": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://beggar-bot-demand.beggarbot.workers.dev/",
+      "https://beggar-bot-demand.beggarbot.workers.dev/pricing"
+    ],
+    "long": [
+      "The public catalog lists more than 600 endpoints. Agents can connect through MCP or call HTTP routes and complete the payment challenge.",
+      "Utilities default to Base mainnet. A test network option is available, and receipt verification stays free."
+    ],
+    "who": "Developers connecting an agent that needs live crypto or utility data and can pay per call.",
+    "features": [
+      "Pay-per-call quotes with no API key",
+      "Remote MCP access to the same tools",
+      "Wallet, token, gas, and transaction lookups",
+      "Page fetch, weather, and crypto news routes"
+    ],
+    "faq": [
+      [
+        "Do I need an account?",
+        "No. The docs say there is no API key and no signup. The agent pays the quoted USDC amount and retries. Checked 24 Dec 2026."
+      ],
+      [
+        "What does a typical call cost?",
+        "Most routes are 0.02 USDC. A test group of popular routes is 0.005 USDC until 4 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
+  },
+  "black-white-ai-photo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-24",
+    "sources": [
+      "https://blackandwhiteaiphoto.com/",
+      "https://blackandwhiteaiphoto.com/pricing"
+    ],
+    "long": [
+      "The free download is a watermark-free JPEG up to 1,800 pixels on the long edge. AI portraits are a smaller original file and can change facial details.",
+      "The pricing page says credits last 12 months in the same browser, and unused packs can be refunded within 14 days."
+    ],
+    "who": "People making a black and white portrait, headshot, or photo-booth strip from a selfie.",
+    "features": [
+      "Free on-device black and white conversion",
+      "Name overlay, crop, and batch convert",
+      "Photo booth strips and silhouette filter",
+      "Optional paid AI studio portraits"
+    ],
+    "faq": [
+      [
+        "Do I need an account for the free portrait?",
+        "No. The free editor needs no sign-up and adds no watermark. Checked 24 Dec 2026."
+      ],
+      [
+        "What does the AI studio change?",
+        "It restyles lighting and backdrop. The site warns that AI can change facial details, unlike the free editor."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-24"
+    }
   }
 }
