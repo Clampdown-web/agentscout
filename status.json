@@ -1,9 +1,9 @@
 {
  "catalog": {
-  "mcp_servers": 3306,
-  "live": 3270,
-  "down": 36,
-  "checked": 3306,
+  "mcp_servers": 3303,
+  "live": 3269,
+  "down": 34,
+  "checked": 3303,
   "not_yet_checked": 0,
   "directory_last_checked": "2026-12-24",
   "mcp_last_checked": "2026-12-24 09:37",
@@ -11,7 +11,7 @@
   "history": [
    {
     "date": "2026-12-24",
-    "note": "3,270 of 3,306 checked servers live, 36 down",
+    "note": "3,269 of 3,303 checked servers live, 34 down",
     "time": "09:37"
    },
    {
@@ -6033,21 +6033,6 @@
    ]
   },
   {
-   "slug": "backpow-pow-oracle",
-   "name": "BackPow PoW Oracle",
-   "page": "https://agentscouthq.com/tools/backpow-pow-oracle.html",
-   "status": "live",
-   "last_checked": "2026-12-24 09:37",
-   "detail": "url 200, github 200, parked",
-   "history": [
-    {
-     "date": "2026-12-24",
-     "note": "live (url 200, github 200, parked)",
-     "time": "09:37"
-    }
-   ]
-  },
-  {
    "slug": "backpr-youth-program-data",
    "name": "BackPR youth program data",
    "page": "https://agentscouthq.com/tools/backpr-youth-program-data.html",
@@ -7189,22 +7174,6 @@
      "date": "2026-12-20",
      "note": "live (url 200, github 200)",
      "time": "04:17"
-    }
-   ]
-  },
-  {
-   "slug": "bitcoinyield",
-   "name": "BitcoinYield",
-   "page": "https://agentscouthq.com/tools/bitcoinyield.html",
-   "status": "down",
-   "last_checked": "2026-12-24 09:37",
-   "detail": "url 503",
-   "check_label": "Error",
-   "history": [
-    {
-     "date": "2026-12-24",
-     "note": "down (url 503)",
-     "time": "09:37"
     }
    ]
   },
@@ -25281,26 +25250,6 @@
     {
      "date": "2026-12-09",
      "note": "Intangible Asset Valuation MCP Server link status changed from OK to Not responding."
-    }
-   ]
-  },
-  {
-   "slug": "intelligence-pick",
-   "name": "Intelligence Pick",
-   "page": "https://agentscouthq.com/tools/intelligence-pick.html",
-   "status": "down",
-   "last_checked": "2026-12-24 09:37",
-   "detail": "url 404",
-   "check_label": "Error",
-   "history": [
-    {
-     "date": "2026-12-24",
-     "note": "down (url 404)",
-     "time": "09:37"
-    },
-    {
-     "date": "2026-11-15",
-     "note": "Intelligence Pick link status changed from OK to Error."
     }
    ]
   },

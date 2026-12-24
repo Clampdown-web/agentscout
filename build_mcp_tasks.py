@@ -106,7 +106,12 @@ def pages(t):
         it=rank(members(L))
         if len(it)<MIN: print("mcp task page skipped (too few):",s,len(it)); continue
         made.append((s,job,lab,intro,how,kw,it))
-    nmcp=sum(1 for x in t if x["category"]=="MCP servers")
+    try:
+        import build_counts
+        t_vis=build_counts._visible_tools(t)
+    except Exception:
+        t_vis=t
+    nmcp=sum(1 for x in t_vis if x["category"]=="MCP servers")
     for s,job,lab,intro,how,kw,it in made:
         n=len(it); canon=f"{B}mcp/{s}.html"; h1=f"Best MCP servers for {job}"
         title=f"{h1} (2026): {n:,} ranked · AgentScout"

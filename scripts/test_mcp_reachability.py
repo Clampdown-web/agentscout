@@ -46,9 +46,13 @@ class ReachabilityTests(unittest.TestCase):
         cls.checked = raw["checked"]
 
     def test_counts_match_the_check_file_and_are_not_invented(self):
-        listed = [x for x in self.tools if x.get("category") == "MCP servers"]
+        sys.path.insert(0, str(ROOT / "scripts"))
+        import link_health
+        hidden = link_health.hidden_slugs()
+        listed = [x for x in self.tools if x.get("category") == "MCP servers" and x.get("slug") not in hidden]
         doc = bst.build_document(self.tools)
         self.assertEqual(self.st["total"], len(listed))
+        self.assertEqual(doc["catalog"]["mcp_servers"], len(listed))
         self.assertEqual(self.st["reachable"], doc["catalog"]["live"])
         self.assertEqual(self.st["down"], doc["catalog"]["down"])
         self.assertEqual(self.st["not_yet_checked"], doc["catalog"]["not_yet_checked"])

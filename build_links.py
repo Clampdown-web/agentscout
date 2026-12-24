@@ -56,6 +56,11 @@ def scrow(cards):
 def home_rows(t, roles):
     """All categories + Browse by role. Counts use the same en-US grouping as the rest of the site."""
     intros={r[0]:r[3] for r in L.R}
+    try:
+        import build_counts
+        t=build_counts._visible_tools(t)
+    except Exception:
+        pass
     cc=collections.Counter(x["category"] for x in t)
     cats=[scard(f"categories/{X.catslug(c)}.html", CAP(c), n, X.CAT_INTRO.get(c,""), c) for c,n in cc.most_common()]
     rcards=[scard(f"for/{r[0]}.html", CAP(r[1]), len(r[4]) if len(r)>4 else None, intros.get(r[0],""), ROLE_ICON.get(r[0])) for r in roles]

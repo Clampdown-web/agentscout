@@ -369,7 +369,8 @@ def _logo_img(by, slug):
         return ""
     if not src.startswith("../"):
         src = "../" + src.lstrip("/")
-    return f'<img src="{e(src)}" alt="" width="20" height="20">'
+    name = tool.get("name") or slug
+    return f'<img src="{e(src)}" alt="{e(name)} logo" width="20" height="20">'
 
 
 def mcp_jobs_html(by=None):

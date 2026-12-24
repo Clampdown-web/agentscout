@@ -12,6 +12,11 @@ e = lambda s: html.escape(str(s), quote=True)
 
 
 def targets(t):
+    try:
+        import build_counts
+        t = build_counts._visible_tools(t)
+    except Exception:
+        pass
     n = sum(1 for x in t if x["category"] == "MCP servers")
     c = sum(1 for x in t if x["category"] == "coding")
     infra = sum(1 for x in t if x["category"] == "agent infra")

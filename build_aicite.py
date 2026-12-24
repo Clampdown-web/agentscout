@@ -61,6 +61,12 @@ def mcp_uptime_line(t=None):
 REACH_OK=("OK","Reachable, blocks automated checks")
 def mcp_reachability(t=None):
     if t is None: t=json.load(open("tools.json"))
+    # Hidden listings leave the public directory, so the published check uses the visible set.
+    try:
+        import build_counts
+        t=build_counts._visible_tools(t)
+    except Exception:
+        pass
     listed=[x for x in t if x.get("category")=="MCP servers"]
     try: raw=json.load(open(LS))
     except Exception: raw={}

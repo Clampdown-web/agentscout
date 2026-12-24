@@ -283,6 +283,11 @@ def boxes(tools, state):
     pages, tool_pages = _sitemap()
     mcp = m = None
     if tools:
+        try:
+            import build_counts
+            tools = build_counts._visible_tools(tools)
+        except Exception:
+            pass
         mcp = sum(1 for x in tools if x.get("category") == "MCP servers")
         m = _mcp_live(tools, state)
         new["mcp_live"] = m
