@@ -111,7 +111,7 @@ def _audit(root: Path | None = None) -> tuple[list[str], dict]:
     flagship = root / ".bot-zips-private" / "flagships"
     sys.path.insert(0, str(ROOT / "scripts"))
     from agent_pack_catalog import AGENTS
-    from start_here import success_record
+    from start_here import placeholder_problems, success_record
     bad = []
     passed = {}
     if len(AGENTS) != 25:
