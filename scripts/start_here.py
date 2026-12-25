@@ -19,8 +19,9 @@ import pacific
 
 ROOT = Path(__file__).resolve().parents[1]
 VERIFICATION_PATH = ROOT / "data" / "pack-verification.json"
-ROLE_ZIPS = ROOT / "bot-packages" / "25-agent-packs" / "zips"
-FLAGSHIP_ZIPS = ROOT / "bot-packages" / "zips"
+# TASK-72 Phase 2: ZIPs live in private R2; local copies only in gitignored staging.
+ROLE_ZIPS = ROOT / ".bot-zips-private" / "roles"
+FLAGSHIP_ZIPS = ROOT / ".bot-zips-private" / "flagships"
 SETUP_LINE = "Set up for your business in 10 minutes."
 GUIDE_LINE = "Includes a START HERE setup guide"
 HELP_EMAIL = "support@agentscouthq.com"
@@ -130,6 +131,15 @@ def works_with_line(platforms: list[str]) -> str:
 
 
 def works_with_for_zip(path: Path) -> str:
+    if not path.is_file():
+        staged = ROLE_ZIPS / path.name
+        if staged.is_file():
+            path = staged
+        else:
+            # No local ZIP (private R2 only): every role pack ships the same
+            # host files, so the platform line is known without the archive.
+            return works_with_line(detect_platforms(
+                ["SYSTEM.md", "skills/x/SKILL.md", "CLAUDE.md", ".cursorrules", "AGENTS.md"]))
     return works_with_line(detect_platforms(zip_names(path)))
 
 
