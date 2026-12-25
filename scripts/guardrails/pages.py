@@ -166,14 +166,20 @@ SOURCE_OUTPUTS = {
     "data/bot-templates-cats.json": ("bot-templates/", "sitemap.xml"),
     "data/noindex_list.json": BROAD,
     "data/declined_tools.json": ("tools/", "sitemap.xml"),
-    "data/trending.json": ("trending.html", "index.html"),
+    # data/trending.json and data/lastmod.json are generated build
+    # state, not authored sources: build_trending.py caches the last
+    # good /trending fetch there, and build_lastmod.py keeps its
+    # per-URL hash/date state there. A refresh rebuild can update
+    # either while the pages/sitemap they feed stay byte-identical,
+    # so pairing them as sources false-positives (PR #442). The
+    # builders themselves (build_trending.py, build_lastmod.py)
+    # stay paired above.
     "data/verified_facts_allowlist.json": ("tools/", "sitemap.xml"),
     "data/verified_facts_dates.json": ("tools/", "sitemap.xml"),
     "data/mcp_link_status.json": ("mcp/", "sitemap.xml"),
     "data/mcp_live_tools.json": ("mcp/", "sitemap.xml"),
     "data/sponsor-visits.json": ("sponsor.html",),
     "data/tool_link_status.json": ("tools/", "sitemap.xml"),
-    "data/lastmod.json": ("sitemap.xml",),
     "build_prompts.py": ("prompts/", "sitemap.xml"),
     "build_news.py": ("news/", "news.html", "sitemap.xml"),
     "build_best.py": ("best/", "sitemap.xml"),
@@ -348,6 +354,7 @@ REFRESH_GENERATED_EXACT = (
     "server.json",
     "status.json",
     "data/lastmod.json",
+    "data/trending.json",
     "data/og_cache.json",
     "data/mcp_snapshot.json",
     "search/names.json",
