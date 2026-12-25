@@ -38,7 +38,9 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 .tk-stat span{font-size:13px;font-weight:700;color:var(--text)}
 .tk section{margin-top:44px}
 .tk h2{font-size:clamp(22px,4vw,30px);margin:0 0 8px}
-.tk .sub{color:var(--muted);margin:0 0 18px;line-height:1.55}
+.tk .tk-sub{display:block;color:var(--muted);margin:0 0 18px;line-height:1.55}
+.tk [hidden]{display:none!important}
+.tk-overlay[hidden]{display:none!important}
 .tk-video{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:16px}
 .tk-video video{display:block;width:100%;height:auto;border-radius:14px;background:#000;aspect-ratio:16/9}
 .tk-vrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
@@ -87,7 +89,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 
 <section aria-labelledby="tk-video-h">
 <h2 id="tk-video-h">Watch the 22-second tour</h2>
-<p class="sub">See how the toolkit fits together, then expand it full screen on any device.</p>
+<p class="tk-sub">See how the toolkit fits together, then expand it full screen on any device.</p>
 <div class="tk-video">
 <video id="tk-video" controls playsinline preload="metadata" src="assets/toolkit-explainer.mp4" poster="assets/toolkit-explainer-poster.jpg" aria-label="AgentScout Creator Toolkit explainer video"></video>
 <div class="tk-vrow">
@@ -100,7 +102,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 
 <section aria-labelledby="tk-starter-h">
 <h2 id="tk-starter-h">60-Second Starter Stack Builder</h2>
-<p class="sub">Pick a goal and get a small, sensible starting stack from the directory.</p>
+<p class="tk-sub">Pick a goal and get a small, sensible starting stack from the directory.</p>
 <div class="tk-tabs" role="tablist" aria-label="Starter stack goals">
 <button class="tk-tab" role="tab" aria-selected="true" data-goal="x" type="button">Grow on X</button>
 <button class="tk-tab" role="tab" aria-selected="false" data-goal="apps" type="button">Ship Apps Faster</button>
@@ -112,7 +114,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 
 <section aria-labelledby="tk-vault-h">
 <h2 id="tk-vault-h">Copy-Ready Prompt Vault</h2>
-<p class="sub">Tap, copy, paste. <span id="tk-copied-count">0 prompts copied this session.</span></p>
+<p class="tk-sub">Tap, copy, paste. <span id="tk-copied-count">0 prompts copied this session.</span></p>
 <div class="tk-tabs" role="tablist" aria-label="Prompt platforms">
 <button class="tk-tab" role="tab" aria-selected="true" data-vault="grok" type="button">Grok Build</button>
 <button class="tk-tab" role="tab" aria-selected="false" data-vault="claude" type="button">Claude</button>
@@ -123,7 +125,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 
 <section aria-labelledby="tk-loop-h">
 <h2 id="tk-loop-h">The 5-Step Builder Loop</h2>
-<p class="sub">A simple loop that keeps shipping without losing quality.</p>
+<p class="tk-sub">A simple loop that keeps shipping without losing quality.</p>
 <details class="tk-step" open><summary>1. Find the right tool</summary><div>Start in the <a href="./">full directory</a>, filter by task and pricing, and shortlist two or three options instead of collecting twenty.</div></details>
 <details class="tk-step"><summary>2. Connect live context</summary><div>Browse the <a href="categories/mcp-servers.html">MCP server hub</a> and wire one server at a time, smoke-testing each connection before adding the next.</div></details>
 <details class="tk-step"><summary>3. Start from a proven pack</summary><div>Grab a ready-made role from the <a href="bot-store/">Bot Store</a> when a blank prompt would slow you down.</div></details>
@@ -133,7 +135,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 
 <section aria-labelledby="tk-show-h">
 <h2 id="tk-show-h">Live Searchable Tool Showcase</h2>
-<p class="sub">Search a hand-picked slice of the directory, or filter by category.</p>
+<p class="tk-sub">Search a hand-picked slice of the directory, or filter by category.</p>
 <input class="tk-search" id="tk-search" type="search" placeholder="Search tools…" aria-label="Search showcase tools">
 <div class="tk-tabs" role="group" aria-label="Showcase categories">
 <button class="tk-tab" aria-selected="true" data-cat="all" type="button">All</button>
@@ -150,12 +152,12 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 <a class="tk-card" data-cat="content" data-search="meshmypic 3d image mesh" href="tools/meshmypic.html"><h3>MeshMyPic</h3><p>Turn pictures toward 3D-ready assets for creative projects.</p></a>
 <a class="tk-card" data-cat="content" data-search="ai check content verify" href="tools/ai-check.html"><h3>AI Check</h3><p>Check AI-generated content before you publish it.</p></a>
 </div>
-<p class="sub" id="tk-none" hidden>No showcase tools match that search yet — try the <a href="./">full directory</a>.</p>
+<p class="tk-sub" id="tk-none" hidden>No showcase tools match that search yet — try the <a href="./">full directory</a>.</p>
 </section>
 
 <section aria-labelledby="tk-explore-h">
 <h2 id="tk-explore-h">Explore the Rest of AgentScout</h2>
-<p class="sub">Four doors, everything else behind them.</p>
+<p class="tk-sub">Four doors, everything else behind them.</p>
 <div class="tk-grid tk-explore">
 <a class="tk-card" href="./"><h3>Full AI Directory</h3><p>Every link-checked tool, filterable by task, category and pricing.</p></a>
 <a class="tk-card" href="categories/mcp-servers.html"><h3>MCP Server Hub</h3><p>Live-checked MCP servers you can connect to your agent today.</p></a>
@@ -215,7 +217,7 @@ var goals={
 var starter=document.getElementById("tk-starter");
 function showGoal(key){
   var g=goals[key];if(!g)return;
-  starter.innerHTML='<div class="tk-fade"><h3>'+g.h+'</h3><p class="sub">'+g.r+'</p><div class="tk-grid">'+
+  starter.innerHTML='<div class="tk-fade"><h3>'+g.h+'</h3><p class="tk-sub">'+g.r+'</p><div class="tk-grid">'+
    g.tools.map(function(t){return '<a class="tk-card" href="'+t[1]+'"><h3>'+t[0]+'</h3><p>'+t[2]+'</p></a>';}).join("")+
    '</div><a class="tk-hub" href="'+g.hub[1]+'">'+g.hub[0]+'</a></div>';
 }
