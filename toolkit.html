@@ -66,6 +66,9 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 .tk-prompt{border:1px solid var(--line);border-radius:16px;padding:18px;margin-bottom:14px;background:var(--card)}
 .tk-prompt h3{margin:0 0 8px}.tk-prompt pre{white-space:pre-wrap;font:inherit;color:var(--muted);line-height:1.55;margin:0 0 14px}
 .tk-copy{background:#5B5BF7;color:#fff;border:0;border-radius:11px;padding:12px 18px;font-weight:800;cursor:pointer;min-height:48px}
+.tk-dlrow{margin:-4px 0 16px}
+.tk-download{display:inline-flex;align-items:center;justify-content:center;background:var(--card);color:var(--tk-indigo);border:1.5px solid var(--tk-indigo);border-radius:12px;padding:12px 18px;font-weight:800;font-size:15px;cursor:pointer;min-height:48px}
+@media(max-width:560px){.tk-download{width:100%}}
 .tk-step{border:1px solid var(--line);border-radius:16px;background:var(--card);margin-bottom:12px}
 .tk-step summary{cursor:pointer;padding:18px;font-weight:800;min-height:52px;box-sizing:border-box}
 .tk-step div{padding:0 18px 18px;color:var(--muted);line-height:1.55}
@@ -115,6 +118,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 <section aria-labelledby="tk-vault-h">
 <h2 id="tk-vault-h">Copy-Ready Prompt Vault</h2>
 <p class="tk-sub">Tap, copy, paste. <span id="tk-copied-count">0 prompts copied this session.</span></p>
+<p class="tk-dlrow"><button class="tk-download" id="tk-download-all" type="button">↓ Download All Prompts (.md)</button></p>
 <div class="tk-tabs" role="tablist" aria-label="Prompt platforms">
 <button class="tk-tab" role="tab" aria-selected="true" data-vault="grok" type="button">Grok Build</button>
 <button class="tk-tab" role="tab" aria-selected="false" data-vault="claude" type="button">Claude</button>
@@ -240,6 +244,27 @@ var vault={
   ["5-tool comparison matrix builder","Build a comparison matrix for these 5 tools: [names]. Columns: best for, pricing as stated, standout feature, main limitation, and who should skip it. Mark anything you are unsure about instead of guessing, and end with a recommendation by use case."]]
 };
 var copied=0,prompts=document.getElementById("tk-prompts");
+var dlBtn=document.getElementById("tk-download-all");
+if(dlBtn){dlBtn.addEventListener("click",function(){
+  var names={grok:"Grok Build",claude:"Claude",chatgpt:"ChatGPT"};
+  var lines=["# AgentScout Creator Toolkit \u2014 Copy-Ready Prompts","","From the AgentScout Creator Toolkit: https://agentscouthq.com/toolkit.html",""];
+  ["grok","claude","chatgpt"].forEach(function(k){
+    if(!vault[k])return;
+    lines.push("## "+names[k],"");
+    vault[k].forEach(function(pr){
+      lines.push("### "+pr[0],"","```"+"text",pr[1],"```","");
+    });
+  });
+  var blob=new Blob([lines.join("\n")],{type:"text/markdown;charset=utf-8"});
+  var url=URL.createObjectURL(blob);
+  var a=document.createElement("a");
+  a.href=url;a.download="agentscout-creator-toolkit-prompts.md";a.style.display="none";
+  document.body.appendChild(a);a.click();document.body.removeChild(a);
+  setTimeout(function(){URL.revokeObjectURL(url);},4000);
+  dlBtn.textContent="Downloaded \u2713";
+  setTimeout(function(){dlBtn.textContent="\u2193 Download All Prompts (.md)";},2000);
+});}
+
 function esc(s){return s.replace(/&/g,"&amp;").replace(/</g,"&lt;");}
 function showVault(key){
   prompts.innerHTML=vault[key].map(function(p,i){
