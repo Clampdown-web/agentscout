@@ -23,14 +23,14 @@
 html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#F97316}
 .tk-hero{text-align:center;padding:44px 18px 30px;border-radius:24px;background:radial-gradient(ellipse 80% 60% at 50% 0%,var(--hero2),transparent),var(--accent-soft);border:1px solid var(--line)}
 .tk-badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--text)}
-.tk-dot{width:9px;height:9px;border-radius:50%;background:#10B981;animation:tkpulse 1.8s infinite}
+.tk-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#10B981;animation:tkpulse 1.8s infinite}
 @keyframes tkpulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
 .tk h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:18px 0 12px;letter-spacing:-.02em}
 .tk-shimmer{background:linear-gradient(100deg,var(--tk-indigo),#9393FF,var(--tk-indigo));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;color:transparent;animation:tkshim 4s linear infinite}
 @keyframes tkshim{to{background-position:200% 0}}
 .tk-lede{max-width:720px;margin:0 auto;color:var(--muted);font-size:17px;line-height:1.55}
 .tk-ctas{display:flex;flex-wrap:wrap;gap:12px;justify-content:center;margin:26px 0 22px}
-.tk-cta{display:inline-block;padding:14px 22px;border-radius:14px;font-weight:800;color:#fff;text-decoration:none;min-height:48px}
+.tk-cta{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;padding:12px 22px;border-radius:14px;font-weight:800;color:#fff;text-decoration:none;min-height:48px}
 .tk-cta.browse{background:#5B5BF7}.tk-cta.store{background:var(--tk-emerald)}.tk-cta.submit{background:var(--tk-orange)}
 .tk-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;max-width:760px;margin:0 auto}
 .tk-stat{background:var(--accent-soft);border:1px solid var(--line);border-radius:16px;padding:16px 8px;color:var(--tk-indigo)}
@@ -91,7 +91,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 <h2 id="tk-video-h">Watch the 22-second tour</h2>
 <p class="sub">See how the toolkit fits together, then expand it full screen on any device.</p>
 <div class="tk-video">
-<video id="tk-video" controls playsinline preload="metadata" data-tk-video="assets/toolkit-explainer.mp4" aria-label="AgentScout Creator Toolkit explainer video"></video>
+<video id="tk-video" controls playsinline preload="metadata" src="assets/toolkit-explainer.mp4" poster="assets/toolkit-explainer-poster.jpg" aria-label="AgentScout Creator Toolkit explainer video"></video>
 <div class="tk-vrow">
 <button class="tk-expand" id="tk-expand" type="button">⛶ Expand Full Screen</button>
 <label class="tk-speed">Playback speed
@@ -169,7 +169,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 
 <div class="tk-overlay" id="tk-overlay" role="dialog" aria-modal="true" aria-label="Toolkit explainer video, full screen" hidden>
 <div class="tk-overlay-inner">
-<video id="tk-video-big" controls playsinline preload="metadata" data-tk-video="assets/toolkit-explainer.mp4" aria-label="AgentScout Creator Toolkit explainer video, expanded"></video>
+<video id="tk-video-big" controls playsinline preload="metadata" data-tk-video="assets/toolkit-explainer.mp4" poster="assets/toolkit-explainer-poster.jpg" aria-label="AgentScout Creator Toolkit explainer video, expanded"></video>
 <button class="tk-close" id="tk-close" type="button">Close full screen</button>
 </div>
 </div>
@@ -182,8 +182,11 @@ var video=document.getElementById("tk-video"),big=document.getElementById("tk-vi
 var speed=document.getElementById("tk-speed");
 speed.addEventListener("change",function(){video.playbackRate=Number(speed.value);big.playbackRate=Number(speed.value);});
 function openBig(){
+  var wasTime=video.currentTime||0;
+  video.pause();
   overlay.hidden=false;overlay.classList.add("open");
-  big.currentTime=video.currentTime||0;big.playbackRate=Number(speed.value);
+  document.body.style.overflow="hidden";
+  big.currentTime=wasTime;big.playbackRate=Number(speed.value);
   var p=big.play();if(p&&p.catch)p.catch(function(){});
   var el=overlay;
   if(el.requestFullscreen){var r=el.requestFullscreen();if(r&&r.catch)r.catch(function(){});}
@@ -191,11 +194,15 @@ function openBig(){
   document.getElementById("tk-close").focus();
 }
 function closeBig(){
+  if(!overlay.classList.contains("open"))return;
   video.currentTime=big.currentTime||0;big.pause();
   overlay.classList.remove("open");overlay.hidden=true;
-  if(document.fullscreenElement&&document.exitFullscreen)document.exitFullscreen();
+  document.body.style.overflow="";
+  if(document.fullscreenElement&&document.exitFullscreen){var ex=document.exitFullscreen();if(ex&&ex.catch)ex.catch(function(){});}
   document.getElementById("tk-expand").focus();
 }
+document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&overlay.classList.contains("open"))closeBig();});
+big.addEventListener("webkitendfullscreen",function(){if(overlay.classList.contains("open"))closeBig();});
 document.getElementById("tk-expand").addEventListener("click",openBig);
 document.getElementById("tk-close").addEventListener("click",closeBig);
 overlay.addEventListener("click",function(e){if(e.target===overlay)closeBig();});
@@ -241,7 +248,8 @@ function showVault(key){
   prompts.querySelectorAll("[data-copy]").forEach(function(b){b.addEventListener("click",function(){
     var text=vault[key][Number(b.dataset.copy)][1];
     function done(){copied++;document.getElementById("tk-copied-count").textContent=copied+(copied===1?" prompt":" prompts")+" copied this session.";b.textContent="Copied ✓";setTimeout(function(){b.textContent="Copy prompt";},2000);}
-    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,function(){});}
+    function fallback(){var ta=document.createElement("textarea");ta.value=text;ta.setAttribute("readonly","");ta.style.position="fixed";ta.style.opacity="0";document.body.appendChild(ta);ta.select();try{if(document.execCommand("copy"))done();}catch(e){}document.body.removeChild(ta);}
+    if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(text).then(done,fallback);}else{fallback();}
   });});
 }
 document.querySelectorAll("[data-vault]").forEach(function(b){b.addEventListener("click",function(){
