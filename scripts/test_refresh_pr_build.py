@@ -257,6 +257,25 @@ class CommentAndDispatchTest(unittest.TestCase):
         self.assertNotIn("--force-with-lease", argv)
         self.assertEqual(argv, ["git", "push", "origin", "HEAD:morning-build-2026-11-20"])
 
+    def test_push_head_invokes_git_once(self):
+        calls = []
+
+        def fake_run(argv, **_kwargs):
+            calls.append(argv)
+
+            class Result:
+                returncode = 0
+
+            return Result()
+
+        original = refresh_pr_build.subprocess.run
+        refresh_pr_build.subprocess.run = fake_run
+        try:
+            self.assertEqual(refresh_pr_build.push_head(Path("/tmp/repo"), "feature/x"), 0)
+        finally:
+            refresh_pr_build.subprocess.run = original
+        self.assertEqual(calls, [["git", "-C", "/tmp/repo", "push", "origin", "HEAD:feature/x"]])
+
     def test_comments_post_once_and_name_the_failed_check(self):
         step, reason = refresh_pr_build.parse_failure("noise\nPIPELINE FAILED: tests: scripts/test_publish_gate.py: failed\n")
         body = refresh_pr_build.checks_comment("abc1234def", step, reason)

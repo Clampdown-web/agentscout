@@ -316,7 +316,7 @@ def push_head(repo: Path, branch: str) -> int:
     if not safe_branch(branch):
         print("refusing to push this branch name", file=sys.stderr)
         return 1
-    argv = ["git", "-C", str(repo), *push_argv(branch)]
+    argv = ["git", "-C", str(repo), *push_argv(branch)[1:]]
     print(" ".join(push_argv(branch)), flush=True)
     if "--force" in argv or "--force-with-lease" in argv:
         print("refusing to force-push", file=sys.stderr)
