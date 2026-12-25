@@ -281,7 +281,7 @@ SITEMAP_SECTIONS=(
 SITEMAP_PRIORITY_URLS=[
     B,B+"best/",B+"mcp/",B+"tasks/",B+"compare/",
     B+"categories/mcp-servers.html",B+"categories/agent-infra.html",
-    B+"free-tools.html",B+"about.html",B+"tools/magentic-ui.html",
+    B+"toolkit.html",B+"free-tools.html",B+"about.html",B+"tools/magentic-ui.html",
     B+"best/mcp-servers-for-codex.html",B+"best/ai-voice-agent-platforms.html",
     B+"best/cursor-alternatives.html",B+"tasks/agent-security.html",
 ]

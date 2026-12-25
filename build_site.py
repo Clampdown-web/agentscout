@@ -575,7 +575,40 @@ def _stamp_reviewed_count(s=None, nrev=None):
     if write and s2 != s:
         open("index.html", "w", encoding="utf-8").write(s2)
     return s2
+
+def _sync_toolkit_counts():
+    """TASK-71: toolkit.html counts/date refresh with the morning build, like index."""
+    import re, json as _j, datetime as _dt, os as _os
+    if not _os.path.exists("toolkit.html"):
+        return
+    try:
+        counts = _j.load(open("data/site_counts.json"))
+        n = int(counts.get("tools") or 0); mcp = int(counts.get("mcp_servers") or 0)
+    except Exception:
+        return
+    if not n:
+        return
+    try:
+        _api = _j.load(open("api/tools.json"))
+        _y, _m, _d = map(int, str(_api.get("last_checked", "")).split("-"))
+        _lc = _dt.date(_y, _m, _d).strftime("%b %-d, %Y")
+    except Exception:
+        _lc = _dt.datetime.now(__import__("zoneinfo").ZoneInfo("America/Los_Angeles")).date().strftime("%b %-d, %Y")
+    live = 0
+    try:
+        live = int((_j.load(open("status.json")).get("catalog") or {}).get("live") or 0)
+    except Exception:
+        live = 0
+    s = open("toolkit.html").read()
+    s = re.sub(r'(data-tk-tools>)[\d,]+', lambda m: m.group(1) + f"{n:,}", s)
+    if mcp:
+        s = re.sub(r'(data-tk-mcp>)[\d,]+', lambda m: m.group(1) + f"{mcp:,}", s)
+    if live:
+        s = re.sub(r'(data-tk-live>)[\d,]+', lambda m: m.group(1) + f"{live:,}", s)
+    s = re.sub(r'(data-tk-date>)[^<]+', lambda m: m.group(1) + _lc, s)
+    open("toolkit.html", "w").write(s)
 _sync_index_counts()
+_sync_toolkit_counts()
 import build_recent
 build_recent.build(t)
 

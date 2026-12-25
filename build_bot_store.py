@@ -170,7 +170,7 @@ def pages(t):
         f'{CSS}'
         f'<div class="crumb"><a href="../">AgentScout</a> / Bot Store</div>'
         f'{LEAD}'
-        f'<details class="bs-all" id="see-all"><summary><span>See all products<span class="bs-all-hint">Flagship bots, 25 role packs, video, and FAQ</span></span></summary><div class="bs-all-body">'
+        f'<details class="bs-all" id="see-all" open><summary><span>See all products<span class="bs-all-hint">Flagship bots, 25 role packs, video, and FAQ</span></span></summary><div class="bs-all-body">'
         f'<section class="bs-hero">'
         f'<span class="bs-compat-pill">⚡ Built Natively for Grok Bot · Also Compatible with Claude Code, Cursor &amp; OpenAI Codex</span>'
         f'<h2>AgentScout Bot Store: Pre-Trained AI Bots built by <span class="sr-only">AgentScout</span><img class="aswm" src="../logo-wordmark.svg" alt="" aria-hidden="true" width="168" height="32"></h2>'
