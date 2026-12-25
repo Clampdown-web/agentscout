@@ -832,7 +832,7 @@ class ProofWaiverTest(unittest.TestCase):
         "size / 1024", "size / 1000"
     )
 
-    def _seed_pack_pages(self) -> None:
+    def _seed_pack_pages(self, page=None, builder=None) -> None:
         self.repo.write("README.md", "seed\n")
         self.repo.write("sitemap.xml", sitemap([]))
         self.repo.write(".gitignore", ".bot-zips-private/\n__pycache__/\n")
@@ -842,8 +842,8 @@ class ProofWaiverTest(unittest.TestCase):
         )
         self.repo.write("scripts/agent_pack_catalog.py", self.PACK_CATALOG_STUB)
         self.repo.write("scripts/build_25_agent_packs.py", self.PACK_ZIP_BUILDER_STUB)
-        self.repo.write("scripts/pack_pages.py", self.PACK_BUILDER_V1)
-        self.repo.write("bot-store/demo/index.html", self.PACK_PAGE)
+        self.repo.write("scripts/pack_pages.py", builder or self.PACK_BUILDER_V1)
+        self.repo.write("bot-store/demo/index.html", page or self.PACK_PAGE)
         self.repo.write("bot-packages/25-agent-packs/demo/keep.txt", "original\n")
         self.repo.write("data/agent-packs-25.json", "original\n")
         self.repo.commit("seed pack fixture", YESTERDAY_STAMP)
@@ -870,6 +870,78 @@ class ProofWaiverTest(unittest.TestCase):
         self.assertEqual(len(failures), 1)
         self.assertIn("scripts/pack_pages.py", failures[0])
         self.assertIn("does not update the pages", failures[0])
+
+    # Committed pack pages carry sitewide post-process output (header/
+    # footer, pagefind pfm span inside <main>) that a raw
+    # write_pack_pages() rewrite strips. The proof must compare only
+    # pack-owned output (title/description/canonical/@graph/<main>)
+    # and restore the committed page, or every fallback-only fix
+    # fails all 25 files on shell noise alone (Grok hold on #445).
+    PACK_SHELL_HEAD = (
+        "<head><title>Demo Pack</title>"
+        '<meta name="description" content="demo desc">'
+        '<link rel="canonical" href="https://agentscouthq.com/bot-store/demo/">'
+        '<script type="application/ld+json">'
+        '{"@graph": [{"fileSize": "25460 B"}]}</script></head>'
+    )
+    PACK_PAGE_SHELL = (
+        "<!doctype html><html>" + PACK_SHELL_HEAD
+        + "<body><header>sitewide nav v2</header>"
+        + '<main class="wrap"><p>pack 24.9 KB</p>'
+        + '<span id="pfm" hidden><span data-pagefind-filter="type:Pages">'
+        + "</span></span></main><footer>sitewide footer</footer>"
+        + "</body></html>\n"
+    )
+    PACK_BUILDER_SHELL = (
+        "from pathlib import Path\n"
+        "def write_pack_pages():\n"
+        "    zpath = Path('.bot-zips-private/roles/demo.zip')\n"
+        "    size = zpath.stat().st_size if zpath.is_file() else 0\n"
+        "    kb = f'{size / 1024:.1f} KB' if size else 'see the ZIP after build'\n"
+        "    out = Path('bot-store/demo')\n"
+        "    out.mkdir(parents=True, exist_ok=True)\n"
+        "    page = ('<!doctype html><html>' + " + repr(PACK_SHELL_HEAD) + " + "
+        "'<body><main class=\"wrap\"><p>pack ' + kb + '</p></main></body></html>\\n')\n"
+        "    (out / 'index.html').write_text(page, encoding='utf-8')\n"
+        "    return ['demo']\n"
+    )
+    PACK_BUILDER_SHELL_CHANGED = PACK_BUILDER_SHELL.replace(
+        "size / 1024", "size / 1000"
+    )
+
+    def test_pack_pages_shell_noise_only_passes(self) -> None:
+        self._seed_pack_pages(
+            page=self.PACK_PAGE_SHELL, builder=self.PACK_BUILDER_SHELL
+        )
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write(
+            "scripts/pack_pages.py",
+            self.PACK_BUILDER_SHELL.replace(
+                "def write_pack_pages():", "def _write():"
+            )
+            + "\n\ndef write_pack_pages():\n    return _write()\n",
+        )
+        self.repo.commit("pack_pages fallback, same pack output", TODAY_STAMP)
+        self.assertEqual(self._failures(), [])
+        # Committed page restored byte-identical, shell and all.
+        self.assertEqual(self.repo.git("status", "--porcelain"), "")
+        self.assertEqual(
+            (self.repo.path / "bot-store/demo/index.html").read_text(
+                encoding="utf-8"
+            ),
+            self.PACK_PAGE_SHELL,
+        )
+
+    def test_pack_pages_shell_changed_pack_output_fails(self) -> None:
+        self._seed_pack_pages(
+            page=self.PACK_PAGE_SHELL, builder=self.PACK_BUILDER_SHELL
+        )
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("scripts/pack_pages.py", self.PACK_BUILDER_SHELL_CHANGED)
+        self.repo.commit("pack_pages now writes different pack output", TODAY_STAMP)
+        failures = self._failures()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("scripts/pack_pages.py", failures[0])
 
     def test_generated_state_data_only_passes(self) -> None:
         # A refresh rebuild updating data/lastmod.json and

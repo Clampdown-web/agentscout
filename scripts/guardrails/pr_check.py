@@ -116,11 +116,15 @@ PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
     # gitignored), so the pages' ZIP inventory/fileSize would rebuild
     # as "see the ZIP after build". proof_pack_pages.py builds the 25
     # ZIPs into .bot-zips-private/roles/ first (restoring the tracked
-    # pack dirs/catalog it touches), then regenerates the pages;
-    # argv[0] contains "scripts/", so the build_extras atexit
-    # search-index hook stays off. A fallback-only fix (TASK-73) whose
-    # pages already match main proves byte-identical, while any real
-    # page change fails closed.
+    # pack dirs/catalog it touches), then regenerates the pages and
+    # compares only their pack-owned output (title/description/
+    # canonical/@graph JSON-LD/<main>) against the committed pages,
+    # restoring them afterwards: a raw rewrite strips the 7 sitewide
+    # post-process passes, so a full-file diff would fail all 25 pages
+    # even when nothing pack-owned changed. argv[0] contains
+    # "scripts/", so the build_extras atexit search-index hook stays
+    # off. A fallback-only fix (TASK-73) proves pack-owned-identical,
+    # while any real pack page change fails closed.
     "scripts/pack_pages.py": (
         ["python3", "scripts/guardrails/proof_pack_pages.py"],
         ["bot-store"],
