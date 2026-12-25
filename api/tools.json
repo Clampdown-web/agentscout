@@ -1,7 +1,7 @@
 {
  "version": 1,
- "generated": "2026-12-25T05:48:49-08:00",
- "updated": "2026-12-25T05:48:49-08:00",
+ "generated": "2026-12-25T12:14:36-08:00",
+ "updated": "2026-12-25T12:14:36-08:00",
  "last_checked": "2026-12-25",
  "count": 6674,
  "total_tools": 6674,
@@ -281559,7 +281559,13 @@
    "logo": "https://agentscouthq.com/assets/logos/corehu-gpu-catalog-mcp.png",
    "page": "https://agentscouthq.com/tools/corehu-gpu-catalog-mcp.html",
    "maker_submitted": true,
-   "submitted": "2026-12-25"
+   "submitted": "2026-12-25",
+   "rating": {
+    "average": 5,
+    "count": 1,
+    "approved_reviews": 0,
+    "reviews_api": "https://api.agentscouthq.com/reviews?tool=corehu-gpu-catalog-mcp"
+   }
   },
   {
    "name": "SceneWipe",
