@@ -91,7 +91,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 <h2 id="tk-video-h">Watch the 22-second tour</h2>
 <p class="sub">See how the toolkit fits together, then expand it full screen on any device.</p>
 <div class="tk-video">
-<video id="tk-video" controls playsinline preload="metadata" data-video-src="assets/toolkit-explainer.mp4" aria-label="AgentScout Creator Toolkit explainer video"></video>
+<video id="tk-video" controls playsinline preload="metadata" data-tk-video="assets/toolkit-explainer.mp4" aria-label="AgentScout Creator Toolkit explainer video"></video>
 <div class="tk-vrow">
 <button class="tk-expand" id="tk-expand" type="button">⛶ Expand Full Screen</button>
 <label class="tk-speed">Playback speed
@@ -169,7 +169,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 
 <div class="tk-overlay" id="tk-overlay" role="dialog" aria-modal="true" aria-label="Toolkit explainer video, full screen" hidden>
 <div class="tk-overlay-inner">
-<video id="tk-video-big" controls playsinline preload="metadata" data-video-src="assets/toolkit-explainer.mp4" aria-label="AgentScout Creator Toolkit explainer video, expanded"></video>
+<video id="tk-video-big" controls playsinline preload="metadata" data-tk-video="assets/toolkit-explainer.mp4" aria-label="AgentScout Creator Toolkit explainer video, expanded"></video>
 <button class="tk-close" id="tk-close" type="button">Close full screen</button>
 </div>
 </div>
@@ -178,7 +178,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 (function(){
 "use strict";
 var video=document.getElementById("tk-video"),big=document.getElementById("tk-video-big"),overlay=document.getElementById("tk-overlay");
-[video,big].forEach(function(v){if(v&&v.dataset.videoSrc)v.src=v.dataset.videoSrc;});
+[video,big].forEach(function(v){if(v&&v.dataset.tkVideo)v.src=v.dataset.tkVideo;});
 var speed=document.getElementById("tk-speed");
 speed.addEventListener("change",function(){video.playbackRate=Number(speed.value);big.playbackRate=Number(speed.value);});
 function openBig(){
