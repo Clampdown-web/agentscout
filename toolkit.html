@@ -22,7 +22,8 @@
 .tk{--tk-indigo:#5B5BF7;--tk-emerald:#059669;--tk-orange:#EA580C;--tk-stat-border:rgba(91,91,247,.55);max-width:1080px;margin:0 auto;padding:8px 0 48px}
 html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#F97316;--tk-stat-border:rgba(165,165,255,.72)}
 .tk-hero{text-align:center;padding:44px 18px 30px;border-radius:24px;background:radial-gradient(ellipse 80% 60% at 50% 0%,var(--hero2),transparent),var(--accent-soft);border:1px solid var(--line)}
-.tk-badge{display:inline-flex;gap:8px;align-items:center;background:var(--card);border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-size:13px;font-weight:700;color:var(--text)}
+.tk-badge{display:inline-flex;gap:7px;align-items:center;white-space:nowrap;background:rgba(91,91,247,.10);border:1px solid rgba(91,91,247,.25);border-radius:999px;padding:6px 13px;font-size:12.5px;font-weight:700;line-height:1.2;color:#4B4BE0}
+html[data-theme=dark] .tk-badge{background:rgba(91,91,247,.16);border-color:rgba(147,147,255,.35);color:#C9C9FF}
 .tk-dot{flex:0 0 auto;width:9px;height:9px;border-radius:50%;background:#10B981;animation:tkpulse 1.8s infinite}
 @keyframes tkpulse{0%{box-shadow:0 0 0 0 rgba(16,185,129,.5)}70%{box-shadow:0 0 0 9px rgba(16,185,129,0)}100%{box-shadow:0 0 0 0 rgba(16,185,129,0)}}
 .tk h1{font-size:clamp(30px,6vw,52px);line-height:1.08;margin:18px 0 12px;letter-spacing:-.02em}
@@ -79,7 +80,7 @@ html[data-theme=dark] .tk{--tk-indigo:#A5A5FF;--tk-emerald:#10B981;--tk-orange:#
 <div class="tk">
 <div class="crumb"><a href="./">AgentScout</a> / Creator Toolkit</div>
 <header class="tk-hero">
-<p class="tk-badge"><span class="tk-dot" aria-hidden="true"></span><span><span data-tk-tools>6,640</span> tools · <span data-tk-live>3,269</span> live MCP servers · checked <span data-tk-date>Dec 24, 2026</span></span></p>
+<p class="tk-badge"><span class="tk-dot" aria-hidden="true"></span><span>Live · Checked <span data-tk-date>Dec 24, 2026</span></span><span data-tk-live hidden>3,269</span></p>
 <h1>The Free AgentScout <span class="tk-shimmer">AI Creator Toolkit</span></h1>
 <p class="tk-lede">Pick your goal, grab copy-ready prompts, and explore link-checked AI tools and MCP servers—free, mobile-first, and no signup wall.</p>
 <div class="tk-ctas"><a class="tk-cta browse" href="./">Browse Tools</a><a class="tk-cta store" href="bot-store/">Explore Bot Store</a><a class="tk-cta submit" href="submit.html">Submit a Tool</a></div>
