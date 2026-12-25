@@ -53538,5 +53538,28 @@
     "facts": {
       "checked": "2026-12-25"
     }
+  },
+  "martllm": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://martllm.com/docs/mcp",
+      "https://github.com/AL-Global-Org/martllm"
+    ],
+    "long": [
+      "MartLLM is a hosted MCP server for agents that need pictures, video, music or speech rather than text. An agent lists the media models, asks for a price on the exact call it intends to make, and only then generates it."
+    ],
+    "who": "Builders wiring an agent to media generation who want a price and a ceiling before a call runs, rather than a bill after it.",
+    "features": [
+      "A hard per-call dollar ceiling, sent with the spending call",
+      "Price tools that answer without an API key",
+      "Chat, image, video, music and speech through one OpenAI-compatible endpoint"
+    ],
+    "facts": {
+      "licence": "MIT repository",
+      "pricing": "prepaid balance, no free tier"
+    }
   }
 }

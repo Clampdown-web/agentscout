@@ -181153,5 +181153,33 @@
     "maker_submitted": true,
     "submitted": "2026-12-25",
     "id": 6748
+  },
+  {
+    "name": "MartLLM",
+    "url": "https://martllm.com/docs/mcp",
+    "description": "MartLLM is a prepaid hosted MCP server that lets an agent search 1,364 image, video, music and speech models, read a price before committing, and generate the result. Every spending call is held under a hard dollar ceiling, so one call cannot overrun the budget set for it. Text models work through the same OpenAI-compatible API. There is no free tier: calls bill from a prepaid balance with a 5 dollar minimum top-up, and the price tools answer without a key.",
+    "category": "media",
+    "pricing": "Paid",
+    "maturity": "Launched 2026",
+    "audience": "builders",
+    "featured": false,
+    "new": true,
+    "verified": "2026-12-25",
+    "id": 6749,
+    "pricing_detail": "Pay as you go from a prepaid balance, 5 dollar minimum top-up, no free credit. Checked at the source on 2026-12-25.",
+    "use_cases": [
+      "generate video",
+      "generate images",
+      "price a model call"
+    ],
+    "slug": "martllm",
+    "logo": "",
+    "github": "https://github.com/AL-Global-Org/martllm",
+    "website": "https://martllm.com",
+    "added": "2026-12-25",
+    "source": "maker submission",
+    "copy_source": "maker_submitted",
+    "seed": false,
+    "pricing_checked": "2026-12-25"
   }
 ]
