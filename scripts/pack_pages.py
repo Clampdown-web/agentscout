@@ -98,6 +98,8 @@ def _inventory(agent: dict) -> tuple[list[str], int, int]:
             if path.is_file():
                 files.append(str(path.relative_to(dest)))
     zpath = ROOT / "bot-packages" / "25-agent-packs" / "zips" / f"{agent['slug']}.zip"
+    if not zpath.is_file():
+        zpath = ROOT / ".bot-zips-private" / "roles" / f"{agent['slug']}.zip"
     size = zpath.stat().st_size if zpath.is_file() else 0
     return files, len(files), size
 
