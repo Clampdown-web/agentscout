@@ -672,6 +672,8 @@ def write_llms_full(t):
 
 def run(t):
     import build_extras as X
+    # Hidden listings stay on their own pages, but category hubs count only the public catalog.
+    t = X.listed_tools(t)
     by = {x["slug"]: x for x in t}
     bycat = collections.defaultdict(list)
     for x in t:

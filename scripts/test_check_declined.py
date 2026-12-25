@@ -107,6 +107,7 @@ class CheckDeclinedTest(unittest.TestCase):
                 "pww", "all-ad-specs", "cubes-2048", "apiany",
                 "chatgpt-image-2", "chatgpt-image-io", "solarxlist", "budtrader",
                 "bidproof", "pvzgame-app", "ecom-outpost", "civrobuild",
+                "sameless", "vidrun-ai", "oc-maker",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}

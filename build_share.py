@@ -5,7 +5,7 @@ WRAP=('<span class="sharewrap"><button type="button" class="btn sharebtn" data-s
       '<span class="sharecount" hidden></span></span>')
 # Pages with no share button on purpose: submit.html (form), 404.html, privacy.html and refunds.html (legal), saved.html (personal list), og.html/outreach-tracker.html (internal)
 # mcp/ hub + MCP task pages added Oct 21 2026 upkeep (they had no share button)
-EXTRA={"index.html","new.html","news.html","quiz.html","generate.html","about.html","badges.html","newsletter.html"}  # added Oct 18 2026 share audit
+EXTRA={"index.html","new.html","news.html","quiz.html","generate.html","about.html","badges.html","newsletter.html","toolkit.html"}  # added Oct 18 2026 share audit; toolkit.html added Dec 25 2026
 CENTER={"index.html","generate.html"}  # centered hero h1 -> centered button
 def wanted(f):
     return (f.startswith(("tools/","best/","s/","for/","categories/","tasks/","compare/","news/","free-tools/","mcp/","leaderboard/","skills/")) or f=="free-tools.html" or f in EXTRA)

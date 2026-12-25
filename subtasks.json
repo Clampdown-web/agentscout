@@ -24544,5 +24544,159 @@
 "token-costs",
 "voice-phone",
 "mcp-servers"
+],
+"viberate": [
+"research-agents",
+"images-design"
+],
+"orzoni": [
+"planning-tasks",
+"agent-frameworks"
+],
+"removebackgroundmusic": [
+"video-editing",
+"dialogue-cleanup",
+"stem-separation",
+"video"
+],
+"ai-lyrics-changer": [
+"video-editing",
+"stem-separation"
+],
+"ai-mashup-maker": [
+"stem-separation",
+"mixing"
+],
+"lyricsextractor": [
+"planning-tasks",
+"web-scraping",
+"browser-automation",
+"video-editing"
+],
+"humans-to-know": [
+"rules-config"
+],
+"hermes-labs-evidence-review": [
+"evals",
+"mcp-servers"
+],
+"corehu-gpu-catalog-mcp": [],
+"scenewipe": [
+"browser-automation",
+"subtitles-transcripts",
+"video"
+],
+"tao-the-artificial-organisation": [
+"planning-tasks",
+"voice-phone"
+],
+"pharos-by-get-lightning": [
+"voice-phone",
+"sales-agents"
+],
+"finshield-personal-edition": [
+"computer-use",
+"sandboxes",
+"guardrails",
+"local-models",
+"terminal-agents",
+"video-editing"
+],
+"ai-stem-splitter-on-device": [
+"planning-tasks",
+"stem-separation",
+"mixing"
+],
+"vamireverse": [],
+"vamiblue": [
+"agent-memory",
+"sales-agents",
+"computer-use",
+"sandboxes",
+"stem-separation"
+],
+"vamiredteam": [
+"penetration-testing",
+"web-scraping",
+"agent-auth",
+"observability"
+],
+"1mv": [
+"planning-tasks",
+"browser-automation",
+"visual-dubbing",
+"video",
+"images-design"
+],
+"alwaysright": [
+"sales-agents",
+"marketing-agents"
+],
+"stackpass": [
+"planning-tasks",
+"voice-phone",
+"email-agents",
+"ai-dubbing-voices"
+],
+"threadory": [
+"planning-tasks",
+"vector-rag",
+"subtitles-transcripts"
+],
+"limefizz": [
+"planning-tasks",
+"subtitles-transcripts"
+],
+"monkeytest": [
+"testing-qa",
+"voice-phone"
+],
+"talkgenai": [
+"voice-phone"
+],
+"komodocs": [
+"chat-app-agents"
+],
+"cocontext": [],
+"handoff": [
+"planning-tasks",
+"ai-dubbing-voices"
+],
+"ipages": [
+"planning-tasks"
+],
+"mapmyapp": [
+"agent-payments",
+"planning-tasks"
+],
+"mureka": [
+"planning-tasks",
+"voice-phone",
+"dialogue-cleanup"
+],
+"re-bots": [
+"email-agents",
+"browser-automation",
+"computer-use"
+],
+"creator-studio-by-canvas-prints-edmonton": [
+"ide-agents",
+"video-editing",
+"stem-separation",
+"images-design"
+],
+"orima": [
+"chat-app-agents",
+"email-agents"
+],
+"callplenty": [
+"voice-phone",
+"subtitles-transcripts"
+],
+"prospectplenty": [
+"planning-tasks",
+"text-to-sql",
+"email-agents",
+"sales-agents"
 ]
 }

@@ -614,5 +614,29 @@
   "reason": "HTTP 410",
   "first_failed": "2026-12-24",
   "queued_on": "2026-12-24"
+ },
+ {
+  "slug": "bootstrapware-answers",
+  "name": "Bootstrapware Answers",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-23",
+  "queued_on": "2026-12-25"
+ },
+ {
+  "slug": "homeshared",
+  "name": "HomeShared",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-23",
+  "queued_on": "2026-12-25"
+ },
+ {
+  "slug": "parahuman",
+  "name": "Parahuman",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-23",
+  "queued_on": "2026-12-25"
  }
 ]

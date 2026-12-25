@@ -1,17 +1,13 @@
 {
- "date": "2026-12-24",
- "slug": "pixelcut",
- "name": "Pixelcut",
- "why": "A standout photography & photo editing tool for everyday users: background remover and product photo maker for small sellers.",
+ "date": "2026-12-25",
+ "slug": "ai-weight-loss-simulator",
+ "name": "AI Weight Loss Simulator",
+ "why": "A standout photography & photo editing tool for everyday users: AI Weight Loss Simulator previews a weight change on a photo you upload.",
  "category": "photography & photo editing",
- "description": "Background remover and product photo maker for small sellers.",
- "logo": "https://agentscouthq.com/assets/logos/pixelcut.png",
- "page": "https://agentscouthq.com/tools/pixelcut.html",
+ "description": "AI Weight Loss Simulator previews a weight change on a photo you upload. You can ask for one target result, a row of stages, or a longer sequence. The page presents it as a before-and-after visualization. Credits are sold in one-time packs, and the site says there is no subscription.",
+ "logo": "https://agentscouthq.com/assets/logos/ai-weight-loss-simulator.png",
+ "page": "https://agentscouthq.com/tools/ai-weight-loss-simulator.html",
  "history": [
-  {
-   "date": "2026-10-25",
-   "slug": "promeai"
-  },
   {
    "date": "2026-10-26",
    "slug": "athena-intelligence"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-24",
    "slug": "pixelcut"
+  },
+  {
+   "date": "2026-12-25",
+   "slug": "ai-weight-loss-simulator"
   }
  ]
 }

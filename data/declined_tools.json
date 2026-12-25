@@ -250,5 +250,26 @@
     "domains": ["civrobuild.com"],
     "declined_on": "2026-12-24",
     "reason": "construction management software, not an AI tool"
+  },
+  {
+    "slug": "sameless",
+    "name": "Sameless",
+    "domains": ["sameless.ai"],
+    "declined_on": "2026-12-25",
+    "reason": "product price-comparison site, not a self-serve AI tool"
+  },
+  {
+    "slug": "vidrun-ai",
+    "name": "VidRun AI",
+    "domains": ["vidrunai.com"],
+    "declined_on": "2026-12-25",
+    "reason": "multi-model AI wrapper"
+  },
+  {
+    "slug": "oc-maker",
+    "name": "OC Maker",
+    "domains": ["ocmaker.art"],
+    "declined_on": "2026-12-25",
+    "reason": "multi-model AI reseller"
   }
 ]
