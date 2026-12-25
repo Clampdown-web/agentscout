@@ -14,6 +14,7 @@ test("signature verify + replay rejection",async()=>{
 test("webhook paid test-mode payload + KV idempotency",async()=>{
   const kv=new Map(); let posts=0;
   const env={STRIPE_WEBHOOK_SECRET:"whsec_test",DELIVERY_WEBHOOK_URL:"https://example.invalid/hook",DELIVERY_WEBHOOK_SECRET:"s",
+    DOWNLOAD_SIGNING_SECRET:"dl_secret_test",
     DELIVERY_KV:{get:async k=>kv.get(k),put:async(k,v)=>kv.set(k,v)}};
   const orig=globalThis.fetch; globalThis.fetch=async()=>{posts++;return new Response("ok");};
   try{
@@ -25,17 +26,17 @@ test("webhook paid test-mode payload + KV idempotency",async()=>{
     r=await worker.fetch(req(),env); assert.equal((await r.json()).duplicate,true); assert.equal(posts,1);
   } finally { globalThis.fetch=orig; }});
 
-import {zipsForSession} from "../src/index.js";
+import {slugsForSession} from "../src/index.js";
 const sess=(ref,cents,extra={})=>({client_reference_id:ref,amount_total:cents,currency:"usd",...extra});
 test("underpaid spoofed refs deliver nothing",()=>{
-  assert.equal(zipsForSession(sess("all25",3500)),null);
-  assert.equal(zipsForSession(sess("bundle-4",3500)),null);
-  assert.equal(zipsForSession(sess("accountant_copywriter",7000)),null);
-  assert.equal(zipsForSession(sess("accountant_accountant_accountant_accountant_accountant",11900)),null);
-  assert.equal(zipsForSession(sess("graphic-designer",3500,{currency:"eur"})),null);});
+  assert.equal(slugsForSession(sess("all25",3500)),null);
+  assert.equal(slugsForSession(sess("bundle-4",3500)),null);
+  assert.equal(slugsForSession(sess("accountant_copywriter",7000)),null);
+  assert.equal(slugsForSession(sess("accountant_accountant_accountant_accountant_accountant",11900)),null);
+  assert.equal(slugsForSession(sess("graphic-designer",3500,{currency:"eur"})),null);});
 test("all25 via payment_link with blank ref",()=>{
-  assert.equal(zipsForSession(sess("",34900,{payment_link:"plink_1UVgv8KVzDFIUga83wEaqIPN"})).length,25);
-  assert.equal(zipsForSession(sess("all25",34900,{payment_link:"plink_1UVgsdKVzDFIUga8BkjhzuB0"})),null);});
+  assert.equal(slugsForSession(sess("",34900,{payment_link:"plink_1UVgv8KVzDFIUga83wEaqIPN"})).length,25);
+  assert.equal(slugsForSession(sess("all25",34900,{payment_link:"plink_1UVgsdKVzDFIUga8BkjhzuB0"})),null);});
 test("multiple v1 sigs, bad json 400, missing webhook 500 no KV",async()=>{
   const t=Math.floor(Date.now()/1000), payload='{"id":"evt_x"}';
   const v1=await sign("whsec_test",t,payload);
@@ -104,3 +105,16 @@ test("download guards: malformed % 404, prototype key 404, non-digit exp 401",as
     r=await worker.fetch(new Request(`https://delivery.agentscouthq.com/download/copywriter?exp=${encodeURIComponent(bad)}&sig=${"0".repeat(64)}`),env);
     assert.equal(r.status,401, `exp=${JSON.stringify(bad)}`);
   }});
+
+test("no signing secret: needs_manual, no public fallback",async()=>{
+  let order=null;
+  const env={STRIPE_WEBHOOK_SECRET:"whsec_test",DELIVERY_WEBHOOK_URL:"https://example.invalid/deliver"};
+  const orig=globalThis.fetch;
+  globalThis.fetch=async(u,init)=>{order=JSON.parse(init.body);return new Response("ok");};
+  try{
+    const t=Math.floor(Date.now()/1000);
+    const payload=JSON.stringify({id:"evt_nosecret",type:"checkout.session.completed",livemode:false,data:{object:{payment_status:"paid",client_reference_id:"accountant",customer_details:{email:"buyer@example.com"},amount_total:3500,currency:"usd"}}});
+    const v1=await sign("whsec_test",t,payload);
+    const r=await worker.fetch(new Request("https://delivery.agentscouthq.com/stripe-webhook",{method:"POST",headers:{"stripe-signature":`t=${t},v1=${v1}`},body:payload}),env);
+    assert.equal(r.status,200); assert.equal(order.needs_manual,true); assert.deepEqual(order.zips,[]);
+  } finally { globalThis.fetch=orig; }});

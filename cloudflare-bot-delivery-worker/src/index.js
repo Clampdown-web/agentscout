@@ -3,16 +3,16 @@
 // to product slug(s), and POSTs the verified paid order (HMAC-signed) to
 // env.DELIVERY_WEBHOOK_URL so support@ emails the buyer signed, expiring
 // GET /download/:slug links backed by the private R2 bucket BOT_ZIPS_BUCKET.
-// Phase 1: public ZIPs stay up; if DOWNLOAD_SIGNING_SECRET is unset the
-// webhook falls back to the public URLs so cutover cannot break buyers.
+// Phase 2 (TASK-72): public ZIPs are removed; private R2 is the sole
+// delivery source. If DOWNLOAD_SIGNING_SECRET is unset the order is
+// flagged needs_manual instead of falling back to a public URL.
 export const ROLES = ["accountant","appointment-setter","community-manager","content-strategist","copywriter","customer-support","data-analyst","email-marketer","google-review-replier","graphic-designer","influencer-scout","invoice-chaser","lead-gen","market-researcher","meta-ads-agent","outreach-agent","personal-assistant","product-builder","recruiter","seo-specialist","social-media-manager","tiktok-shop-manager","translator","video-editor","web-designer"];
-const SITE = "https://agentscouthq.com";
 export const FLAGSHIPS = {
-  "ops-monitor": "/bot-packages/zips/agentscout-ops-monitor-bot.zip",
-  "seo-aeo": "/bot-packages/zips/agentscout-seo-aeo-auditor-bot.zip",
-  "market-intel": "/bot-packages/zips/agentscout-competitive-intel-bot.zip",
-  "ceo-coordinator": "/bot-packages/zips/agentscout-ceo-coordinator-bot.zip",
-  "bundle-4": "/bot-packages/zips/agentscout-4-bot-team-bundle.zip",
+  "ops-monitor": "agentscout-ops-monitor-bot.zip",
+  "seo-aeo": "agentscout-seo-aeo-auditor-bot.zip",
+  "market-intel": "agentscout-competitive-intel-bot.zip",
+  "ceo-coordinator": "agentscout-ceo-coordinator-bot.zip",
+  "bundle-4": "agentscout-4-bot-team-bundle.zip",
 };
 export const PLINKS = {tier1:"plink_1UVgsdKVzDFIUga8BkjhzuB0",tier5:"plink_1UVgt8KVzDFIUga8ZEhI5hgn",tier25:"plink_1UVgv8KVzDFIUga83wEaqIPN"};
 const FLAGSHIP_CENTS = {"ops-monitor":3900,"seo-aeo":5900,"market-intel":5900,"ceo-coordinator":6900,"bundle-4":14900};
@@ -20,7 +20,7 @@ const FLAGSHIP_CENTS = {"ops-monitor":3900,"seo-aeo":5900,"market-intel":5900,"c
 // basename. scripts/upload_bot_zips_to_r2.sh uploads with exactly these keys.
 export const BOT_ZIP_KEYS = Object.fromEntries([
   ...ROLES.map(s => [s, `${s}.zip`]),
-  ...Object.entries(FLAGSHIPS).map(([s, path]) => [s, path.split("/").pop()]),
+  ...Object.entries(FLAGSHIPS),
 ]);
 const DELIVERY = "https://delivery.agentscouthq.com";
 export const DEFAULT_DOWNLOAD_TTL_SECONDS = 7 * 24 * 60 * 60;
@@ -37,15 +37,6 @@ export function slugsForSession(session) {
   if (slugs.length === 1) return cents === 3500 && linkOk(PLINKS.tier1) ? slugs : null;
   if (slugs.length === 5) return cents === 11900 && linkOk(PLINKS.tier5) ? slugs : null;
   return null;
-}
-export function publicZipUrl(slug) {
-  return FLAGSHIPS[slug] ? SITE + FLAGSHIPS[slug]
-    : `${SITE}/bot-packages/25-agent-packs/zips/${slug}.zip`;
-}
-// Back-compat: public URLs for a session (Phase 1 fallback / existing tests).
-export function zipsForSession(session) {
-  const slugs = slugsForSession(session);
-  return slugs ? slugs.map(publicZipUrl) : null;
 }
 function timingSafeEqual(a, b) {
   if (typeof a !== "string" || typeof b !== "string" || a.length !== b.length) return false;
@@ -129,7 +120,7 @@ export default {
           ? Number(env.DOWNLOAD_TTL_SECONDS) : DEFAULT_DOWNLOAD_TTL_SECONDS;
         const now = Math.floor(Date.now() / 1000);
         zips = await Promise.all(slugs.map(s => signedDownloadUrl(s, env.DOWNLOAD_SIGNING_SECRET, now, ttl)));
-      } else zips = slugs.map(publicZipUrl); // Phase 1 fallback until secret is set
+      } // no secret: zips stays null -> needs_manual (no public fallback)
     }
     const order = {
       event_id: event.id, livemode: !!event.livemode, client_reference_id: ref,

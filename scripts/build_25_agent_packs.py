@@ -12,7 +12,9 @@ from agent_pack_catalog import AGENTS, render_package, public_cards  # noqa: E40
 
 ROOT = Path(__file__).resolve().parents[1]
 OUT = ROOT / "bot-packages" / "25-agent-packs"
-ZIPS = OUT / "zips"
+# TASK-72 Phase 2: role ZIPs are private (R2 delivery only). Build them into
+# a gitignored staging dir, never the published site tree.
+ZIPS = ROOT / ".bot-zips-private" / "roles"
 # Role-pack Stripe links live on the website only. ZIPs stay free of payment URLs.
 BANNED = (
     "mcp.agentscouthq.com",

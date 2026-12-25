@@ -106,7 +106,9 @@ def _audit(root: Path | None = None) -> tuple[list[str], dict]:
     """Read-only package check. Does not write the verification stamp."""
     root = (root or package_root()).resolve()
     packs = root / "bot-packages" / "25-agent-packs"
-    flagship = root / "bot-packages" / "zips"
+    # TASK-72 Phase 2: public ZIPs removed; local copies only in gitignored
+    # staging, delivery from private R2. Any public ZIP is a problem.
+    flagship = root / ".bot-zips-private" / "flagships"
     sys.path.insert(0, str(ROOT / "scripts"))
     from agent_pack_catalog import AGENTS
     from start_here import success_record
@@ -202,16 +204,44 @@ def _audit(root: Path | None = None) -> tuple[list[str], dict]:
         routines = json.loads((dest / "routines" / "routines.json").read_text(encoding="utf-8"))
         if not routines.get("routines"):
             bad.append(f"{agent['slug']} has no routines")
-        zpath = packs / "zips" / f"{agent['slug']}.zip"
-        bad.extend(_start_here_problems(agent["slug"], zpath))
-        bad.extend(compare_start_here(agent["slug"], dest / "START-HERE.md", zpath))
+        guide = dest / "START-HERE.md"
+        if not guide.is_file():
+            bad.append(f"{agent['slug']} START-HERE.md missing")
+        else:
+            text = guide.read_text(encoding="utf-8")
+            if "support@agentscouthq.com" not in text:
+                bad.append(f"{agent['slug']} START-HERE.md missing support@agentscouthq.com")
+            for issue in placeholder_problems(text):
+                bad.append(f"{agent['slug']} START-HERE.md {issue}")
+            for needle in ("What's inside", "10-minute setup", "What to expect on the first run", "Import the template"):
+                if needle not in text:
+                    bad.append(f"{agent['slug']} START-HERE.md missing {needle}")
+        staged = root / ".bot-zips-private" / "roles" / f"{agent['slug']}.zip"
+        if staged.is_file():
+            bad.extend(_start_here_problems(agent["slug"], staged))
+            bad.extend(compare_start_here(agent["slug"], guide, staged))
         if len(bad) == before:
-            passed[agent["slug"]] = success_record(f"bot-packages/25-agent-packs/zips/{agent['slug']}.zip")
+            passed[agent["slug"]] = success_record(f"r2:agentscout-bot-zips/{agent['slug']}.zip")
     for path in sorted(flagship.glob("*.zip")):
         before = len(bad)
         bad.extend(_start_here_problems(path.stem, path))
         if len(bad) == before:
-            passed[path.stem] = success_record(f"bot-packages/zips/{path.name}")
+            passed[path.stem] = success_record(f"r2:agentscout-bot-zips/{path.name}")
+    # Flagships have no source tree in the repo; without a staged local copy
+    # carry their last verification record forward instead of dropping it.
+    existing = {}
+    stamp = root / "data" / "pack-verification.json"
+    if stamp.is_file():
+        try:
+            existing = json.loads(stamp.read_text(encoding="utf-8")).get("packs") or {}
+        except json.JSONDecodeError:
+            existing = {}
+    for slug, record in existing.items():
+        if slug not in passed and str(record.get("zip", "")).startswith("r2:agentscout-bot-zips/agentscout-"):
+            passed[slug] = record
+    for public_dir in (packs / "zips", root / "bot-packages" / "zips"):
+        for path in sorted(public_dir.glob("*.zip")):
+            bad.append(f"public ZIP must not be published (TASK-72): {path.relative_to(root)}")
     return bad, passed
 
 
@@ -219,8 +249,8 @@ def main() -> int:
     from start_here import stamp_verification
     bad, passed = _audit()
     stamp_verification(passed)
-    flagship = package_root() / "bot-packages" / "zips"
-    print(f"bot zip packages: {len(bad)} problems, flagship zips on disk {len(list(flagship.glob('*.zip')))}")
+    flagship = package_root() / ".bot-zips-private" / "flagships"
+    print(f"bot zip packages: {len(bad)} problems, flagship zips staged {len(list(flagship.glob('*.zip')))}")
     for line in bad:
         print("FAIL", line)
     return 1 if bad else 0

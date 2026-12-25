@@ -150,7 +150,6 @@ def _agent_packs(base):
             "script": "scripts/" + card["script"],
             "routines": [r["id"] for r in card["routines"]],
             "description": card["promise"] + " $35 one-time. Volume tiers: 5 for $119, or all 25 for $349. Separate from the flagship $39/$59/$69 bots and the $149 bundle.",
-            "zip": base + "/bot-packages/25-agent-packs/zips/" + card["slug"] + ".zip",
         })
     for key, tier in PACK_TIERS.items():
         if tier["count"] == 1:
