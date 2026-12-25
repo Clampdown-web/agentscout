@@ -46,7 +46,7 @@ def su(u):
 # Sitemap seed (Nov 18 2026, indexing hygiene): HTML pages and directory URLs only.
 # feed.xml, llms.txt and llms-full.txt stay published for readers and AI crawlers
 # but are not sitemap URLs, so every <loc> ends in .html or /.
-SITEMAP_SEED=["","new.html","quiz.html","generate.html","sponsor.html","how-it-started.html","mcp-test-report.html","ai-visibility-check.html","launches/"]
+SITEMAP_SEED=["","new.html","quiz.html","generate.html","sponsor.html","how-it-started.html","mcp-test-report.html","ai-visibility-check.html","toolkit.html","launches/"]
 # Paid placements (Nov 18 2026, indexing hygiene): outbound links to these tools' own
 # hosts carry rel="sponsored" (Google paid-link disclosure). The list lives in
 # data/sponsored_links.json so later tasks can reuse it.

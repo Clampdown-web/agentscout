@@ -1,34 +1,68 @@
 {
- "updated": "2026-12-24T17:36:55Z",
+ "updated": "2026-12-25T12:24:49Z",
  "sources": [
   "TechCrunch",
   "The Verge",
+  "Hacker News",
+  "Google News",
   "Hugging Face"
  ],
  "items": [
   {
-   "title": "Inside Anthropic, AI agents run the show and humans try to catch up",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/23/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up/",
-   "date": "2026-12-23T18:51:10Z",
-   "tool": null,
-   "page": "news/2026/12/inside-anthropic-ai-agents-run-the-show-and-humans-try-to-catch-up.html"
+   "title": "Can an email make your AI agent call a number? PBX prompt injection",
+   "source": "Pasquale Pillitteri",
+   "url": "https://news.google.com/rss/articles/CBMiogFBVV95cUxNQV8ySGMtVFZfVkVsOVE0Z2x1NFJ3ODBqUGtYNEZEZnVydHVzZU94LUlSZ3FUZmoyMEdpekd2VDhmaWIyVmtNMHpxaUF1TW5LMzVQUXhQZDBfNTE5a0w1dHdaN1JGLUtacjRfQml2Z2tsMC1mVDA2cHF2dFQyWUdXeDJpVWtkaVNEX2F6X3RKZFBIeGJEbjI0QlE1VmRvQ2ZodGc?oc=5",
+   "date": "2026-12-25T09:49:22Z",
+   "tool": "agent",
+   "page": "news/2026/12/can-an-email-make-your-ai-agent-call-a-number-pbx-prompt-injection.html"
   },
   {
-   "title": "This $99 phone has a vibe-codable OS",
-   "source": "The Verge",
-   "url": "https://www.theverge.com/gadgets/1061905/violet-phone-vibe-code-ai-apps-os",
-   "date": "2026-12-23T16:42:13Z",
-   "tool": "vibe",
-   "page": "news/2026/12/this-99-phone-has-a-vibe-codable-os.html"
+   "title": "Gemini Helium's 50 on Coding Agent Index: 2.6x Cheaper",
+   "source": "OrcaRouter",
+   "url": "https://news.google.com/rss/articles/CBMicEFVX3lxTE4zUVBvSkdadlg3dXN4cUFxUi15dk90Z1F6YVFmeUpQVndZQWtfSm1zbFFiOVR0elNnaTJGclRDME5XRXp3azk4QlA4aDJQODIxZDFUNFczVGpyTVJ4TWN1WGgtUXYweDA4MU9QY2MwR1U?oc=5",
+   "date": "2026-12-25T09:27:24Z",
+   "tool": "agent",
+   "page": "news/2026/12/gemini-heliums-50-on-coding-agent-index-2-6x-cheaper.html"
   },
   {
-   "title": "AI agents are asking questions about their consciousness",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/22/ai-agents-are-asking-questions-about-their-consciousness/",
-   "date": "2026-12-22T20:43:51Z",
-   "tool": null,
-   "page": "news/2026/12/ai-agents-are-asking-questions-about-their-consciousness.html"
+   "title": "AI Agent Liability: India Opens Consultation on Who Pays When Agents Exceed User Authority",
+   "source": "Tech Times",
+   "url": "https://news.google.com/rss/articles/CBMi2AFBVV95cUxPYlhNRHRFLUtJZS1PdEx5SVRHRnhfQ0x3aUl2Vl9BT05wTHUzemZkQWI2RFRLbFMwLTVHS3h4eTAxNUIwdE80akJYS05XUlFiakJ1U0l0bDhENktTRzhHRDhpUmZrNXJwQkFNOU41RU5ZMHZ3VHNlenRuT1haMG81dENmd3ppSWxXU1ZlY0ZzdnVyS2xmaTdoX2tLUzFjTzM2ZTZVT0l0QVJRWEtfMXpjX2ZBSW1LRkwzbzZVcmt2Nkh1cUpWSjNQeWF4ekdZb3NCcUlqMHdkU1c?oc=5",
+   "date": "2026-12-25T09:18:07Z",
+   "tool": "agent",
+   "page": "news/2026/12/ai-agent-liability-india-opens-consultation-on-who-pays-when-agents.html"
+  },
+  {
+   "title": "DeepMind benchmark: best AI agent completes only 70% of everyday app tasks",
+   "source": "MLQ.ai",
+   "url": "https://news.google.com/rss/articles/CBMimAFBVV95cUxOY3pjbHpGWmZyeUhCNE5XYWtqMUFZcG9WNmpXQXAtZGNwV3NEUnF4WmU0b2tmVTBuU2VUNUJteEw3QUJFaGxUd3JCaFctd0hTU2V4R0hWblJXMEZZd3hCMjVGQTdVdFMxMkpzbVNRSUdEeXg4NnFFa25JZzVFaGtRcGtRZEZpY01tTjlIbTFWdmFySGwySE5Dcw?oc=5",
+   "date": "2026-12-25T08:54:22Z",
+   "tool": "agent",
+   "page": "news/2026/12/deepmind-benchmark-best-ai-agent-completes-only-70-of-everyday-app.html"
+  },
+  {
+   "title": "Mark Zuckerberg bets on transaction fees instead of ads for Meta’s Muse AI agent",
+   "source": "UkrMedia News",
+   "url": "https://news.google.com/rss/articles/CBMikwFBVV95cUxOcDJQRnlBMlI3YjZIdlhJd3ZZc2lWOXd4bFpkeXI1dmMxUVI0YjdyT2U5MFhsZE00S0ltcV9BUS1CNElQMTUxa0JlZlpaTW01SXRpMTR0c2JXTmlFWm1zeTVRTVRHM0paVWJUci1fNmR0U1J1V3ctU2pFenNnbjBUcDg5bUUyclZFczVSQU9VVjN0UXM?oc=5",
+   "date": "2026-12-25T07:53:47Z",
+   "tool": "agent",
+   "page": "news/2026/12/mark-zuckerberg-bets-on-transaction-fees-instead-of-ads-for-meta-s.html"
+  },
+  {
+   "title": "Coinbase Adds Prediction Markets to Its AI Agent Platform",
+   "source": "Cryptopolitan",
+   "url": "https://news.google.com/rss/articles/CBMid0FVX3lxTE9XUTFPczU4S1BZUlA1dTVrUGdFTk9obUJwWXd1a0JRbDg1QXFzSFdEVm96T0FrMDQyd1ZVcjNyTmxDWS1DeGJhc0JIdU5lanpVSmd5cVFzbFFFX0lUWnltcXVTaERfRkNTV3huc3RuQnVOOTlaRlFJ?oc=5",
+   "date": "2026-12-25T06:55:35Z",
+   "tool": "agent",
+   "page": "news/2026/12/coinbase-adds-prediction-markets-to-its-ai-agent-platform.html"
+  },
+  {
+   "title": "If an AI agent transfers money, shares personal data or makes decisions without…",
+   "source": "The Times of India",
+   "url": "https://news.google.com/rss/articles/CBMiugNBVV95cUxOYzBldG5WOGF4YWJmVnlYYnF1dDV1UFZFbktJeGtXOUhyRWd2cWlsZmNabUpTbUdzUGxjTC14dld5a21WRHBpT2Z5YnhDVEpZSzVoYlREbElNYzh1T0E3aVhWRXZjN2ZSaXRNVHZTWW5Bdjg4ek43QjZyZ25EVXJoQUpvcHdTaEJMUW9WbjN6VGk5TTFBMG50STlScDhDRTdUUGxZcXhJcWw4UHNSSGRlajNsOXRQcFNHeFA4ZEhLdlZFN3JZVkEtTk5uRmlQMmZVTjR2M05memFsakhCMXFxR3VvS1hUVU1CZnJqS0pRd3I5aUdONGhHRV9ZSFh2T2tnYVJYTFp5bEs0OFY3MXJWTDVMTXZrUTZBZWtXVVRkWktNVk1uMzUyVnlzYkVMX1JDWWlQcEtVYWVWN3pfQ2dxWmx4TlJSZHNrVDNEdVd5WWVDNzlUOHNHcDRKQ3B3LVg2U0hNbGdneHpPZVhQNFNhMUNKS1d1elpPUGFFbTIyYlp0NUdfczRTaDFfUzlwQUJjMGlzcVJpNXBqVXdmamxFc0JENEN6RFlnYXQwTWJlV2xlSHpLWUNSNnB30gG_A0FVX3lxTE8xaU9ZdXNFVS1WdHlDd0N6NzV5QTZ1XzdnX3ptZVJOTHFsWFlmZWZlYkxqTzdOTzdOZTQ0X1p6bkpTV1F0LWFWNUdoc1lLa3IyU0lEcGlwR2hZNzNlRjBFRHFpM2RTNUFlVWNHajEwUS1nNW1UNUI2V0tzLVM2ejBMTXJYNkd4MDlhNGNsTGVTREphVzdBRVRRaTJrU0xzUlo0M3hHOW5xWlJ0ekhwRDBTeWNhWWpFZ0Q3ei00RDJMdHE2S29FeVFzS19EOTVrV0wxVlVjQmpGb3JfRVNoaU1BNml4R0M1aFlBR1FVLWtkSTRadUdtOFIxLUJ1MjhRX1BLUnZpVF9YM2V1OWpRS2NrT2ZJd29sNEVfNVhDdHpHMGptQ2V2N1UwNHhCY0dOV2taMXNPbTduTkR1aU1oME1UaGxwQktLTjNiN3hzcG9ZS0FMdlFyWXF0SXhnejVzY2FscmR2eHRDUmRHUklvaTdZbjR2alB0Tl9NdXhGZllWXy1tUDRyUVJNZEhMZkU0WmpsZmROTG0zZXdPc1hnLVAwdDllRXpiZXRxTkppVW1DS3YtUWtKQWNNU1IycGZPTQ?oc=5",
+   "date": "2026-12-25T05:30:00Z",
+   "tool": "agent",
+   "page": "news/2026/12/if-an-ai-agent-transfers-money-shares-personal-data-or-makes.html"
   },
   {
    "title": "Cognition brings its AI coding agent Devin to iPhone and iPad",
@@ -37,22 +71,6 @@
    "date": "2026-12-22T16:41:50Z",
    "tool": "devin",
    "page": "news/2026/12/cognition-brings-its-ai-coding-agent-devin-to-iphone-and-ipad.html"
-  },
-  {
-   "title": "Anthropic releases new Sonnet and Opus models with enhanced 3D skills",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/21/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills/",
-   "date": "2026-12-21T19:30:00Z",
-   "tool": "skills",
-   "page": "news/2026/12/anthropic-releases-new-sonnet-and-opus-models-with-enhanced-3d-skills.html"
-  },
-  {
-   "title": "Proton takes on Google Translate with a privacy-focused translation service",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/12/21/proton-takes-on-google-translate-with-a-privacy-focused-translation-service/",
-   "date": "2026-12-21T17:42:29Z",
-   "tool": "proton",
-   "page": "news/2026/12/proton-takes-on-google-translate-with-a-privacy-focused-translation.html"
   }
  ]
 }

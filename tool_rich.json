@@ -52372,5 +52372,1171 @@
     "facts": {
       "checked": "2026-12-24"
     }
+  },
+  "viberate": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.viberate.com/",
+      "https://www.viberate.com/pricing/"
+    ],
+    "long": [
+      "Charts cover Spotify, TikTok, YouTube, radio airplay, playlists, and audience location.",
+      "MCP access is included on both paid plans, with daily lookup limits that differ by plan."
+    ],
+    "who": "Music professionals who scout talent, track a roster, or plan a campaign from streaming and social data.",
+    "features": [
+      "Artist and track analytics",
+      "Playlist and radio tracking",
+      "A and R charts",
+      "MCP access for AI assistants"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. The pricing page offers a 7-day trial and asks for a credit card."
+      ],
+      [
+        "Can I use Viberate inside ChatGPT?",
+        "Yes. The MCP server connects the music data to ChatGPT, Claude, Gemini, and Grok."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "orzoni": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://orzoni.com/"
+    ],
+    "long": [
+      "The library includes whole landing pages, single components, moving backgrounds, page sections, and chart examples.",
+      "A marketing workflow on the site can draft a daily video for a business and wait for approval before posting."
+    ],
+    "who": "Builders who want a coding agent to start from a finished interface rather than a blank prompt.",
+    "features": [
+      "Landing pages with project files",
+      "Components with motion and empty states",
+      "Free pieces after sign-in",
+      "Lifetime or yearly Pro access"
+    ],
+    "faq": [
+      [
+        "What does the free plan include?",
+        "The homepage says more than 100 pieces are free with a Google sign-in, including code and prompt."
+      ],
+      [
+        "Which agents can use the pieces?",
+        "The site lists Claude, Cursor, Codex, ChatGPT, VS Code, Gemini CLI, Copilot, and other coding tools."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "removebackgroundmusic": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://removebackgroundmusic.com/"
+    ],
+    "long": [
+      "The free path processes a short MP4 or WAV in the browser and lets you download without signing in.",
+      "Advanced previews upload the file for a duration check, and a verified email can claim one free preview."
+    ],
+    "who": "Video editors and creators who have a finished mix and need the music reduced without losing the scene.",
+    "features": [
+      "Dialogue-only mode",
+      "Dialogue plus sound effects mode",
+      "On-device free trial for short clips",
+      "Preview before full processing"
+    ],
+    "faq": [
+      [
+        "Does the free mode upload my video?",
+        "The free local tool processes the file on the device. Advanced previews upload it for validation."
+      ],
+      [
+        "Can I keep footsteps and room tone?",
+        "Yes. Advanced Dialogue and sound effects mode tries to keep those sounds while reducing music."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "ai-lyrics-changer": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://ailyricschanger.com/",
+      "https://ailyricschanger.com/pricing"
+    ],
+    "long": [
+      "A lyric edit works on a 3 to 15 second passage and returns a full-song download after unlock.",
+      "Adding vocals to an instrumental uses paid credits and does not include a free preview."
+    ],
+    "who": "People who own or may edit a recording and want to change a few sung words without rebuilding the track.",
+    "features": [
+      "Passage selection on a waveform",
+      "Free first preview after sign-in",
+      "Full-song MP3 download",
+      "Optional vocal take over an instrumental"
+    ],
+    "faq": [
+      [
+        "Can I hear the edit before paying?",
+        "Yes. After sign-in, one successful lyric-edit preview is free."
+      ],
+      [
+        "Which languages work?",
+        "English is the main language. Spanish and Arabic edits are in beta."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "ai-mashup-maker": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://aimashupmaker.com/"
+    ],
+    "long": [
+      "If no steady beat is found, the tool can mix at the original timing and labels that choice.",
+      "Local work stays in the browser, and an unlocked mix can be downloaded again for seven days in the same browser."
+    ],
+    "who": "Music creators and event planners who need a mashup or a timed medley from files they may edit.",
+    "features": [
+      "Automatic vocal and backing separation",
+      "Beat alignment",
+      "Medley timeline",
+      "Free preview before export"
+    ],
+    "faq": [
+      [
+        "Do I need isolated stems?",
+        "No. The tool can start from two full songs and separate them on the device."
+      ],
+      [
+        "When do I pay?",
+        "Listening and local retries are free. An export credit unlocks the finished download."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "lyricsextractor": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://lyricsextractor.com/"
+    ],
+    "long": [
+      "The tool transcribes the recording you provide rather than looking up published lyrics by song title.",
+      "Timed exports such as LRC, SRT, and VTT need a paid pack or subscription after you check the times."
+    ],
+    "who": "Writers and collaborators who need a starting lyric sheet from their own demo or rehearsal take.",
+    "features": [
+      "On-device transcription",
+      "Line editor with uncertainty marks",
+      "Plain text export",
+      "Timed lyric export on paid plans"
+    ],
+    "faq": [
+      [
+        "Does it upload my recording?",
+        "No. The site says audio and lyric text are processed in the browser."
+      ],
+      [
+        "Is the draft guaranteed accurate?",
+        "No. Singing and instruments can cause missing or invented words, so the draft needs a listen."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "humans-to-know": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.humanstoknow.com/"
+    ],
+    "long": [
+      "Featured skills are an editorial choice, separate from the ranking by published skill count.",
+      "The site offers an agent page and machine-readable files so a compatible client can search the catalog."
+    ],
+    "who": "Developers and agents who want a skill for a repeatable task and the person behind it.",
+    "features": [
+      "Skill search by task",
+      "Publisher profiles",
+      "MCP connection for agents",
+      "Links back to original sources"
+    ],
+    "faq": [
+      [
+        "Does finding a skill install it?",
+        "No. The site says finding a skill does not automatically install or run it."
+      ],
+      [
+        "Who owns the skills?",
+        "Rights stay with the original authors. The directory does not take ownership."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "hermes-labs-evidence-review": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://hermes-labs.ai/services"
+    ],
+    "long": [
+      "The tools work from counts and flags, such as planned cases, scored cases, and passes.",
+      "A missing tool result or an unscored case is treated as an open range, not as a silent pass."
+    ],
+    "who": "Engineers who need a bounded check on evaluation coverage before they trust a release score.",
+    "features": [
+      "Pass-rate range from missing scores",
+      "Brief readiness check",
+      "Read-only remote server",
+      "No API key required"
+    ],
+    "faq": [
+      [
+        "Does the server read my logs?",
+        "No. The page says to send counts and flags only and keep raw records private."
+      ],
+      [
+        "Is the consulting work included?",
+        "No. Written diagnosis is a separate paid engagement."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "corehu-gpu-catalog-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://corehu.com/developers/mcp",
+      "https://corehu.com/"
+    ],
+    "long": [
+      "A chat yes is not enough to rent or delete. The console approval link is required for those actions.",
+      "The assistant cannot add funds or read private SSH keys."
+    ],
+    "who": "Builders who want current GPU prices and a supervised way to rent a machine from an assistant.",
+    "features": [
+      "Public catalog search",
+      "Job cost estimates",
+      "Account tools after sign-in",
+      "Console approval before rent or delete"
+    ],
+    "faq": [
+      [
+        "Can the assistant rent a GPU on its own?",
+        "No. It can prepare a rental, and you must approve that exact machine in the CoreHu console."
+      ],
+      [
+        "Is catalog search free?",
+        "Yes. The public catalog server lists offers and prices without an account."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "scenewipe": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://scenewipe.com/",
+      "https://scenewipe.com/pricing"
+    ],
+    "long": [
+      "A run reads only the first 5 to 8 seconds, so longer fixes need a trim first.",
+      "The site says it will not remove third-party watermarks or platform logos."
+    ],
+    "who": "Creators and editors cleaning footage they shot or have the right to edit.",
+    "features": [
+      "Click, brush, or describe selection",
+      "Caption and date-stamp removal",
+      "Credit cost shown before a run",
+      "Refund of credits when a job fails"
+    ],
+    "faq": [
+      [
+        "How long can a clip be?",
+        "Uploads can be up to 300 MB, and a run reads the first 5 to 8 seconds."
+      ],
+      [
+        "Does the download add a watermark?",
+        "No. The site says the MP4 has no SceneWipe watermark."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "tao-the-artificial-organisation": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.theartificialorganisation.com/"
+    ],
+    "long": [
+      "Andy can draft a quote from a price list and book a visit after approval.",
+      "Invoices can go to Xero, and the day view gathers replies, tasks, meetings, and unpaid jobs."
+    ],
+    "who": "Owners who want one place for customers, quotes, jobs, and messages, with a person still approving sends.",
+    "features": [
+      "Shared inbox and chat",
+      "Quote and invoice drafts",
+      "Task creation from messages",
+      "Approval before important sends"
+    ],
+    "faq": [
+      [
+        "Does Andy send email without asking?",
+        "No. The site says Andy drafts and you approve, except for workflows you switch on."
+      ],
+      [
+        "Who is TAO for?",
+        "The site says it is for small and medium businesses in Australia, the USA, and Singapore."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "pharos-by-get-lightning": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.getlightning.cloud/",
+      "https://www.getlightning.cloud/ai-consulting/"
+    ],
+    "long": [
+      "Calls need an approved setup and customer consent, and usage is billed per started connected minute.",
+      "Employee logins cost less than full users and cover permitted personal tasks."
+    ],
+    "who": "Shop and branch teams that want follow-up, support drafts, and stock checks without leaving the business records.",
+    "features": [
+      "AI sales callbacks",
+      "Support reply drafts",
+      "Stock and purchase suggestions",
+      "Seven-day trial with no card"
+    ],
+    "faq": [
+      [
+        "Can I try Pharos without a card?",
+        "Yes. The site offers a 7-day trial for one administrator and three work areas."
+      ],
+      [
+        "Do AI Employees act without review?",
+        "The site says you choose which actions need a person's approval."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "finshield-personal-edition": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://finshield.finogeeks.club/en/",
+      "https://www.finogeeks.com/en/products/finshield"
+    ],
+    "long": [
+      "Windows, macOS, and Linux have different install paths, and a self-check asks you to confirm one allowed action and one blocked action.",
+      "Apps started outside FinShield are not covered by the sandbox."
+    ],
+    "who": "Developers who run Codex, Claude Code, or similar local agents and want tighter file and network limits.",
+    "features": [
+      "File allow and deny rules",
+      "Network method limits",
+      "Plugins for supported desktop agents",
+      "Free personal download"
+    ],
+    "faq": [
+      [
+        "Is Personal Edition free?",
+        "Yes. The product pages say the personal edition is free for individuals."
+      ],
+      [
+        "Does it protect a remote service?",
+        "No. The docs say remote services and apps launched outside FinShield need their own protection."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "vamireverse": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://vamireverse.com/"
+    ],
+    "long": [
+      "The pipeline can run in one click, and analysts still review the verdict.",
+      "Customers can choose a hosted model or bring their own, and the vendor says customer data is not used for training."
+    ],
+    "who": "Incident response and product security teams reviewing suspicious programs.",
+    "features": [
+      "Static and dynamic analysis",
+      "Evidence-linked findings",
+      "German hosting or on-prem",
+      "Model choice including local models"
+    ],
+    "faq": [
+      [
+        "Is there a public price list?",
+        "No. Business terms say the accepted offer sets the price."
+      ],
+      [
+        "Who can buy it?",
+        "The terms say the service is offered to businesses and public bodies, not as a consumer app."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "vamiblue": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.vamiblue.com/"
+    ],
+    "long": [
+      "The platform can run on premises, air-gapped, or in an EU cloud.",
+      "Parsers and reports can run without AI, and a local model can be used when the network is closed."
+    ],
+    "who": "Security teams that need alert triage and forensic reports with a recorded chain of custody.",
+    "features": [
+      "SIEM and endpoint alert intake",
+      "Isolated analysis desktop",
+      "Chain of custody log",
+      "Second-analyst report approval"
+    ],
+    "faq": [
+      [
+        "Can it run without AI?",
+        "Yes. The vendor says parsers, rules, and reports work without the optional AI analyst."
+      ],
+      [
+        "Is pricing public?",
+        "No. Business terms say fees are set in the accepted offer."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "vamiredteam": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://vamiredteam.com/"
+    ],
+    "long": [
+      "A CVE stays a lead until a pentest or the platform scan proves it.",
+      "VamiSec sets up the organisation; the site says there is no self-service signup."
+    ],
+    "who": "Companies that want scoped, supervised pentesting rather than an unsupervised scan.",
+    "features": [
+      "Three-agent pentest flow",
+      "Proof required for each finding",
+      "Scheduled retests",
+      "Free one-month pilot"
+    ],
+    "faq": [
+      [
+        "Can I sign up myself?",
+        "No. The site says VamiSec sets up the organisation after a demo."
+      ],
+      [
+        "What does the pilot include?",
+        "A free month on up to three targets, as a targeted pentest or continuous monitoring."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "1mv": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://1mv.ai/"
+    ],
+    "long": [
+      "A 3-minute video at 720p uses 180 credits, and the site shows the credit cost before generation.",
+      "Songs from other music tools can be uploaded if you have the right to use them."
+    ],
+    "who": "Independent musicians and creators who need a music video without a shoot or a manual edit.",
+    "features": [
+      "One-click full-song video",
+      "Lip sync in many languages",
+      "Six aspect ratios",
+      "Commercial use on paid plans"
+    ],
+    "faq": [
+      [
+        "Do I need a storyboard?",
+        "No. 1MV plans the shots from the song."
+      ],
+      [
+        "How long can a free video be?",
+        "The free plan allows up to 20 seconds, with a watermark."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "alwaysright": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.alwaysright.ai/"
+    ],
+    "long": [
+      "Each agent starts in a report-only mode until the team allows drafts or live changes.",
+      "The application and database run in German data centers, and writing tasks send content to the chosen model provider."
+    ],
+    "who": "Agencies and in-house marketers who want agents to watch performance and prepare the next piece of work.",
+    "features": [
+      "SEO and content agents",
+      "Google Ads drafts",
+      "Live goal tracking",
+      "MCP access from Claude and ChatGPT"
+    ],
+    "faq": [
+      [
+        "Will an agent publish without me?",
+        "Not unless you allow it. The site says each agent starts on report-only."
+      ],
+      [
+        "Can I try it without a card?",
+        "Yes. A new account gets a one-time test credit and asks for no payment details."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "stackpass": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://stackpass.ai/"
+    ],
+    "long": [
+      "Texts wait until the number's carrier registration is approved.",
+      "There is no setup fee to start, and an optional white-glove setup is a separate one-time charge."
+    ],
+    "who": "Local service businesses that want one record from the first call through payment.",
+    "features": [
+      "AI receptionist",
+      "Shared customer inbox",
+      "Estimates, signatures, and invoices",
+      "MCP access for assistants"
+    ],
+    "faq": [
+      [
+        "What does a plan include?",
+        "The site says every feature is in every plan, and plans differ by seats, locations, and contacts."
+      ],
+      [
+        "How is voice billed?",
+        "Voice AI is 5 cents per started minute, and the phone carrier bills its own rate."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "threadory": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://threadory.ai/"
+    ],
+    "long": [
+      "A weekly digest can list decisions that stalled and commitments that have no task yet.",
+      "Project materials stay in Germany, and excerpts needed for AI processing go to model providers."
+    ],
+    "who": "Project leads and delivery teams who lose decisions between meetings, tickets, and code review.",
+    "features": [
+      "Decision records from meetings",
+      "Links to tasks and merge requests",
+      "Source-linked answers",
+      "MCP access for coding assistants"
+    ],
+    "faq": [
+      [
+        "Do I have to fill a knowledge base first?",
+        "No. The site says you can start from the materials already in one project."
+      ],
+      [
+        "Is there a free plan?",
+        "Yes. Free includes one project, up to three members, and two connectors."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "limefizz": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://limefizz.ai/"
+    ],
+    "long": [
+      "Agencies can keep a separate brand kit and calendar for each client.",
+      "The product does not include a comment inbox, ad buying, or client billing."
+    ],
+    "who": "Owners and agencies who want posts that sound like the business and still approve what goes out.",
+    "features": [
+      "Posts drafted from the website",
+      "Calendar and scheduling",
+      "Approval before publishing",
+      "MCP connection for assistants"
+    ],
+    "faq": [
+      [
+        "Do posts go live on their own?",
+        "Approved posts can publish from the calendar. Drafts wait until you say so."
+      ],
+      [
+        "How do I start?",
+        "The site says the first 12 posts are free, and you see the terms before adding a card."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "monkeytest": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://monkeytest.ai/"
+    ],
+    "long": [
+      "A report can include screenshots, console errors, and a network trace.",
+      "The hosted demo needs no install and is meant as a quick look at the agent."
+    ],
+    "who": "Developers who want exploratory checks without writing a full script for every flow.",
+    "features": [
+      "Autonomous browser exploration",
+      "Structured bug reports",
+      "Fix verification rerun",
+      "MCP and CI options"
+    ],
+    "faq": [
+      [
+        "Do I need to write test scripts?",
+        "No. The agent explores the site and returns a report."
+      ],
+      [
+        "Is the engine open source?",
+        "Yes. The site says the core is Apache-2.0 and free to self-host."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "talkgenai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://talkgen.ai/",
+      "https://talkgen.ai/pricing"
+    ],
+    "long": [
+      "The product does not sell an article-a-day plan, and each paid tier caps monthly articles.",
+      "Rankings and AI citations are not guaranteed; the plans sell the writing and the measurement."
+    ],
+    "who": "Site owners who want AI-answer gaps turned into approved pages, with traffic checked in their own Google account.",
+    "features": [
+      "AI recommendation checks",
+      "Brand-voice article drafts",
+      "Approval before publish",
+      "MCP access for assistants"
+    ],
+    "faq": [
+      [
+        "Does the trial need a card?",
+        "No. The pricing page says the 7-day trial needs no credit card."
+      ],
+      [
+        "Can I publish from Claude?",
+        "Yes. Every plan can connect an MCP client, and drafts stay drafts unless you ask to publish."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "komodocs": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.komodocs.com/",
+      "https://www.komodocs.com/pricing"
+    ],
+    "long": [
+      "The product is built by a licensed insurance brokerage and says it does not provide legal advice.",
+      "Internal comments stay private while a contract moves through review."
+    ],
+    "who": "Startup operators who need faster contract review without sending every draft to outside counsel.",
+    "features": [
+      "Playbook redlines",
+      "Insurance requirement checks",
+      "Role-based review",
+      "MCP and Slack access"
+    ],
+    "faq": [
+      [
+        "Is KomoDocs a law firm?",
+        "No. The site says it does not provide legal advice."
+      ],
+      [
+        "What is the welcome offer?",
+        "Up to 5 users can use the product for 12 months at no charge."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "cocontext": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://cocontext.app/"
+    ],
+    "long": [
+      "You decide what to save, so private notes from the original chat can stay out of the shared context.",
+      "A shared context can be opened later, including from a different assistant."
+    ],
+    "who": "People who work across several AI chats and need the same facts without pasting them again.",
+    "features": [
+      "Save selected chat details",
+      "Open context in another assistant",
+      "Invite others to a shared context",
+      "Version history of saved context"
+    ],
+    "faq": [
+      [
+        "Does CoContext read every chat?",
+        "No. You choose what to save."
+      ],
+      [
+        "Is it free?",
+        "Yes. The site says it is free to use, and your AI plan still applies."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "handoff": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://handoff.ai/",
+      "https://handoff.ai/pricing"
+    ],
+    "long": [
+      "Estimates can use the contractor's own catalog and local supplier prices.",
+      "MCP access is included in the trial and continues on Pro and Scale."
+    ],
+    "who": "Residential contractors who want estimates and project admin in one assistant.",
+    "features": [
+      "AI estimates from scope or photos",
+      "Proposals and e-signature",
+      "Project cost tracking",
+      "MCP on higher plans"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. The pricing page offers 7 days free, and the first estimate is included."
+      ],
+      [
+        "Who is Handoff for?",
+        "The site is built for residential builders, remodelers, and outdoor living contractors."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "ipages": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://ipages.ai/"
+    ],
+    "long": [
+      "Each deploy can stay a private preview before it goes live.",
+      "iPages serves files only and does not run a backend or database."
+    ],
+    "who": "Builders who want a coding assistant to publish a private preview for a client or a team.",
+    "features": [
+      "Private by default",
+      "Email sharing",
+      "Preview deploys and rollback",
+      "Free custom domain"
+    ],
+    "faq": [
+      [
+        "Is a new site public?",
+        "No. A new site opens only for you until you share it."
+      ],
+      [
+        "Can it host an app with a database?",
+        "No. It serves static files and static builds."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "mapmyapp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://mapmyapp.ai/"
+    ],
+    "long": [
+      "Goals and scope can be mapped for free before a paid build pass.",
+      "The AI builder's own subscription and hosting are billed by that builder, not by MapMyApp."
+    ],
+    "who": "People who have watched an AI builder break a half-finished app and want a plan before the next attempt.",
+    "features": [
+      "Plain-English blueprint",
+      "Slice-by-slice build packs",
+      "Automated inspector checks",
+      "One-time project pricing"
+    ],
+    "faq": [
+      [
+        "Is there a monthly fee?",
+        "No. The site says each pass is a one-time payment for one app project."
+      ],
+      [
+        "Can I try planning first?",
+        "Yes. Goals and scope can be mapped free with no card."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "mureka": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.mureka.ai/"
+    ],
+    "long": [
+      "Basic includes up to 400 songs or 200 minutes of speech a month.",
+      "Pro raises that allowance and adds WAV and instrumental downloads."
+    ],
+    "who": "Creators who need original background music, songs, or speech without a studio session.",
+    "features": [
+      "Prompt-based song generation",
+      "Speech tools",
+      "Stem and download options",
+      "MCP access"
+    ],
+    "faq": [
+      [
+        "Can I try Mureka for free?",
+        "Yes. The site offers a free start before a paid plan."
+      ],
+      [
+        "What does Basic include?",
+        "The site lists up to 400 songs or 200 minutes of speech each month on the annual Basic plan."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "orima": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://orima.tech/",
+      "https://orima.tech/pricing"
+    ],
+    "long": [
+      "Ori can draft a page, a reply, or a security fix, and the owner chooses how much runs without a manual start.",
+      "The pricing page says a short setup call happens in the first week of the trial."
+    ],
+    "who": "Small business owners who want website upkeep without watching every plugin, ranking, and inbox themselves.",
+    "features": [
+      "Search and AI-answer checks",
+      "Security and plugin updates",
+      "Content drafts in the site voice",
+      "Inquiry replies with a human in the loop"
+    ],
+    "faq": [
+      [
+        "Does the trial need a card?",
+        "No. The pricing page says there is no credit card and no automatic renewal."
+      ],
+      [
+        "Can Ori publish without me?",
+        "The site says routine work can be prepared on a schedule, and publication still waits for approval."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "callplenty": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://callplenty.com/"
+    ],
+    "long": [
+      "You bring a Twilio number, and CallPlenty answers on that number.",
+      "Plus and Pro raise the monthly credit allowance for calls."
+    ],
+    "who": "Businesses that miss calls and want a receptionist they can change by talking to an assistant.",
+    "features": [
+      "AI answering on a Twilio number",
+      "Knowledge base for hours and prices",
+      "Message taking",
+      "Call summaries and transcripts"
+    ],
+    "faq": [
+      [
+        "Do I need Twilio?",
+        "Yes. CallPlenty answers on a number in your own Twilio account."
+      ],
+      [
+        "Can I change the greeting later?",
+        "Yes. You can ask ChatGPT or Claude, or edit it in the CallPlenty app."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "prospectplenty": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://prospectplenty.com/"
+    ],
+    "long": [
+      "Filters include job title, seniority, industry, company size, and location.",
+      "The web app also has lead and list screens beside the assistant connection."
+    ],
+    "who": "Founders and sales teams building a prospect list without working through a filter-heavy database.",
+    "features": [
+      "Plain-language lead search",
+      "Work email lookup",
+      "Saved lists",
+      "CSV export"
+    ],
+    "faq": [
+      [
+        "Is usage really unlimited?",
+        "The site says usage is unlimited under a high fair-use limit for normal prospecting."
+      ],
+      [
+        "Which assistants work?",
+        "The site lists ChatGPT, Claude, and Grok."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "re-bots": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://rebots.app/"
+    ],
+    "long": [
+      "If a bot sends several questions at once, Re:bots asks it to split them.",
+      "When a question no longer matters, the bot can take it back out of the inbox."
+    ],
+    "who": "People who supervise several agents and miss questions buried in a chat thread.",
+    "features": [
+      "One question at a time",
+      "Deadline and default answer",
+      "Desktop and browser inbox",
+      "MCP connection for agents"
+    ],
+    "faq": [
+      [
+        "Is Re:bots free?",
+        "Yes. The site says it is free and open source."
+      ],
+      [
+        "What happens if I miss a deadline?",
+        "A bot can set a default answer that applies if you do not reply in time."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "creator-studio-by-canvas-prints-edmonton": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://www.canvasprintsedmonton.com/editor-image"
+    ],
+    "long": [
+      "The studio walks through four steps: start, choose a job, describe the change, and create the image.",
+      "Anonymous work stays in the browser, and the page says unused images may be deleted after 30 days unless you log in."
+    ],
+    "who": "Shoppers who want a print-ready picture for a canvas, including restorations and collages.",
+    "features": [
+      "Generate an image from a written idea",
+      "Restore fading, blur, or damage",
+      "Collage maker",
+      "Brush an area before describing the edit"
+    ],
+    "faq": [
+      [
+        "Do I need an account?",
+        "You can start without logging in. The page says those images stay in the browser and may be deleted after 30 days."
+      ],
+      [
+        "Can I print the result?",
+        "Yes. The studio is tied to the shop order flow so a finished image can go into a canvas print."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
+  },
+  "ai-stem-splitter-on-device": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-25",
+    "sources": [
+      "https://ai-stem-splitter.com/",
+      "https://ai-stem-splitter.com/pricing"
+    ],
+    "long": [
+      "The four labels are estimates from a mixed recording, not original studio tracks.",
+      "Guitar and piano usually share the other stem rather than getting their own tracks."
+    ],
+    "who": "Musicians who want to practice or edit with vocals, drums, bass, and other split apart.",
+    "features": [
+      "Four-stem split in the browser",
+      "Solo and mute playback",
+      "WAV and ZIP export",
+      "Free 60-second exports"
+    ],
+    "faq": [
+      [
+        "Does the audio leave my device?",
+        "The site says processing stays on the device, and a connection is needed to start."
+      ],
+      [
+        "Is this the same as the other AI Stem Splitter listing?",
+        "No. The owner confirmed this site is a separate product."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-25"
+    }
   }
 }

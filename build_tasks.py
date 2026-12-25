@@ -1036,6 +1036,19 @@ def ensure_shared_scripts(f, s, d):
     track=_src_script(s, "track.js")
     if "consent.js" not in s and track:
         s=s[:track.start()]+_defer_script(track.group(1), "consent.js")+s[track.start():]
+    # A hand-written page can already load consent.js without defer, or after track.js.
+    # The audit requires deferred consent immediately before deferred track.
+    consent=_src_script(s, "consent.js")
+    track=_src_script(s, "track.js")
+    if consent and not re.search(r"\bdefer\b", consent.group(0), re.I):
+        s=s[:consent.start()]+_defer_script(consent.group(1), "consent.js")+s[consent.end():]
+        consent=_src_script(s, "consent.js")
+        track=_src_script(s, "track.js")
+    if consent and track and consent.start()>track.start():
+        tag=consent.group(0)
+        s=s[:consent.start()]+s[consent.end():]
+        track=_src_script(s, "track.js")
+        s=s[:track.start()]+tag+s[track.start():]
     # TASK-28: shared 12-per-page pagination on listing pages only. A page
     # opts in with a bare data-pg attribute on a list container; the
     # data-pg(?!=) test keeps the homepage out (its inline pager writes

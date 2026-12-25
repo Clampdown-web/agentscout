@@ -815,7 +815,7 @@
   "pricing": "See site"
  },
  "aipozi": {
-  "link": "OK",
+  "link": "Error",
   "name": "Aipozi",
   "pricing": "Open source"
  },
@@ -4063,6 +4063,11 @@
   "link": "OK",
   "name": "Coreflux MQTT",
   "pricing": "See site"
+ },
+ "corehu-gpu-catalog-mcp": {
+  "link": "OK",
+  "name": "CoreHu GPU Catalog MCP",
+  "pricing": "Usage-based"
  },
  "corenexis-api": {
   "link": "OK",
@@ -7519,6 +7524,11 @@
   "name": "HemmaBo Host Booking Engine",
   "pricing": "Open source"
  },
+ "hermes-labs-evidence-review": {
+  "link": "OK",
+  "name": "Hermes Labs Evidence Review",
+  "pricing": "Free"
+ },
  "hesper-atlas-evidence": {
   "link": "OK",
   "name": "Hesper Atlas Evidence",
@@ -7833,6 +7843,11 @@
   "link": "OK",
   "name": "Human Capability Registry",
   "pricing": "See site"
+ },
+ "humans-to-know": {
+  "link": "OK",
+  "name": "Humans to Know",
+  "pricing": "Free"
  },
  "humryk": {
   "link": "OK",
@@ -14025,7 +14040,7 @@
   "pricing": "See site"
  },
  "quiet-failures": {
-  "link": "OK",
+  "link": "Error",
   "name": "Quiet Failures",
   "pricing": "See site"
  },
