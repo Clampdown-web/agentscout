@@ -139,7 +139,12 @@ class SourceRulesTest(unittest.TestCase):
         self.assertEqual(pages.source_outputs("scripts/pack_pages.py"), ("bot-store/", "sitemap.xml"))
         self.assertEqual(pages.source_outputs("build_fonts.py"), pages.BROAD)
         self.assertEqual(pages.source_outputs("build_lastmod.py"), ("sitemap.xml",))
-        self.assertEqual(pages.source_outputs("data/lastmod.json"), ("sitemap.xml",))
+        # Generated build state, not authored sources (PR #442): the
+        # builders stay paired, the state files do not.
+        self.assertIsNone(pages.source_outputs("data/lastmod.json"))
+        self.assertIsNone(pages.source_outputs("data/trending.json"))
+        self.assertEqual(pages.source_outputs("build_trending.py"), ("trending.html", "index.html"))
+        self.assertTrue(pages.is_refresh_generated("data/trending.json"))
 
     def test_lookalike_host_is_not_a_tool_slug(self) -> None:
         self.assertEqual(pages.tool_slug_from_url(f"{SITE}/tools/kurodyne.html"), "kurodyne")
@@ -783,6 +788,66 @@ class ProofWaiverTest(unittest.TestCase):
         self.assertEqual(len(failures), 1)
         self.assertIn("build_fonts.py", failures[0])
         self.assertIn("does not update the pages", failures[0])
+
+    # scripts/pack_pages.py has a real PROOF_COMMANDS entry: it runs as
+    # a script and regenerates bot-store/<slug>/ pages. The fixture
+    # mimics that shape so the registered command and its "bot-store"
+    # diff pathspec waive a byte-identical rebuild (TASK-73's
+    # fallback-only fix, PR #442) and keep the failure when a pack
+    # page would actually change.
+    PACK_PAGE = "<!doctype html><html><body><p>pack 24.9 KB</p></body></html>\n"
+    PACK_BUILDER_V1 = (
+        "from pathlib import Path\n"
+        f"Path('bot-store/demo').mkdir(parents=True, exist_ok=True)\n"
+        f"Path('bot-store/demo/index.html').write_text({PACK_PAGE!r}, encoding='utf-8')\n"
+    )
+    PACK_BUILDER_V2_SAME = (
+        "from pathlib import Path\n\n\n"
+        "def _write():\n"
+        f"    Path('bot-store/demo/index.html').write_text({PACK_PAGE!r}, encoding='utf-8')\n\n\n"
+        "Path('bot-store/demo').mkdir(parents=True, exist_ok=True)\n"
+        "_write()\n"
+    )
+    PACK_BUILDER_V2_CHANGED = PACK_BUILDER_V2_SAME.replace("24.9 KB", "25.1 KB")
+
+    def _seed_pack_pages(self) -> None:
+        self.repo.write("README.md", "seed\n")
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.write("scripts/pack_pages.py", self.PACK_BUILDER_V1)
+        self.repo.write("bot-store/demo/index.html", self.PACK_PAGE)
+        self.repo.commit("seed pack fixture", YESTERDAY_STAMP)
+
+    def test_pack_pages_identical_rebuild_passes(self) -> None:
+        self._seed_pack_pages()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("scripts/pack_pages.py", self.PACK_BUILDER_V2_SAME)
+        self.repo.commit("pack_pages fallback, same pages", TODAY_STAMP)
+        self.assertEqual(self._failures(), [])
+
+    def test_pack_pages_changed_rebuild_fails(self) -> None:
+        self._seed_pack_pages()
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("scripts/pack_pages.py", self.PACK_BUILDER_V2_CHANGED)
+        self.repo.commit("pack_pages now writes different pages", TODAY_STAMP)
+        failures = self._failures()
+        self.assertEqual(len(failures), 1)
+        self.assertIn("scripts/pack_pages.py", failures[0])
+        self.assertIn("does not update the pages", failures[0])
+
+    def test_generated_state_data_only_passes(self) -> None:
+        # A refresh rebuild updating data/lastmod.json and
+        # data/trending.json while sitemap/trending/index stay
+        # byte-identical is not a pairing failure (PR #442).
+        self.repo.write("README.md", "seed\n")
+        self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.write("data/lastmod.json", "{}\n")
+        self.repo.write("data/trending.json", '{"tools": []}\n')
+        self.repo.commit("seed", YESTERDAY_STAMP)
+        self.repo.git("checkout", "-b", "pr")
+        self.repo.write("data/lastmod.json", '{"https://agentscouthq.com/": "2026-11-18"}\n')
+        self.repo.write("data/trending.json", '{"tools": [{"slug": "demo"}]}\n')
+        self.repo.commit("rebuild state only", TODAY_STAMP)
+        self.assertEqual(self._failures(), [])
 
 
 class LiveCheckTest(unittest.TestCase):

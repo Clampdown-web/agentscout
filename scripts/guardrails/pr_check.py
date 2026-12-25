@@ -110,6 +110,17 @@ PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
         ["python3", "scripts/guardrails/proof_badges.py", "{base}", "{head}"],
         ["tools"],
     ),
+    # scripts/pack_pages.py regenerates only the 25 bot-store/<slug>/
+    # pack pages (write_pack_pages); running it as a script keeps the
+    # build_extras atexit search-index hook off (argv[0] contains
+    # "scripts/"). Its inputs are the committed catalog/copy data and
+    # the ZIP inventory it rebuilds into gitignored private staging, so
+    # a fallback-only fix (TASK-73) whose pages already match main
+    # proves byte-identical, while any real page change fails closed.
+    "scripts/pack_pages.py": (
+        ["python3", "scripts/pack_pages.py"],
+        ["bot-store"],
+    ),
 }
 PROOF_TIMEOUT_SECONDS = 300
 
