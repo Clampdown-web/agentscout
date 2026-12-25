@@ -761,9 +761,6 @@
         "description": {
          "type": "string"
         },
-        "zip": {
-         "type": "string"
-        },
         "regular_price_usd": {
          "type": "integer"
         },

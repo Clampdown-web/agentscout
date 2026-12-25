@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-25T13:48:49.629Z",
+ "updated": "2026-12-25T22:04:38.182Z",
  "tools": {
   "agent-swipe-file": {
    "count": 1,
@@ -33,6 +33,11 @@
   },
   "codeboarding": {
    "count": 2,
+   "avg": 5,
+   "reviews": []
+  },
+  "corehu-gpu-catalog-mcp": {
+   "count": 1,
    "avg": 5,
    "reviews": []
   },
