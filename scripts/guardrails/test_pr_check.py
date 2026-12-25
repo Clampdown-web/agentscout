@@ -789,32 +789,63 @@ class ProofWaiverTest(unittest.TestCase):
         self.assertIn("build_fonts.py", failures[0])
         self.assertIn("does not update the pages", failures[0])
 
-    # scripts/pack_pages.py has a real PROOF_COMMANDS entry: it runs as
-    # a script and regenerates bot-store/<slug>/ pages. The fixture
-    # mimics that shape so the registered command and its "bot-store"
-    # diff pathspec waive a byte-identical rebuild (TASK-73's
-    # fallback-only fix, PR #442) and keep the failure when a pack
-    # page would actually change.
+    # scripts/pack_pages.py has a real PROOF_COMMANDS entry via
+    # proof_pack_pages.py: a clean checkout has no role ZIPs (public
+    # copies removed, private staging gitignored), so the wrapper
+    # builds them into .bot-zips-private/roles/ before regenerating
+    # the bot-store/<slug>/ pages, and restores the tracked pack
+    # dirs/catalog the ZIP build rewrites. The fixture seeds the
+    # REAL wrapper with stub builders: build_25_agent_packs writes a
+    # demo ZIP of exactly 25460 bytes (24.9 KB, like accountant.zip)
+    # and dirties tracked files; pack_pages reads the built ZIP's
+    # size (or "see the ZIP after build" when absent, the failure
+    # Grok caught on PR #445). No ZIP is pre-seeded, so a waiver
+    # here proves the wrapper built it.
     PACK_PAGE = "<!doctype html><html><body><p>pack 24.9 KB</p></body></html>\n"
+    PACK_CATALOG_STUB = "AGENTS = [{'slug': 'demo'}]\n"
+    PACK_ZIP_BUILDER_STUB = (
+        "from pathlib import Path\n"
+        "def build():\n"
+        "    zips = Path('.bot-zips-private/roles')\n"
+        "    zips.mkdir(parents=True, exist_ok=True)\n"
+        "    (zips / 'demo.zip').write_bytes(b'x' * 25460)\n"
+        "    dest = Path('bot-packages/25-agent-packs/demo')\n"
+        "    dest.mkdir(parents=True, exist_ok=True)\n"
+        "    (dest / 'keep.txt').write_text('rebuilt\\n', encoding='utf-8')\n"
+        "    Path('data/agent-packs-25.json').write_text('rebuilt\\n', encoding='utf-8')\n"
+    )
     PACK_BUILDER_V1 = (
         "from pathlib import Path\n"
-        f"Path('bot-store/demo').mkdir(parents=True, exist_ok=True)\n"
-        f"Path('bot-store/demo/index.html').write_text({PACK_PAGE!r}, encoding='utf-8')\n"
+        "def write_pack_pages():\n"
+        "    zpath = Path('.bot-zips-private/roles/demo.zip')\n"
+        "    size = zpath.stat().st_size if zpath.is_file() else 0\n"
+        "    kb = f'{size / 1024:.1f} KB' if size else 'see the ZIP after build'\n"
+        "    out = Path('bot-store/demo')\n"
+        "    out.mkdir(parents=True, exist_ok=True)\n"
+        "    (out / 'index.html').write_text(f'<!doctype html><html><body><p>pack {kb}</p></body></html>\\n', encoding='utf-8')\n"
+        "    return ['demo']\n"
     )
-    PACK_BUILDER_V2_SAME = (
-        "from pathlib import Path\n\n\n"
-        "def _write():\n"
-        f"    Path('bot-store/demo/index.html').write_text({PACK_PAGE!r}, encoding='utf-8')\n\n\n"
-        "Path('bot-store/demo').mkdir(parents=True, exist_ok=True)\n"
-        "_write()\n"
+    PACK_BUILDER_V2_SAME = PACK_BUILDER_V1.replace(
+        "def write_pack_pages():", "def _write():"
+    ) + "\n\ndef write_pack_pages():\n    return _write()\n"
+    PACK_BUILDER_V2_CHANGED = PACK_BUILDER_V2_SAME.replace(
+        "size / 1024", "size / 1000"
     )
-    PACK_BUILDER_V2_CHANGED = PACK_BUILDER_V2_SAME.replace("24.9 KB", "25.1 KB")
 
     def _seed_pack_pages(self) -> None:
         self.repo.write("README.md", "seed\n")
         self.repo.write("sitemap.xml", sitemap([]))
+        self.repo.write(".gitignore", ".bot-zips-private/\n__pycache__/\n")
+        self.repo.write(
+            "scripts/guardrails/proof_pack_pages.py",
+            (HERE / "proof_pack_pages.py").read_text(encoding="utf-8"),
+        )
+        self.repo.write("scripts/agent_pack_catalog.py", self.PACK_CATALOG_STUB)
+        self.repo.write("scripts/build_25_agent_packs.py", self.PACK_ZIP_BUILDER_STUB)
         self.repo.write("scripts/pack_pages.py", self.PACK_BUILDER_V1)
         self.repo.write("bot-store/demo/index.html", self.PACK_PAGE)
+        self.repo.write("bot-packages/25-agent-packs/demo/keep.txt", "original\n")
+        self.repo.write("data/agent-packs-25.json", "original\n")
         self.repo.commit("seed pack fixture", YESTERDAY_STAMP)
 
     def test_pack_pages_identical_rebuild_passes(self) -> None:
@@ -823,6 +854,12 @@ class ProofWaiverTest(unittest.TestCase):
         self.repo.write("scripts/pack_pages.py", self.PACK_BUILDER_V2_SAME)
         self.repo.commit("pack_pages fallback, same pages", TODAY_STAMP)
         self.assertEqual(self._failures(), [])
+        # The wrapper built the ZIP (none was seeded) and restored the
+        # tracked files the ZIP build rewrote: tree stays clean.
+        self.assertTrue(
+            (self.repo.path / ".bot-zips-private/roles/demo.zip").is_file()
+        )
+        self.assertEqual(self.repo.git("status", "--porcelain"), "")
 
     def test_pack_pages_changed_rebuild_fails(self) -> None:
         self._seed_pack_pages()

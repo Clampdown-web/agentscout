@@ -111,14 +111,18 @@ PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
         ["tools"],
     ),
     # scripts/pack_pages.py regenerates only the 25 bot-store/<slug>/
-    # pack pages (write_pack_pages); running it as a script keeps the
-    # build_extras atexit search-index hook off (argv[0] contains
-    # "scripts/"). Its inputs are the committed catalog/copy data and
-    # the ZIP inventory it rebuilds into gitignored private staging, so
-    # a fallback-only fix (TASK-73) whose pages already match main
-    # proves byte-identical, while any real page change fails closed.
+    # pack pages (write_pack_pages), but a clean CI checkout has no
+    # role ZIPs (public copies removed in TASK-72; private staging is
+    # gitignored), so the pages' ZIP inventory/fileSize would rebuild
+    # as "see the ZIP after build". proof_pack_pages.py builds the 25
+    # ZIPs into .bot-zips-private/roles/ first (restoring the tracked
+    # pack dirs/catalog it touches), then regenerates the pages;
+    # argv[0] contains "scripts/", so the build_extras atexit
+    # search-index hook stays off. A fallback-only fix (TASK-73) whose
+    # pages already match main proves byte-identical, while any real
+    # page change fails closed.
     "scripts/pack_pages.py": (
-        ["python3", "scripts/pack_pages.py"],
+        ["python3", "scripts/guardrails/proof_pack_pages.py"],
         ["bot-store"],
     ),
 }
