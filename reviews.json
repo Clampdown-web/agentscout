@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-26T12:55:15.473Z",
+ "updated": "2026-12-26T19:50:07.696Z",
  "tools": {
   "agent-swipe-file": {
    "count": 1,
@@ -39,7 +39,15 @@
   "corehu-gpu-catalog-mcp": {
    "count": 1,
    "avg": 5,
-   "reviews": []
+   "reviews": [
+    {
+     "id": "5a2d0df5-3a31-474a-ba8d-1fa24e396a9b",
+     "name": "Jing Jing",
+     "stars": 5,
+     "text": "CoreHu GPU Catalog MCP 非常实用：可以直接搜索实时 GPU 报价、比较小时价格并估算任务成本，公开目录无需登录即可使用。租用或删除机器还需要在控制台二次确认，权限设计让人放心，按秒计费也很灵活！",
+     "ts": 1798221117575
+    }
+   ]
   },
   "don-t-be-michael": {
    "count": 1,

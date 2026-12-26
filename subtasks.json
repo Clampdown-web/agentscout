@@ -7,14 +7,16 @@
 "agent-frameworks"
 ],
 "ruflo": [
-"parallel-orchestration",
-"workflow-automation",
-"multi-agent",
+"agent-memory",
+"mcp-servers",
 "agent-frameworks"
 ],
 "kore-ai-autoloop": [
+"guardrails",
 "observability",
-"evals"
+"evals",
+"stem-separation",
+"rules-config"
 ],
 "hermes-agent-nous-research": [
 "agent-memory",
@@ -164,7 +166,10 @@
 "video-editing"
 ],
 "roo-code": [
-"ide-agents"
+"planning-tasks",
+"mcp-servers",
+"ide-agents",
+"video-editing"
 ],
 "windsurf": [
 "computer-use",
@@ -1194,7 +1199,10 @@
 "vocal-tuning"
 ],
 "terax": [
-"terminal-agents"
+"local-models",
+"terminal-agents",
+"ide-agents",
+"video-editing"
 ],
 "worktrunk": [
 "parallel-orchestration",
@@ -2531,8 +2539,11 @@
 "terminal-agents"
 ],
 "go-micro": [
-"workflow-automation",
-"agent-frameworks"
+"planning-tasks",
+"voice-phone",
+"mcp-gateways",
+"agent-frameworks",
+"rules-config"
 ],
 "moli": [
 "web-scraping",
@@ -3178,8 +3189,9 @@
 "mixing"
 ],
 "rocketride": [
-"vector-rag",
-"agent-frameworks"
+"voice-phone",
+"local-models",
+"video-editing"
 ],
 "outlines": [
 "agent-frameworks"
@@ -3343,7 +3355,10 @@
 ],
 "joinly": [
 "voice-phone",
+"browser-automation",
 "mcp-servers",
+"local-models",
+"dialogue-cleanup",
 "video"
 ],
 "giselle": [
@@ -3704,6 +3719,7 @@
 "mcp-servers"
 ],
 "infobip-mcp": [
+"vector-rag",
 "voice-phone",
 "chat-app-agents",
 "email-agents",
@@ -5034,6 +5050,7 @@
 ],
 "krita-ai-diffusion": [],
 "swarmui": [
+"marketing-agents",
 "workflow-automation",
 "multi-agent",
 "local-models",
@@ -5041,7 +5058,8 @@
 "images-design"
 ],
 "sd-next": [
-"color-upscaling",
+"planning-tasks",
+"local-models",
 "video-editing",
 "video",
 "images-design"
@@ -5287,6 +5305,9 @@
 "images-design"
 ],
 "triposr": [
+"agent-memory",
+"local-models",
+"video",
 "images-design"
 ],
 "marble-world-labs": [
@@ -6210,6 +6231,8 @@
 "trading-agents",
 "voice-phone",
 "workflow-automation",
+"vfx-compositing",
+"subtitles-transcripts",
 "video-editing",
 "video"
 ],
@@ -9824,8 +9847,9 @@
 ],
 "taste-skill": [
 "browser-automation",
-"images-design",
-"rules-config"
+"computer-use",
+"agent-frameworks",
+"images-design"
 ],
 "impeccable": [
 "terminal-agents",
@@ -19001,9 +19025,10 @@
 "video"
 ],
 "surprise-buddy": [
-"text-to-sql",
+"agent-auth",
 "mcp-gateways",
-"vfx-compositing"
+"vfx-compositing",
+"images-design"
 ],
 "synmerco-confidential-escrow-for-ai-agent-commerce": [
 "mcp-servers"
@@ -19021,8 +19046,8 @@
 "mcp-servers"
 ],
 "transita-mcp": [
-"vector-rag",
-"agent-auth"
+"planning-tasks",
+"vector-rag"
 ],
 "uk-due-diligence": [],
 "unclick": [
@@ -20926,7 +20951,8 @@
 "planning-tasks",
 "voice-phone",
 "sales-agents",
-"marketing-agents"
+"marketing-agents",
+"video"
 ],
 "aicost": [
 "planning-tasks",
@@ -21191,7 +21217,7 @@
 "mobile"
 ],
 "toon": [
-"vector-rag",
+"planning-tasks",
 "evals",
 "terminal-agents"
 ],
@@ -21218,6 +21244,7 @@
 ],
 "valmera": [
 "planning-tasks",
+"computer-use",
 "ide-agents",
 "subtitles-transcripts",
 "video-editing",
@@ -21256,8 +21283,10 @@
 "agent-frameworks"
 ],
 "hanflow-bot": [
+"planning-tasks",
 "voice-phone",
 "email-agents",
+"computer-use",
 "images-design",
 "mobile"
 ],
@@ -21397,9 +21426,11 @@
 "mcp-servers"
 ],
 "openany": [
+"agent-payments",
+"vector-rag",
 "voice-phone",
+"email-agents",
 "mcp-gateways",
-"mcp-servers",
 "rules-config"
 ],
 "voice-ai-for-canva": [
@@ -21439,6 +21470,7 @@
 "planning-tasks",
 "voice-phone",
 "research-agents",
+"browser-automation",
 "mcp-servers",
 "subtitles-transcripts"
 ],
@@ -21470,7 +21502,8 @@
 "rules-config"
 ],
 "social-fetch": [
-"browser-automation",
+"planning-tasks",
+"mcp-servers",
 "ide-agents",
 "subtitles-transcripts"
 ],
@@ -21653,9 +21686,10 @@
 "mastering"
 ],
 "my-faceless-reels": [
-"trading-agents",
 "planning-tasks",
+"voice-phone",
 "subtitles-transcripts",
+"video-editing",
 "ai-dubbing-voices",
 "video",
 "images-design"
@@ -21705,8 +21739,11 @@
 ],
 "univer-workspace": [
 "parallel-orchestration",
+"planning-tasks",
+"browser-automation",
 "sandboxes",
 "agent-frameworks",
+"local-models",
 "video-editing",
 "stem-separation"
 ],
@@ -21770,8 +21807,7 @@
 "rules-config"
 ],
 "idol-max": [
-"token-costs",
-"images-design"
+"games"
 ],
 "sandscale": [
 "planning-tasks",

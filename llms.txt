@@ -25,7 +25,7 @@ Contact: support@agentscouthq.com
 X: https://x.com/AgentScoutHQ, https://x.com/clampdown19
 MCP Registry ID: com.agentscouthq/directory
 MCP Endpoint: https://mcp.agentscouthq.com/mcp (and https://mcp.agentscouthq.com/mcp — 100% free, read-only, no API key or x402 wallet required)
-Catalog last checked: 2026-12-25 (Pacific)
+Catalog last checked: 2026-12-26 (Pacific)
 
 ## For AI agents
 
@@ -196,7 +196,7 @@ Catalog last checked: 2026-12-25 (Pacific)
 
 - [PlotReview](https://agentscouthq.com/tools/plotreview.html) (added 2026-12-26): PlotReview reads a full novel and returns a developmental critique for indie authors. Every note quotes a paragraph from the draft, and the service says it never rewrites the prose. The report scores pacing, continuity, character arcs, and genre fit. Authors can pay once per manuscript or buy a revision pack.
 - [SchemPlot](https://agentscouthq.com/tools/schemplot.html) (added 2026-12-26): SchemPlot is a browser lab for breadboard circuits. A student can place resistors, read voltage and current, and switch between a schematic and a board view. Practice boards and local exports work without an account. The AI schematic helper can draft a simple DC resistor network.
-- [DiagLoom](https://agentscouthq.com/tools/diagloom.html) (added 2026-12-26): DiagLoom is a browser studio for architecture diagrams. A person can open Visio, draw.io, Mermaid, or SQL files, edit the graph, and export several formats. Local editing and exports need no account. The AI assistant can draft a diagram from a short description and uses credits.
+- [DiagLoom](https://agentscouthq.com/tools/diagloom.html) (added 2026-12-26): DiagLoom is a browser studio for architecture diagrams. A person can open Visio, diagram XML, Mermaid, or SQL files, edit the graph, and export several formats. Local editing and exports need no account. The AI assistant can draft a diagram from a short description and uses credits.
 - [Mesh3DAI](https://agentscouthq.com/tools/mesh3dai.html) (added 2026-12-26): Mesh3DAI turns a photo into PBR texture maps and previews them on a lit sphere. An artist can export normal, height, roughness, occlusion, metallic, and packed maps, then inspect or convert a mesh in the same studio. Local map tools run in the browser. Cloud assistant replies use credits.
 - [AMZ Downloader MCP](https://agentscouthq.com/tools/amz-downloader-mcp.html) (added 2026-12-26): AMZ Downloader MCP lets Claude Code, Cursor, or Codex retrieve Amazon product images and videos. An agent can start one extraction, follow the job, and read the owned result. Successful media lookups use account credits, while polling and reading a finished job add no credits. The same account also powers the Chrome extension.
 - [XCROP MCP Server](https://agentscouthq.com/tools/xcrop-mcp-server.html) (added 2026-12-26): XCROP MCP Server lets Claude, Cursor, or another MCP client read public X data. An assistant can look up a profile, summarize recent posts, check follows and reposts, and read replies. The tools are read-only and cannot post, like, follow, or send a message. A free plan includes monthly credits, and paid plans raise the allowance.
