@@ -645,7 +645,7 @@
  ],
  "tools/openany.html": [
   null,
-  "OpenAny is a pay-as-you-go marketplace of models, APIs and data for agents, with an MCP connection. No subscription. New accounts can receive $0.10 in credits."
+  "OpenAny (openany.si) is a pay-as-you-go MCP server for models, APIs and data among MCP servers. No subscription. New accounts get $0.10 credit (was $0.50)."
  ],
  "tools/professionalheadshot-io.html": [
   null,
@@ -669,11 +669,11 @@
  ],
  "tools/social-fetch.html": [
   null,
-  "Social Fetch lets Cursor, Claude and other clients look up public social data. Start with 100 free credits, then pay as you go or from $29 a month."
+  "Social Fetch connects Cursor, Claude and MCP servers via OAuth or stdio for public social data. Start with 100 free credits, then pay as you go or $29/mo."
  ],
  "tools/surprise-buddy.html": [
   null,
-  "Surprise Buddy is a free, public Model Context Protocol server for country-specific gift ideas. No sign-in. Each result is a real product card."
+  "Surprise Buddy is a free, public Model Context Protocol server listed under MCP servers for country-specific gift ideas. No sign-in; real product cards."
  ],
  "tools/swarmui.html": [
   null,
@@ -701,11 +701,11 @@
  ],
  "tools/tradingagents.html": [
   null,
-  "TradingAgents is an Apache-2.0 multi-agent framework for market research, with a hosted API and an MCP server. No public rate card was on the homepage."
+  "TradingAgents is an Apache-2.0 multi-agent framework for market research with an MCP server for Claude, Claude Code and Codex. No public rate card listed."
  ],
  "tools/transita-mcp.html": [
   null,
-  "Transita MCP is a streamable HTTP connector for visa routes, with no sign-in. The read-only tools are free. A checklist and 30-day plan on the site is $9."
+  "Transita MCP is a streamable HTTP connector in MCP servers for visa routes, no sign-in. Read-only tools are free; a checklist and 30-day plan is $9."
  ],
  "tools/triposr.html": [
   null,
