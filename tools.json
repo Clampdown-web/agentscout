@@ -68,9 +68,9 @@
     "github_stars": 85064,
     "repo": "ruvnet/ruflo",
     "use_cases": [
-      "build multi-agent systems",
       "build an agent",
-      "automate workflows"
+      "connect tools via MCP",
+      "give agents memory"
     ],
     "slug": "ruflo",
     "logo": "assets/logos/ruflo.png",
@@ -928,7 +928,8 @@
     "github_stars": 24216,
     "repo": "RooCodeInc/Roo-Code",
     "use_cases": [
-      "write code"
+      "write code",
+      "connect tools via MCP"
     ],
     "slug": "roo-code",
     "logo": "assets/logos/roo-code.png",
@@ -8383,7 +8384,8 @@
     "verified": "2026-12-01",
     "pricing_detail": "Open source under Apache 2.0. No account and no telemetry, according to the README. You pay any model provider whose key you add. Checked 3 Dec 2026.",
     "use_cases": [
-      "write code"
+      "write code",
+      "sales & support"
     ],
     "website": "https://terax.app/",
     "github": "https://github.com/crynta/terax-ai",
@@ -18708,8 +18710,9 @@
     "copy_source": "unknown",
     "pricing_detail": "Open source under Apache 2.0. No paid plan for the framework was listed on the site or in the repository. Checked 3 Dec 2026.",
     "use_cases": [
+      "write code",
       "build an agent",
-      "automate workflows"
+      "voice & phone calls"
     ],
     "website": "https://go-micro.dev/",
     "github": "https://github.com/micro/go-micro",
@@ -22801,7 +22804,8 @@
     "copy_source": "unknown",
     "pricing_detail": "The engine is MIT. Running it yourself is marked free. RocketRide Cloud is marked live, and no dollar rate card was in the README on 3 Dec 2026. Checked 3 Dec 2026.",
     "use_cases": [
-      "build an agent"
+      "build an agent",
+      "voice & phone calls"
     ],
     "website": "https://rocketride.ai/",
     "github": "https://github.com/rocketride-org/rocketride-server",
@@ -23911,8 +23915,9 @@
     "copy_source": "unknown",
     "pricing_detail": "Open source under MIT. You run it yourself with Docker. A managed cloud is offered, and no rate card was on the homepage or in the README. Checked 3 Dec 2026.",
     "use_cases": [
-      "voice & phone calls",
-      "connect tools via MCP"
+      "write code",
+      "automate the browser",
+      "voice & phone calls"
     ],
     "website": "https://joinly.ai/",
     "github": "https://github.com/joinly-ai/joinly",
@@ -26538,9 +26543,9 @@
     "copy_source": "unknown",
     "pricing_detail": "The documentation repository is MIT. An Infobip account is required, and the README says a free trial is available. No per-message price was in that README. Checked 3 Dec 2026.",
     "use_cases": [
+      "write code",
       "voice & phone calls",
-      "connect tools via MCP",
-      "sales & support"
+      "connect tools via MCP"
     ],
     "website": "https://www.infobip.com/",
     "github": "https://github.com/infobip/mcp",
@@ -41833,7 +41838,9 @@
     "copy_source": "unknown",
     "pricing_detail": "Free to use. No Hypit seat price, per-render fee or added watermark, according to the README. Model services you connect are billed by those services. The licence is a modified Apache 2.0. The homepage also marks a hosted Pro as free for a limited time. Checked 3 Dec 2026.",
     "use_cases": [
-      "edit video"
+      "edit video",
+      "visual effects",
+      "subtitles & transcripts"
     ],
     "website": "https://hypit.ai/",
     "github": "https://github.com/hypit-ai/hypit",
@@ -65314,7 +65321,7 @@
     "use_cases": [
       "write code",
       "automate the browser",
-      "research the web"
+      "build an agent"
     ],
     "website": "https://www.tasteskill.dev/",
     "github": "https://github.com/Leonxlnx/taste-skill",
@@ -148158,6 +148165,7 @@
     "copy_source": "unknown",
     "pricing_detail": "Free to use. No authentication. The agents page does not list a paid plan for the MCP server. Checked 3 Dec 2026.",
     "use_cases": [
+      "research the web",
       "connect tools via MCP"
     ],
     "website": "https://www.surprise-buddy.com/en",
@@ -148287,6 +148295,8 @@
     "copy_source": "unknown",
     "pricing_detail": "The MCP tools, resources and guided prompts are free and need no sign-in. A full document checklist and 30-day action plan on the website is $9, with a 30-day money-back. The server code is MIT. Checked 3 Dec 2026.",
     "use_cases": [
+      "write code",
+      "research the web",
       "connect tools via MCP"
     ],
     "website": "https://transita.app/mcp",
@@ -161414,7 +161424,7 @@
     "copy_source": "unknown",
     "pricing_detail": "Open source under MIT. There is no paid plan for the format. Checked 3 Dec 2026.",
     "use_cases": [
-      "agent infra"
+      "write code"
     ],
     "website": "https://toonformat.dev/",
     "github": "https://github.com/toon-format/toon",
@@ -161783,7 +161793,7 @@
     "use_cases": [
       "write code",
       "automate the browser",
-      "voice & phone calls"
+      "control a computer"
     ],
     "website": "https://hanflowbot.com/",
     "github": "",
@@ -162965,9 +162975,9 @@
     "copy_source": "maker",
     "pricing_detail": "Free: 60 voice minutes a month, no card. Starter $59 a month or $590 a year, Growth $199 a month or $1,990 a year, Business $375 a month or $3,750 a year. Paid plans include a 14-day trial with no card. Checked 3 Dec 2026.",
     "use_cases": [
+      "automate the browser",
       "research the web",
-      "voice & phone calls",
-      "connect tools via MCP"
+      "voice & phone calls"
     ],
     "website": "https://www.hifrank.ai/",
     "github": "",
@@ -163185,8 +163195,6 @@
     "copy_source": "maker",
     "pricing_detail": "100 free credits to start. Pay as you go: $59 one-time for 25,000 credits ($2.36 per 1,000), and those credits do not expire. Starter $29 a month, Growth $79 a month, Scale $225 a month, Enterprise custom. A Pro line is shown from $999 a month. Yearly billing saves 10 percent. Checked 3 Dec 2026.",
     "use_cases": [
-      "write code",
-      "automate the browser",
       "connect tools via MCP"
     ],
     "website": "https://www.socialfetch.dev/",
@@ -164373,7 +164381,7 @@
     "copy_source": "maker",
     "pricing_detail": "Starter $20 a month (up to 15 videos, 150 credits), Pro $35 (30 videos, 300 credits), Studio $59 (60 videos, 600 credits), Agency $265 (330 videos, 3,300 credits). Yearly billing is shown as 30 percent off. No $0 plan was in that block. Checked 3 Dec 2026.",
     "use_cases": [
-      "generate video",
+      "edit video",
       "subtitles & transcripts",
       "voiceover"
     ],
@@ -164453,7 +164461,8 @@
     "copy_source": "maker",
     "pricing_detail": "Models whose names end in :free cost nothing, at about one request a minute. Paid models are pay as you go from a $1 top-up, and that credit does not expire. One OpenAI-compatible key. Checked 3 Dec 2026.",
     "use_cases": [
-      "write code"
+      "write code",
+      "automate workflows"
     ],
     "website": "https://unorouter.com/en",
     "github": "",
@@ -164645,6 +164654,7 @@
     "copy_source": "unknown",
     "pricing_detail": "The workspace repository is Apache-2.0. A local trial can use the bundled development licence. A public hostname needs a Univer Office SDK licence. SDK prices are on the maker's pricing page and are not copied here. Checked 3 Dec 2026.",
     "use_cases": [
+      "automate the browser",
       "build an agent"
     ],
     "website": "https://space.univer.ai/",
@@ -165437,7 +165447,6 @@
     "pricing_detail": "MIT. The README does not list a price for the skills. The skill explorer linked there lists 175 skills. Checked 3 Dec 2026.",
     "use_cases": [
       "write code",
-      "build an agent",
       "connect tools via MCP"
     ],
     "github": "https://github.com/microsoft/skills",
