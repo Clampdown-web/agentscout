@@ -638,5 +638,21 @@
   "reason": "HTTP 404",
   "first_failed": "2026-12-23",
   "queued_on": "2026-12-25"
+ },
+ {
+  "slug": "aura-historia",
+  "name": "Aura Historia",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-24",
+  "queued_on": "2026-12-26"
+ },
+ {
+  "slug": "backtest-auditor",
+  "name": "Backtest Auditor",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-24",
+  "queued_on": "2026-12-26"
  }
 ]

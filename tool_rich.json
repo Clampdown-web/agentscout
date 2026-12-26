@@ -53538,5 +53538,845 @@
     "facts": {
       "checked": "2026-12-25"
     }
+  },
+  "rozo": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://rozo.ai/",
+      "https://rozo.ai/facts"
+    ],
+    "long": [
+      "Supported coverage includes Ethereum, Arbitrum, Base, BNB Chain, Polygon, Solana, Stellar, and Hyperliquid.",
+      "The facts page says a quote shows the total before any funds move, and nothing is charged for a quote."
+    ],
+    "who": "People who want to pay a crypto invoice or move stablecoins without picking a bridge themselves.",
+    "features": [
+      "Cross-chain stablecoin checkout",
+      "Self-custody wallet with Passkey",
+      "Published fee table",
+      "Agent invoice payment in USDC"
+    ],
+    "faq": [
+      [
+        "What does ROZO Checkout cost?",
+        "The facts page lists a 1 percent crypto service fee on checkout invoices. Checked 26 Dec 2026."
+      ],
+      [
+        "Does ROZO settle to fiat bank accounts?",
+        "No. The facts page says fiat bank settlement is not supported."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "sipiteno": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://sipiteno.com/",
+      "https://sipiteno.com/pricing"
+    ],
+    "long": [
+      "The same tools are available through a remote MCP server for agents that already speak that protocol.",
+      "A compliance pack covers 2,500 requests across 10 compliance APIs and is paid by card."
+    ],
+    "who": "Developers connecting an agent to paid pre-checks and lookups.",
+    "features": [
+      "Free preview on every tool",
+      "Pay-per-call USDC pricing",
+      "MCP access to the same catalog",
+      "Compliance pack for card billing"
+    ],
+    "faq": [
+      [
+        "Do I need an account for pay-per-call?",
+        "The site says pay-per-call needs no API key and no account."
+      ],
+      [
+        "What does a paid call cost?",
+        "The pricing page lists 0.001 to 1.50 dollars per paid call in USDC on Base. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "flipick": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://flipick.com/",
+      "https://flipick.com/pricing"
+    ],
+    "long": [
+      "The studio asks teams to approve the storyboard before a render spends credits.",
+      "Viewer authentication, completion tracking, and call-to-action results are part of the distribution product."
+    ],
+    "who": "Learning, marketing, and customer teams that need on-brand video with proof of who watched.",
+    "features": [
+      "Screenplay and storyboard before render",
+      "Consistent characters and products",
+      "Personal versions for each viewer",
+      "Credit pricing with no seats"
+    ],
+    "faq": [
+      [
+        "Is Flipick a subscription?",
+        "The pricing page says there are no seats and no subscriptions. Teams buy credits."
+      ],
+      [
+        "What does a finished minute cost?",
+        "Base production starts at 3,300 credits per minute. Typical moderate edits run 5,000 to 5,500 credits. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "tour-de-castles": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://tourdecastles.com/",
+      "https://tourdecastles.com/pricing"
+    ],
+    "long": [
+      "A one-day itinerary costs 1 credit, two to four days cost 3 credits, and five days cost 5 credits.",
+      "The public castle pages, maps, routes, and algorithmic planner do not need a paid AI plan."
+    ],
+    "who": "Travelers who want Iberian destination knowledge inside ChatGPT, Claude, or another compatible assistant.",
+    "features": [
+      "Spain and Portugal destination data",
+      "Personal MCP connection",
+      "Free place dossiers and maps",
+      "Travel credits for finished itineraries"
+    ],
+    "faq": [
+      [
+        "Can I use the site without an AI subscription?",
+        "Yes. Destination dossiers, maps, routes, and the on-site planner work without AI credits."
+      ],
+      [
+        "What does Traveller cost?",
+        "The pricing page lists Traveller at 5 euros a month plus VAT. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "daily-offer-deals-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://dailyofferdeals.co.uk/tools/ask-an-expert"
+    ],
+    "long": [
+      "Follow-up questions can narrow results to cheaper items or compare the products already shown.",
+      "The assistant only uses prices the site holds and is told not to invent a discount or stock level."
+    ],
+    "who": "UK shoppers looking for a live deal or a buying-guide answer without creating an account.",
+    "features": [
+      "Live UK retailer deal cards",
+      "Buying-guide answers with links",
+      "No sign-up required",
+      "Daily question limit per visitor"
+    ],
+    "faq": [
+      [
+        "Is the deals assistant free?",
+        "Yes. The page says it is free and there is nothing to sign up for. Checked 26 Dec 2026."
+      ],
+      [
+        "Can it buy a product for me?",
+        "No. Each card links to the retailer's own site, where the shopper buys."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "shuffle": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://www.textshuffle.com/",
+      "https://www.textshuffle.com/llms.txt",
+      "https://www.textshuffle.com/mcp"
+    ],
+    "long": [
+      "Posting photos and videos the owner already has uses no credits.",
+      "The owner reviews the caption, destination, and posting time before anything goes live."
+    ],
+    "who": "Small businesses that want social posts drafted and scheduled with a human approval step.",
+    "features": [
+      "Draft posts from a photo or idea",
+      "Schedule to connected social accounts",
+      "MCP access for Claude and ChatGPT",
+      "Owner approval before publishing"
+    ],
+    "faq": [
+      [
+        "What does Chat Pro cost?",
+        "Shuffle's public notes list Chat Pro at 12.99 dollars a month. Checked 26 Dec 2026."
+      ],
+      [
+        "Can an agent post without approval?",
+        "The MCP guide says the owner checks what the agent can read, change, or spend before approving."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "orion-handoff": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://www.cosmocrat.ai/tools",
+      "https://github.com/OrionArchitekton/orion-handoff"
+    ],
+    "long": [
+      "A handoff records observations and claims. It does not make an old observation current.",
+      "The published release targets CPython on Linux, with the exact combinations listed in the release notes."
+    ],
+    "who": "Developers handing a coding task from one agent session to the next.",
+    "features": [
+      "Immutable task revisions",
+      "Explicit uncertainty in the record",
+      "Local command-line install",
+      "MIT license"
+    ],
+    "faq": [
+      [
+        "Is Orion Handoff free?",
+        "Yes. The GitHub repository is MIT licensed. Checked 26 Dec 2026."
+      ],
+      [
+        "Does a handoff authorize the next action?",
+        "No. The product page says a handoff grants no permission for the next action."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "stemtab": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://www.stemtab.app/en/app"
+    ],
+    "long": [
+      "StemTab can split a song into vocals and accompaniment, or into six parts including guitar, bass, drums, and piano.",
+      "The site says automatic notation is a draft and does not generate guitar tablature."
+    ],
+    "who": "Players and producers who want isolated stems and a score draft they can correct.",
+    "features": [
+      "Two-stem or six-stem separation",
+      "Editable score draft",
+      "PDF, MusicXML, and MIDI export",
+      "On-device apps and a web studio"
+    ],
+    "faq": [
+      [
+        "Does StemTab make guitar tabs?",
+        "No. The FAQ says it produces standard notation and MIDI, not tablature."
+      ],
+      [
+        "Is there a free preview?",
+        "Yes. Each verified email gets a one-time 5-minute web preview. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "hostaihub": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://hostaihub.com/",
+      "https://hostaihub.com/pricing"
+    ],
+    "long": [
+      "The customer pays the model provider directly when they bring their own key.",
+      "A dashboard can start, stop, restart, and rotate the key without a terminal."
+    ],
+    "who": "People who want a hosted personal agent or workflow runner without managing Docker themselves.",
+    "features": [
+      "Managed OpenClaw, Hermes, and n8n hosting",
+      "Private container and SSL subdomain",
+      "Bring-your-own model key",
+      "Daily backups kept for 7 days"
+    ],
+    "faq": [
+      [
+        "Do I need to run a server?",
+        "No. The site says it handles servers, updates, and backups."
+      ],
+      [
+        "What does OpenClaw hosting cost?",
+        "The pricing page lists 10 dollars a month, 100 dollars a year, or 250 dollars lifetime. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "rephrase-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://www.rephraseai.com/"
+    ],
+    "long": [
+      "The free plan allows up to 3,000 characters per rephrase.",
+      "The site says the tool is for clearer writing, not for trying to pass AI detectors."
+    ],
+    "who": "Writers, students, and marketers who want another wording of a draft they already have.",
+    "features": [
+      "Sentence and paragraph rephrase",
+      "Tone and style controls",
+      "Free monthly rephrases",
+      "Pro plan with deeper rewrites"
+    ],
+    "faq": [
+      [
+        "Is Rephrase AI free?",
+        "The free plan includes 3 standard rephrases a month. Checked 26 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "The pricing section lists Pro at 39 dollars a month. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "csfaas-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://www.csfaas.com/resources/mcp",
+      "https://www.csfaas.com/pricing"
+    ],
+    "long": [
+      "The server holds no database credentials. Each call runs as the signed-in user.",
+      "An empty result means nothing in that user's authorized scope, not a missing connection."
+    ],
+    "who": "Compliance and security teams that keep GRC records in CSFaaS.",
+    "features": [
+      "Browser sign-in for MCP clients",
+      "Read-only access by default",
+      "Risk, control, and audit questions",
+      "First workspace user free"
+    ],
+    "faq": [
+      [
+        "Is MCP included in the free plan?",
+        "Yes. The pricing page says the first user includes MCP. Checked 26 Dec 2026."
+      ],
+      [
+        "Can the assistant change records?",
+        "Only after a read and write grant. Changes run as the signed-in user."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "ai-model-tester": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://aimodeltester.com/"
+    ],
+    "long": [
+      "Replies are scored in the browser, and a reload clears the pasted answers.",
+      "The site reported 93.3 percent exact version matches in a 22 Dec 2026 evaluation of 88 model versions."
+    ],
+    "who": "People checking whether a chat app or API is serving the model they expected.",
+    "features": [
+      "Three-prompt fingerprint check",
+      "No API key for chat replies",
+      "API endpoint comparison",
+      "Model database of known versions"
+    ],
+    "faq": [
+      [
+        "Can I test a model without an API key?",
+        "Yes. The page says to send each prompt in a fresh chat and paste the full reply."
+      ],
+      [
+        "Is the public check free?",
+        "The site offers the fingerprint detector with no API key. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "nobi": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://nobi.ai/",
+      "https://nobi.ai/pricing"
+    ],
+    "long": [
+      "A search, a chat question, or a click on a suggestion each counts as one message.",
+      "The agent can hand a shopper to the store team when a question needs a person."
+    ],
+    "who": "E-commerce teams that want site search and product answers in one widget.",
+    "features": [
+      "Semantic product search",
+      "Answers with citations from store pages",
+      "Merchandising pins and hides",
+      "Monthly message bundles"
+    ],
+    "faq": [
+      [
+        "Can I try Nobi for free?",
+        "Yes. The pricing page offers 100 free dashboard messages a month with no credit card. Checked 26 Dec 2026."
+      ],
+      [
+        "What does the smallest paid bundle cost?",
+        "500 messages a month cost 29 dollars. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "autoqain": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://autoqain.com/",
+      "https://autoqain.com/pricing"
+    ],
+    "long": [
+      "AI Fix can propose a locator repair when the interface changes, and a person reviews the diff.",
+      "The free workspace includes 25 AI credits per user each month."
+    ],
+    "who": "Test and engineering teams that want reviewed cases, generated scripts, and run evidence in one workspace.",
+    "features": [
+      "AI-drafted test cases",
+      "Playwright script generation",
+      "Failure evidence with traces",
+      "Free workspace plan"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. The pricing page lists a free workspace with 25 AI credits per user each month. Checked 26 Dec 2026."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 3,999 rupees a month, or 2,499 rupees a month billed yearly. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "slopverse": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://slopverse.ai/"
+    ],
+    "long": [
+      "The game is for adults, and the site says stories can be dark, violent, or romantic without showing nudity.",
+      "An optional table mode keeps a character sheet on screen while the player rolls dice."
+    ],
+    "who": "Adult players looking for a browser story game with video on every turn.",
+    "features": [
+      "Video playback for each turn",
+      "Ready-made worlds or a custom premise",
+      "Free turns with no sign-up",
+      "Paid turn packs"
+    ],
+    "faq": [
+      [
+        "Can I play without signing up?",
+        "Yes. The first 10 turns at the try page need no account. Checked 26 Dec 2026."
+      ],
+      [
+        "What do turn packs cost?",
+        "Packs are 3 dollars for 30 turns, 9 dollars for 100, 20 dollars for 240, and 40 dollars for 500. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "santa-visit-video": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://santavisitvideo.com/"
+    ],
+    "long": [
+      "The service never connects to a real camera. Everything starts from the uploaded photo.",
+      "Most videos are ready in about 10 minutes, and the file stays downloadable for 14 days."
+    ],
+    "who": "Parents making a Christmas morning surprise from a photo of their own home.",
+    "features": [
+      "Indoor, doorbell, or cookies scenes",
+      "Whispered names and gift",
+      "No photos of children required",
+      "Pay-once credit packs"
+    ],
+    "faq": [
+      [
+        "Do you need photos of my kids?",
+        "No. The site asks for a photo of the room or door and the children's first names."
+      ],
+      [
+        "What does one video cost?",
+        "The pricing section lists 7.99 dollars for one video. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "cadcraft": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://cadcraft.io/"
+    ],
+    "long": [
+      "The 2D editor supports DXF and DWG, and the 3D editor exports STEP and STL.",
+      "Guest files stay on the device unless the person signs in and saves them."
+    ],
+    "who": "Makers, students, and drafters who want CAD in a browser with optional AI generation.",
+    "features": [
+      "Free 2D and 3D editors",
+      "AI canvas for drawings and solids",
+      "DXF, STEP, and STL export",
+      "Credit plans for AI generation"
+    ],
+    "faq": [
+      [
+        "Is CADCraft free to use?",
+        "Manual drafting, modeling, and local export cost no credits. Checked 26 Dec 2026."
+      ],
+      [
+        "What does Premium cost?",
+        "The site lists Premium at 39.90 dollars a month. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "musicgo-ai-lyric-generator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://musicgo.org/ai-lyrics-generator"
+    ],
+    "long": [
+      "Generated lyrics are saved to the account so the writer can copy and revise them later.",
+      "The page says AI output is not guaranteed to be unique, so commercial use needs a rights check."
+    ],
+    "who": "Songwriters who want a lyric draft they can edit before recording.",
+    "features": [
+      "Lyrics from a story or theme",
+      "Genre, mood, and rhyme guidance",
+      "20 signup credits",
+      "Text-only lyric output"
+    ],
+    "faq": [
+      [
+        "Does this page generate a sung song?",
+        "No. It returns lyrics as text. A separate MusicGo tool can turn lyrics into a song."
+      ],
+      [
+        "How many free credits do new accounts get?",
+        "The page says Google sign-up includes 20 free credits. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "imagevivid": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://imagevivid.com/",
+      "https://imagevivid.com/pricing"
+    ],
+    "long": [
+      "Scene presets cover general creation, product shots, marketing banners, and social posts.",
+      "The site says it is independent and not affiliated with the underlying model providers."
+    ],
+    "who": "Online sellers and growth teams that need product and campaign visuals without a photo studio.",
+    "features": [
+      "Product and lifestyle scene presets",
+      "Prompt enhancement",
+      "1K to 4K output on paid plans",
+      "Commercial use on paid plans"
+    ],
+    "faq": [
+      [
+        "Can I generate images without an account?",
+        "Prompt enhancement is free for guests. Image generation needs a free account. Checked 26 Dec 2026."
+      ],
+      [
+        "What does Starter cost?",
+        "The pricing page lists Starter at 9 dollars a month. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "xcrop-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://xcrop.io/mcp",
+      "https://xcrop.io/pricing"
+    ],
+    "long": [
+      "MCP calls use the same credits as the REST API, with no separate MCP plan.",
+      "Lists return a small default page so an agent cannot page through a large history on its own."
+    ],
+    "who": "People who want an assistant to read public X posts, profiles, and trends.",
+    "features": [
+      "Read-only X lookups",
+      "Follow, repost, and reply checks",
+      "Free monthly credits",
+      "MCP and REST on one key"
+    ],
+    "faq": [
+      [
+        "Can the MCP server post to X?",
+        "No. The page says the tools only read public X data."
+      ],
+      [
+        "What does the free plan include?",
+        "Starter includes 10,000 credits a month. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "amz-downloader-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://amzdownloader.com/mcp-server",
+      "https://amzdownloader.com/pricing",
+      "https://amzdownloader.com/api"
+    ],
+    "long": [
+      "Product, related, and creator videos stay in separate groups, with source warnings kept in the result.",
+      "Connecting a client and discovering tools does not start a paid extraction."
+    ],
+    "who": "Sellers and developers who need Amazon listing media inside an AI assistant.",
+    "features": [
+      "Product and variant image retrieval",
+      "Product video lookup",
+      "Credit check before extraction",
+      "Shared account with the Chrome extension"
+    ],
+    "faq": [
+      [
+        "Does connecting an agent start an extraction?",
+        "No. The agent must invoke a tool to retrieve media or convert a playlist."
+      ],
+      [
+        "What does Premium cost?",
+        "The pricing page lists Premium at 9.99 dollars a month. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "mesh3dai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://mesh3dai.com/"
+    ],
+    "long": [
+      "The local generator estimates maps from the photo and keeps the file in the tab.",
+      "The assistant can also draft a low-poly OBJ shape from a text description."
+    ],
+    "who": "3D artists and game makers who need texture maps and mesh checks without installing software.",
+    "features": [
+      "Photo to PBR map export",
+      "Lit sphere preview",
+      "Local mesh conversion",
+      "Credit-priced AI drafts"
+    ],
+    "faq": [
+      [
+        "Do local texture maps cost credits?",
+        "No. Sample selection, local map creation, and downloads are free. Checked 26 Dec 2026."
+      ],
+      [
+        "What does an AI reply cost?",
+        "Each successful assistant reply uses 10 credits. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "diagloom": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://diagloom.com/"
+    ],
+    "long": [
+      "Visual edits rewrite the source as Mermaid so the diagram can be reviewed in version control.",
+      "A whiteboard photo can be traced into shapes that export to Visio."
+    ],
+    "who": "Platform, data, and product teams that need editable architecture diagrams.",
+    "features": [
+      "Visio, draw.io, and Mermaid editing",
+      "Local exports with no sign-in",
+      "SQL to diagram",
+      "Credit-priced AI drafts"
+    ],
+    "faq": [
+      [
+        "Can I edit without signing in?",
+        "Yes. Local editing, samples, and file exports work without an account. Checked 26 Dec 2026."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 9.90 dollars a month. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "schemplot": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://schemplot.com/"
+    ],
+    "long": [
+      "The lab models resistors and the source as ideal parts, so bench readings can differ a little.",
+      "KiCad and Gerber viewers open board files in the browser."
+    ],
+    "who": "Students and hobbyists checking a resistor network before they build it.",
+    "features": [
+      "Schematic and breadboard views",
+      "Ideal DC readings",
+      "SVG, JSON, and CSV export",
+      "Free lab with no signup"
+    ],
+    "faq": [
+      [
+        "Is the lab free?",
+        "Yes. The page says the free lab needs no signup. Checked 26 Dec 2026."
+      ],
+      [
+        "Will the ideal current match my bench meter?",
+        "Not exactly. The site says real boards include contact resistance and component tolerances."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
+  },
+  "plotreview": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-26",
+    "sources": [
+      "https://plotreview.com/"
+    ],
+    "long": [
+      "Manuscripts can be uploaded as DOCX, EPUB, text, or Markdown, up to 200,000 words.",
+      "The site says uploaded work is not used for model training and can be deleted on request."
+    ],
+    "who": "Self-published fiction authors who want a first structural read before a human editor.",
+    "features": [
+      "Full-novel developmental report",
+      "Paragraph-quoted notes",
+      "No prose rewrites",
+      "One-time manuscript pricing"
+    ],
+    "faq": [
+      [
+        "Is PlotReview a human editor?",
+        "No. The site says it is an AI analytical report meant to run before a human developmental editor."
+      ],
+      [
+        "What does a full report cost?",
+        "The pricing section lists 39 dollars for a full manuscript critique. Checked 26 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-26"
+    }
   }
 }

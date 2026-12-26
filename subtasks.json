@@ -24698,5 +24698,121 @@
 "text-to-sql",
 "email-agents",
 "sales-agents"
+],
+"rozo": [
+"agent-payments",
+"ai-dubbing-voices"
+],
+"sipiteno": [
+"voice-phone",
+"email-agents",
+"guardrails"
+],
+"flipick": [
+"agent-payments",
+"marketing-agents",
+"fine-tuning",
+"script-tools",
+"storyboards-previs",
+"mastering",
+"video"
+],
+"tour-de-castles": [],
+"daily-offer-deals-ai": [],
+"shuffle": [
+"planning-tasks",
+"token-costs",
+"voice-phone",
+"marketing-agents",
+"video"
+],
+"orion-handoff": [
+"guardrails",
+"local-models",
+"terminal-agents",
+"video-editing"
+],
+"stemtab": [
+"vector-rag",
+"subtitles-transcripts",
+"video-editing",
+"stem-separation",
+"video"
+],
+"hostaihub": [
+"agent-payments",
+"planning-tasks"
+],
+"rephrase-ai": [
+"planning-tasks",
+"email-agents"
+],
+"csfaas-mcp-server": [
+"guardrails",
+"mcp-servers"
+],
+"ai-model-tester": [],
+"nobi": [
+"guardrails",
+"observability"
+],
+"autoqain": [
+"planning-tasks",
+"browser-automation",
+"video-editing"
+],
+"slopverse": [
+"sales-agents",
+"browser-automation",
+"subtitles-transcripts",
+"video",
+"games"
+],
+"santa-visit-video": [
+"guardrails",
+"video-editing",
+"video"
+],
+"cadcraft": [
+"browser-automation",
+"local-models",
+"video-editing"
+],
+"musicgo-ai-lyric-generator": [
+"voice-phone",
+"video-editing"
+],
+"imagevivid": [
+"planning-tasks",
+"color-upscaling",
+"images-design"
+],
+"xcrop-mcp-server": [
+"planning-tasks",
+"mcp-servers"
+],
+"amz-downloader-mcp": [
+"vector-rag",
+"web-scraping",
+"video",
+"images-design"
+],
+"mesh3dai": [
+"browser-automation",
+"local-models"
+],
+"diagloom": [
+"text-to-sql",
+"browser-automation",
+"local-models",
+"video-editing",
+"images-design"
+],
+"schemplot": [
+"browser-automation",
+"local-models"
+],
+"plotreview": [
+"agent-auth"
 ]
 }
