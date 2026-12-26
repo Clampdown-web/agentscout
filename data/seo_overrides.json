@@ -598,5 +598,129 @@
  "tools/framelink-figma-mcp.html": [
   "Framelink Figma MCP: pricing and alternatives · AgentScout",
   "Framelink's MCP server gives Cursor and other coding agents simplified Figma layout data. It is free, MIT licensed, and you can host it yourself."
+ ],
+ "tools/frank-ai-researcher.html": [
+  null,
+  "Frank AI Researcher is a hosted MCP server for customer voice interviews. Free includes 60 minutes a month. Yearly plans are $590, $1,990 and $3,750."
+ ],
+ "tools/go-micro.html": [
+  null,
+  "Go Micro is an open-source Go framework for services that agents can call. It is Apache 2.0, and no paid plan is listed for the framework."
+ ],
+ "tools/hanflow-bot.html": [
+  null,
+  "HanFlow Bot is a desktop assistant for writing, files, email and web tasks. The base plan is $10 a month or $90 a year, and the phone app is included."
+ ],
+ "tools/hypit.html": [
+  null,
+  "Hypit is a free, open-source workflow that lets a coding agent rebuild a short video as an editable template. Model services you connect are billed separately."
+ ],
+ "tools/idol-max.html": [
+  null,
+  "Idol Max turns one image into a downloadable 3D model. Turbo is 10 credits and the fuller pass is 20. Credit packs start at $10 and do not expire."
+ ],
+ "tools/infobip-mcp.html": [
+  null,
+  "Infobip MCP servers let an agent send messages over streamable-HTTP. An Infobip account is required, a free trial is available, and the docs repo is MIT."
+ ],
+ "tools/joinly.html": [
+  null,
+  "joinly is an open-source MCP server that lets an agent join a live meeting. It sits with other MCP servers for calls. The code is MIT."
+ ],
+ "tools/kore-ai-autoloop.html": [
+  null,
+  "Kore AI Autoloop evaluates production agents against business goals, traces failures and rechecks every fix. No separate public price is listed."
+ ],
+ "tools/map-animation-studio.html": [
+  null,
+  "Map Animation Studio makes map videos in the browser. The free plan allows 3 exports a month, up to 30 seconds. Paid prices were not in the page source."
+ ],
+ "tools/microsoft-agent-skills.html": [
+  null,
+  "Microsoft Agent Skills is a free MIT pack of skills, custom agents and AGENTS.md templates for Azure and Microsoft AI Foundry."
+ ],
+ "tools/my-faceless-reels.html": [
+  null,
+  "My Faceless Reels turns a topic or script into a short video with narration and captions. Plans start at $20 a month. Yearly billing is 30 percent off."
+ ],
+ "tools/openany.html": [
+  null,
+  "OpenAny is a pay-as-you-go marketplace of models, APIs and data for agents, with an MCP connection. No subscription. New accounts can receive $0.10 in credits."
+ ],
+ "tools/professionalheadshot-io.html": [
+  null,
+  "Professional Headshot turns selfies into AI headshots. One-time packs start at $29 for 40 photos, with larger sets of 70 and 100."
+ ],
+ "tools/rocketride.html": [
+  null,
+  "RocketRide is an MIT engine for durable agents and pipelines. Running it yourself is free. The hosted cloud is live, and no dollar rate was listed."
+ ],
+ "tools/roo-code.html": [
+  null,
+  "Roo Code, the VS Code agent with architect, code and debug modes, was shut down and its repo archived. The code remains Apache 2.0."
+ ],
+ "tools/ruflo.html": [
+  null,
+  "Ruflo is an MIT agent meta-harness for Claude Code and Codex. Set it up in a project folder, then open Claude Code or another MCP client."
+ ],
+ "tools/sd-next.html": [
+  null,
+  "SD.Next is a free Apache-2.0 web UI for generating and editing images and video with diffusion models on your own machine."
+ ],
+ "tools/social-fetch.html": [
+  null,
+  "Social Fetch lets Cursor, Claude and other clients look up public social data. Start with 100 free credits, then pay as you go or from $29 a month."
+ ],
+ "tools/surprise-buddy.html": [
+  null,
+  "Surprise Buddy is a free, public Model Context Protocol server for country-specific gift ideas. No sign-in. Each result is a real product card."
+ ],
+ "tools/swarmui.html": [
+  null,
+  "SwarmUI is a free MIT web UI for local image and video models, with a simple generate tab and full ComfyUI workflows underneath."
+ ],
+ "tools/task-master.html": [
+  null,
+  "Task Master breaks coding work into tasks for Claude and Cursor over MCP or a command line. The licence is MIT with a Commons Clause."
+ ],
+ "tools/taste-skill.html": [
+  null,
+  "Taste Skill is a free MIT agent skill for company websites: one design system, real photos and a browser check before the page is done."
+ ],
+ "tools/terax.html": [
+  null,
+  "Terax is a small Apache-2.0, terminal-first coding workspace with an AI side panel. No account and no telemetry. You can use your own keys or a local model."
+ ],
+ "tools/the-engine.html": [
+  null,
+  "The Engine combines content, ads and a voice agent named Jessica. A 7-day trial includes 300 credits and no card. Plans start at $197 a month."
+ ],
+ "tools/toon.html": [
+  null,
+  "TOON is an MIT format for putting JSON-style data into a model prompt with fewer tokens. The spec, a command-line tool and a benchmark are free."
+ ],
+ "tools/tradingagents.html": [
+  null,
+  "TradingAgents is an Apache-2.0 multi-agent framework for market research, with a hosted API and an MCP server. No public rate card was on the homepage."
+ ],
+ "tools/transita-mcp.html": [
+  null,
+  "Transita MCP is a streamable HTTP connector for visa routes, with no sign-in. The read-only tools are free. A checklist and 30-day plan on the site is $9."
+ ],
+ "tools/triposr.html": [
+  null,
+  "TripoSR is a free MIT model from Tripo AI and Stability AI that builds a 3D mesh from one image. The README cites under half a second on an A100."
+ ],
+ "tools/univer-workspace.html": [
+  null,
+  "Univer Workspace is an Apache-2.0 office for sheets, docs and slides. Agents edit in a worktree and a person reviews. A public host needs an SDK licence."
+ ],
+ "tools/unorouter.html": [
+  null,
+  "UnoRouter is one OpenAI-compatible key for many chat models. Names ending in :free are free at about one request a minute. Paid use starts with a $1 top-up."
+ ],
+ "tools/valmera.html": [
+  null,
+  "Valmera turns a long talk or podcast into a short and can be driven over MCP. Plus is $15 a month, Pro $50 and Max $100."
  ]
 }
