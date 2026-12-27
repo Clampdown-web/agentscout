@@ -1049,7 +1049,7 @@ def listing_page(path,title,desc,h1,lede,items,crumb,extra="",pre="",more=None):
     nd=sum(1 for x in rows if is_disc(x))
     listed=rows[:60] if path.startswith("categories/") and len(rows)>60 else rows
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B}},
-        {"@type":"ItemList","numberOfItems":len(rows),"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(listed)]},
+        {"@type":"ItemList","numberOfItems":len(listed),"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(listed)]},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":crumb,"item":canon}]}]}
     _sec = '<section class="sheet" style="padding-top:8px;text-align:left">' if path.startswith("categories/") else '<section class="calm">'
     _mcp_cat = path=="categories/mcp-servers.html"

@@ -769,7 +769,7 @@ def write_dashboard(tools):
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "description": desc, "url": canon, "dateModified": (checked[:10] if checked else None)},
         {"@type": "Dataset", "name": "MCP server link status", "description": desc, "url": canon, "dateModified": (checked[:10] if checked else None), "creator": {"@type": "Organization", "name": "AgentScout", "url": B}},
-        {"@type": "ItemList", "name": "MCP server status", "numberOfItems": total, "itemListElement": items},
+        {"@type": "ItemList", "name": "MCP server status", "numberOfItems": len(items), "itemListElement": items},
         {"@type": "BreadcrumbList", "itemListElement": [
             {"@type": "ListItem", "position": 1, "name": "AgentScout", "item": B},
             {"@type": "ListItem", "position": 2, "name": "MCP servers", "item": B + "mcp/"},
