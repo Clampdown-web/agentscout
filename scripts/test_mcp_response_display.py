@@ -185,20 +185,40 @@ class PageTests(unittest.TestCase):
         self.assertFalse(more.is_file())
         page = (ROOT / "categories" / "mcp-servers.html").read_text(encoding="utf-8")
         self.assertIn('src="../pagination.js?v=', page)
+        # TASK-78 caps the initial server-rendered grid at 50 cards and puts
+        # data-total on #cgrid, with <p id="slim-morep"> after the grid.
+        # The pre-rebuild page still renders every card and is followed by <h2>.
         grid = re.search(
-            r'<div class="grid" data-pg id="cgrid">(.*?)</div>\s*<h2',
+            r'<div class="grid" data-pg id="cgrid"([^>]*)>(.*?)</div>\s*(?:<h2|<p id="slim-morep")',
             page,
             re.S,
         )
         self.assertIsNotNone(grid, "categories/mcp-servers.html has no paginated #cgrid")
-        blob = grid.group(1)
-        self.assertGreater(blob.count('data-mcp-health="1">Not yet checked</span>'), 1000)
+        attrs, blob = grid.group(1), grid.group(2)
         self.assertIn('data-resp="0"', blob)
         # Once a server has MIN_PROBES counted checks its card may sort
         # by rate (data-resp="1"). Each such card must carry the rate, a thick
         # enough sample, and the matching "Responded x/n" badge.
         cards = re.findall(r'<a class="card tile"[^>]*data-resp="[01]"[^>]*>.*?</a>', blob, re.S)
-        self.assertGreater(len(cards), 1000)
+        slim = 'id="slim-morep"' in page
+        if slim:
+            total_m = re.search(r'data-total="(\d+)"', attrs)
+            self.assertIsNotNone(total_m, "slim #cgrid is missing data-total")
+            total = int(total_m.group(1))
+            self.assertGreater(total, 1000)
+            self.assertEqual(len(cards), 50)
+            payload = re.search(
+                r'<script type="application/json" id="slim-list">(.*?)</script>',
+                page,
+                re.S,
+            )
+            self.assertIsNotNone(payload, "slim category page is missing #slim-list")
+            spec = json.loads(payload.group(1))
+            self.assertEqual(int(spec.get("total") or 0), total)
+            self.assertGreater(int(spec.get("total") or 0), 1000)
+        else:
+            self.assertGreater(blob.count('data-mcp-health="1">Not yet checked</span>'), 1000)
+            self.assertGreater(len(cards), 1000)
         for card in cards:
             head = card[: card.index(">") + 1]
             badge = BADGE.search(card)

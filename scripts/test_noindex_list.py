@@ -24,7 +24,7 @@ class T(unittest.TestCase):
         open("tasks/a.html", "w").write(HEAD + "</head>")
         open("tools/c.html", "w").write(HEAD + "</head>")
         open("bot-templates/b.html", "w").write(HEAD.replace("<head>", '<head>\n<meta name="robots" content="index,follow">') + "</head>")
-        open("sitemap.xml", "w").write(SM); open("sitemap-core.xml", "w").write(SM)
+        open("sitemap.xml", "w").write(SM)
         json.dump({"pages": [{"url": B + "tasks/a.html", "group": "task", "lastmod": "2026-12-01"},
                              {"url": B + "bot-templates/b.html", "group": "bot-template", "lastmod": "2026-11-30"},
                              {"url": B + "tools/c.html", "group": "tool", "lastmod": "2026-11-29"}]}, open("data/noindex_list.json", "w"))
@@ -39,7 +39,6 @@ class T(unittest.TestCase):
         for f in ("tasks/a.html", "bot-templates/b.html", "tools/c.html"):
             s = open(f).read(); self.assertEqual(s.count('name="robots"'), 1); self.assertIn("noindex,follow", s)
         sm = open("sitemap.xml").read(); self.assertIn(B + "</loc>", sm); self.assertNotIn("tasks/a.html", sm)
-        self.assertNotIn("tasks/a.html", open("sitemap-core.xml").read())
 
     def test_check_flags_indexable_page(self):
         self.assertEqual(len(NL.check()), 6)  # not noindex and still in the sitemap, for each of 3 pages

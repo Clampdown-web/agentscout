@@ -127,7 +127,7 @@ SOURCE_OUTPUTS = {
     "relevance.py": BROAD,
     "quality_picks.py": BROAD,
     "data/detail.tpl": BROAD,
-    "tools.json": ("tools/", "index.html", "categories/", "new.html", "sitemap.xml", "sitemap-core.xml"),
+    "tools.json": ("tools/", "index.html", "categories/", "new.html", "sitemap.xml"),
     "tool_rich.json": ("tools/", "sitemap.xml"),
     "categories.json": ("categories/", "index.html", "sitemap.xml"),
     "featured.json": ("index.html", "sitemap.xml"),
@@ -333,7 +333,7 @@ def looks_like_document(prefix: str) -> bool:
 
 def is_generated_output(path: str) -> bool:
     rel = path.replace("\\", "/")
-    if rel in ("sitemap.xml", "sitemap-core.xml", "free-tools-rest.html"):
+    if rel in ("sitemap.xml", "free-tools-rest.html"):
         return True
     if rel.startswith("sitemap-") and rel.endswith(".xml") and "/" not in rel:
         return True  # section sitemaps (sitemap-tools.xml, ...) are generated output too
@@ -372,7 +372,7 @@ def is_refresh_generated(path: str) -> bool:
     """True when a merge conflict in this path can be rebuilt from source.
 
     The guardrail's is_generated_output covers published HTML, sitemap.xml,
-    sitemap-core.xml, and free-tools-rest.html. The extra names are the other
+    section sitemaps, and free-tools-rest.html. The extra names are the other
     build outputs page-update pull requests usually touch: api/*.json, root
     sitemap-*.xml, the Pagefind index, lastmod state, share images, catalog
     snapshots, and .well-known JSON.
@@ -503,7 +503,7 @@ def output_satisfies(path: str, outputs: tuple[str, ...]) -> bool:
 
 def describe_outputs(outputs: tuple[str, ...]) -> str:
     if "*" in outputs:
-        return "a published *.html page, sitemap.xml, a sitemap-*.xml section file, or sitemap-core.xml"
+        return "a published *.html page, sitemap.xml, or a sitemap-*.xml section file"
     nice = []
     for token in outputs:
         if token.endswith("/"):

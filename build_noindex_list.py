@@ -1,7 +1,7 @@
 """Data-driven noindex list (owner-approved Dec 2, 2026: gentle cut, step B of the SEO traffic recovery plan).
 
 data/noindex_list.json names pages that stay live and linked but are no longer offered to Google:
-each one gets <meta name="robots" content="noindex,follow"> and leaves sitemap.xml (and sitemap-core.xml).
+each one gets <meta name="robots" content="noindex,follow"> and leaves the sitemap section files.
 Canonicals, titles and page content are untouched. The list is the single source of truth, so a full
 rebuild re-applies it. Idempotent.
 
@@ -20,8 +20,8 @@ LIST = "data/noindex_list.json"
 ROBOTS = '<meta name="robots" content="noindex,follow">'
 ROBOTS_RE = re.compile(r'<meta name="robots" content="[^"]*">')
 def _sitemap_files():
-    """Every sitemap file that can list a URL: the index/sections plus core."""
-    files = ["sitemap.xml", "sitemap-core.xml"]
+    """Every sitemap file that can list a URL: the index plus its sections."""
+    files = ["sitemap.xml"]
     try:
         import build_extras as _X
         files += [n for n in _X.sitemap_section_files() if n not in files]

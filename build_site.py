@@ -385,7 +385,8 @@ for x in t:
     about=f'<h2 style="font-size:16px;margin-bottom:10px">About {e(x["name"])}</h2><p style="margin:0 0 28px">{e(x["name"])} is listed in our {e(x["category"])} category and is aimed at {aud}. {e(x["description"])} Pricing, as the maker states it: {e((x.get("pricing_detail") or x["pricing"]))}. Maturity: {e(x["maturity"])}. We last checked the official link on {e(_checked)}.</p>'
     maker_cta='<p class="quiet-feature"><a href="../sponsor.html">Get featured</a></p>'
     botstore=""
-    out=tpl.replace("{{META}}",e(build_extras.meta(x))).replace("{{MAKER_CTA}}",maker_cta).replace("{{ABOUT}}",about).replace("{{BOTSTORE}}",botstore).replace("{{CATSLUG}}",build_extras.catslug(x["category"]))
+    _meta=build_extras.meta(x)
+    out=tpl.replace("{{META}}",e(_meta)).replace('<meta property="og:description" content="{{DESC}}">',f'<meta property="og:description" content="{e(_meta)}">').replace("{{MAKER_CTA}}",maker_cta).replace("{{ABOUT}}",about).replace("{{BOTSTORE}}",botstore).replace("{{CATSLUG}}",build_extras.catslug(x["category"]))
     for k,v in {"ICO":build_extras.ico(x,"../","lg"),"NAME":e(x["name"]),"DESC":e(x["description"]),"URL":e(build_extras.utm(x.get("visit_url") or prim,x)) if _link else "","HOST":e(host) if _link else "","GHBTN":ghb,"FACTS":fh,"UC":uc,"REL":relh,"SLUG":x["slug"],"CAT":e(x["category"]),"PRICE":e(x["pricing"]),"BADGE":build_extras.badge_html(x),"MCPCHECK":build_extras.mcp_check_html(x),"CMP":build_extras.cmp_links(x,t),"NEW":(('<span class="b new">New</span>' if x["new"] else "")+(f'<span class="b added">Added {_dt.date.fromisoformat(x["added"]).strftime("%b %-d, %Y")}</span>' if x.get("added") else ""))}.items():
         out=out.replace("{{"+k+"}}",v)
     if not _link:
@@ -439,7 +440,7 @@ for x in t:
     out,_rich=build_rich.apply(out,x,t,build_extras.catslug,_link,B)
     if _rich: out=out.replace(about,(about+_rich[0]) if _rich[4:]==("lite",) else _rich[0],1)  # lite entries keep the About paragraph (additive)
     ld={"@context":"https://schema.org","@graph":[{"@type":"WebPage","@id":pg,"url":pg,"name":f"{x['name']}: what it does, pricing and alternatives","dateModified":x["verified"],"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B},
-        "about":{"@type":"SoftwareApplication","name":x["name"],"description":x["description"],**({"url":_link} if _link else {}),**({"sameAs":([gh] if gh and gh!=prim else [])+[u for u in x.get("socials") or [] if soc_lab(u)]} if (gh and gh!=prim) or x.get("socials") else {}),**({"codeRepository":gh} if gh else {}),"applicationCategory":APP_CAT.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"keywords":", ".join(dict.fromkeys([x["category"]]+x["use_cases"]+LD_KW.get(x["slug"],[])))}},
+        "about":{"@type":"SoftwareApplication","name":x["name"],"description":x["description"],**({"url":_link} if _link else {}),**({"sameAs":([gh] if gh and gh!=prim else [])+[u for u in x.get("socials") or [] if soc_lab(u)]} if (gh and gh!=prim) or x.get("socials") else {}),"applicationCategory":APP_CAT.get(x["slug"],"DeveloperApplication" if x["audience"]=="builders" else "BusinessApplication"),"keywords":", ".join(dict.fromkeys([x["category"]]+x["use_cases"]+LD_KW.get(x["slug"],[])))}},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":x["category"],"item":f"{B}categories/{build_extras.catslug(x['category'])}.html"},{"@type":"ListItem","position":3,"name":x["name"],"item":pg}]}]}
     if _rich:
         ld["@graph"][0]["name"]=_rich[3]; ld["@graph"][0]["about"]={**ld["@graph"][0]["about"],**_rich[1]}; ld["@graph"].append(_rich[2])
@@ -654,6 +655,7 @@ import build_status; build_status.apply(t)  # link-check evidence, status.json, 
 import build_seo_trim; build_seo_trim.run(t)  # title<=60 / desc<=156 trims, /best/ index Quick answer, Verification card on every listing (owner-approved Oct 29 2026)
 import build_alt; build_alt.run(t)  # descriptive alt text on tool logos (Search Console playbook, Nov 17 2026)
 import build_title_brand; build_title_brand.run()  # every page <title> keeps ' · AgentScout'; over-cap titles lose description words, never the brand. Fails the build if any title lacks it (owner rule Dec 2 2026)
+import restore_protected_terms; restore_protected_terms.restore()  # keep guardrail protected terms that length trims would drop
 # Relevance check (Oct 18, 2026): flag any tasks/, s/, for/ or best/ page with >10% off-topic tools; the build exits 1 so nothing gets committed
 import subprocess as _sp, sys as _sys
 import build_counts as _bcounts
@@ -692,7 +694,7 @@ def _quality_finish():
     build_tasks.sitewide(t)
     publish_indexable_tools(t)
     # Sitemap split (list job 3, Dec 10 2026): sitemap.xml becomes an index over
-    # per-section files plus sitemap-priority.xml. Runs last among the sitemap
+    # per-section files (no overlap files, TASK-78). Runs last among the sitemap
     # writers -- after build_lastmod fixed the dates and the final tool publish
     # -- so the sections carry the final URL set and the honest lastmod dates.
     # scripts/build_sitemaps.py runs this same function standalone.

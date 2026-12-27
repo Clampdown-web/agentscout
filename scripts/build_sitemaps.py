@@ -6,8 +6,9 @@
 Reads the current URL set from sitemap.xml (one <urlset>, or an already-split
 index) and writes sitemap-tools.xml, sitemap-best.xml, sitemap-tasks.xml,
 sitemap-categories.xml, sitemap-compare.xml, sitemap-for.xml, sitemap-news.xml,
-sitemap-launches.xml, sitemap-other.xml and sitemap-priority.xml, then rewrites
-sitemap.xml as a <sitemapindex> over them. sitemap-core.xml is untouched.
+sitemap-launches.xml, sitemap-other.xml, then rewrites
+sitemap.xml as a <sitemapindex> over them. The retired overlap files
+sitemap-priority.xml and sitemap-core.xml are removed (TASK-78).
 
 lastmod is preserved exactly as it stands: those dates come from the
 content-hash manifest in data/lastmod.json (build_lastmod.py), seeded from git
