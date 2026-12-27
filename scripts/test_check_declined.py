@@ -111,6 +111,10 @@ class CheckDeclinedTest(unittest.TestCase):
                 "makeimg", "whimclip", "car-check", "perpmeter", "aura-flex-generator",
                 "ki-bild-generator", "escortfox-mcp-server-api", "unlimited-svg",
                 "zetrivon-reviewer-challenge",
+                "zeitgraphs", "routara", "global-vc-connect", "onei-ai",
+                "ai-watermark-remover", "dreamto", "knit", "skydive-ai",
+                "pslscore-ai", "letsrank", "prostitution-laws", "botavern",
+                "nook", "lynk-coach",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}

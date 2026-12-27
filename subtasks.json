@@ -24850,5 +24850,119 @@
 ],
 "plotreview": [
 "agent-auth"
+],
+"igli-app": [
+"vector-rag",
+"images-design"
+],
+"shimio": [
+"video-editing",
+"video"
+],
+"pulsar": [
+"voice-phone",
+"dialogue-cleanup",
+"stem-separation"
+],
+"yituo-ai-chat-history-cost-calculator": [
+"voice-phone",
+"stem-separation"
+],
+"agent-guard-usdc-receipt-check": [
+"agent-payments"
+],
+"alfa-ai": [
+"voice-phone",
+"video"
+],
+"ostina-conductor": [
+"email-agents",
+"subtitles-transcripts",
+"stem-separation"
+],
+"red-alarm": [
+"chat-app-agents",
+"observability"
+],
+"helpalive": [],
+"faxsprout": [
+"agent-payments"
+],
+"parseapi-mcp": [
+"voice-phone",
+"email-agents",
+"stem-separation"
+],
+"maestro-b2b-ad-library": [
+"marketing-agents",
+"agent-frameworks"
+],
+"calorie-cub": [
+"voice-phone",
+"observability",
+"mobile"
+],
+"obenan": [
+"marketing-agents",
+"local-models"
+],
+"the-cognitive": [
+"email-agents",
+"subtitles-transcripts",
+"video"
+],
+"image-editor-ai": [
+"browser-automation",
+"ide-agents",
+"vfx-compositing",
+"video-editing",
+"images-design"
+],
+"voice-ai-checker": [
+"planning-tasks",
+"voice-phone",
+"video-editing",
+"dialogue-cleanup"
+],
+"klink-cloud": [
+"vector-rag",
+"voice-phone",
+"chat-app-agents",
+"email-agents",
+"subtitles-transcripts"
+],
+"lordevo-shop": [
+"agent-payments",
+"planning-tasks",
+"voice-phone",
+"marketing-agents"
+],
+"content-operator": [
+"chat-app-agents",
+"agent-auth",
+"local-models"
+],
+"bladecp": [],
+"group-intent": [
+"agent-payments",
+"planning-tasks"
+],
+"kenoodl": [
+"voice-phone",
+"subtitles-transcripts"
+],
+"simfoni": [
+"agent-payments",
+"token-costs",
+"mastering"
+],
+"legislatureiq": [
+"guardrails",
+"observability",
+"rules-config"
+],
+"media-coverage-iq": [
+"voice-phone",
+"observability"
 ]
 }

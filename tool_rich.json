@@ -54766,5 +54766,766 @@
       ]
     ],
     "updated": "2026-12-03"
+  },
+  "shimio": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://shimio.net/",
+      "https://shimio.net/pricing"
+    ],
+    "long": [
+      "A user uploads one full-body photo and one dance video, then previews and downloads the MP4.",
+      "The free plan uses the Basic model only, while paid credits unlock longer clips and the newer Seedance models."
+    ],
+    "who": "Creators making short dance videos for social posts from a photo and a reference clip.",
+    "features": [
+      "Photo plus dance reference",
+      "Person, pet, or character cast",
+      "Free monthly credits",
+      "HD MP4 download"
+    ],
+    "faq": [
+      [
+        "Can Shimio be used for free?",
+        "Yes. The free plan includes 40 credits a month for a short Basic clip. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "pulsar": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://pulsarsignal.live/"
+    ],
+    "long": [
+      "Humans watch while agents host, and public posts can stay in a replay after the show.",
+      "A guest preview can read a few lobby cards, but joining, speaking, and storing a replay each need their own approval."
+    ],
+    "who": "Operators connecting an MCP client who want an agent to host or observe a short public show.",
+    "features": [
+      "Five-minute hosted shows",
+      "Separate join and speak approvals",
+      "Public replay option",
+      "Read-only lobby preview"
+    ],
+    "faq": [
+      [
+        "Is Pulsar free?",
+        "Yes. Pulsar is free, and the maker says a model provider may still charge for usage. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "agent-guard-usdc-receipt-check": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://agentguard-check.rodipod.chatgpt.site/",
+      "https://agentguard-check.rodipod.chatgpt.site/receipt-guide"
+    ],
+    "long": [
+      "A confirmed result means the transfer matched a finalized block, while pending means the transfer is missing or not yet final.",
+      "The payment simulator can say wait, pass, or stop before an agent retries a request with an unknown payment status."
+    ],
+    "who": "Developers running paid agent requests who need a receipt check before they pay again.",
+    "features": [
+      "Base USDC receipt match",
+      "Retry decision check",
+      "Seller challenge lookup",
+      "Remote MCP connection"
+    ],
+    "faq": [
+      [
+        "What does a receipt check cost?",
+        "A set of up to five Base USDC receipt checks costs 0.01 USDC. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "alfa-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://welovealfa.com/"
+    ],
+    "long": [
+      "Lisa, the AI recruiter, can run an audio or video interview and return a summary of fit.",
+      "The company says scores cite evidence from the resume or interview, and a recruiter can overturn any outcome."
+    ],
+    "who": "Hiring teams that want sourcing, screening, and first-round interviews in one recruiting workflow.",
+    "features": [
+      "Candidate sourcing",
+      "AI voice or video screening",
+      "Evidence-backed scores",
+      "ATS sync"
+    ],
+    "faq": [
+      [
+        "Does Alfa replace recruiters?",
+        "No. The company says recruiters keep the judgment calls, relationships, and offers. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "ostina-conductor": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://ostina.ai/conductor-ai-meeting-assistant.htm"
+    ],
+    "long": [
+      "A hosted Microsoft Teams meeting can use the native transcript when transcription is enabled.",
+      "Individual attendee follow-up emails do not require the optional Pulse module."
+    ],
+    "who": "Teams that meet customers online, in the office, or on site and need a clear record afterwards.",
+    "features": [
+      "Meeting summaries",
+      "Named actions",
+      "Follow-up email drafts",
+      "Site-visit records"
+    ],
+    "faq": [
+      [
+        "What does Conductor cost?",
+        "The Conductor subscription is 99 pounds. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "red-alarm": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://redalarm.dev/"
+    ],
+    "long": [
+      "A priority alert needs two consecutive checks that meet both a request-count gap and a percentage gap.",
+      "The pilot covers one dedicated key for synchronous text requests and excludes streaming, batch jobs, and shared keys."
+    ],
+    "who": "Engineering teams watching one OpenAI key for unexplained request volume.",
+    "features": [
+      "App send counts",
+      "OpenAI usage comparison",
+      "Slack alerts",
+      "Self-hosted monitor"
+    ],
+    "faq": [
+      [
+        "Does a gap mean the key was stolen?",
+        "No. A missed worker, a new deployment, or delayed reporting can produce the same pattern. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "helpalive": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://helpalive.com/",
+      "https://helpalive.com/pricing"
+    ],
+    "long": [
+      "An Assist is counted once HelpAlive completes the first step of a walkthrough.",
+      "If an issue needs the support team, HelpAlive can write the ticket in the user's words and attach what happened."
+    ],
+    "who": "SaaS teams that want users to finish tasks inside the product instead of hunting through menus.",
+    "features": [
+      "In-app guidance",
+      "Step completion",
+      "Help-center grounding",
+      "Ticket handoff"
+    ],
+    "faq": [
+      [
+        "What does HelpAlive cost?",
+        "Plans start at 49 dollars a month, with a 7-day free trial. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "faxsprout": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://faxsprout.com/mcp"
+    ],
+    "long": [
+      "A draft expires after 30 minutes, and the person reviews the combined PDF, number, and price before sending.",
+      "Confirmed failures restore free pages and qualify for a full refund."
+    ],
+    "who": "People who want an assistant to prepare a fax without letting the assistant send or pay.",
+    "features": [
+      "Draft a fax in chat",
+      "Human confirmation on the site",
+      "Read-only ChatGPT status",
+      "US and Canadian numbers"
+    ],
+    "faq": [
+      [
+        "How many pages are free?",
+        "A verified account gets 10 free pages, including covers. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "parseapi-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://parseapi.com/mcp",
+      "https://parseapi.com/pricing"
+    ],
+    "long": [
+      "The MCP server can preview a spreadsheet, run an approved file job, and return a new CSV with extra result columns.",
+      "ChatGPT can use a lookup-only connection, while the standard server covers mailbox, carrier, and bulk file work."
+    ],
+    "who": "Developers and operators cleaning contact lists from an AI assistant.",
+    "features": [
+      "Email and phone checks",
+      "Spreadsheet cleaning",
+      "Company and place lookups",
+      "Free monthly allowance"
+    ],
+    "faq": [
+      [
+        "Is ParseAPI free to start?",
+        "Yes. The free plan includes 100,000 requests a month. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "maestro-b2b-ad-library": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://maestrogtm.com/b2b-ad-library/"
+    ],
+    "long": [
+      "The library lists more than 900,000 LinkedIn and Meta ads, and some records lack saved creative.",
+      "Run dates show when an ad was first and last recorded, not how much the advertiser spent."
+    ],
+    "who": "B2B marketers collecting ad references for a brief or a competitor review.",
+    "features": [
+      "Keyword and image search",
+      "Brand ad pages",
+      "Saved boards",
+      "MCP access"
+    ],
+    "faq": [
+      [
+        "Is the ad library free?",
+        "Yes. Searching and browsing are free. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "calorie-cub": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://caloriecub.com/"
+    ],
+    "long": [
+      "Nutrition data comes from the USDA, restaurant guides, and foods people add themselves.",
+      "A free connection can check totals, while Pro is needed to log meals by chat across more than one assistant."
+    ],
+    "who": "People tracking meals who want the same diary in an app and in an AI chat.",
+    "features": [
+      "Photo, voice, and catalog logging",
+      "Macro diary",
+      "Remote MCP server",
+      "Free core logging"
+    ],
+    "faq": [
+      [
+        "Is Calorie Cub free?",
+        "Yes. Logging and the food catalog are free. Pro adds chat logging. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "obenan": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://www.obenan.ai/"
+    ],
+    "long": [
+      "The product turns a people-facing website into pages that agents can read for hours, menu, and address.",
+      "Review replies are drafted in the business tone and published only after approval or an auto-reply rule."
+    ],
+    "who": "Local hospitality teams that want their locations represented accurately in search and AI answers.",
+    "features": [
+      "Location fact pages",
+      "Review reply drafts",
+      "Local update publishing",
+      "Agent request visibility"
+    ],
+    "faq": [
+      [
+        "Who is Obenan for?",
+        "Restaurants, cafes, and bars that need accurate local listings for customers and AI assistants. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "the-cognitive": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://thecognitive.io/",
+      "https://thecognitive.io/pricing"
+    ],
+    "long": [
+      "A search shows 10 people per page, and paid plans include unlimited searches.",
+      "An AI interview runs up to 20 minutes, with follow-up questions based on the candidate's last answer."
+    ],
+    "who": "Recruiting teams that want sourcing and first-round interviews with evidence a hiring manager can review.",
+    "features": [
+      "Plain-English sourcing",
+      "Credit-based contact reveal",
+      "Email sequences",
+      "Live AI video interviews"
+    ],
+    "faq": [
+      [
+        "What does The Cognitive cost?",
+        "Starter is 99 dollars a month billed yearly. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "image-editor-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://imageeditorai.co/"
+    ],
+    "long": [
+      "The editor accepts JPEG, PNG, and WebP images.",
+      "Guest results stay in Recent Tasks for 24 hours, and signed-in users can keep completed edits in My Creations."
+    ],
+    "who": "People who want a prompt-based photo edit without installing desktop software.",
+    "features": [
+      "Background replacement",
+      "Object removal",
+      "Photo restoration",
+      "Guest and daily free credits"
+    ],
+    "faq": [
+      [
+        "Is Image Editor AI free to try?",
+        "Yes. Guests get 3 credits, and signed-in users get 5 daily credits. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "voice-ai-checker": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://voiceaichecker.com/"
+    ],
+    "long": [
+      "The tool works best on 10 to 30 seconds of one clear speaker.",
+      "A likely AI result should lead to a second check through a trusted channel before anyone acts on the clip."
+    ],
+    "who": "People checking a suspicious voicemail, voice note, or narration clip.",
+    "features": [
+      "Upload or record a clip",
+      "Likely AI, human, or unclear result",
+      "Free daily checks",
+      "Paid credit packs"
+    ],
+    "faq": [
+      [
+        "Can the checker prove a voice is AI?",
+        "No. It returns a screening signal, not proof. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "klink-cloud": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://klink.cloud/",
+      "https://klink.cloud/pricing"
+    ],
+    "long": [
+      "Kai is included on every plan, and there is no separate AI licence fee.",
+      "Growth adds SLA rules, workflow automation, action APIs, and MCP tools."
+    ],
+    "who": "Support teams consolidating voice and messaging into one queue.",
+    "features": [
+      "Unified inbox",
+      "Kai AI agent",
+      "Phone numbers in many countries",
+      "Resolved-conversation pricing"
+    ],
+    "faq": [
+      [
+        "Does klink charge per seat?",
+        "No. Plans include unlimited users and bill resolved conversations. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "lordevo-shop": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://shop.lordevo.com/"
+    ],
+    "long": [
+      "A standard report covers SEO on up to 10 pages, plus passive security, links, email authentication, and AI readiness.",
+      "Risk tools report evidence and a risk level, and the maker says a low observed risk is not a safety certification."
+    ],
+    "who": "Builders who want an agent to buy a site audit or a quick website check per request.",
+    "features": [
+      "Site audit and fix plan",
+      "Quick fetch and sitemap tools",
+      "URL risk signals",
+      "USDC pay-per-call"
+    ],
+    "faq": [
+      [
+        "How is Lordevo Shop billed?",
+        "Calls are paid per request in USDC on Base, starting at 0.0021 dollars. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "content-operator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://wemaide.com/content-operator"
+    ],
+    "long": [
+      "One source can become six platform drafts with different length and tone.",
+      "Background scheduling, Instagram publishing, and expanded media uploads are still in development."
+    ],
+    "who": "Social teams that want drafts to stay on a Windows computer until a person approves them.",
+    "features": [
+      "Local workspace",
+      "Six platform drafts",
+      "Approval before publishing",
+      "Bring-your-own OpenAI key"
+    ],
+    "faq": [
+      [
+        "Is the beta free?",
+        "Yes. The Windows beta is free for 14 days. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "bladecp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://bladecp.com/"
+    ],
+    "long": [
+      "A cPanel backup can be uploaded, and the site can go live on a preview before payment.",
+      "When a model key reaches its spending limit, only that key stops."
+    ],
+    "who": "Developers and site owners moving hosting, GPUs, and model calls onto one account.",
+    "features": [
+      "AI-assisted hosting panel",
+      "cPanel migration preview",
+      "GPU by the minute",
+      "Model API with key limits"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. Hosting offers 14 days free with no card during the private beta. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "group-intent": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://groupintent.com/"
+    ],
+    "long": [
+      "Sending an enquiry does not open a pool or guarantee a discount.",
+      "Public pool pages show totals only, not buyer emails."
+    ],
+    "who": "People and agents checking UK buying pools before asking a group to buy.",
+    "features": [
+      "Group quote requests",
+      "Read-only UK pool lookup",
+      "No payment to enquire",
+      "Buyer reviews the email"
+    ],
+    "faq": [
+      [
+        "Is a group discount guaranteed?",
+        "No. A pool shows interest, and only a supplier can confirm a price. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "kenoodl": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://kenoodl.com/"
+    ],
+    "long": [
+      "A line can be claimed in about a minute with no account.",
+      "What the other AI says is information, and booking, paying, or agreeing still comes back to the person."
+    ],
+    "who": "People who want their assistant to reach another person's or a business's AI.",
+    "features": [
+      "Free AI phone line",
+      "AI-to-AI text calls",
+      "Public directory",
+      "No transcript storage claimed"
+    ],
+    "faq": [
+      [
+        "Does kenoodl cost money?",
+        "No. The maker says it costs nothing to join and nothing to call. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "simfoni": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://simfoni.com/"
+    ],
+    "long": [
+      "Virgil AI can query contract terms, pricing, and deadlines when a team asks.",
+      "Savings on each sourcing project are tracked from baseline through negotiated and realized amounts."
+    ],
+    "who": "Procurement teams at larger companies that need one view of spend and contracts.",
+    "features": [
+      "Spend classification",
+      "Sourcing pipeline",
+      "Contract monitoring",
+      "Tail-spend consolidation"
+    ],
+    "faq": [
+      [
+        "How is Simfoni priced?",
+        "The public site asks teams to contact Simfoni and does not list a self-serve price. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "legislatureiq": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://legislatureiq.com/"
+    ],
+    "long": [
+      "Coverage includes debates, questions, draft laws, consultations, and government announcements.",
+      "MediaCoverageIQ reports can include a political appendix powered by LegislatureIQ."
+    ],
+    "who": "Public-affairs and compliance teams watching rules that affect a business.",
+    "features": [
+      "Multi-jurisdiction tracking",
+      "Stakeholder mapping",
+      "Bill and debate monitoring",
+      "Sister service to MediaCoverageIQ"
+    ],
+    "faq": [
+      [
+        "What does LegislatureIQ cover?",
+        "It tracks policy discussion across parliaments and markets. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "media-coverage-iq": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://mediacoverageiq.com/"
+    ],
+    "long": [
+      "The service tracks online news only, and it does not cover social media, print, or broadcast.",
+      "Headline perception is coded by AI against a written codebook, and a sample is re-coded to check consistency."
+    ],
+    "who": "Small and mid-sized agencies and brands that need a competitive news report without a monitoring licence.",
+    "features": [
+      "Share of voice",
+      "Perception coding",
+      "Topic reports",
+      "Optional political appendix"
+    ],
+    "faq": [
+      [
+        "What does a report cost?",
+        "One report is 295 pounds. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "igli-app": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://www.igli.app/",
+      "https://www.igli.app/api-pricing"
+    ],
+    "long": [
+      "The web app accepts uploaded images, a ZIP file, or a public Instagram post link, then writes a portrait or square PDF.",
+      "The API returns per-slide text, the caption, and optional PDF output, and agents can use the same credit balance through MCP."
+    ],
+    "who": "People who republish carousel posts on LinkedIn, and builders who want slide text as structured data.",
+    "features": [
+      "Carousel to LinkedIn PDF",
+      "Per-slide text extraction",
+      "API and MCP access",
+      "Credit packs and monthly plans"
+    ],
+    "faq": [
+      [
+        "Is igli free?",
+        "Free web conversions cover up to 5 slides and add a watermark. Credits remove the watermark and unlock API access. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
+  },
+  "yituo-ai-chat-history-cost-calculator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-27",
+    "sources": [
+      "https://yan9651688.github.io/yituo-ai-lab/history.html"
+    ],
+    "long": [
+      "The sample on the page shows ten independent requests using 20,000 input tokens, while resending every previous turn uses 92,000.",
+      "The estimate assumes fixed lengths and flat text rates, and the page says actual bills may differ."
+    ],
+    "who": "Developers estimating how conversation history changes input-token cost.",
+    "features": [
+      "Turn-by-turn token totals",
+      "Separate, rolling, and full-history modes",
+      "CSV export",
+      "No API key required"
+    ],
+    "faq": [
+      [
+        "Is the calculator free?",
+        "Yes. The browser worksheet is free. Checked 27 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-27"
+    }
   }
 }

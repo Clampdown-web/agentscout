@@ -1,17 +1,13 @@
 {
- "date": "2026-12-26",
- "slug": "land-takeoffs",
- "name": "Land Takeoffs",
- "why": "A standout MCP servers tool for builders: sitework and earthwork takeoffs from civil plan sets and CAD files, with source sheets cited.",
+ "date": "2026-12-27",
+ "slug": "anomalyarmor",
+ "name": "AnomalyArmor",
+ "why": "A standout MCP servers tool for builders: anomalyArmor is an MCP server that gives agents a way to handle data observability tools for engineering teams: alerts, freshness, schema drift, lineage, quality.",
  "category": "MCP servers",
- "description": "Sitework and earthwork takeoffs from civil plan sets and CAD files, with source sheets cited.",
- "logo": "https://agentscouthq.com/assets/logos/land-takeoffs.png",
- "page": "https://agentscouthq.com/tools/land-takeoffs.html",
+ "description": "AnomalyArmor is an MCP server that gives agents a way to handle data observability tools for engineering teams: alerts, freshness, schema drift, lineage, quality.",
+ "logo": "https://agentscouthq.com/assets/logos/anomalyarmor.png",
+ "page": "https://agentscouthq.com/tools/anomalyarmor.html",
  "history": [
-  {
-   "date": "2026-10-27",
-   "slug": "salestouch"
-  },
   {
    "date": "2026-10-28",
    "slug": "adala"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-26",
    "slug": "land-takeoffs"
+  },
+  {
+   "date": "2026-12-27",
+   "slug": "anomalyarmor"
   }
  ]
 }

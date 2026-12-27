@@ -262,6 +262,9 @@
   "agent-governance-toolkit": {
    "url": 200
   },
+  "agent-guard-usdc-receipt-check": {
+   "url": 200
+  },
   "agent-inside": {
    "url": 200,
    "github": 200
@@ -857,6 +860,9 @@
   "aletheore": {
    "url": 200,
    "github": 200
+  },
+  "alfa-ai": {
+   "url": 200
   },
   "alias": {
    "url": 200
@@ -1503,7 +1509,7 @@
   },
   "bitloops": {
    "url": 200,
-   "github": 200
+   "note": "github_404"
   },
   "bitpont": {
    "url": 200
@@ -1523,6 +1529,9 @@
    "url": 200
   },
   "black-white-ai-photo": {
+   "url": 200
+  },
+  "bladecp": {
    "url": 200
   },
   "bland-ai": {
@@ -1601,7 +1610,7 @@
    "github": 200
   },
   "bothire": {
-   "url": 200
+   "url": 403
   },
   "botphonic": {
    "url": 200
@@ -2432,6 +2441,9 @@
   "container-use": {
    "url": 200,
    "github": 200
+  },
+  "content-operator": {
+   "url": 200
   },
   "context-dev": {
    "url": 200
@@ -4113,6 +4125,9 @@
    "url": 200,
    "github": 200
   },
+  "helpalive": {
+   "url": 200
+  },
   "herald-os": {
    "url": 200
   },
@@ -4370,6 +4385,9 @@
   "ima2-gen": {
    "url": 200,
    "github": 200
+  },
+  "image-editor-ai": {
+   "url": 200
   },
   "image-to-calendar": {
    "url": 200
@@ -4828,6 +4846,9 @@
   "kling3ai": {
    "url": 200
   },
+  "klink-cloud": {
+   "url": 200
+  },
   "kmsg": {
    "url": 200,
    "github": 200
@@ -5084,6 +5105,9 @@
    "github": 200
   },
   "ledgo-crm": {
+   "url": 200
+  },
+  "legislatureiq": {
    "url": 200
   },
   "lelu": {
@@ -5343,6 +5367,9 @@
    "url": 200,
    "github": 200
   },
+  "maestro-b2b-ad-library": {
+   "url": 200
+  },
   "magenta-realtime": {
    "url": 200
   },
@@ -5493,6 +5520,9 @@
   "mcpjam-inspector": {
    "url": 200,
    "github": 200
+  },
+  "media-coverage-iq": {
+   "url": 200
   },
   "mediary-scout": {
    "url": 200,
@@ -6307,6 +6337,9 @@
    "url": 200,
    "github": 200
   },
+  "obenan": {
+   "url": 200
+  },
   "observer": {
    "url": 200,
    "github": 200
@@ -6820,8 +6853,9 @@
    "github": 200
   },
   "openworker": {
-   "url": 200,
-   "github": 200
+   "url": 403,
+   "github": 200,
+   "note": "tls"
   },
   "openyak": {
    "url": 200,
@@ -6916,6 +6950,9 @@
   "osaurus": {
    "url": 200,
    "github": 200
+  },
+  "ostina-conductor": {
+   "url": 200
   },
   "osworld": {
    "url": 200
@@ -7382,7 +7419,7 @@
    "url": 200
   },
   "portkey-ai-gateway": {
-   "url": 200,
+   "url": 404,
    "github": 200
   },
   "portraitpro": {
@@ -7699,6 +7736,9 @@
   "red": {
    "url": 200,
    "github": 200
+  },
+  "red-alarm": {
+   "url": 200
   },
   "reef": {
    "url": 200,
@@ -8258,6 +8298,9 @@
   "sheru-bhai-ai-photo-generator": {
    "url": 200
   },
+  "shimio": {
+   "url": 200
+  },
   "shippie": {
    "url": 200,
    "github": 200
@@ -8304,6 +8347,9 @@
   "sim-studio": {
    "url": 200,
    "github": 200
+  },
+  "simfoni": {
+   "url": 200
   },
   "similartube": {
    "url": 200
@@ -9067,6 +9113,9 @@
   "the-automated-future-ai-receptionist": {
    "url": 200
   },
+  "the-cognitive": {
+   "url": 200
+  },
   "the-drive-ai": {
    "url": 200
   },
@@ -9783,6 +9832,9 @@
    "url": 200,
    "github": 200
   },
+  "voice-ai-checker": {
+   "url": 200
+  },
   "voice-ai-for-canva": {
    "url": 200
   },
@@ -10105,6 +10157,12 @@
   "yike-ai": {
    "url": 200
   },
+  "yituo": {
+   "url": 200
+  },
+  "yituo-ai-chat-history-cost-calculator": {
+   "url": 200
+  },
   "yogurt": {
    "url": 200,
    "github": 200
@@ -10226,5 +10284,5 @@
    "url": 200
   }
  },
- "last_run": "2026-12-26 04:26"
+ "last_run": "2026-12-27 05:53"
 }
