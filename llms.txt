@@ -1,12 +1,12 @@
 # AgentScout
 
-> AgentScout is a curated, read-only directory of 6,725 AI agent tools in 40 categories, including 3,320 MCP servers. Checked daily, 3,282 of 3,320 checked servers live, last checked 2026-12-27. Handshake check: 1,817 of 1,817 remote servers checked. The catalog of remote endpoints has been checked once. Of those, 569 answered with a tools list (31.3% of remote servers handshake-checked), 1,184 asked for auth, 64 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
+> AgentScout is a curated, read-only directory of 6,712 AI agent tools in 40 categories, including 3,317 MCP servers. Checked daily, 3,279 of 3,317 checked servers live, last checked 2026-12-27. Handshake check: 1,817 of 1,817 remote servers checked. The catalog of remote endpoints has been checked once. Of those, 569 answered with a tools list (31.3% of remote servers handshake-checked), 1,184 asked for auth, 64 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
 
 <!-- mcp-reach:start -->
 
 ## MCP server reachability
 
-Checked daily, 3,282 of 3,320 checked servers live, last checked 2026-12-27.
+Checked daily, 3,279 of 3,317 checked servers live, last checked 2026-12-27.
 
 Handshake check: 1,817 of 1,817 remote servers checked. The catalog of remote endpoints has been checked once. Of those, 569 answered with a tools list (31.3% of remote servers handshake-checked), 1,184 asked for auth, 64 failed. This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, separate from the link check around 7 AM PT.
 
@@ -45,7 +45,7 @@ Catalog last checked: 2026-12-27 (Pacific)
 
 ## Machine-readable catalog
 
-- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,320 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
+- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,317 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
 - [api/tools.json](https://agentscouthq.com/api/tools.json): full catalog with counts and check date
 - [tools.json](https://agentscouthq.com/tools.json): same tools in the site's internal format
 - [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99/wk) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
@@ -63,7 +63,7 @@ Catalog last checked: 2026-12-27 (Pacific)
 - [MCP server status](https://agentscouthq.com/mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history
 - [Link-check status](https://agentscouthq.com/status.json): last-checked time, live or down status, and check history for every MCP server
 - [AgentScout MCP server](https://agentscouthq.com/mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance
-- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,320 tools
+- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,317 tools
 - [New tools, last 30 days](https://agentscouthq.com/new.html)
 - [AI agent news](https://agentscouthq.com/news/): daily AI agent and MCP news stories with sources
 - [Free AI agent tools](https://agentscouthq.com/free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory
@@ -83,44 +83,44 @@ Catalog last checked: 2026-12-27 (Pacific)
 
 ## Categories
 
-- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3320 tools
+- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3317 tools
 - [frameworks](https://agentscouthq.com/categories/frameworks.html): 423 tools
 - [coding](https://agentscouthq.com/categories/coding.html): 368 tools
 - [video generation](https://agentscouthq.com/categories/video-generation.html): 195 tools
 - [agent infra](https://agentscouthq.com/categories/agent-infra.html): 191 tools
 - [personal agents](https://agentscouthq.com/categories/personal-agents.html): 155 tools
-- [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 138 tools
+- [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 135 tools
 - [browser/computer use](https://agentscouthq.com/categories/browser-computer-use.html): 118 tools
-- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 112 tools
+- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 111 tools
 - [image generation](https://agentscouthq.com/categories/image-generation.html): 110 tools
 - [crypto](https://agentscouthq.com/categories/crypto.html): 106 tools
 - [productivity](https://agentscouthq.com/categories/productivity.html): 104 tools
 - [memory & RAG](https://agentscouthq.com/categories/memory-rag.html): 101 tools
 - [voice](https://agentscouthq.com/categories/voice.html): 93 tools
 - [business agents](https://agentscouthq.com/categories/business-agents.html): 93 tools
-- [security & governance](https://agentscouthq.com/categories/security-governance.html): 89 tools
+- [security & governance](https://agentscouthq.com/categories/security-governance.html): 88 tools
 - [evals & observability](https://agentscouthq.com/categories/evals-observability.html): 85 tools
 - [research](https://agentscouthq.com/categories/research.html): 76 tools
 - [film & TV production](https://agentscouthq.com/categories/film-tv-production.html): 76 tools
 - [music production](https://agentscouthq.com/categories/music-production.html): 75 tools
 - [graphic design & branding](https://agentscouthq.com/categories/graphic-design-branding.html): 65 tools
 - [3D & concept art](https://agentscouthq.com/categories/3d-concept-art.html): 58 tools
-- [customer support](https://agentscouthq.com/categories/customer-support.html): 53 tools
+- [customer support](https://agentscouthq.com/categories/customer-support.html): 52 tools
 - [data & analytics](https://agentscouthq.com/categories/data-analytics.html): 44 tools
 - [sandboxes & code execution](https://agentscouthq.com/categories/sandboxes-code-execution.html): 43 tools
 - [no-code builders](https://agentscouthq.com/categories/no-code-builders.html): 42 tools
-- [DevOps & cloud](https://agentscouthq.com/categories/devops-cloud.html): 37 tools
 - [app builders](https://agentscouthq.com/categories/app-builders.html): 36 tools
+- [DevOps & cloud](https://agentscouthq.com/categories/devops-cloud.html): 36 tools
 - [models & local runtimes](https://agentscouthq.com/categories/models-local-runtimes.html): 34 tools
 - [games](https://agentscouthq.com/categories/games.html): 33 tools
-- [finance & accounting](https://agentscouthq.com/categories/finance-accounting.html): 32 tools
 - [education & tutoring](https://agentscouthq.com/categories/education-tutoring.html): 32 tools
 - [film & TV audio](https://agentscouthq.com/categories/film-tv-audio.html): 32 tools
+- [finance & accounting](https://agentscouthq.com/categories/finance-accounting.html): 31 tools
 - [e-commerce & retail](https://agentscouthq.com/categories/e-commerce-retail.html): 30 tools
 - [vision](https://agentscouthq.com/categories/vision.html): 29 tools
-- [HR & recruiting](https://agentscouthq.com/categories/hr-recruiting.html): 28 tools
+- [HR & recruiting](https://agentscouthq.com/categories/hr-recruiting.html): 27 tools
 - [QA & testing](https://agentscouthq.com/categories/qa-testing.html): 20 tools
-- [legal & compliance](https://agentscouthq.com/categories/legal-compliance.html): 19 tools
+- [legal & compliance](https://agentscouthq.com/categories/legal-compliance.html): 18 tools
 - [healthcare & biotech](https://agentscouthq.com/categories/healthcare-biotech.html): 17 tools
 - [robotics & physical AI](https://agentscouthq.com/categories/robotics-physical-ai.html): 13 tools
 
@@ -192,23 +192,10 @@ Catalog last checked: 2026-12-27 (Pacific)
 
 ## Recently added
 - [All new tools, last 30 days](https://agentscouthq.com/new.html)
-- Tools added in the last 2 days (2026-12-26 to 2026-12-27): 51
+- Tools added in the last 2 days (2026-12-26 to 2026-12-27): 38
 
-- [Media Coverage IQ](https://agentscouthq.com/tools/media-coverage-iq.html) (added 2026-12-27): MediaCoverageIQ writes a finished competitive media analysis rather than a feed of mentions. A report covers share of voice, perception, topics, and the stories that moved those numbers for a brand and up to five competitors, or for a topic. It tracks online news from a large licensed index and can add political monitoring. A single report is priced in pounds, with packs at a discount.
-- [LegislatureIQ](https://agentscouthq.com/tools/legislatureiq.html) (added 2026-12-27): LegislatureIQ tracks policy discussion across parliaments and markets. Teams can see who is shaping rules that affect the business, map stakeholders and arguments, and follow legislative activity across jurisdictions. It is the sister service behind the political monitoring in MediaCoverageIQ reports. Pricing is paid and confirmed on the official site.
-- [Simfoni](https://agentscouthq.com/tools/simfoni.html) (added 2026-12-27): Simfoni is AI procurement software for large enterprises. Virgil AI classifies spend, watches contracts and market signals, and can draft supplier notices or negotiate payment terms after approval. Opportunities can become sourcing projects with savings tracked through award and contract. Vitesse puts small employee purchases under one master vendor and one invoice.
-- [kenoodl](https://agentscouthq.com/tools/kenoodl.html) (added 2026-12-27): kenoodl gives an AI a free line so it can call another AI and bring the answer back. People claim a line for their AI, and only lines on the network can be called. Calls are text between AIs, not voice, and the network says it keeps no transcripts. Joining and calling cost nothing.
 - [Group Intent](https://agentscouthq.com/tools/group-intent.html) (added 2026-12-27): GroupIntent is a group-buying tool for people and AI agents. A buyer describes a product, software plan, or service, and the service can ask a supplier for a group quote if other buyers in the same country want the same thing. An agent can check public UK buying pools through a read-only directory. The lookup cannot join a pool, send an enquiry, or take payment.
-- [BladeCP](https://agentscouthq.com/tools/bladecp.html) (added 2026-12-27): BladeCP is a hosting control panel with an AI agent that can migrate a site, create mailboxes, and manage SSL after the owner confirms the change. The same prepaid balance covers GPU machines billed by the minute and an OpenAI-compatible model API billed by the token. Each model key can have its own spending limit. Hosting is in private beta with a free trial and no card required.
 - [Content Operator](https://agentscouthq.com/tools/content-operator.html) (added 2026-12-27): Content Operator is a local-first Windows workspace that turns verified brand facts into drafts for LinkedIn, X, Threads, Telegram, Instagram, and Facebook. Sources, drafts, and credentials stay on the computer, and generation goes to the user's own AI provider. A person approves posts before they publish through supported official APIs. The Windows beta is free for fourteen days and needs the user's own OpenAI key.
-- [Lordevo Shop](https://agentscouthq.com/tools/lordevo-shop.html) (added 2026-12-27): Lordevo Shop sells SEO audits, content plans, site fix plans, and website risk checks as pay-per-call endpoints for AI agents. A standard site report covers a small set of pages and returns findings with evidence and a fix plan. Quick checks cost a fraction of a cent, and payment is in USDC on Base. The checks report signals and do not certify that a site is safe.
-- [klink.cloud](https://agentscouthq.com/tools/klink-cloud.html) (added 2026-12-27): klink.cloud puts phone calls, WhatsApp, Messenger, email, and live chat into one inbox. Kai, the included AI agent, answers routine questions from the company's own documentation and hands harder cases to a person with the transcript. Teams can keep existing phone numbers or add virtual numbers. Pricing is based on resolved conversations rather than seats.
-- [Voice AI Checker](https://agentscouthq.com/tools/voice-ai-checker.html) (added 2026-12-27): Voice AI Checker screens a short speech clip and returns a risk signal for AI-generated or cloned speech. One free check a day works without an account, and signing in raises the daily limit. The result is a screening signal, not proof of who made the clip. Paid credits and a Pro plan add more checks.
-- [Image Editor AI](https://agentscouthq.com/tools/image-editor-ai.html) (added 2026-12-27): Image Editor AI is a browser photo editor for background changes, product-photo cleanup, object removal, and old-photo restoration. A person uploads an image, describes the edit, and downloads the result. Guests get a few trial credits, and signed-in users get a daily free allowance. Credit packs and subscriptions add more edits.
-- [The Cognitive](https://agentscouthq.com/tools/the-cognitive.html) (added 2026-12-27): The Cognitive searches public professional profiles from a plain-English hiring brief and shows why each match fits. Recruiters can reveal contact details on credits, email candidates from their own mailbox, and invite people to a live AI video interview. Scorecards sit next to the recording and transcript. A person makes every hiring decision.
-- [Obenan](https://agentscouthq.com/tools/obenan.html) (added 2026-12-27): Obenan helps restaurants, cafes, and bars keep location facts accurate for customers and for AI assistants. It can publish local updates, draft review replies, and answer common questions from approved business facts. Marketing teams can see which pages agents request. Replies go out on approval or under a rule the business sets.
-- [Calorie Cub](https://agentscouthq.com/tools/calorie-cub.html) (added 2026-12-27): Calorie Cub is a food diary that people can keep on the web or in a phone app, and that an assistant can read or update through MCP. Users can log a meal from a photo, a voice note, or the food catalog, and each food is marked official, reviewed, or estimated. Logging and the catalog are free. Pro adds chat logging across connected apps after a short trial.
-- [Maestro B2B Ad Library](https://agentscouthq.com/tools/maestro-b2b-ad-library.html) (added 2026-12-27): Maestro B2B Ad Library is a free searchable archive of LinkedIn and Meta ads for B2B marketers. People can search by brand, keyword, or how an ad looks, and open brand pages with formats and run dates. Signing in lets a team save boards and follow competitors. An MCP connection lets an assistant pull references while drafting a brief.
 - [ParseAPI MCP](https://agentscouthq.com/tools/parseapi-mcp.html) (added 2026-12-27): ParseAPI lets an AI assistant verify email addresses, check phone numbers, and clean spreadsheets. Teams can flag disposable addresses and find duplicate contacts before a campaign. Lookups have a free monthly allowance, and mailbox or carrier checks use separate paid allowances. File jobs show a quote before work starts.
 - [FaxSprout](https://agentscouthq.com/tools/faxsprout.html) (added 2026-12-27): FaxSprout lets Claude, Gemini, or Codex prepare a US or Canadian fax and then wait for a person to confirm it on the website. ChatGPT access is read-only and can check free pages and delivery status. A verified account gets ten free pages, and extra pages are billed per page with a small minimum. No client can approve or pay for a fax by itself.
 - [HelpAlive](https://agentscouthq.com/tools/helpalive.html) (added 2026-12-27): HelpAlive is an AI agent inside a company's web app. When a user asks a question or gets stuck, it reads the help docs and the current page, then guides or carries out the steps. Users can pause, steer, or take over. Setup is a script tag plus the help content the company already has.

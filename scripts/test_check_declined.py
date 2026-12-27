@@ -115,6 +115,7 @@ class CheckDeclinedTest(unittest.TestCase):
                 "ai-watermark-remover", "dreamto", "knit", "skydive-ai",
                 "pslscore-ai", "letsrank", "prostitution-laws", "botavern",
                 "nook", "lynk-coach",
+                "legislatureiq", "media-coverage-iq",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}

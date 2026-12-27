@@ -1,9 +1,9 @@
 {
  "catalog": {
-  "mcp_servers": 3320,
-  "live": 3282,
+  "mcp_servers": 3317,
+  "live": 3279,
   "down": 38,
-  "checked": 3320,
+  "checked": 3317,
   "not_yet_checked": 0,
   "directory_last_checked": "2026-12-27",
   "mcp_last_checked": "2026-12-27 05:53",
@@ -11,7 +11,7 @@
   "history": [
    {
     "date": "2026-12-27",
-    "note": "3,282 of 3,320 checked servers live, 38 down",
+    "note": "3,279 of 3,317 checked servers live, 38 down",
     "time": "05:53"
    },
    {
@@ -9132,21 +9132,6 @@
      "date": "2026-12-27",
      "note": "live (url 200)",
      "time": "04:18"
-    }
-   ]
-  },
-  {
-   "slug": "calorie-cub",
-   "name": "Calorie Cub",
-   "page": "https://agentscouthq.com/tools/calorie-cub.html",
-   "status": "live",
-   "last_checked": "2026-12-27 04:28",
-   "detail": "url 200",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "note": "live (url 200)",
-     "time": "04:28"
     }
    ]
   },
@@ -27154,21 +27139,6 @@
    ]
   },
   {
-   "slug": "kenoodl",
-   "name": "kenoodl",
-   "page": "https://agentscouthq.com/tools/kenoodl.html",
-   "status": "live",
-   "last_checked": "2026-12-27 04:28",
-   "detail": "url 200",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "note": "live (url 200)",
-     "time": "04:28"
-    }
-   ]
-  },
-  {
    "slug": "kerf",
    "name": "KERF",
    "page": "https://agentscouthq.com/tools/kerf.html",
@@ -30372,21 +30342,6 @@
      "date": "2026-12-26",
      "note": "live (url 200)",
      "time": "04:29"
-    }
-   ]
-  },
-  {
-   "slug": "lordevo-shop",
-   "name": "Lordevo Shop",
-   "page": "https://agentscouthq.com/tools/lordevo-shop.html",
-   "status": "live",
-   "last_checked": "2026-12-27 04:28",
-   "detail": "url 200",
-   "history": [
-    {
-     "date": "2026-12-27",
-     "note": "live (url 200)",
-     "time": "04:28"
     }
    ]
   },
