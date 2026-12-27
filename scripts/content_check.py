@@ -476,7 +476,7 @@ def problems(root: Path | None = None) -> list[str]:
         catalog = doc.get("catalog") or {}
         live = catalog.get("live")
         text = _read(status)
-        if live is None or str(live) not in text:
+        if live is None or (str(live) not in text and f"{live:,}" not in text):
             bad.append("mcp/status/ does not show the live count from status.json")
         by_kind["mcp/status"].append("checked")
 
