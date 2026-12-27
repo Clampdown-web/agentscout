@@ -46,7 +46,6 @@ class GeneratedFilesTest(unittest.TestCase):
     def test_published_html_and_build_outputs_are_generated(self):
         generated = [
             "sitemap.xml",
-            "sitemap-core.xml",
             "sitemap-news.xml",
             "tools/macswarm.html",
             "best/example.html",

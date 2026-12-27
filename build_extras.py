@@ -279,13 +279,6 @@ SITEMAP_SECTIONS=(
     ("sitemap-launches.xml","launches"),
     ("sitemap-other.xml",None),  # catch-all: root, guides, prompts, mcp, s, free-tools, ...
 )
-SITEMAP_PRIORITY_URLS=[
-    B,B+"best/",B+"mcp/",B+"tasks/",B+"compare/",
-    B+"categories/mcp-servers.html",B+"categories/agent-infra.html",
-    B+"toolkit.html",B+"free-tools.html",B+"about.html",B+"tools/magentic-ui.html",
-    B+"best/mcp-servers-for-codex.html",B+"best/ai-voice-agent-platforms.html",
-    B+"best/cursor-alternatives.html",B+"tasks/agent-security.html",
-]
 def sitemap_section_for_url(url):
     """Section file that owns a sitemap URL (first path segment wins)."""
     p=str(url or "")
@@ -1074,8 +1067,23 @@ def listing_page(path,title,desc,h1,lede,items,crumb,extra="",pre="",more=None):
     if path.startswith("categories/") and len(_ordered)>300:
         _vis,_rest=_ordered[:SLIM_SSR],_ordered[SLIM_SSR:]
         _links=" · ".join(f'<a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>' for x in _rest)
+        # TASK-78 QA: api/tools.json lacks discontinued + responds data, so
+        # ship a compact meta map for the hydrated cards (only slugs that
+        # need it): slug -> [disc, resp, rr, rn], mirroring card() attrs so
+        # catfilter discontinued-hiding and responds sorting survive Show more.
+        _meta={}
+        for x in _rest:
+            _disc=1 if is_disc(x) else 0
+            _resp=_rr=_rn=0
+            if x.get("category")=="MCP servers":
+                _at=_mrr().responds_attrs(x["slug"])
+                _resp=1 if 'data-resp="1"' in _at else 0
+                if _resp:
+                    _m2=re.search(r'data-rr="([0-9.]+)" data-rn="(\d+)"',_at)
+                    if _m2: _rr,_rn=float(_m2.group(1)),int(_m2.group(2))
+            if _disc or _resp: _meta[x["slug"]]=[_disc,_resp,_rr,_rn]
         _slim=(slim_more_html(len(_vis),len(_ordered))
-               +slim_payload("cards","../api/tools.json","../",[{"box":"cgrid","slugs":[x["slug"] for x in _rest]}],[x["slug"] for x in _vis],len(_ordered))
+               +slim_payload("cards","../api/tools.json","../",[{"box":"cgrid","slugs":[x["slug"] for x in _rest]}],[x["slug"] for x in _vis],len(_ordered),meta=_meta)
                +f'<section class="alltools" style="margin:28px 0 0"><h2 style="font-size:16px;margin:0 0 8px">All {e(crumb)} tools</h2><p class="muted" style="font-size:13.5px;line-height:1.9;overflow-wrap:anywhere">{_links}</p></section>')
         _ordered=_vis
     body=f'<div class="crumb"><a href="../">AgentScout</a> / {e(crumb)}</div>{_sec}<h1 style="text-align:left"{' class="has-cico"' if path.startswith("categories/") else ""}>{cico(crumb) if path.startswith("categories/") else ""}{e(h1)}</h1><p class="lede" style="margin-left:0;text-align:left">{lede}</p>{pre}{_discbar}{_bar}<div class="grid" data-pg{' id="cgrid" data-total="'+str(len(rows))+'"' if path.startswith("categories/") else ""}{_list}>{"".join(card(x,sponsored=path.startswith("best/")) for x in _ordered)}</div>{_slim}{extra}{_script}{'<script src="../catfilter.js?v='+_mrr().RESPONDS_JS_V+'" defer></script>' if path.startswith("categories/") else ""}<p class="disclose">Facts come from our directory listings; pricing is as each maker states it. Check official sites before you choose.</p></section>'
@@ -1341,8 +1349,11 @@ function esc(s){return String(s||"").replace(/[&<>"']/g,function(c){return {"&":
 function logoPath(x){var L=x.logo||"",o="https://agentscouthq.com/";if(L.indexOf(o)===0)L=L.slice(o.length);if(L.indexOf("http")===0)return L;return (spec.depth||"")+L;}
 function cardHtml(x){var d=spec.depth||"../",letter=esc((x.name||"?").trim().charAt(0).toUpperCase());
 var img=x.logo?'<img src="'+esc(logoPath(x))+'" alt="'+esc(x.name)+' logo" width="40" height="40" loading="lazy" decoding="async" data-rt>':"";
-var open=((x.pricing||"").toLowerCase().indexOf("open")===0)?1:0;
-return '<a class="card tile" data-s="'+esc(x.slug)+'" data-p="'+esc(x.price_tag||"unknown")+'" data-o="'+open+'" data-a="'+esc(x.added||x.date_added||"")+'" data-g="'+(x.github_stars!=null?x.github_stars:-1)+'" href="'+d+'tools/'+esc(x.slug)+'.html"><div class="ct"><span class="ico"><span aria-hidden="true" data-l="'+letter+'"></span>'+img+'</span><div class="tn"><h3>'+esc(x.name)+'</h3><div class="badges"><span class="b cat">'+esc(x.category||"")+'</span><span class="b">'+esc(x.pricing||"")+'</span></div></div></div><p class="hook">'+esc(x.description||"")+"</p></a>";}
+var open=(x.open_source!=null?(x.open_source?1:0):(((x.pricing||"").toLowerCase().indexOf("open")===0)?1:0));
+var m=(spec.meta||{})[x.slug]||[],disc=m[0]?1:0,resp=m[1]?1:0;
+var attrs=' data-resp="'+resp+'"'+(resp?' data-rr="'+(+m[2]||0)+'" data-rn="'+(+m[3]||0)+'"':"");
+var tag=disc?'<span class="b warn">Discontinued</span>':"";
+return '<a class="card tile'+(disc?" is-disc":"")+'" data-s="'+esc(x.slug)+'"'+attrs+' data-p="'+esc(x.price_tag||"unknown")+'" data-o="'+open+'" data-a="'+esc(x.added||x.date_added||"")+'" data-g="'+(x.github_stars!=null?x.github_stars:-1)+'" href="'+d+'tools/'+esc(x.slug)+'.html"><div class="ct"><span class="ico"><span aria-hidden="true" data-l="'+letter+'"></span>'+img+'</span><div class="tn"><h3>'+esc(x.name)+'</h3><div class="badges"><span class="b cat">'+esc(x.category||"")+'</span><span class="b">'+esc(x.pricing||"")+'</span>'+tag+'</div></div></div><p class="hook">'+esc(x.description||"")+"</p></a>";}
 function rowHtml(x){var letter=esc((x.name||"?").trim().charAt(0).toUpperCase());
 var img=x.logo?'<img src="'+esc(logoPath(x))+'" alt="'+esc(x.name)+' logo" width="24" height="24" loading="lazy" decoding="async" data-rt>':"";
 return '<li style="margin:0 0 10px"><a href="tools/'+esc(x.slug)+'.html" style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle;max-width:100%"><span class="ico sm"><span aria-hidden="true" data-l="'+letter+'"></span>'+img+'</span><b>'+esc(x.name)+'</b></a> <span class="b" style="font-size:12px">'+esc(x.pricing||"")+'</span><br><span style="color:var(--muted);font-size:14px">'+esc(x.description||"")+"</span></li>";}
@@ -1364,8 +1375,8 @@ if(note)note.textContent="Showing all "+(spec.total||"")+" "+(spec.noun||"tools"
 btn.addEventListener("click",load);
 var cf=document.getElementById("cfilters");if(cf){cf.addEventListener("change",load,true);cf.addEventListener("input",load,true);}
 })();</script>'''
-def slim_payload(kind, api, depth, sections, shown, total, noun="tools"):
-    blob=json.dumps({"kind":kind,"api":api,"depth":depth,"sections":sections,"shown":shown,"total":total,"noun":noun},ensure_ascii=False,separators=(",",":"))
+def slim_payload(kind, api, depth, sections, shown, total, noun="tools", meta=None):
+    blob=json.dumps({"kind":kind,"api":api,"depth":depth,"sections":sections,"shown":shown,"total":total,"noun":noun,"meta":meta or {}},ensure_ascii=False,separators=(",",":"))
     return f'<script type="application/json" id="slim-list">{blob}</script>'+SLIM_JS
 def free_tools(t, patch_vision=True):
     """Free-tools hub: AgentScout's own free tools first, then every directory listing whose maker-stated pricing

@@ -158,25 +158,20 @@ def _file_for(url):
 
 
 def check_a8(sitemap_locs):
-    core = _locs(ROOT / "sitemap-core.xml")
-    note(150 <= len(core) <= 400, f"A8 sitemap-core.xml: {len(core)} URLs (want 150-400)")
-    missing = [u for u in core if u not in set(sitemap_locs)]
-    note(not missing, f"A8 core URLs all in sitemap.xml" + ("" if not missing else f"; missing: {missing[:5]}"))
+    # TASK-78: sitemap-core.xml / sitemap-priority.xml retired (duplicate
+    # URLs across sitemaps). A8 now guards that they stay retired and that
+    # no URL is listed in more than one section file.
+    for name in ("sitemap-core.xml", "sitemap-priority.xml"):
+        note(not (ROOT / name).exists(), f"A8 retired {name} absent")
     robots = (ROOT / "robots.txt").read_text(encoding="utf-8")
-    note("sitemap-core.xml" in robots, "A8 robots.txt references sitemap-core.xml")
-    bad = []
-    for u in core:
-        f = _file_for(u)
-        if not f.exists():
-            bad.append(f"{u}: file missing")
-            continue
-        s = f.read_text(encoding="utf-8", errors="ignore")
-        m = re.search(r'<link rel="canonical" href="([^"]+)"', s)
-        if not m or m.group(1) != u:
-            bad.append(f"{u}: canonical is {m.group(1) if m else 'absent'}")
-        elif re.search(r'<meta name="robots" content="[^"]*noindex', s):
-            bad.append(f"{u}: noindex")
-    note(not bad, f"A8 core URLs: 200/self-canonical/indexable spot check ({len(core)} pages)" + ("" if not bad else f"; bad: {bad[:5]}"))
+    note("sitemap-core.xml" not in robots and "sitemap-priority.xml" not in robots,
+         "A8 robots.txt references no retired sitemap")
+    seen, dupes = set(), set()
+    for u in sitemap_locs:
+        (dupes if u in seen else seen).add(u)
+    dupes = sorted(dupes)
+    note(not dupes, f"A8 sitemap URLs unique across sections ({len(sitemap_locs)} locs)"
+         + ("" if not dupes else f"; dupes: {dupes[:5]}"))
 
 
 def main():

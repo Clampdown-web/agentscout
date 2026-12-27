@@ -51,5 +51,21 @@ class Task78(unittest.TestCase):
         self.assertIn("rows[:100]", (ROOT / "build_status.py").read_text())
         self.assertIn('doc["servers"][:100]', (ROOT / "build_status.py").read_text())
 
+    def test_slim_hydration_keeps_disc_and_responds(self):
+        src = (ROOT / "build_extras.py").read_text()
+        self.assertIn('"meta":meta or {}', src)
+        self.assertIn('spec.meta', src)
+        self.assertIn('is-disc', src.split("function cardHtml")[1].split("function rowHtml")[0])
+        self.assertIn('data-resp', src.split("function cardHtml")[1].split("function rowHtml")[0])
+        self.assertIn('x.open_source', src)
+        blob = X.slim_payload("cards", "../api/tools.json", "../", [], [], 1, meta={"a": [1, 1, 0.5, 4]})
+        self.assertIn('"a":[1,1,0.5,4]', blob)
+    def test_no_stale_retired_sitemap_refs(self):
+        for f in ("build_aeo.py", "scripts/smoke_production.py", "build_verified_facts.py",
+                  "build_lastmod.py", "build_noindex_list.py", "scripts/guardrails/pages.py"):
+            txt = (ROOT / f).read_text()
+            self.assertNotIn("sitemap-core.xml", txt, f)
+            self.assertNotIn("sitemap-priority.xml", txt, f)
+
 if __name__ == "__main__":
     unittest.main()

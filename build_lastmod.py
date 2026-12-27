@@ -119,10 +119,6 @@ def run():
     for u,lm in entries:
         new[u]=real_date(u,lm) if lm is not None else None
     changed=_X.sitemap_write_lastmod({u:d for u,d in new.items() if d is not None})
-    if os.path.exists("sitemap-core.xml"):  # Dec 2 2026: the core sitemap carries the same real lastmod as sitemap.xml, not the build date
-        core=open("sitemap-core.xml").read()
-        core2=re.sub(r"<loc>([^<]+)</loc><lastmod>[^<]*</lastmod>",lambda m:f"<loc>{m.group(1)}</loc><lastmod>{new.get(m.group(1)) or m.group(0).split('<lastmod>')[1].split('<')[0]}</lastmod>",core)
-        if core2!=core: open("sitemap-core.xml","w").write(core2)
     live=set(new)
     st={k:v for k,v in st.items() if k in live or k.startswith("__")}
     json.dump(dict(sorted(st.items())),open("data/lastmod.json","w"),indent=0)

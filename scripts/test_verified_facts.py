@@ -109,7 +109,6 @@ class FactsTests(unittest.TestCase):
         dates = json.load(open("data/verified_facts_dates.json", encoding="utf-8"))
         lastmod = json.load(open("data/lastmod.json", encoding="utf-8"))["__tools__"]
         sm = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", "".join(open(n, encoding="utf-8").read() for n in sorted(__import__("glob").glob("sitemap-*.xml")) if n not in ("sitemap-core.xml", "sitemap-priority.xml"))))
-        core = dict(re.findall(r"<loc>([^<]+)</loc><lastmod>([^<]*)</lastmod>", open("sitemap-core.xml", encoding="utf-8").read()))
         self.assertEqual(set(dates), set(slugs))
         for slug in slugs:
             html = open(f"tools/{slug}.html", encoding="utf-8").read()
@@ -124,8 +123,6 @@ class FactsTests(unittest.TestCase):
             day = dates[slug]
             self.assertEqual(sm[url], day, slug)
             self.assertEqual(lastmod[slug][1], day, slug)
-            if url in core:
-                self.assertEqual(core[url], day, slug)
             updated = re.search(r'<p class="updated">Updated <time datetime="([^"]+)"', html)
             modified = re.search(r'"@type": "WebPage"[^{]*?"dateModified": "([^"]+)"', html)
             self.assertEqual(updated.group(1), day, slug)

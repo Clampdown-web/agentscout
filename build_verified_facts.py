@@ -287,7 +287,7 @@ def _bump_saved_date(slug, day):
     import build_extras as _X
     section = _X.sitemap_section_for_url(url) if _X.sitemap_is_index() else "sitemap.xml"
     wrote = False
-    for name in (section, "sitemap-core.xml"):
+    for name in (section,):
         sm = open(name, encoding="utf-8").read()
         spat = re.compile(rf"(<loc>{re.escape(url)}</loc><lastmod>)([^<]*)(</lastmod>)")
         if not spat.search(sm):
