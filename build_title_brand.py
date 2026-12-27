@@ -9,7 +9,7 @@ The brand is never the thing that gets dropped.
 - missing(): the build guard. run() raises SystemExit(1) if any published page title still lacks AgentScout.
 
 Caps: tool pages, news and guides 65, every other page group 60 (Google shows about 60).
-Exception: a listing's full product name always stays whole (scripts/lint_seo_terms.py), so a few tool titles with very long names run over 65 as 'Full Name · AgentScout'.
+TASK-78: no full-name exception -- a very long product name is word-boundary trimmed in the <title> to fit the cap; the full name stays in the meta description, H1 and body (scripts/lint_seo_terms.py requires it in title-or-meta).
 Run by hand from the repo root: python3 build_title_brand.py [--check]
 """
 import glob, html, os, re, sys
@@ -185,24 +185,17 @@ def run(check_only=False, verbose=False):
         slug = f[6:-5] if f.startswith("tools/") and f.endswith(".html") else None
         nm = names.get(slug) if slug else None
         branded_ok = has_brand(t) and (len(t) <= max(_cap_for(f), CAP_TOOLS) or not re.search(r"(?:·|\||-|–|—)\s*AgentScout$", t))
-        # A short branded title can still have lost the catalog name when an earlier
-        # trim cut at the first colon. Those pages are not done.
-        name_missing = bool(nm) and nm.lower() not in html.unescape(t).lower()
-        if branded_ok and not name_missing:
-            continue  # branded and short enough, or the brand is at the front (kept as is)
+        if branded_ok:
+            continue  # branded and within cap, or the brand is at the front (kept as is)
         src = t
         ell = f.startswith("news/")
         if ell and t.endswith("…"):
             h = _h1(s)
             if h and h.startswith(t[:-1].rstrip()[:30]): src = h
         nm = names.get(slug) if slug else None
+        # TASK-78: the cap wins. A long catalog name is trimmed in the title;
+        # it stays whole in the meta description (lint_seo_terms title-or-meta).
         new = brand_title(src, _cap_for(f), nm, ellipsis=ell)
-        if nm and nm.lower() not in new.lower():
-            # A prior trim can already have replaced the clause after the first colon
-            # with "pricing and alternatives", so the incoming title no longer contains
-            # the catalog name. The full product name stays in the title even when that
-            # makes the title longer than the cap. The brand stays.
-            new = nm + BRAND
         if new == t:
             continue
         if not check_only:

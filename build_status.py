@@ -662,11 +662,25 @@ def write_dashboard(tools):
         detail = e(s.get("detail") or s.get("check_label") or "")
         shown = {"live": "Up", "down": "Down", "not yet checked": "Not yet checked"}.get(status, status)
         rows.append(
-            f'<tr data-status="{e(status)}" data-name="{e(s["name"].lower())}">'
+            f'<tr data-status="{e(status)}" data-name="{e(s["name"].lower())}" data-slug="{e(s["slug"])}">'
             f'<td><a href="../../tools/{e(s["slug"])}.html">{e(s["name"])}</a>{X.sponsored_badge(s["slug"])}</td>'
             f'<td><span class="st-pill st-{e(status.replace(" ", "-"))}">{e(shown)}</span></td>'
             f'<td>{last}</td><td>{detail or "—"}</td><td><div class="st-hist">{e(hist_txt)}</div></td></tr>'
         )
+    # TASK-78: SSR-cap the table (was 2.86 MB / 3,388 rows + 424 KB ItemList).
+    # The rest hydrate from status.json on Show more / first filter or search;
+    # a compact link list keeps every server crawlable without JavaScript.
+    _ssr, _rest = rows[:100], rows[100:]
+    _rest_links = ""
+    if _rest:
+        _links = " · ".join(
+            f'<a href="../../tools/{e(x["slug"])}.html">{e(x["name"])}</a>'
+            for x in doc["servers"][100:])
+        _rest_links = (f'<p id="st-morep" style="margin:16px 0 8px"><button type="button" class="btn" id="st-more">Show all {total:,} servers</button>'
+                       f'<span class="muted" style="margin-left:8px;font-size:14px">Showing {len(_ssr):,} of {total:,}. The rest load from status.json when you ask, filter, or search.</span></p>'
+                       f'<section class="alltools" style="margin:28px 0 0"><h2 style="font-size:16px;margin:0 0 8px">All MCP servers</h2>'
+                       f'<p class="muted" style="font-size:13.5px;line-height:1.9;overflow-wrap:anywhere">{_links}</p></section>')
+    rows = _ssr
     title = "MCP server status · AgentScout"
     desc = f"{live:,} of {checked_n:,} checked MCP servers live. +{miss:,} listed, not yet checked. {VERIFY_CADENCE}."
     if len(desc) > 156:
@@ -705,12 +719,16 @@ def write_dashboard(tools):
 <table class="st-table" id="st-table"><thead><tr><th>MCP server</th><th>Status</th><th>Last checked</th><th>HTTP result</th><th>Recent history</th></tr></thead><tbody>
 {"".join(rows)}
 </tbody></table></div>
+{_rest_links}
 <p class="muted" style="margin-top:14px">Up and down are the checked set. Not yet checked, including catalog-only listings the daily check has not opened, are labeled unverified and stay out of the live percentage. Up includes servers whose latest check was OK, and servers that answered but block scripted requests. Down means the check returned an error or no response. See also <a href="../pricing.html">MCP pricing</a> and <a href="../">MCP servers by task</a>.</p>
 </section>
 <script>
 (function(){{
-  var q=document.getElementById("st-q"), rows=[].slice.call(document.querySelectorAll("#st-table tbody tr")), empty=document.getElementById("st-empty"), filter="all";
+  var q=document.getElementById("st-q"), empty=document.getElementById("st-empty"), filter="all", loaded=false, loading=false;
+  var tbody=document.querySelector("#st-table tbody");
+  function esc(x){{return String(x||"").replace(/[&<>"]/g,function(c){{return {{"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}}[c];}});}}
   function run(){{
+    var rows=[].slice.call(document.querySelectorAll("#st-table tbody tr"));
     var n=0, s=(q.value||"").trim().toLowerCase();
     rows.forEach(function(r){{
       var ok=(filter==="all"||r.getAttribute("data-status")===filter)&&(!s||r.getAttribute("data-name").indexOf(s)>=0);
@@ -718,15 +736,36 @@ def write_dashboard(tools):
     }});
     empty.hidden=n>0;
   }}
+  function loadRest(done){{
+    if(loaded){{done&&done();return;}}
+    if(loading)return; loading=true;
+    var btn=document.getElementById("st-more"); if(btn){{btn.disabled=true;btn.textContent="Loading…";}}
+    fetch("../../status.json",{{cache:"no-cache"}}).then(function(r){{if(!r.ok)throw new Error("bad");return r.json();}}).then(function(doc){{
+      var shown={{}}; [].slice.call(tbody.querySelectorAll("tr")).forEach(function(r){{shown[r.getAttribute("data-slug")]=1;}});
+      var html="";
+      (doc.servers||[]).forEach(function(sv){{
+        if(shown[sv.slug])return;
+        var st=sv.status||"not yet checked";
+        var label=st==="live"?"Up":st==="down"?"Down":"Not yet checked";
+        var hist=(sv.history||[]).slice(0,3).map(function(ev){{return (ev.date||"")+(ev.time?" "+ev.time:"")+": "+(ev.note||"");}}).join(" · ")||(st==="not yet checked"?"not yet checked":"No earlier change is in the check log.");
+        html+='<tr data-status="'+esc(st)+'" data-name="'+esc((sv.name||"").toLowerCase())+'" data-slug="'+esc(sv.slug)+'"><td><a href="../../tools/'+esc(sv.slug)+'.html">'+esc(sv.name)+'</a></td><td><span class="st-pill st-'+esc(st.replace(/ /g,"-"))+'">'+label+'</span></td><td>'+esc(sv.last_checked||"not yet checked")+'</td><td>'+esc(sv.detail||sv.check_label||"—")+'</td><td><div class="st-hist">'+esc(hist)+'</div></td></tr>';
+      }});
+      tbody.insertAdjacentHTML("beforeend",html);
+      loaded=true; loading=false;
+      var p=document.getElementById("st-morep"); if(p)p.remove();
+      run(); done&&done();
+    }}).catch(function(){{loading=false; if(btn){{btn.disabled=false;btn.textContent="Show all servers";}}}});
+  }}
   document.querySelectorAll(".st-count").forEach(function(b){{b.addEventListener("click",function(){{
     filter=b.getAttribute("data-filter");
     document.querySelectorAll(".st-count").forEach(function(x){{x.classList.toggle("on",x===b)}});
-    run();
+    loadRest(run);
   }})}});
-  q.addEventListener("input",run);
+  q.addEventListener("input",function(){{loadRest(run);}});
+  var more=document.getElementById("st-more"); if(more)more.addEventListener("click",function(){{loadRest(run);}});
 }})();
 </script>'''
-    items = [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": s["page"]} for i, s in enumerate(doc["servers"])]
+    items = [{"@type": "ListItem", "position": i + 1, "name": s["name"], "url": s["page"]} for i, s in enumerate(doc["servers"][:100])]  # TASK-78 cap; numberOfItems stays total
     ld = {"@context": "https://schema.org", "@graph": [
         {"@type": "WebPage", "name": title, "description": desc, "url": canon, "dateModified": (checked[:10] if checked else None)},
         {"@type": "Dataset", "name": "MCP server link status", "description": desc, "url": canon, "dateModified": (checked[:10] if checked else None), "creator": {"@type": "Organization", "name": "AgentScout", "url": B}},

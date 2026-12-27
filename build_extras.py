@@ -258,9 +258,10 @@ def split_sitemap_if_needed(path="sitemap.xml"):
     print(f"sitemap index {path}: {len(names)} parts, {len(blocks)} urls")
     return len(names)
 # ---- Section sitemaps (Dec 10 2026, list job 3: sitemap split) ----
-# sitemap.xml is a <sitemapindex> over one file per site section plus
-# sitemap-priority.xml (the 14 highest-value pages, also listed in their own
-# sections, same as sitemap-core.xml overlaps sitemap.xml). The union of the
+# sitemap.xml is a <sitemapindex> over one file per site section. TASK-78:
+# sitemap-priority.xml and sitemap-core.xml are retired -- they duplicated
+# section URLs (Ahrefs: 365 duplicate URLs across sitemaps), so every
+# canonical URL now appears in exactly one sitemap file. The union of the
 # section files is exactly the old sitemap.xml URL set. Every writer and
 # reader below goes through these helpers so a split sitemap stays in sync:
 # sitemap_read_union() reads the union whether sitemap.xml is still a
@@ -321,9 +322,8 @@ def sitemap_read_union(root="."):
     """All (loc, lastmod) pairs across the split, in file order.
 
     Works whether sitemap.xml is still one <urlset> or already an index over
-    the section files. sitemap-core.xml is a subset and is never included.
-    sitemap-priority.xml overlaps the sections (its 14 URLs also live in
-    their own section files), so each URL appears once, first-seen wins.
+    the section files. Retired overlap files (sitemap-core.xml,
+    sitemap-priority.xml) are never included; each URL appears once.
     """
     import os
     path=os.path.join(root,"sitemap.xml")
@@ -406,8 +406,8 @@ def split_sitemap_index(root="."):
     the section files themselves). Only writes when the content changes.
     """
     import os
-    names=sitemap_section_files(root)
-    if not names: names=[n for n,_ in SITEMAP_SECTIONS]+["sitemap-priority.xml"]
+    names=[n for n in sitemap_section_files(root) if n not in ("sitemap-priority.xml","sitemap-core.xml")]
+    if not names: names=[n for n,_ in SITEMAP_SECTIONS]
     lines=['<?xml version="1.0" encoding="UTF-8"?>','<sitemapindex xmlns="'+SITEMAP_NS+'">']
     for name in names:
         p=os.path.join(root,name)
@@ -425,14 +425,13 @@ def split_sitemap_sections(root="."):
     keeps every entry's lastmod exactly as it is (those dates come from the
     content-hash manifest in data/lastmod.json, seeded from git history --
     build_lastmod.py -- never a batch date), and writes the section files,
-    sitemap-priority.xml and the index. Idempotent: re-running it on a split
+    the index (retired overlap files are removed). Idempotent: re-running it on a split
     sitemap rewrites the same files. Returns {filename: url count}.
     """
     import os
     entries=sitemap_read_union(root)
     if not entries: raise SystemExit("split_sitemap_sections: sitemap.xml has no URLs")
-    # Duplicates inside one source file are corruption; the same URL in a
-    # section file and in sitemap-priority.xml is the intended overlap.
+    # Duplicates inside one source file are corruption.
     _srcs=sitemap_section_files(root) if sitemap_is_index(root) else ["sitemap.xml"]
     for _name in _srcs:
         _es=_read_urlset_entries(open(os.path.join(root,_name),encoding="utf-8").read())
@@ -447,16 +446,13 @@ def split_sitemap_sections(root="."):
         rows=[_sitemap_url_row(loc,lm) for loc,lm in by[name]]
         _write_if_changed(os.path.join(root,name),_sitemap_urlset_head()+"".join(rows)+"</urlset>\n")
         counts[name]=len(rows)
-    prio=[(u,dict(entries).get(u)) for u in SITEMAP_PRIORITY_URLS if u in dict(entries)]
-    missing=[u for u in SITEMAP_PRIORITY_URLS if u not in dict(entries)]
-    if missing: print(f"split_sitemap_sections: priority URLs missing from sitemap, skipped: {missing}")
-    rows=[_sitemap_url_row(loc,lm) for loc,lm in prio]
-    _write_if_changed(os.path.join(root,"sitemap-priority.xml"),_sitemap_urlset_head()+"".join(rows)+"</urlset>\n")
-    counts["sitemap-priority.xml"]=len(rows)
+    for _retired in ("sitemap-priority.xml","sitemap-core.xml"):
+        _p=os.path.join(root,_retired)
+        if os.path.exists(_p): os.remove(_p)  # TASK-78: overlap files retired
     split_sitemap_index(root)
     counts["sitemap.xml"]=len(counts)
     total=sum(counts[n] for n,_ in SITEMAP_SECTIONS)
-    print(f"split sitemaps: {total} urls in {len(SITEMAP_SECTIONS)} sections + {counts['sitemap-priority.xml']} priority (overlap); index lists {counts['sitemap.xml']} files")
+    print(f"split sitemaps: {total} urls in {len(SITEMAP_SECTIONS)} sections (no overlaps); index lists {counts['sitemap.xml']} files")
     return counts
 def publish_tool_pages(tools):
     """Make every tool page indexable except Kagi Search (tool id 5699).
@@ -701,6 +697,7 @@ def stamp_assets(s):
     v=build_tasks.ASSET_V
     return re.sub(r'(app\.js|styles\.css|home-mobile\.css|track\.js|compare-picker\.js|consent\.js|share\.js|reviews\.js|submit-turnstile\.js)\?v=\d+', lambda mm: mm.group(1)+"?v="+v, s)
 def shell(depth,title,desc,canon,body,ld):
+    title=clip_title(title,65); desc=clip_text(desc,160)  # TASK-78: Ahrefs title/meta length caps, word-boundary
     tpl=open("data/detail.tpl").read()
     head=tpl.split("<title>")[0].replace("../",depth)
     foot="<footer"+tpl.split("<footer",1)[1].replace("../",depth)
@@ -884,25 +881,13 @@ def core_sitemap_urls(t):
         if u not in seen: seen.add(u); out.append(u)
     return out[:CORE_SITEMAP_MAX]
 def write_core_sitemap(t):
-    """Write sitemap-core.xml: the core URLs that are also in the final sitemap.xml.
-
-    Runs after the thin-page rule prunes sitemap.xml, so every core URL is
-    indexable. List job 7 (Dec 10 2026): every indexable /tasks/ page joins
-    the core file too. lastmod comes from the sitemap union (the honest
-    content-hash dates), never the build date. Returns the URL count.
-    """
-    union=dict(sitemap_read_union())
-    have=set(union)
-    urls=[u for u in core_sitemap_urls(t) if u in have]
-    urls+=[u for u in sorted(have) if u.startswith(B+"tasks/") and u not in urls]
-    urls=urls[:CORE_SITEMAP_MAX]
-    rows=['<?xml version="1.0" encoding="UTF-8"?>','<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">']
-    for u in urls:
-        lm=union.get(u) or ""
-        rows.append(f"  <url><loc>{u}</loc><lastmod>{lm}</lastmod></url>" if lm else f"  <url><loc>{u}</loc></url>")
-    open("sitemap-core.xml","w").write("\n".join(rows+["</urlset>",""]))
-    print("core sitemap",len(urls),"urls")
-    return len(urls)
+    """TASK-78: sitemap-core.xml retired (its URLs duplicated the section
+    sitemaps). Remove the file if a stale copy is present; write nothing."""
+    import os
+    if os.path.exists("sitemap-core.xml"):
+        os.remove("sitemap-core.xml")
+        print("core sitemap retired: removed sitemap-core.xml")
+    return 0
 
 # ---- SEO pages: categories, best-of guides, 404, llms.txt ----
 CAT_INTRO={  # hand-written intros for categories added Oct 18, 2026 (others use the generic lede)
@@ -935,16 +920,21 @@ CAT_INTRO={  # hand-written intros for categories added Oct 18, 2026 (others use
 }
 def catslug(c): return re.sub(r"[^a-z0-9]+","-",c.lower()).strip("-")
 def meta(x,n=155):
-    s=f'{x["name"]}: {x["description"].rstrip(".")}. {x["category"]} tool; pricing: {(x.get("pricing_detail") or x["pricing"])}.'
+    # TASK-78: always <=n chars. The category/pricing tail (which carries the
+    # protected "MCP servers" term) is kept whole; the maker's description is
+    # word-boundary trimmed to fit instead of returning the overlong string.
+    tail=f'. {x["category"]} tool; pricing: {(x.get("pricing_detail") or x["pricing"])}.'
+    head=f'{x["name"]}: '
+    s=head+x["description"].rstrip(".")+tail
     if len(s)<120: s+=" Alternatives and facts on AgentScout."
     if len(s)<=n: return s
-    # A 155-character word-cut drops the category once the description is long.
-    # "MCP servers" is a protected search term, so that cut fails the SEO lint
-    # and was written into og:description and twitter:description. Keep the
-    # whole sentence instead of trimming the maker's description to make room.
-    cut=s[:n-1].rsplit(" ",1)[0].rstrip(",;:")+"…"
-    if _meta_drops_mcp(s, cut): return s
-    return cut
+    if len(head)+len(tail)>=n:  # very long name/pricing: keep name + category, clip pricing
+        tail=f'. {x["category"]} tool.'
+        if len(head)+len(tail)>=n:
+            return clip_text(head.rstrip(": ")+tail,n)
+    room=n-len(head)-len(tail)
+    desc=clip_text(x["description"].rstrip("."),room)
+    return head+desc+tail
 def _meta_drops_mcp(full, cut):
     """True when the 155-character cut drops MCP server / MCP servers.
 
@@ -1066,7 +1056,7 @@ def listing_page(path,title,desc,h1,lede,items,crumb,extra="",pre="",more=None):
     nd=sum(1 for x in rows if is_disc(x))
     listed=rows[:60] if path.startswith("categories/") and len(rows)>60 else rows
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":title,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B}},
-        {"@type":"ItemList","numberOfItems":len(listed),"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(listed)]},
+        {"@type":"ItemList","numberOfItems":len(rows),"itemListElement":[{"@type":"ListItem","position":i+1,"name":x["name"],"url":f"{B}tools/{x['slug']}.html"} for i,x in enumerate(listed)]},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":crumb,"item":canon}]}]}
     _sec = '<section class="sheet" style="padding-top:8px;text-align:left">' if path.startswith("categories/") else '<section class="calm">'
     _mcp_cat = path=="categories/mcp-servers.html"
@@ -1075,7 +1065,20 @@ def listing_page(path,title,desc,h1,lede,items,crumb,extra="",pre="",more=None):
     if _mcp_best:
         _m=_mrr(); _bar=_m.responds_bar(); _script=_m.responds_script("../"); _list=' data-responds-list'
     _discbar=catbar(len(items), responds=_mcp_cat, hidden_disc=nd) if path.startswith("categories/") else (disc_toggle()+'<p class="count">'+disc_count_html(len(rows), nd)+'</p>' if nd else "")
-    body=f'<div class="crumb"><a href="../">AgentScout</a> / {e(crumb)}</div>{_sec}<h1 style="text-align:left"{' class="has-cico"' if path.startswith("categories/") else ""}>{cico(crumb) if path.startswith("categories/") else ""}{e(h1)}</h1><p class="lede" style="margin-left:0;text-align:left">{lede}</p>{pre}{_discbar}{_bar}<div class="grid" data-pg{' id="cgrid"' if path.startswith("categories/") else ""}{_list}>{"".join(card(x,sponsored=path.startswith("best/")) for x in agentic_first(path,newfirst(rows)))}</div>{extra}{_script}{'<script src="../catfilter.js?v='+_mrr().RESPONDS_JS_V+'" defer></script>' if path.startswith("categories/") else ""}<p class="disclose">Facts come from our directory listings; pricing is as each maker states it. Check official sites before you choose.</p></section>'
+    _ordered=agentic_first(path,newfirst(rows))
+    _slim=""
+    # TASK-78: a heavy category grid (mcp-servers: 3.2 MB of cards) SSR-caps
+    # at SLIM_SSR cards; the rest hydrate from api/tools.json on Show more or
+    # first filter/sort use, and a compact link list keeps every tool
+    # crawlable without JavaScript. ItemList is already capped at 60 above.
+    if path.startswith("categories/") and len(_ordered)>300:
+        _vis,_rest=_ordered[:SLIM_SSR],_ordered[SLIM_SSR:]
+        _links=" · ".join(f'<a href="../tools/{x["slug"]}.html">{e(x["name"])}</a>' for x in _rest)
+        _slim=(slim_more_html(len(_vis),len(_ordered))
+               +slim_payload("cards","../api/tools.json","../",[{"box":"cgrid","slugs":[x["slug"] for x in _rest]}],[x["slug"] for x in _vis],len(_ordered))
+               +f'<section class="alltools" style="margin:28px 0 0"><h2 style="font-size:16px;margin:0 0 8px">All {e(crumb)} tools</h2><p class="muted" style="font-size:13.5px;line-height:1.9;overflow-wrap:anywhere">{_links}</p></section>')
+        _ordered=_vis
+    body=f'<div class="crumb"><a href="../">AgentScout</a> / {e(crumb)}</div>{_sec}<h1 style="text-align:left"{' class="has-cico"' if path.startswith("categories/") else ""}>{cico(crumb) if path.startswith("categories/") else ""}{e(h1)}</h1><p class="lede" style="margin-left:0;text-align:left">{lede}</p>{pre}{_discbar}{_bar}<div class="grid" data-pg{' id="cgrid" data-total="'+str(len(rows))+'"' if path.startswith("categories/") else ""}{_list}>{"".join(card(x,sponsored=path.startswith("best/")) for x in _ordered)}</div>{_slim}{extra}{_script}{'<script src="../catfilter.js?v='+_mrr().RESPONDS_JS_V+'" defer></script>' if path.startswith("categories/") else ""}<p class="disclose">Facts come from our directory listings; pricing is as each maker states it. Check official sites before you choose.</p></section>'
     open(path,"w").write(shell("../",title,desc,canon,body,ld)); return canon
 # --- Natural category <title> wording (Oct 18 2026) ---
 _CAT_TT={"app builders":"AI app builders","browser/computer use":"browser and computer use agents","business agents":"AI business agents","coding":"AI coding agents and tools",
@@ -1343,7 +1346,7 @@ return '<a class="card tile" data-s="'+esc(x.slug)+'" data-p="'+esc(x.price_tag|
 function rowHtml(x){var letter=esc((x.name||"?").trim().charAt(0).toUpperCase());
 var img=x.logo?'<img src="'+esc(logoPath(x))+'" alt="'+esc(x.name)+' logo" width="24" height="24" loading="lazy" decoding="async" data-rt>':"";
 return '<li style="margin:0 0 10px"><a href="tools/'+esc(x.slug)+'.html" style="display:inline-flex;align-items:center;gap:8px;vertical-align:middle;max-width:100%"><span class="ico sm"><span aria-hidden="true" data-l="'+letter+'"></span>'+img+'</span><b>'+esc(x.name)+'</b></a> <span class="b" style="font-size:12px">'+esc(x.pricing||"")+'</span><br><span style="color:var(--muted);font-size:14px">'+esc(x.description||"")+"</span></li>";}
-btn.addEventListener("click",function(){
+function load(){
 if(busy)return;busy=true;btn.disabled=true;btn.textContent="Loading…";
 fetch(spec.api,{cache:"no-cache"}).then(function(r){if(!r.ok)throw new Error("bad");return r.json();}).then(function(doc){
 var by={},shown={};(doc.tools||[]).forEach(function(x){if(x&&x.slug)by[x.slug]=x;});
@@ -1353,11 +1356,13 @@ var box=document.getElementById(sec.box);if(!box)return;var html="";
 (sec.slugs||[]).forEach(function(slug){if(shown[slug])return;var x=by[slug];if(!x)return;html+=spec.kind==="rows"?rowHtml(x):cardHtml(x);shown[slug]=1;});
 if(html)box.insertAdjacentHTML("beforeend",html);
 });
-btn.hidden=true;btn.style.display="none";if(btn.parentNode)btn.parentNode.removeChild(btn);
+document.dispatchEvent(new CustomEvent("slim-loaded"));btn.hidden=true;btn.style.display="none";if(btn.parentNode)btn.parentNode.removeChild(btn);
 var note=document.getElementById("slim-more-note");
 if(note)note.textContent="Showing all "+(spec.total||"")+" "+(spec.noun||"tools")+".";
 }).catch(function(){busy=false;btn.disabled=false;btn.textContent="Show more "+(spec.noun||"tools");});
-});
+}
+btn.addEventListener("click",load);
+var cf=document.getElementById("cfilters");if(cf){cf.addEventListener("change",load,true);cf.addEventListener("input",load,true);}
 })();</script>'''
 def slim_payload(kind, api, depth, sections, shown, total, noun="tools"):
     blob=json.dumps({"kind":kind,"api":api,"depth":depth,"sections":sections,"shown":shown,"total":total,"noun":noun},ensure_ascii=False,separators=(",",":"))
