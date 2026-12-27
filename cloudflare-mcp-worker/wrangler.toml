@@ -5,6 +5,13 @@ compatibility_date = "2026-10-28"
 [vars]
 REGISTRY_ID = "com.agentscouthq/directory"
 
+[observability]
+enabled = true
+
+  [observability.logs]
+  enabled = true
+  head_sampling_rate = 1
+
 # Same bindings as wrangler.jsonc. namespace_id must be unique in the Cloudflare account.
 # 481015 is 15 requests / 10 seconds. 481060 is 60 requests / 60 seconds. Keyed by IP in worker.js.
 [[ratelimits]]
