@@ -654,5 +654,69 @@
   "reason": "HTTP 404",
   "first_failed": "2026-12-24",
   "queued_on": "2026-12-26"
+ },
+ {
+  "slug": "aipozi",
+  "name": "Aipozi",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "quiet-failures",
+  "name": "Quiet Failures",
+  "email": null,
+  "reason": "HTTP 402",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "guardrails-ai",
+  "name": "Guardrails AI",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "clara-ai-sdr",
+  "name": "Clara AI SDR",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "cod3x",
+  "name": "Cod3x",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "alpha3d",
+  "name": "Alpha3D",
+  "email": null,
+  "reason": "HTTP 530",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "higgsfield",
+  "name": "Higgsfield",
+  "email": null,
+  "reason": "no response",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "qa-agent",
+  "name": "QA Agent",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-25",
+  "queued_on": "2026-12-27"
  }
 ]

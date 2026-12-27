@@ -430,5 +430,149 @@
     ],
     "declined_on": "2026-12-25",
     "reason": "declined Dec 25"
+  },
+  {
+    "slug": "zeitgraphs",
+    "name": "Zeitgraphs",
+    "domains": [
+      "zeitgraphs.com"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "tech news digest, not a self-serve AI tool"
+  },
+  {
+    "slug": "routara",
+    "name": "Routara",
+    "domains": [
+      "routara.ai"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "OpenAI-compatible model gateway reselling hosted models"
+  },
+  {
+    "slug": "global-vc-connect",
+    "name": "Global VC Connect",
+    "domains": [
+      "globalvcconnect.com"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "startup and investor directory, not an AI tool"
+  },
+  {
+    "slug": "onei-ai",
+    "name": "Onei AI",
+    "domains": [
+      "onei.ai"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "AI tool directory, not a product listing"
+  },
+  {
+    "slug": "ai-watermark-remover",
+    "name": "AI Watermark Remover",
+    "domains": [
+      "sora2watermarkremover.net"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "watermark remover"
+  },
+  {
+    "slug": "dreamto",
+    "name": "DreamTo",
+    "domains": [
+      "dreamto.ai"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "multi-model API reseller"
+  },
+  {
+    "slug": "knit",
+    "name": "Knit",
+    "domains": [
+      "knitpcb.com"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "declined maker submission"
+  },
+  {
+    "slug": "skydive-ai",
+    "name": "Skydive AI",
+    "domains": [
+      "skydiveai.app"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "desktop assistant listing declined"
+  },
+  {
+    "slug": "pslscore-ai",
+    "name": "PSLScore.ai",
+    "domains": [
+      "pslscore.ai"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "facial scoring tool"
+  },
+  {
+    "slug": "letsrank",
+    "name": "LetsRank",
+    "domains": [
+      "letsrank.si"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "declined maker submission"
+  },
+  {
+    "slug": "prostitution-laws",
+    "name": "Prostitution Laws",
+    "domains": [
+      "prostitutionlaws.org"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "legal reference directory, not an AI tool"
+  },
+  {
+    "slug": "botavern",
+    "name": "Botavern",
+    "domains": [
+      "tavern.gripe"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "agent riddle playground, not a self-serve AI product"
+  },
+  {
+    "slug": "nook",
+    "name": "Nook",
+    "domains": [
+      "nookrun.com"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "declined maker submission"
+  },
+  {
+    "slug": "lynk-coach",
+    "name": "Lynk Coach",
+    "domains": [
+      "lynk.coach"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "coaching operations app; AI notes are a side feature"
+  },
+  {
+    "slug": "legislatureiq",
+    "name": "LegislatureIQ",
+    "domains": [
+      "legislatureiq.com"
+    ],
+    "declined_on": "2026-12-18",
+    "reason": "declined Dec 18"
+  },
+  {
+    "slug": "media-coverage-iq",
+    "name": "Media Coverage IQ",
+    "domains": [
+      "mediacoverageiq.com"
+    ],
+    "declined_on": "2026-12-18",
+    "reason": "declined Dec 18"
   }
 ]

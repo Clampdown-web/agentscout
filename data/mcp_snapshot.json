@@ -4045,7 +4045,7 @@
   "pricing": "See site"
  },
  "coordigent": {
-  "link": "OK",
+  "link": "Error",
   "name": "Coordigent",
   "pricing": "See site"
  },
@@ -5829,6 +5829,11 @@
   "name": "Faxette",
   "pricing": "See site"
  },
+ "faxsprout": {
+  "link": "OK",
+  "name": "FaxSprout",
+  "pricing": "Freemium"
+ },
  "fd-commercial-property-finance": {
   "link": "OK",
   "name": "FD Commercial Property Finance",
@@ -7179,6 +7184,11 @@
   "name": "Grounded Docs MCP",
   "pricing": "Open source"
  },
+ "group-intent": {
+  "link": "OK",
+  "name": "Group Intent",
+  "pricing": "Free"
+ },
  "grovs": {
   "link": "OK",
   "name": "Grovs",
@@ -8022,6 +8032,11 @@
  "ifttt-mcp": {
   "link": "OK",
   "name": "IFTTT MCP",
+  "pricing": "Freemium"
+ },
+ "igli-app": {
+  "link": "OK",
+  "name": "igli.app",
   "pricing": "Freemium"
  },
  "ignav-flights": {
@@ -11655,7 +11670,7 @@
   "pricing": "See site"
  },
  "nitrostack": {
-  "link": "OK",
+  "link": "Error",
   "name": "NitroStack",
   "pricing": "Open source + cloud"
  },
@@ -12819,6 +12834,11 @@
   "name": "Parse Mcp",
   "pricing": "See site"
  },
+ "parseapi-mcp": {
+  "link": "OK",
+  "name": "ParseAPI MCP",
+  "pricing": "Freemium"
+ },
  "partforge": {
   "link": "OK",
   "name": "PartForge",
@@ -13838,6 +13858,11 @@
   "link": "OK",
   "name": "Pulore App Planner",
   "pricing": "See site"
+ },
+ "pulsar": {
+  "link": "OK",
+  "name": "Pulsar",
+  "pricing": "Free"
  },
  "purchaseplus": {
   "link": "OK",

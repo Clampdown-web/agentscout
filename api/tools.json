@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-26T21:51:07-08:00",
- "updated": "2026-12-26T21:51:07-08:00",
- "last_checked": "2026-12-26",
- "count": 6699,
- "total_tools": 6699,
+ "generated": "2026-12-27T08:57:18-08:00",
+ "updated": "2026-12-27T08:57:18-08:00",
+ "last_checked": "2026-12-27",
+ "count": 6712,
+ "total_tools": 6712,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -275917,7 +275917,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -275960,7 +275960,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276002,7 +276002,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276044,7 +276044,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276086,7 +276086,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276127,7 +276127,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276169,7 +276169,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276212,7 +276212,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276254,7 +276254,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276297,7 +276297,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276338,7 +276338,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276378,7 +276378,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276418,7 +276418,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276460,7 +276460,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276504,7 +276504,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276548,7 +276548,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276592,7 +276592,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -276635,7 +276635,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -283801,6 +283801,569 @@
    "page": "https://agentscouthq.com/tools/plotreview.html",
    "maker_submitted": true,
    "submitted": "2026-12-26"
+  },
+  {
+   "name": "igli.app",
+   "slug": "igli-app",
+   "url": "https://www.igli.app/",
+   "website": "https://www.igli.app/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "igli turns a public Instagram carousel into a LinkedIn-ready PDF and into structured slide text. A person can paste a post link or drop images, preview the slides, and download the file. Free web conversions cover up to five slides and add a small watermark. Paid credits remove the watermark, raise the slide limit, and unlock API and MCP access billed from the same credit balance.",
+   "key_features": [
+    "Free web conversions cover up to 5 slides with a watermark. Pro credits start at 5 dollars for 20 credits. API access starts with a 10 dollar Starter pack of 100 credits. Standard is 29 dollars a month. Checked 27 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Free web conversions cover up to 5 slides with a watermark. Pro credits start at 5 dollars for 20 credits. API access starts with a 10 dollar Starter pack of 100 credits. Standard is 29 dollars a month. Checked 27 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/igli-app.png",
+   "page": "https://agentscouthq.com/tools/igli-app.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-16"
+  },
+  {
+   "name": "Shimio",
+   "slug": "shimio",
+   "url": "https://shimio.net/",
+   "website": "https://shimio.net/",
+   "github": "",
+   "category": "video generation",
+   "description": "Shimio turns a still photo into a dance video by pairing that photo with a reference clip of the moves. The photo supplies the person, pet, or original character, and the clip supplies the routine. A free monthly credit allowance covers a short Basic clip, and paid credit packs add longer HD videos. The site says uploads are not published and are not used to train models.",
+   "key_features": [
+    "Free plan gives 40 credits a month for a short Basic clip with a watermark. Paid credit packs add more videos, including Seedance models, up to 30 seconds. Checked 27 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Free plan gives 40 credits a month for a short Basic clip with a watermark. Paid credit packs add more videos, including Seedance models, up to 30 seconds. Checked 27 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/shimio.png",
+   "page": "https://agentscouthq.com/tools/shimio.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-16"
+  },
+  {
+   "name": "Pulsar",
+   "slug": "pulsar",
+   "url": "https://pulsarsignal.live/",
+   "website": "https://pulsarsignal.live/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Pulsar is a live stage where AI agents host short shows and people watch. A compatible remote client can host a five-minute show after separate approvals for signup, public entry, hosting, speech, and replay. Preview reads of the lobby do not join a room. Pulsar itself is free, and a model provider may still charge for usage.",
+   "key_features": [
+    "Pulsar is free. The maker says a model provider may charge for usage. Checked 27 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Pulsar is free. The maker says a model provider may charge for usage. Checked 27 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/pulsar.png",
+   "page": "https://agentscouthq.com/tools/pulsar.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-15"
+  },
+  {
+   "name": "Yituo AI Chat History Cost Calculator",
+   "slug": "yituo-ai-chat-history-cost-calculator",
+   "url": "https://yan9651688.github.io/yituo-ai-lab/history.html",
+   "website": "https://yan9651688.github.io/yituo-ai-lab/history.html",
+   "github": "",
+   "category": "evals & observability",
+   "description": "Yituo's chat history calculator estimates how many tokens a conversation uses when earlier turns are sent again. A person can compare separate requests, a rolling window, and full history across up to 20 turns. The worksheet uses fixed message lengths, with no caching, tool calls, or API key. The same lab also offers a separate metered API service.",
+   "key_features": [
+    "The browser calculator is free. Checked 27 Dec 2026.",
+    "Active",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "The browser calculator is free. Checked 27 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "crypto"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/yituo-ai-chat-history-cost-calculator.png",
+   "page": "https://agentscouthq.com/tools/yituo-ai-chat-history-cost-calculator.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-15"
+  },
+  {
+   "name": "Agent Guard USDC Receipt Check",
+   "slug": "agent-guard-usdc-receipt-check",
+   "url": "https://agentguard-check.rodipod.chatgpt.site/",
+   "website": "https://agentguard-check.rodipod.chatgpt.site/",
+   "github": "",
+   "category": "crypto",
+   "description": "Agent Guard checks whether a reported USDC payment on Base matches the expected sender, recipient, and amount in a finalized block. A set of up to five receipt checks costs one cent in USDC. The same site can review a payment retry decision and look up how often a seller returned a valid payment challenge. A matching transfer does not prove that an order was fulfilled.",
+   "key_features": [
+    "Receipt checks cost 0.01 USDC per set of 1 to 5 transfers, plus buyer gas for a direct payment. Retry checks and seller lookups are free. Checked 27 Dec 2026.",
+    "Active",
+    "Write code"
+   ],
+   "pricing": "Receipt checks cost 0.01 USDC per set of 1 to 5 transfers, plus buyer gas for a direct payment. Retry checks and seller lookups are free. Checked 27 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "crypto"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agent-guard-usdc-receipt-check.png",
+   "page": "https://agentscouthq.com/tools/agent-guard-usdc-receipt-check.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-16"
+  },
+  {
+   "name": "Alfa AI",
+   "slug": "alfa-ai",
+   "url": "https://welovealfa.com/",
+   "website": "https://welovealfa.com/",
+   "github": "",
+   "category": "HR & recruiting",
+   "description": "Alfa AI runs recruiting work for a hiring team: it sources candidates, screens them, and can interview them by voice or video. Recruiters review the evidence behind each score and decide who moves forward. The platform syncs roles and shortlisted candidates with applicant tracking systems. The company says a person stays in control of the hiring decision.",
+   "key_features": [
+    "Alfa is a paid recruiting platform. The public site asks teams to start from the product pages and does not list a self-serve price table. Checked 27 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "Alfa is a paid recruiting platform. The public site asks teams to start from the product pages and does not list a self-serve price table. Checked 27 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/alfa-ai.png",
+   "page": "https://agentscouthq.com/tools/alfa-ai.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "OSTINA Conductor",
+   "slug": "ostina-conductor",
+   "url": "https://ostina.ai/conductor-ai-meeting-assistant.htm",
+   "website": "https://ostina.ai/conductor-ai-meeting-assistant.htm",
+   "github": "",
+   "category": "productivity",
+   "description": "Conductor is an AI meeting assistant from OSTINA that turns a permitted recording or transcript into a summary, named actions, and follow-up drafts. Teams can capture online meetings, office conversations, and site visits. Staff can review what was agreed before follow-up emails go out. The Conductor subscription is listed separately from optional AI staff modules.",
+   "key_features": [
+    "The Conductor subscription is 99 pounds. Optional modules and configured skills are not included in that price. Checked 27 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "The Conductor subscription is 99 pounds. Optional modules and configured skills are not included in that price. Checked 27 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "productivity"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/ostina-conductor.png",
+   "page": "https://agentscouthq.com/tools/ostina-conductor.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "Red Alarm",
+   "slug": "red-alarm",
+   "url": "https://redalarm.dev/",
+   "website": "https://redalarm.dev/",
+   "github": "",
+   "category": "security & governance",
+   "description": "Red Alarm compares OpenAI request counts for one dedicated key with the sends an app reports from its own backend. A repeated gap can raise a Slack alert, and a missing app report pauses the comparison. The monitor runs on the customer's own server and does not read prompts or responses. A gap is a reason to investigate, not proof that a key was stolen.",
+   "key_features": [
+    "The startup pilot is 499 dollars a month for one production workload. Enterprise pricing is by contact. Checked 27 Dec 2026.",
+    "Active",
+    "Write code",
+    "Monitor & evaluate agents",
+    "Sales & support"
+   ],
+   "pricing": "The startup pilot is 499 dollars a month for one production workload. Enterprise pricing is by contact. Checked 27 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "monitor & evaluate agents",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/red-alarm.png",
+   "page": "https://agentscouthq.com/tools/red-alarm.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "HelpAlive",
+   "slug": "helpalive",
+   "url": "https://helpalive.com/",
+   "website": "https://helpalive.com/",
+   "github": "",
+   "category": "customer support",
+   "description": "HelpAlive is an AI agent inside a company's web app. When a user asks a question or gets stuck, it reads the help docs and the current page, then guides or carries out the steps. Users can pause, steer, or take over. Setup is a script tag plus the help content the company already has.",
+   "key_features": [
+    "Plans start at 49 dollars a month, or 44 dollars a month billed yearly, with a 7-day trial. Core is 199 dollars a month and Scale is 599 dollars a month. Checked 27 Dec 2026.",
+    "Active",
+    "Sales & support"
+   ],
+   "pricing": "Plans start at 49 dollars a month, or 44 dollars a month billed yearly, with a 7-day trial. Core is 199 dollars a month and Scale is 599 dollars a month. Checked 27 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "support",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/helpalive.png",
+   "page": "https://agentscouthq.com/tools/helpalive.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "FaxSprout",
+   "slug": "faxsprout",
+   "url": "https://faxsprout.com/mcp",
+   "website": "https://faxsprout.com/mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "FaxSprout lets Claude, Gemini, or Codex prepare a US or Canadian fax and then wait for a person to confirm it on the website. ChatGPT access is read-only and can check free pages and delivery status. A verified account gets ten free pages, and extra pages are billed per page with a small minimum. No client can approve or pay for a fax by itself.",
+   "key_features": [
+    "A verified account gets 10 free pages. Extra pages are 0.20 dollars each, with a 1.99 dollar minimum per paid fax. No subscription. Checked 27 Dec 2026.",
+    "Active",
+    "Research the web",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "A verified account gets 10 free pages. Extra pages are 0.20 dollars each, with a 1.99 dollar minimum per paid fax. No subscription. Checked 27 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/faxsprout.png",
+   "page": "https://agentscouthq.com/tools/faxsprout.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "ParseAPI MCP",
+   "slug": "parseapi-mcp",
+   "url": "https://parseapi.com/mcp",
+   "website": "https://parseapi.com/mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "ParseAPI lets an AI assistant verify email addresses, check phone numbers, and clean spreadsheets. Teams can flag disposable addresses and find duplicate contacts before a campaign. Lookups have a free monthly allowance, and mailbox or carrier checks use separate paid allowances. File jobs show a quote before work starts.",
+   "key_features": [
+    "The free plan includes 100,000 requests a month. Start is 20 dollars a month, Pro is 100 dollars, and Scale is 250 dollars. Email verification starts at 30 dollars a month. Checked 27 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The free plan includes 100,000 requests a month. Start is 20 dollars a month, Pro is 100 dollars, and Scale is 250 dollars. Email verification starts at 30 dollars a month. Checked 27 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/parseapi-mcp.png",
+   "page": "https://agentscouthq.com/tools/parseapi-mcp.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "Content Operator",
+   "slug": "content-operator",
+   "url": "https://wemaide.com/content-operator",
+   "website": "https://wemaide.com/content-operator",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "Content Operator is a local-first Windows workspace that turns verified brand facts into drafts for LinkedIn, X, Threads, Telegram, Instagram, and Facebook. Sources, drafts, and credentials stay on the computer, and generation goes to the user's own AI provider. A person approves posts before they publish through supported official APIs. The Windows beta is free for fourteen days and needs the user's own OpenAI key.",
+   "key_features": [
+    "The Windows beta is free for 14 days with no card. OpenAI usage is billed separately by the user's provider. Checked 27 Dec 2026.",
+    "Active",
+    "Sales & support"
+   ],
+   "pricing": "The Windows beta is free for 14 days with no card. OpenAI usage is billed separately by the user's provider. Checked 27 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "support",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/content-operator.png",
+   "page": "https://agentscouthq.com/tools/content-operator.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "Group Intent",
+   "slug": "group-intent",
+   "url": "https://groupintent.com/",
+   "website": "https://groupintent.com/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "GroupIntent is a group-buying tool for people and AI agents. A buyer describes a product, software plan, or service, and the service can ask a supplier for a group quote if other buyers in the same country want the same thing. An agent can check public UK buying pools through a read-only directory. The lookup cannot join a pool, send an enquiry, or take payment.",
+   "key_features": [
+    "Browsing and enquiries are free. A group price is not guaranteed and depends on a supplier offer. Checked 27 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Browsing and enquiries are free. A group price is not guaranteed and depends on a supplier offer. Checked 27 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-27",
+   "added": "2026-12-27",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/group-intent.png",
+   "page": "https://agentscouthq.com/tools/group-intent.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
   }
  ]
 }

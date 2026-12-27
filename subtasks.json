@@ -24850,5 +24850,56 @@
 ],
 "plotreview": [
 "agent-auth"
+],
+"igli-app": [
+"vector-rag",
+"images-design"
+],
+"shimio": [
+"video-editing",
+"video"
+],
+"pulsar": [
+"voice-phone",
+"dialogue-cleanup",
+"stem-separation"
+],
+"yituo-ai-chat-history-cost-calculator": [
+"voice-phone",
+"stem-separation"
+],
+"agent-guard-usdc-receipt-check": [
+"agent-payments"
+],
+"alfa-ai": [
+"voice-phone",
+"video"
+],
+"ostina-conductor": [
+"email-agents",
+"subtitles-transcripts",
+"stem-separation"
+],
+"red-alarm": [
+"chat-app-agents",
+"observability"
+],
+"helpalive": [],
+"faxsprout": [
+"agent-payments"
+],
+"parseapi-mcp": [
+"voice-phone",
+"email-agents",
+"stem-separation"
+],
+"content-operator": [
+"chat-app-agents",
+"agent-auth",
+"local-models"
+],
+"group-intent": [
+"agent-payments",
+"planning-tasks"
 ]
 }
