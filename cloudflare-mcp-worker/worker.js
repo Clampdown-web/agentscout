@@ -534,18 +534,34 @@ function rpcError(id, code, message) {
   return { jsonrpc: "2.0", id, error: { code, message } };
 }
 
+function logMcpQuery(tool, rawQuery, rawCategory, matches) {
+  const query = typeof rawQuery === "string" ? rawQuery.trim().slice(0, 200) : "";
+  const category = typeof rawCategory === "string" ? rawCategory.trim().slice(0, 80) : "";
+  console.log(JSON.stringify({
+    event: "mcp_query",
+    tool,
+    query: query || null,
+    category: category || null,
+    matches: Number.isFinite(matches) ? matches : 0,
+    ts: new Date().toISOString(),
+  }));
+}
+
 function callTool(view, name, args) {
   const input = plainObject(args) ? args : {};
   if (name === "search_tools") {
     const data = searchTools(view, input);
+    logMcpQuery(name, input.query, input.category, data.error ? 0 : data.total_matches);
     if (data.error) return { error: data.error };
     return { data };
   }
   if (name === "best_for_task") {
     if (typeof input.task !== "string" || input.task.trim().length < 2) {
+      logMcpQuery(name, input.task, input.category, 0);
       return { error: "task is required (at least 2 characters)." };
     }
     const data = bestForTask(view, input);
+    logMcpQuery(name, input.task, input.category, data.error ? 0 : data.total_matches);
     if (data.error) return { error: data.error };
     return { data };
   }
