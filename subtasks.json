@@ -5558,7 +5558,8 @@
 "images-design"
 ],
 "agent-resource-market": [
-"agent-payments"
+"agent-payments",
+"mcp-gateways"
 ],
 "ceofans": [
 "local-models"
@@ -24901,5 +24902,172 @@
 "group-intent": [
 "agent-payments",
 "planning-tasks"
-]
+],
+"lead-titan-ai-rep": [
+"voice-phone",
+"email-agents",
+"sales-agents"
+],
+"postnext-mcp": [
+"planning-tasks",
+"ide-agents",
+"video-editing"
+],
+"8080-ai": [
+"planning-tasks",
+"images-design"
+],
+"personal-statement-grader": [],
+"remove-background-from-video": [
+"video-editing",
+"stem-separation",
+"video"
+],
+"depth-map-generator": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"graphon": [
+"planning-tasks",
+"vector-rag",
+"mcp-servers",
+"video"
+],
+"wln-ai-coding-agent-for-mac": [
+"code-review",
+"planning-tasks",
+"video-editing"
+],
+"shimzy-ai": [
+"planning-tasks",
+"voice-phone",
+"local-models",
+"stem-separation",
+"rules-config"
+],
+"imagebranch": [
+"planning-tasks",
+"video-editing",
+"images-design"
+],
+"dryvn-pro": [
+"trading-agents",
+"agent-auth",
+"multi-agent"
+],
+"klink-cloud": [
+"voice-phone",
+"chat-app-agents",
+"email-agents",
+"workflow-automation"
+],
+"lordevo-shop": [
+"penetration-testing",
+"voice-phone",
+"email-agents",
+"marketing-agents",
+"agent-auth",
+"rules-config"
+],
+"voice-ai-checker": [
+"planning-tasks",
+"voice-phone",
+"video-editing",
+"dialogue-cleanup"
+],
+"kenoodl": [
+"voice-phone"
+],
+"the-cognitive": [
+"agent-payments",
+"planning-tasks",
+"email-agents",
+"stem-separation"
+],
+"obenan": [],
+"calorie-cub": [
+"planning-tasks",
+"voice-phone",
+"observability"
+],
+"bladecp": [
+"voice-phone",
+"terminal-agents"
+],
+"simfoni": [
+"agent-payments",
+"token-costs",
+"mastering"
+],
+"maestro-b2b-ad-library": [
+"marketing-agents",
+"agent-frameworks"
+],
+"image-editor-ai": [
+"browser-automation",
+"ide-agents",
+"video-editing",
+"images-design"
+],
+"docsbot": [
+"planning-tasks",
+"research-agents"
+],
+"scriptbreakdown": [
+"vector-rag",
+"multi-agent",
+"script-tools"
+],
+"speech-memorizer": [
+"planning-tasks",
+"voice-phone",
+"dialogue-cleanup"
+],
+"fineguide": [
+"agent-payments",
+"vector-rag",
+"voice-phone",
+"chat-app-agents",
+"email-agents",
+"sales-agents"
+],
+"san-xuan-tang": [
+"planning-tasks"
+],
+"linesvg": [
+"planning-tasks",
+"images-design"
+],
+"citereal": [
+"planning-tasks",
+"research-agents"
+],
+"image-to-3d-model": [
+"browser-automation",
+"images-design"
+],
+"nearvance": [
+"marketing-agents",
+"local-models"
+],
+"project-context-pack-by-interoperia": [
+"agent-auth",
+"local-models",
+"terminal-agents",
+"rules-config"
+],
+"agent-rules-desk-by-interoperia": [
+"local-models",
+"video-editing",
+"stem-separation",
+"rules-config"
+],
+"chartsense-ai": [
+"trading-agents",
+"planning-tasks",
+"images-design"
+],
+"contentsling": [],
+"catcasa-rental-search": []
 }

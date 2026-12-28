@@ -1,17 +1,13 @@
 {
- "date": "2026-12-27",
- "slug": "anomalyarmor",
- "name": "AnomalyArmor",
- "why": "A standout MCP servers tool for builders: anomalyArmor is an MCP server that gives agents a way to handle data observability tools for engineering teams: alerts, freshness, schema drift, lineage, quality.",
+ "date": "2026-12-28",
+ "slug": "nessflow",
+ "name": "NessFlow",
+ "why": "A standout MCP servers tool for builders: run and read SEO site audits: issues, health score, fixes, rankings and logs.",
  "category": "MCP servers",
- "description": "AnomalyArmor is an MCP server that gives agents a way to handle data observability tools for engineering teams: alerts, freshness, schema drift, lineage, quality.",
- "logo": "https://agentscouthq.com/assets/logos/anomalyarmor.png",
- "page": "https://agentscouthq.com/tools/anomalyarmor.html",
+ "description": "Run and read SEO site audits: issues, health score, fixes, rankings and logs.",
+ "logo": "https://agentscouthq.com/assets/logos/nessflow.png",
+ "page": "https://agentscouthq.com/tools/nessflow.html",
  "history": [
-  {
-   "date": "2026-10-28",
-   "slug": "adala"
-  },
   {
    "date": "2026-10-29",
    "slug": "adobe-firefly"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-27",
    "slug": "anomalyarmor"
+  },
+  {
+   "date": "2026-12-28",
+   "slug": "nessflow"
   }
  ]
 }

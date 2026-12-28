@@ -2265,7 +2265,7 @@
   "pricing": "See site"
  },
  "binderwork": {
-  "link": "OK",
+  "link": "Error",
   "name": "Binderwork",
   "pricing": "See site"
  },
@@ -2939,6 +2939,11 @@
   "name": "CallSync",
   "pricing": "See site"
  },
+ "calorie-cub": {
+  "link": "OK",
+  "name": "Calorie Cub",
+  "pricing": "Freemium"
+ },
  "calorielog-pro": {
   "link": "OK",
   "name": "CalorieLog Pro",
@@ -3133,6 +3138,11 @@
   "link": "OK",
   "name": "Catastro GPS",
   "pricing": "See site"
+ },
+ "catcasa-rental-search": {
+  "link": "not checked",
+  "name": "CatCasa rental search",
+  "pricing": "Free"
  },
  "catchloop": {
   "link": "OK",
@@ -7105,7 +7115,7 @@
   "pricing": "See site"
  },
  "grandet": {
-  "link": "OK",
+  "link": "Error",
   "name": "Grandet",
   "pricing": "See site"
  },
@@ -8819,6 +8829,11 @@
   "name": "Kema Invoice",
   "pricing": "See site"
  },
+ "kenoodl": {
+  "link": "OK",
+  "name": "kenoodl",
+  "pricing": "Free"
+ },
  "kerf": {
   "link": "OK",
   "name": "KERF",
@@ -9868,6 +9883,11 @@
   "link": "OK",
   "name": "Lord Mechanical LTD",
   "pricing": "See site"
+ },
+ "lordevo-shop": {
+  "link": "OK",
+  "name": "Lordevo Shop",
+  "pricing": "Usage-based"
  },
  "lore": {
   "link": "OK",
@@ -13513,6 +13533,11 @@
   "link": "OK",
   "name": "Postmarkr",
   "pricing": "See site"
+ },
+ "postnext-mcp": {
+  "link": "not checked",
+  "name": "PostNext MCP",
+  "pricing": "Freemium"
  },
  "postpen": {
   "link": "OK",
