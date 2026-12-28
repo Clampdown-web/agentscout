@@ -742,11 +742,11 @@ MCP_TOOLS=[("search_tools","Search by keyword, with optional category, pricing (
            ("get_tool","Full listing for one tool by its slug: features, platforms, GitHub repo and stars, AgentScout page."),
            ("list_categories","Every category with its tool count and page link."),
            ("best_for_task","Describe a task in plain words and get the most relevant tools, with optional pricing, open-source and runs_locally filters."),
-           ("list_packages","List AgentScout's 4 maker listing & sponsorship tiers ($0 Free, $15 Fast-Track, $49 30-Day Category Pin, $99/wk Weekly Sponsor) with direct Stripe Checkout URLs, plus the Made by AgentScout pre-trained bot catalog.")]
+           ("list_packages","List AgentScout's 4 maker listing & sponsorship tiers ($0 Free, $15 Fast-Track, $49 30-Day Category Pin, $99 1-Week Sponsor) with direct Stripe Checkout URLs, plus the Made by AgentScout pre-trained bot catalog.")]
 LOCAL_LINE="Optional runs_locally filter on search_tools and best_for_task: offline (runs fully on your own machine), self_hosted_or_offline (also tools you can deploy on your own server) or any. Each result has a data_locality label inferred from its listing; verify with the vendor before relying on it for compliance."
 LIST_PACKAGES_DESC = (
     "List AgentScout's 4 maker listing packages ($0, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, "
-    "$49 category pin, $99/wk sponsor), and the Made by AgentScout pre-trained bot lineup."
+    "$49 category pin, $99 1-week sponsor), and the Made by AgentScout pre-trained bot lineup."
 )
 
 def scrub_live_tool_copy(doc):
@@ -882,7 +882,7 @@ def agent_cards(t):
     _c=build_counts.require(t); M=_c["mcp_servers"]
     desc=f"AgentScout is a read-only directory of {_c['tools']:,} AI agent tools, including {M:,} MCP servers, with link checks and pricing as makers state it. It has no chat or task endpoint; read the static JSON feeds below or use the read-only MCP server ({MCP_URL})."
     feeds=[{"id":"tools-catalog","name":"Full tool catalog","description":"Every listed tool with category, pricing, platforms, GitHub stars and listing URL.","url":B+"api/tools.json","mediaType":"application/json"},
-           {"id":"products-feed","name":"Purchasable Stripe packages & bot catalog (ACP feed)","description":"Machine-readable product feed for AgentScout's 4 maker listing tiers ($0, $15, $49, $99/wk) with Stripe Checkout URLs and Made by AgentScout pre-trained bots.","url":B+"api/products.json","mediaType":"application/json"},
+           {"id":"products-feed","name":"Purchasable Stripe packages & bot catalog (ACP feed)","description":"Machine-readable product feed for AgentScout's 4 maker listing tiers ($0, $15, $49, $99) with Stripe Checkout URLs and Made by AgentScout pre-trained bots.","url":B+"api/products.json","mediaType":"application/json"},
            {"id":"acp-feed","name":"Agentic Commerce Protocol (ACP) feed","description":"Well-known mirror of the AgentScout Stripe Agentic Commerce product feed.","url":B+".well-known/acp.json","mediaType":"application/json"},
            {"id":"ai-plugin","name":"AI Plugin manifest","description":"AI plugin manifest with prompt-engineered description_for_model and OpenAPI/MCP links.","url":B+".well-known/ai-plugin.json","mediaType":"application/json"},
            {"id":"openapi","name":"OpenAPI 3.1 description (JSON)","description":"OpenAPI 3.1 JSON specification of the read-only JSON feeds under /api/.","url":B+"openapi.json","mediaType":"application/json"},
@@ -900,7 +900,7 @@ def agent_cards(t):
           "capabilities":{"streaming":False,"pushNotifications":False,"stateTransitionHistory":False},
           "interaction":"static, read-only files over HTTPS GET, plus a read-only MCP server (Streamable HTTP); no authentication; no A2A task endpoint",
           "defaultInputModes":[],"defaultOutputModes":["application/json","text/html","text/markdown"],
-          "skills":[{"id":"find-ai-agent-tools","name":"Find AI agent tools","description":"Look up AI agent tools and MCP servers by category, pricing or name by reading api/tools.json or calling the MCP server at https://mcp.agentscouthq.com/mcp.","tags":["directory","ai agents","mcp","tools"],"examples":["Which MCP servers are free?","List coding agents with open-source code."]},{"id":"compare-packages-and-bots","name":"Compare Stripe listing packages & Made by AgentScout bots","description":"Read api/products.json (or /.well-known/acp.json) to compare AgentScout's 4 maker listing tiers ($0, $15, $49, $99/wk) with direct Stripe Checkout URLs and Made by AgentScout pre-trained bot templates.","tags":["commerce","stripe","sponsorship","bot templates"],"examples":["How much does a 30-day category pin on AgentScout cost?","What pre-trained bots does AgentScout offer?"]}],
+          "skills":[{"id":"find-ai-agent-tools","name":"Find AI agent tools","description":"Look up AI agent tools and MCP servers by category, pricing or name by reading api/tools.json or calling the MCP server at https://mcp.agentscouthq.com/mcp.","tags":["directory","ai agents","mcp","tools"],"examples":["Which MCP servers are free?","List coding agents with open-source code."]},{"id":"compare-packages-and-bots","name":"Compare Stripe listing packages & Made by AgentScout bots","description":"Read api/products.json (or /.well-known/acp.json) to compare AgentScout's 4 maker listing tiers ($0, $15, $49, $99) with direct Stripe Checkout URLs and Made by AgentScout pre-trained bot templates.","tags":["commerce","stripe","sponsorship","bot templates"],"examples":["How much does a 30-day category pin on AgentScout cost?","What pre-trained bots does AgentScout offer?"]}],
           "resources":feeds}
     s=json.dumps(card,indent=2,ensure_ascii=False)+"\n"
     for f in(".well-known/agent-card.json",".well-known/agent.json"): open(f,"w").write(s)

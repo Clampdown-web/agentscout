@@ -73,7 +73,7 @@ def load_metrics(t):
             "free": {"name": "Free Community Listing", "price_usd": 0, "billing": "free", "color": "#14b8a6", "url": "https://agentscouthq.com/submit.html#free-form"},
             "fast_track_29": {"name": "Fast-Track + 7-Day Launch Boost", "price_usd": 15, "billing": "one-time", "color": "#0ea5e9", "stripe_url": STRIPE_FAST_URL, "x_money": "@clampdown19"},
             "featured_49": {"name": "30-Day Category Pin + Permanent SEO/AEO Placement", "price_usd": 49, "billing": "one-time (30 days + permanent SEO/AEO)", "color": "#6366f1", "stripe_url": STRIPE_49, "x_money": "@clampdown19"},
-            "weekly_sponsor_99": {"name": "Weekly Sitewide Sponsor + Newsletter Top Slot", "price_usd": 99, "billing": "per week", "color": "#ec4899", "stripe_url": STRIPE_99, "x_money": "@clampdown19"}
+            "weekly_sponsor_99": {"name": "1-Week Sitewide Sponsor + Newsletter Top Slot", "price_usd": 99, "billing": "one-time (7 days)", "color": "#ec4899", "stripe_url": STRIPE_99, "x_money": "@clampdown19"}
         }
     }
     os.makedirs("api", exist_ok=True)
@@ -157,10 +157,10 @@ def packages_grid(t, m=None, on_submit=False):
     <div class="pkg-card pkg-vip" data-pkg-card="sponsor_99">
       <div>
         <div class="pkg-top">
-          <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>🔥 1 EXCLUSIVE SLOT / WEEK · $99/WK</span>
+          <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>🔥 1 EXCLUSIVE SLOT · 7 DAYS · $99 ONE-TIME</span>
         </div>
-        <h3>Weekly Sitewide Sponsor + Newsletter Top Slot</h3>
-        <div class="pkg-price"><span class="pkg-amt">$99</span><span class="pkg-per">/ week · 1 exclusive slot</span></div>
+        <h3>1-Week Sitewide Sponsor + Newsletter Top Slot</h3>
+        <div class="pkg-price"><span class="pkg-amt">$99</span><span class="pkg-per">one-time · 7 days · 1 exclusive slot</span></div>
         <p class="pkg-sub">Own the exclusive sitewide top sponsor banner across every page on AgentScout plus the #1 newsletter slot.</p>
         <ul class="pkg-list">
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Everything in $49 Category Pin included:</b> Full 30-day category pin + permanent <code style="font-size:12.5px">/best/</code> &amp; <code style="font-size:12.5px">/compare/</code> tables</span></li>
@@ -170,7 +170,7 @@ def packages_grid(t, m=None, on_submit=False):
         </ul>
       </div>
       <div class="pkg-foot">
-        <a class="btn primary pkg-cta pkg-cta-vip" href="{STRIPE_99}" target="_blank" rel="noopener noreferrer">Book Weekly Sponsor ($99/wk) →</a>
+        <a class="btn primary pkg-cta pkg-cta-vip" href="{STRIPE_99}" target="_blank" rel="noopener noreferrer">Book 1-Week Sponsor ($99) →</a>
         {pay_note("")}
         <div class="pkg-xmoney">Or pay <b>$99</b> via <b>X Money</b> to <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer">@clampdown19</a></div>
       </div>
@@ -236,7 +236,7 @@ def build(t):
   <section class="calm">
     <span class="sp-eyebrow pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg><span>For AI Agent &amp; MCP Makers · Live Directory Metrics (<span data-live-updated>{html.escape(upd_disp)}</span>)</span></span>
     <h1 style="text-align:left;margin:4px 0 12px;max-width:none;font-size:clamp(28px,4vw,42px)">Get Your AI Agent or MCP Server in Front of Builders Ready to Try It</h1>
-    <p class="lede" style="text-align:left;margin:0 0 18px;max-width:820px">AgentScout tracks <b>{tools_pitch}</b> and <b>{mcp_pitch}</b> across <b data-live-cats>{cats}</b> categories (<b data-live-pages>{fmt(pages)}+</b> sitemap pages). Every standard community listing is <b>100% free forever</b> — or upgrade to our <b>$15 Fast-Track Launch Boost</b>, <b>$49 30-Day Category Pin + Permanent SEO/AEO Placement</b>, or <b>$99/wk Exclusive Sitewide Sponsor</b>.</p>
+    <p class="lede" style="text-align:left;margin:0 0 18px;max-width:820px">AgentScout tracks <b>{tools_pitch}</b> and <b>{mcp_pitch}</b> across <b data-live-cats>{cats}</b> categories (<b data-live-pages>{fmt(pages)}+</b> sitemap pages). Every standard community listing is <b>100% free forever</b> — or upgrade to our <b>$15 Fast-Track Launch Boost</b>, <b>$49 30-Day Category Pin + Permanent SEO/AEO Placement</b>, or <b>$99 1-Week Exclusive Sitewide Sponsor</b>.</p>
 
     <div class="rstats" style="margin:0 0 18px">
       <div class="rstat"><b data-live-tools>{fmt(total)}</b><span>Tools indexed (daily link check)</span></div>
@@ -263,7 +263,7 @@ def build(t):
         <div style="flex:1 1 360px;min-width:0">
           <h2 style="font-size:18px;margin:0 0 6px">Paying with Stripe or X Money — How Fulfillment Works</h2>
           <p style="margin:0;color:var(--muted);font-size:14px;line-height:1.55">
-            <b>Option 1 — Instant Card / Apple Pay / Link via Stripe:</b> Use the <a href="{STRIPE_FAST_URL}" target="_blank" rel="noopener noreferrer"><b>$15 Fast-Track Boost</b></a>, <a href="{STRIPE_49}" target="_blank" rel="noopener noreferrer"><b>$49 30-Day Category Pin + Permanent SEO/AEO</b></a>, or <a href="{STRIPE_99}" target="_blank" rel="noopener noreferrer"><b>$99/wk Weekly Sitewide Sponsor</b></a> checkout links above.<br>
+            <b>Option 1 — Instant Card / Apple Pay / Link via Stripe:</b> Use the <a href="{STRIPE_FAST_URL}" target="_blank" rel="noopener noreferrer"><b>$15 Fast-Track Boost</b></a>, <a href="{STRIPE_49}" target="_blank" rel="noopener noreferrer"><b>$49 30-Day Category Pin + Permanent SEO/AEO</b></a>, or <a href="{STRIPE_99}" target="_blank" rel="noopener noreferrer"><b>$99 1-Week Sitewide Sponsor</b></a> checkout links above.<br>
             <b>Option 2 — Pay via X Money:</b> Send <b>$15</b>, <b>$49</b>, or <b>$99</b> directly on X Money to <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> and DM or email <a href="mailto:support@agentscouthq.com?subject=AgentScout%20Sponsor%20Order">support@agentscouthq.com</a> with your tool URL. We activate your pin and schedule your X spotlight posts the same day. Refunds are on the <a href="refunds.html">refund policy</a>.
           </p>
         </div>
@@ -280,7 +280,7 @@ def build(t):
     <figure style="margin:22px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:var(--soft)"><video autoplay loop muted playsinline preload="metadata" poster="assets/animations/agentscout-sponsor-placements-poster.png" style="display:block;width:100%;height:auto;max-width:100%"><source src="assets/animations/agentscout-sponsor-placements.mp4" type="video/mp4"></video></figure>
     <h2 style="font-size:20px;margin:28px 0 12px">Side-by-side package comparison</h2>
     <div class="tablewrap"><table class="cmp">
-      <thead><tr><th>What&#x27;s included</th><th>Free ($0)</th><th>Fast-Track ($15)</th><th>Category Pin ($49 ★)</th><th>Weekly Sponsor ($99/wk)</th></tr></thead>
+      <thead><tr><th>What&#x27;s included</th><th>Free ($0)</th><th>Fast-Track ($15)</th><th>Category Pin ($49 ★)</th><th>1-Week Sponsor ($99)</th></tr></thead>
       <tbody>
         <tr><th>Permanent tool profile (<code style="font-size:12.5px">/tools/&lt;slug&gt;.html</code>)</th><td>✓ Included forever</td><td>✓ Included forever</td><td>✓ Included forever</td><td>✓ Included forever</td></tr>
         <tr><th>Listed in <code style="font-size:12.5px">llms.txt</code> &amp; MCP server (<code style="font-size:12.5px">com.agentscouthq/directory</code>)</th><td>✓ Standard listing</td><td>✓ Standard listing</td><td><b>✓ Priority weight in <code style="font-size:12.5px">llms-full.txt</code> &amp; MCP search</b></td><td><b>✓ Priority weight in <code style="font-size:12.5px">llms-full.txt</code> &amp; MCP search</b></td></tr>
@@ -306,7 +306,7 @@ def build(t):
 {live_metrics_script("", catalog=False)}'''
 
     title = "Sponsor & Get Featured on AgentScout: AI Agent Launch Packages"
-    desc = "List your AI agent or MCP server free, fast-track it ($15), pin it 30 days with /best/ placement ($49), or sponsor sitewide ($99/wk)."
+    desc = "List your AI agent or MCP server free, fast-track it ($15), pin it 30 days with /best/ placement ($49), or sponsor sitewide ($99, 1 week)."
 
     # Visible FAQ (the <details> block above) as structured data; keep the two in sync.
     faq = [
@@ -328,7 +328,7 @@ def build(t):
         "name": title,
         "url": "https://agentscouthq.com/sponsor.html",
         "description": desc,
-        "video": {"@type": "VideoObject", "name": "AgentScout 4-Tier Launch & Placement Visibility Map", "description": "Animated site architecture map showing where $0 Free, $15 Fast-Track, $49 Category Pin, and $99/wk Sitewide Sponsor listings appear across AgentScout.", "thumbnailUrl": "https://agentscouthq.com/assets/animations/agentscout-sponsor-placements-poster.png", "contentUrl": "https://agentscouthq.com/assets/animations/agentscout-sponsor-placements.mp4", "uploadDate": "2026-10-26T18:00:00-07:00", "duration": "PT20S"},
+        "video": {"@type": "VideoObject", "name": "AgentScout 4-Tier Launch & Placement Visibility Map", "description": "Animated site architecture map showing where $0 Free, $15 Fast-Track, $49 Category Pin, and $99 1-Week Sitewide Sponsor listings appear across AgentScout.", "thumbnailUrl": "https://agentscouthq.com/assets/animations/agentscout-sponsor-placements-poster.png", "contentUrl": "https://agentscouthq.com/assets/animations/agentscout-sponsor-placements.mp4", "uploadDate": "2026-10-26T18:00:00-07:00", "duration": "PT20S"},
         "mainEntity": {
             "@type": "OfferCatalog",
             "name": "AgentScout Maker & Sponsor Packages",
@@ -359,7 +359,7 @@ def build(t):
                 },
                 {
                     "@type": "Offer",
-                    "name": "Weekly Sitewide Sponsor + Newsletter Top Slot",
+                    "name": "1-Week Sitewide Sponsor + Newsletter Top Slot",
                     "price": "99",
                     "priceCurrency": "USD",
                     "url": STRIPE_99,

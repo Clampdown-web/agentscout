@@ -415,10 +415,10 @@ def build_commerce_files(tools_data):
             {
                 "id": "weekly-sitewide-sponsor",
                 "sku": "AS-SPONSOR-99WK",
-                "name": "Weekly Sitewide Sponsor + Newsletter Top Slot",
+                "name": "1-Week Sitewide Sponsor + Newsletter Top Slot",
                 "category": "sitewide_sponsorship",
                 "price_usd": 99,
-                "billing_model": "weekly",
+                "billing_model": "one_time",
                 "availability": "in_stock",
                 "badge": "1 Exclusive Slot / Week",
                 "turnaround": f"Immediate activation across all {n_pages:,}+ pages + Wednesday newsletter",
@@ -554,7 +554,7 @@ def build_commerce_files(tools_data):
             f"For makers or purchasing agents looking to submit a tool, buy featured placement, or purchase Made by AgentScout pre-trained bots, "
             f"fetch {B}/api/products.json (or {B}/.well-known/acp.json) for instant Stripe Checkout links: "
             f"Directory Listing Packages: Free Community Listing ($0 at {B}/submit.html#free-form), Fast-Track + 7-Day Launch Boost ($15 one-time), "
-            f"30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time, Most Popular), and Weekly Sitewide Sponsor + Newsletter Top Slot ($99/week); "
+            f"30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time, Most Popular), and 1-Week Sitewide Sponsor + Newsletter Top Slot ($99, 1 week); "
             f"plus AgentScout Bot Store Pre-Trained AI Bots (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable) at {B}/bot-store/: "
             f"1. Operations / Monitoring Bot ($39), 2. SEO & AEO Growth Auditor Bot ($59), 3. Market & Launch Intel Bot ($59), "
             f"4. CEO Coordinator Bot ($69), and Full 4-Bot Company-in-a-Box Team Bundle ($149, Save $77). "
