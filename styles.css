@@ -666,7 +666,7 @@ nav .links .navpills .npill,nav .links .navpills a.navmcp .mcppill,nav .links .n
 nav .links .navpills .npico,nav .links .navpills a.navsp .npico,nav .links .navpills a.navmcp .mcpico{display:block}
 @media(max-width:1023px){nav .links .navpills{flex:1 0 100%;width:100%}nav .links>a.btn.primary{margin-left:auto;margin-right:auto}}
 
-/* 2. Visually Attractive 3-Tier Pricing Cards (/sponsor.html & /submit.html) */
+/* 2. Visually Attractive 3-Tier Pricing Cards (/submit.html) */
 .sp-eyebrow.npill,.hms-copy>.npill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.01em;margin-bottom:8px;max-width:100%;white-space:normal;line-height:1.35}
 .pkg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 14px;align-items:stretch}
 @media(max-width:780px){.pkg-grid{grid-template-columns:minmax(0,1fr)}}

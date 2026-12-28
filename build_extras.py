@@ -46,7 +46,7 @@ def su(u):
 # Sitemap seed (Nov 18 2026, indexing hygiene): HTML pages and directory URLs only.
 # feed.xml, llms.txt and llms-full.txt stay published for readers and AI crawlers
 # but are not sitemap URLs, so every <loc> ends in .html or /.
-SITEMAP_SEED=["","new.html","quiz.html","generate.html","sponsor.html","how-it-started.html","mcp-test-report.html","ai-visibility-check.html","toolkit.html","launches/"]
+SITEMAP_SEED=["","new.html","quiz.html","generate.html","how-it-started.html","mcp-test-report.html","ai-visibility-check.html","toolkit.html","launches/"]
 # Paid placements (Nov 18 2026, indexing hygiene): outbound links to these tools' own
 # hosts carry rel="sponsored" (Google paid-link disclosure). The list lives in
 # data/sponsored_links.json so later tasks can reuse it.
@@ -162,7 +162,7 @@ def indexable_extra_urls():
                 out.append(B + rel)
     return out
 def sitemap_drop(u):
-    """True when a URL must not appear in sitemap.xml: sponsor.html.
+    """True when a URL must not appear in sitemap.xml: the retired sponsor.html path.
     News stories, monthly hubs, and alternatives pages stay. Redirect stubs are
     left out by the writers that emit them, not by this filter."""
     return u==B+"sponsor.html"
@@ -452,7 +452,7 @@ def publish_tool_pages(tools):
 
     Strips noindex from those pages and adds any missing URLs to sitemap.xml.
     Does not read index_hold.json, index_admit.json, or data/noindex_list.json.
-    Does not change sponsor.html or any page outside tools/.
+    Does not change any page outside tools/.
     """
     import os
     rows=[x for x in (tools or []) if isinstance(x,dict) and x.get("slug")]

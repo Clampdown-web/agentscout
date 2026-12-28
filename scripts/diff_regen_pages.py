@@ -17,7 +17,7 @@ MAIN = "origin/main"
 
 PAGES = [
     "news.html",
-    "sponsor.html",
+    "submit.html",
     "videos/index.html",
     "leaderboard/index.html",
     "leaderboard/badges.html",

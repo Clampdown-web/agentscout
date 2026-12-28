@@ -1,6 +1,6 @@
-"""Sponsor / Featured Packages page (sponsor.html) + shared live metrics (`api/metrics.json`) + reusable 5-tier package cards.
-Noindex, out of sitemap.xml (TASK-18 indexing quality, Nov 18 2026): the page still
-exists for makers who have the link, but it is not an indexed landing page."""
+"""Shared live metrics (`api/metrics.json`) + reusable 5-tier package cards for submit.html.
+Pricing and submissions live on submit.html. /sponsor.html is not generated; Cloudflare
+Pages `_redirects` sends that path to submit.html."""
 import json, html, os, glob, re
 from datetime import datetime
 import pacific
@@ -83,7 +83,7 @@ def load_metrics(t):
     return metrics
 
 def packages_grid(t, m=None, on_submit=False):
-    """Reusable 5-tier visual pricing cards (`2x2` grid on desktop, `1x4` on mobile) for /sponsor.html and /submit.html."""
+    """Reusable 5-tier visual pricing cards (`2x2` grid on desktop, `1x4` on mobile) for /submit.html."""
     if m is None:
         m = load_metrics(t)
     free_href = "#free-form" if on_submit else "submit.html#free-form"
@@ -197,81 +197,18 @@ def live_metrics_script(d="", catalog=True):
         f'fetch("{d}api/metrics.json",{{cache:"no-cache"}}).then(function(r){{return r.ok?r.json():null}}).then(function(m){{if(!m)return;if(m.tools_count)setAll("[data-live-tools]",fmt(m.tools_count));if(m.mcp_servers_count)setAll("[data-live-mcp]",fmt(m.mcp_servers_count));if(m.categories_count)setAll("[data-live-cats]",fmt(m.categories_count));if(m.indexed_pages_count)setAll("[data-live-pages]",fmt(floorK(m.indexed_pages_count))+"+");if(m.x_clampdown19_followers)setAll("[data-live-clampdown]",fmt(m.x_clampdown19_followers)+"+");if(m.x_combined_followers)setAll("[data-live-x-followers]",fmt(m.x_combined_followers)+"+");if(m.pageviews_30d)setAll("[data-live-pv30]",fmt(m.pageviews_30d)+"+");if(m.weekly_page_views)setAll("[data-live-pv7]",fmt(m.weekly_page_views)+"+");if(m.updated_display)setAll("[data-live-updated]",m.updated_display);}}).catch(function(){{}});{tail}}})()</script>'
     )
 
-REDIRECT_HTML = """<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.agentscouthq.com https://votes.agentscouthq.com https://agentscout-image.agentscouthq.workers.dev https://agentscout.beehiiv.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; frame-src https://challenges.cloudflare.com https://agentscout.beehiiv.com; object-src 'none'; base-uri 'self'; form-action 'self' https://agentscout.beehiiv.com">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sponsor · AgentScout Pricing &amp; Submissions</title>
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0;url=submit.html">
-<link rel="canonical" href="https://agentscouthq.com/submit.html">
-<script>location.replace("submit.html" + (location.hash || ""))</script>
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="2gidVjTCm6uEqYs8/OXvyg" async></script></head><body>
-<header>
-<a href="https://agentscouthq.com/">AgentScout</a>
-<a href="/submit.html">Submit a tool</a>
-<a href="/submit.html#free-form">Free listing form</a>
-</header>
-<main>
-<h1>Get listed for free</h1>
-<p><a href="submit.html">Continue to AgentScout Pricing &amp; Submissions</a></p>
-<!-- Daily builds refresh homepage, menu, and submit audience stats from sponsor_page_stats.json. -->
-<!-- Pricing copy, including the 30-day free review and submit.html tier anchors, lives on submit.html. This file stays a noindex redirect. -->
-<!-- Newsletter #1 Top Slot is first-come, first-served. -->
-</main>
-<footer>
-<nav>
-<a href="/submit.html">Submit a tool</a>
-<a href="/refunds.html">Refunds</a>
-<a href="/about.html">About</a>
-<a href="/privacy.html">Privacy</a>
-<a href="https://x.com/AgentScoutHQ">@AgentScoutHQ</a>
-<a href="https://x.com/clampdown19">@clampdown19</a>
-<a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>
-</nav>
-</footer>
-<!-- Active directory checkout links stay wired for the pre-publish audit:
-https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e
-https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00
-https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01
--->
-</body></html>
-"""
-
-
-def is_redirect_page(html):
-    return (
-        'http-equiv="refresh"' in html
-        and 'content="0;url=submit.html"' in html
-        and 'rel="canonical" href="https://agentscouthq.com/submit.html"' in html
-        and 'location.replace("submit.html"' in html
-    )
-
-
-def write_redirect():
-    """Keep /sponsor.html as a noindex redirect to the pricing and submit page."""
-    open("sponsor.html", "w", encoding="utf-8").write(REDIRECT_HTML)
-
-
 def build(t):
-    # Pricing and submissions now live on submit.html. Morning builds must keep
-    # sponsor.html as this redirect and must not regenerate the old sponsor page.
+    # Pricing cards are written by build_tasks.submit_page. This builder only
+    # refreshes api/metrics.json and must not write sponsor.html.
     load_metrics(t)
-    if os.path.exists("sponsor.html") and os.environ.get("SPONSOR_REBUILD") != "1":
-        current = open("sponsor.html", encoding="utf-8").read()
-        if is_redirect_page(current):
-            return
-    write_redirect()
-    print("sponsor.html redirect written")
+    if os.path.exists("sponsor.html"):
+        os.remove("sponsor.html")
     return
-
 
 
 if __name__ == "__main__":
     build(json.load(open("tools.json")))
-    print("sponsor.html + api/metrics.json built")
+    print("api/metrics.json built")
 
 
 def tiers_html(m, on_submit=False):
@@ -306,7 +243,7 @@ def apply_bar(enabled=False):
     rx = re.compile(re.escape(BAR_START) + ".*?" + re.escape(BAR_END), re.S)
     n = 0
     for f in glob.glob("**/*.html", recursive=True):
-        if f in ("outreach-tracker.html", "sponsor.html") or f.startswith(("app/", "node_modules/", "preview/")):
+        if f in ("outreach-tracker.html",) or f.startswith(("app/", "node_modules/", "preview/")):
             continue
         s2 = open(f, errors="ignore").read()
         o = s2

@@ -114,7 +114,6 @@ def static_specs():
     return [
         ("index.html","og.png","AgentScout","The AI agent tools actually worth trying.","Curated, link-checked, updated daily.",None),
         ("submit.html","og/submit.png","Submit","Submit your AI agent tool","Free community listing. We review every submission and check the links.",tools_pitch),
-        ("sponsor.html","og/sponsor.png","Sponsor","Get Your AI Agent or MCP Server in Front of Builders Ready to Try It","Free listing, fast-track, category pin, or a sitewide sponsor.",tools_pitch),
         ("newsletter.html","og/newsletter.png","Newsletter","AgentScout Weekly","One short email a week with the best new AI agents, launches and what's worth trying.",None),
         ("mcp-test-report.html","og/mcp-test-report.png","MCP","MCP server test report","Protocol test of a public MCP server, with a private report and PDF. Bundle with an AI visibility check.",mcp_pitch),
         ("ai-visibility-check.html","og/ai-visibility-check.png","Check","AI visibility check","How a public site shows up in AI answers, with rivals and cited sources. Bundle with the MCP server test.",None),

@@ -60,9 +60,8 @@ The Dec 5, 2026 notes below are the historical 5-day to 10-day cutover.
 
 - `build_tasks.py` — submit page copy, thank-you message, JSON-LD,
   homepage tier, about page.
-- `build_sponsor.py` — package grid shared by the submit/sponsor pages.
-  `sponsor.html` itself is frozen and hand-maintained.
-- `sponsor.html` — hand-edited (frozen by `build_sponsor.py`).
+- `build_sponsor.py` — package grid for the submit page and `api/metrics.json`.
+  `sponsor.html` is not published; `_redirects` sends `/sponsor.html` to `/submit.html`.
 - `build_seo_new.py` — homepage FAQ. `build_aeo.py` — `llms-full.txt`.
 - `build_openapi.py` — `api/products.json` turnaround + deliverables.
 - `build_ci.py` — comparison table. `build_extras.py` — `llms.txt`.

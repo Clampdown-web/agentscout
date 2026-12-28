@@ -101,8 +101,6 @@ def problems():
             vs_open = text.find("<!--vs:home-->")
             if vs_open >= 0 and vs_end > vs_open and "start-here" in text[vs_open:vs_end]:
                 bad.append("index.html Start here is inside the verify-slim markers")
-        if rel == "sponsor.html" and "api/tools.json" in text:
-            bad.append("sponsor.html still fetches api/tools.json")
         if rel.endswith(".tpl") and 'class="sitenav"' in text:
             bad.extend(_duplicate_menu_hrefs(rel, text))
     return bad

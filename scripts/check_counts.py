@@ -314,7 +314,6 @@ def check_live(origin="https://agentscouthq.com"):
         "free-tools.html",
         "videos/",
         "bot-templates/",
-        "sponsor.html",
         "submit.html",
         "llms.txt",
         "server.json",

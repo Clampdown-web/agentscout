@@ -247,16 +247,14 @@ def _hidden_slugs(root: Path) -> set[str]:
 def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
     """Every tools.json page is indexable and listed, except Kagi Search (id 5699).
 
-    sponsor.html stays noindex and out of the sitemap. News, alternatives,
+    sponsor.html is not published. News, alternatives,
     redirects, search, and other non-tool pages are not checked here.
     """
     bad: list[str] = []
-    sponsor = root / "sponsor.html"
-    if sponsor.is_file():
-        if 'name="robots" content="noindex' not in _read(sponsor)[:2500]:
-            bad.append("sponsor.html is missing noindex")
-        if f"{SITE}sponsor.html" in sitemap:
-            bad.append("sitemap includes sponsor.html")
+    if (root / "sponsor.html").is_file():
+        bad.append("sponsor.html is still published")
+    if f"{SITE}sponsor.html" in sitemap:
+        bad.append("sitemap includes sponsor.html")
     kagi = "kagi-search"
     found = False
     for row in tools:
@@ -489,7 +487,7 @@ def problems(root: Path | None = None) -> list[str]:
         kind = _kind(rel)
         visible = _visible(html)
         if kind in {"tool", "category", "best", "task", "popular", "mcp-list", "news-story", "free-tool", "bot-store-item", "home"} or rel in {
-            "submit.html", "sponsor.html", "about.html", "privacy.html", "refunds.html", "quiz.html", "generate.html", "newsletter.html", "news.html", "badges.html"
+            "submit.html", "about.html", "privacy.html", "refunds.html", "quiz.html", "generate.html", "newsletter.html", "news.html", "badges.html"
         }:
             if _h1_count(html) != 1 and kind != "home":
                 # home may use a header h1; still require one
@@ -542,7 +540,7 @@ def _table(bad: list[str]) -> list[str]:
         "popular", "s/index", "mcp-list", "mcp/index", "mcp/connect.html", "mcp/status",
         "news.html", "news-story", "compare/index", "quiz.html", "generate.html", "saved.html",
         "submit.html", "newsletter.html", "bot-store/index", "bot-store-item", "free-tool",
-        "page:about.html", "page:privacy.html", "page:sponsor.html", "page:badges.html",
+        "page:about.html", "page:privacy.html", "page:badges.html",
     ]
     for kind in groups:
         rows = by_kind.get(kind) or []

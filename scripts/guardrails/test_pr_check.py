@@ -131,7 +131,7 @@ class SourceRulesTest(unittest.TestCase):
     def test_html_builders_still_require_paired_pages(self) -> None:
         self.assertEqual(pages.source_outputs("build_site.py"), pages.BROAD)
         self.assertEqual(pages.source_outputs("build_best.py"), ("best/", "sitemap.xml"))
-        self.assertEqual(pages.source_outputs("build_sponsor.py"), ("sponsor.html",))
+        self.assertEqual(pages.source_outputs("build_sponsor.py"), ("submit.html",))
         self.assertEqual(pages.source_outputs("build_tasks.py")[0], "tasks/")
         self.assertEqual(pages.source_outputs("build_news.py"), ("news/", "news.html", "sitemap.xml"))
         self.assertEqual(pages.source_outputs("build_bot_store.py"), ("bot-store/", "sitemap.xml"))

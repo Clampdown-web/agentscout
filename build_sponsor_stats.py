@@ -1,9 +1,8 @@
-"""Daily refresh of the numbers in the sponsor.html stats bar (TASK-26, Dec 5 2026).
+"""Daily refresh of the audience stats saved for the homepage, menu, and submit.html (TASK-26, Dec 5 2026).
 
-sponsor.html is hand-written (TASK-24) and build_sponsor.build() returns early so the nightly build never
-regenerates it. This module is the one exception: it rewrites ONLY the five boxes marked
-<div class="metric" data-stat="visits|followers|tools|mcp|pages"> and the date in <span data-stat="asof">.
-Nothing else in the file is read or changed. A page without those markers is left alone.
+sponsor.html is not published. This module still rewrites ONLY the five boxes marked
+<div class="metric" data-stat="visits|followers|tools|mcp|pages"> and the date in <span data-stat="asof">
+when a page has those markers. A page without those markers is left alone.
 
 Sources (a stat whose source is missing or unreadable keeps its last value and its last date; nothing is estimated):
   visits     the evening daily-traffic notes /workspace/notes/daily-traffic/YYYY-MM-DD.md (Cloudflare Web Analytics,
@@ -28,7 +27,7 @@ from zoneinfo import ZoneInfo
 
 PT = ZoneInfo("America/Los_Angeles")
 STATE = "sponsor_page_stats.json"
-PAGE = "sponsor.html"
+PAGE = "submit.html"
 DEFAULT_FEED = "/workspace/data/sponsor-visits.json"
 REPO_FEED = "data/sponsor-visits.json"
 FEED = os.environ.get("SPONSOR_VISITS_FEED", DEFAULT_FEED)
@@ -419,7 +418,7 @@ def check_visits_guard(state_path=STATE, feed_path=None, today=None, require_fre
 def persist_state(tools=None, state_path=STATE):
     """Write the current visits, followers, and MCP live counts to sponsor_page_stats.json.
 
-    sponsor.html is a redirect with no data-stat markers, so the homepage card and
+    submit.html uses data-submit-stat markers, so the homepage card and
     menu drawer cannot wait for a sponsor-page rewrite before they see new numbers."""
     tools = _tools(tools)
     state = _read(state_path)
@@ -432,9 +431,9 @@ def persist_state(tools=None, state_path=STATE):
 
 
 def refresh(tools=None, page=PAGE, state_path=STATE):
-    """Rewrite the marked boxes in sponsor.html. Returns True when the page changed.
+    """Rewrite the marked boxes in PAGE. Returns True when the page changed.
 
-    Always persists the latest stats first. A redirect sponsor.html has no markers,
+    Always persists the latest stats first. submit.html has no data-stat markers,
     so the page bytes stay unchanged while the saved state still moves forward."""
     new = persist_state(tools, state_path)
     if not os.path.exists(page):
@@ -485,7 +484,7 @@ def _tools(tools):
 
 
 def submit_block(tools, state):
-    """Stats block for submit.html: all 5 metric cards, same sources/order/styling as sponsor.html (TASK-53)."""
+    """Stats block for submit.html: all 5 metric cards, same sources and order (TASK-53)."""
     out, asof, _ = boxes(tools, state)
     cells = []
     for key in ("visits", "followers", "tools", "mcp", "pages"):  # TASK-53: all 5 sponsor cards, same order

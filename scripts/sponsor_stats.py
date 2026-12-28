@@ -8,7 +8,7 @@ full Pacific day, so the pages can show "N visits on <yesterday>" a day sooner t
 
 --visits-7d is the total VISITS (not page views) over the last 7 full days, as Cloudflare Web Analytics reports them.
 It writes /workspace/data/sponsor-visits.json (override with $SPONSOR_VISITS_FEED). The next build (build_sponsor_stats.py) turns it into
-"About N visits a day, 7-day average about M, as of <date>" on sponsor.html. Without a new feed the page keeps its last value and date.
+"About N visits a day, 7-day average about M, as of <date>" on submit.html. Without a new feed the page keeps its last value and date.
 Followers, tool, MCP and sitemap numbers need no feed (the build reads them itself)."""
 import argparse, json, os, sys
 from datetime import datetime

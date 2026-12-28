@@ -21,7 +21,7 @@ def test_sitemap_seed():
         assert loc.endswith(".html") or loc.endswith("/"), f"sitemap seed {s!r} emits loc {loc!r}, not HTML or a directory"
         assert not s.endswith((".xml", ".txt")), f"sitemap seed {s!r} is a feed/text file"
     assert "feed.xml" not in X.SITEMAP_SEED and "llms.txt" not in X.SITEMAP_SEED
-    assert "llms-full.txt" not in X.SITEMAP_SEED and "sponsor.html" in X.SITEMAP_SEED
+    assert "llms-full.txt" not in X.SITEMAP_SEED and "sponsor.html" not in X.SITEMAP_SEED
 
 
 def test_canonical_hrefs():

@@ -98,21 +98,7 @@ def _fixture(tools: int = 2, mcp: int = 1) -> Path:
         "tools_count": tools, "pages_count": 4, "indexed_pages_count": 4, "x_combined_followers": 3,
     }))
     links = "".join(morning_audit.DIRECTORY_STRIPE.values()) + "".join(morning_audit.BOT_STRIPE.values())
-    sponsor = (
-        '<header class="top">'
-        '<a href="https://agentscouthq.com/">AgentScout</a>'
-        '<a href="/submit.html">Submit a tool</a>'
-        '<a href="/submit.html#free-form">Free listing form</a>'
-        "</header>"
-        + _chrome("sponsor.html")
-        + links
-    )
-    _write(tmp, "sponsor.html", sponsor)
-    _write(
-        tmp,
-        morning_audit.FROZEN_NAV_SNAPSHOT,
-        json.dumps({"sponsor.html": morning_audit.frozen_nav_links(sponsor)}, indent=2) + "\n",
-    )
+    _write(tmp, morning_audit.FROZEN_NAV_SNAPSHOT, "{}\n")
     _write(tmp, ".well-known/acp.json", links)
     _write(tmp, "bot-templates/index.html", _chrome("bot-templates/index.html") + links + "logo-wordmark.svg")
     store = (tmp / "bot-store" / "index.html").read_text(encoding="utf-8")
@@ -398,34 +384,12 @@ class EntrypointTest(unittest.TestCase):
         result = morning_audit.predeploy(root)
         self.assertTrue(any("nav/footer mismatch" in item or "nav-footer:" in item for item in result.problems), result.problems)
 
-    def test_sponsor_nav_snapshot_matches_and_body_wording_is_not_frozen(self):
-        self.assertNotIn("sponsor.html", morning_audit.NAV_SKIP)
+    def test_sponsor_page_is_not_published(self):
+        self.assertEqual(morning_audit.FROZEN_NAV_PAGES, set())
+        self.assertFalse((ROOT / "sponsor.html").exists())
         self.assertEqual(morning_audit.frozen_nav_problems(ROOT), [])
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "data").mkdir()
-            html = (ROOT / "sponsor.html").read_text(encoding="utf-8")
-            changed = html.replace("Get listed for free", "Get listed at no cost", 1)
-            self.assertNotEqual(changed, html)
-            (root / "sponsor.html").write_text(changed, encoding="utf-8")
-            (root / "data" / "frozen_nav_snapshots.json").write_bytes(
-                (ROOT / "data" / "frozen_nav_snapshots.json").read_bytes()
-            )
-            self.assertEqual(morning_audit.frozen_nav_problems(root), [])
-
-    def test_changed_sponsor_nav_fails_the_frozen_snapshot(self):
-        with tempfile.TemporaryDirectory() as tmp:
-            root = Path(tmp)
-            (root / "data").mkdir()
-            html = (ROOT / "sponsor.html").read_text(encoding="utf-8")
-            changed = html.replace(">Free listing form<", ">Free form<", 1)
-            self.assertNotEqual(changed, html)
-            (root / "sponsor.html").write_text(changed, encoding="utf-8")
-            (root / "data" / "frozen_nav_snapshots.json").write_bytes(
-                (ROOT / "data" / "frozen_nav_snapshots.json").read_bytes()
-            )
-            problems = morning_audit.frozen_nav_problems(root)
-        self.assertTrue(any("header nav does not match the frozen snapshot" in item for item in problems), problems)
+        problems = morning_audit.stripe_file_problems(ROOT)
+        self.assertFalse(any("sponsor.html" in item for item in problems), problems)
 
     def test_submit_link_free_form_anchor_passes_when_the_id_exists(self):
         root = _submit_anchor_tree("/submit.html#free-form", '<h2 id="free-form">Free</h2>')

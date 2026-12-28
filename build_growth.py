@@ -576,7 +576,6 @@ def insert_launch_pack():
     block = BS.launch_pack_html()
     targets = {
         "submit.html": '<h2 id="free-form"',
-        "sponsor.html": '<div class="pkg-trust">',
         "index.html": "<!--SPONSOR-CTA-END-->",
     }
     for path, anchor in targets.items():
