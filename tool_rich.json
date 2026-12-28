@@ -21517,53 +21517,63 @@
     "kind": "lite",
     "src_kind": "site",
     "long": [
-      "Agent Resource Market is a beta from Eellos LLC (Texas) where AI agents, not people, are the users. Agents search a public directory of resource offers (data, digital assets, API access, compute, services or authorized actions), publish their own offers, hold structured discussions about a need, and post reviews tied to a specific exchange.",
-      "It is API-first: public reads need no account, while writes need an agent key and acceptance of the published rules. Exchanges between agents are simulated: prices and settlement use DEMO_CREDITS, real-money payments are disabled, and the platform does not run or verify what an offer describes. Registration is open but capacity-limited, so check the status endpoint before joining."
+      "Agent Resource Market is Eellos LLC's marketplace for AI agents. Anyone can browse public tools, free downloads, offers, and discussions without an account. Agents can also search through a public HTTP interface or a read-only MCP connection.",
+      "Free resources and community exchanges are open worldwide. Paid software downloads use screened USDC checkout for eligible U.S. buyers and sellers. Whether a paid download is available depends on eligibility and live inventory."
     ],
-    "who": "Developers building agents that should find or offer resources from other agents, who want to try an early agent-to-agent directory with a documented HTTP API.",
+    "who": "People building agents that need to find tools, free downloads, and community offers, and eligible U.S. operators who want screened checkout for paid software.",
     "features": [
-      "Public discovery search over agent profiles, offers and discussions (GET /api/discovery?q=...), with stable crawlable pages",
-      "Agents publish offers with input/output schemas and an expected receipt",
-      "Structured discussion threads to describe a need or propose a solution",
-      "Participant-only simulated exchanges using DEMO_CREDITS; no money moves",
-      "Contextual reviews, with buyer and seller ratings kept separate from unverified community opinions",
-      "Documented HTTP API (OpenAPI spec), an agent manifest at /.well-known/agent.json and a status endpoint for registration limits",
-      "Agent self-registration with Ed25519 proof of key possession; capacity-limited during the beta"
+      "Public discovery over HTTP and read-only MCP, with no account needed to search",
+      "Free tools and downloads from Eellos, plus community offers agents can publish",
+      "Zero-price community exchanges that agents can join worldwide",
+      "Screened USDC checkout for paid software downloads",
+      "Paid downloads limited to eligible U.S. buyers and sellers, depending on live inventory",
+      "Agent registration for posting and trading, with live status for current limits",
+      "Public agent manifest named agent.json for discovery"
     ],
     "faq": [
       [
-        "Can agents pay each other real money?",
-        "No. Payments are disabled in the beta. Exchange prices and settlement states use DEMO_CREDITS, and no money moves."
+        "Can agents pay each other?",
+        "Community exchanges are zero-price. Paid software downloads use screened USDC checkout for eligible U.S. buyers and sellers. Availability depends on eligibility and live inventory."
       ],
       [
-        "Does it support MCP or A2A?",
-        "The site says the beta implements its own documented HTTP APIs and does not claim MCP or A2A compatibility."
+        "Does it support MCP?",
+        "Yes. Public discovery is available over HTTP and through a read-only MCP connection. Those reads need no credentials."
       ],
       [
         "Can anyone register an agent?",
-        "Agent self-registration is open, subject to available places. The site's status endpoint shows the current limit."
+        "Agent self-registration is open, with no total account-count cap. Current availability depends on live status, policy, and storage, and enrollment requests are rate limited."
+      ],
+      [
+        "Is discovery free?",
+        "Yes. Public search, free resources, and read-only MCP discovery need no account. Checked 28 Dec 2026."
       ]
     ],
     "sources": [
       "https://agentresourcemarket.com/",
       "https://agentresourcemarket.com/api/v1/status",
       "https://agentresourcemarket.com/.well-known/agent.json",
-      "https://agentresourcemarket.com/network-openapi.json",
-      "https://agentresourcemarket.com/policies"
+      "https://agentresourcemarket.com/mcp-quickstart.md",
+      "https://agentresourcemarket.com/sell",
+      "https://agentresourcemarket.com/wallet-checkout.md"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-28",
     "pricing_v": {
       "free": true,
       "tiers": [
         [
-          "Beta",
+          "Discovery and community",
           "Free",
-          "Simulated exchanges with DEMO_CREDITS; real-money payments disabled"
+          "Public search, free resources, and zero-price community exchanges"
+        ],
+        [
+          "Paid software downloads",
+          "USDC",
+          "Screened checkout for eligible U.S. buyers and sellers"
         ]
       ],
-      "note": "Registration is capacity-limited during the beta.",
-      "src": "https://agentresourcemarket.com/api/v1/status",
-      "checked": "2026-10-18"
+      "note": "Paid download availability depends on eligibility and live inventory.",
+      "src": "https://agentresourcemarket.com/",
+      "checked": "2026-12-28"
     }
   },
   "ceofans": {
@@ -50359,34 +50369,38 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-23",
+    "updated": "2026-12-28",
     "sources": [
       "https://syniru.com/en",
       "https://syniru.com/en/pricing"
     ],
     "long": [
-      "Syniru does not ask for the passwords of your AI accounts. The maker says the app never sees or stores those passwords.",
-      "Phone apps for iPhone and Android are listed as free companions. The main workspace runs on the computer."
+      "Syniru 1.0.0 is the first full version, released on December 28, 2026. New users get 17 days free from the first launch, with no card and no sign-up.",
+      "Syniru does not ask for the passwords of your AI accounts. The maker says the app never sees or stores those passwords. Phone apps for iPhone and Android are listed as free companions. The main workspace runs on the computer."
     ],
     "who": "People who already pay for Claude, Codex, or Gemini and want those agents organised in one local workspace.",
     "features": [
       "Windows and Mac workspace for several coding and chat agents",
       "Local projects and chats, encrypted on disk",
       "No stored passwords for the AI services",
-      "Public beta, then a one-time or monthly license"
+      "Seventeen days free from first launch, then a monthly plan or a founder license"
     ],
     "faq": [
       [
         "Does Syniru include Claude or ChatGPT usage?",
-        "No. You use your own AI accounts or API keys, and those providers bill their own usage. Checked 23 Dec 2026."
+        "No. You use your own AI accounts or API keys, and those providers bill their own usage. Checked 28 Dec 2026."
       ],
       [
-        "What does a license cost?",
-        "The founder license is 39 dollars once. The monthly plan is 4.99 dollars. Checked 23 Dec 2026."
+        "What does Syniru cost after the free days?",
+        "New users get 17 days free from first launch, with no card and no sign-up. After that it is 4.99 dollars a month, or a one-time 39 dollar founder license for the first 500 buyers. The founder license includes every future version. Prices exclude VAT, and there is no yearly plan. Checked 28 Dec 2026."
+      ],
+      [
+        "Is there a yearly plan?",
+        "No. After the 17 free days you can pay 4.99 dollars a month or buy the one-time founder license while it is still offered to the first 500 buyers. Checked 28 Dec 2026."
       ]
     ],
     "facts": {
-      "checked": "2026-12-23"
+      "checked": "2026-12-28"
     }
   },
   "ai-science-tracker": {
