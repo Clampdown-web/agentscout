@@ -240,7 +240,7 @@ const TOOL_DEFS = [
       type: "object",
       additionalProperties: false,
       properties: {
-        category: { type: "string", enum: ["all", "listing_package", "addon", "bot_template", "agent_pack"], description: "Filter by product category (default 'all'). Directory submissions come with the $99 weekly sponsor, not a separate addon." },
+        category: { type: "string", enum: ["all", "listing_package", "addon", "bot_template", "agent_pack"], description: "Filter by product category (default 'all')." },
       },
     },
     annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
