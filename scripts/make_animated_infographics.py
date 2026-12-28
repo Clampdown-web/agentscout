@@ -743,11 +743,11 @@ def build_sponsor_placements_infographic():
         ("$0 Free Community", "FREE", (20, 184, 166), "10-day review", "Permanent /tools/<slug> + MCP + llms.txt", 3),
         ("$15 Fast-Track Boost", "7-DAY PIN", (14, 165, 233), "Same-day priority review", "7-day /new.html pin + FAQ schema + @AgentScoutHQ", 2),
         ("$49 Category Pin ★", "30-DAY PIN", (99, 102, 241), "4x+ longer top category pin", "Permanent /best/ & /compare/ tables + both X accts", 1),
-        ("$99/wk Sitewide VIP", "EXCLUSIVE", (236, 72, 153), f"Top bar on all {LIVE_PAGE_COUNT:,}+ pages", "Homepage #makers + #1 Newsletter Top Banner", 0),
+        ("$99 1-Week Sitewide VIP", "EXCLUSIVE", (236, 72, 153), f"Top bar on all {LIVE_PAGE_COUNT:,}+ pages", "Homepage #makers + #1 Newsletter Top Banner", 0),
     ]
 
     zones = [
-        (f"ZONE 1 · SITEWIDE TOP SPONSOR BAR ({LIVE_PAGE_COUNT:,}+ PAGES) + #1 NEWSLETTER BANNER", "Exclusive 1 slot/wk · Seen on every tool, comparison & guide page + Wednesday Beehiiv top slot", (236, 72, 153), "$99/wk VIP"),
+        (f"ZONE 1 · SITEWIDE TOP SPONSOR BAR ({LIVE_PAGE_COUNT:,}+ PAGES) + #1 NEWSLETTER BANNER", "Exclusive 1 slot/wk · Seen on every tool, comparison & guide page + Wednesday Beehiiv top slot", (236, 72, 153), "$99 (1 week) VIP"),
         ("ZONE 2 · 30-DAY #1 CATEGORY PIN + PERMANENT /best/ & /compare/ TABLES", "Pinned #1 in your category for 30 full days + permanent comparison & alternatives rows + priority MCP weight", (99, 102, 241), "$49 ★ MOST POPULAR"),
         ("ZONE 3 · SAME-DAY FAST-TRACK + 7-DAY /new.html LAUNCH BOOST + X POST", "Skip the 10-day review queue · Full FAQPage & pros/cons enrichment · 7-day New & Featured pin", (14, 165, 233), "$15 FAST-TRACK"),
         ("ZONE 4 · PERMANENT INDEXED TOOL PAGE + MCP SERVER + LLMS.TXT", f"100% free forever · Indexed across {LIVE_TOOL_COUNT:,}+ tools & com.agentscouthq/directory MCP server", (20, 184, 166), "$0 FREE FOREVER"),
@@ -1673,7 +1673,7 @@ def scene_sponsor(d, F, t, ch, lp, box, accent):
         if lp > 0.72:
             _button(d, F, x1 - 160, yy + 88, 120, 30, "PAID", (16, 185, 129), (6, 16, 14))
     else:
-        yy = _term(d, F, x0, y0, x1, y1, "Where the $49 pin and $99/wk sponsor appear", accent)
+        yy = _term(d, F, x0, y0, x1, y1, "Where the $49 pin and $99 1-week sponsor appear", accent)
         cells = ["Homepage", "/new/", "/best/", "/compare/", "Newsletter", "Sitewide"]
         for i, name in enumerate(cells):
             if lp < i * 0.14:
@@ -1684,7 +1684,7 @@ def scene_sponsor(d, F, t, ch, lp, box, accent):
             y = yy + 20 + row * 90
             _panel(d, (x, y, x + 230, y + 72), (14, 22, 36), accent, 2, 10)
             d.text((x + 14, y + 14), name, font=F["b14"], fill=(255, 255, 255))
-            d.text((x + 14, y + 38), "$49 pin" if i < 4 else "$99/wk", font=F["m13"], fill=(52, 211, 153))
+            d.text((x + 14, y + 38), "$49 pin" if i < 4 else "$99 (1 week)", font=F["m13"], fill=(52, 211, 153))
 
 
 def scene_workflow(d, F, t, ch, lp, box, accent):
@@ -1850,12 +1850,12 @@ WALKTHROUGHS = [
         "details": [
             ("Send the $0 form at", "/submit.html#free-form"),
             ("Same-day review and", "a 7-day /new/ pin"),
-            ("$49 category pin or", "$99/wk sitewide sponsor"),
+            ("$49 category pin or", "$99 1-week sitewide sponsor"),
         ],
         "actions": [
             "Submitting a $0 free listing at /submit.html#free-form",
             "Selecting the $15 Fast-Track for same-day review",
-            "Placing the $49 pin and $99/wk sponsor across /best/ and /compare/",
+            "Placing the $49 pin and $99 1-week sponsor across /best/ and /compare/",
         ],
         "scene": scene_sponsor,
     },

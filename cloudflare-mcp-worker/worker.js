@@ -235,7 +235,7 @@ const TOOL_DEFS = [
   {
     name: "list_packages",
     title: "List AgentScout maker packages & pre-trained bots",
-    description: "List AgentScout's 4 maker listing packages ($0, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, $49 category pin, $99/wk sponsor) and the Made by AgentScout pre-trained bot lineup.",
+    description: "List AgentScout's 4 maker listing packages ($0, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, $49 category pin, $99 1-week sponsor) and the Made by AgentScout pre-trained bot lineup.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
