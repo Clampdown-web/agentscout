@@ -1,4 +1,4 @@
-# Free listing wait: 5 days to a 10-day review — cutover rule (TASK-25)
+# Free listing wait: 30-day review — cutover rule (TASK-25)
 
 This is the single source of truth for the cutover. Do not encode the rule
 anywhere else.
@@ -8,18 +8,31 @@ anywhere else.
 Free Community Listing wait is now a **30-day review**. Site copy, the email
 renderer default, the API catalog, and `FREE_WAIT_DAYS_AFTER_CUTOVER` all say
 30 days. Fast-Track stays $15 and same-day. Existing `publish_after` values
-stay unchanged. New free intakes get submitted + 30 days.
+stay unchanged.
 
-The Dec 5, 2026 notes below are the historical 5-day to 10-day cutover.
+- **Received from Dec 28, 2026, 8:15 AM PT onward:** submitted + **30 days**.
+- **Received before Dec 28, 2026, 8:15 AM PT:** keep the previously promised
+  wait date.
+- If `publish_after` is missing for a queued item, calculate it from the
+  original submission time:
+  - before the end of the Dec 5, 2026 morning batch (8:25 AM PT): + **5 days**;
+  - from then until before Dec 28, 2026, 8:15 AM PT: + **10 days**;
+  - from Dec 28, 2026, 8:15 AM PT onward: + **30 days**.
 
-## The change
+## Historical Dec 5, 2026 cutover
+
+The Dec 5, 2026 notes below record the historical 5-day to 10-day cutover.
+They do not apply to submissions received from Dec 28, 2026, 8:15 AM PT
+onward. Use the current wait above.
+
+### The change
 
 - Free Community Listing wait: **5 days to a 10-day review**. Fast-Track stays $15
   and same-day.
 - Effective tonight, Dec 5, 2026 (evening PT). The site copy, the email renderer
   default, and the API catalog all say '10-day review' from this change on.
 
-## Cutover moment
+### Cutover moment
 
 - **Effective tonight, Dec 5, 2026 (evening PT)** — when the TASK-25 PR
   merges and the site rebuilds. Not Dec 8.
@@ -29,7 +42,7 @@ The Dec 5, 2026 notes below are the historical 5-day to 10-day cutover.
   today, tonight, in tomorrow morning's (Dec 6) maker review, and after —
   gets a **10-day** wait.
 
-## Grandfathering (the queue)
+### Grandfathering (the queue)
 
 - The wait is stored per listing as `publish_after` (submitted date + wait
   days). **Never rewrite an existing `publish_after` value.**
@@ -42,7 +55,7 @@ The Dec 5, 2026 notes below are the historical 5-day to 10-day cutover.
 - Items already past their `publish_after` go out on the next morning build
   after release. No new 10-day wait is applied to them.
 
-## Where the queue lives
+### Where the queue lives
 
 - NOTE (Dec 5, 2026): `maker-batch-queue.md` — the file the TASK-25
   research cites for `publish_after` — does **not** exist in the
