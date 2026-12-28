@@ -47,15 +47,19 @@ built-in validator is the only part that touches the network.
 from __future__ import annotations
 
 import argparse
+import datetime
 import json
 import sys
 import urllib.error
 import urllib.request
 from pathlib import Path
+from zoneinfo import ZoneInfo
 
 DAY_SECONDS = 86400
 FREE_WAIT_DAYS_BEFORE_CUTOVER = 5
+FREE_WAIT_DAYS_DEC5_TO_DEC28 = 10
 FREE_WAIT_DAYS_AFTER_CUTOVER = 30
+FREE_WAIT_30_DAY_CUTOVER = int(datetime.datetime(2026, 12, 28, 8, 15, tzinfo=ZoneInfo('America/Los_Angeles')).timestamp())
 FASTTRACK_NOTIFY_TO = "support@agentscouthq.com"
 
 
@@ -64,11 +68,19 @@ def publish_after_for(submitted_ts: int, cutover_ts: int) -> int:
 
     The cutover is the end of the Dec 5, 2026 morning batch (08:25 AM PT):
     submissions that got the 5-day in-review email in that batch keep the
-    5-day wait; everything received after it gets a 30-day review.
+    5-day wait. Submissions from then until before Dec 28, 2026, 08:15 AM
+    PT keep their 10-day wait. Submissions received from Dec 28, 2026,
+    08:15 AM PT onward get a 30-day review.
+    Never rewrite an existing publish_after value.
     Fast-Track submissions do not use this: the webhook sets
     publish_after = paid time directly.
     """
-    wait = FREE_WAIT_DAYS_BEFORE_CUTOVER if submitted_ts < cutover_ts else FREE_WAIT_DAYS_AFTER_CUTOVER
+    if submitted_ts < cutover_ts:
+        wait = FREE_WAIT_DAYS_BEFORE_CUTOVER
+    elif submitted_ts < FREE_WAIT_30_DAY_CUTOVER:
+        wait = FREE_WAIT_DAYS_DEC5_TO_DEC28
+    else:
+        wait = FREE_WAIT_DAYS_AFTER_CUTOVER
     return submitted_ts + wait * DAY_SECONDS
 
 

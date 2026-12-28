@@ -44,10 +44,21 @@ def check(name, got, want):
 
 
 def main():
-    # Cutover rule: before cutover -> +5d, on/after -> +30d.
-    check("cutover before", publish_after_for(1000, 2000), 1000 + 5 * 86400)
-    check("cutover on", publish_after_for(2000, 2000), 2000 + 30 * 86400)
-    check("cutover after", publish_after_for(3000, 2000), 3000 + 30 * 86400)
+    # Cutover rule: 5 days before Dec 5, 10 days from Dec 5, 30 days from Dec 28, 2026 08:15 AM PT.
+    import datetime
+    from zoneinfo import ZoneInfo
+    pt = ZoneInfo('America/Los_Angeles')
+    dec5 = int(datetime.datetime(2026, 12, 5, 8, 25, tzinfo=pt).timestamp())
+    dec28 = int(datetime.datetime(2026, 12, 28, 8, 15, tzinfo=pt).timestamp())
+    check("dec28 cutoff is 16:15 UTC", dec28, int(datetime.datetime(2026, 12, 28, 16, 15, tzinfo=datetime.timezone.utc).timestamp()))
+    for name, ts, days in (
+        ("before Dec 5", dec5 - 1, 5),
+        ("Dec 5", dec5, 10),
+        ("before Dec 28", dec28 - 1, 10),
+        ("Dec 28", dec28, 30),
+        ("after Dec 28", dec28 + 1, 30),
+    ):
+        check(name, publish_after_for(ts, dec5), ts + days * 86400)
 
     # decide() matrix.
     check("due + valid publishes", decide(record(), NOW, lambda r: PASS)[0], "publish")
