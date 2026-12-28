@@ -89,12 +89,44 @@ for sid, url in LIVE.items():
     assert url in page, sid  # every slot's exact live link is on submit.html
 import re
 buttons = {}
+checkout_hrefs = {}
+checkout_urls = {}
 for art in re.findall(r'<article class="rail-slot open".*?</article>', page, flags=re.S):
     sid = re.search(r'rail-slot-id">(\w\d) · ', art).group(1)
     buttons[sid] = re.search(r'href="([^"]+)"[^>]*>Take this slot', art).group(1)
+    checkout_hrefs[sid] = re.search(r'data-checkout-href="([^"]+)"', art).group(1)
+    checkout_urls[sid] = re.search(r'data-checkout-url="([^"]+)"', art).group(1)
+    assert f'data-rail-slot="{sid}"' in art, sid
 assert set(buttons) == {"T1", "T2", "T3", "B1", "B2", "B3"}, buttons
 for sid, href in buttons.items():
-    assert href == LIVE[sid] + "?client_reference_id=rail-" + sid.lower(), (sid, href)
+    # Open slots send the buyer to the shared submit form, not straight to Stripe.
+    assert href == "#free-form", (sid, href)
+    assert checkout_urls[sid] == LIVE[sid], (sid, checkout_urls[sid])
+    assert checkout_hrefs[sid] == LIVE[sid] + "?client_reference_id=rail-" + sid.lower(), (sid, checkout_hrefs[sid])
+# Form wiring: rail_39 reuses the existing tool fields and only asks for rail extras.
+for needle in [
+    'value="rail_39"',
+    "$39/month Sponsor Rail + Fast-Track (recurring · cancel anytime)",
+    'id="rail-details"',
+    'name="rail_slot"',
+    'name="rail_logo_url"',
+    'name="rail_label"',
+    'placeholder="https://... (optional — defaults to your site\'s favicon)"',
+    'placeholder="Optional 2–3 word label (defaults to your category)"',
+    'maxlength="32"',
+    'Submit Tool & Checkout ($39/mo via Stripe) →',
+    "pickRailSlot",
+    "railCheckoutUrl",
+    "rail_slot:railSlot",
+    'value="free"',
+    'value="fast_29"',
+    'value="featured_49"',
+    'value="sponsor_99"',
+]:
+    assert needle in page, needle
+assert page.count('<input type="radio" name="pkg"') == 5
+for sid in ("T1", "T2", "T3", "B1", "B2", "B3"):
+    assert f'<option value="{sid}">' in page, sid
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20" not in page
 assert "until the checkout link is live" not in page
 # No placeholder checkout URLs anywhere in the rail config, page, or renderer.
@@ -109,8 +141,13 @@ assert build_sponsor_rail.checkout_for(probe, t2) == LIVE["T2"]
 t2.pop("checkout_url")
 probe["stripe_checkout_url"] = "https://buy.stripe.com/fallbackExample"
 assert build_sponsor_rail.checkout_for(probe, t2) == "https://buy.stripe.com/fallbackExample"
-assert LIVE["T3"] in build_sponsor_rail.slot_card(probe, next(s for s in probe["slots"] if s["id"] == "T3"))
-assert "fallbackExample" in build_sponsor_rail.slot_card(probe, t2)
+t3_card = build_sponsor_rail.slot_card(probe, next(s for s in probe["slots"] if s["id"] == "T3"))
+assert LIVE["T3"] in t3_card
+assert 'href="#free-form"' in t3_card and 'data-rail-slot="T3"' in t3_card
+assert LIVE["T3"] + "?client_reference_id=rail-t3" in t3_card
+t2_card = build_sponsor_rail.slot_card(probe, t2)
+assert "fallbackExample" in t2_card
+assert 'href="#free-form"' in t2_card and 'data-rail-slot="T2"' in t2_card
 probe["stripe_checkout_url"] = ""
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20T2" in build_sponsor_rail.slot_card(probe, t2)
 # app.js ignores checkout_url when deciding whether to re-render the rails.
@@ -165,12 +202,27 @@ for needle in ["MONTHLY + FAST-TRACK", "Recurring · cancel anytime",
                "Already listed on AgentScout? We apply the Fast-Track boost to your existing listing",
                "category label", "7,600+ AgentScout pages (6,710+ tools, 3,310+ MCP servers)"]:
     assert needle in page, needle
-assert page.count("MONTHLY + FAST-TRACK") == 6
+assert rail_slice.count("MONTHLY + FAST-TRACK") == 6
 assert "price_usd:39" in js and 'category:""' in js and "s.category" in js
 assert '"/month + FAST-TRACK"' in js
 for f, txt in (("submit.html", page), ("sponsor.html", sponsor_page), ("refunds.html", refunds),
                ("app.js", js), ("build_sponsor_rail.py", open("build_sponsor_rail.py").read())):
     assert "$150" not in txt and "Emerald" not in txt, f
+
+# Stale rail CSS cleanup stays linear and drops leftover form-detail rules.
+stale = (
+    "keep-before\n"
+    "    #rail-details{old}\n"
+    "    #rail-details[hidden]{display:none}\n"
+    "    #rail-slots{scroll-margin-top:62px}\n"
+    "    .rail-policy code,.rail-signup code{font-size:.92em}\n"
+    "    #free-form,#rail-details,.spkg-opt-rail{scroll-margin-top:72px}\n"
+    "    #rail-details h3{old}\n"
+    "keep-after\n"
+)
+assert build_sponsor_rail.strip_stale_rail_css(stale) == "keep-before\nkeep-after\n"
+assert "strip_stale_rail_css" in open("build_sponsor_rail.py").read()
+assert "#rail-details\\[hidden\\]" not in open("build_sponsor_rail.py").read()
 
 # Section regeneration is idempotent.
 before = open("submit.html").read()
