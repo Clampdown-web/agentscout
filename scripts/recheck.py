@@ -19,12 +19,13 @@ if os.path.exists(_cta): run("4-tier neon CTA buttons", [sys.executable, _cta])
 if os.path.exists("scripts/check_nav_footer.py"): run("unified nav and footer", [sys.executable, "scripts/check_nav_footer.py"])
 if os.path.exists("sponsor.html"):
     s=open("sponsor.html").read(); sub=open("submit.html").read() if os.path.exists("submit.html") else ""; sm=open("sitemap.xml").read() if os.path.exists("sitemap.xml") else ""
-    stripe_ok=('buy.stripe.com/3cIaEY6T15hlfJr135e7m0e' in s and 'buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00' in s and 'buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01' in s and 'buy.stripe.com/3cIaEY6T15hlfJr135e7m0e' in sub and 'buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00' in sub and 'buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01' in sub)
+    stripe_ok=('buy.stripe.com/3cIaEY6T15hlfJr135e7m0e' in sub and 'buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00' in sub and 'buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01' in sub)
+    redirect_ok=('http-equiv="refresh"' in s and 'submit.html' in s and 'Continue to AgentScout Pricing' in s)
     # PR #171: the sponsor page is noindex on purpose. Do not require it to be indexed.
     in_sitemap=bool(re.search(r"<loc>[^<]*sponsor\.html</loc>", sm))
     noindex='name="robots" content="noindex' in s
-    ok=noindex and (not in_sitemap) and stripe_ok
-    print(f"[{'ok' if ok else 'FAIL'}] sponsor page hidden: noindex={noindex}, in sitemap={in_sitemap}, stripe_links={stripe_ok}")
+    ok=noindex and (not in_sitemap) and stripe_ok and redirect_ok
+    print(f"[{'ok' if ok else 'FAIL'}] sponsor page hidden: noindex={noindex}, in sitemap={in_sitemap}, stripe_links={stripe_ok}, redirect={redirect_ok}")
     if not ok:
         print("RECHECK FAILED: sponsor")
         sys.exit(1)

@@ -23,12 +23,11 @@ STATE = {"followers": {"clampdown19": 10, "agentscouthq": 2, "as_of": "2026-12-0
          "mcp_live": {"count": 5, "as_of": "2026-12-01"}, "visits": {"avg7": 400, "as_of": "2026-12-01"}}
 
 def _real_page():
-    """The hand-written page keeps one FAQ answer in the visible copy and the JSON-LD, with no subscriber sentence."""
+    """sponsor.html is a redirect; stats refresh must leave it unchanged."""
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
     s = open(os.path.join(root, "sponsor.html"), encoding="utf-8").read()
-    assert "subscriber" not in s.lower()
-    assert s.count("How much traffic and audience should a sponsor expect?") == 2  # FAQ text follows the stats bar now
-    assert b.FAQ_RE.search(s), "FAQ answer must keep the shape the refresh rewrites"
+    assert 'http-equiv="refresh"' in s and "submit.html" in s
+    assert "$149" not in s and "$349" not in s and "$499" not in s
     return s
 
 def run():
@@ -77,7 +76,7 @@ def run():
     s = open("sponsor.html").read()
     for keep in ('<p>Keep me. $99 <a href="https://buy.stripe.com/x">Pay</a></p>', "Keep this wording.</p>", "<p>Tail</p>"):
         assert keep in s
-    assert real.count("How much traffic and audience should a sponsor expect?") == 2  # FAQ answer now follows the stats bar (CG-211 follow-up)
+    assert 'Continue to AgentScout Pricing' in real and "submit.html" in real
     # 6. a page without markers is left alone
     open("sponsor.html", "w").write("<html>old page</html>"); assert b.refresh(tools) is False
     # 7. CG-211: the evening daily-traffic notes feed the visits box; the values are saved in the repo state file,
@@ -135,11 +134,11 @@ def run():
     assert b.refresh_submit(tools) is False and open("submit.html").read().count("<!--submit-stats-->") == 1
     # 9. menu drawer line under the Sponsor button, idempotent, keeps relative prefixes
     os.makedirs("tools", exist_ok=True)
-    menu = '<div class="mcta-acts"><a class="btn primary" href="{p}submit.html">Submit a tool</a><a class="btn" href="{p}sponsor.html">Sponsor</a></div></div>'
+    menu = '<div class="mcta-acts"><a class="btn primary" href="{p}submit.html">Pricing</a></div></div>'
     open("index.html", "w").write(menu.format(p=""))
     open("tools/x.html", "w").write(menu.format(p="../"))
     assert b.refresh_menu() == 2
-    assert '<a class="btn" href="../sponsor.html">Sponsor</a></div><p class="mcta-stats" data-menu-stats' in open("tools/x.html").read()
+    assert '<a class="btn primary" href="../submit.html">Pricing</a></div><p class="mcta-stats" data-menu-stats' in open("tools/x.html").read()
     assert "~337 visits/day (7-day avg) \u00b7 2,182 X followers</p>" in open("index.html").read()
     assert b.refresh_menu() == 0 and open("index.html").read().count("data-menu-stats") == 1
     # 10. CG-216: the 4 AM feed carries "daily" (yesterday's finished full PT day) and beats the older evening note.

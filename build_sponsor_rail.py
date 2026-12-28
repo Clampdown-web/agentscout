@@ -46,6 +46,7 @@ RAIL_CSS = """    #rail-slots{scroll-margin-top:62px;margin-top:36px}
     #rail-details[hidden]{display:none}
     #rail-details h3{margin:0 0 8px;font-size:15px;color:var(--text)}
     .rail-policy code,.rail-signup code{font-size:.92em;color:var(--text)}
+    .note a[href="ad-policy.html"],.note a[href$="ad-policy.html"]{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:600}
 """
 
 def load():
@@ -154,7 +155,7 @@ def policy_link_html():
     """Short pointer under the slot cards. Full policy lives on ad-policy.html."""
     return (
         '    <p class="note">Slots are clearly labeled as sponsored. '
-        'Read the <a href="ad-policy.html">Sponsor Rail Ad Policy &amp; Billing Terms</a>.</p>'
+        'Read the <a href="ad-policy.html" style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:600">Sponsor Rail Ad Policy &amp; Billing Terms</a>.</p>'
     )
 
 

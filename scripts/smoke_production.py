@@ -98,7 +98,7 @@ PAGES = (
         "fast_track": True,
         "turnstile": True,
     },
-    {"path": "/sponsor.html", "title": ("Sponsor", "AgentScout"), "canonical": f"{SITE}/sponsor.html", "fast_track": True},
+    {"path": "/sponsor.html", "title": ("Sponsor", "AgentScout"), "canonical": f"{SITE}/submit.html", "fast_track": True},
     {"path": "/best/", "title": ("Best AI Agent Tools", "AgentScout"), "canonical": f"{SITE}/best/", "fast_track": True},
     {
         "path": "/best/ai-coding-agents.html",
