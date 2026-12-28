@@ -574,5 +574,68 @@
     ],
     "declined_on": "2026-12-18",
     "reason": "declined Dec 18"
+  },
+  {
+    "slug": "dibbi",
+    "name": "Dibbi",
+    "domains": [
+      "dibbi.ai"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "early access by request, not a live self-serve product"
+  },
+  {
+    "slug": "autocat",
+    "name": "AutoCat",
+    "domains": [
+      "autocatsol.com"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "crypto token utility desk and Solana scanner, not an AI agent product"
+  },
+  {
+    "slug": "runwhere",
+    "name": "RunWhere",
+    "domains": [
+      "runwhere.app"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "immigration and residency pathway directory, not an AI agent tool"
+  },
+  {
+    "slug": "ideatoshort",
+    "name": "IdeaToShort",
+    "domains": [
+      "ideatoshort.com"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "multi-model video reseller using other companies' model brands"
+  },
+  {
+    "slug": "muse-video",
+    "name": "Muse Video",
+    "domains": [
+      "muse-video.ai"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "unofficial third-party wrapper using Meta Muse Video branding"
+  },
+  {
+    "slug": "deep-face-cam",
+    "name": "Deep Face Cam",
+    "domains": [
+      "deepface.cam"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "face/performer swap policy"
+  },
+  {
+    "slug": "visomaster",
+    "name": "VisoMaster",
+    "domains": [
+      "visomaster.com"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "face/performer swap policy"
   }
 ]

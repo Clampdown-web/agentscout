@@ -1,7 +1,52 @@
 {
- "updated": "2026-12-27T12:28:03Z",
+ "updated": "2026-12-28T12:39:04Z",
  "days": 30,
  "items": [
+  {
+   "title": "Chinese Tech Giants Scale Back Standalone AI Agent Platforms",
+   "source": "Emergent",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE04SFpKN2FDWjhOa1Z5WjZvamtZS2QwdEpZblAzUHc0TjZVTzJ6ZW5xTkFVZE5JQzI0ZmpqVWxqM1NhUTctWHZxbnpVTlFBX1NjRzBGbGtmMFU1ZTd0d2p5RTc3Mkl6aTNmYXlDUXEwTDV2WUFxYWxaUndpRQ?oc=5",
+   "date": "2026-12-28T12:22:10Z",
+   "tool": "emergent"
+  },
+  {
+   "title": "Aurora Mobile and Exabytes hold AI agent competition in Penang",
+   "source": "StreetInsider",
+   "url": "https://news.google.com/rss/articles/CBMivgFBVV95cUxQc2ZWUFkxSDJJQ0lvY09tS0REWXd2eklTajl6S1NKX0VlLWNHYW9NVzZERmQ3LVZGSUpyOVBOcERMZUVUSm1DcHJMQVZqaXlwNzE0NWJqcW90b25OdFI1Y2FiWlg1VThNSWVTY1hlaWNzdTJHMVZRaS00cHZ0VElBbGRVXzF0YVdFYUhtSlBuQXN5NFVPWUh4UW9pUDlZTXdzam5BSEhvLVotR2xVOU1SU3EzWk1OVnBVcnlDQkFR?oc=5",
+   "date": "2026-12-28T12:04:00Z",
+   "tool": "agent"
+  },
+  {
+   "title": "Study finds static types do not alter AI coding agent pass rates",
+   "source": "TechGig",
+   "url": "https://news.google.com/rss/articles/CBMi4AFBVV95cUxNcEZyZ3BHTjNjTndzX0JPSWZna2lSZ2tDOHhDOUtvQS0tMFJWTkxRa21rLXlhLWRGRkhGODh0dW1yVUh5OWlYdmlkTWFPYkJnRUdiMzN5MDZTUnItSUZlZ0dyTnpxbk40bi1WdHNwQUF3aDE1QTNhMVBUR3JPLXE2VjY3Z0hVTGhHUXFEbWh5ZnB0VmE1ckJKMjRIWEsyYndNQXRRMUQ3VnRTWldSOFBERUZPck5Ldmk3UzlrTVc3MzhlZHhieV9CVHFMUkRjZjNhaDBaQ0hwVGhVM3QtdUJnNdIBqgFBVV95cUxNakwzbW8wSDNCeWo3cy1jSURTem90dTdiWXR1S1BaMXFKUmIzY19FQmpZUTRMQW9KX2Fva2ZISm5mRXhlLXVRV1JiclNSRnVZeDdjSGZ1UjJUNDN1ZjZ4NDhoM2FKREI0YmcyZDB2MTMtYTJEWng4ekN2UWIyeDZwOWZycmxqbDlnWUFyQjdfQXFWM05tT2ZhSlZDX2h0aGVfU0ZUZ3hwdGphQQ?oc=5",
+   "date": "2026-12-28T11:26:37Z",
+   "tool": "agent"
+  },
+  {
+   "title": "Amazon weighs letting Meta and OpenAI shopping agents into its store",
+   "source": "PYMNTS",
+   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/amazon-could-open-door-to-meta-and-openai-shopping-agents/",
+   "date": "2026-12-27T18:00:00Z",
+   "tool": null,
+   "summary": "PYMNTS reports that Amazon is discussing possible shopping-agent deals with Meta and OpenAI, citing a Financial Times report from December 25. Amazon currently blocks both companies' agents. Last week it partnered with the startup Instinct, which can recommend Amazon products, while checkout still happens on Amazon's own app or site. Amazon declined to comment on the FT report when PYMNTS asked. No deal with Meta or OpenAI has been announced."
+  },
+  {
+   "title": "MCP reference servers stop Git errors from returning URL credentials",
+   "source": "ReMynd",
+   "url": "https://remyndai.com/blog/mcp-servers-2-10-0-git-credential-redaction-filesystem-2-6-and-typescript-7/",
+   "date": "2026-12-27T16:00:00Z",
+   "tool": null,
+   "summary": "ReMynd reports that the official MCP reference servers published version 2.10.0 on December 25. The Git server now redacts error messages that could quote a remote URL containing a token, a leak GitHub rated high severity. The filesystem server now refuses a whole-file text read over 4 MiB and can return a compact directory tree. The Git and Time servers now need Python 3.11 or later. ReMynd says it read the release notes and advisory and had not run the servers itself."
+  },
+  {
+   "title": "T3 Code adds GitHub Copilot and starts MCP servers on demand",
+   "source": "AI Tech Journal",
+   "url": "https://aitechjournal.org/news/t3-code-github-copilot-on-demand-mcp/",
+   "date": "2026-12-27T12:00:00Z",
+   "tool": null,
+   "summary": "AI Tech Journal reports that Ping Labs released T3 Code 0.1.18 on December 26, adding GitHub Copilot as a built-in provider. Developers can open a Copilot thread beside other coding agents, but the update does not include a Copilot subscription, and the provider stays off until someone turns it on. The app runs the Copilot command-line tool on the same machine and still follows organisation settings. The same release changes how the gateway starts some local MCP servers: the first session discovers the tools, and later sessions can start the process when a tool is first called. The journal says the change is meant to leave fewer unused processes running, and that it did not measure memory savings."
+  },
   {
    "title": "OpenAI releases AI agent wedding photos and investigation findings",
    "source": "Mashable",
@@ -43,12 +88,28 @@
    "page": "news/2026/12/naver-s-bird-scores-early-hit-challenges-pickle-muse-ai-agent-duopoly.html"
   },
   {
+   "title": "CLI Printing Press builds agent CLIs and MCP servers from undocumented APIs",
+   "source": "GIGAZINE",
+   "url": "https://gigazine.net/gsc_news/en/20261227-cli-printing-press",
+   "date": "2026-12-27T09:00:00Z",
+   "tool": null,
+   "summary": "GIGAZINE reports that CLI Printing Press can read a service name, a URL, or an API description and generate a command-line tool, an MCP server, and agent skills. It can also study browser traffic when a service has no public API document. The core software is MIT licensed, and a public library lists hundreds of generated tools. The article says a person still has to check whether the target service allows automated access."
+  },
+  {
    "title": "Microsoft researchers propose Boundary, a system that checks AI agent permissions…",
    "source": "Crypto Briefing",
    "url": "https://news.google.com/rss/articles/CBMifkFVX3lxTFByZmdHSElCUlIxWDNLOTRhdUdpNzFCZEhZaFNFb1U0NTVya0hFZmVMNlhkUVF6eTNFb2dQX1BidUV3MXlyTlNVcUhfa0t0czNQM2pETVFRS0JLeVVsY3E4djRCcmhsSGFEbXRYWHZncTc2bTJOWEVBWWNLanBHdw?oc=5",
    "date": "2026-12-27T08:36:46Z",
    "tool": "agent",
    "page": "news/2026/12/microsoft-researchers-propose-boundary-a-system-that-checks-ai-agent.html"
+  },
+  {
+   "title": "DeepSeek Harness can import MCP setups from other coding agents",
+   "source": "DigIntoAI",
+   "url": "https://digintoai.com/en/articles/deepseek-harness-0-4-0-rc1-auxiliary-models-mcp-import-52251e9c2719",
+   "date": "2026-12-27T08:27:00Z",
+   "tool": null,
+   "summary": "DigIntoAI reports that DeepSeek published a release candidate of DeepSeek Harness late on December 26 and early on December 27. The workbench can assign cheaper models to background jobs such as titles and translation, search past sessions from one local index, and open more than one project folder. It can also import MCP server setups already configured in Kimi Code, ZCode, and Antigravity. The article notes that this is a release candidate, so teams should back up existing configs before importing them."
   },
   {
    "title": "micro1 Agrees to Buy Open-Source Coding Agent OpenHands",
@@ -1058,60 +1119,6 @@
    "tool": null,
    "summary": "The San Francisco Standard reports that renters and landlords in the city are both using AI agents in the apartment hunt. One engineer used an agent to filter listings, then ran into other agents in the replies. Founders have built tools that watch new posts and text people, because the first message often gets the place. Property managers use agents to screen applicants and book tours. Some renters still would not let an agent send the application.",
    "page": "news/2026/11/san-francisco-renters-and-landlords-are-both-using-ai-agents.html"
-  },
-  {
-   "title": "Pinned iPhone chats are filling up with AI agents",
-   "source": "Business Insider",
-   "url": "https://www.businessinsider.com/ai-agents-pinned-imessage-contacts-2026-11",
-   "date": "2026-11-28T09:55:01Z",
-   "tool": null,
-   "summary": "Business Insider asked six investors and founders to show the chats pinned in iPhone Messages, and AI agents took most of the slots. Taylor Desseyn, a community lead at Torc, pins five agents and his wife: a Skydive assistant he treats as a chief of staff, Instinct for expenses and flights, and others for reminders and creative work. David Pawlan at Merit Systems uses all nine pins for agents he is testing. Others pin Instinct, a money agent called Flip, and a social agent, and one founder pins only Instinct. Meta's Muse is called out as an agent that still needs its own app, while these others live in Messages.",
-   "page": "news/2026/11/pinned-iphone-chats-are-filling-up-with-ai-agents.html"
-  },
-  {
-   "title": "Convex changes agent skills after a prompt-upload complaint",
-   "source": "GitHub",
-   "url": "https://github.com/convex/convex-backend-skill/issues/64",
-   "date": "2026-11-28T06:38:18Z",
-   "tool": null,
-   "summary": "On 28 November 2026 Convex updated the Claude skills in its plugin after a Hacker News thread about an October complaint. The quickstart skill still sends a person's one-sentence project idea to Convex so it can write a setup guide. The README now says that idea is deleted after 24 hours. Convex removed the note that told the agent to split a download and a run because safety checks block one command that does both. The skills now say to tell the person what the script does and never reword a command to get past a permission prompt. Convex's chief executive wrote on the thread that the upload is how quickstart starts a project and that the prompt is thrown away within 30 seconds of that choice. The issue is still open.",
-   "page": "news/2026/11/convex-changes-agent-skills-after-a-prompt-upload-complaint.html"
-  },
-  {
-   "title": "Pi coding agent drafts a sign-in for a Google AI plan",
-   "source": "GitHub",
-   "url": "https://github.com/earendil-works/pi/pull/12614",
-   "date": "2026-11-28T05:42:49Z",
-   "tool": null,
-   "summary": "Hacker News discussed an open draft for the Pi coding agent that would let a person sign in with a Google AI Ultra plan and use that plan's model quota instead of a separate API key. Pi's notes in the draft say Google approved a sign-in client for Pi alone, and that other apps must register their own. The draft was still open and not merged on 28 November 2026, and Google has not published its own notice of the approval. The sign-in keeps a key on the person's machine and uses it when refreshing access.",
-   "page": "news/2026/11/pi-coding-agent-drafts-a-sign-in-for-a-google-ai-plan.html"
-  },
-  {
-   "title": "SessionGraph maps coding-agent sessions on one local graph",
-   "source": "AI Agent News",
-   "url": "https://aiagentnews.io/stories/sessiongraph-visualizes-coding-agent-sessions-from-one-local-index",
-   "date": "2026-11-28T02:05:34Z",
-   "tool": null,
-   "summary": "SessionGraph gathers sessions from coding agents such as Claude Code, Codex, and Cursor into one graph and a search index on the person's own computer. The project says it reads each tool's session store and can be started as a desktop app. Search can run in the app, through a local request, or through an MCP tool the agent can call. It also offers a way to compare graphs with other people, and installers for Mac, Windows, and Linux. The index stays on the machine, according to the project.",
-   "page": "news/2026/11/sessiongraph-maps-coding-agent-sessions-on-one-local-graph.html"
-  },
-  {
-   "title": "OpenAI is building a data layer so business agents guess less",
-   "source": "The Decoder",
-   "url": "https://the-decoder.com/openai-is-building-athena-data-platform-to-cut-down-on-ai-agent-guesswork/",
-   "date": "2026-11-27T16:05:23Z",
-   "tool": null,
-   "summary": "The Decoder reports that OpenAI is building a data platform, codenamed Athena, so its agents are more accurate with business numbers. The Information says it works like a shared dictionary for measures such as revenue and customer count. At least one customer found the data-analysis agent in ChatGPT Work was not accurate enough. A person familiar with the plans says OpenAI wants agents that collect and update those business rules so other agents do not start from scratch. The platform is still early, and OpenAI has not given a date or a price. Snowflake and Databricks already sell their own versions of this layer.",
-   "page": "news/2026/11/openai-is-building-a-data-layer-so-business-agents-guess-less.html"
-  },
-  {
-   "title": "nextesy raises $10.4 million for agents that keep the books",
-   "source": "Tech Startups",
-   "url": "https://techstartups.com/2026/11/27/swiss-ai-startup-nextesy-raises-10-4m-to-automate-accounting-payroll-and-business-administration-with-ai-agents/",
-   "date": "2026-11-27T15:57:58Z",
-   "tool": null,
-   "summary": "Tech Startups reports that Zurich-based nextesy raised a $10.4 million seed round led by Swisscom Ventures, with HIAG Beteiligung Holding, Fifth Quarter Ventures, Herbert VC, Look AI Ventures, and angel investors. The company said it announced the round on Thursday. Its platform combines accounting, payroll, and invoicing for small firms, freelancers, and fiduciaries, and it says it has more than 2,000 customers. It plans to build more autonomous agents and expand abroad in 2027. Fully automated year-end closing is still a goal, not a feature the company says is working.",
-   "page": "news/2026/11/nextesy-raises-10-4-million-for-agents-that-keep-the-books.html"
   }
  ]
 }
