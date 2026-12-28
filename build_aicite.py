@@ -747,7 +747,6 @@ LOCAL_LINE="Optional runs_locally filter on search_tools and best_for_task: offl
 LIST_PACKAGES_DESC = (
     "List AgentScout's 4 maker listing packages ($0, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, "
     "$49 category pin, $99/wk sponsor), and the Made by AgentScout pre-trained bot lineup. "
-    "The $99 weekly sponsorship includes submissions to about 25 other AI directories, with a report of the links."
 )
 
 def scrub_live_tool_copy(doc):
