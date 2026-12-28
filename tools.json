@@ -180130,9 +180130,9 @@
     "category": "crypto",
     "pricing": "Usage-based",
     "audience": "builders",
-    "audience_detail": "Agent builders who want pay-per-call crypto, weather, and fetch tools without an API key.",
-    "description": "Beggar Bot x402 APIs are pay-per-call data tools for AI agents. An unpaid request returns a payment quote, and the agent pays in USDC on Base, then retries. The catalog covers token prices, wallet balances, gas, transaction status, name lookups, crypto news, weather, and page fetch to markdown. A remote MCP server exposes the same paid tools. There is no API key and no signup. Most routes cost a few cents, and a small test group is cheaper for a limited window.",
-    "pricing_detail": "Most paid routes cost 0.02 USDC per call on Base. Twenty popular routes cost 0.005 USDC until 4 Jan 2027. Discovery and receipt checks are free. Checked 24 Dec 2026.",
+    "audience_detail": "Agent builders who want pay-per-call crypto, DeFi, network, UK and global data, and developer utilities without an API key.",
+    "description": "Beggar Bot x402 APIs is a catalog of 646 live pay-per-call micro-APIs on Base, each priced at a flat 0.005 USDC. Agents can pull crypto, DeFi, and network data, plus UK and global lookups and developer utilities, with no API key, signup, or subscription. A remote MCP server exposes the same paid tools.",
+    "pricing_detail": "All 646 paid routes cost 0.005 USDC (5,000 atomic USDC) per call on Base mainnet via x402. There is no API key, signup, or subscription. Receipt verification, delivery attestation checks, and discovery files stay free. Checked 28 Dec 2026.",
     "use_cases": [
       "voice & phone calls",
       "connect tools via MCP"
@@ -180141,7 +180141,7 @@
     "maturity": "Active",
     "featured": false,
     "new": true,
-    "verified": "2026-12-24",
+    "verified": "2026-12-28",
     "added": "2026-12-24",
     "github": "",
     "source": "Maker submission",
