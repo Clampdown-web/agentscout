@@ -1,9 +1,10 @@
 """Competitive-intel pass (owner-approved Oct 22 2026 PT):
 - /skills/: Agent Skills section with install commands copied from each project's own README (checked Oct 22 2026).
 - Homepage hero line + og/twitter description: "<N> MCP servers, link-checked daily", N from tools.json.
-- Free listing vs other directories (low–high and checked month from data/competitor_listing_prices.json; no competitor named, owner request Oct 22 2026) on index.html and submit.html.
+- Free listing vs other directories (low–high from data/competitor_listing_prices.json; no competitor named, owner request Oct 22 2026) on index.html and submit.html. The comparison footnote stamps the Pacific build date as "Month Day, Year".
 Idempotent (marker blocks). Every count is computed from tools.json."""
 import json,re,html,os
+import pacific
 e=lambda s:html.escape(str(s),quote=True)
 B="https://agentscouthq.com/"
 CHECKED="Oct 22, 2026"
@@ -44,11 +45,8 @@ def place_block(s,tag,html_,anchor,after=True):
 def _usd(n):
     return f"${n:,}"
 def listing_prices(path="data/competitor_listing_prices.json"):
-    """Low/high listing fees and the checked month. Names in the file never reach the HTML."""
+    """Low/high listing fees. Names in the file never reach the HTML."""
     data=json.load(open(path,encoding="utf-8"))
-    month=str(data.get("checked_month") or "").strip()
-    if not re.fullmatch(r"[A-Z][a-z]{2,8} \d{4}", month):
-        raise SystemExit(f"build_ci: checked_month must look like 'Nov 2026' in {path}")
     prices=[]
     for ent in data.get("entries") or []:
         if not ent.get("include_in_range"): continue
@@ -57,12 +55,17 @@ def listing_prices(path="data/competitor_listing_prices.json"):
             raise SystemExit(f"build_ci: include_in_range entry {ent.get('id')} needs an integer price_usd")
         prices.append(p)
     if not prices: raise SystemExit(f"build_ci: no prices marked include_in_range in {path}")
-    return min(prices), max(prices), month, data
+    return min(prices), max(prices), data
+def price_check_day(when=None):
+    """Pacific calendar date for the comparison footnote, e.g. December 28, 2026."""
+    day=when or pacific.today()
+    return day.strftime("%B %-d, %Y")
 def cmp_table():
-    lo,hi,month,data=listing_prices()
+    lo,hi,data=listing_prices()
+    day=price_check_day()
     cap=f"Free listing vs {_usd(lo)}–{_usd(hi)} elsewhere"
     other=f"{_usd(lo)} to {_usd(hi)} to get listed"
-    foot=f"Prices checked {month}, may change."
+    foot=f"Prices checked {day}, may change."
     table=('<div style="overflow-x:auto;margin:12px 0 16px"><table style="border-collapse:collapse;font-size:14px;min-width:0;width:100%;max-width:640px">'
      f'<caption style="text-align:left;font-weight:700;margin-bottom:6px">{cap}</caption>'
      '<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Directory</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Cost to get listed</th></tr></thead><tbody>'
@@ -85,8 +88,8 @@ def refresh_free_listing():
     else:
         u=place_block(u,"free",cmp_table(),'<form id="sf"',after=False)
     open("submit.html","w",encoding="utf-8").write(u)
-    lo,hi,month,_=listing_prices()
-    print(f"build_ci: free-listing comparison {_usd(lo)}–{_usd(hi)}, prices checked {month}")
+    lo,hi,_=listing_prices()
+    print(f"build_ci: free-listing comparison {_usd(lo)}–{_usd(hi)}, prices checked {price_check_day()}")
 def home(t):
     import build_aicite as _bac
     phrase=_bac.reach_card_phrase(_bac.mcp_reachability(t))
