@@ -511,7 +511,7 @@ def write_llms_full(t):
         f"- **Local / Self-Hosted Tools (`runs_locally` filter)**: {n_offline + n_self:,} ({n_offline:,} offline / on-device, {n_self:,} self-hosted)",
         f"- **Catalog Last Link-Checked**: {last_checked} (America/Los_Angeles)",
         "",
-        "## Maker Submission & Launch Packages (`/submit.html` & `/sponsor.html`)",
+        "## Maker Submission & Launch Packages (`/submit.html`)",
         "",
         f"- **Free Community Listing ($0 forever)**: 10-day review, permanent indexed `/tools/<slug>.html` page + `SoftwareApplication` schema, and listing in `llms.txt` & MCP server (`com.agentscouthq/directory`). Submit at {B}submit.html#free-form",
         "- **Fast-Track + 7-Day Launch Boost ($15 one-time)**: Same-day priority review (live in the next batch), 7-day featured pin on `/new.html` + category New & Featured row, full FAQ Page + pros/cons profile enrichment, a launch post on `@AgentScoutHQ` and `@clampdown19`. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow. Checkout: https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e",

@@ -383,7 +383,7 @@ for x in t:
     if x.get("docs_url"): ghb+=f' <a class="btn" href="{e(x["docs_url"])}" target="_blank" rel="noopener noreferrer">{e(x.get("docs_label") or "Docs")} ↗</a>'
     aud="builders" if x["audience"]=="builders" else "people who want a ready-to-use product"
     about=f'<h2 style="font-size:16px;margin-bottom:10px">About {e(x["name"])}</h2><p style="margin:0 0 28px">{e(x["name"])} is listed in our {e(x["category"])} category and is aimed at {aud}. {e(x["description"])} Pricing, as the maker states it: {e((x.get("pricing_detail") or x["pricing"]))}. Maturity: {e(x["maturity"])}. We last checked the official link on {e(_checked)}.</p>'
-    maker_cta='<p class="quiet-feature"><a href="../sponsor.html">Get featured</a></p>'
+    maker_cta='<p class="quiet-feature"><a href="../submit.html">Get featured</a></p>'
     botstore=""
     _meta=build_extras.meta(x)
     out=tpl.replace("{{META}}",e(_meta)).replace('<meta property="og:description" content="{{DESC}}">',f'<meta property="og:description" content="{e(_meta)}">').replace("{{MAKER_CTA}}",maker_cta).replace("{{ABOUT}}",about).replace("{{BOTSTORE}}",botstore).replace("{{CATSLUG}}",build_extras.catslug(x["category"]))

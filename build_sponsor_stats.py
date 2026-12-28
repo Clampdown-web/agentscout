@@ -438,7 +438,9 @@ _SUBMIT_CSS = ("<style>.submit-stats{margin:14px 0;padding:10px 12px;border:1px 
 DISCLAIMER = ("Traffic figures are measured via Cloudflare Web Analytics (updated {date}). Most current visits come from direct and "
               "returning traffic as our organic search presence grows; we only report verified traffic numbers and never guarantee "
               "clicks or conversions.")
-MENU_RE = re.compile(r'(<a class="btn" href="(?:(?:\.\./)+|\./|/)?sponsor\.html">Sponsor</a></div>)'
+MENU_RE = re.compile(r'((?:<a class="btn" href="(?:(?:\.\./)+|\./|/)?sponsor\.html">Sponsor</a>|'
+                     r'<a class="btn primary" href="(?:(?:\.\./)+|\./|/)?submit\.html">Pricing</a>)</div>'
+                     r'(?:<a class="hide" href="(?:(?:\.\./)+|\./|/)?submit\.html">Submit a tool</a>)?)'
                      r'(?:<p class="mcta-stats"[^>]*>[^<]*</p>)?')
 
 
@@ -556,7 +558,7 @@ def hero_card(state):
     cell = lambda val, lbl: f'<div class="hs-cell"><div class="hs-val">{val}</div><div class="hs-lbl">{lbl}</div></div>'
     return (f'{HERO_START}<aside class="hero-stats" aria-label="AgentScout audience and traffic">{_HERO_CSS}'
             '<div class="hs-head"><div class="hs-kicker"><span class="hs-dot" aria-hidden="true"></span>Live Audience &amp; Traffic</div>'
-            '<a class="hs-link" href="sponsor.html">Sponsor \u2192</a></div><div class="hs-grid">'
+            '<a class="hs-link" href="submit.html">Pricing \u2192</a></div><div class="hs-grid">'
             + cell(f"~{avg:,}", "Daily visits<br>(7-day avg)")
             + cell(f"{v30:,}", "Visits<br>(last 30 days)")
             + cell(f"{c + a:,}", "Combined<br>X followers")

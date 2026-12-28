@@ -380,7 +380,7 @@ def build_commerce_files(tools_data):
                 "badge": "Fast-Track",
                 "turnaround": "Same-day priority review (live in next daily build)",
                 "checkout_url": "https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e",
-                "page_url": B + "/sponsor.html",
+                "page_url": B + "/submit.html",
                 "description": "Same-day priority review and verification, 7-day featured pin on /new.html and your category's New & Featured row, full FAQPage + pros/cons AEO enrichment, a dedicated launch post on @AgentScoutHQ and @clampdown19. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.",
                 "deliverables": [
                     "Same-day priority review & live deployment",
@@ -402,7 +402,7 @@ def build_commerce_files(tools_data):
                 "badge": "Most Popular",
                 "turnaround": "Same-day priority review + 30-day top category pin",
                 "checkout_url": "https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00",
-                "page_url": B + "/sponsor.html",
+                "page_url": B + "/submit.html",
                 "description": "Everything in the $15 Fast-Track package upgraded to a full 30-day top category pin (4x+ longer for $34 more), permanent inclusion in /best/*-alternatives and /compare/ side-by-side comparison tables, priority citation weight in llms-full.txt and MCP search (com.agentscouthq/directory), and a launch spotlight across both @clampdown19 and @AgentScoutHQ.",
                 "deliverables": [
                     "Everything in Fast-Track ($15) included",
@@ -423,7 +423,7 @@ def build_commerce_files(tools_data):
                 "badge": "1 Exclusive Slot / Week",
                 "turnaround": f"Immediate activation across all {n_pages:,}+ pages + Wednesday newsletter",
                 "checkout_url": "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
-                "page_url": B + "/sponsor.html",
+                "page_url": B + "/submit.html",
                 "description": f"Everything in the $49 package plus 7 days in the exclusive sitewide top sponsor banner across all {n_pages:,}+ pages on agentscouthq.com, homepage #makers showcase card, and the #1 Sponsored by slot at the top of Wednesday's AgentScout Weekly newsletter on Beehiiv.",
                 "deliverables": [
                     "Everything in 30-Day Category Pin ($49) included",

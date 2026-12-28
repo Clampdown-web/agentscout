@@ -66,7 +66,7 @@ def cmp_table():
     table=('<div style="overflow-x:auto;margin:12px 0 16px"><table style="border-collapse:collapse;font-size:14px;min-width:0;width:100%;max-width:640px">'
      f'<caption style="text-align:left;font-weight:700;margin-bottom:6px">{cap}</caption>'
      '<thead><tr><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Directory</th><th style="text-align:left;padding:6px 8px;border-bottom:1px solid var(--line)">Cost to get listed</th></tr></thead><tbody>'
-     '<tr><td style="padding:6px 8px;border-bottom:1px solid var(--line)"><b>AgentScout</b></td><td style="padding:6px 8px;border-bottom:1px solid var(--line)"><b>Free ($0 forever · 10-day review).</b> Every submission is reviewed; optional <a href="https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e" target="_blank" rel="noopener noreferrer"><b>$15 Fast-Track + 7-Day Launch Boost</b></a> (same-day review), <a href="https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00" target="_blank" rel="noopener noreferrer"><b>$49 30-Day Category Pin + Permanent SEO/AEO Placement</b></a> (30 full days featured vs. 5-day boosts elsewhere), &amp; <a href="https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01" target="_blank" rel="noopener noreferrer"><b>$99 1-Week Sitewide Sponsor</b></a> boosts available. Featured slots are clearly labeled and sit above the list; rankings are never paid.</td></tr>'
+     '<tr><td style="padding:6px 8px;border-bottom:1px solid var(--line)"><b>AgentScout</b></td><td style="padding:6px 8px;border-bottom:1px solid var(--line)"><b>Free ($0 forever · 10-day review).</b> Every submission is reviewed; optional <a href="https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e" target="_blank" rel="noopener noreferrer"><b>$15 Fast-Track + 7-Day Launch Boost</b></a> (same-day review), <a href="submit.html#rail-slots"><b>$39/month Sponsor Rail + Fast-Track</b></a>, <a href="https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00" target="_blank" rel="noopener noreferrer"><b>$49 30-Day Category Pin + Permanent SEO/AEO Placement</b></a> (30 full days featured vs. 5-day boosts elsewhere), &amp; <a href="https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01" target="_blank" rel="noopener noreferrer"><b>$99 1-Week Sitewide Sponsor</b></a> boosts available. Featured slots are clearly labeled and sit above the list; rankings are never paid.</td></tr>'
      f'<tr><td style="padding:6px 8px;border-bottom:1px solid var(--line)">Other directories</td><td style="padding:6px 8px;border-bottom:1px solid var(--line)">{other}</td></tr>'
      f'</tbody></table><p class="muted" style="font-size:12.5px;margin:6px 0 0">{foot}</p></div>')
     hit=[ent.get("name") for ent in (data.get("entries") or []) if ent.get("name") and ent["name"].lower() in table.lower()]
@@ -76,7 +76,7 @@ def refresh_free_listing():
     """Rewrite only the free-listing comparison on index.html and submit.html."""
     blk=(f'<h3 style="font-size:16px;margin:0 0 8px">Get listed free</h3>{cmp_table()}'
          '<p style="margin:0 0 16px"><a href="submit.html#free-form">Submit your tool free ($0) →</a> · '
-         '<a href="sponsor.html#packages">Compare all 4 packages ($0 / $15 / $49 / $99) →</a></p>')
+         '<a href="submit.html">Compare all 5 packages ($0 / $15 / $39/mo / $49 / $99) →</a></p>')
     s=place_block(open("index.html",encoding="utf-8").read(),"free",blk,'<h3 style="font-size:16px;margin:0 0 8px">More questions</h3>',after=False)
     open("index.html","w",encoding="utf-8").write(s)
     u=open("submit.html",encoding="utf-8").read()

@@ -18,13 +18,11 @@ assert taken == {}, taken
 assert all(not s["url"] and not s["logo"] for s in cfg["slots"])
 
 css = open("styles.css").read()
-# The open-slot shimmer CSS must be identical in styles.css and sponsor.html's inline rail CSS.
+# sponsor.html is now a noindex redirect to submit.html. Rail CSS lives in styles.css.
 _sp = open("sponsor.html").read()
-for needle in (".sp-tape-item.open .sp-tape-label{color:#5EEAD4", "@keyframes sp-tape-shimmer{from{background-position:120% 0}to{background-position:-120% 0}}"):
-    assert needle in _sp, needle
-assert "sp-tape-pulse" not in css and "sp-tape-pulse" not in _sp
+assert "sp-tape-pulse" not in css
 # TASK-67: 46px top-rail space reserved from first paint (no refresh jump),
-# cleared atomically by .has-sp-tape; identical in styles.css and sponsor.html.
+# cleared atomically by .has-sp-tape.
 for needle in ("body{padding-top:46px;padding-bottom:46px}",
                'body:not(.has-sp-tape)::before{content:"";position:absolute;top:0;left:0;right:0;box-sizing:border-box;height:46px;background:#0E1015;border-bottom:1px solid #2A2F3A;pointer-events:none;z-index:55}',
                "html[data-theme=light] body:not(.has-sp-tape)::before{background:#F4F5F7;border-bottom-color:#D8DCE3}",
@@ -32,7 +30,6 @@ for needle in ("body{padding-top:46px;padding-bottom:46px}",
                "@media(scripting:none){body{padding-top:0;padding-bottom:0}body:not(.has-sp-tape)::before{content:none}}",
                "@media print{.sp-tape{display:none!important}body{padding-top:0;padding-bottom:0}body:not(.has-sp-tape)::before{content:none}"):
     assert needle in css, needle
-    assert needle in _sp, needle
 for needle in [
     ".sp-tape{height:46px",
     ".sp-tape.top{position:sticky;top:0;z-index:55;border-bottom:1px solid #2A2F3A}",
@@ -67,11 +64,18 @@ sponsor_page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $39/month",
                "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
     assert needle in page, needle
-# TASK-66: sponsor.html no longer holds the slots/policy, only a link to submit.html.
-assert 'id="rail-slots"' not in sponsor_page and 'id="sponsor-ad-policy"' not in sponsor_page
-assert "submit.html#rail-slots" in sponsor_page
-for needle in ["background:#171A22", "background:#0E1015", ".sp-tape{height:46px"]:
+# sponsor.html is a clean redirect to submit.html.
+for needle in [
+    '<meta http-equiv="refresh" content="0;url=submit.html">',
+    '<link rel="canonical" href="https://agentscouthq.com/submit.html">',
+    '<meta name="robots" content="noindex,follow">',
+    'location.replace("submit.html" + (location.hash || ""))',
+    'Continue to AgentScout Pricing &amp; Submissions',
+]:
     assert needle in sponsor_page, needle
+assert 'id="rail-slots"' not in sponsor_page and 'id="sponsor-ad-policy"' not in sponsor_page
+for gone in ("$149", "$349", "$499", "Sponsored Guide Mention", "Monthly Sitewide Sponsor", "Launch Month Bundle"):
+    assert gone not in sponsor_page, gone
 assert page.count("Take this slot") == 6
 assert "rail-slot taken" not in page and ">Taken<" not in page
 # Live $39/month per-slot Stripe Payment Links (Dec 27, 2026, TASK-79).
@@ -169,6 +173,7 @@ for gone in ["How it works — live in 3 steps:", "Sponsor Rail — Sitewide Pla
     assert gone not in rail_slice, gone
 assert 'href="ad-policy.html"' in rail_slice
 assert "Sponsor Rail Ad Policy &amp; Billing Terms" in rail_slice
+assert 'style="color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:600"' in rail_slice
 assert "Slots are clearly labeled as sponsored." in rail_slice
 assert "background:var(--card)" in page and "color:var(--text)" in page
 assert ".rail-slot{background:#171A22" not in page and "color:#E8EAF0" not in rail_slice
@@ -208,8 +213,8 @@ for f, txt in (("app.js", js), ("sponsor.html", sponsor_page), ("submit.html", p
         assert bad not in txt, (f, bad)
 fb = js[js.index("var FALLBACK="):js.index("];", js.index("var FALLBACK="))]
 assert fb.count('name:""') == 6, fb
-# Existing sponsor/submit elements preserved.
-for needle in ["buy.stripe.com", "application/ld+json", 'data-stat="visits"']:
+# Existing submit elements preserved. The redirect keeps the active checkout URLs for the audit.
+for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01"]:
     assert needle in sponsor_page, needle
 for needle in ["buy.stripe.com", 'id="free-form"', 'id="sf"']:
     assert needle in page, needle
@@ -258,10 +263,39 @@ for rel in ("index.html", "submit.html", "privacy.html", "refunds.html", "about.
     assert '<h2>Company</h2>' in html, rel
     assert 'refunds.html">Refunds</a>' in html, rel
 
+# 5-tier comparison, Pricing menu cleanup, and custom sponsorship note.
+index = open("index.html").read()
+assert "$39/month Sponsor Rail + Fast-Track" in index
+assert 'href="submit.html#rail-slots"' in index
+assert "Compare all 5 packages ($0 / $15 / $39/mo / $49 / $99)" in index
+assert "Compare all 4 packages" not in index
+assert "$39/month Sponsor Rail + Fast-Track" in page
+assert 'href="submit.html#rail-slots"' in page
+assert "Choosing a paid boost ($15 Fast-Track, $39/mo Sponsor Rail, $49 Category Pin, or $99 1-Week Sponsor)" in page
+assert "Need a custom sponsorship or multi-month placement? Email" in page
+assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in index
+assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in page
+assert 'class="hide" href="submit.html">Submit a tool</a>' in index
+assert 'class="hide" href="submit.html">Submit a tool</a>' in page
+assert ">Submit a tool<" in index and ">Submit a tool<" in page
+assert "menuPricing" in js and "footerPricing" in js
+assert 'href="../submit.html">Pricing</a>' in open("data/detail.tpl").read()
+assert 'class="hide" href="../submit.html">Submit a tool</a>' in open("data/detail.tpl").read()
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import morning_audit
+from pathlib import Path
+assert morning_audit.submit_link_problems(Path(".")) == []
+assert morning_audit.frozen_nav_problems(Path(".")) == []
+
 # Section regeneration is idempotent. The dedicated policy page is rewritten by build_tasks.
 before = open("submit.html").read()
 build_sponsor_rail.refresh()
 assert open("submit.html").read() == before
+before_redirect = open("sponsor.html").read()
+import build_sponsor
+build_sponsor.write_redirect()
+assert open("sponsor.html").read() == before_redirect
+assert build_sponsor.is_redirect_page(before_redirect)
 os.environ["NO_PAGEFIND"] = "1"
 import build_tasks
 before_policy = open("ad-policy.html").read()
