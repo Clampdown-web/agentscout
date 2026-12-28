@@ -119,9 +119,9 @@ def packages_grid(t, m=None, on_submit=False):
         <p class="pkg-sub">Skip the review queue today, get a 7-day featured launch pin, and launch to builders on X.</p>
         <ul class="pkg-list">
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Same-day priority review:</b> Skip the 10-day queue and go live in our very next batch today</span></li>
-          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>7-day featured launch pin:</b> Pinned on <a href="new.html">/new.html</a> + your category&#x27;s &ldquo;New &amp; Featured&rdquo; row for 7 full days</span></li>
+          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>7-day featured launch pin:</b> Latest tools (<a href="new.html">/new.html</a>) + category Featured pin for 7 full days</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Full profile enrichment:</b> Custom FAQ Page schema + pros/cons &amp; pricing breakdown written from your docs</span></li>
-          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Launch post on X:</b> Dedicated launch post on <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> and <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> with custom visual card</span></li>
+          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Launch post on X:</b> Dedicated launch post on <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> and <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> with a branded launch visual or product artwork alongside your launch threads</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>{FAST_TRACK_INDEX_LINE}</b></span></li>
         </ul>
       </div>
@@ -284,14 +284,16 @@ e = lambda x: html.escape(str(x or ""))
 
 def bar_html(sp, depth=""):
     logo = f'<img src="{e(sp["logo"])}" alt="" width="20" height="20" style="border-radius:5px;flex:none">' if sp.get("logo") else ""
-    return (f'{BAR_START}<div id="sponsorbar" role="complementary" aria-label="Sponsor" style="position:fixed;left:50%;bottom:12px;transform:translateX(-50%);z-index:60;'
-      'display:flex;align-items:center;gap:10px;max-width:calc(100vw - 24px);padding:8px 10px 8px 14px;border:1px solid var(--line);border-radius:999px;'
-      'background:var(--card);box-shadow:var(--shadow);font-size:13px;line-height:20px;color:var(--text)">'
+    # Slim in-flow bar under the header, above the hero. Not fixed, so it stays clear of the
+    # $39/mo top and bottom Sponsor Rails (sticky top tape + fixed bottom tape).
+    return (f'{BAR_START}<div id="sponsorbar" role="complementary" aria-label="Sponsor" style="display:flex;align-items:center;gap:10px;'
+      'width:100%;max-width:100%;box-sizing:border-box;margin:0;padding:6px 16px;border:0;border-bottom:1px solid var(--line);'
+      'border-radius:0;background:var(--card);box-shadow:none;font-size:13px;line-height:20px;color:var(--text)">'
       '<span style="font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:var(--faint);flex:none">Sponsor</span>'
-      f'<a href="{e(sp["url"])}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:flex;align-items:center;gap:8px;min-width:0;color:inherit;text-decoration:none">{logo}'
+      f'<a href="{e(sp["url"])}" target="_blank" rel="sponsored nofollow noopener noreferrer" style="display:flex;align-items:center;gap:8px;min-width:0;flex:1 1 auto;color:inherit;text-decoration:none">{logo}'
       f'<span style="white-space:nowrap;overflow:hidden;text-overflow:ellipsis"><b>{e(sp["name"])}</b>: {e(sp["pitch"])}</span></a>'
       '<button type="button" aria-label="Hide sponsor" onclick="try{localStorage.setItem(\'as_sponsorbar\',\'0\')}catch(e){}this.parentNode.remove()" '
-      'style="flex:none;width:24px;height:24px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:24px">×</button></div>'
+      'style="flex:none;width:28px;height:28px;border:0;border-radius:50%;background:transparent;color:var(--muted);cursor:pointer;font-size:16px;line-height:28px">×</button></div>'
       '<script>try{if(localStorage.getItem("as_sponsorbar")==="0"){var b=document.getElementById("sponsorbar");b&&b.remove()}}catch(e){}</script>'
       f'{BAR_END}')
 
@@ -306,10 +308,15 @@ def apply_bar(enabled=False):
         s2 = open(f, errors="ignore").read()
         o = s2
         s2 = rx.sub("", s2)
-        if ready and "</body>" in s2 and 'http-equiv="refresh"' not in s2:
+        if ready and 'http-equiv="refresh"' not in s2:
             d = "../" * f.count("/")
-            s2 = s2.replace("</body>", bar_html(sp, d) + "</body>", 1)
-            n += 1
+            bar = bar_html(sp, d)
+            if "</nav>" in s2:
+                s2 = s2.replace("</nav>", "</nav>" + bar, 1)
+                n += 1
+            elif "</body>" in s2:
+                s2 = s2.replace("</body>", bar + "</body>", 1)
+                n += 1
         if s2 != o:
             open(f, "w").write(s2)
     return n
