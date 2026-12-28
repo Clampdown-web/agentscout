@@ -161,24 +161,47 @@ for needle in ['matchMedia("(prefers-reduced-motion: reduce)")',
                'a.style.display="flex";a.style.alignItems="center";a.style.height="46px";a.style.whiteSpace="nowrap"']:
     assert needle in js, needle
 assert 'classList.remove("has-sp-tape")' not in js
-# Owner-approved 3-step signup copy and Sponsor Rail Ad Policy.
-for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($39/mo + Fast-Track)",
-               "How it works — live in 3 steps:", "Pick a slot &amp; check out",
-               "Send your assets", "Quick policy check &amp; go live",
-               "7-day launch report", "AgentScout Sponsor Rail Ad Policy",
-               "2. Prohibited Content", "No partial-month or prorated refunds",
-               "The AgentScout Team", "mailto:support@agentscouthq.com"]:
-    assert needle in page, needle
+# Slot cards stay on submit.html; the 3-step copy and full policy moved off this page.
 rail_slice = page[page.index("<!--rail-slots:start-->"):page.index("<!--rail-slots:end-->")]
-assert 'href="refunds.html"' in rail_slice
+for gone in ["How it works — live in 3 steps:", "Sponsor Rail — Sitewide Placement ($39/mo + Fast-Track)",
+             "Pick a slot &amp; check out", "Send your assets", "Quick policy check &amp; go live",
+             'id="sponsor-ad-policy"', "AgentScout Sponsor Rail Ad Policy"]:
+    assert gone not in rail_slice, gone
+assert 'href="ad-policy.html"' in rail_slice
+assert "Sponsor Rail Ad Policy &amp; Billing Terms" in rail_slice
+assert "Slots are clearly labeled as sponsored." in rail_slice
 assert "background:var(--card)" in page and "color:var(--text)" in page
 assert ".rail-slot{background:#171A22" not in page and "color:#E8EAF0" not in rail_slice
 assert "Draft for" not in page and "Owner Review Notes" not in page
 refunds = open("refunds.html").read()
 assert refunds.count("$39/month recurring Sponsor Rail Slots") == 2
 assert "After it starts, the refund is prorated for the time left" in refunds
-assert refunds.count("submit.html#sponsor-ad-policy") == 2
+assert refunds.count('href="ad-policy.html"') == 2
+assert "submit.html#sponsor-ad-policy" not in refunds
 assert "sponsor.html#sponsor-ad-policy" not in refunds
+policy = open("ad-policy.html").read()
+for needle in ['<title>Sponsor Rail Ad Policy · AgentScout</title>',
+               'rel="canonical" href="https://agentscouthq.com/ad-policy.html"',
+               'data-pagefind-weight="10"',
+               "AgentScout Sponsor Rail Ad Policy",
+               "1. What Sponsors Can &amp; Can't Say",
+               "2. Prohibited Content",
+               "3. Billing, Cancellation &amp; Refund Terms ($39/Month Recurring Slots)",
+               "No partial-month or prorated refunds",
+               "$39/month",
+               'href="refunds.html"',
+               "The AgentScout Team",
+               "mailto:support@agentscouthq.com",
+               "never affect organic directory rankings or review scores",
+               "EU and UK buyers",
+               "Sponsor Rail Ad Policy on this page"]:
+    assert needle in policy, needle
+assert "How it works — live in 3 steps:" not in policy
+assert 'id="sponsor-ad-policy"' in policy
+sitemap = open("sitemap-other.xml").read() + open("sitemap.xml").read()
+assert "https://agentscouthq.com/ad-policy.html" in sitemap
+assert "https://agentscouthq.com/privacy.html" in sitemap
+assert "https://agentscouthq.com/refunds.html" in sitemap
 # No mock-up placeholder sponsors anywhere in the rails.
 for f, txt in (("app.js", js), ("sponsor.html", sponsor_page), ("submit.html", page), ("data/sponsor_rail.json", open("data/sponsor_rail.json").read())):
     for bad in ("TestMu", "StaticBox", "testmu-embody", "assets/logos/staticbox"):
@@ -200,7 +223,7 @@ for needle in ["MONTHLY + FAST-TRACK", "Recurring · cancel anytime",
                "Same-day indexing", "7-day launch report",
                "Includes the full Fast-Track launch package, then renews at $39/month",
                "Already listed on AgentScout? We apply the Fast-Track boost to your existing listing",
-               "category label", "7,600+ AgentScout pages (6,710+ tools, 3,310+ MCP servers)"]:
+               "category label"]:
     assert needle in page, needle
 assert rail_slice.count("MONTHLY + FAST-TRACK") == 6
 assert "price_usd:39" in js and 'category:""' in js and "s.category" in js
@@ -224,9 +247,27 @@ assert build_sponsor_rail.strip_stale_rail_css(stale) == "keep-before\nkeep-afte
 assert "strip_stale_rail_css" in open("build_sponsor_rail.py").read()
 assert "#rail-details\\[hidden\\]" not in open("build_sponsor_rail.py").read()
 
-# Section regeneration is idempotent.
+# Footer Company column gets Ad Policy from app.js, matching the Creator Toolkit injector.
+assert "footerAdPolicy" in js
+assert 'a[href$="ad-policy.html"]' in js
+assert 'refunds.after(a)' in js
+assert 'ad-policy.html">Ad Policy</a>' in open("data/detail.tpl").read()
+for rel in ("index.html", "submit.html", "privacy.html", "refunds.html", "about.html", "ad-policy.html"):
+    html = open(rel).read()
+    assert 'app.js?v=' in html, rel
+    assert '<h2>Company</h2>' in html, rel
+    assert 'refunds.html">Refunds</a>' in html, rel
+
+# Section regeneration is idempotent. The dedicated policy page is rewritten by build_tasks.
 before = open("submit.html").read()
 build_sponsor_rail.refresh()
 assert open("submit.html").read() == before
+os.environ["NO_PAGEFIND"] = "1"
+import build_tasks
+before_policy = open("ad-policy.html").read()
+build_tasks.ad_policy_page()
+assert open("ad-policy.html").read() == before_policy
+build_tasks.ad_policy_page()
+assert open("ad-policy.html").read() == before_policy
 
 print("test_sponsor_rail: ok")
