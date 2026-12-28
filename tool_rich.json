@@ -52373,34 +52373,34 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-24",
+    "updated": "2026-12-28",
     "sources": [
       "https://beggar-bot-demand.beggarbot.workers.dev/",
       "https://beggar-bot-demand.beggarbot.workers.dev/pricing"
     ],
     "long": [
-      "The public catalog lists more than 600 endpoints. Agents can connect through MCP or call HTTP routes and complete the payment challenge.",
-      "Utilities default to Base mainnet. A test network option is available, and receipt verification stays free."
+      "The live catalog lists 646 paid routes at a flat 0.005 USDC per call. Agents can connect through MCP or call the HTTP routes and complete the payment challenge.",
+      "Paid calls settle on Base mainnet. A test network option is available, and receipt verification, delivery attestation checks, and discovery files stay free."
     ],
-    "who": "Developers connecting an agent that needs live crypto or utility data and can pay per call.",
+    "who": "Developers connecting an agent that needs live crypto, DeFi, network, UK and global data, or developer utilities and can pay per call.",
     "features": [
-      "Pay-per-call quotes with no API key",
+      "Flat 0.005 USDC pay-per-call quotes with no API key",
       "Remote MCP access to the same tools",
-      "Wallet, token, gas, and transaction lookups",
-      "Page fetch, weather, and crypto news routes"
+      "Crypto, DeFi, and network lookups",
+      "UK and global data plus developer utility routes"
     ],
     "faq": [
       [
         "Do I need an account?",
-        "No. The docs say there is no API key and no signup. The agent pays the quoted USDC amount and retries. Checked 24 Dec 2026."
+        "No. There is no API key, signup, or subscription. The agent pays the quoted USDC amount and retries. Checked 28 Dec 2026."
       ],
       [
         "What does a typical call cost?",
-        "Most routes are 0.02 USDC. A test group of popular routes is 0.005 USDC until 4 Jan 2027."
+        "Every paid route costs 0.005 USDC (5,000 atomic USDC) on Base mainnet. Receipt verification, delivery attestation checks, and discovery files stay free."
       ]
     ],
     "facts": {
-      "checked": "2026-12-24"
+      "checked": "2026-12-28"
     }
   },
   "black-white-ai-photo": {
