@@ -78,6 +78,8 @@ def run():
         assert keep in s
     assert 'Continue to AgentScout Pricing' in real and "submit.html" in real
     # 6. a page without markers is left alone
+    if os.path.exists(b.FEED):
+        os.remove(b.FEED)
     open("sponsor.html", "w").write("<html>old page</html>"); assert b.refresh(tools) is False
     # 7. CG-211: the evening daily-traffic notes feed the visits box; the values are saved in the repo state file,
     #    so a later run without /workspace/notes (CI) keeps them.
@@ -95,7 +97,8 @@ def run():
         open(os.path.join(daily, k + ".md"), "w").write(v)
     open("sponsor.html", "w").write(PAGE)
     json.dump(STATE, open("sponsor_page_stats.json", "w"))
-    os.remove(b.FEED)
+    if os.path.exists(b.FEED):
+        os.remove(b.FEED)
     b.DAILY_DIR = daily
     got = b._from_daily()
     assert got == {"avg7": 337, "daily": 545, "as_of": "2026-12-09", "note_day": "2026-12-10"}, got
@@ -248,7 +251,35 @@ def run():
     assert asof == "Dec 19, 2026" and list(out) == ["visits", "followers", "tools", "mcp", "pages"]
     assert all(note.endswith("as of Dec 19, 2026.") for _, note in out.values()), out
     hero = b.hero_card(json.load(open("sponsor_page_stats.json")))
-    assert "14,840" in hero and "Updated daily \u00b7 as of Dec 19, 2026" in hero, hero
+    today = b._day(b.datetime.now(b.PT))
+    assert "14,840" in hero and f"Updated daily \u00b7 as of {today}" in hero, hero
+    # 14. sponsor.html is a redirect: refresh still writes state, and the repo feed is the CI fallback
+    open("sponsor.html", "w").write('<html><head><meta http-equiv="refresh" content="0;url=submit.html"></head></html>')
+    json.dump({"visits": {"avg7": 528, "daily": 523, "as_of": "2026-12-26", "visits_30d": 10890, "visits_30d_as_of": "2026-12-26"},
+               "followers": {"clampdown19": 2195, "agentscouthq": 22, "as_of": "2026-12-27T09:13:38-08:00"}},
+              open("sponsor_page_stats.json", "w"))
+    b.FEED = "/workspace/data/sponsor-visits.json"
+    os.makedirs("data", exist_ok=True)
+    json.dump({"visits_7d_total": 3952, "days": 7, "as_of": "2026-12-27", "daily": 593, "visits_30d": 11290},
+              open("data/sponsor-visits.json", "w"))
+    json.dump({"current": {"clampdown19_followers": 2192, "agentscouthq_followers": 22,
+                           "x_followers_fetched_at": "2026-12-28T04:35:25-0800", "as_of": "2026-12-28"}},
+              open("data/30-day-sprint-tracker.json", "w"))
+    b.TRACKERS = ("data/30-day-sprint-tracker.json",)
+    assert b.refresh(tools) is False
+    saved = json.load(open("sponsor_page_stats.json"))
+    assert saved["visits"]["avg7"] == 565 and saved["visits"]["visits_30d"] == 11290, saved
+    assert saved["followers"]["clampdown19"] == 2192 and saved["followers"]["agentscouthq"] == 22, saved
+    assert 'http-equiv="refresh"' in open("sponsor.html").read()
+    home = ('<header class="hero"><div class="wrap"><span class="eyebrow">x</span><h1>AgentScout</h1>'
+            '<p class="lede">y</p><!--hero-stats--><aside class="hero-stats">old</aside><!--/hero-stats-->'
+            '<form class="spanel"></form></div></header>')
+    open("index.html", "w").write(home)
+    assert b.refresh_home()
+    card = open("index.html").read()
+    assert "~565" in card and "11,290" in card and "2,214" in card, card
+    assert f"Updated daily \u00b7 as of {today}" in card, card
+    assert "~528" not in card and "2,217" not in card
     print("test_sponsor_stats OK")
 
 run()
