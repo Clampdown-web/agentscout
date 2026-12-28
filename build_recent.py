@@ -105,7 +105,7 @@ def _new_body(t):
     days={}
     for x in shown: days.setdefault(x["added"],[]).append(x)
     body=('<div class="crumb"><a href="./">AgentScout</a> / New tools</div><section class="calm">'
-          f'<h1 style="text-align:left">New AI agent tools</h1>{checked_line()}<p class="lede" style="margin-left:0;text-align:left">{lede}{seednote}</p>')
+          f'<h1 style="text-align:left">Latest tools</h1>{checked_line()}<p class="lede" style="margin-left:0;text-align:left">{lede}{seednote}</p>')
     wk=(pt_today()-datetime.timedelta(days=6)).isoformat()
     body+=makers_section(t)  # newest added first; count comes from the flagged rows
     for label,cond in (("This week",lambda d:d>=wk),("Earlier this month",lambda d:d<wk)):

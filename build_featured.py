@@ -1,8 +1,10 @@
-"""Featured listings -> pinned paid-placement block on the homepage and category pages.
+"""Featured listings -> pinned paid-placement block on the homepage, Latest tools, and category pages.
 Data: featured.json (list). Each entry:
   {"slug":"tool-slug", "scope":["homepage","crypto"], "expires":"2026-12-31", "paid":false, "note":"optional",
    "amount":15}
-scope: "homepage" and/or category slugs (as in categories/<slug>.html). Omit scope = homepage + the tool's own category.
+scope: "homepage", "new" (/new.html Latest tools), and/or category slugs (as in categories/<slug>.html).
+  Omit scope: a paid Fast-Track under $49 uses "new" + the tool's own category; every other entry uses
+  homepage + the tool's own category. Homepage Featured is reserved for $49 and $99 paid placements.
 expires: optional ISO date (Pacific); the entry stops showing after that day. A paid Fast-Track keeps that full window.
 paid: true makes outbound links rel="sponsored nofollow noopener noreferrer" and the label reads "Sponsored".
 amount: dollars paid for the placement. Generic, no hard-coded tier list: the homepage block sorts
@@ -22,8 +24,11 @@ Homepage: ONE block, paid placements only, highest price first. The sitewide spo
   homepage when that card renders (other pages keep the pill). Paid featured entries render as compact cards in one row (up to ROW),
   ordered by amount, then by latest "since". Anything past that is listed under "See all Fast-Tracks"
   (#fast-tracks) in the same block. With no paid placement and no sponsor, the block renders nothing.
-  Category pages use the same big cards: paid entries first,
+  Category pages and /new.html use the same big cards: paid entries first,
   highest amount first, unpaid or editorial entries below in add order, newest first.
+  Those pin boxes render a 3-column grid on desktop and a horizontal swipe row on mobile.
+  /new.html places the 7-day pin box under the intro paragraph, above Submitted by makers.
+  With no active entries for a page, that page renders no empty box.
 Run after the other generators (idempotent). FEATURED_JSON overrides the data path for a local fixture.
 """
 import json,os,re,glob,html,datetime
@@ -40,7 +45,7 @@ def load():
     for f_ in f if isinstance(f,list) else []:
         x=T.get(f_.get("slug"))
         if not x or (f_.get("expires") and f_["expires"]<today()): continue
-        sc=f_.get("scope") or ["homepage",build_extras.catslug(x["category"])]
+        sc=f_.get("scope") or _default_scope(x,f_)
         out.append((x,f_,set(sc)))
     return out
 def _amount(f):
@@ -50,6 +55,19 @@ def _amount(f):
     except (TypeError, ValueError): a=0
     if a: return a
     return 15 if f.get("paid") else 0
+def _default_scope(x,f):
+    """Omitted scope. $15 Fast-Track pins Latest tools + the tool's category.
+    $49 / $99 and unpaid editorial keep homepage + category."""
+    cat=build_extras.catslug(x["category"])
+    if f.get("paid") and _amount(f)<49: return ["new",cat]
+    return ["homepage",cat]
+def _home_ok(f):
+    """Homepage Featured Makers is reserved for $49 and $99 paid placements."""
+    return bool(f.get("paid")) and _amount(f)>=49
+def _new_ok(f,scope):
+    """Latest tools pin: explicit "new" scope, or a paid Fast-Track under $49."""
+    if "new" in scope: return True
+    return bool(f.get("paid")) and _amount(f)<49
 def _ord(items):
     # Highest amount first, then latest since. A missing since sorts last. Slug breaks a same-day tie.
     return sorted(items, key=lambda a: (_amount(a[1]), (a[1].get("since") or ""), (a[0].get("slug") or "")), reverse=True)
@@ -156,6 +174,15 @@ html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=
 @media(max-width:700px){.frow,.frow-2,.frow-3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.fbtns{flex-direction:column}.fbtn{width:100%;flex:none}.fbig{padding:14px}}
 html[data-theme=dark] .fchips li{background:rgba(91,91,247,.14)}
+/* Latest tools + category pin boxes: 3-col desktop grid, horizontal swipe on mobile. */
+#featlist.feat-pin{max-width:100%;min-width:0;overflow-x:clip;contain:paint}
+#featlist.feat-pin .frow,#featlist.feat-pin .frow-2,#featlist.feat-pin .frow-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;justify-content:stretch}
+#featlist.feat-pin .frow-1{grid-template-columns:minmax(0,1fr)}
+#featlist.feat-pin .frow-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){
+#featlist.feat-pin .frow,#featlist.feat-pin .frow-1,#featlist.feat-pin .frow-2,#featlist.feat-pin .frow-3{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;max-width:100%;padding:0 0 8px;scroll-padding-inline:0}
+#featlist.feat-pin .fmini{flex:0 0 min(86%,320px);scroll-snap-align:start;max-width:320px}
+}
 </style>''')
 def mini(x,f,d,tag="li"):
     # Big Fast-Track card (Dec 15 2026): 56px logo, name + Sponsored pill, full 2-line pitch
@@ -198,42 +225,55 @@ def all_list(items,d,heading="All active Fast-Tracks"):
         for x,f,_ in items)
     return (f'<div id="fast-tracks" class="fall" tabindex="-1">'
             f'<h3 class="fall-h">{heading}</h3><ul class="fall-list">{lis}</ul></div>')
-def _row(ordered,d,more_link="See all Fast-Tracks",more_heading="All active Fast-Tracks"):
+def _row(ordered,d,more_link="See all Fast-Tracks",more_heading="All active Fast-Tracks",pin=False):
     """Compact mini row (up to ROW) and the overflow list, as (row, more). Shared by the
     homepage block and the category block so both keep the same look: no bold card, card
-    size scaling with price, every paid card labeled Sponsored."""
-    row_items=ordered[:ROW]
+    size scaling with price, every paid card labeled Sponsored. Pin pages (Latest tools
+    and categories) show every active card in the 3-column / swipe row."""
+    row_items=ordered if pin else ordered[:ROW]
     n=len(row_items)
-    rcls="frow" if n>=4 or n==0 else f"frow frow-{n}"
+    if pin:
+        rcls="frow" if n>=3 or n==0 else f"frow frow-{n}"
+    else:
+        rcls="frow" if n>=4 or n==0 else f"frow frow-{n}"
     row=f'<ul class="{rcls}">{"".join(mini(x,f,d) for x,f,_ in row_items)}</ul>' if row_items else ""
     more=""
-    if len(ordered)>ROW:
+    if not pin and len(ordered)>ROW:
         more=f'<p class="fmore"><a href="#fast-tracks">{more_link}</a></p>{all_list(ordered,d,more_heading)}'
     return row,more
+def _ordered(items):
+    paid=_ord([a for a in items if a[1].get("paid")])
+    unpaid=sorted([a for a in items if not a[1].get("paid")],
+                  key=lambda a: ((a[1].get("since") or ""), (a[0].get("slug") or "")), reverse=True)
+    return paid+unpaid
 def block(items,d):
     """Category pages: paid entries first (highest amount first, the same rule as the
     homepage), unpaid or editorial entries below in add order, newest first. Same compact
     minis as the homepage — no bold cards. A $49 pin renders a slightly larger mini than
     a $15 Fast-Track, and every paid card is labeled Sponsored. Entries drop off after
     their end date (load()); with no active entries the block is not rendered (run())."""
-    paid=_ord([a for a in items if a[1].get("paid")])
-    unpaid=sorted([a for a in items if not a[1].get("paid")],
-                  key=lambda a: ((a[1].get("since") or ""), (a[0].get("slug") or "")), reverse=True)
-    ordered=paid+unpaid
-    row,more=_row(ordered,d,"See all featured","All featured tools")
+    ordered=_ordered(items)
+    row,more=_row(ordered,d,"See all featured","All featured tools",pin=True)
     inner=(f'{STYLE}<h2 id="feat-h" class="feat-h">Featured</h2>'
            f'{row}{more}{_note(items)}')
-    return f'{S}<section id="featlist" aria-labelledby="feat-h"><div class="wrap">{inner}</div></section>{E}'
+    return f'{S}<section id="featlist" class="feat-pin" aria-labelledby="feat-h"><div class="wrap">{inner}</div></section>{E}'
+def new_block(items,d=""):
+    """Latest tools (/new.html): 7-day Featured pin box. Same cards as category pages."""
+    ordered=_ordered(items)
+    row,more=_row(ordered,d,"See all featured","All featured tools",pin=True)
+    inner=(f'{STYLE}<h2 id="feat-h" class="feat-h">Featured</h2>'
+           f'{row}{more}{_note(items)}')
+    return f'{S}<section id="featlist" class="feat-pin" aria-labelledby="feat-h">{inner}</section>{E}'
 def home_stack(home,d="",sp=None):
     """Homepage block: paid placements only, highest amount first, card size scaling with price.
     The sitewide sponsor (when booked) is placed by its own amount against the featured entries:
     above the row when it paid at least as much as the top featured entry (the real case — the
     bar's weekly/monthly/bundle rates sit above the $49 pin, the most a featured entry can cost),
     below the row when it paid less. Featured entries among themselves are sorted by their own
-    amount, highest first, and the $49 pin renders a slightly larger compact card than the $15.
-    A single paid entry is one compact card, smaller than the sponsor card. Nothing renders
+    amount, highest first, and the $49 pin renders a slightly larger compact card than a smaller
+    paid card. Homepage Featured is reserved for $49 and $99. Nothing renders
     when there is no paid placement and no sponsor."""
-    ordered=_ord([a for a in home if a[1].get("paid")])
+    ordered=_ord([a for a in home if _home_ok(a[1])])
     if not ordered and not sp: return ""
     row,more=_row(ordered,d)
     spon=spon_card(sp,d) if sp else ""
@@ -270,37 +310,37 @@ def put(path,html_,anchor,before=True):
         s=s[:i]+html_+s[i:]
     if s!=s0: open(path,"w").write(s)
 def pin_new(A):
-    """new.html: swap each active paid entry's standard card in the Submitted-by-makers grid
-    for the big Fast-Track card (Sponsored pill included), so the pin matches the homepage and
-    category cards. Marker-wrapped, so re-runs replace the card instead of stacking. The
-    This-week group below keeps the standard card. Runs after build_recent regenerates new.html."""
+    """new.html: 7-day Featured pin box under the intro paragraph, above Submitted by makers.
+    Marker-wrapped, so re-runs replace the box instead of stacking. With no active Latest
+    tools entries the box is omitted. Runs after build_recent regenerates new.html."""
     path="new.html"
     if not os.path.exists(path): return
     s=open(path).read(); s0=s
-    for x,f,_ in A:
-        if not f.get("paid"): continue
-        card=STYLE+mini(x,f,"","div")
-        marked=f'<!--FBIG:{x["slug"]}-->{card}<!--/FBIG-->'
-        if '<!--FBIG:'+x["slug"]+'-->' in s:
-            s=re.sub(r'<!--FBIG:'+re.escape(x["slug"])+r'-->.*?<!--/FBIG-->',lambda m:marked,s,flags=re.S)
+    # Drop leftover per-card makers-grid swaps from the previous pin style.
+    s=re.sub(r'<!--FBIG:[^>]+-->.*?<!--/FBIG-->',"",s,flags=re.S)
+    items=[a for a in A if _new_ok(a[1],a[2])]
+    html_=new_block(items,"") if items else ""
+    s=re.sub(re.escape(S)+".*?"+re.escape(E),"",s,flags=re.S)
+    if html_:
+        anchor='<h2 class="rgroup" id="makers"'
+        i=s.find(anchor)
+        if i<0:
+            i=s.find('<h2 class="rgroup"')
+        if i<0:
+            print("anchor missing",path)
         else:
-            # first run: replace the standard rcard for this slug inside #makers-grid only
-            i=s.find('id="makers-grid"')
-            if i<0: continue
-            m=re.search(r'<a class="card rcard" href="tools/'+re.escape(x["slug"])+r'\.html">.*?</a>',s[i:],re.S)
-            if not m: continue
-            s=s[:i+m.start()]+marked+s[i+m.end():]
+            s=s[:i]+html_+s[i:]
     if s!=s0: open(path,"w").write(s)
 def run():
     A=load()
-    home=[a for a in A if "homepage" in a[2]]
+    home=[a for a in A if "homepage" in a[2] and _home_ok(a[1])]
     sp=load_sponsor()
     paid_home=[a for a in home if a[1].get("paid")]
     # Directly under the hero, above Services: a buyer sees their paid placement within a
     # second or two of scrolling, never buried under Services or the tool list.
     put("index.html",home_stack(home,"",sp) if (paid_home or sp) else "",'<section id="services"',before=True)
     _drop_stale_comment("index.html")
-    if sp: strip_bar("index.html")
+    # Sitewide $99 bar sits under the header (build_sponsor.apply_bar). Keep it on the homepage too.
     for p in glob.glob("categories/*.html"):
         slug=os.path.basename(p)[:-5]
         if slug=="index": continue

@@ -360,6 +360,17 @@ html[data-theme=dark] .flabel,html[data-theme=dark] .card.fcard .flabel{backgrou
 .fvisit{display:inline-block;margin-top:16px;font-weight:600;font-size:16px}
 .fvisit:focus-visible{outline:2px solid var(--accent);outline-offset:2px;border-radius:6px}
 .fnote{font-size:.8rem;opacity:.75;margin:10px 0 0}
+/* Latest tools + category Featured pin: 3-column desktop grid, horizontal swipe on mobile. */
+#featlist.feat-pin{max-width:100%;min-width:0;overflow-x:clip;contain:paint}
+#featlist.feat-pin .frow,#featlist.feat-pin .frow-2,#featlist.feat-pin .frow-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+#featlist.feat-pin .frow-1{grid-template-columns:minmax(0,1fr)}
+#featlist.feat-pin .frow-2{grid-template-columns:repeat(2,minmax(0,1fr))}
+@media(max-width:800px){
+#featlist.feat-pin .frow,#featlist.feat-pin .frow-1,#featlist.feat-pin .frow-2,#featlist.feat-pin .frow-3{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;max-width:100%;padding:0 0 8px}
+#featlist.feat-pin .fmini{flex:0 0 min(86%,320px);scroll-snap-align:start;max-width:320px}
+}
+/* $99/week sitewide sponsor: slim bar under the header, clear of the $39/mo rails. */
+#sponsorbar{display:flex;align-items:center;gap:10px;width:100%;max-width:100%;box-sizing:border-box;margin:0;padding:6px 16px;border:0;border-bottom:1px solid var(--line);border-radius:0;background:var(--card);font-size:13px;line-height:20px;color:var(--text)}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);border:0}
 .card.fcard .tn{padding-right:84px}
 /* Portrait phones at larger text: the featured label's padding must stay inside the card. */
