@@ -29,7 +29,9 @@ from zoneinfo import ZoneInfo
 PT = ZoneInfo("America/Los_Angeles")
 STATE = "sponsor_page_stats.json"
 PAGE = "sponsor.html"
-FEED = os.environ.get("SPONSOR_VISITS_FEED", "/workspace/data/sponsor-visits.json")
+DEFAULT_FEED = "/workspace/data/sponsor-visits.json"
+REPO_FEED = "data/sponsor-visits.json"
+FEED = os.environ.get("SPONSOR_VISITS_FEED", DEFAULT_FEED)
 DAILY_DIR = os.environ.get("SPONSOR_DAILY_TRAFFIC_DIR", "/workspace/notes/daily-traffic")
 TRACKERS = ("/workspace/data/30-day-sprint-tracker.json", "data/30-day-sprint-tracker.json")
 
@@ -39,6 +41,24 @@ def _read(p):
         return json.load(open(p, encoding="utf-8"))
     except Exception:
         return {}
+
+
+def resolved_feed_path():
+    """Workspace Cloudflare feed when present; otherwise the committed repo copy.
+
+    CI and a local rebuild have no /workspace/data. Tests override FEED to a temp
+    file, so the repo fallback runs only while FEED is still the default path."""
+    if os.path.exists(FEED):
+        return FEED
+    default = os.environ.get("SPONSOR_VISITS_FEED") or DEFAULT_FEED
+    if FEED == default and os.path.exists(REPO_FEED):
+        return REPO_FEED
+    return FEED
+
+
+def _feed():
+    p = resolved_feed_path()
+    return _read(p) if os.path.exists(p) else {}
 
 
 def _pos(v):
@@ -92,7 +112,8 @@ def _followers(state):
     for p in TRACKERS:
         cur = (_read(p).get("current") or {}) if os.path.exists(p) else {}
         c, a = _pos(cur.get("clampdown19_followers")), _pos(cur.get("agentscouthq_followers"))
-        d = _dt(cur.get("updated_at"))
+        # sync_x_followers.py writes x_followers_fetched_at / as_of, not updated_at.
+        d = _dt(cur.get("updated_at") or cur.get("x_followers_fetched_at") or cur.get("as_of"))
         if c and a and d and (not best or d > best[2]):
             best = (c, a, d)
     if not best:
@@ -199,7 +220,7 @@ def _visits_30d_candidates(state, feed=None):
     v, a = _pos(old.get("visits_30d")), str(old.get("visits_30d_as_of") or old.get("as_of") or "")[:10]
     if v and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a):
         out.append((a, v))
-    f = feed if feed is not None else (_read(FEED) if os.path.exists(FEED) else {})
+    f = feed if feed is not None else _feed()
     v, a = _pos(f.get("visits_30d")), str(f.get("as_of") or "")[:10]
     if v and re.fullmatch(r"\d{4}-\d{2}-\d{2}", a):
         out.append((a, v))
@@ -220,7 +241,7 @@ def visits_30d(state):
 def _visits(state):
     old = state.get("visits") or {}
     best = None  # (as_of, priority, value)
-    f = _read(FEED) if os.path.exists(FEED) else {}
+    f = _feed()
     total, days, as_of = _pos(f.get("visits_7d_total")), _pos(f.get("days")) or 7, str(f.get("as_of") or "")[:10]
     if total and re.fullmatch(r"\d{4}-\d{2}-\d{2}", as_of):
         val = {"avg7": round(total / days), "as_of": as_of}
@@ -352,7 +373,7 @@ def check_visits_guard(state_path=STATE, feed_path=None, today=None, require_fre
     is the failed-Cloudflare-pull case, where the old feed file is never rewritten and
     the newer-than-state check alone passes. No feed is fine (CI) unless require_feed
     or SPONSOR_VISITS_REQUIRE_FEED=1 (set by the 4 AM routine). Returns True when OK."""
-    feed_path = feed_path or FEED
+    feed_path = feed_path or resolved_feed_path()
     if not os.path.exists(feed_path):
         if require_feed or os.environ.get("SPONSOR_VISITS_REQUIRE_FEED") == "1":
             raise RuntimeError(
@@ -395,18 +416,34 @@ def check_visits_guard(state_path=STATE, feed_path=None, today=None, require_fre
     return True
 
 
+def persist_state(tools=None, state_path=STATE):
+    """Write the current visits, followers, and MCP live counts to sponsor_page_stats.json.
+
+    sponsor.html is a redirect with no data-stat markers, so the homepage card and
+    menu drawer cannot wait for a sponsor-page rewrite before they see new numbers."""
+    tools = _tools(tools)
+    state = _read(state_path)
+    _out, _asof, new = boxes(tools, state)
+    if new != state:
+        os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
+        open(state_path, "w", encoding="utf-8").write(json.dumps(new, indent=2, sort_keys=True) + "\n")
+    check_visits_guard(state_path)  # TASK-41: never silently keep frozen visits
+    return new
+
+
 def refresh(tools=None, page=PAGE, state_path=STATE):
-    """Rewrite the marked boxes in sponsor.html. Returns True when the page changed."""
+    """Rewrite the marked boxes in sponsor.html. Returns True when the page changed.
+
+    Always persists the latest stats first. A redirect sponsor.html has no markers,
+    so the page bytes stay unchanged while the saved state still moves forward."""
+    new = persist_state(tools, state_path)
     if not os.path.exists(page):
         return False
     s = open(page, encoding="utf-8").read()
     if 'data-stat="visits"' not in s:
         return False
-    if tools is None:
-        tools = _read("tools.json")
-        tools = tools if isinstance(tools, list) else tools.get("tools", [])
-    state = _read(state_path)
-    out, asof, new = boxes(tools, state)
+    tools = _tools(tools)
+    out, asof, new = boxes(tools, new)
     s2 = s
     for key, (b, note) in out.items():
         s2 = re.sub(r'(<div class="metric" data-stat="%s">).*?(</div>)' % key,
@@ -414,13 +451,9 @@ def refresh(tools=None, page=PAGE, state_path=STATE):
     if asof:
         s2 = re.sub(r'(<span data-stat="asof">)[^<]*(</span>)', lambda m: m.group(1) + asof + m.group(2), s2, count=1)
     s2 = _copy(s2, out, asof, new)
-    if new != state:
-        os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
-        open(state_path, "w", encoding="utf-8").write(json.dumps(new, indent=2, sort_keys=True) + "\n")
     changed = s2 != s
     if changed:
         open(page, "w", encoding="utf-8").write(s2)
-    check_visits_guard(state_path)  # TASK-41: never silently keep frozen visits
     return changed
 
 
@@ -469,12 +502,12 @@ def submit_block(tools, state):
 
 
 def refresh_submit(tools=None, page=SUBMIT, state_path=STATE):
-    """Insert or replace the compact stats block on submit.html. Reads the saved state; never writes it.
+    """Insert or replace the compact stats block on submit.html. Syncs saved state first.
     Never touches the form or the packages."""
     if not os.path.exists(page):
         return False
     s = open(page, encoding="utf-8").read()
-    block = submit_block(_tools(tools), _read(state_path))
+    block = submit_block(_tools(tools), persist_state(tools, state_path))
     if not block:
         return False
     if SUBMIT_START in s and SUBMIT_END in s:
@@ -500,7 +533,7 @@ def menu_line(state):
 
 def refresh_menu(root=".", state_path=STATE):
     """One muted line under the Sponsor button in the slide-out Menu's 'List a tool' card, on every page that has it."""
-    line = menu_line(_read(state_path))
+    line = menu_line(persist_state(state_path=state_path))
     if not line:
         return 0
     changed = 0
@@ -563,7 +596,7 @@ def hero_card(state):
             + cell(f"{v30:,}", "Visits<br>(last 30 days)")
             + cell(f"{c + a:,}", "Combined<br>X followers")
             + '</div><div class="hs-foot"><span>Verified via Cloudflare Analytics</span><span>Updated daily'
-            + (f' \u00b7 as of {_sync_asof(state)}' if _sync_asof(state) else '') + '</span></div>'
+            + f' \u00b7 as of {_day(datetime.now(PT))}' + '</span></div>'
             f'</aside>{HERO_END}')
 
 
@@ -573,7 +606,7 @@ def refresh_home(page="index.html", state_path=STATE):
     if not os.path.exists(page):
         return False
     s = open(page, encoding="utf-8").read()
-    card = hero_card(_read(state_path))
+    card = hero_card(persist_state(state_path=state_path))
     if not card:
         return False
     s2 = s
