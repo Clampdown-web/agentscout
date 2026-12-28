@@ -1,8 +1,8 @@
 """Prices and Stripe links for the paid reports.
 
 data/mcp_test_report.json prices the MCP server test and the bundle.
-data/ai_visibility_check.json prices the AI visibility check. sell is
-"intro" or "full". The page and the product feed use that choice.
+data/ai_visibility_check.json prices the AI visibility check. The page
+and the product feed use the regular price and checkout_url.
 """
 from __future__ import annotations
 
@@ -26,10 +26,8 @@ def load_visibility(path: Path | None = None) -> dict:
 
 
 def selling(product: dict, doc: dict) -> tuple[int, str]:
-    """The price and checkout URL the site should use right now."""
-    if doc.get("sell") == "full":
-        return int(product["price"]), product["checkout_url"]
-    return int(product["intro"]), product["intro_checkout_url"]
+    """The regular price and checkout URL the site uses."""
+    return int(product["price"]), product["checkout_url"]
 
 
 def _deliverables(product_id: str) -> list[str]:
@@ -73,15 +71,13 @@ def catalog_entries(doc: dict | None = None) -> list[dict]:
             "category": "report",
             "price_usd": price,
             "regular_price_usd": int(product["price"]),
-            "intro_price_usd": int(product["intro"]),
             "billing_model": "one_time",
             "availability": "in_stock",
-            "badge": "Intro" if source.get("sell") != "full" else "",
+            "badge": "",
             "checkout_url": url,
             "checkout_url_regular": product["checkout_url"],
-            "intro_checkout_url": product["intro_checkout_url"],
             "page_url": page,
-            "description": product["blurb"] + " " + source["intro"]["note"],
+            "description": product["blurb"],
             "deliverables": _deliverables(product_id),
         })
     return rows

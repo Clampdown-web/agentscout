@@ -81,6 +81,7 @@ class FeaturedPlacementTest(unittest.TestCase):
             _tool("beta-mcp", "Beta MCP"),
             _tool("gamma-mcp", "Gamma MCP"),
             _tool("delta-pin", "Delta Pin"),
+            _tool("echo-sponsor", "Echo Sponsor"),
         ]
         json.dump(tools, open("tools.json", "w"))
         open("new.html", "w").write(NEW_HTML)
@@ -103,7 +104,11 @@ class FeaturedPlacementTest(unittest.TestCase):
         )
         self.assertEqual(
             build_featured._default_scope(tool, {"paid": True, "amount": 49}),
-            ["homepage", "mcp-servers"],
+            ["homepage", "new", "mcp-servers"],
+        )
+        self.assertEqual(
+            build_featured._default_scope(tool, {"paid": True, "amount": 99}),
+            ["homepage", "new", "mcp-servers"],
         )
 
     def test_homepage_featured_is_reserved_for_49_and_99(self):
@@ -139,10 +144,12 @@ class FeaturedPlacementTest(unittest.TestCase):
         self.assertNotIn('id="featlist"', home)
         self.assertNotIn("Alpha MCP", home)
 
-    def test_49_pin_can_use_homepage_featured(self):
+    def test_49_and_99_default_scope_covers_homepage_new_and_category(self):
         self._write_featured([
             {"slug": "delta-pin", "paid": True, "amount": 49, "since": "2026-12-28",
-             "expires": "2099-01-01", "scope": ["homepage", "mcp-servers"]},
+             "expires": "2099-01-01"},
+            {"slug": "echo-sponsor", "paid": True, "amount": 99, "since": "2026-12-27",
+             "expires": "2099-01-01"},
         ])
         build_featured.run()
         home = open("index.html").read()
@@ -150,8 +157,16 @@ class FeaturedPlacementTest(unittest.TestCase):
         cat = open("categories/mcp-servers.html").read()
         self.assertIn('id="featlist"', home)
         self.assertIn("Delta Pin", home)
-        self.assertNotIn('id="featlist"', new)
+        self.assertIn("Echo Sponsor", home)
+        self.assertIn('id="featlist"', new)
+        self.assertIn("Delta Pin", new)
+        self.assertIn("Echo Sponsor", new)
+        self.assertIn('id="featlist"', cat)
         self.assertIn("Delta Pin", cat)
+        self.assertIn("Echo Sponsor", cat)
+        self.assertTrue(build_featured._new_ok({"paid": True, "amount": 49}, {"homepage", "mcp-servers"}))
+        self.assertTrue(build_featured._new_ok({"paid": True, "amount": 99}, {"homepage", "mcp-servers"}))
+        self.assertFalse(build_featured._home_ok({"paid": True, "amount": 15}))
 
     def test_zero_active_entries_render_no_empty_box(self):
         self._write_featured([
@@ -233,6 +248,10 @@ class SubmitCopyTest(unittest.TestCase):
         self.assertIn('data-pkg-card="sponsor_99"', page)
         self.assertIn("submit-stats", page)
         self.assertIn("$39/month Sponsor Rail + Fast-Track", page)
+        self.assertIn(
+            "(first-come, first-served — if booked, you still get everything else plus the next available top-10 Coming in Hot spot, like #2 or #3)",
+            page,
+        )
 
 
 if __name__ == "__main__":

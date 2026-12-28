@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""AI visibility check: intro prices on the page, full price only in the data file, private sample."""
+"""AI visibility check: regular prices on the page, private sample."""
 from __future__ import annotations
 
 import json
@@ -16,26 +16,26 @@ import catalog  # noqa: E402
 PRICES = json.loads((ROOT / "data" / "ai_visibility_check.json").read_text(encoding="utf-8"))
 SAMPLE = PRICES["sample_slug"]
 FULL = "https://buy.stripe.com/8x26oI6T15hl2WF7rte7m0j"
-INTRO = "https://buy.stripe.com/14A4gAdhpeRV2WFaDFe7m0i"
-BUNDLE = "https://buy.stripe.com/bJe8wQ2CL39d0Ox8vxe7m0k"
+BUNDLE = "https://buy.stripe.com/28E6oI7X59xB2WF3bde7m0l"
+PROMO = "https://buy.stripe.com/14A4gAdhpeRV2WFaDFe7m0i"
+PROMO_BUNDLE = "https://buy.stripe.com/bJe8wQ2CL39d0Ox8vxe7m0k"
 
 
 class VisibilityPriceTest(unittest.TestCase):
     def test_sell_flag_and_sample_slug(self):
-        self.assertEqual(PRICES["sell"], "intro")
+        self.assertEqual(PRICES["sell"], "full")
         self.assertGreaterEqual(len(SAMPLE), 24)
         self.assertNotIn("token", SAMPLE.lower())
         ids = [row["id"] for row in PRICES["products"]]
         self.assertEqual(ids, ["ai-visibility", "mcp-server-test", "bundle"])
         vis = next(row for row in PRICES["products"] if row["id"] == "ai-visibility")
-        self.assertEqual(vis["intro_checkout_url"], INTRO)
         self.assertEqual(vis["checkout_url"], FULL)
-        self.assertEqual(vis["intro"], 79)
         self.assertEqual(vis["price"], 99)
+        self.assertNotIn("intro", vis)
         self.assertTrue(vis["on_page"])
         self.assertTrue(vis["in_catalog"])
 
-    def test_page_shows_intro_buttons_only(self):
+    def test_page_shows_regular_buttons_only(self):
         page = (ROOT / "ai-visibility-check.html").read_text(encoding="utf-8")
         shown = [row for row in PRICES["products"] if row.get("on_page")]
         hidden = [row for row in PRICES["products"] if not row.get("on_page")]
@@ -44,14 +44,17 @@ class VisibilityPriceTest(unittest.TestCase):
             price, url = catalog.selling(row, PRICES)
             self.assertIn(url, page)
             self.assertIn(f">${price}<", page)
-            self.assertIn(f">${row['price']}<", page)
-            self.assertNotIn(row["checkout_url"], page)
         for row in hidden:
-            self.assertNotIn(row["intro_checkout_url"], page)
             self.assertNotIn(row["checkout_url"], page)
-        self.assertIn(INTRO, page)
+        self.assertIn(FULL, page)
         self.assertIn(BUNDLE, page)
-        self.assertNotIn(FULL, page)
+        self.assertNotIn(PROMO, page)
+        self.assertNotIn(PROMO_BUNDLE, page)
+        self.assertNotIn("$79", page)
+        self.assertNotIn("$119", page)
+        self.assertNotIn("Intro price", page)
+        self.assertNotIn("December 31", page)
+        self.assertNotIn('<s class="was">', page)
         self.assertEqual(page.count('class="paynote"'), len(shown))
         self.assertIn('href="refunds.html"', page)
         self.assertIn("Questions? Email support@agentscouthq.com", page)
@@ -88,11 +91,11 @@ class VisibilityPriceTest(unittest.TestCase):
         kit = (ROOT / "tools" / "report-kit" / "ai-visibility" / "sample.html").read_text(encoding="utf-8")
         self.assertIn('content="noindex, nofollow"', kit)
 
-    def test_catalog_lists_the_check_at_the_intro_price(self):
+    def test_catalog_lists_the_check_at_the_regular_price(self):
         products = json.loads((ROOT / "api" / "products.json").read_text(encoding="utf-8"))
         row = next(item for item in products["reports"] if item["id"] == "ai-visibility")
-        self.assertEqual(row["price_usd"], 79)
-        self.assertEqual(row["checkout_url"], INTRO)
+        self.assertEqual(row["price_usd"], 99)
+        self.assertEqual(row["checkout_url"], FULL)
         self.assertEqual(row["checkout_url_regular"], FULL)
         self.assertEqual(row["page_url"], "https://agentscouthq.com/ai-visibility-check.html")
         acp = json.loads((ROOT / ".well-known" / "acp.json").read_text(encoding="utf-8"))

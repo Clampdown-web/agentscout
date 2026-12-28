@@ -58,7 +58,7 @@ From the repo root:
 python3 tools/report-kit/publish_visibility.py
 ```
 
-Prices and Stripe links are read only from `data/ai_visibility_check.json`. `sell` is `intro` or `full`. The public page shows the intro buttons while `sell` is `intro`. The full-price links stay in that file. The command writes:
+Prices and Stripe links are read only from `data/ai_visibility_check.json`. The public page shows the regular $99 check and the $149 bundle, with the regular Stripe links. The command writes:
 
 - `ai-visibility-check.html` (in the sitemap)
 - `/r/<sample_slug>/` with `noindex, nofollow`, plus `report.pdf` rendered from this template

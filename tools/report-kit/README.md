@@ -2,7 +2,7 @@
 
 HTML + CSS report that prints to a branded, dark-mode PDF. The same builder publishes a noindex web page and the public product page.
 
-Prices and Stripe links for the MCP server test and the bundle live in `data/mcp_test_report.json`. The AI visibility check has its own file, `data/ai_visibility_check.json`. `sell` is `intro` or `full`. Each product page and the product feed use that flag. Questions still go to support@agentscouthq.com.
+Prices and Stripe links for the MCP server test and the bundle live in `data/mcp_test_report.json`. The AI visibility check has its own file, `data/ai_visibility_check.json`. Pages and the product feed use the regular price ($99 single, $149 two-report bundle) and `checkout_url`. Questions still go to support@agentscouthq.com.
 
 ## What the harness is allowed to keep
 

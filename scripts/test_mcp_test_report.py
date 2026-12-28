@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""MCP test report product: prices, private sample, and no checkout except the intro Stripe links."""
+"""MCP test report product: regular prices, private sample, and regular Stripe links."""
 from __future__ import annotations
 
 import json
@@ -17,20 +17,28 @@ from redact import redact_obj, redact_text  # noqa: E402
 
 PRICES = json.loads((ROOT / "data" / "mcp_test_report.json").read_text(encoding="utf-8"))
 TOKEN = PRICES["sample_slug"]
+PROMO_LINKS = (
+    "https://buy.stripe.com/14A4gA0uD6lp8gZbHJe7m0g",
+    "https://buy.stripe.com/14A4gAdhpeRV2WFaDFe7m0i",
+    "https://buy.stripe.com/bJe8wQ2CL39d0Ox8vxe7m0k",
+)
 
 
 class PriceConfigTest(unittest.TestCase):
-    def test_sell_flag_selects_the_intro_links(self):
-        self.assertEqual(PRICES["sell"], "intro")
+    def test_sell_flag_selects_the_regular_links(self):
+        self.assertEqual(PRICES["sell"], "full")
         self.assertGreaterEqual(len(TOKEN), 24)
         ids = [row["id"] for row in PRICES["products"]]
         self.assertEqual(ids, ["mcp-server-test", "ai-visibility", "bundle"])
         for row in PRICES["products"]:
             self.assertTrue(row["checkout_url"].startswith("https://buy.stripe.com/"))
-            self.assertTrue(row["intro_checkout_url"].startswith("https://buy.stripe.com/"))
-            self.assertNotEqual(row["checkout_url"], row["intro_checkout_url"])
+            self.assertNotIn("intro", row)
+            self.assertNotIn("intro_checkout_url", row)
+            price, url = catalog.selling(row, PRICES)
+            self.assertEqual(price, row["price"])
+            self.assertEqual(url, row["checkout_url"])
 
-    def test_product_page_uses_intro_buttons_and_the_pay_note(self):
+    def test_product_page_uses_regular_buttons_and_the_pay_note(self):
         page = (ROOT / "mcp-test-report.html").read_text(encoding="utf-8")
         shown = [row for row in PRICES["products"] if row.get("on_page")]
         hidden = [row for row in PRICES["products"] if not row.get("on_page")]
@@ -39,11 +47,15 @@ class PriceConfigTest(unittest.TestCase):
             price, url = catalog.selling(row, PRICES)
             self.assertIn(url, page)
             self.assertIn(f">${price}<", page)
-            self.assertIn(f">${row['price']}<", page)
-            self.assertNotIn(row["checkout_url"], page)
         for row in hidden:
-            self.assertNotIn(row["intro_checkout_url"], page)
             self.assertNotIn(row["checkout_url"], page)
+        for promo in PROMO_LINKS:
+            self.assertNotIn(promo, page)
+        self.assertNotIn("$79", page)
+        self.assertNotIn("$119", page)
+        self.assertNotIn("Intro price", page)
+        self.assertNotIn("December 31", page)
+        self.assertNotIn('<s class="was">', page)
         self.assertEqual(page.count('class="paynote"'), len(shown))
         self.assertIn("Refund policy", page)
         self.assertIn('href="refunds.html"', page)
@@ -80,7 +92,7 @@ class PriceConfigTest(unittest.TestCase):
         )))
         self.assertEqual(linked, {TOKEN, visibility["sample_slug"]})
 
-    def test_catalog_lists_the_report_and_the_bundle_at_the_intro_price(self):
+    def test_catalog_lists_the_report_and_the_bundle_at_the_regular_price(self):
         products = json.loads((ROOT / "api" / "products.json").read_text(encoding="utf-8"))
         acp = json.loads((ROOT / ".well-known" / "acp.json").read_text(encoding="utf-8"))
         snap = json.loads((ROOT / "cloudflare-mcp-worker" / "products_snapshot.json").read_text(encoding="utf-8"))
@@ -88,9 +100,15 @@ class PriceConfigTest(unittest.TestCase):
         self.assertEqual(products, snap)
         rows = {row["id"]: row for row in products["reports"]}
         self.assertEqual(set(rows), {"mcp-server-test", "ai-visibility", "bundle"})
+        self.assertEqual(rows["mcp-server-test"]["price_usd"], 99)
+        self.assertEqual(rows["ai-visibility"]["price_usd"], 99)
+        self.assertEqual(rows["bundle"]["price_usd"], 149)
         for row in catalog.catalog_entries(PRICES):
             self.assertEqual(rows[row["id"]]["checkout_url"], row["checkout_url"])
             self.assertEqual(rows[row["id"]]["price_usd"], row["price_usd"])
+            self.assertEqual(rows[row["id"]]["checkout_url"], rows[row["id"]]["checkout_url_regular"])
+            self.assertNotIn("intro_price_usd", rows[row["id"]])
+            self.assertNotIn("intro_checkout_url", rows[row["id"]])
 
     def test_refunds_keep_the_eu_line_and_name_the_reports(self):
         text = (ROOT / "refunds.html").read_text(encoding="utf-8")
@@ -102,7 +120,14 @@ class PriceConfigTest(unittest.TestCase):
         self.assertIn("What is the refund for an MCP server test report, an AI visibility check, or the bundle?", text)
         for row in PRICES["products"]:
             self.assertIn(f'${row["price"]}', text)
-            self.assertIn(f'${row["intro"]}', text)
+        self.assertNotIn("$79", text)
+        self.assertNotIn("$119", text)
+        self.assertNotIn("intro", text.lower())
+        home = (ROOT / "index.html").read_text(encoding="utf-8")
+        self.assertIn('<p class="svc-price"><b>$99</b></p>', home)
+        self.assertIn("Both reports: <b>$149</b>.", home)
+        self.assertNotIn("<s>$99</s>", home)
+        self.assertNotIn("<s>$149</s>", home)
 
     def test_harness_redacts_session_tokens(self):
         # A fixed stand-in, not a credential. The redactor must remove it before print or save.

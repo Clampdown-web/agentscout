@@ -106,16 +106,12 @@ def render_private(doc: dict) -> str:
 
 def _offer_card(product: dict, doc: dict) -> str:
     price, url = catalog.selling(product, doc)
-    regular = int(product["price"])
-    strike = ""
-    if price != regular:
-        strike = f'<s class="was">${regular}</s>'
     label = "Buy the bundle" if product["id"] == "bundle" else "Buy the AI visibility check"
     return (
         f'<article class="report-offer">'
         f'<h2>{esc(product["name"])}</h2>'
         f'<p>{esc(product["blurb"])}</p>'
-        f'<p class="report-price"><span class="now">${price}</span>{strike}</p>'
+        f'<p class="report-price"><span class="now">${price}</span></p>'
         f'<a class="btn primary" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>'
         f'{publish_site.PAYNOTE}'
         f'</article>'
@@ -143,7 +139,6 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <section class="calm">
 <h1 style="text-align:left" data-pagefind-weight="10">AI visibility check</h1>
 <p class="lede" style="margin-left:0;text-align:left">A written check of how one public site shows up when someone asks a real buyer question in an AI answer. ChatGPT, Perplexity, and Google AI Overviews are the kind of answer this covers. Rivals are scored on the same questions, and the report lists the sources those answers cite.</p>
-<p class="report-intro">{esc(doc["intro"]["note"])}</p>
 <div class="report-offers">{cards}</div>
 <p class="report-ask"><a href="mailto:{esc(email)}">Questions? Email {esc(email)}</a></p>
 <p>Testing a public MCP server instead? See the <a href="mcp-test-report.html">MCP server test report</a>, or buy both in the bundle.</p>
@@ -163,8 +158,8 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <p>How the site shows up in AI answers such as ChatGPT, Perplexity, and Google AI Overviews, for real buyer questions. Rivals are compared on those questions. The report lists the cited sources and which of them already name the site.</p>
 <h3 style="font-size:16px;margin:16px 0 6px">What do I get?</h3>
 <p>A private branded web page and a downloadable PDF of the same report. The page is noindex. After delivery you get one free retest of the same site within 30 days.</p>
-<h3 style="font-size:16px;margin:16px 0 6px">What does the intro price cover?</h3>
-<p>{esc(doc["intro"]["note"])} The check is $79, marked down from $99. The bundle with the MCP server test is $119, marked down from $149.</p>
+<h3 style="font-size:16px;margin:16px 0 6px">What does it cost?</h3>
+<p>The check is $99. The bundle with the MCP server test is $149.</p>
 <h3 style="font-size:16px;margin:16px 0 6px">Can I get a refund?</h3>
 <p>You get a full refund if you ask before testing starts, or if the site cannot be checked at all. Once the report is delivered, there is no refund. The full rules are on the <a href="refunds.html">refund policy</a>.</p>
 </section>'''
@@ -173,7 +168,7 @@ def product_main(doc: dict, sample_slug: str) -> str:
 def write_product_page(doc: dict, sample_slug: str) -> None:
     src = (ROOT / "mcp-test-report.html").read_text(encoding="utf-8")
     title = "AI visibility check · AgentScout"
-    desc = "How a public site shows up in AI answers for real buyer questions, with rivals and cited sources. Private page and PDF. Intro $79 ($99 regular). Bundle $119 ($149)."
+    desc = "How a public site shows up in AI answers for real buyer questions, with rivals and cited sources. Private page and PDF. $99. Bundle $149."
     src = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", src, count=1, flags=re.S)
     src = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + esc(desc) + m.group(2), src, count=1)
     src = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + "https://agentscouthq.com/ai-visibility-check.html" + m.group(2), src, count=1)
@@ -198,8 +193,8 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
          "How the site shows up in AI answers such as ChatGPT, Perplexity, and Google AI Overviews, for real buyer questions. Rivals are compared on those questions. The report lists the cited sources and which of them already name the site."),
         ("What do I get?",
          "A private branded web page and a downloadable PDF of the same report. The page is noindex. After delivery you get one free retest of the same site within 30 days."),
-        ("What does the intro price cover?",
-         f"{doc['intro']['note']} The check is $79, marked down from $99. The bundle with the MCP server test is $119, marked down from $149."),
+        ("What does it cost?",
+         "The check is $99. The bundle with the MCP server test is $149."),
         ("Can I get a refund?",
          "You get a full refund if you ask before testing starts, or if the site cannot be checked at all. Once the report is delivered, there is no refund. The full rules are on the refund policy."),
     ]
@@ -257,7 +252,7 @@ def patch_mcp_page() -> None:
     text = path.read_text(encoding="utf-8")
     if "ai-visibility-check.html" in text.split("<footer", 1)[0] and CROSS in text:
         return
-    needle = '<p class="report-intro">'
+    needle = '<div class="report-offers">'
     insert = f"<p>{CROSS}</p>\n"
     if CROSS not in text:
         text = text.replace(needle, insert + needle, 1)
