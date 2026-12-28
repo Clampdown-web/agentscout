@@ -306,7 +306,7 @@ def build(t):
 {live_metrics_script("", catalog=False)}'''
 
     title = "Sponsor & Get Featured on AgentScout: AI Agent Launch Packages"
-    desc = "List your AI agent or MCP server free, fast-track it ($15), pin it 30 days with /best/ placement ($49), or sponsor sitewide ($99 (1 week))."
+    desc = "List your AI agent or MCP server free, fast-track it ($15), pin it 30 days with /best/ placement ($49), or sponsor sitewide ($99, 1 week)."
 
     # Visible FAQ (the <details> block above) as structured data; keep the two in sync.
     faq = [
