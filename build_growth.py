@@ -605,13 +605,15 @@ def patch_indexnow(text):
         if old in text and new not in text:
             text = text.replace(old, new)
     bullet = '<li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.</b></span></li>'
-    if "pkg-chk-fast" in text and "Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.</b> Bing" not in text and "Launch post on X:" in text:
-        text = text.replace("Launch post on X:</b>", "Launch post on X:</b>", 1)
+    # Idempotent: if the indexing bullet is already anywhere in the text,
+    # never insert another copy (the old check only looked inside the
+    # Launch-post <li>, so every rerun appended a duplicate bullet).
+    if "pkg-chk-fast" in text and bullet not in text and "Submitted to Google via sitemap the same day" not in text and "Launch post on X:" in text:
         text = re.sub(
             r'(Launch post on X:</b>.*?</li>)',
-            lambda m: m.group(1) + bullet if "Submitted to Google via sitemap" not in m.group(1) and "Same-day indexing ping" not in m.group(1) else m.group(1),
+            lambda m: m.group(1) + bullet if "Same-day indexing ping" not in m.group(1) else m.group(1),
             text,
-            count=2,
+            count=1,
             flags=re.S,
         )
     return text

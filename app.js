@@ -437,20 +437,20 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
 (function(){
   if(window.__asSponsorRail)return;
   window.__asSponsorRail=1;
-  var FALLBACK={price_usd:150,billing:"month",slots:[
-    {id:"T1",rail:"top",name:"",url:"",logo:""},
-    {id:"T2",rail:"top",name:"",url:"",logo:""},
-    {id:"T3",rail:"top",name:"",url:"",logo:""},
-    {id:"B1",rail:"bottom",name:"",url:"",logo:""},
-    {id:"B2",rail:"bottom",name:"",url:"",logo:""},
-    {id:"B3",rail:"bottom",name:"",url:"",logo:""}]};
+  var FALLBACK={price_usd:39,billing:"month",slots:[
+    {id:"T1",rail:"top",name:"",category:"",url:"",logo:""},
+    {id:"T2",rail:"top",name:"",category:"",url:"",logo:""},
+    {id:"T3",rail:"top",name:"",category:"",url:"",logo:""},
+    {id:"B1",rail:"bottom",name:"",category:"",url:"",logo:""},
+    {id:"B2",rail:"bottom",name:"",category:"",url:"",logo:""},
+    {id:"B3",rail:"bottom",name:"",category:"",url:"",logo:""}]};
   var base="";
   try{
     var src=(document.currentScript&&document.currentScript.getAttribute("src"))||"";
     base=src.replace(/app\.js(\?.*)?$/,"");
   }catch(e){}
-  /* Per-slot checkout_url (live $150/month Stripe links) is used only by sponsor.html; ignore it here. */
-  function railView(slots){return (slots||[]).map(function(s){return [s.id,s.rail,s.name||"",s.url||"",s.logo||""];});}
+  /* Per-slot checkout_url (live $39/month Stripe links) is used only by submit.html; ignore it here. */
+  function railView(slots){return (slots||[]).map(function(s){return [s.id,s.rail,s.name||"",s.category||"",s.url||"",s.logo||""];});}
   function item(cfg,slot,dup){
     var a=document.createElement("a");
     a.className="sp-tape-item"+(slot.name?"":" open");
@@ -468,11 +468,17 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
       var label=document.createElement("span");
       label.className="sp-tape-label";label.textContent=slot.name;
       a.appendChild(label);
+      if(slot.category){
+        var cat=document.createElement("span");
+        cat.className="sp-tape-label sp-tape-cat";cat.textContent="· "+slot.category;
+        cat.style.opacity=".65";cat.style.fontWeight="400";
+        a.appendChild(cat);
+      }
     }else{
       a.href=base+"submit.html#rail-slots";
       var cta=document.createElement("span");
       cta.className="sp-tape-label";
-      cta.textContent="+ your product · $"+(cfg.price_usd||150)+"/month";
+      cta.textContent="+ your product · $"+(cfg.price_usd||39)+"/month + FAST-TRACK";
       a.appendChild(cta);
     }
     return a;
