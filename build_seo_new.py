@@ -745,12 +745,15 @@ def _walk_html(skip_dirs):
 
 
 def redirect_chrome_problems():
-    """Every redirect page that has a nav, checked against index.html."""
+    """Every redirect page that has a nav, checked against index.html.
+
+    sponsor.html is frozen and keeps its own header and footer.
+    """
     try:
         want_nav, want_foot = _want_chrome()
     except SystemExit:
         return ["index.html is missing nav or footer"]
-    skip = {"googlee55704a7d5d75240.html", "og.html", "stats.js.html", "outreach-tracker.html", "free-tools-rest.html"}
+    skip = {"googlee55704a7d5d75240.html", "og.html", "stats.js.html", "outreach-tracker.html", "free-tools-rest.html", "sponsor.html"}
     skip_dirs = ("node_modules", "data", "scripts", "assets", "preview", "r", "report-kit")
     bad = []
     for rel in _walk_html(skip_dirs):

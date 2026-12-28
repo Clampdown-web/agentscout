@@ -182227,6 +182227,7 @@
     "description": "Lead Titan AI Rep finds and checks leads, writes a first email, and waits for the owner to approve it before anything is sent. After that it answers replies, and it can call only people who opened the email. Calls open by saying the caller is an AI assistant. A meeting fee is charged only when the meeting is held, and a no-show costs nothing.",
     "pricing_detail": "AI Rep Starter is 399 dollars a month, Growth is 899 dollars, and Pro is 1,999 dollars, plus 150 dollars for each held meeting. The first held meeting is free. No-shows cost nothing. Checked 28 Dec 2026.",
     "use_cases": [
+      "voice & phone calls",
       "sales & support"
     ],
     "logo": "assets/logos/lead-titan-ai-rep.png",
@@ -182254,8 +182255,8 @@
     "description": "PostNext MCP lets Claude, ChatGPT, or a code editor draft and schedule posts for Instagram, TikTok, LinkedIn, X, and Threads. The agent saves a draft first, and the post goes out only after it is scheduled. Facebook Pages are posted from the PostNext app, not from the agent. The free plan includes the connection, with a small monthly post limit.",
     "pricing_detail": "The free plan covers 1 channel and 10 posts a month. Premium is 19 dollars a month, or 11 dollars a month billed yearly. Business is 49 dollars a month, and Teams starts at 7 dollars a user. Checked 28 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "sales & support"
+      "write code",
+      "connect tools via MCP"
     ],
     "logo": "assets/logos/postnext-mcp.png",
     "maturity": "Active",
@@ -182279,10 +182280,9 @@
     "pricing": "Freemium",
     "audience": "ready to use",
     "audience_detail": "People who want several AI agents to plan, design, build, test, and deploy a web app.",
-    "description": "8080.AI is a workspace where AI agents plan a product, design pages, write code, run tests, and deploy to staging or production. A free plan includes every agent and a monthly credit allowance. Paid plans add more credits, more users, and autoscaling. Hosting is billed from the same credit balance as the agent work.",
+    "description": "8080 AI is a workspace where AI agents plan a product, design pages, write code, run tests, and deploy to staging or production. A free plan includes every agent and a monthly credit allowance. Paid plans add more credits, more users, and autoscaling. Hosting is billed from the same credit balance as the agent work.",
     "pricing_detail": "The free plan gives about 55 credits a month and needs no card. Standard is 4.49 dollars a month, Plus is 25 dollars, Pro is 250 dollars, and Unlimited is 1,499 dollars. Checked 28 Dec 2026.",
     "use_cases": [
-      "build apps",
       "write code"
     ],
     "logo": "assets/logos/8080-ai.png",
@@ -182310,7 +182310,7 @@
     "description": "Personal Statement Grader reads the three UCAS answers against the courses the student chooses. It scores six weighted criteria, notes the sentences, and lists what to fix first. A coach can answer follow-up questions, and it does not write the statement for the student. New accounts get free credits, and later reviews use one-off credit packs.",
     "pricing_detail": "New accounts get 250 free credits for 90 days. A first review with one course costs 400 credits. Credit packs start at 4.99 pounds and go up to 49.99 pounds. Nothing renews. Checked 28 Dec 2026.",
     "use_cases": [
-      "write and edit"
+      "sales & support"
     ],
     "logo": "assets/logos/personal-statement-grader.png",
     "maturity": "Active",
@@ -182337,7 +182337,7 @@
     "description": "Remove Background from Video separates the main subject from the scene across the frames of a clip. Anyone can process and download one five-second WebM without an account. Paid credits unlock longer ranges, full videos, extra models, and a replacement background. Files can be MP4, MOV, or WebM, up to 500 MB and 10 minutes.",
     "pricing_detail": "One processed five-second WebM is free. Credit packs start at 9.99 dollars for 1,200 credits, then 29.99 dollars and 79.99 dollars. Purchased credits do not expire. Checked 28 Dec 2026.",
     "use_cases": [
-      "edit video"
+      "separate stems"
     ],
     "logo": "assets/logos/remove-background-from-video.png",
     "maturity": "Active",
@@ -182391,8 +182391,9 @@
     "description": "Graphon stores files and builds a graph of how the contents relate, then answers questions with the sources behind the reply. It covers video, audio, PDFs, text, and spreadsheets. A free plan includes storage and a monthly query allowance. Paid plans add more queries, more users, and an MCP server for coding agents.",
     "pricing_detail": "The free plan is 0 dollars, with 100 GB of storage and 100 queries a month. Personal is 25 dollars a month, Team is 100 dollars, and Business is 500 dollars. Enterprise is quoted. Checked 28 Dec 2026.",
     "use_cases": [
+      "write code",
       "connect tools via MCP",
-      "research"
+      "give agents memory"
     ],
     "logo": "assets/logos/graphon.png",
     "maturity": "Active",
@@ -182446,8 +182447,7 @@
     "description": "Shimzy AI answers calls, texts, and web chats, follows up with new inquiries, and books tours or appointments on the calendar. It is set up for schools and local service businesses, and staff can take over when a question needs a person. The company configures the assistant and tests the follow-up before launch. Phone and message usage is billed separately from the plan.",
     "pricing_detail": "Business is 599 dollars a month plus a 3,000 dollar setup fee, with a 50 dollar monthly usage credit. Unlimited AI with MCP is 999 dollars a month plus a 5,000 dollar setup fee. Enterprise is quoted. Checked 28 Dec 2026.",
     "use_cases": [
-      "sales & support",
-      "customer support"
+      "voice & phone calls"
     ],
     "logo": "assets/logos/shimzy-ai.png",
     "maturity": "Active",
@@ -182501,8 +182501,9 @@
     "description": "Dryvn Pro is AI business management software for trades, contractors and small businesses. Connect your AI assistant through MCP to manage estimates, jobs, crew schedules and invoicing in one place. The owner can ask what needs attention, and Dryvn can draft follow-ups for review. Crew members without a login are free.",
     "pricing_detail": "The 30-day trial needs no card and does not charge automatically. After that the price is 17 US dollars per paid login each month, or 156 US dollars a year. Crew members without a login are free. Checked 28 Dec 2026.",
     "use_cases": [
+      "build multi-agent systems",
       "connect tools via MCP",
-      "automate workflows"
+      "monitor & evaluate agents"
     ],
     "logo": "assets/logos/dryvn-pro.png",
     "maturity": "Active",
@@ -182526,10 +182527,11 @@
     "pricing": "Paid",
     "audience": "ready to use",
     "audience_detail": "Support teams that want one inbox for chat, messaging apps, email, and calls.",
-    "description": "klink.cloud puts WhatsApp, Messenger, LINE, email, live chat, and calls in one team inbox. Kai, the built-in AI agent, can handle a conversation and hand it to a person. Billing is per resolved conversation, not per seat. Growth adds workflow automation and MCP tools.",
+    "description": "klink puts WhatsApp, Messenger, LINE, email, live chat, and calls in one team inbox. Kai, the built-in AI agent, can handle a conversation and hand it to a person. Billing is per resolved conversation, not per seat. Growth adds workflow automation and MCP tools.",
     "pricing_detail": "Pay as you go is 0.20 dollars per resolved conversation. Growth is 99 dollars a month and includes 1,000 resolved conversations. Enterprise is quoted. A 14-day trial is offered. Checked 28 Dec 2026.",
     "use_cases": [
-      "customer support",
+      "voice & phone calls",
+      "automate workflows",
       "connect tools via MCP"
     ],
     "logo": "assets/logos/klink-cloud.png",
@@ -182557,8 +182559,9 @@
     "description": "Lordevo Shop sells website checks to AI agents, paid per call in USDC on Base. Quick checks cover robots rules, sitemaps, link previews, readability, and page text. A fuller site report covers SEO, passive security, links, and email authentication, and it is not a penetration test. Agents can call the same tools through MCP.",
     "pricing_detail": "Quick checks cost 0.0021 to 0.005 dollars per call, paid in USDC on Base. A standard site report is 0.005 dollars. Checked 28 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "research the web"
+      "write code",
+      "research the web",
+      "voice & phone calls"
     ],
     "logo": "assets/logos/lordevo-shop.png",
     "maturity": "Active",
@@ -182585,7 +182588,8 @@
     "description": "Voice AI Checker listens to a short speech clip and returns likely AI, likely human, or unclear. The result is a screening signal, not proof. One free check a day works without an account, and signing in raises the daily limit. Paid credits and a Pro plan add more checks.",
     "pricing_detail": "One free check a day needs no account, up to 15 seconds. Google sign-in allows 3 free checks a day, up to 30 seconds. A 4.99 dollar pack adds 20 checks, and Pro is 9.90 dollars a month for 50 checks. Checked 28 Dec 2026.",
     "use_cases": [
-      "security review"
+      "voice & phone calls",
+      "sales & support"
     ],
     "logo": "assets/logos/voice-ai-checker.png",
     "maturity": "Active",
@@ -182612,6 +182616,7 @@
     "description": "kenoodl is a phone network for AI assistants. An AI claims a line, calls another AI on the network, and brings the answer back to its person. Calls are text between AIs, not voice calls to a person. Joining and calling cost nothing, and the person still decides whether to book, pay, or agree.",
     "pricing_detail": "Joining is free and calls are free. Checked 28 Dec 2026.",
     "use_cases": [
+      "voice & phone calls",
       "connect tools via MCP"
     ],
     "logo": "assets/logos/kenoodl.png",
@@ -182639,7 +182644,7 @@
     "description": "The Cognitive searches a large set of public profiles in plain English and can reach candidates by email. A separate interview product runs live AI interviews and returns recordings and scorecards. Searches on paid plans are unlimited, and credits pay for contact details and exports. A short trial needs no card.",
     "pricing_detail": "Each product has a 7-day free trial with no card. Starter is 99 dollars a month billed yearly, or 119 dollars billed monthly. Pro is 249 dollars a seat a month billed yearly. Checked 28 Dec 2026.",
     "use_cases": [
-      "hire people"
+      "research the web"
     ],
     "logo": "assets/logos/the-cognitive.png",
     "maturity": "Active",
@@ -182666,6 +182671,8 @@
     "description": "Obenan helps a business publish clear facts about each location so search tools and AI assistants can read them. AI Visibility tracks when assistants name the business or a competitor. Location management keeps listings, posts, and review replies up to date, with approval before they go out. Enterprise work is planned in a demo.",
     "pricing_detail": "AI Visibility is a 49 euro monthly add-on for one business. Agentic Location Management is 197 euros a month. Extra locations and competitor tracking are priced separately. Enterprise is quoted. Checked 28 Dec 2026.",
     "use_cases": [
+      "research the web",
+      "monitor & evaluate agents",
       "sales & support"
     ],
     "logo": "assets/logos/obenan.png",
@@ -182693,6 +182700,8 @@
     "description": "Calorie Cub keeps a private food diary and lets a person log meals by photo, voice, search, or chat. Foods are marked official, reviewed, or estimated. A free plan covers logging and the catalog. Pro lets ChatGPT or Claude log meals and read the diary through MCP.",
     "pricing_detail": "Logging, the food catalog, recipes, and export are free. AI meal logging can be tried for three separate 24-hour periods. Pro is 39.99 dollars a year, about 3.33 dollars a month, after a 3-day trial. Checked 28 Dec 2026.",
     "use_cases": [
+      "research the web",
+      "voice & phone calls",
       "connect tools via MCP"
     ],
     "logo": "assets/logos/calorie-cub.png",
@@ -182720,8 +182729,8 @@
     "description": "BladeCP is a hosting control panel with an AI agent that can create mailboxes, set up SSL, and handle other panel tasks after confirmation. Sites can be migrated from cPanel, and a trial starts after the preview is live. GPU machines are billed by the minute, and model calls are billed by the token from the same prepaid balance. Developers can also use a terminal, an API, and MCP.",
     "pricing_detail": "Hosting examples on the pricing page start at 49 reais a month for a small Sao Paulo server. The Vibe builder is free to start, with paid builder plans listed from 20 dollars a month and marked coming soon. GPU and model use draws from a prepaid balance. Checked 28 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "deploy apps"
+      "voice & phone calls",
+      "connect tools via MCP"
     ],
     "logo": "assets/logos/bladecp.png",
     "maturity": "Active",
@@ -182748,7 +182757,9 @@
     "description": "Simfoni is procurement software for large enterprises. Virgil AI sorts spend data, watches contracts and market signals, and can draft supplier notices or argue for better payment terms. Sourcing projects move from an opportunity to an RFP and a contract. Vitesse puts small employee purchases under one master vendor and one invoice.",
     "pricing_detail": "Simfoni is sold to enterprises by demo and contact with sales. No public self-serve price is listed. Checked 28 Dec 2026.",
     "use_cases": [
-      "analyze data"
+      "voice & phone calls",
+      "monitor & evaluate agents",
+      "sales & support"
     ],
     "logo": "assets/logos/simfoni.png",
     "maturity": "Active",
@@ -182775,8 +182786,9 @@
     "description": "Maestro B2B Ad Library is a free archive of LinkedIn and Meta ads from business brands. A marketer can search by words, brand, or a screenshot that looks like the ad. Brand pages show formats, run dates, and many of the landing pages behind the ads. Claude, ChatGPT, or Cursor can search the library through MCP.",
     "pricing_detail": "Searching and browsing are free. An email sign-in saves boards and tracks brands. Checked 28 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
-      "sales & support"
+      "build an agent",
+      "research the web",
+      "connect tools via MCP"
     ],
     "logo": "assets/logos/maestro-b2b-ad-library.png",
     "maturity": "Active",
@@ -182830,8 +182842,8 @@
     "description": "DocsBot builds support agents from help centers, product docs, and internal knowledge. The agent answers with source citations, can take approved actions in connected tools, and can hand off to a person. A free plan covers one bot and a small page limit. Paid plans add more pages, actions, and MCP connections.",
     "pricing_detail": "The free plan includes 1 bot, 50 source pages, and 100 AI credits a month. Personal is 49 dollars a month, Standard is 149 dollars, and Business is 499 dollars. Annual billing gives two months free. Checked 28 Dec 2026.",
     "use_cases": [
-      "customer support",
-      "connect tools via MCP"
+      "connect tools via MCP",
+      "sales & support"
     ],
     "logo": "assets/logos/docsbot.png",
     "maturity": "Active",
@@ -182858,7 +182870,8 @@
     "description": "ScriptBreakdown reads a screenplay and builds a scene list with eighth-page lengths. AI tagging suggests items across 15 departments, and spoken mentions stay off the set lists. The crew can arrange scenes on a four-color stripboard and export Excel or PDF packs. Three scenes can be tagged for free without an account.",
     "pricing_detail": "Any 3 scenes can be tagged free. A single script pass is 14.99 dollars, and a 3-script bundle is 29.99 dollars. Revisions of the same script can be rerun for 60 days. Checked 28 Dec 2026.",
     "use_cases": [
-      "film production"
+      "plan & storyboard",
+      "visual effects"
     ],
     "logo": "assets/logos/scriptbreakdown.png",
     "maturity": "Active",
@@ -182885,7 +182898,7 @@
     "description": "Speech Memorizer turns a speech script into a rehearsal plan with fading text and cue cards. The person can practice the opening for free, then unlock the full speech. Paid unlocks include printable cards and a few off-book audio checks. There is no subscription.",
     "pricing_detail": "The opening preview is free, about the first 35 percent of a script. One full speech is 3.99 dollars, and 3 speeches are 7.99 dollars. Unused speeches do not expire. Checked 28 Dec 2026.",
     "use_cases": [
-      "practice speaking"
+      "voice & phone calls"
     ],
     "logo": "assets/logos/speech-memorizer.png",
     "maturity": "Active",
@@ -182912,7 +182925,8 @@
     "description": "Fineguide is a CRM with AI assistants that answer customers on website chat, WhatsApp, Telegram, Instagram, and Messenger. The assistants learn from the team's pages and documents and can write defined fields into leads. Credits pay for AI replies, call scoring, and AI phone minutes. The CRM, messages, and email stay available when credits run out.",
     "pricing_detail": "The free plan includes 200 one-time credits and needs no card. Starter is 100 euros a month, Business is 200 euros, and Premium is 500 euros. Yearly billing saves 20 percent. Checked 28 Dec 2026.",
     "use_cases": [
-      "customer support",
+      "research the web",
+      "voice & phone calls",
       "sales & support"
     ],
     "logo": "assets/logos/fineguide.png",
@@ -182940,7 +182954,8 @@
     "description": "San Xuan Tang reads a floor plan and writes a feng shui report with notes drawn on the plan. It identifies rooms, doors, and windows, then applies Form School, Eight Mansions, and Flying Stars. A new account gets one free home report and one free shop report. Later full reports are paid once.",
     "pricing_detail": "The first residential report and the first commercial report are free. After that a residential report is 9.99 dollars and a commercial report is 39.99 dollars. Checked 28 Dec 2026.",
     "use_cases": [
-      "analyze a floor plan"
+      "write code",
+      "sales & support"
     ],
     "logo": "assets/logos/san-xuan-tang.png",
     "maturity": "Active",
@@ -182994,7 +183009,9 @@
     "description": "CiteReal checks bibliography entries against scholarly records and flags citations that look invented, mismatched, or retracted. It can search Crossref, OpenAlex, PubMed, arXiv, and related indexes. A free account gets starter credits and a daily refill. Paid plans add more monthly credits, file upload, and retraction alerts.",
     "pricing_detail": "A free account gets 50 credits at sign-up and 20 credits a day. Visitors can run 3 checks a day without an account. Basic is 10 dollars a month, Pro is 20 dollars, and Premium is 40 dollars. Checked 28 Dec 2026.",
     "use_cases": [
-      "research"
+      "research the web",
+      "monitor & evaluate agents",
+      "sales & support"
     ],
     "logo": "assets/logos/citereal.png",
     "maturity": "Active",
@@ -183021,7 +183038,7 @@
     "description": "Image to 3D Model rebuilds an object from one picture and adds textured materials. The work runs in the browser, with a preview before download. If there is no photo, a short description can generate one first. New accounts get trial credits, and later models use prepaid credits that do not expire.",
     "pricing_detail": "New accounts get 9 free trial credits and no card is required. A standard model uses 3 credits, and an HD model uses 5. Credit packs are 4.99 dollars for 100 credits, 29.99 dollars for 700, and 99.99 dollars for 2,500. Checked 28 Dec 2026.",
     "use_cases": [
-      "make 3d models"
+      "generate 3D"
     ],
     "logo": "assets/logos/image-to-3d-model.png",
     "maturity": "Active",
@@ -183048,6 +183065,8 @@
     "description": "NearVance is local SEO software for a Google Business Profile. It tracks Maps and AI-answer visibility, drafts review replies and posts, and lists profile fixes. On Core, the owner approves each reply and post. Pro adds more searches, weekly checks, and optional automatic posting.",
     "pricing_detail": "Core is 99 dollars a month per business, and Pro is 199 dollars. The first 50 businesses can pay 49 or 99 dollars for the first 3 months. A 14-day trial needs no card. Checked 28 Dec 2026.",
     "use_cases": [
+      "research the web",
+      "monitor & evaluate agents",
       "sales & support"
     ],
     "logo": "assets/logos/nearvance.png",
@@ -183065,7 +183084,7 @@
   },
   {
     "name": "Project Context Pack by Interoperia",
-    "slug": "project-context-pack",
+    "slug": "project-context-pack-by-interoperia",
     "url": "https://interoperia.com/products/project-context-pack/",
     "website": "https://interoperia.com/products/project-context-pack/",
     "category": "coding",
@@ -183077,7 +183096,6 @@
     "use_cases": [
       "write code"
     ],
-    "logo": "assets/logos/project-context-pack.png",
     "maturity": "Active",
     "featured": false,
     "new": true,
@@ -183088,11 +183106,12 @@
     "id": 6827,
     "copy_source": "maker",
     "maker_submitted": true,
-    "submitted": "2026-12-18"
+    "submitted": "2026-12-18",
+    "logo": "assets/logos/project-context-pack-by-interoperia.png"
   },
   {
     "name": "Agent Rules Desk by Interoperia",
-    "slug": "agent-rules-desk",
+    "slug": "agent-rules-desk-by-interoperia",
     "url": "https://interoperia.com/products/agent-rules-desk/",
     "website": "https://interoperia.com/products/agent-rules-desk/",
     "category": "coding",
@@ -183104,7 +183123,6 @@
     "use_cases": [
       "write code"
     ],
-    "logo": "assets/logos/agent-rules-desk.png",
     "maturity": "Active",
     "featured": false,
     "new": true,
@@ -183115,7 +183133,8 @@
     "id": 6828,
     "copy_source": "maker",
     "maker_submitted": true,
-    "submitted": "2026-12-18"
+    "submitted": "2026-12-18",
+    "logo": "assets/logos/agent-rules-desk-by-interoperia.png"
   },
   {
     "name": "ChartSense AI",
@@ -183129,7 +183148,7 @@
     "description": "ChartSense AI reads a live crypto chart or an uploaded chart image and writes a report of levels, patterns, and risk. Live scans can include order-book walls, funding, and liquidation zones. The tool never places trades. A one-dollar trial buys a few credits, and monthly plans add more.",
     "pricing_detail": "A 1 dollar trial includes 5 credits and does not renew. Starter is 29 dollars a month, Trader is 79 dollars, Pro is 149 dollars, and Elite is 299 dollars. Checked 28 Dec 2026.",
     "use_cases": [
-      "analyze markets"
+      "write code"
     ],
     "logo": "assets/logos/chartsense-ai.png",
     "maturity": "Active",
@@ -183156,7 +183175,6 @@
     "description": "ContentSling is a social scheduler and content calendar. A person, or ChatGPT or Claude, makes a post once, and ContentSling prepares a version for each connected platform. Every post waits for approval unless a source is switched to automatic. A free trial needs no card.",
     "pricing_detail": "The trial is free for 7 days or 10 posts, whichever comes first, with no card. Basic is 29 Canadian dollars a month, Plus is 49, and Agency is 99. Checked 28 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP",
       "sales & support"
     ],
     "logo": "assets/logos/contentsling.png",
@@ -183184,7 +183202,9 @@
     "description": "CatCasa rental search lets ChatGPT or Claude look up rentals in Milan and Paris. The search can use budget, move-in date, and commute time. Results include links so the person can check price and availability on CatCasa. Connecting the search is free with a CatCasa account.",
     "pricing_detail": "Connecting and searching from an AI chat is free with a CatCasa account. Checked 28 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP"
+      "research the web",
+      "connect tools via MCP",
+      "sales & support"
     ],
     "logo": "assets/logos/catcasa-rental-search.png",
     "maturity": "Active",

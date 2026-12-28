@@ -55245,7 +55245,7 @@
     ],
     "faq": [
       [
-        "Is 8080.AI free to start?",
+        "Is 8080 AI free to start?",
         "Yes. The free plan needs no card and includes the agents, with a monthly credit allowance. Checked 28 Dec 2026."
       ]
     ],
@@ -56081,64 +56081,6 @@
       "checked": "2026-12-28"
     }
   },
-  "project-context-pack": {
-    "kind": "lite",
-    "src_kind": "site",
-    "cite": true,
-    "updated": "2026-12-28",
-    "sources": [
-      "https://interoperia.com/products/project-context-pack/"
-    ],
-    "long": [
-      "Files over 5 MiB are skipped.",
-      "The token budget is an estimate, not a promise of provider billing."
-    ],
-    "who": "Developers preparing a bounded set of project files for one coding agent.",
-    "features": [
-      "File preview before export",
-      "Token budget",
-      "Secret-file skips",
-      "Local bundle with a manifest"
-    ],
-    "faq": [
-      [
-        "Does the pack upload files to an AI service?",
-        "No. It writes a local bundle. The person decides what to share. Checked 28 Dec 2026."
-      ]
-    ],
-    "facts": {
-      "checked": "2026-12-28"
-    }
-  },
-  "agent-rules-desk": {
-    "kind": "lite",
-    "src_kind": "site",
-    "cite": true,
-    "updated": "2026-12-28",
-    "sources": [
-      "https://interoperia.com/products/agent-rules-desk/"
-    ],
-    "long": [
-      "Undo can reverse up to 21 writes, one at a time.",
-      "If both agents need exactly the same text, a one-line import can do that without this tool."
-    ],
-    "who": "Developers who keep different instruction files for more than one coding agent.",
-    "features": [
-      "Shared and per-agent rules",
-      "Diff review before save",
-      "Local-only editing",
-      "Undo history"
-    ],
-    "faq": [
-      [
-        "Does the project leave my computer?",
-        "No. The interface runs locally and sends nothing to the internet. Checked 28 Dec 2026."
-      ]
-    ],
-    "facts": {
-      "checked": "2026-12-28"
-    }
-  },
   "chartsense-ai": {
     "kind": "lite",
     "src_kind": "site",
@@ -56220,6 +56162,64 @@
       [
         "Does the AI book the rental?",
         "No. It returns listing links, and the person checks price and next steps on CatCasa. Checked 28 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-28"
+    }
+  },
+  "project-context-pack-by-interoperia": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-28",
+    "sources": [
+      "https://interoperia.com/products/project-context-pack/"
+    ],
+    "long": [
+      "Files over 5 MiB are skipped.",
+      "The token budget is an estimate, not a promise of provider billing."
+    ],
+    "who": "Developers preparing a bounded set of project files for one coding agent.",
+    "features": [
+      "File preview before export",
+      "Token budget",
+      "Secret-file skips",
+      "Local bundle with a manifest"
+    ],
+    "faq": [
+      [
+        "Does the pack upload files to an AI service?",
+        "No. It writes a local bundle. The person decides what to share. Checked 28 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-28"
+    }
+  },
+  "agent-rules-desk-by-interoperia": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-28",
+    "sources": [
+      "https://interoperia.com/products/agent-rules-desk/"
+    ],
+    "long": [
+      "Undo can reverse up to 21 writes, one at a time.",
+      "If both agents need exactly the same text, a one-line import can do that without this tool."
+    ],
+    "who": "Developers who keep different instruction files for more than one coding agent.",
+    "features": [
+      "Shared and per-agent rules",
+      "Diff review before save",
+      "Local-only editing",
+      "Undo history"
+    ],
+    "faq": [
+      [
+        "Does the project leave my computer?",
+        "No. The interface runs locally and sends nothing to the internet. Checked 28 Dec 2026."
       ]
     ],
     "facts": {
