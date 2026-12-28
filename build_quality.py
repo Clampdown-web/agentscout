@@ -49,6 +49,11 @@ def cat_facts(t, cat, page):
 def home_facts(t):
     import build_bot_templates as bt
     import build_free_tools as ft
+    try:
+        import build_counts
+        t = build_counts._visible_tools(t)
+    except Exception:
+        pass
     cats = len({x["category"] for x in t})
     mcp = sum(1 for x in t if x["category"] == "MCP servers")
     parts = bt.template_count_agreement()
@@ -244,6 +249,11 @@ def _merge_faq(html_s, pairs):
 
 def inject(t):
     """Insert the guide block on each quality page. Idempotent if a page is rewritten twice."""
+    try:
+        import build_counts
+        t = build_counts._visible_tools(t)
+    except Exception:
+        pass
     done = []
     for g in GUIDES:
         path = g["path"]

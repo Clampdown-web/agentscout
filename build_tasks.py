@@ -1185,8 +1185,14 @@ def sitewide(t):
         s=re.sub(r'<a class="navbs" href="[^"]*bot-store/">.*?</a>','',s)  # Bot Store is reinserted as the first neon pill (_cluster_nav)
         s=re.sub(r'(<div class="links">.*?<a href="[^"]*news\.html">News</a>)',lambda mm:mm.group(1)+f'<a class="navvid" href="{d}videos/">🎬 Guides</a>',s,count=1,flags=re.S)
         # Strategic header CTA: neon-glow "Get Featured" pill right before "Submit a tool" (Oct 26 2026, owner directive t2906u + t2923u)
+        # Homepage hero already has Submit a tool; a second submit.html button beside it is a duplicate.
         s=re.sub(r'<a class="[^"]*navsp[^"]*" href="[^"]*(?:sponsor|submit)\.html">.*?</a>','',s)
-        s=re.sub(r'(<a class="btn primary" href="[^"]*submit\.html">Submit a tool</a>)',lambda mm:f'<a class="navsp" href="{d}submit.html">'+_wrap("sp","Get Featured")+'</a>'+mm.group(1),s,count=1)
+        def _featured_before_submit(mm, src=s, depth=d):
+            hero=src.rfind('<div class="hero-actions">',0,mm.start())
+            if hero>=0 and '</div>' not in src[hero:mm.start()]:
+                return mm.group(1)
+            return f'<a class="navsp" href="{depth}submit.html">'+_wrap("sp","Get Featured")+'</a>'+mm.group(1)
+        s=re.sub(r'(<a class="btn primary" href="[^"]*submit\.html">Submit a tool</a>)',_featured_before_submit,s,count=1)
         # Footer links (scoped to <footer> so body "See also" lines don't satisfy the check, Oct 18 2026):
         # Newsletter archive right after Free tools; Popular searches + AI agents by role right after Free tools
         # (generate.html has no footer Free tools link: after Badges)
