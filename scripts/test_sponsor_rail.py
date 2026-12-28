@@ -209,6 +209,21 @@ for f, txt in (("submit.html", page), ("sponsor.html", sponsor_page), ("refunds.
                ("app.js", js), ("build_sponsor_rail.py", open("build_sponsor_rail.py").read())):
     assert "$150" not in txt and "Emerald" not in txt, f
 
+# Stale rail CSS cleanup stays linear and drops leftover form-detail rules.
+stale = (
+    "keep-before\n"
+    "    #rail-details{old}\n"
+    "    #rail-details[hidden]{display:none}\n"
+    "    #rail-slots{scroll-margin-top:62px}\n"
+    "    .rail-policy code,.rail-signup code{font-size:.92em}\n"
+    "    #free-form,#rail-details,.spkg-opt-rail{scroll-margin-top:72px}\n"
+    "    #rail-details h3{old}\n"
+    "keep-after\n"
+)
+assert build_sponsor_rail.strip_stale_rail_css(stale) == "keep-before\nkeep-after\n"
+assert "strip_stale_rail_css" in open("build_sponsor_rail.py").read()
+assert "#rail-details\\[hidden\\]" not in open("build_sponsor_rail.py").read()
+
 # Section regeneration is idempotent.
 before = open("submit.html").read()
 build_sponsor_rail.refresh()
