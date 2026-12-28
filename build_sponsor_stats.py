@@ -439,7 +439,8 @@ DISCLAIMER = ("Traffic figures are measured via Cloudflare Web Analytics (update
               "returning traffic as our organic search presence grows; we only report verified traffic numbers and never guarantee "
               "clicks or conversions.")
 MENU_RE = re.compile(r'((?:<a class="btn" href="(?:(?:\.\./)+|\./|/)?sponsor\.html">Sponsor</a>|'
-                     r'<a class="btn primary" href="(?:(?:\.\./)+|\./|/)?submit\.html">Pricing</a>)</div>)'
+                     r'<a class="btn primary" href="(?:(?:\.\./)+|\./|/)?submit\.html">Pricing</a>)</div>'
+                     r'(?:<a class="hide" href="(?:(?:\.\./)+|\./|/)?submit\.html">Submit a tool</a>)?)'
                      r'(?:<p class="mcta-stats"[^>]*>[^<]*</p>)?')
 
 

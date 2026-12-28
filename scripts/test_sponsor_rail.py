@@ -275,9 +275,17 @@ assert "Choosing a paid boost ($15 Fast-Track, $39/mo Sponsor Rail, $49 Category
 assert "Need a custom sponsorship or multi-month placement? Email" in page
 assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in index
 assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in page
+assert 'class="hide" href="submit.html">Submit a tool</a>' in index
+assert 'class="hide" href="submit.html">Submit a tool</a>' in page
 assert ">Submit a tool<" in index and ">Submit a tool<" in page
 assert "menuPricing" in js and "footerPricing" in js
 assert 'href="../submit.html">Pricing</a>' in open("data/detail.tpl").read()
+assert 'class="hide" href="../submit.html">Submit a tool</a>' in open("data/detail.tpl").read()
+sys.path.insert(0, os.path.join(ROOT, "scripts"))
+import morning_audit
+from pathlib import Path
+assert morning_audit.submit_link_problems(Path(".")) == []
+assert morning_audit.frozen_nav_problems(Path(".")) == []
 
 # Section regeneration is idempotent. The dedicated policy page is rewritten by build_tasks.
 before = open("submit.html").read()
