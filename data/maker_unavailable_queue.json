@@ -718,5 +718,21 @@
   "reason": "HTTP 503",
   "first_failed": "2026-12-25",
   "queued_on": "2026-12-27"
+ },
+ {
+  "slug": "hesperan",
+  "name": "Hesperan",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-26",
+  "queued_on": "2026-12-28"
+ },
+ {
+  "slug": "accordio-ai",
+  "name": "Accordio AI",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-26",
+  "queued_on": "2026-12-28"
  }
 ]
