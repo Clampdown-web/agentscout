@@ -235,12 +235,12 @@ const TOOL_DEFS = [
   {
     name: "list_packages",
     title: "List AgentScout maker packages & pre-trained bots",
-    description: "List AgentScout's 4 maker listing packages ($0, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, $49 category pin, $99/wk sponsor) and the Made by AgentScout pre-trained bot lineup. The $99 weekly sponsorship includes submissions to about 25 other AI directories. That work is not a separate listing tier.",
+    description: "List AgentScout's 4 maker listing packages ($0, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, $49 category pin, $99/wk sponsor) and the Made by AgentScout pre-trained bot lineup.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
       properties: {
-        category: { type: "string", enum: ["all", "listing_package", "addon", "bot_template", "agent_pack"], description: "Filter by product category (default 'all'). Directory submissions come with the $99 weekly sponsor, not a separate addon." },
+        category: { type: "string", enum: ["all", "listing_package", "addon", "bot_template", "agent_pack"], description: "Filter by product category (default 'all')." },
       },
     },
     annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },

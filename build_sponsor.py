@@ -10,8 +10,6 @@ STRIPE_FAST = STRIPE_FAST_URL
 STRIPE_49 = "https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00"
 STRIPE_99 = "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01"
 FAST_TRACK_INDEX_LINE = "Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow."
-# Included with the $99 weekly sponsorship. Not a separate price and not its own checkout.
-SPONSOR_INCLUDED_LINE = "Includes submissions to about 25 other AI directories, with a report of the links."
 X_CLAMPDOWN = "https://x.com/clampdown19"
 X_AGENTSCOUT = "https://x.com/AgentScoutHQ"
 REFUND_URL = "https://agentscouthq.com/refunds.html"
@@ -35,7 +33,7 @@ def pay_note(prefix=""):
 def fmt(n): return f"{int(n):,}"
 
 def launch_pack_html():
-    """Directory submissions ship with the $99 sponsorship. No standalone checkout."""
+    """No standalone directory-submission checkout."""
     return ""
 
 def load_metrics(t):
@@ -169,7 +167,6 @@ def packages_grid(t, m=None, on_submit=False):
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>7-day Sitewide Top Sponsor Bar:</b> Exclusive banner across all <b data-live-pages>{fmt(__import__("build_counts").pitch_pages_floor(m["indexed_pages_count"]))}+</b> pages + homepage <code style="font-size:12.5px">#makers</code> showcase</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Newsletter #1 Top Slot:</b> Primary &ldquo;Sponsored by&rdquo; banner (logo, pitch &amp; CTA) at the top of Wednesday&#x27;s <a href="newsletter.html">AgentScout Weekly</a></span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>2x X Spotlight Threads:</b> Launch-day + weekend spotlight across <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> &amp; <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> (<span data-live-x-followers>{fmt(m["x_combined_followers"])}+</span> combined reach)</span></li>
-          <li><span class="pkg-chk pkg-chk-vip">🔥</span><span>{SPONSOR_INCLUDED_LINE}</span></li>
         </ul>
       </div>
       <div class="pkg-foot">
@@ -366,7 +363,7 @@ def build(t):
                     "price": "99",
                     "priceCurrency": "USD",
                     "url": STRIPE_99,
-                    "description": f"Everything in $49, plus 7 days in the exclusive sitewide top sponsor bar across all {fmt(pages)}+ pages, homepage #makers showcase, and the top Sponsored by slot in Wednesday's AgentScout Weekly newsletter. {SPONSOR_INCLUDED_LINE}"
+                    "description": f"Everything in $49, plus 7 days in the exclusive sitewide top sponsor bar across all {fmt(pages)}+ pages, homepage #makers showcase, and the top Sponsored by slot in Wednesday's AgentScout Weekly newsletter."
                 }
             ]
         }
