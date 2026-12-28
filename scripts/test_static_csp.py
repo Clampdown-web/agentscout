@@ -25,7 +25,6 @@ PAGES = (
     "mcp/connect.html",
     "tools/zed.html",
     "submit.html",
-    "sponsor.html",
     "best/index.html",
     "best/mcp-servers.html",
     "newsletter.html",

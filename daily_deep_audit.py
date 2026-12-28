@@ -713,7 +713,6 @@ SHARE_JS_OPTIONAL_FILES = {
     "privacy.html",
     "refunds.html",
     "how-it-started.html",
-    "sponsor.html",
 }
 # Prompt pages copy a link with their own button. Guide hubs have no share button.
 # Both match main: app.js, consent.js, and track.js, and not share.js.
@@ -788,8 +787,6 @@ def _shared_script_problems() -> tuple[list[str], list[str]]:
                 problems.append(f"{rel} menu toggle must load app.js?v={version} as a script tag")
             if re.search(r'var urls=\[[^\]]*"app\.js\?v=', text):
                 problems.append(f"{rel} loads app.js twice (script tag and after-paint list)")
-        if rel == "sponsor.html" and "api/tools.json" in text:
-            problems.append(f"{rel} still fetches api/tools.json; metrics.json already has the counts")
         for name in required:
             if late:
                 found = re.search(rf'{re.escape(name)}\?v={version}', text)

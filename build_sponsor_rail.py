@@ -19,7 +19,8 @@ END = "<!--rail-slots:end-->"
 ANCHOR = '<h2 id="free-form"'
 
 
-RAIL_CSS = """    #rail-slots{scroll-margin-top:62px;margin-top:36px}
+RAIL_CSS = """    #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#sponsor-rail,#rail-slots{scroll-margin-top:120px}
+    #rail-slots{scroll-margin-top:62px;margin-top:36px}
     .rail-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
     @media(max-width:700px){.rail-slots{grid-template-columns:1fr}}
     .rail-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
@@ -228,6 +229,7 @@ def section_html(cfg):
     price = cfg["price_usd"]
     cards = "\n      ".join(slot_card(cfg, s) for s in cfg["slots"])
     return f"""{START}
+    <div id="sponsor-rail">
     <h2 id="rail-slots">Sponsor Rail Slots — ${price}/month</h2>
     <p class="note">Six fixed slots in the scrolling sponsor rails at the top and bottom of every page: three on the top rail (T1–T3), three on the bottom rail (B1–B3). Includes the full Fast-Track launch package, then renews at $39/month for your sitewide rail slot. Each slot shows your logo, name, and short category label, clearly marked as sponsored, and links to your site. Sponsorship never changes rankings or review scores.</p>
     <p class="rail-callout">Already listed on AgentScout? We apply the Fast-Track boost to your existing listing — profile refresh, 7-day pin, dual X posts, and 7-day report.</p>
@@ -235,6 +237,7 @@ def section_html(cfg):
       {cards}
     </div>
 {policy_link_html()}
+    </div>
 {END}
 """
 
@@ -245,7 +248,9 @@ def _is_form_rail_css_line(line):
 
 def strip_stale_rail_css(page):
     """Remove a stale rail CSS block with a linear scan, including leftover form rules."""
-    start = page.find("    #rail-slots{")
+    start = page.find("    #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#sponsor-rail,#rail-slots{")
+    if start < 0:
+        start = page.find("    #rail-slots{")
     if start < 0:
         return page
     while start > 0:

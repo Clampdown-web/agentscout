@@ -30,10 +30,8 @@ STALE_ROOT = Path("/workspace/agent-tool-finder")
 SUBMIT_URL = "https://api.agentscouthq.com/submit"
 MCP_URL = "https://mcp.agentscouthq.com/mcp"
 ALLOWED_ORIGIN = "https://agentscouthq.com"
-# sponsor.html is hand-built and keeps its own header and footer (docs/pipeline.md).
-# It is not skipped: header and footer links are compared to the frozen snapshot.
 NAV_SKIP = {"404.html", "google823b89b55b70e740.html"}
-FROZEN_NAV_PAGES = {"sponsor.html"}
+FROZEN_NAV_PAGES = set()
 FROZEN_NAV_SNAPSHOT = "data/frozen_nav_snapshots.json"
 LAB_SOURCES = {"lab-lighthouse", "lab-pagespeed", "lab-unthrottled-benchmark"}
 FIELD_SOURCES = {"field-crux", "field-search-console"}
@@ -60,7 +58,6 @@ FORM_IDS = (
 LIVE_PAGES = (
     "https://agentscouthq.com/",
     "https://agentscouthq.com/submit.html",
-    "https://agentscouthq.com/sponsor.html",
     "https://agentscouthq.com/new.html",
     "https://agentscouthq.com/mcp/",
     "https://agentscouthq.com/mcp/connect.html",
@@ -454,7 +451,7 @@ def record_coverage(result: AuditResult, root: Path, tool_count: int) -> None:
     result.settle(
         "nav-footer",
         nav_footer_problems(root, tool_count),
-        "nav and footer match on the pages that have both, and sponsor.html matches the frozen snapshot",
+        "nav and footer match on the pages that have both",
     )
     result.settle("submit-links", submit_link_problems(root), "Submit a tool links resolve and the form endpoint is present")
     result.settle("scroll-arrows", scroll_problems(root), "app.js creates the buttons and styles.css keeps them")
@@ -565,18 +562,17 @@ def form_field_problems(root: Path) -> list[str]:
 
 def stripe_file_problems(root: Path) -> list[str]:
     submit = _read(root, "submit.html")
-    sponsor = _read(root, "sponsor.html")
     acp = _read(root, ".well-known/acp.json")
     store = _read(root, "bot-store/index.html")
     templates = _read(root, "bot-templates/index.html")
     problems = []
-    if not sponsor:
-        problems.append("sponsor.html is missing")
+    if (root / "sponsor.html").is_file():
+        problems.append("sponsor.html is still published")
     if not acp:
         problems.append(".well-known/acp.json is missing")
     for label, url in DIRECTORY_STRIPE.items():
-        if url not in submit or url not in sponsor or url not in acp:
-            problems.append(f"{label} is not wired in submit.html, sponsor.html, and acp.json")
+        if url not in submit or url not in acp:
+            problems.append(f"{label} is not wired in submit.html and acp.json")
     for label, url in BOT_STRIPE.items():
         if url not in store or url not in templates or url not in acp:
             problems.append(f"{label} is not wired in bot-store, bot-templates, and acp.json")
@@ -873,9 +869,9 @@ def predeploy(root: Path) -> AuditResult:
             "in-memory preview has the artifact counts, Stripe links, and dark wordmark",
         )
     script_problems = []
-    for rel in ("index.html", "submit.html", "sponsor.html"):
+    for rel in ("index.html", "submit.html"):
         script_problems.extend(inline_script_problems(rel, _read(root, rel)))
-    result.settle("inline-scripts", script_problems, "node --check passed on index, submit, and sponsor")
+    result.settle("inline-scripts", script_problems, "node --check passed on index and submit")
     key, key_problems = indexnow_key_problems(root)
     detail = f"{key}.txt matches its body; api.indexnow.org was not called" if key else "key file checked"
     result.settle("indexnow-file", key_problems, detail)

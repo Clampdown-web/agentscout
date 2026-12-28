@@ -18,8 +18,9 @@ assert taken == {}, taken
 assert all(not s["url"] and not s["logo"] for s in cfg["slots"])
 
 css = open("styles.css").read()
-# sponsor.html is now a noindex redirect to submit.html. Rail CSS lives in styles.css.
-_sp = open("sponsor.html").read()
+# Pricing lives on submit.html. /sponsor.html is a Cloudflare 301, not a published page.
+assert not os.path.exists("sponsor.html")
+assert "/sponsor.html /submit.html 301" in open("_redirects").read()
 assert "sp-tape-pulse" not in css
 # TASK-67: 46px top-rail space reserved from first paint (no refresh jump),
 # cleared atomically by .has-sp-tape.
@@ -60,22 +61,16 @@ for s in cfg["slots"]:
         assert s["url"] in js and s["logo"] in js, s["id"]
 
 page = open("submit.html").read()
-sponsor_page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $39/month",
-               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
+               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}",
+               'id="tier-free"', 'id="tier-fast-track"', 'id="tier-category-pin"',
+               'id="tier-sponsor"', 'id="sponsor-rail"',
+               "#tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#sponsor-rail,#rail-slots{scroll-margin-top:120px}"]:
     assert needle in page, needle
-# sponsor.html is a clean redirect to submit.html.
-for needle in [
-    '<meta http-equiv="refresh" content="0;url=submit.html">',
-    '<link rel="canonical" href="https://agentscouthq.com/submit.html">',
-    '<meta name="robots" content="noindex,follow">',
-    'location.replace("submit.html" + (location.hash || ""))',
-    'Continue to AgentScout Pricing &amp; Submissions',
-]:
-    assert needle in sponsor_page, needle
-assert 'id="rail-slots"' not in sponsor_page and 'id="sponsor-ad-policy"' not in sponsor_page
-for gone in ("$149", "$349", "$499", "Sponsored Guide Mention", "Monthly Sitewide Sponsor", "Launch Month Bundle"):
-    assert gone not in sponsor_page, gone
+assert "30-day review" in page
+assert "10-day review" not in page
+assert "4-Tier" not in page
+assert "5-Tier Launch & Placement Visibility Map" in page
 assert page.count("Take this slot") == 6
 assert "rail-slot taken" not in page and ">Taken<" not in page
 # Live $39/month per-slot Stripe Payment Links (Dec 27, 2026, TASK-79).
@@ -134,7 +129,7 @@ for sid in ("T1", "T2", "T3", "B1", "B2", "B3"):
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20" not in page
 assert "until the checkout link is live" not in page
 # No placeholder checkout URLs anywhere in the rail config, page, or renderer.
-for f in ("data/sponsor_rail.json", "sponsor.html", "submit.html", "build_sponsor_rail.py", "app.js"):
+for f in ("data/sponsor_rail.json", "submit.html", "build_sponsor_rail.py", "app.js"):
     txt = open(f).read().lower()
     for bad in ("buy.stripe.com/placeholder", "buy.stripe.com/test", "checkout_url_here", "stripe_placeholder"):
         assert bad not in txt, (f, bad)
@@ -208,15 +203,13 @@ assert "https://agentscouthq.com/ad-policy.html" in sitemap
 assert "https://agentscouthq.com/privacy.html" in sitemap
 assert "https://agentscouthq.com/refunds.html" in sitemap
 # No mock-up placeholder sponsors anywhere in the rails.
-for f, txt in (("app.js", js), ("sponsor.html", sponsor_page), ("submit.html", page), ("data/sponsor_rail.json", open("data/sponsor_rail.json").read())):
+for f, txt in (("app.js", js), ("submit.html", page), ("data/sponsor_rail.json", open("data/sponsor_rail.json").read())):
     for bad in ("TestMu", "StaticBox", "testmu-embody", "assets/logos/staticbox"):
         assert bad not in txt, (f, bad)
 fb = js[js.index("var FALLBACK="):js.index("];", js.index("var FALLBACK="))]
 assert fb.count('name:""') == 6, fb
-# Existing submit elements preserved. The redirect keeps the active checkout URLs for the audit.
-for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01"]:
-    assert needle in sponsor_page, needle
-for needle in ["buy.stripe.com", 'id="free-form"', 'id="sf"']:
+# Existing submit elements preserved, including the active checkout URLs.
+for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01", 'id="free-form"', 'id="sf"']:
     assert needle in page, needle
 
 # TASK-79: $39/month + Fast-Track everywhere, no stale $150/Emerald copy.
@@ -233,7 +226,7 @@ for needle in ["MONTHLY + FAST-TRACK", "Recurring · cancel anytime",
 assert rail_slice.count("MONTHLY + FAST-TRACK") == 6
 assert "price_usd:39" in js and 'category:""' in js and "s.category" in js
 assert '"/month + FAST-TRACK"' in js
-for f, txt in (("submit.html", page), ("sponsor.html", sponsor_page), ("refunds.html", refunds),
+for f, txt in (("submit.html", page), ("refunds.html", refunds),
                ("app.js", js), ("build_sponsor_rail.py", open("build_sponsor_rail.py").read())):
     assert "$150" not in txt and "Emerald" not in txt, f
 
@@ -291,11 +284,9 @@ assert morning_audit.frozen_nav_problems(Path(".")) == []
 before = open("submit.html").read()
 build_sponsor_rail.refresh()
 assert open("submit.html").read() == before
-before_redirect = open("sponsor.html").read()
 import build_sponsor
-build_sponsor.write_redirect()
-assert open("sponsor.html").read() == before_redirect
-assert build_sponsor.is_redirect_page(before_redirect)
+assert not hasattr(build_sponsor, "write_redirect")
+assert not os.path.exists("sponsor.html")
 os.environ["NO_PAGEFIND"] = "1"
 import build_tasks
 before_policy = open("ad-policy.html").read()

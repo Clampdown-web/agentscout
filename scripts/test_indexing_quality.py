@@ -125,7 +125,7 @@ def check_built_tree():
     print(f"built-tree sitemap ok: {len(locs)} locs, {len(stories)} story pages, {len(nonkept)} non-kept alternatives, "
           f"20/20 kept alternatives, sponsor out, {len(hubs)} monthly hubs")
 
-    assert _noindex(ROOT / "sponsor.html"), "sponsor.html has no noindex meta"
+    assert not (ROOT / "sponsor.html").exists(), "sponsor.html should not be published"
     story_files = sorted(p for p in (ROOT / "news").glob("*/*/*.html") if p.name != "index.html")
     assert story_files, "no built news story pages found"
     bad = [str(p.relative_to(ROOT)) for p in story_files if _noindex(p)]

@@ -46,7 +46,7 @@ def su(u):
 # Sitemap seed (Nov 18 2026, indexing hygiene): HTML pages and directory URLs only.
 # feed.xml, llms.txt and llms-full.txt stay published for readers and AI crawlers
 # but are not sitemap URLs, so every <loc> ends in .html or /.
-SITEMAP_SEED=["","new.html","quiz.html","generate.html","sponsor.html","how-it-started.html","mcp-test-report.html","ai-visibility-check.html","toolkit.html","launches/"]
+SITEMAP_SEED=["","new.html","quiz.html","generate.html","how-it-started.html","mcp-test-report.html","ai-visibility-check.html","toolkit.html","launches/"]
 # Paid placements (Nov 18 2026, indexing hygiene): outbound links to these tools' own
 # hosts carry rel="sponsored" (Google paid-link disclosure). The list lives in
 # data/sponsored_links.json so later tasks can reuse it.
@@ -162,7 +162,7 @@ def indexable_extra_urls():
                 out.append(B + rel)
     return out
 def sitemap_drop(u):
-    """True when a URL must not appear in sitemap.xml: sponsor.html.
+    """True when a URL must not appear in sitemap.xml: the retired sponsor.html path.
     News stories, monthly hubs, and alternatives pages stay. Redirect stubs are
     left out by the writers that emit them, not by this filter."""
     return u==B+"sponsor.html"
@@ -452,7 +452,7 @@ def publish_tool_pages(tools):
 
     Strips noindex from those pages and adds any missing URLs to sitemap.xml.
     Does not read index_hold.json, index_admit.json, or data/noindex_list.json.
-    Does not change sponsor.html or any page outside tools/.
+    Does not change any page outside tools/.
     """
     import os
     rows=[x for x in (tools or []) if isinstance(x,dict) and x.get("slug")]
@@ -1228,7 +1228,7 @@ def seo(t,urls):
     f"- [sitemap.xml]({B}sitemap.xml) carries a per-page lastmod.","",
     "## Machine-readable catalog","",f"- [llms-full.txt]({B}llms-full.txt): single-file Markdown context with category comparison tables and all {_nm:,} link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)",f"- [api/tools.json]({B}api/tools.json): full catalog with counts and check date",f"- [tools.json]({B}tools.json): same tools in the site's internal format",f"- [api/products.json]({B}api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json]({B}.well-known/acp.json))",f"- [.well-known/ai-plugin.json]({B}.well-known/ai-plugin.json): AI plugin manifest with prompt-engineered model instructions",f"- [openapi.json]({B}openapi.json) & [openapi.yaml]({B}openapi.yaml): OpenAPI 3.1 JSON & YAML descriptions of the feeds under /api/ (also at [.well-known/openapi.json]({B}.well-known/openapi.json) and [.well-known/openapi.yaml]({B}.well-known/openapi.yaml))",f"- [manifest.json]({B}manifest.json): Web app brand manifest with icons and theme colors",f"- [.well-known/mcp.json]({B}.well-known/mcp.json): MCP server card pointing to https://mcp.agentscouthq.com/mcp",f"- [.well-known/agent-card.json]({B}.well-known/agent-card.json): agent card describing this directory (also at /.well-known/agent.json)",f"- [sitemap.xml]({B}sitemap.xml): all public pages",f"- [feed.xml]({B}feed.xml): RSS 2.0 of the latest tools and agent news","",
     "## Key pages","",f"- [MCP server pricing table]({B}mcp/pricing.html): every MCP server's stated pricing, dated, with change history",f"- [MCP server status]({B}mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history",f"- [Link-check status]({B}status.json): last-checked time, live or down status, and check history for every MCP server",f"- [AgentScout MCP server]({B}mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance",f"- [MCP servers category]({B}categories/mcp-servers.html): {_nm:,} tools",f"- [New tools, last 30 days]({B}new.html)",f"- [AI agent news]({B}news/): daily AI agent and MCP news stories with sources",f"- [Free AI agent tools]({B}free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory",f"- [Free AI image generator]({B}generate.html): no sign-up image generator","",
-    "## Browse","",f"- [Directory]({B}#directory)",f"- [Compare]({B}compare/)",f"- [Leaderboard]({B}leaderboard/): tools ranked by visitor ratings, reviews and GitHub stars",f"- [Badges]({B}badges.html)",f"- [Submit a tool]({B}submit.html)",f"- [Pricing & submissions]({B}submit.html): Free Community Listing ($0 forever, 10-day review at {B}submit.html#free-form), Fast-Track + 7-Day Launch Boost ($15 one-time at https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e), Sponsor Rail + Fast-Track ($39/month at {B}submit.html#rail-slots), 30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time at https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00), and 1-Week Sitewide Sponsor + Newsletter Top Slot ($99 (1 week) at https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01) via Stripe or X Money (@clampdown19)",f"- [About AgentScout]({B}about.html): what AgentScout is, how tools are picked and checked",f"- [Privacy policy]({B}privacy.html)",f"- [Refund policy]({B}refunds.html): $15 fast-track, sponsorships, and Bot Store downloads. Email support@agentscouthq.com.","","## Categories",""]
+    "## Browse","",f"- [Directory]({B}#directory)",f"- [Compare]({B}compare/)",f"- [Leaderboard]({B}leaderboard/): tools ranked by visitor ratings, reviews and GitHub stars",f"- [Badges]({B}badges.html)",f"- [Submit a tool]({B}submit.html)",f"- [Pricing & submissions]({B}submit.html): Free Community Listing ($0 forever, 30-day review at {B}submit.html#free-form), Fast-Track + 7-Day Launch Boost ($15 one-time at https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e), Sponsor Rail + Fast-Track ($39/month at {B}submit.html#rail-slots), 30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time at https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00), and 1-Week Sitewide Sponsor + Newsletter Top Slot ($99 (1 week) at https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01) via Stripe or X Money (@clampdown19)",f"- [About AgentScout]({B}about.html): what AgentScout is, how tools are picked and checked",f"- [Privacy policy]({B}privacy.html)",f"- [Refund policy]({B}refunds.html): $15 fast-track, sponsorships, and Bot Store downloads. Email support@agentscouthq.com.","","## Categories",""]
     L+=[f"- [{c}]({B}categories/{catslug(c)}.html): {n} tool{'s' if n!=1 else ''}" for c,n in cats.most_common()]
     import glob as _gpk
     _packs=sorted(_gpk.glob("bot-store/*/index.html"))

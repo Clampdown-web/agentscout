@@ -1,14 +1,10 @@
 """Generates use-case tags, slugs and static detail pages from tools.json."""
 import subprocess as _sp,sys as _sys; _sp.run([_sys.executable,'scripts/update_latest_issue.py'])  # newsletter Latest issue (Oct 20 2026)
 import os
-# TASK-26 (Dec 5 2026): sponsor.html is hand-written and frozen. Snapshot it before any pass runs, and put the exact bytes back when the
-# process exits (registered before build_extras is imported, so it runs after every other exit hook), then refresh only its marked stat boxes.
+# Pricing lives on submit.html. sponsor.html is not published. The exit hook
+# refreshes saved audience stats, the submit rail, and the homepage/menu cards.
 import atexit as _atx_sp
-_SP_BYTES = open("sponsor.html", "rb").read() if os.path.exists("sponsor.html") else None
 def _restore_sponsor():
-    if _SP_BYTES is None or os.environ.get("SPONSOR_REBUILD") == "1":
-        return
-    open("sponsor.html", "wb").write(_SP_BYTES)
     try:
         import build_sponsor_stats; build_sponsor_stats.refresh()
     except Exception as _e:
@@ -614,9 +610,7 @@ import build_recent
 build_recent.build(t)
 
 import build_sponsor
-# sponsor.html is frozen (Oct 20 2026): rebuilt only when missing or SPONSOR_REBUILD=1, and restored byte-for-byte at the end of the
-# build so sitewide passes (asset versions, nav, footer, live stats) never touch the hidden page.
-build_sponsor.page(t)  # public sponsor & packages page (sponsor.html)
+build_sponsor.page(t)  # refresh api/metrics.json; pricing cards are written on submit.html
 import build_bot_templates; build_bot_templates.run()  # extra Bot templates from data/bot-templates-extra.json (Oct 21 2026)
 import build_prompts; build_prompts.run()  # /prompts/ library from data/prompts.json (Nov 18 2026)
 import build_tasks
@@ -665,7 +659,7 @@ _baeo_counts.write_llms_full(t)
 import build_openapi as _bapi_counts
 _bapi_counts.build_commerce_files(json.load(open("api/tools.json", encoding="utf-8")))
 build_sponsor.page(t)
-build_tasks.sitewide(t)  # sponsor.html was just rewritten; put the shared scripts back
+build_tasks.sitewide(t)  # submit.html was just rewritten; put the shared scripts back
 if _sp.run([_sys.executable,"scripts/check_relevance.py","--strict","--write"]).returncode: print("BUILD FAILED: relevance check (see data/relevance_report.json)"); _sys.exit(1)
 
 # Tool pages stay indexable. Kagi Search (tool id 5699) stays noindex,follow
@@ -705,7 +699,7 @@ def _quality_finish():
     build_quality.inject(t)
     # Those two generators run after sitewide and write the pre-bump script tags.
     # Put the shared scripts and the current cache-bust back before the build exits.
-    for f in ("sponsor.html", "submit.html"):
+    for f in ("submit.html",):
         s = open(f, encoding="utf-8").read()
         d = "../" * f.count("/")
         s = build_tasks.ensure_shared_scripts(f, s, d)
@@ -718,7 +712,7 @@ def _quality_finish():
         # leave the template's older policy in place.
         s = _csp.harden(s, f)
         open(f, "w", encoding="utf-8").write(s)
-    # submit and sponsor are rewritten after the footer pass, so put the Popular lists line back.
+    # submit is rewritten after the footer pass, so put the Popular lists line back.
     import build_intlinks
     build_intlinks.apply_footer_line()
     # submit_page/sponsor.page run after the main nav unify and would otherwise

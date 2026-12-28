@@ -742,11 +742,11 @@ MCP_TOOLS=[("search_tools","Search by keyword, with optional category, pricing (
            ("get_tool","Full listing for one tool by its slug: features, platforms, GitHub repo and stars, AgentScout page."),
            ("list_categories","Every category with its tool count and page link."),
            ("best_for_task","Describe a task in plain words and get the most relevant tools, with optional pricing, open-source and runs_locally filters."),
-           ("list_packages","List AgentScout's 4 maker listing & sponsorship tiers ($0 Free, $15 Fast-Track, $49 30-Day Category Pin, $99 1-Week Sponsor) with direct Stripe Checkout URLs, plus the Made by AgentScout pre-trained bot catalog.")]
+           ("list_packages","List AgentScout's 5 maker listing & sponsorship tiers ($0 Free with a 30-day review, $15 Fast-Track, $39/mo Sponsor Rail, $49 30-Day Category Pin, $99 1-Week Sponsor) with direct Stripe Checkout URLs, plus the Made by AgentScout pre-trained bot catalog.")]
 LOCAL_LINE="Optional runs_locally filter on search_tools and best_for_task: offline (runs fully on your own machine), self_hosted_or_offline (also tools you can deploy on your own server) or any. Each result has a data_locality label inferred from its listing; verify with the vendor before relying on it for compliance."
 LIST_PACKAGES_DESC = (
-    "List AgentScout's 4 maker listing packages ($0, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, "
-    "$49 category pin, $99 1-week sponsor), and the Made by AgentScout pre-trained bot lineup."
+    "List AgentScout's 5 maker listing packages ($0 with a 30-day review, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, "
+    "$39/mo Sponsor Rail, $49 category pin, $99 1-week sponsor), and the Made by AgentScout pre-trained bot lineup."
 )
 
 def scrub_live_tool_copy(doc):

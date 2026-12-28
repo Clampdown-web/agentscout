@@ -58,7 +58,7 @@ Only the live audit is retried. It is the network fetch. On failure the pipeline
 
 ## Sponsor page stats bar
 
-`sponsor.html` is hand-written and frozen. `build_sponsor.build()` returns early, and `build_site.py` saves the page's exact bytes before any pass runs and writes them back when the process exits (an exit hook registered before every other one), so no sitewide pass (GA snippet, nav, footer, meta, cache-bust) changes it. To change the page body, edit the file by hand in a pull request. The one exception is `build_sponsor_stats.py`, run by that exit hook after the bytes are restored (and from the early return in `build_sponsor.build()`). It rewrites only the five boxes marked `<div class="metric" data-stat="…">` and the date in `<span data-stat="asof">`. A source that is missing keeps its last value and date (kept in `sponsor_page_stats.json`); nothing is estimated.
+Pricing lives on `submit.html`. `build_sponsor.build()` refreshes `api/metrics.json` and does not write `sponsor.html`. The `build_site.py` exit hook runs `build_sponsor_stats.py`, which saves the latest visits, followers, tool, MCP, and sitemap counts in `sponsor_page_stats.json` and refreshes the homepage, menu, and submit cards. A source that is missing keeps its last value and date; nothing is estimated.
 
 | Box | Source | How it refreshes |
 |---|---|---|
@@ -70,4 +70,4 @@ Only the live audit is retried. It is the network fetch. On failure the pipeline
 
 `python3 scripts/test_sponsor_stats.py` checks that only the marked boxes change and that a second run changes nothing.
 
-The pre-publish audit does not skip `sponsor.html`. Its header links and footer links (href and text) are stored in `data/frozen_nav_snapshots.json`, and any difference fails the audit. Body wording is not part of that snapshot.
+The pre-publish audit fails if `sponsor.html` is published again. `/sponsor.html` is a Cloudflare Pages 301 to `/submit.html` in `_redirects`.

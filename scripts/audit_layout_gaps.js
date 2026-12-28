@@ -23,7 +23,6 @@ const pages=[
 ["store","/bot-store/index.html"],
 ["templates","/bot-templates/index.html"],
 ["submit","/submit.html"],
-["sponsor","/sponsor.html"],
 ["badges","/badges.html"],
 ["about","/about.html"],
 ["privacy","/privacy.html"],

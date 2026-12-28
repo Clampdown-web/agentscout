@@ -85,9 +85,9 @@ PAGE_HEADER_FRAGMENTS = {
 
 PAGES = (
     {"path": "/", "title": ("AgentScout", "AI Agent"), "canonical": f"{SITE}/", "fast_track": True},
-    # Phase 2 dropped the body promo on /mcp/. The $15 link stays required on /, /submit, /sponsor.html, and /best/.
+    # Phase 2 dropped the body promo on /mcp/. The $15 link stays required on /, /submit, and /best/.
     {"path": "/mcp/", "title": ("Best MCP Servers", "AgentScout"), "canonical": f"{SITE}/mcp/", "fast_track": False},
-    # Tool pages post-#102 link to Get Featured /sponsor.html; Stripe Fast-Track lives on sponsor/home/etc.
+    # Tool pages post-#102 link to Get Featured /submit.html; Stripe Fast-Track lives on submit/home/etc.
     {"path": "/tools/zed.html", "title": ("Zed", "AgentScout"), "canonical": f"{SITE}/tools/zed.html", "fast_track": False},
     {"path": "/tools/crewai.html", "title": ("CrewAI", "AgentScout"), "canonical": f"{SITE}/tools/crewai.html", "fast_track": False},
     {"path": "/tools/cursor.html", "title": ("Cursor", "AgentScout"), "canonical": f"{SITE}/tools/cursor.html", "fast_track": False},
@@ -98,7 +98,6 @@ PAGES = (
         "fast_track": True,
         "turnstile": True,
     },
-    {"path": "/sponsor.html", "title": ("Sponsor", "AgentScout"), "canonical": f"{SITE}/submit.html", "fast_track": True},
     {"path": "/best/", "title": ("Best AI Agent Tools", "AgentScout"), "canonical": f"{SITE}/best/", "fast_track": True},
     {
         "path": "/best/ai-coding-agents.html",

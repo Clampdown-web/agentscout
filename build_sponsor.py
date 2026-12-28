@@ -1,6 +1,6 @@
-"""Sponsor / Featured Packages page (sponsor.html) + shared live metrics (`api/metrics.json`) + reusable 4-tier package cards.
-Noindex, out of sitemap.xml (TASK-18 indexing quality, Nov 18 2026): the page still
-exists for makers who have the link, but it is not an indexed landing page."""
+"""Shared live metrics (`api/metrics.json`) + reusable 5-tier package cards for submit.html.
+Pricing and submissions live on submit.html. /sponsor.html is not generated; Cloudflare
+Pages `_redirects` sends that path to submit.html."""
 import json, html, os, glob, re
 from datetime import datetime
 import pacific
@@ -83,13 +83,13 @@ def load_metrics(t):
     return metrics
 
 def packages_grid(t, m=None, on_submit=False):
-    """Reusable 4-tier visual pricing cards (`2x2` grid on desktop, `1x4` on mobile) for /sponsor.html and /submit.html."""
+    """Reusable 5-tier visual pricing cards (`2x2` grid on desktop, `1x4` on mobile) for /submit.html."""
     if m is None:
         m = load_metrics(t)
     free_href = "#free-form" if on_submit else "submit.html#free-form"
     free_label = "Jump to Free Submit Form ↓" if on_submit else "Submit Free ($0) →"
     return f'''<div class="pkg-grid" id="packages">
-    <div class="pkg-card" data-pkg-card="free">
+    <div class="pkg-card" id="tier-free" data-pkg-card="free">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>✓ 100% Free Forever</span>
@@ -98,7 +98,7 @@ def packages_grid(t, m=None, on_submit=False):
         <div class="pkg-price"><span class="pkg-amt">$0</span><span class="pkg-per">forever · no card required</span></div>
         <p class="pkg-sub">Get your AI agent tool or MCP server indexed in the public AgentScout directory at zero cost.</p>
         <ul class="pkg-list">
-          <li><span class="pkg-chk">✓</span><span><b>10-day review:</b> Every link and description verified by our editorial team</span></li>
+          <li><span class="pkg-chk">✓</span><span><b>30-day review:</b> Every link and description verified by our editorial team</span></li>
           <li><span class="pkg-chk">✓</span><span><b>Permanent <code style="font-size:12.5px">/tools/&lt;slug&gt;.html</code> page</b> with full <code style="font-size:12.5px">SoftwareApplication</code> JSON-LD schema, submitted to Google via our sitemap, and pinged to Bing and IndexNow.</span></li>
           <li><span class="pkg-chk">✓</span><span><b>AI &amp; MCP discovery:</b> Listed in <code style="font-size:12.5px">llms.txt</code> and searchable via our MCP server (<code style="font-size:12.5px">com.agentscouthq/directory</code>)</span></li>
           <li><span class="pkg-chk">✓</span><span><b><code style="font-size:12.5px">✓ Submitted by maker</code> badge:</b> Plus free embeddable README / website badge &amp; free edits anytime</span></li>
@@ -109,7 +109,7 @@ def packages_grid(t, m=None, on_submit=False):
       </div>
     </div>
 
-    <div class="pkg-card pkg-fast" data-pkg-card="fast_29">
+    <div class="pkg-card pkg-fast" id="tier-fast-track" data-pkg-card="fast_29">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>⚡ FAST-TRACK LAUNCH · $15 ONE-TIME</span>
@@ -118,7 +118,7 @@ def packages_grid(t, m=None, on_submit=False):
         <div class="pkg-price"><span class="pkg-amt">$15</span><span class="pkg-per">one-time · 7-day featured boost</span></div>
         <p class="pkg-sub">Skip the review queue today, get a 7-day featured launch pin, and launch to builders on X.</p>
         <ul class="pkg-list">
-          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Same-day priority review:</b> Skip the 10-day queue and go live in our very next batch today</span></li>
+          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Same-day priority review:</b> Skip the 30-day queue and go live in our very next batch today</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>7-day featured launch pin:</b> Latest tools (<a href="new.html">/new.html</a>) + category Featured pin for 7 full days</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Full profile enrichment:</b> Custom FAQ Page schema + pros/cons &amp; pricing breakdown written from your docs</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Launch post on X:</b> Dedicated launch post on <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> and <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> with a branded launch visual or product artwork alongside your launch threads</span></li>
@@ -132,7 +132,7 @@ def packages_grid(t, m=None, on_submit=False):
       </div>
     </div>
 
-    <div class="pkg-card pkg-featured" data-pkg-card="featured_49">
+    <div class="pkg-card pkg-featured" id="tier-category-pin" data-pkg-card="featured_49">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg>★ MOST POPULAR · BEST VALUE · $49 ONE-TIME</span>
@@ -154,7 +154,7 @@ def packages_grid(t, m=None, on_submit=False):
       </div>
     </div>
 
-    <div class="pkg-card pkg-vip" data-pkg-card="sponsor_99">
+    <div class="pkg-card pkg-vip" id="tier-sponsor" data-pkg-card="sponsor_99">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>🔥 1 EXCLUSIVE SLOT · 7 DAYS · $99 ONE-TIME</span>
@@ -197,81 +197,18 @@ def live_metrics_script(d="", catalog=True):
         f'fetch("{d}api/metrics.json",{{cache:"no-cache"}}).then(function(r){{return r.ok?r.json():null}}).then(function(m){{if(!m)return;if(m.tools_count)setAll("[data-live-tools]",fmt(m.tools_count));if(m.mcp_servers_count)setAll("[data-live-mcp]",fmt(m.mcp_servers_count));if(m.categories_count)setAll("[data-live-cats]",fmt(m.categories_count));if(m.indexed_pages_count)setAll("[data-live-pages]",fmt(floorK(m.indexed_pages_count))+"+");if(m.x_clampdown19_followers)setAll("[data-live-clampdown]",fmt(m.x_clampdown19_followers)+"+");if(m.x_combined_followers)setAll("[data-live-x-followers]",fmt(m.x_combined_followers)+"+");if(m.pageviews_30d)setAll("[data-live-pv30]",fmt(m.pageviews_30d)+"+");if(m.weekly_page_views)setAll("[data-live-pv7]",fmt(m.weekly_page_views)+"+");if(m.updated_display)setAll("[data-live-updated]",m.updated_display);}}).catch(function(){{}});{tail}}})()</script>'
     )
 
-REDIRECT_HTML = """<!doctype html>
-<html lang="en"><head>
-<meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.agentscouthq.com https://votes.agentscouthq.com https://agentscout-image.agentscouthq.workers.dev https://agentscout.beehiiv.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; frame-src https://challenges.cloudflare.com https://agentscout.beehiiv.com; object-src 'none'; base-uri 'self'; form-action 'self' https://agentscout.beehiiv.com">
-<meta name="referrer" content="strict-origin-when-cross-origin">
-<meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Sponsor · AgentScout Pricing &amp; Submissions</title>
-<meta name="robots" content="noindex,follow">
-<meta http-equiv="refresh" content="0;url=submit.html">
-<link rel="canonical" href="https://agentscouthq.com/submit.html">
-<script>location.replace("submit.html" + (location.hash || ""))</script>
-<script src="https://analytics.ahrefs.com/analytics.js" data-key="2gidVjTCm6uEqYs8/OXvyg" async></script></head><body>
-<header>
-<a href="https://agentscouthq.com/">AgentScout</a>
-<a href="/submit.html">Submit a tool</a>
-<a href="/submit.html#free-form">Free listing form</a>
-</header>
-<main>
-<h1>Get listed for free</h1>
-<p><a href="submit.html">Continue to AgentScout Pricing &amp; Submissions</a></p>
-<!-- Daily builds refresh homepage, menu, and submit audience stats from sponsor_page_stats.json. -->
-<!-- Pricing copy, including $15 Fast-Track Latest tools placement, lives on submit.html. This file stays a noindex redirect. -->
-<!-- Newsletter #1 Top Slot is first-come, first-served. -->
-</main>
-<footer>
-<nav>
-<a href="/submit.html">Submit a tool</a>
-<a href="/refunds.html">Refunds</a>
-<a href="/about.html">About</a>
-<a href="/privacy.html">Privacy</a>
-<a href="https://x.com/AgentScoutHQ">@AgentScoutHQ</a>
-<a href="https://x.com/clampdown19">@clampdown19</a>
-<a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>
-</nav>
-</footer>
-<!-- Active directory checkout links stay wired for the pre-publish audit:
-https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e
-https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00
-https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01
--->
-</body></html>
-"""
-
-
-def is_redirect_page(html):
-    return (
-        'http-equiv="refresh"' in html
-        and 'content="0;url=submit.html"' in html
-        and 'rel="canonical" href="https://agentscouthq.com/submit.html"' in html
-        and 'location.replace("submit.html"' in html
-    )
-
-
-def write_redirect():
-    """Keep /sponsor.html as a noindex redirect to the pricing and submit page."""
-    open("sponsor.html", "w", encoding="utf-8").write(REDIRECT_HTML)
-
-
 def build(t):
-    # Pricing and submissions now live on submit.html. Morning builds must keep
-    # sponsor.html as this redirect and must not regenerate the old sponsor page.
+    # Pricing cards are written by build_tasks.submit_page. This builder only
+    # refreshes api/metrics.json and must not write sponsor.html.
     load_metrics(t)
-    if os.path.exists("sponsor.html") and os.environ.get("SPONSOR_REBUILD") != "1":
-        current = open("sponsor.html", encoding="utf-8").read()
-        if is_redirect_page(current):
-            return
-    write_redirect()
-    print("sponsor.html redirect written")
+    if os.path.exists("sponsor.html"):
+        os.remove("sponsor.html")
     return
-
 
 
 if __name__ == "__main__":
     build(json.load(open("tools.json")))
-    print("sponsor.html + api/metrics.json built")
+    print("api/metrics.json built")
 
 
 def tiers_html(m, on_submit=False):
@@ -306,7 +243,7 @@ def apply_bar(enabled=False):
     rx = re.compile(re.escape(BAR_START) + ".*?" + re.escape(BAR_END), re.S)
     n = 0
     for f in glob.glob("**/*.html", recursive=True):
-        if f in ("outreach-tracker.html", "sponsor.html") or f.startswith(("app/", "node_modules/", "preview/")):
+        if f in ("outreach-tracker.html",) or f.startswith(("app/", "node_modules/", "preview/")):
             continue
         s2 = open(f, errors="ignore").read()
         o = s2

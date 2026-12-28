@@ -23,26 +23,26 @@ STATE = {"followers": {"clampdown19": 10, "agentscouthq": 2, "as_of": "2026-12-0
          "mcp_live": {"count": 5, "as_of": "2026-12-01"}, "visits": {"avg7": 400, "as_of": "2026-12-01"}}
 
 def _real_page():
-    """sponsor.html is a redirect; stats refresh must leave it unchanged."""
+    """sponsor.html is unpublished; /sponsor.html redirects to submit.html."""
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    s = open(os.path.join(root, "sponsor.html"), encoding="utf-8").read()
-    assert 'http-equiv="refresh"' in s and "submit.html" in s
-    assert "$149" not in s and "$349" not in s and "$499" not in s
-    return s
+    assert not os.path.exists(os.path.join(root, "sponsor.html"))
+    redirects = open(os.path.join(root, "_redirects"), encoding="utf-8").read()
+    assert "/sponsor.html /submit.html 301" in redirects
+    return open(os.path.join(root, "submit.html"), encoding="utf-8").read()
 
 def run():
     real = _real_page()
     d = tempfile.mkdtemp(); os.chdir(d); os.makedirs("data", exist_ok=True)
-    open("sponsor.html", "w").write(PAGE)
+    open("submit.html", "w").write(PAGE)
     json.dump(STATE, open("sponsor_page_stats.json", "w"))
     open("sitemap.xml", "w").write("<urlset>" + "".join(f"<url><loc>https://x/tools/t{i}.html</loc></url>" for i in range(4)) + "<url><loc>https://x/</loc></url></urlset>")
     json.dump({"catalog": {"live": 3, "mcp_last_checked": "2026-12-02 04:00"}}, open("status.json", "w"))
     tools = [{"category": "MCP servers"}, {"category": "MCP servers"}, {"category": "x"}, {"category": "x"}]
     b.FEED = os.path.join(d, "feed.json"); b.TRACKERS = ()
     b.DAILY_DIR = os.path.join(d, "no-daily-traffic")  # box notes must not leak into the feed tests
-    b.PAGE = "sponsor.html"
+    b.PAGE = "submit.html"
     # 1. no feed and no tracker: visits and followers keep their old values and dates
-    assert b.refresh(tools); s = open("sponsor.html").read()
+    assert b.refresh(tools); s = open("submit.html").read()
     assert "About 400" in s and "average about 400, as of Dec 2, 2026" in s, s  # TASK-53 synced date = newest stat (mcp Dec 2)
     assert "@clampdown19 10 and @AgentScoutHQ 2, as of Dec 2, 2026." in s
     assert "<b>2</b><span>MCP servers tracked; 3 were live, as of Dec 2, 2026.</span>" in s
@@ -54,16 +54,16 @@ def run():
     assert s.count("Combined X followers are 12, almost all on @clampdown19 (10); @AgentScoutHQ has 2.") == 2
     # 2. a fresh feed updates visits (exact 7-day average headline)
     json.dump({"visits_7d_total": 2286, "days": 7, "as_of": "2026-12-04"}, open(b.FEED, "w"))
-    b.refresh(tools); s = open("sponsor.html").read()
+    b.refresh(tools); s = open("submit.html").read()
     assert "About 327" in s and "average about 327, as of Dec 4, 2026" in s and 'data-stat="asof">Dec 4, 2026<' in s
     assert s.count("As of Dec 4, 2026, Cloudflare shows about 327 visits a day, with a 7-day average of about 327.") == 2
     assert "about 300 visits" not in s and "about 318" not in s and FAQ not in s
     assert s.count("At about 300 visits a day, that is roughly 2,100 visits in a week") == 0
     assert s.count("At about 327 visits a day, that is roughly 2,289 visits in a week") <= 1
     # 3. idempotent
-    before = open("sponsor.html").read(), open("sponsor_page_stats.json").read()
+    before = open("submit.html").read(), open("sponsor_page_stats.json").read()
     assert b.refresh(tools) is False
-    assert before == (open("sponsor.html").read(), open("sponsor_page_stats.json").read())
+    assert before == (open("submit.html").read(), open("sponsor_page_stats.json").read())
     # 4. an older feed never overwrites a newer value; a bad feed fails loudly (TASK-41 guard)
     json.dump({"visits_7d_total": 1, "as_of": "2026-11-01"}, open(b.FEED, "w")); b.refresh(tools)
     json.dump({"visits_7d_total": "x", "as_of": "bad"}, open(b.FEED, "w"))
@@ -71,16 +71,16 @@ def run():
         b.refresh(tools); raise AssertionError("invalid feed must raise")
     except RuntimeError:
         pass
-    assert "average about 327" in open("sponsor.html").read()
+    assert "average about 327" in open("submit.html").read()
     # 5. nothing outside the marked boxes changed
-    s = open("sponsor.html").read()
+    s = open("submit.html").read()
     for keep in ('<p>Keep me. $99 <a href="https://buy.stripe.com/x">Pay</a></p>', "Keep this wording.</p>", "<p>Tail</p>"):
         assert keep in s
-    assert 'Continue to AgentScout Pricing' in real and "submit.html" in real
+    assert "submit.html" in real or 'id="tier-free"' in real
     # 6. a page without markers is left alone
     if os.path.exists(b.FEED):
         os.remove(b.FEED)
-    open("sponsor.html", "w").write("<html>old page</html>"); assert b.refresh(tools) is False
+    open("submit.html", "w").write("<html>old page</html>"); assert b.refresh(tools) is False
     # 7. CG-211: the evening daily-traffic notes feed the visits box; the values are saved in the repo state file,
     #    so a later run without /workspace/notes (CI) keeps them.
     daily = os.path.join(d, "daily"); os.makedirs(daily)
@@ -95,23 +95,23 @@ def run():
     }
     for k, v in notes.items():
         open(os.path.join(daily, k + ".md"), "w").write(v)
-    open("sponsor.html", "w").write(PAGE)
+    open("submit.html", "w").write(PAGE)
     json.dump(STATE, open("sponsor_page_stats.json", "w"))
     if os.path.exists(b.FEED):
         os.remove(b.FEED)
     b.DAILY_DIR = daily
     got = b._from_daily()
     assert got == {"avg7": 337, "daily": 545, "as_of": "2026-12-09", "note_day": "2026-12-10"}, got
-    b.refresh(tools); s = open("sponsor.html").read()
+    b.refresh(tools); s = open("submit.html").read()
     want = '<b>About 337</b><span>visits a day (Cloudflare). 545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 9, 2026.</span>'
     assert want in s and 'data-stat="asof">Dec 9, 2026<' in s, s
     assert json.load(open("sponsor_page_stats.json"))["visits"] == {"avg7": 337, "daily": 545, "as_of": "2026-12-09"}
     assert b.refresh(tools) is False
     b.DAILY_DIR = os.path.join(d, "no-daily-traffic")
-    assert b.refresh(tools) is False and want in open("sponsor.html").read(), "no notes dir: keep the saved values"
+    assert b.refresh(tools) is False and want in open("submit.html").read(), "no notes dir: keep the saved values"
     # an older manual feed never overrides the newer saved daily-note values
     json.dump({"visits_7d_total": 2286, "days": 7, "as_of": "2026-12-04"}, open(b.FEED, "w"))
-    b.refresh(tools); assert want in open("sponsor.html").read()
+    b.refresh(tools); assert want in open("submit.html").read()
     # a note with a gap in the 7 full days is not used (nothing estimated)
     b.DAILY_DIR = daily
     os.remove(os.path.join(daily, "2026-12-06.md"))  # Dec 5 still comes from the Dec 9 per-day list
@@ -165,9 +165,9 @@ def run():
     assert b._from_daily()["as_of"] == "2026-12-09"
     json.dump({"visits_7d_total": 1970, "days": 7, "as_of": "2026-12-10", "daily": 299}, open(b.FEED, "w"))
     assert b._visits({}) == {"avg7": 281, "daily": 299, "as_of": "2026-12-10"}, b._visits({})
-    open("sponsor.html", "w").write(PAGE)
+    open("submit.html", "w").write(PAGE)
     json.dump({"visits": {"avg7": 337, "daily": 545, "as_of": "2026-12-09"}}, open("sponsor_page_stats.json", "w"))
-    b.refresh(tools); s = open("sponsor.html").read()
+    b.refresh(tools); s = open("submit.html").read()
     assert "299 visits on Dec 10, 2026; 7-day average about 281, as of Dec 10, 2026." in s and 'data-stat="asof">Dec 10, 2026<' in s, s
     assert json.load(open("sponsor_page_stats.json"))["visits"] == {"avg7": 281, "daily": 299, "as_of": "2026-12-10"}
     # a feed without daily still works (no "visits on" sentence), and on a tie the evening note still wins
@@ -207,7 +207,7 @@ def run():
     assert b._visits({}) == {"avg7": 355, "daily": 274, "as_of": "2026-12-18",
                              "visits_30d": 15100, "visits_30d_as_of": "2026-12-18"}, b._visits({})
     json.dump({"visits": {"avg7": 355, "daily": 274, "as_of": "2026-12-18"}}, open("sponsor_page_stats.json", "w"))
-    open("sponsor.html", "w").write(PAGE); b.refresh(tools)
+    open("submit.html", "w").write(PAGE); b.refresh(tools)
     saved = json.load(open("sponsor_page_stats.json"))["visits"]
     assert saved["visits_30d"] == 15100 and saved["visits_30d_as_of"] == "2026-12-18", saved
     assert b.check_visits_guard()  # written state matches the feed: no stuck-stat alarm
@@ -253,8 +253,9 @@ def run():
     hero = b.hero_card(json.load(open("sponsor_page_stats.json")))
     today = b._day(b.datetime.now(b.PT))
     assert "14,840" in hero and f"Updated daily \u00b7 as of {today}" in hero, hero
-    # 14. sponsor.html is a redirect: refresh still writes state, and the repo feed is the CI fallback
-    open("sponsor.html", "w").write('<html><head><meta http-equiv="refresh" content="0;url=submit.html"></head></html>')
+    # 14. submit.html is unpublished: refresh still writes state, and the repo feed is the CI fallback
+    if os.path.exists("submit.html"):
+        os.remove("submit.html")
     json.dump({"visits": {"avg7": 528, "daily": 523, "as_of": "2026-12-26", "visits_30d": 10890, "visits_30d_as_of": "2026-12-26"},
                "followers": {"clampdown19": 2195, "agentscouthq": 22, "as_of": "2026-12-27T09:13:38-08:00"}},
               open("sponsor_page_stats.json", "w"))
@@ -270,7 +271,7 @@ def run():
     saved = json.load(open("sponsor_page_stats.json"))
     assert saved["visits"]["avg7"] == 565 and saved["visits"]["visits_30d"] == 11290, saved
     assert saved["followers"]["clampdown19"] == 2192 and saved["followers"]["agentscouthq"] == 22, saved
-    assert 'http-equiv="refresh"' in open("sponsor.html").read()
+    assert not os.path.exists("submit.html")
     home = ('<header class="hero"><div class="wrap"><span class="eyebrow">x</span><h1>AgentScout</h1>'
             '<p class="lede">y</p><!--hero-stats--><aside class="hero-stats">old</aside><!--/hero-stats-->'
             '<form class="spanel"></form></div></header>')

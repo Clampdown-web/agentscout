@@ -44,10 +44,10 @@ def check(name, got, want):
 
 
 def main():
-    # Cutover rule: before cutover -> +5d, on/after -> +10d.
+    # Cutover rule: before cutover -> +5d, on/after -> +30d.
     check("cutover before", publish_after_for(1000, 2000), 1000 + 5 * 86400)
-    check("cutover on", publish_after_for(2000, 2000), 2000 + 10 * 86400)
-    check("cutover after", publish_after_for(3000, 2000), 3000 + 10 * 86400)
+    check("cutover on", publish_after_for(2000, 2000), 2000 + 30 * 86400)
+    check("cutover after", publish_after_for(3000, 2000), 3000 + 30 * 86400)
 
     # decide() matrix.
     check("due + valid publishes", decide(record(), NOW, lambda r: PASS)[0], "publish")
