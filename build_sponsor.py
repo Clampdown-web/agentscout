@@ -165,7 +165,7 @@ def packages_grid(t, m=None, on_submit=False):
         <ul class="pkg-list">
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Everything in $49 Category Pin included:</b> Full 30-day category pin + permanent <code style="font-size:12.5px">/best/</code> &amp; <code style="font-size:12.5px">/compare/</code> tables</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>7-day Sitewide Top Sponsor Bar:</b> Exclusive banner across all <b data-live-pages>{fmt(__import__("build_counts").pitch_pages_floor(m["indexed_pages_count"]))}+</b> pages + homepage <code style="font-size:12.5px">#makers</code> showcase</span></li>
-          <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Newsletter #1 Top Slot:</b> Primary &ldquo;Sponsored by&rdquo; banner (logo, pitch &amp; CTA) at the top of Wednesday&#x27;s <a href="newsletter.html">AgentScout Weekly</a></span></li>
+          <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Newsletter #1 Top Slot:</b> Primary &ldquo;Sponsored by&rdquo; banner (logo, pitch &amp; CTA) at the top of Wednesday&#x27;s <a href="newsletter.html">AgentScout Weekly</a> (first-come, first-served — if booked, you still get everything else plus the next available top-10 Coming in Hot spot, like #2 or #3)</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>2x X Spotlight Threads:</b> Launch-day + weekend spotlight across <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> &amp; <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> (<span data-live-x-followers>{fmt(m["x_combined_followers"])}+</span> combined reach)</span></li>
         </ul>
       </div>
@@ -208,7 +208,7 @@ REDIRECT_HTML = """<!doctype html>
 <meta http-equiv="refresh" content="0;url=submit.html">
 <link rel="canonical" href="https://agentscouthq.com/submit.html">
 <script>location.replace("submit.html" + (location.hash || ""))</script>
-</head><body>
+<script src="https://analytics.ahrefs.com/analytics.js" data-key="2gidVjTCm6uEqYs8/OXvyg" async></script></head><body>
 <header>
 <a href="https://agentscouthq.com/">AgentScout</a>
 <a href="/submit.html">Submit a tool</a>
@@ -217,6 +217,9 @@ REDIRECT_HTML = """<!doctype html>
 <main>
 <h1>Get listed for free</h1>
 <p><a href="submit.html">Continue to AgentScout Pricing &amp; Submissions</a></p>
+<!-- Daily builds refresh homepage, menu, and submit audience stats from sponsor_page_stats.json. -->
+<!-- Pricing copy, including $15 Fast-Track Latest tools placement, lives on submit.html. This file stays a noindex redirect. -->
+<!-- Newsletter #1 Top Slot is first-come, first-served. -->
 </main>
 <footer>
 <nav>

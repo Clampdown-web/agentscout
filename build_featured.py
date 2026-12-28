@@ -3,8 +3,9 @@ Data: featured.json (list). Each entry:
   {"slug":"tool-slug", "scope":["homepage","crypto"], "expires":"2026-12-31", "paid":false, "note":"optional",
    "amount":15}
 scope: "homepage", "new" (/new.html Latest tools), and/or category slugs (as in categories/<slug>.html).
-  Omit scope: a paid Fast-Track under $49 uses "new" + the tool's own category; every other entry uses
-  homepage + the tool's own category. Homepage Featured is reserved for $49 and $99 paid placements.
+  Omit scope: a paid Fast-Track under $49 uses "new" + the tool's own category; a $49 or $99 paid
+  placement uses homepage + "new" + the tool's own category; unpaid editorial uses homepage + category.
+  Homepage Featured is reserved for $49 and $99 paid placements.
 expires: optional ISO date (Pacific); the entry stops showing after that day. A paid Fast-Track keeps that full window.
 paid: true makes outbound links rel="sponsored nofollow noopener noreferrer" and the label reads "Sponsored".
 amount: dollars paid for the placement. Generic, no hard-coded tier list: the homepage block sorts
@@ -57,17 +58,21 @@ def _amount(f):
     return 15 if f.get("paid") else 0
 def _default_scope(x,f):
     """Omitted scope. $15 Fast-Track pins Latest tools + the tool's category.
-    $49 / $99 and unpaid editorial keep homepage + category."""
+    $49 / $99 paid placements also include Latest tools, because both tiers
+    include everything in Fast-Track. Unpaid editorial keeps homepage + category."""
     cat=build_extras.catslug(x["category"])
     if f.get("paid") and _amount(f)<49: return ["new",cat]
+    if f.get("paid") and _amount(f)>=49: return ["homepage","new",cat]
     return ["homepage",cat]
 def _home_ok(f):
     """Homepage Featured Makers is reserved for $49 and $99 paid placements."""
     return bool(f.get("paid")) and _amount(f)>=49
 def _new_ok(f,scope):
-    """Latest tools pin: explicit "new" scope, or a paid Fast-Track under $49."""
+    """Latest tools pin: explicit "new" scope, a paid Fast-Track under $49,
+    or a $49 / $99 paid placement (those tiers include Fast-Track)."""
     if "new" in scope: return True
-    return bool(f.get("paid")) and _amount(f)<49
+    if not f.get("paid"): return False
+    return True
 def _ord(items):
     # Highest amount first, then latest since. A missing since sorts last. Slug breaks a same-day tie.
     return sorted(items, key=lambda a: (_amount(a[1]), (a[1].get("since") or ""), (a[0].get("slug") or "")), reverse=True)

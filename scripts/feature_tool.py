@@ -5,8 +5,9 @@
 Reasons: badge_backlink (maker shows our badge/link; verify with scripts/check_badge.py first), editorial, paid (sets "paid": true -> "Sponsored").
 --amount is the dollars paid for the placement; the homepage block orders paid placements by amount,
 highest first, and sizes the card by it. Omit it and the builder counts a paid entry as $15 (Fast-Track).
-Omitted --scope: a paid Fast-Track under $49 uses new + the tool's category; $49/$99 and unpaid
-editorial use homepage + the tool's category. Homepage Featured is reserved for $49 and $99.
+Omitted --scope: a paid Fast-Track under $49 uses new + the tool's category; $49/$99 paid
+placements use homepage + new + the tool's category; unpaid editorial uses homepage + category.
+Homepage Featured is reserved for $49 and $99.
 Nothing shows publicly until featured.json has an active entry."""
 import json,sys,os,subprocess,datetime
 from zoneinfo import ZoneInfo
@@ -41,7 +42,9 @@ def main(a):
         else:
             cat=_catslug(T[slug].get("category"))
             amt=int(e["amount"]) if e.get("amount") else (15 if e["paid"] else 0)
-            e["scope"]=["new",cat] if e["paid"] and amt<49 else ["homepage",cat]
+            if e["paid"] and amt<49: e["scope"]=["new",cat]
+            elif e["paid"] and amt>=49: e["scope"]=["homepage","new",cat]
+            else: e["scope"]=["homepage",cat]
         if kw.get("note"): e["note"]=kw["note"]
         F.append(e)
     json.dump(F,open("featured.json","w"),indent=1,ensure_ascii=False)

@@ -34,7 +34,7 @@ class FeatureToolScopeTest(unittest.TestCase):
         self.assertRegex(rows[0]["expires"], r"^\d{4}-\d{2}-\d{2}$")
         self.assertNotEqual(rows[0]["expires"], "+7d")
 
-    def test_paid_49_defaults_to_homepage_and_category(self):
+    def test_paid_49_defaults_to_homepage_new_and_category(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
         cwd = os.getcwd()
@@ -45,8 +45,22 @@ class FeatureToolScopeTest(unittest.TestCase):
         with mock.patch("subprocess.run"):
             feature_tool.main(["add", "delta-pin", "--reason=paid", "--amount=49"])
         rows = json.load(open("featured.json"))
-        self.assertEqual(rows[0]["scope"], ["homepage", "mcp-servers"])
+        self.assertEqual(rows[0]["scope"], ["homepage", "new", "mcp-servers"])
         self.assertEqual(rows[0]["amount"], 49)
+
+    def test_paid_99_defaults_to_homepage_new_and_category(self):
+        tmp = tempfile.TemporaryDirectory()
+        self.addCleanup(tmp.cleanup)
+        cwd = os.getcwd()
+        os.chdir(tmp.name)
+        self.addCleanup(lambda: os.chdir(cwd))
+        json.dump([{"slug": "echo-sponsor", "category": "MCP servers"}], open("tools.json", "w"))
+        json.dump([], open("featured.json", "w"))
+        with mock.patch("subprocess.run"):
+            feature_tool.main(["add", "echo-sponsor", "--reason=paid", "--amount=99"])
+        rows = json.load(open("featured.json"))
+        self.assertEqual(rows[0]["scope"], ["homepage", "new", "mcp-servers"])
+        self.assertEqual(rows[0]["amount"], 99)
 
 
 if __name__ == "__main__":

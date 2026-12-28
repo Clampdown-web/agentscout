@@ -103,16 +103,12 @@ def render_sample(doc: dict) -> str:
 
 def _offer_card(product: dict, doc: dict) -> str:
     price, url = catalog.selling(product, doc)
-    regular = int(product["price"])
-    strike = ""
-    if price != regular:
-        strike = f'<s class="was">${regular}</s>'
     label = "Buy the bundle" if product["id"] == "bundle" else "Buy the MCP server test report"
     return (
         f'<article class="report-offer">'
         f'<h2>{esc(product["name"])}</h2>'
         f'<p>{esc(product["blurb"])}</p>'
-        f'<p class="report-price"><span class="now">${price}</span>{strike}</p>'
+        f'<p class="report-price"><span class="now">${price}</span></p>'
         f'<a class="btn primary" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>'
         f'{PAYNOTE}'
         f'</article>'
@@ -152,7 +148,6 @@ def product_main(doc: dict, token: str) -> str:
 <h1 style="text-align:left" data-pagefind-weight="10">MCP server test report</h1>
 <p class="lede" style="margin-left:0;text-align:left">A written test of one public MCP server: we connect over the protocol, call the safe read-only tools, time the round trips, and score the schema. You get a private page, a PDF, and a dated badge.</p>
 <p>For how a site shows up in AI answers, see the <a href="ai-visibility-check.html">AI visibility check</a>.</p>
-<p class="report-intro">{esc(doc["intro"]["note"])}</p>
 <div class="report-offers">{cards}</div>
 <p class="report-ask"><a href="mailto:{esc(email)}">Questions? Email {esc(email)}</a></p>
 <h2 style="font-size:19px;margin:28px 0 8px">What is tested</h2>
@@ -178,7 +173,7 @@ def product_main(doc: dict, token: str) -> str:
 def write_product_page(doc: dict, token: str) -> None:
     src = (ROOT / "badges.html").read_text(encoding="utf-8")
     title = "MCP server test report · AgentScout"
-    desc = "Protocol test of a public MCP server, with a private report, PDF, and dated badge. Intro $79 ($99 regular). Bundle with an AI visibility check $119 ($149 regular)."
+    desc = "Protocol test of a public MCP server, with a private report, PDF, and dated badge. $99. Bundle with an AI visibility check $149."
     src = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", src, count=1, flags=re.S)
     src = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + esc(desc) + m.group(2), src, count=1)
     src = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + "https://agentscouthq.com/mcp-test-report.html" + m.group(2), src, count=1)
@@ -319,9 +314,13 @@ def patch_sitemap(doc_has_page: bool = True) -> None:
 def patch_refunds(doc: dict) -> None:
     path = ROOT / "refunds.html"
     text = path.read_text(encoding="utf-8")
-    desc = "Refunds for the $15 fast-track listing, sponsorships, Bot Store downloads, and paid reports. Email support@agentscouthq.com to ask."
+    desc = "Refunds for the $15 Fast-Track + 7-Day Launch Boost, sponsorships, Bot Store downloads, and paid reports. Email support@agentscouthq.com to ask."
     text = text.replace(
         "Refunds for the $15 fast-track listing, sponsorships, and Bot Store downloads. Email support@agentscouthq.com to ask.",
+        desc,
+    )
+    text = text.replace(
+        "Refunds for the $15 fast-track listing, sponsorships, Bot Store downloads, and paid reports. Email support@agentscouthq.com to ask.",
         desc,
     )
     text = text.replace(
@@ -335,12 +334,8 @@ def patch_refunds(doc: dict) -> None:
             "<li>Directory submissions bought before this change follow the sponsorship refund. If you paid for those submissions on their own before this change, you get a full refund if you ask before we start. After we start, the refund is prorated, or there is no refund once the work is delivered.</li>" + short + "</ul>",
             1,
         )
-    parts = [f'{p["name"]} is ${p["price"]}, or ${p["intro"]} intro' for p in doc["products"]]
-    section = (
-        '<h2 style="font-size:19px;margin:32px 0 8px">MCP server test reports and AI visibility checks</h2>'
-        f'<p>{".".join([])}</p>'
-    )
-    offered = ". ".join(parts) + ". " + doc["intro"]["note"]
+    parts = [f'{p["name"]} is ${p["price"]}' for p in doc["products"]]
+    offered = ". ".join(parts) + "."
     section = (
         '<h2 style="font-size:19px;margin:32px 0 8px">MCP server test reports and AI visibility checks</h2>'
         f'<p>{esc(offered)}</p>'
@@ -354,7 +349,7 @@ def patch_refunds(doc: dict) -> None:
     marker = '<h2 style="font-size:19px;margin:32px 0 8px">EU and UK buyers</h2>'
     if "MCP server test reports and AI visibility checks" not in text:
         text = text.replace(marker, section + marker, 1)
-    named = "; ".join(f'{p["name"]} ${p["price"]} (${p["intro"]} intro)' for p in doc["products"])
+    named = "; ".join(f'{p["name"]} ${p["price"]}' for p in doc["products"])
     answer = (
         "You get a full refund if you ask before testing starts, or if we cannot run the test at all "
         "(for example the MCP server or site cannot be reached and you cannot fix access). "
@@ -378,7 +373,7 @@ def patch_refunds(doc: dict) -> None:
             return match.group(0)
         for item in graph:
             if item.get("@type") == "WebPage":
-                item["description"] = "Refunds for the $15 fast-track listing, sponsorships, Bot Store downloads, and paid reports. Email support@agentscouthq.com to ask."
+                item["description"] = "Refunds for the $15 Fast-Track + 7-Day Launch Boost, sponsorships, Bot Store downloads, and paid reports. Email support@agentscouthq.com to ask."
             if item.get("@type") == "FAQPage":
                 names = [q.get("name") for q in item.get("mainEntity") or []]
                 if question["name"] not in names:

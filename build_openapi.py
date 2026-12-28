@@ -181,7 +181,7 @@ def _launch_pack_addon(B):
 
 
 def _report_catalog():
-    """MCP report and bundle, from data/mcp_test_report.json. Intro vs full is the sell flag there."""
+    """MCP report and bundle, from data/mcp_test_report.json at the regular price."""
     import importlib.util
     path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "tools", "report-kit", "catalog.py")
     spec = importlib.util.spec_from_file_location("report_catalog", path)

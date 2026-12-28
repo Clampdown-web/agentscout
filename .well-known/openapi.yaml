@@ -449,8 +449,6 @@ components:
                 type: "integer"
               regular_price_usd:
                 type: "integer"
-              intro_price_usd:
-                type: "integer"
               billing_model:
                 type: "string"
               availability:
@@ -460,8 +458,6 @@ components:
               checkout_url:
                 type: "string"
               checkout_url_regular:
-                type: "string"
-              intro_checkout_url:
                 type: "string"
               page_url:
                 type: "string"
@@ -478,13 +474,11 @@ components:
               - "category"
               - "price_usd"
               - "regular_price_usd"
-              - "intro_price_usd"
               - "billing_model"
               - "availability"
               - "badge"
               - "checkout_url"
               - "checkout_url_regular"
-              - "intro_checkout_url"
               - "page_url"
               - "description"
               - "deliverables"
