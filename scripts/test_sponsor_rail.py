@@ -62,8 +62,15 @@ for s in cfg["slots"]:
 page = open("submit.html").read()
 sponsor_page = open("sponsor.html").read()
 for needle in ['id="rail-slots"', "Sponsor Rail Slots — $39/month",
-               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
+               "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}",
+               'id="tier-free"', 'id="tier-fast-track"', 'id="tier-category-pin"',
+               'id="tier-sponsor"', 'id="sponsor-rail"',
+               "#tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#sponsor-rail,#rail-slots{scroll-margin-top:120px}"]:
     assert needle in page, needle
+assert "30-day review" in page
+assert "10-day review" not in page
+assert "4-Tier" not in page
+assert "5-Tier Launch & Placement Visibility Map" in page
 # sponsor.html is a clean redirect to submit.html.
 for needle in [
     '<meta http-equiv="refresh" content="0;url=submit.html">',

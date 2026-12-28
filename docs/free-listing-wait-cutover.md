@@ -3,6 +3,15 @@
 This is the single source of truth for the cutover. Do not encode the rule
 anywhere else.
 
+## Current wait (Dec 28, 2026)
+
+Free Community Listing wait is now a **30-day review**. Site copy, the email
+renderer default, the API catalog, and `FREE_WAIT_DAYS_AFTER_CUTOVER` all say
+30 days. Fast-Track stays $15 and same-day. Existing `publish_after` values
+stay unchanged. New free intakes get submitted + 30 days.
+
+The Dec 5, 2026 notes below are the historical 5-day to 10-day cutover.
+
 ## The change
 
 - Free Community Listing wait: **5 days to a 10-day review**. Fast-Track stays $15
@@ -47,7 +56,7 @@ anywhere else.
   The email side already follows this same rule via the shared rule file
   `/workspace/notes/rules/free-listing-wait.md` (on the owner's machine).
 
-## Files carrying the 10-day copy (in this repo)
+## Files carrying the 30-day copy (in this repo)
 
 - `build_tasks.py` — submit page copy, thank-you message, JSON-LD,
   homepage tier, about page.

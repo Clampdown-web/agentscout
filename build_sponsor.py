@@ -1,4 +1,4 @@
-"""Sponsor / Featured Packages page (sponsor.html) + shared live metrics (`api/metrics.json`) + reusable 4-tier package cards.
+"""Sponsor / Featured Packages page (sponsor.html) + shared live metrics (`api/metrics.json`) + reusable 5-tier package cards.
 Noindex, out of sitemap.xml (TASK-18 indexing quality, Nov 18 2026): the page still
 exists for makers who have the link, but it is not an indexed landing page."""
 import json, html, os, glob, re
@@ -83,13 +83,13 @@ def load_metrics(t):
     return metrics
 
 def packages_grid(t, m=None, on_submit=False):
-    """Reusable 4-tier visual pricing cards (`2x2` grid on desktop, `1x4` on mobile) for /sponsor.html and /submit.html."""
+    """Reusable 5-tier visual pricing cards (`2x2` grid on desktop, `1x4` on mobile) for /sponsor.html and /submit.html."""
     if m is None:
         m = load_metrics(t)
     free_href = "#free-form" if on_submit else "submit.html#free-form"
     free_label = "Jump to Free Submit Form ↓" if on_submit else "Submit Free ($0) →"
     return f'''<div class="pkg-grid" id="packages">
-    <div class="pkg-card" data-pkg-card="free">
+    <div class="pkg-card" id="tier-free" data-pkg-card="free">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M14.7 6.3a4 4 0 0 0-5.4 5.1L3 17.7 6.3 21l6.3-6.3a4 4 0 0 0 5.1-5.4l-2.6 2.6-2.4-.6-.6-2.4z"/></svg>✓ 100% Free Forever</span>
@@ -98,7 +98,7 @@ def packages_grid(t, m=None, on_submit=False):
         <div class="pkg-price"><span class="pkg-amt">$0</span><span class="pkg-per">forever · no card required</span></div>
         <p class="pkg-sub">Get your AI agent tool or MCP server indexed in the public AgentScout directory at zero cost.</p>
         <ul class="pkg-list">
-          <li><span class="pkg-chk">✓</span><span><b>10-day review:</b> Every link and description verified by our editorial team</span></li>
+          <li><span class="pkg-chk">✓</span><span><b>30-day review:</b> Every link and description verified by our editorial team</span></li>
           <li><span class="pkg-chk">✓</span><span><b>Permanent <code style="font-size:12.5px">/tools/&lt;slug&gt;.html</code> page</b> with full <code style="font-size:12.5px">SoftwareApplication</code> JSON-LD schema, submitted to Google via our sitemap, and pinged to Bing and IndexNow.</span></li>
           <li><span class="pkg-chk">✓</span><span><b>AI &amp; MCP discovery:</b> Listed in <code style="font-size:12.5px">llms.txt</code> and searchable via our MCP server (<code style="font-size:12.5px">com.agentscouthq/directory</code>)</span></li>
           <li><span class="pkg-chk">✓</span><span><b><code style="font-size:12.5px">✓ Submitted by maker</code> badge:</b> Plus free embeddable README / website badge &amp; free edits anytime</span></li>
@@ -109,7 +109,7 @@ def packages_grid(t, m=None, on_submit=False):
       </div>
     </div>
 
-    <div class="pkg-card pkg-fast" data-pkg-card="fast_29">
+    <div class="pkg-card pkg-fast" id="tier-fast-track" data-pkg-card="fast_29">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>⚡ FAST-TRACK LAUNCH · $15 ONE-TIME</span>
@@ -118,7 +118,7 @@ def packages_grid(t, m=None, on_submit=False):
         <div class="pkg-price"><span class="pkg-amt">$15</span><span class="pkg-per">one-time · 7-day featured boost</span></div>
         <p class="pkg-sub">Skip the review queue today, get a 7-day featured launch pin, and launch to builders on X.</p>
         <ul class="pkg-list">
-          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Same-day priority review:</b> Skip the 10-day queue and go live in our very next batch today</span></li>
+          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Same-day priority review:</b> Skip the 30-day queue and go live in our very next batch today</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>7-day featured launch pin:</b> Latest tools (<a href="new.html">/new.html</a>) + category Featured pin for 7 full days</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Full profile enrichment:</b> Custom FAQ Page schema + pros/cons &amp; pricing breakdown written from your docs</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Launch post on X:</b> Dedicated launch post on <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> and <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> with a branded launch visual or product artwork alongside your launch threads</span></li>
@@ -132,7 +132,7 @@ def packages_grid(t, m=None, on_submit=False):
       </div>
     </div>
 
-    <div class="pkg-card pkg-featured" data-pkg-card="featured_49">
+    <div class="pkg-card pkg-featured" id="tier-category-pin" data-pkg-card="featured_49">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg>★ MOST POPULAR · BEST VALUE · $49 ONE-TIME</span>
@@ -154,7 +154,7 @@ def packages_grid(t, m=None, on_submit=False):
       </div>
     </div>
 
-    <div class="pkg-card pkg-vip" data-pkg-card="sponsor_99">
+    <div class="pkg-card pkg-vip" id="tier-sponsor" data-pkg-card="sponsor_99">
       <div>
         <div class="pkg-top">
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M13 2L3 14h9l-1 8 10-12h-9l1-8z"/></svg>🔥 1 EXCLUSIVE SLOT · 7 DAYS · $99 ONE-TIME</span>

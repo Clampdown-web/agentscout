@@ -55,7 +55,7 @@ from pathlib import Path
 
 DAY_SECONDS = 86400
 FREE_WAIT_DAYS_BEFORE_CUTOVER = 5
-FREE_WAIT_DAYS_AFTER_CUTOVER = 10
+FREE_WAIT_DAYS_AFTER_CUTOVER = 30
 FASTTRACK_NOTIFY_TO = "support@agentscouthq.com"
 
 
@@ -64,7 +64,7 @@ def publish_after_for(submitted_ts: int, cutover_ts: int) -> int:
 
     The cutover is the end of the Dec 5, 2026 morning batch (08:25 AM PT):
     submissions that got the 5-day in-review email in that batch keep the
-    5-day wait; everything received after it gets a 10-day review.
+    5-day wait; everything received after it gets a 30-day review.
     Fast-Track submissions do not use this: the webhook sets
     publish_after = paid time directly.
     """
