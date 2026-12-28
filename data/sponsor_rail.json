@@ -1,7 +1,7 @@
 {
-  "_note": "TASK-65 sponsor rails: 6 fixed slots, 3 per rail. Taken slots need name, url and logo; open slots render the pulsing '+ your product' CTA. Each slot has its own live $150/month Stripe Payment Link in checkout_url; a slot without checkout_url falls back to the top-level stripe_checkout_url, and if neither is set the open slot falls back to a mailto with the slot id. app.js renders the rails from this file (with an identical embedded fallback); build_sponsor_rail.py renders the submit.html #rail-slots section from it.",
+  "_note": "TASK-79 sponsor rails: 6 fixed slots, 3 per rail. Taken slots need name, url and logo, plus an optional short category label; open slots render the pulsing '+ your product' CTA. Each slot has its own live $39/month Stripe Payment Link (includes Fast-Track) in checkout_url; a slot without checkout_url falls back to the top-level stripe_checkout_url, and if neither is set the open slot falls back to a mailto with the slot id. app.js renders the rails from this file (with an identical embedded fallback); build_sponsor_rail.py renders the submit.html #rail-slots section from it.",
   "billing": "month",
-  "price_usd": 150,
+  "price_usd": 39,
   "slots": [
     {
       "id": "T1",
@@ -9,7 +9,8 @@
       "name": "",
       "rail": "top",
       "url": "",
-      "checkout_url": "https://buy.stripe.com/bJe6oI2CL9xB9l3eTVe7m0p"
+      "checkout_url": "https://buy.stripe.com/3cI28sdhp7ptcxfcLNe7m0v",
+      "category": ""
     },
     {
       "id": "T2",
@@ -17,7 +18,8 @@
       "name": "",
       "rail": "top",
       "url": "",
-      "checkout_url": "https://buy.stripe.com/eVqaEY1yHcJN54N4fhe7m0q"
+      "checkout_url": "https://buy.stripe.com/7sY28s1yHbFJdBjbHJe7m0w",
+      "category": ""
     },
     {
       "id": "T3",
@@ -25,7 +27,8 @@
       "name": "",
       "rail": "top",
       "url": "",
-      "checkout_url": "https://buy.stripe.com/4gM5kEdhpbFJeFnaDFe7m0r"
+      "checkout_url": "https://buy.stripe.com/8x200k2CLdNR7cVeTVe7m0x",
+      "category": ""
     },
     {
       "id": "B1",
@@ -33,7 +36,8 @@
       "name": "",
       "rail": "bottom",
       "url": "",
-      "checkout_url": "https://buy.stripe.com/bJeaEY5OXeRVbtbfXZe7m0s"
+      "checkout_url": "https://buy.stripe.com/5kQ6oI9194dh0OxeTVe7m0y",
+      "category": ""
     },
     {
       "id": "B2",
@@ -41,7 +45,8 @@
       "name": "",
       "rail": "bottom",
       "url": "",
-      "checkout_url": "https://buy.stripe.com/fZu7sM7X5aBFbtb9zBe7m0t"
+      "checkout_url": "https://buy.stripe.com/5kQ14oelt4dh1SB5jle7m0z",
+      "category": ""
     },
     {
       "id": "B3",
@@ -49,7 +54,8 @@
       "name": "",
       "rail": "bottom",
       "url": "",
-      "checkout_url": "https://buy.stripe.com/00w5kEeltfVZ68R7rte7m0u"
+      "checkout_url": "https://buy.stripe.com/6oU7sMcdl5hl9l3eTVe7m0A",
+      "category": ""
     }
   ],
   "stripe_checkout_url": ""

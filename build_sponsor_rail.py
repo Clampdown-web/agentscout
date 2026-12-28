@@ -20,10 +20,16 @@ ANCHOR = '<h2 id="free-form"'
 
 
 RAIL_CSS = """    #rail-slots{scroll-margin-top:62px;margin-top:36px}
-    .rail-slots{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:16px 0}
-    @media(max-width:700px){.rail-slots{grid-template-columns:repeat(2,minmax(0,1fr))}}
-    @media(max-width:420px){.rail-slots{grid-template-columns:1fr}}
-    .rail-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:flex;flex-direction:column;gap:8px;min-width:0}
+    .rail-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
+    @media(max-width:700px){.rail-slots{grid-template-columns:1fr}}
+    .rail-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
+    .rail-slot-left{display:flex;flex-direction:column;gap:8px;min-width:0}
+    .rail-slot-right{min-width:0}
+    .rail-slot-price{margin:0;font-size:22px;font-weight:800;color:var(--text)}
+    .rail-slot-terms{margin:0;color:var(--muted);font-size:13px}
+    .rail-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#6366f1;border:1px solid #6366f1;border-radius:999px;padding:2px 8px;margin:0 0 8px}
+    .rail-slot-points{margin:0;padding-left:16px;color:var(--muted);font-size:13px;line-height:1.5}
+    .rail-callout{background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.45);border-radius:12px;padding:12px 14px;margin:14px 0;color:var(--text)}
     .rail-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
     .rail-slot-name{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .rail-slot-name img{width:20px;height:20px;border-radius:4px;flex-shrink:0}
@@ -53,8 +59,8 @@ def load():
                 raise SystemExit(f"sponsor_rail.json: {s['id']} taken but url is not https")
             if not os.path.exists(s.get("logo") or ""):
                 raise SystemExit(f"sponsor_rail.json: {s['id']} logo missing: {s.get('logo')}")
-    if cfg.get("price_usd") != 150 or cfg.get("billing") != "month":
-        raise SystemExit("sponsor_rail.json: price must stay 150/month unless the owner changes it")
+    if cfg.get("price_usd") != 39 or cfg.get("billing") != "month":
+        raise SystemExit("sponsor_rail.json: price must stay 39/month unless the owner changes it")
     top = (cfg.get("stripe_checkout_url") or "").strip()
     if top and not top.startswith("https://buy.stripe.com/"):
         raise SystemExit("sponsor_rail.json: stripe_checkout_url must be a https://buy.stripe.com/ link")
@@ -96,10 +102,24 @@ def slot_card(cfg, s):
             "mailto:support@agentscouthq.com?subject="
             f"Sponsor%20Rail%20Slot%20{s['id']}%20(%24{price}%2Fmonth)"
         )
+    points = "".join(
+        f"<li>{p}</li>" for p in (
+            "Sitewide rail on 7,600+ pages",
+            "Same-day review + 7-day pin",
+            "FAQPage schema &amp; pros/cons",
+            "Dual X account post: founder &amp; AgentScout",
+            "Same-day indexing",
+            "7-day launch report",
+        )
+    )
     return (
-        f'<article class="rail-slot open"{data}><p class="rail-slot-id">{s["id"]} · {rail_label}</p>'
-        f'<p class="rail-slot-name">${price}/month</p>'
-        f'<p class="rail-slot-state"><a class="btn primary" href="{html.escape(href, quote=True)}">Take this slot</a></p></article>'
+        f'<article class="rail-slot open"{data}>'
+        f'<div class="rail-slot-left"><p class="rail-slot-id">{s["id"]} · {rail_label.upper()}</p>'
+        f'<p class="rail-slot-price">${price}/month</p>'
+        f'<p class="rail-slot-terms">Recurring · cancel anytime</p>'
+        f'<p class="rail-slot-state"><a class="btn primary" href="{html.escape(href, quote=True)}">Take this slot</a></p></div>'
+        f'<div class="rail-slot-right"><p class="rail-slot-badge">MONTHLY + FAST-TRACK</p>'
+        f'<ul class="rail-slot-points">{points}</ul></div></article>'
     )
 
 
@@ -109,13 +129,16 @@ MAIL = '<a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>'
 def steps_html():
     """Owner-approved Three-Step Self-Serve Signup Copy (Dec 24, 2026)."""
     return f"""    <div class="rail-signup">
-      <h3>Sponsor Rail — Sitewide Placement ($150/mo)</h3>
-      <p>Put your AI tool or MCP server in front of builders across all 7,500+ AgentScout pages (6,640+ tools, 3,303+ MCP servers). Only <b>6 fixed slots</b> exist sitewide: <b>Top Rail (<code>T1</code>–<code>T3</code>)</b> and <b>Bottom Rail (<code>B1</code>–<code>B3</code>)</b>. Each slot shows your 20×20 official icon and short brand label linking directly to your site (<code>rel="sponsored noopener"</code>).</p>
+      <h3>Sponsor Rail — Sitewide Placement ($39/mo + Fast-Track)</h3>
+      <p>Put your AI tool or MCP server in front of builders across all 7,600+ AgentScout pages (6,710+ tools, 3,310+ MCP servers). Only <b>6 fixed slots</b> exist sitewide: <b>Top Rail (<code>T1</code>–<code>T3</code>)</b> and <b>Bottom Rail (<code>B1</code>–<code>B3</code>)</b>. Each slot shows your 20×20 icon, product name, and short category label linking directly to your site (<code>rel="sponsored noopener"</code>).</p>
       <p><b>How it works — live in 3 steps:</b></p>
       <ol class="rail-steps">
-        <li><b>Pick a slot &amp; check out</b><br>Choose an open slot (<code>T1</code>–<code>T3</code> on the Top Rail or <code>B1</code>–<code>B3</code> on the Bottom Rail) and complete the <b>$150/month</b> recurring Stripe checkout. Cancel anytime before your next renewal.</li>
-        <li><b>Send your assets</b><br>Submit your official product name (max 18–22 characters), a clean square logo/icon, and your HTTPS destination URL via the post-checkout details form — or email them to {MAIL}.</li>
-        <li><b>Quick policy check &amp; go live</b><br>We review every slot against our Ad Policy and take yours live across all 7,500+ AgentScout pages <b>within 24 hours</b>. Every new slot includes a <b>7-day Emerald Launch Report</b> covering your first week of impressions and clicks.</li>
+        <li><b>Pick a slot &amp; check out</b><br>Choose an open slot (<code>T1</code>–<code>T3</code> on the Top Rail or <code>B1</code>–<code>B3</code> on the Bottom Rail) and complete the <b>$39/month</b> recurring Stripe checkout — it includes the full Fast-Track launch package. Cancel anytime before your next renewal.</li>
+        <li><b>Send your assets</b><br>Submit your official product name (max 18–22 characters), a short <b>category label</b> (2–4 words, e.g. <code>AI Code Agent</code>), a clean square logo/icon, and your HTTPS destination URL via the post-checkout details form — or email them to {MAIL}.</li>
+      </ol>
+      <p class="rail-callout">Already listed on AgentScout? We apply the full Fast-Track boost to your existing listing — profile refresh, 7-day featured pin, dual X posts, same-day re-indexing, and 7-day launch report — at no extra cost.</p>
+      <ol class="rail-steps" start="3">
+        <li><b>Quick policy check &amp; go live</b><br>We review every slot against our Ad Policy, apply the same-day Fast-Track boost, and take your sitewide rail live across all 7,600+ AgentScout pages <b>within 24 hours</b>. Every new slot includes a <b>7-day launch report</b> covering live links, X posts, and indexing confirmation.</li>
       </ol>
       <p class="note"><em>Slots are clearly labeled as sponsored and never affect organic directory rankings or review scores. By checking out, you agree to the <a href="#sponsor-ad-policy">Sponsor Rail Ad Policy</a> below. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right.</em></p>
     </div>"""
@@ -129,7 +152,7 @@ def policy_html():
       <h4>1. What Sponsors Can &amp; Can't Say (Rail Labels &amp; Linked Pages)</h4>
       <p><b>Rail Labels &amp; Icons</b></p>
       <ul>
-        <li><b>Official brand or product name only:</b> Use your real product or company name (e.g., <code>Acme AI</code>, <code>VectorMCP</code>).</li>
+        <li><b>Official brand or product name only:</b> Use your real product or company name (e.g., <code>Acme AI</code>, <code>VectorMCP</code>). You may add an optional short 2–4 word category/service label alongside it (e.g., <code>VectorFlow · AI Code Agent</code>).</li>
         <li><b>Keep it short:</b> Labels are capped at <b>18–22 characters</b> (and a fixed max width) so the scrolling rail stays clean and readable on mobile and desktop.</li>
         <li><b>No spammy copy:</b> No fake urgency (<code>LIMITED TIME</code>, <code>ACT NOW</code>), clickbait, ALL-CAPS shouting, emoji clutter, superlatives (<code>#1 BEST AI</code>), or unverified claims.</li>
         <li><b>Clean official icon:</b> Provide a legible, high-contrast square logo or icon (rendered at <b>20×20px</b>). No flashing graphics, deceptive UI elements (like fake notification badges or play buttons), or third-party trademarks you don't own.</li>
@@ -158,9 +181,9 @@ def policy_html():
         <li><b>Non-AI spam and link farms:</b> Parked domains, SEO link farms, thin affiliate wrappers, or unrelated sites with no genuine relevance to AI tools, MCP servers, or software builders.</li>
       </ul>
       <p><b>Enforcement:</b> The AgentScout Team reserves the right to reject any submission before launch—or remove an active slot at any time—if it violates this policy, changes its landing page to prohibited content after approval, or otherwise degrades reader trust.</p>
-      <h4>3. Billing, Cancellation &amp; Refund Terms ($150/Month Recurring Slots)</h4>
+      <h4>3. Billing, Cancellation &amp; Refund Terms ($39/Month Recurring Slots)</h4>
       <ul>
-        <li><b>Recurring billing:</b> Each Sponsor Rail slot is a <b>$150/month</b> recurring subscription billed automatically via Stripe Checkout on your monthly renewal date.</li>
+        <li><b>Recurring billing:</b> Each Sponsor Rail slot is a <b>$39/month</b> recurring subscription billed automatically via Stripe Checkout on your monthly renewal date.</li>
         <li><b>Cancel anytime:</b> You can cancel before your next renewal date through the <b>Stripe Customer Portal</b> (linked in your receipt email) or by emailing {MAIL}. When you cancel, your slot stays live through the end of your current paid billing period and will not renew.</li>
         <li><b>No partial-month or prorated refunds:</b> Once a billing cycle starts and your slot goes live, we do not issue partial-month or prorated refunds.</li>
         <li><b>When we issue a full refund:</b> You receive a <b>100% full refund</b> only if:
@@ -182,7 +205,8 @@ def section_html(cfg):
     cards = "\n      ".join(slot_card(cfg, s) for s in cfg["slots"])
     return f"""{START}
     <h2 id="rail-slots">Sponsor Rail Slots — ${price}/month</h2>
-    <p class="note">Six fixed slots in the scrolling sponsor rails at the top and bottom of every page: three on the top rail (T1–T3), three on the bottom rail (B1–B3). Each slot shows your logo and name, clearly marked as sponsored, and links to your site. Sponsorship never changes rankings or review scores.</p>
+    <p class="note">Six fixed slots in the scrolling sponsor rails at the top and bottom of every page: three on the top rail (T1–T3), three on the bottom rail (B1–B3). Includes the full Fast-Track launch package, then renews at $39/month for your sitewide rail slot. Each slot shows your logo, name, and short category label, clearly marked as sponsored, and links to your site. Sponsorship never changes rankings or review scores.</p>
+    <p class="rail-callout">Already listed on AgentScout? We apply the Fast-Track boost to your existing listing — profile refresh, 7-day pin, dual X posts, and 7-day report.</p>
     <div class="rail-slots">
       {cards}
     </div>
@@ -195,8 +219,10 @@ def section_html(cfg):
 def refresh():
     cfg = load()
     page = open(PAGE).read()
-    # submit.html is regenerated by build_tasks.submit_page; re-add rail CSS if lost.
-    if ".rail-slots{" not in page and "</style>" in page:
+    # submit.html is regenerated by build_tasks.submit_page; keep the rail
+    # CSS in sync with RAIL_CSS (replace a stale copy, re-add if lost).
+    if RAIL_CSS.strip() not in page and "</style>" in page:
+        page = re.sub(r"    #rail-slots\{.*?\.rail-signup code\{[^}]*\}\n", "", page, count=1, flags=re.S)
         page = page.replace("</style>", RAIL_CSS + "</style>", 1)
     block = section_html(cfg)
     if START in page and END in page:

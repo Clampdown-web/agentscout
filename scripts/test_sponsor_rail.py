@@ -64,7 +64,7 @@ for s in cfg["slots"]:
 
 page = open("submit.html").read()
 sponsor_page = open("sponsor.html").read()
-for needle in ['id="rail-slots"', "Sponsor Rail Slots — $150/month",
+for needle in ['id="rail-slots"', "Sponsor Rail Slots — $39/month",
                "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}"]:
     assert needle in page, needle
 # TASK-66: sponsor.html no longer holds the slots/policy, only a link to submit.html.
@@ -74,14 +74,14 @@ for needle in ["background:#171A22", "background:#0E1015", ".sp-tape{height:46px
     assert needle in sponsor_page, needle
 assert page.count("Take this slot") == 6
 assert "rail-slot taken" not in page and ">Taken<" not in page
-# Live $150/month per-slot Stripe Payment Links (Dec 24, 2026).
+# Live $39/month per-slot Stripe Payment Links (Dec 27, 2026, TASK-79).
 LIVE = {
-    "T1": "https://buy.stripe.com/bJe6oI2CL9xB9l3eTVe7m0p",
-    "T2": "https://buy.stripe.com/eVqaEY1yHcJN54N4fhe7m0q",
-    "T3": "https://buy.stripe.com/4gM5kEdhpbFJeFnaDFe7m0r",
-    "B1": "https://buy.stripe.com/bJeaEY5OXeRVbtbfXZe7m0s",
-    "B2": "https://buy.stripe.com/fZu7sM7X5aBFbtb9zBe7m0t",
-    "B3": "https://buy.stripe.com/00w5kEeltfVZ68R7rte7m0u",
+    "T1": "https://buy.stripe.com/3cI28sdhp7ptcxfcLNe7m0v",
+    "T2": "https://buy.stripe.com/7sY28s1yHbFJdBjbHJe7m0w",
+    "T3": "https://buy.stripe.com/8x200k2CLdNR7cVeTVe7m0x",
+    "B1": "https://buy.stripe.com/5kQ6oI9194dh0OxeTVe7m0y",
+    "B2": "https://buy.stripe.com/5kQ14oelt4dh1SB5jle7m0z",
+    "B3": "https://buy.stripe.com/6oU7sMcdl5hl9l3eTVe7m0A",
 }
 assert {s["id"]: s.get("checkout_url") for s in cfg["slots"]} == LIVE
 assert len(set(LIVE.values())) == 6
@@ -125,10 +125,10 @@ for needle in ['matchMedia("(prefers-reduced-motion: reduce)")',
     assert needle in js, needle
 assert 'classList.remove("has-sp-tape")' not in js
 # Owner-approved 3-step signup copy and Sponsor Rail Ad Policy.
-for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($150/mo)",
+for needle in ['id="sponsor-ad-policy"', "Sponsor Rail — Sitewide Placement ($39/mo + Fast-Track)",
                "How it works — live in 3 steps:", "Pick a slot &amp; check out",
                "Send your assets", "Quick policy check &amp; go live",
-               "7-day Emerald Launch Report", "AgentScout Sponsor Rail Ad Policy",
+               "7-day launch report", "AgentScout Sponsor Rail Ad Policy",
                "2. Prohibited Content", "No partial-month or prorated refunds",
                "The AgentScout Team", "mailto:support@agentscouthq.com"]:
     assert needle in page, needle
@@ -138,7 +138,7 @@ assert "background:var(--card)" in page and "color:var(--text)" in page
 assert ".rail-slot{background:#171A22" not in page and "color:#E8EAF0" not in rail_slice
 assert "Draft for" not in page and "Owner Review Notes" not in page
 refunds = open("refunds.html").read()
-assert refunds.count("$150/month recurring Sponsor Rail Slots") == 2
+assert refunds.count("$39/month recurring Sponsor Rail Slots") == 2
 assert "After it starts, the refund is prorated for the time left" in refunds
 assert refunds.count("submit.html#sponsor-ad-policy") == 2
 assert "sponsor.html#sponsor-ad-policy" not in refunds
@@ -153,6 +153,24 @@ for needle in ["buy.stripe.com", "application/ld+json", 'data-stat="visits"']:
     assert needle in sponsor_page, needle
 for needle in ["buy.stripe.com", 'id="free-form"', 'id="sf"']:
     assert needle in page, needle
+
+# TASK-79: $39/month + Fast-Track everywhere, no stale $150/Emerald copy.
+assert cfg["price_usd"] == 39
+assert all(s.get("category") == "" for s in cfg["slots"])
+for needle in ["MONTHLY + FAST-TRACK", "Recurring · cancel anytime",
+               "Sitewide rail on 7,600+ pages", "Same-day review + 7-day pin",
+               "FAQPage schema &amp; pros/cons", "Dual X account post: founder &amp; AgentScout",
+               "Same-day indexing", "7-day launch report",
+               "Includes the full Fast-Track launch package, then renews at $39/month",
+               "Already listed on AgentScout? We apply the Fast-Track boost to your existing listing",
+               "category label", "7,600+ AgentScout pages (6,710+ tools, 3,310+ MCP servers)"]:
+    assert needle in page, needle
+assert page.count("MONTHLY + FAST-TRACK") == 6
+assert "price_usd:39" in js and 'category:""' in js and "s.category" in js
+assert '"/month + FAST-TRACK"' in js
+for f, txt in (("submit.html", page), ("sponsor.html", sponsor_page), ("refunds.html", refunds),
+               ("app.js", js), ("build_sponsor_rail.py", open("build_sponsor_rail.py").read())):
+    assert "$150" not in txt and "Emerald" not in txt, f
 
 # Section regeneration is idempotent.
 before = open("submit.html").read()
