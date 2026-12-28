@@ -116,6 +116,8 @@ class CheckDeclinedTest(unittest.TestCase):
                 "pslscore-ai", "letsrank", "prostitution-laws", "botavern",
                 "nook", "lynk-coach",
                 "legislatureiq", "media-coverage-iq",
+                "dibbi", "autocat", "runwhere", "ideatoshort",
+                "muse-video", "deep-face-cam", "visomaster",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}

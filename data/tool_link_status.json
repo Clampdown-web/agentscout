@@ -1610,7 +1610,7 @@
    "github": 200
   },
   "bothire": {
-   "url": 403
+   "url": 200
   },
   "botphonic": {
    "url": 200
@@ -4494,7 +4494,7 @@
   },
   "inkeep": {
    "url": 200,
-   "github": 200
+   "note": "github_404"
   },
   "inkos": {
    "url": 200
@@ -4605,7 +4605,7 @@
    "url": 200
   },
   "izotope-rx-12": {
-   "url": 200
+   "url": 429
   },
   "jamaibase": {
    "url": 200,
@@ -10284,5 +10284,5 @@
    "url": 200
   }
  },
- "last_run": "2026-12-27 05:53"
+ "last_run": "2026-12-28 04:21"
 }

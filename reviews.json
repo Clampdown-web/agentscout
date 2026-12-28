@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-27T16:57:19.590Z",
+ "updated": "2026-12-28T14:03:43.322Z",
  "tools": {
   "agent-swipe-file": {
    "count": 1,
@@ -145,6 +145,19 @@
    "count": 1,
    "avg": 5,
    "reviews": []
+  },
+  "tour-de-castles": {
+   "count": 1,
+   "avg": 5,
+   "reviews": [
+    {
+     "id": "81681cb4-8a2f-412c-a49c-92b79f625ef3",
+     "name": "Javier",
+     "stars": 5,
+     "text": "Has a deep understanding of the hidden gems of Spain and Portugal",
+     "ts": 1798443046832
+    }
+   ]
   },
   "tracekit": {
    "count": 1,
