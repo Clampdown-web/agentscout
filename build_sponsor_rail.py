@@ -150,22 +150,21 @@ def slot_options_html(cfg):
 MAIL = '<a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>'
 
 
-def steps_html():
-    """Owner-approved Three-Step Self-Serve Signup Copy (Dec 24, 2026)."""
-    return f"""    <div class="rail-signup">
-      <h3>Sponsor Rail — Sitewide Placement ($39/mo + Fast-Track)</h3>
-      <p>Put your AI tool or MCP server in front of builders across all 7,600+ AgentScout pages (6,710+ tools, 3,310+ MCP servers). Only <b>6 fixed slots</b> exist sitewide: <b>Top Rail (<code>T1</code>–<code>T3</code>)</b> and <b>Bottom Rail (<code>B1</code>–<code>B3</code>)</b>. Each slot shows your 20×20 icon, product name, and short category label linking directly to your site (<code>rel="sponsored noopener"</code>).</p>
-      <p><b>How it works — live in 3 steps:</b></p>
-      <ol class="rail-steps">
-        <li><b>Pick a slot &amp; check out</b><br>Choose an open slot (<code>T1</code>–<code>T3</code> on the Top Rail or <code>B1</code>–<code>B3</code> on the Bottom Rail) and complete the <b>$39/month</b> recurring Stripe checkout — it includes the full Fast-Track launch package. Cancel anytime before your next renewal.</li>
-        <li><b>Send your assets</b><br>Submit your official product name (max 18–22 characters), a short <b>category label</b> (2–4 words, e.g. <code>AI Code Agent</code>), a clean square logo/icon, and your HTTPS destination URL via the post-checkout details form — or email them to {MAIL}.</li>
-      </ol>
-      <p class="rail-callout">Already listed on AgentScout? We apply the full Fast-Track boost to your existing listing — profile refresh, 7-day featured pin, dual X posts, same-day re-indexing, and 7-day launch report — at no extra cost.</p>
-      <ol class="rail-steps" start="3">
-        <li><b>Quick policy check &amp; go live</b><br>We review every slot against our Ad Policy, apply the same-day Fast-Track boost, and take your sitewide rail live across all 7,600+ AgentScout pages <b>within 24 hours</b>. Every new slot includes a <b>7-day launch report</b> covering live links, X posts, and indexing confirmation.</li>
-      </ol>
-      <p class="note"><em>Slots are clearly labeled as sponsored and never affect organic directory rankings or review scores. By checking out, you agree to the <a href="#sponsor-ad-policy">Sponsor Rail Ad Policy</a> below. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right.</em></p>
-    </div>"""
+def policy_link_html():
+    """Short pointer under the slot cards. Full policy lives on ad-policy.html."""
+    return (
+        '    <p class="note">Slots are clearly labeled as sponsored. '
+        'Read the <a href="ad-policy.html">Sponsor Rail Ad Policy &amp; Billing Terms</a>.</p>'
+    )
+
+
+def disclosure_html():
+    """Sponsored-slot disclosure shown on the dedicated ad-policy page."""
+    return (
+        '      <p class="note"><em>Slots are clearly labeled as sponsored and never affect organic directory rankings or review scores. '
+        'By checking out, you agree to the Sponsor Rail Ad Policy on this page. '
+        'EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right.</em></p>'
+    )
 
 
 def policy_html():
@@ -234,8 +233,7 @@ def section_html(cfg):
     <div class="rail-slots">
       {cards}
     </div>
-{steps_html()}
-{policy_html()}
+{policy_link_html()}
 {END}
 """
 

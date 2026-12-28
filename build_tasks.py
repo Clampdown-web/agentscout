@@ -341,7 +341,7 @@ def pages(t):
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"AI agents by task","description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Tasks","item":canon}]},{"@type":"VideoObject","name":"3-Stage Autonomous AI Agent & MCP Production Pipeline","description":"Animated architecture breakdown showing how engineering teams chain MCP context servers, coding agents, and browser verification across tasks.","thumbnailUrl":B+"assets/animations/agentscout-workflow-infographic-poster.png","contentUrl":B+"assets/animations/agentscout-workflow-infographic.mp4","uploadDate":"2026-10-26T17:00:00-07:00","duration":"PT20S"}]}
     open("tasks/index.html","w").write(shell("../",title,desc,canon,body,ld)); urls.insert(0,canon)
     urls+=_subpages_write(m)
-    urls.append(submit_page(t)); urls.append(about_page(t)); urls.append(privacy_page(t)); urls.append(refunds_page()); return urls
+    urls.append(submit_page(t)); urls.append(about_page(t)); urls.append(privacy_page(t)); urls.append(refunds_page()); urls.append(ad_policy_page()); return urls
 def write_selected(t, slugs, sub_slugs=None):
     """Rewrite only the named task pages (and optional subtask pages). Does not dump subtasks.json or touch other tasks."""
     os.makedirs("tasks",exist_ok=True)
@@ -1462,11 +1462,11 @@ def refunds_inner():
       '<li>The $15 fast-track listing is fully refunded if we decline the tool, or if it is not listed within 2 days of payment. Once the listing is live, that fee is not refunded.</li>'
       '<li>A sponsorship is fully refunded if you cancel before the slot starts. After it starts, the refund is prorated for the time left, or there is no refund if the placement has already run.</li>'
       '<li>Bot Store packs are downloads. There is no refund after you download a pack, unless the pack is broken or not as described and you report that within 7 days.</li>'
-      '<li>Directory submissions bought before this change follow the sponsorship refund. If you paid for those submissions on their own before this change, you get a full refund if you ask before we start. After we start, the refund is prorated, or there is no refund once the work is delivered.</li><li><b>$39/month recurring Sponsor Rail Slots</b> (T1–T3 top rail, B1–B3 bottom rail) follow a different rule: you can cancel anytime before your next renewal through the Stripe Customer Portal or by emailing <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>, and your slot stays live through the end of your current paid billing period. Once a billing cycle starts and your slot goes live, there are no partial-month or prorated refunds. You get a 100% full refund only if the AgentScout Team declines your submission during pre-launch policy review before your slot goes live, or if a technical outage on AgentScout prevents us from delivering your slot as promised. See the <a href="submit.html#sponsor-ad-policy">Sponsor Rail Ad Policy</a>.</li>'
+      '<li>Directory submissions bought before this change follow the sponsorship refund. If you paid for those submissions on their own before this change, you get a full refund if you ask before we start. After we start, the refund is prorated, or there is no refund once the work is delivered.</li><li><b>$39/month recurring Sponsor Rail Slots</b> (T1–T3 top rail, B1–B3 bottom rail) follow a different rule: you can cancel anytime before your next renewal through the Stripe Customer Portal or by emailing <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>, and your slot stays live through the end of your current paid billing period. Once a billing cycle starts and your slot goes live, there are no partial-month or prorated refunds. You get a 100% full refund only if the AgentScout Team declines your submission during pre-launch policy review before your slot goes live, or if a technical outage on AgentScout prevents us from delivering your slot as promised. See the <a href="ad-policy.html">Sponsor Rail Ad Policy</a>.</li>'
       '<li>An MCP server test report, an AI visibility check, or the bundle of both is fully refunded if you ask before testing starts, or if we cannot run the test at all. Once the report is delivered, there is no refund, and you get one free retest or fix check of the same server or site within 30 days.</li>'
       '</ul>'
       f'<h2 {h}>$15 fast-track listing</h2><p>Fast-track is a one-time $15 fee to skip the 10-day review. You get a full refund if we decline the tool, or if the tool is not listed within 2 days of payment. Once the listing is live on AgentScout, the $15 fee is not refunded.</p>'
-      f'<h2 {h}>Sponsorships</h2><p>Sponsorships are the paid placement slots, including the category pin and the 1-week sitewide sponsor. You get a full refund if you cancel before the slot starts. After the slot starts, we refund the unused time (a prorated refund), or none of it if the placement has already run.</p><p><b>$39/month recurring Sponsor Rail Slots:</b> you can cancel anytime before your next renewal through the Stripe Customer Portal (linked in your receipt email) or by emailing <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>. When you cancel, your slot stays live through the end of your current paid billing period and will not renew. Once a billing cycle starts and your slot goes live, we do not issue partial-month or prorated refunds. You receive a 100% full refund only if the AgentScout Team declines your submission during pre-launch policy review before your slot goes live, or a technical outage on AgentScout prevents us from delivering your slot as promised. If a live slot is removed after launch for violating the policy, no refund is issued for the active billing period. Full terms: <a href="submit.html#sponsor-ad-policy">Sponsor Rail Ad Policy</a>.</p>'
+      f'<h2 {h}>Sponsorships</h2><p>Sponsorships are the paid placement slots, including the category pin and the 1-week sitewide sponsor. You get a full refund if you cancel before the slot starts. After the slot starts, we refund the unused time (a prorated refund), or none of it if the placement has already run.</p><p><b>$39/month recurring Sponsor Rail Slots:</b> you can cancel anytime before your next renewal through the Stripe Customer Portal (linked in your receipt email) or by emailing <a href="mailto:support@agentscouthq.com">support@agentscouthq.com</a>. When you cancel, your slot stays live through the end of your current paid billing period and will not renew. Once a billing cycle starts and your slot goes live, we do not issue partial-month or prorated refunds. You receive a 100% full refund only if the AgentScout Team declines your submission during pre-launch policy review before your slot goes live, or a technical outage on AgentScout prevents us from delivering your slot as promised. If a live slot is removed after launch for violating the policy, no refund is issued for the active billing period. Full terms: <a href="ad-policy.html">Sponsor Rail Ad Policy</a>.</p>'
       f'<h2 {h}>Bot Store packs</h2><p>Bot Store packs and the flagship bots are downloads. There is no refund after you download the pack. If the pack is broken or not as described, email us within 7 days of the purchase and we will refund it.</p>'
       f'<h2 {h}>Directory submissions</h2><p>Directory submissions bought before this change follow the sponsorship refund. If you paid for directory submissions on their own before this change, you get a full refund if you ask before we start. After we start, the refund is prorated, or there is no refund once the work is delivered.</p>'
       + _report_refunds_html(h) +
@@ -1506,4 +1506,57 @@ def refunds_page():
     s2=re.sub(r'<script type="application/ld\+json">(.*?)</script>', _add_faq, s, flags=re.S)
     if s2!=s:
         open("refunds.html","w",encoding="utf-8").write(s2)
+    return canon
+def ad_policy_page():
+    """Dedicated Sponsor Rail Ad Policy page. Same chrome as privacy.html / refunds.html."""
+    import build_sponsor_rail
+    title = "Sponsor Rail Ad Policy · AgentScout"
+    desc = "What AgentScout approves, rejects, and how $39/month Sponsor Rail billing works for the six sitewide slots."
+    inner = build_sponsor_rail.disclosure_html() + "\n" + build_sponsor_rail.policy_html()
+    css = (
+        "<style>"
+        ".rail-policy{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:4px 18px 14px;margin:18px 0}"
+        ".rail-policy h3{font-size:clamp(19px,3vw,24px);margin:26px 0 8px;color:var(--text)}"
+        ".rail-policy h4{font-size:17px;margin:20px 0 6px;color:var(--text)}"
+        ".rail-policy ul,.rail-policy ol{padding-left:20px;margin:6px 0 10px}"
+        ".rail-policy li{margin:0 0 6px}"
+        ".rail-policy code{font-size:.92em;color:var(--text)}"
+        "</style>"
+    )
+    canon = _page(
+        "ad-policy.html",
+        "Ad Policy",
+        title,
+        desc,
+        "Sponsor Rail Ad Policy",
+        "Rules, prohibited content, and $39/month billing terms for AgentScout Sponsor Rail slots.",
+        inner,
+    )
+    s = open("ad-policy.html", encoding="utf-8").read()
+    if css not in s and "</head>" in s:
+        s = s.replace("</head>", css + "</head>", 1)
+    s = ensure_consent_banner("ad-policy.html", s, "")
+    s = ensure_shared_scripts("ad-policy.html", s, "")
+    s = stamp(s)
+    try:
+        import build_seo_new
+        s = build_seo_new.apply_canonical_chrome(s, "")
+    except Exception:
+        pass
+    s = __import__("ga4").apply(s, "ad-policy.html")
+    s = s.replace('<main class="wrap">', '<main class="wrap" data-pagefind-body>', 1)
+    s = s.replace(
+        '<h1 style="text-align:left">Sponsor Rail Ad Policy</h1>',
+        '<h1 style="text-align:left" data-pagefind-weight="10">Sponsor Rail Ad Policy</h1>',
+        1,
+    )
+    if 'id="pfm"' not in s:
+        s = s.replace(
+            "</main>",
+            '<span id="pfm" hidden><span data-pagefind-filter="type:Pages"></span>'
+            '<span data-pagefind-sort="date:2026-12-28"></span>'
+            '<span data-pagefind-meta="type:Pages"></span></span></main>',
+            1,
+        )
+    open("ad-policy.html", "w", encoding="utf-8").write(s)
     return canon
