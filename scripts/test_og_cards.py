@@ -62,7 +62,7 @@ class OgCardTest(unittest.TestCase):
         blob = " ".join(str(part) for row in build_og.static_specs() for part in row)
         self.assertIn("The AI agent tools actually worth trying.", blob)
         self.assertIn(tools_pitch, blob)
-        self.assertIn(mcp_pitch, blob)
+        self.assertIn("Written test of a public MCP server", blob)
         self.assertNotIn("5,716", blob)
         self.assertNotIn("3,177", blob)
         counts = build_counts.load()

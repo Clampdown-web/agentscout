@@ -76,7 +76,10 @@ class PriceConfigTest(unittest.TestCase):
         self.assertIn('content="noindex, nofollow"', html)
         self.assertIn('http-equiv="Content-Security-Policy"', html)
         self.assertIn("default-src 'self'", html)
-        self.assertEqual(len(re.findall(r'class="sheet\b', html)), 9)
+        self.assertGreaterEqual(len(re.findall(r'class="sheet\b', html)), 9)
+        self.assertIn("evidence.json", html)
+        pages = list((ROOT / "assets" / "mcp-report" / "previews").glob("page-*.png"))
+        self.assertEqual(len(pages), len(re.findall(r'class="sheet\b', html)))
         sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))  # Dec 10 split: index + section files
         self.assertNotIn(f"/r/{TOKEN}", sitemap)
         self.assertNotIn("/r/", sitemap)
@@ -109,6 +112,7 @@ class PriceConfigTest(unittest.TestCase):
             self.assertEqual(rows[row["id"]]["checkout_url"], rows[row["id"]]["checkout_url_regular"])
             self.assertNotIn("intro_price_usd", rows[row["id"]])
             self.assertNotIn("intro_checkout_url", rows[row["id"]])
+            self.assertEqual(rows[row["id"]]["delivery_promise"], "Delivered within 2 business days")
 
     def test_refunds_keep_the_eu_line_and_name_the_reports(self):
         text = (ROOT / "refunds.html").read_text(encoding="utf-8")

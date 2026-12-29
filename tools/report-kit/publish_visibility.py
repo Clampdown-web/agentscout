@@ -35,10 +35,10 @@ _spec = importlib.util.spec_from_file_location("visibility_build_report", KIT / 
 build_report = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_report)
 
-CSS_V = "202611112100"
+CSS_V = "202612281900"
 ASSET_V = re.search(r'ASSET_V = "(\d+)"', (ROOT / "build_tasks.py").read_text(encoding="utf-8")).group(1)
 PAGE_CSS = f"ai-visibility-check.css?v={CSS_V}"
-CROSS = 'For how a site shows up in AI answers, see the <a href="ai-visibility-check.html">AI visibility check</a>.'
+CROSS = 'For how a site shows up in web search and AI-style search, see the <a href="ai-visibility-check.html">AI visibility check</a>.'
 REFUND_OLD = 'The offer is on the <a href="mcp-test-report.html">MCP server test report</a> page.'
 REFUND_NEW = 'The offers are on the <a href="mcp-test-report.html">MCP server test report</a> page and the <a href="ai-visibility-check.html">AI visibility check</a> page.'
 
@@ -68,7 +68,8 @@ def render_pdf_and_sample() -> None:
             "--captures", str(KIT / "captures.json"),
             "--scorecard", str(KIT / "sample-scorecard.json"),
             "--html", str(KIT / "sample.html"),
-            "--pdf", str(KIT / "samples" / "ai-visibility-check-sample-2026-11-11.pdf"),
+            "--pdf", str(KIT / "samples" / "ai-visibility-check-sample-2026-12-28.pdf"),
+            "--evidence-dir", str(KIT / "samples"),
             "--previews", str(ROOT / "assets" / "ai-visibility-report" / "previews"),
             "--robots", "noindex, nofollow",
         ],
@@ -88,8 +89,12 @@ def render_private(doc: dict) -> str:
     model = build_report.build_model(captures, scorecard)
     report_dir = ROOT / "r" / sample_slug
     report_dir.mkdir(parents=True, exist_ok=True)
-    pdf_src = KIT / "samples" / "ai-visibility-check-sample-2026-11-11.pdf"
+    pdf_src = KIT / "samples" / "ai-visibility-check-sample-2026-12-28.pdf"
     shutil.copyfile(pdf_src, report_dir / "report.pdf")
+    for name in ("evidence.json", "evidence.csv"):
+        src = KIT / "samples" / name
+        if src.is_file():
+            shutil.copyfile(src, report_dir / name)
     page = build_report.render_html(model, web={
         "fit": True,
         "logo_src": "/assets/ai-visibility-report/logo/logo-mark-dark.svg",
@@ -112,6 +117,7 @@ def _offer_card(product: dict, doc: dict) -> str:
         f'<h2>{esc(product["name"])}</h2>'
         f'<p>{esc(product["blurb"])}</p>'
         f'<p class="report-price"><span class="now">${price}</span></p>'
+        f'<p class="report-delivery">{esc(catalog.delivery_promise(product, doc))}</p>'
         f'<a class="btn primary" href="{esc(url)}" target="_blank" rel="noopener noreferrer">{esc(label)}</a>'
         f'{publish_site.PAYNOTE}'
         f'</article>'
@@ -140,26 +146,29 @@ def product_main(doc: dict, sample_slug: str) -> str:
     return f'''<div class="crumb"><a href="index.html">AgentScout</a> / AI visibility check</div>
 <section class="calm">
 <h1 style="text-align:left" data-pagefind-weight="10">AI visibility check</h1>
-<p class="lede" style="margin-left:0;text-align:left">A written check of how one public site shows up when someone asks a real buyer question in an AI answer. ChatGPT, Perplexity, and Google AI Overviews are the kind of answer this covers. Rivals are scored on the same questions, and the report lists the sources those answers cite.</p>
+<p class="lede" style="margin-left:0;text-align:left">A written check of how one public site shows up when someone asks a real buyer question in web search and AI-style search. Rivals are scored on the same questions, and the report lists the sources those answers cite.</p>
+<p>{esc(catalog.delivery_promise(doc=doc))}. After you pay, email the public site URL to {esc(email)}.</p>
 <div class="report-offers">{cards}</div>
 <p class="report-ask"><a href="mailto:{esc(email)}">Questions? Email {esc(email)}</a></p>
 <p>Testing a public MCP server instead? See the <a href="mcp-test-report.html">MCP server test report</a>, or buy both in the bundle.</p>
 <h2 style="font-size:19px;margin:28px 0 8px">What the check covers</h2>
 <p>The score is 100 points, split across the questions a buyer or maker would actually type:</p>
 <ul>{areas}</ul>
-<p>Each prompt is scored on one rung: recommended, cited, mentioned, or absent. The same rung is recorded for the rivals named in the check. Pages the answers cite are opened, and the report says which of those pages already name the site.</p>
+<p>Each prompt is scored on one rung: recommended, cited, mentioned, or absent. The same rung is recorded for the rivals named in the check. The report shows the buyer questions, the answer excerpts, the sources, where the site appears next to rivals, fact checks against the site, and the fixes in priority order.</p>
+<p>This check uses public web search and AI-style search. It does not open signed-in chat products.</p>
 <h2 style="font-size:19px;margin:28px 0 8px">What you get</h2>
-<ul><li>A private branded web page. It is not in the sitemap.</li><li>The same report as a downloadable PDF.</li><li>One free retest of the same site within 30 days after delivery.</li></ul>
-<p>The booking link inside a delivered report stays a placeholder until a calendar exists.</p>
+<ul><li>A private branded web page. It is not in the sitemap.</li><li>The same report as a downloadable PDF.</li><li>The evidence as JSON and CSV.</li><li>One free retest of the same site within 30 days after delivery.</li></ul>
 <h2 style="font-size:19px;margin:28px 0 8px">Sample report</h2>
-<p>This sample is AgentScout, tested November 11, 2026. It is the baseline run. The private page is not in the sitemap. The PDF is the same nine pages.</p>
-<p><a href="{esc(sample_page)}">Open the sample report</a> · <a href="{esc(sample_pdf)}">Download the sample PDF</a></p>
+<p>This sample is AgentScout, tested December 28, 2026. The private page is not in the sitemap. The PDF is the same report.</p>
+<p><a href="{esc(sample_page)}">Open the sample report</a> · <a href="{esc(sample_pdf)}">Download the sample PDF</a> · <a href="{esc(sample_page)}evidence.json">Download the sample evidence JSON</a> · <a href="{esc(sample_page)}evidence.csv">Download the sample evidence CSV</a></p>
 <div class="report-pages">{''.join(figures)}</div>
 <h2 style="font-size:19px;margin:28px 0 8px">FAQ</h2>
 <h3 style="font-size:16px;margin:16px 0 6px">What does the check cover?</h3>
-<p>How the site shows up in AI answers such as ChatGPT, Perplexity, and Google AI Overviews, for real buyer questions. Rivals are compared on those questions. The report lists the cited sources and which of them already name the site.</p>
+<p>How the site shows up in web search and AI-style search for real buyer questions. Rivals are compared on those questions. The report lists the cited sources and which of them already name the site. Signed-in chat products are not part of this check.</p>
 <h3 style="font-size:16px;margin:16px 0 6px">What do I get?</h3>
-<p>A private branded web page and a downloadable PDF of the same report. The page is noindex. After delivery you get one free retest of the same site within 30 days.</p>
+<p>A private branded web page, a downloadable PDF, and the evidence as JSON and CSV. The page is noindex. After delivery you get one free retest of the same site within 30 days.</p>
+<h3 style="font-size:16px;margin:16px 0 6px">How fast is delivery?</h3>
+<p>{esc(catalog.delivery_promise(doc=doc))}.</p>
 <h3 style="font-size:16px;margin:16px 0 6px">What does it cost?</h3>
 <p>The check is ${vis_price}. The bundle with the MCP server test is ${bundle_price}.</p>
 <h3 style="font-size:16px;margin:16px 0 6px">Can I get a refund?</h3>
@@ -173,7 +182,7 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
     vis_price = next(p["price"] for p in doc["products"] if p["id"] == "ai-visibility")
     bundle_price = next(p["price"] for p in doc["products"] if p["id"] == "bundle")
     desc = (
-        "How a public site shows up in AI answers for real buyer questions, with rivals and cited sources. "
+        "How a public site shows up in web search and AI-style search for real buyer questions, with rivals and cited sources. "
         f"Private page and PDF. ${vis_price}. Bundle ${bundle_price}."
     )
     src = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", src, count=1, flags=re.S)
@@ -197,9 +206,11 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
     # Visible FAQ (product_main above) as structured data; keep the two in sync.
     faq = [
         ("What does the check cover?",
-         "How the site shows up in AI answers such as ChatGPT, Perplexity, and Google AI Overviews, for real buyer questions. Rivals are compared on those questions. The report lists the cited sources and which of them already name the site."),
+         "How the site shows up in web search and AI-style search for real buyer questions. Rivals are compared on those questions. The report lists the cited sources and which of them already name the site. Signed-in chat products are not part of this check."),
         ("What do I get?",
-         "A private branded web page and a downloadable PDF of the same report. The page is noindex. After delivery you get one free retest of the same site within 30 days."),
+         "A private branded web page, a downloadable PDF, and the evidence as JSON and CSV. The page is noindex. After delivery you get one free retest of the same site within 30 days."),
+        ("How fast is delivery?",
+         catalog.delivery_promise(doc=doc) + "."),
         ("What does it cost?",
          f"The check is ${vis_price}. The bundle with the MCP server test is ${bundle_price}."),
         ("Can I get a refund?",
@@ -213,6 +224,18 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
                 "name": title,
                 "description": desc,
                 "url": "https://agentscouthq.com/ai-visibility-check.html",
+            },
+            {
+                "@type": "Product",
+                "name": "AI Visibility Check",
+                "description": desc + " " + catalog.delivery_promise(doc=doc) + ".",
+                "offers": {
+                    "@type": "Offer",
+                    "price": str(vis_price),
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "deliveryLeadTime": catalog.delivery_promise(doc=doc),
+                },
             },
             {"@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": a}} for q, a in faq]},
         ],
@@ -266,25 +289,33 @@ def patch_mcp_page() -> None:
         path.write_text(text, encoding="utf-8")
 
 
+def _sitemap_blob() -> str:
+    return "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))
+
+
 def patch_sitemap() -> None:
-    path = ROOT / "sitemap.xml"
-    text = path.read_text(encoding="utf-8")
+    blob = _sitemap_blob()
     loc = "https://agentscouthq.com/ai-visibility-check.html"
-    if loc not in text:
-        row = f"  <url><loc>{loc}</loc><lastmod>2026-11-11</lastmod></url>\n"
-        anchor = "  <url><loc>https://agentscouthq.com/mcp-test-report.html</loc><lastmod>2026-11-11</lastmod></url>\n"
-        if anchor not in text:
-            raise SystemExit("sitemap.xml is missing the MCP test report URL")
-        text = text.replace(anchor, anchor + row, 1)
-    if "/r/" in text:
-        raise SystemExit("sitemap.xml contains a private report URL")
-    path.write_text(text, encoding="utf-8")
+    if loc not in blob:
+        path = ROOT / "sitemap-other.xml"
+        if not path.is_file():
+            path = ROOT / "sitemap.xml"
+        text = path.read_text(encoding="utf-8")
+        row = f"  <url><loc>{loc}</loc><lastmod>2026-12-28</lastmod></url>\n"
+        anchor = "https://agentscouthq.com/mcp-test-report.html"
+        if anchor not in text and anchor not in blob:
+            raise SystemExit("sitemaps are missing the MCP test report URL")
+        if "</urlset>" in text:
+            text = text.replace("</urlset>", row + "</urlset>", 1)
+            path.write_text(text, encoding="utf-8")
+    if "/r/" in _sitemap_blob():
+        raise SystemExit("a sitemap contains a private report URL")
     llms = ROOT / "llms.txt"
     llm = llms.read_text(encoding="utf-8")
     vis_price = next(p["price"] for p in catalog.load_visibility()["products"] if p["id"] == "ai-visibility")
     line = (
         "- [AI visibility check](https://agentscouthq.com/ai-visibility-check.html): "
-        f"how a public site shows up in AI answers for real buyer questions, with a private page and PDF (${vis_price})\n"
+        f"how a public site shows up in web search and AI-style search for real buyer questions, with a private page and PDF (${vis_price}). Delivered within 2 business days.\n"
     )
     if "ai-visibility-check.html" not in llm:
         mcp_line = next((row for row in llm.splitlines(True) if "mcp-test-report.html" in row), "")

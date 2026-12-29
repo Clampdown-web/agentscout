@@ -19,9 +19,9 @@ def _llms_report_lines():
     mcp_row = by_id["mcp-server-test"]
     bundle = by_id["bundle"]
     return [
-        f"- [MCP server test report]({B}mcp-test-report.html): protocol test of a public MCP server, with a private page, PDF, and dated badge (${mcp_row['price']}). Checkout: {mcp_row['checkout_url']}",
-        f"- [AI visibility check]({B}ai-visibility-check.html): how a public site shows up in AI answers for real buyer questions, with a private page and PDF (${vis_row['price']}). Checkout: {vis_row['checkout_url']}",
-        f"- [Two-report bundle]({B}mcp-test-report.html): MCP server test and AI visibility check together (${bundle['price']}). Checkout: {bundle['checkout_url']}",
+        f"- [MCP server test report]({B}mcp-test-report.html): written test of a public MCP server, with a private page, PDF, and dated badge (${mcp_row['price']}). {mcp.get('delivery_promise') or 'Delivered within 2 business days'}. Checkout: {mcp_row['checkout_url']}",
+        f"- [AI visibility check]({B}ai-visibility-check.html): how a public site shows up in web search and AI-style search for real buyer questions, with a private page and PDF (${vis_row['price']}). {vis.get('delivery_promise') or 'Delivered within 2 business days'}. Checkout: {vis_row['checkout_url']}",
+        f"- [Two-report bundle]({B}mcp-test-report.html): MCP server test and AI visibility check together (${bundle['price']}). {mcp.get('delivery_promise') or 'Delivered within 2 business days'}. Checkout: {bundle['checkout_url']}",
     ]
 
 # Sitewide /videos/ labels. index.html is the source unify_all_nav_and_footer() copies.

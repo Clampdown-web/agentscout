@@ -53,7 +53,7 @@ def draft(transcript: dict) -> dict:
         "next_step": {
             "title": "Next step",
             "body": "",
-            "link_label": "booking link placeholder",
+            "link_label": "Email support@agentscouthq.com to request the free retest",
         },
         "badge_disclaimer": "This badge is a dated test result, not an AgentScout endorsement. Scores can change as the server is updated.",
         "transcript_facts": {

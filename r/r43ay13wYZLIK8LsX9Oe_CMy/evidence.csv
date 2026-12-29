@@ -1,0 +1,19 @@
+kind,name,detail
+latency,initialize (connect),74.1
+latency,notifications/initialized,102.9
+latency,tools/list,129.8
+latency,resources/list,64.3
+latency,prompts/list,66.8
+latency,microsoft_docs_search,456.5
+latency,microsoft_docs_fetch,224.3
+latency,microsoft_code_sample_search,429.8
+call,microsoft_docs_search,Success. 10 structured results plus a 52;016-character payload (~52.0 KB) of official Learn chunks. First hit: “Azure Functions HTTP trigger (programming-language-csharp)”.
+call,microsoft_docs_fetch,Success. Full page converted to Markdown (63;254 characters; ~63.3 KB); starting at “An error occurred invoking 'microsoft_docs_fetch'.”.
+call,microsoft_code_sample_search,Success. 10 official C# samples (35;472 characters; ~35.5 KB); including an HttpExample HttpTrigger function.
+schema,microsoft_docs_search,main argument 'query' is not marked required
+schema,microsoft_docs_search,property 'query' has default null and is not required
+schema,microsoft_docs_fetch,no outputSchema
+schema,microsoft_code_sample_search,property 'language' has default null and is not required
+error,unknown_tool,Call a tool name that is not listed
+error,unknown_method,Send a JSON-RPC method the server does not offer
+error,missing_required,Call microsoft_docs_fetch with no arguments; omitting required url

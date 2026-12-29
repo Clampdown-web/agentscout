@@ -433,9 +433,9 @@ def _report_offer_lines():
     mcp_row = by_id["mcp-server-test"]
     bundle = by_id["bundle"]
     return [
-        f"- **MCP Server Test Report (${mcp_row['price']} one-time)**: protocol test of one public MCP server, with a private page, PDF, and dated badge. Page: {B}mcp-test-report.html · Checkout: {mcp_row['checkout_url']}",
-        f"- **AI Visibility Check (${vis_row['price']} one-time)**: written check of how one public site shows up in AI answers for real buyer questions. Page: {B}ai-visibility-check.html · Checkout: {vis_row['checkout_url']}",
-        f"- **Two-report bundle (${bundle['price']} one-time)**: the MCP server test and the AI visibility check together. Checkout: {bundle['checkout_url']}",
+        f"- **MCP Server Test Report (${mcp_row['price']} one-time)**: written test of one public MCP server, with a private page, PDF, and dated badge. {mcp.get('delivery_promise') or mcp_row.get('delivery_promise') or 'Delivered within 2 business days'}. Page: {B}mcp-test-report.html · Checkout: {mcp_row['checkout_url']}",
+        f"- **AI Visibility Check (${vis_row['price']} one-time)**: written check of how one public site shows up in web search and AI-style search for real buyer questions. {vis.get('delivery_promise') or vis_row.get('delivery_promise') or 'Delivered within 2 business days'}. Page: {B}ai-visibility-check.html · Checkout: {vis_row['checkout_url']}",
+        f"- **Two-report bundle (${bundle['price']} one-time)**: the MCP server test and the AI visibility check together. {mcp.get('delivery_promise') or 'Delivered within 2 business days'}. Checkout: {bundle['checkout_url']}",
     ]
 
 def write_llms_full(t):

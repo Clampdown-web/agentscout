@@ -20,3 +20,7 @@
   .report-offers,.report-pages,.report-snippets{grid-template-columns:1fr}
   .report-price .now{font-size:30px}
 }
+
+.report-price .now{color:#22D3EE}
+.report-offer h2,.calm h1,.calm h2{font-family:"Space Grotesk",Inter,system-ui,sans-serif}
+.report-badge{border-color:#1E3A4A;background:#0B0D14}

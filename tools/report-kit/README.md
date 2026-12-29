@@ -86,7 +86,7 @@ That command:
 - keeps `/r/` out of `sitemap.xml`
 - adds the product page to the sitemap and the footer / MCP menu
 
-The MCP sample is the only private MCP report linked from a public page. The AI visibility sample is separate. Booking inside a report stays the placeholder already in the scorecard. Do not invent a live booking URL.
+The MCP sample is the only private MCP report linked from a public page. The AI visibility sample is separate. The next step in a report is an email to support for the free retest. Do not invent a booking URL.
 
 ## AI visibility check
 

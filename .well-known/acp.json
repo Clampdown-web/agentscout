@@ -192,12 +192,13 @@
       "checkout_url": "https://buy.stripe.com/28EfZifpx9xBbtb3bde7m0B",
       "checkout_url_regular": "https://buy.stripe.com/28EfZifpx9xBbtb3bde7m0B",
       "page_url": "https://agentscouthq.com/mcp-test-report.html",
-      "description": "A protocol test of one public MCP server: connectivity, tool calls, latency, schema, and a written score with the fixes that would raise it.",
+      "description": "A written test of one public MCP server. We connect, list the tools, call the safe ones, time the replies, and score the schema. You get a private page, a PDF, and a dated badge.",
       "deliverables": [
         "Private noindex report page and PDF",
         "Tested by AgentScout badge for the dated result",
         "One free retest or fix check of the same server or site within 30 days after delivery"
-      ]
+      ],
+      "delivery_promise": "Delivered within 2 business days"
     },
     {
       "id": "ai-visibility",
@@ -212,11 +213,12 @@
       "checkout_url": "https://buy.stripe.com/bJe7sMfpxaBFap7eTVe7m0C",
       "checkout_url_regular": "https://buy.stripe.com/bJe7sMfpxaBFap7eTVe7m0C",
       "page_url": "https://agentscouthq.com/ai-visibility-check.html",
-      "description": "A written check of how one public site shows up in AI answers for real buyer questions, with the rivals compared and the cited sources listed.",
+      "description": "A written check of how one public site shows up in web search and AI-style search for real buyer questions, with rivals compared and cited sources listed.",
       "deliverables": [
         "Private noindex report page and PDF",
         "One free retest or fix check of the same site within 30 days after delivery"
-      ]
+      ],
+      "delivery_promise": "Delivered within 2 business days"
     },
     {
       "id": "bundle",
@@ -236,7 +238,8 @@
         "Private noindex report page and PDF",
         "Tested by AgentScout badge for the dated result",
         "One free retest or fix check of the same server or site within 30 days after delivery"
-      ]
+      ],
+      "delivery_promise": "Delivered within 2 business days"
     }
   ],
   "agent_packs": [
@@ -992,7 +995,7 @@
         "@type": "Product",
         "sku": "AS-REPORT-MCP",
         "name": "MCP Server Test Report",
-        "description": "A protocol test of one public MCP server: connectivity, tool calls, latency, schema, and a written score with the fixes that would raise it.",
+        "description": "A written test of one public MCP server. We connect, list the tools, call the safe ones, time the replies, and score the schema. You get a private page, a PDF, and a dated badge.",
         "category": "report",
         "brand": {
           "@type": "Brand",
@@ -1010,7 +1013,7 @@
         "@type": "Product",
         "sku": "AS-REPORT-VIS",
         "name": "AI Visibility Check",
-        "description": "A written check of how one public site shows up in AI answers for real buyer questions, with the rivals compared and the cited sources listed.",
+        "description": "A written check of how one public site shows up in web search and AI-style search for real buyer questions, with rivals compared and cited sources listed.",
         "category": "report",
         "brand": {
           "@type": "Brand",
