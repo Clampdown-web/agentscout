@@ -736,6 +736,10 @@ def _quality_finish():
     _bsn_final.charset_first()
     import build_og as _bog
     _bog.stamp_share_tags()  # submit/sponsor are rewritten from the template after the image pass
+    # Homepage-style main page titles (owner-approved Dec 29 2026): gradient span on each
+    # main h1's last phrase, bot templates flame removed. Runs last so no later pass undoes it.
+    import build_page_titles
+    build_page_titles.run()
     # answer_blocks runs before the final sitemap, so the
     # "full review pages" count has to be rewritten from the final sitemap.
     _stamp_reviewed_count()
