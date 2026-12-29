@@ -570,7 +570,7 @@
   "pricing": "See site"
  },
  "agentproof": {
-  "link": "OK",
+  "link": "Error",
   "name": "AgentProof",
   "pricing": "See site"
  },
@@ -763,6 +763,11 @@
   "link": "OK",
   "name": "AI Visibility",
   "pricing": "See site"
+ },
+ "aia-mcp-by-ppeplus-ltd": {
+  "link": "not checked",
+  "name": "AIA MCP by PPEPLUS LTD",
+  "pricing": "Freemium"
  },
  "aicasepredict": {
   "link": "OK",
@@ -1363,6 +1368,11 @@
   "link": "OK",
   "name": "Appwrite MCP",
   "pricing": "Open source + cloud"
+ },
+ "appy-smart-links": {
+  "link": "not checked",
+  "name": "Appy Smart Links",
+  "pricing": "Freemium"
  },
  "arbiter": {
   "link": "OK",
@@ -3140,7 +3150,7 @@
   "pricing": "See site"
  },
  "catcasa-rental-search": {
-  "link": "not checked",
+  "link": "OK",
   "name": "CatCasa rental search",
   "pricing": "Free"
  },
@@ -3363,6 +3373,11 @@
   "link": "OK",
   "name": "Chessigma",
   "pricing": "See site"
+ },
+ "chessvox-mcp": {
+  "link": "not checked",
+  "name": "ChessVox MCP",
+  "pricing": "Free"
  },
  "chia-health-mcp-server": {
   "link": "OK",
@@ -7810,7 +7825,7 @@
   "pricing": "See site"
  },
  "how-it-spread": {
-  "link": "Error",
+  "link": "OK",
   "name": "How It Spread",
   "pricing": "See site"
  },
@@ -8978,6 +8993,11 @@
   "link": "OK",
   "name": "Klox",
   "pricing": "See site"
+ },
+ "klupt": {
+  "link": "not checked",
+  "name": "Klupt",
+  "pricing": "Usage-based"
  },
  "klyaksa": {
   "link": "OK",
@@ -13535,7 +13555,7 @@
   "pricing": "See site"
  },
  "postnext-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "PostNext MCP",
   "pricing": "Freemium"
  },
@@ -13830,7 +13850,7 @@
   "pricing": "See site"
  },
  "proxyllm-mcp": {
-  "link": "OK",
+  "link": "Error",
   "name": "Proxyllm Mcp",
   "pricing": "Open source"
  },
@@ -14205,7 +14225,7 @@
   "pricing": "See site"
  },
  "raltan": {
-  "link": "OK",
+  "link": "Not responding",
   "name": "Raltan",
   "pricing": "See site"
  },
@@ -15045,7 +15065,7 @@
   "pricing": "Open source"
  },
  "schelling-add-forward": {
-  "link": "OK",
+  "link": "Error",
   "name": "Schelling Add Forward",
   "pricing": "See site"
  },
@@ -15583,6 +15603,11 @@
   "link": "OK",
   "name": "Statsnet MCP",
   "pricing": "Freemium"
+ },
+ "stonkmom-trading-bot-readiness-checker": {
+  "link": "not checked",
+  "name": "StonkMom Trading Bot Readiness Checker",
+  "pricing": "Free"
  },
  "store-mcp": {
   "link": "OK",

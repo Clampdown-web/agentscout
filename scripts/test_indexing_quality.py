@@ -110,6 +110,10 @@ def check_built_tree():
         print("SKIP built-tree checks: no sitemap.xml (run a build first)")
         return
     locs = _locs(sm)
+    if any(u.endswith(".xml") for u in locs):
+        locs = []
+        for path in sorted(ROOT.glob("sitemap-*.xml")):
+            locs.extend(_locs(path))
     stories = [u for u in locs if re.match(r"https://agentscouthq\.com/news/\d{4}/\d{2}/[^/]+\.html$", u)]
     assert stories, "story pages missing from sitemap"
     nonkept = [u for u in locs if re.match(r"https://agentscouthq\.com/best/([a-z0-9-]+)-alternatives\.html$", u)
@@ -128,7 +132,7 @@ def check_built_tree():
     assert not (ROOT / "sponsor.html").exists(), "sponsor.html should not be published"
     story_files = sorted(p for p in (ROOT / "news").glob("*/*/*.html") if p.name != "index.html")
     assert story_files, "no built news story pages found"
-    bad = [str(p.relative_to(ROOT)) for p in story_files if _noindex(p)]
+    bad = [str(p.relative_to(ROOT)) for p in story_files if _noindex(p) and 'http-equiv="refresh"' not in _head(p)]
     assert not bad, f"story pages still noindex: {bad[:5]}"
     alt_files = sorted((ROOT / "best").glob("*-alternatives.html"))
     bad = [str(p.relative_to(ROOT)) for p in alt_files if _noindex(p) and 'http-equiv="refresh"' not in _head(p)]

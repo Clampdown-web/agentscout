@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-28T17:15:55-08:00",
- "updated": "2026-12-28T17:15:55-08:00",
- "last_checked": "2026-12-28",
- "count": 6748,
- "total_tools": 6748,
+ "generated": "2026-12-29T10:03:31-08:00",
+ "updated": "2026-12-29T10:03:31-08:00",
+ "last_checked": "2026-12-29",
+ "count": 6774,
+ "total_tools": 6774,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -366,12 +366,13 @@
    "website": "",
    "github": "https://github.com/dzhng/jevgrep",
    "category": "coding",
-   "description": "CLI that finds relevant repo files and excerpts from natural-language questions for coding agents; claims ~40% cheaper agent runs.",
+   "description": "CLI that finds relevant repo files and excerpts from natural-language questions for coding agents; claims ~40% cheaper agent runs. Jevgrep is a command-line search tool that helps coding agents find relevant files by asking what the code does. It returns matching files and source excerpts so the agent can start from the right place. In the maker's ten-task comparison it solved the same 8 of 10 tasks as the baseline, at lower cost.",
    "key_features": [
     "Open source (MIT); needs a model provider key",
     "Early (v0.1.x)",
     "3,394 GitHub stars",
-    "Write code"
+    "Write code",
+    "Research the web"
    ],
    "pricing": "Open source (MIT); needs a model provider key",
    "price_tag": "free",
@@ -395,7 +396,8 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "write code"
+    "write code",
+    "research the web"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/jevgrep.png",
@@ -452,10 +454,11 @@
    "website": "https://developer.nvidia.com/blog/nvidia-open-agent-safety-platform-a-reference-for-continuous-in-silicon-agent-monitoring/",
    "github": "",
    "category": "agent infra",
-   "description": "Reference stack pairing OpenShell with NVIDIA Sentry on BlueField-4 DPUs for hardware-level agent monitoring.",
+   "description": "Reference stack pairing OpenShell with NVIDIA Sentry on BlueField-4 DPUs for hardware-level agent monitoring. NVIDIA Open Agent Safety Platform is a reference design for watching AI agents while they run. It pairs the open-source OpenShell runtime, which sandboxes agents, with NVIDIA Sentry on BlueField hardware for monitoring outside the agent's reach. NVIDIA published the design as a way to enforce policy and record agent activity.",
    "key_features": [
     "OpenShell open source; hardware layer needs NVIDIA systems",
     "Newly announced reference",
+    "Run code safely",
     "Monitor & evaluate agents"
    ],
    "pricing": "OpenShell open source; hardware layer needs NVIDIA systems",
@@ -480,6 +483,7 @@
    "open_source": true,
    "license": "",
    "tags": [
+    "run code safely",
     "monitor & evaluate agents"
    ],
    "hybrid": false,
@@ -493,7 +497,7 @@
    "website": "https://forge.coreweave.com",
    "github": "",
    "category": "evals & observability",
-   "description": "One product to run, observe, evaluate and post-train agents (W&B, OpenPipe, sandboxes).",
+   "description": "One product to run, observe, evaluate and post-train agents (W&B, OpenPipe, sandboxes). CoreWeave Forge is a platform for running, watching, evaluating, and improving models and agents in one place. It brings Weights and Biases tracking together with sandboxes, inference, and post-training, and existing Weights and Biases logins still work. A free plan is available, and Pro starts at 60 dollars a month.",
    "key_features": [
     "Free $0/mo; Pro from $60/mo; Enterprise custom",
     "Newly launched",
@@ -533,7 +537,7 @@
    "website": "https://roboflow.com",
    "github": "",
    "category": "vision",
-   "description": "Computer-vision agent that picks models and builds/deploys vision apps; plugs into Claude Code, Codex, Cursor via MCP.",
+   "description": "Computer-vision agent that picks models and builds/deploys vision apps; plugs into Claude Code, Codex, Cursor via MCP. Roboflow Agent is a computer-vision assistant that picks models, designs a workflow, and helps deploy a vision app. You describe what the system should see and do, and Agent builds the pipeline for cloud or on-device use. Coding agents such as Claude Code, Codex, and Cursor can hand vision tasks to it.",
    "key_features": [
     "Paid platform (see site)",
     "Launched Oct 14",
@@ -577,7 +581,7 @@
    "website": "https://todoforai.github.io/voiceloop/",
    "github": "https://github.com/todoforai/voiceloop",
    "category": "voice",
-   "description": "Zero-dependency JS library for an interruptible in-browser voice loop (VAD, STT, LLM, TTS).",
+   "description": "Zero-dependency JS library for an interruptible in-browser voice loop (VAD, STT, LLM, TTS). Voiceloop is a JavaScript library for an interruptible voice loop in the browser, covering speech detection, transcription, the language model, and spoken replies. It has no runtime dependencies, and a live demo runs in the tab without keys. The library can stop speaking when the person starts talking again.",
    "key_features": [
     "Open source (MIT)",
     "Early",
@@ -623,7 +627,7 @@
    "website": "",
    "github": "https://github.com/5uck1ess/cicero",
    "category": "voice",
-   "description": "Self-hosted voice interface for coding agents (Claude Code, Codex, ACP); talk from a browser or Telegram call.",
+   "description": "Self-hosted voice interface for coding agents (Claude Code, Codex, ACP); talk from a browser or Telegram call. Cicero is a self-hosted voice interface for coding agents. You speak from a browser or a Telegram call, Cicero answers out loud, and the connected agent does the work. Local speech options can keep audio on your machine, and gated actions such as a push can wait for a spoken yes.",
    "key_features": [
     "Open source",
     "Early",
@@ -669,12 +673,13 @@
    "website": "",
    "github": "https://github.com/TryAILab/tryvoice-oss",
    "category": "voice",
-   "description": "Hands-free voice runtime for coding agents with wake word, push-to-talk and streaming replies.",
+   "description": "Hands-free voice runtime for coding agents with wake word, push-to-talk and streaming replies. TryVoice is a hands-free voice runtime for coding agents such as Claude Code. It supports a wake word, push-to-talk, and spoken replies that can be interrupted. The open-source project runs in the browser and can connect to more than one agent session.",
    "key_features": [
     "Open source",
     "Early",
     "160 GitHub stars",
     "Write code",
+    "Automate the browser",
     "Voice & phone calls"
    ],
    "pricing": "Open source",
@@ -687,7 +692,8 @@
    "added": "2026-10-14",
    "source": "original",
    "goals": [
-    "media"
+    "media",
+    "support"
    ],
    "skill": "developer",
    "weekly_pick": false,
@@ -700,6 +706,7 @@
    "license": "",
    "tags": [
     "write code",
+    "automate the browser",
     "voice & phone calls"
    ],
    "hybrid": false,
@@ -713,10 +720,11 @@
    "website": "https://www.hcompany.ai",
    "github": "",
    "category": "browser/computer use",
-   "description": "Open-weight computer-use models (27B and 35B-A3B) released Oct 1.",
+   "description": "Open-weight computer-use models (27B and 35B-A3B) released Oct 1. Holo4 is H Company's family of open-weight models for computer and mobile use, tool calls, and code. The published sizes include 27B and 35B mixture-of-experts models, with quantized builds for local use. H Company describes Holo4 as the model family behind its generalist computer-use agents.",
    "key_features": [
     "Open weights",
     "New release",
+    "Write code",
     "Automate the browser",
     "Control a computer"
    ],
@@ -743,6 +751,7 @@
    "open_source": true,
    "license": "",
    "tags": [
+    "write code",
     "automate the browser",
     "control a computer"
    ],
@@ -757,11 +766,13 @@
    "website": "https://manifoldmcp.com",
    "github": "",
    "category": "MCP servers",
-   "description": "Hosted MCP server giving agents SEO, AI-answer, social, ad and leads data.",
+   "description": "Hosted MCP server giving agents SEO, AI-answer, social, ad and leads data. Manifold MCP connects Claude, ChatGPT, Cursor, and other assistants to marketing data for search, AI answers, social posts, ads, and leads. A free plan includes 250 credits a month with no card. Paid plans start at 29 dollars a month and can track answers automatically.",
    "key_features": [
     "Free to start",
     "Launched Oct 12 (Product Hunt #5)",
-    "Connect tools via mcp"
+    "Research the web",
+    "Connect tools via mcp",
+    "Monitor & evaluate agents"
    ],
    "pricing": "Free to start",
    "price_tag": "freemium",
@@ -784,7 +795,9 @@
    "open_source": false,
    "license": "",
    "tags": [
-    "connect tools via MCP"
+    "research the web",
+    "connect tools via MCP",
+    "monitor & evaluate agents"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/manifold-mcp.png",
@@ -838,12 +851,13 @@
    "website": "https://openpilot.in/",
    "github": "https://github.com/ibmshaikh/OpenPilot",
    "category": "personal agents",
-   "description": "Free desktop agent for any OpenAI-compatible model; edits files and runs commands in a folder with approvals.",
+   "description": "Free desktop agent for any OpenAI-compatible model; edits files and runs commands in a folder with approvals. OpenPilot is an open-source desktop agent that uses an OpenAI-compatible model you choose. It can edit files, run terminal commands, search the web, and connect extra tools, with approvals for actions. A Windows app is available now, and the maker says macOS builds are coming.",
    "key_features": [
     "Free, open source (MIT)",
     "Windows; macOS early beta",
     "21 GitHub stars",
-    "Control a computer"
+    "Control a computer",
+    "Research the web"
    ],
    "pricing": "Free, open source (MIT)",
    "price_tag": "free",
@@ -866,7 +880,8 @@
    "open_source": true,
    "license": "MIT",
    "tags": [
-    "control a computer"
+    "control a computer",
+    "research the web"
    ],
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/openpilot.png",
@@ -270587,7 +270602,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -285963,6 +285978,1135 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/catcasa-rental-search.png",
    "page": "https://agentscouthq.com/tools/catcasa-rental-search.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "BaboonDocs",
+   "slug": "baboondocs",
+   "url": "https://baboondocs.com/",
+   "website": "https://baboondocs.com/",
+   "github": "",
+   "category": "productivity",
+   "description": "BaboonDocs builds PowerPoint, Word, and Excel files in a browser editor. You describe the file or attach a PDF, photo, audio clip, or existing Office file, then edit the result by hand. Finished files download as pptx, docx, xlsx, or PDF, and the editor works in English, French, Arabic, or Chinese.",
+   "key_features": [
+    "The free plan gives 50 credits a day with no card. One deck costs 6 US dollars once, and Pro is 19 US dollars a month. Checked 29 Dec 2026.",
+    "Active",
+    "Automate the browser"
+   ],
+   "pricing": "The free plan gives 50 credits a day with no card. One deck costs 6 US dollars once, and Pro is 19 US dollars a month. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/baboondocs.png",
+   "page": "https://agentscouthq.com/tools/baboondocs.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-13"
+  },
+  {
+   "name": "AIA MCP by PPEPLUS LTD",
+   "slug": "aia-mcp-by-ppeplus-ltd",
+   "url": "https://aia-mcp.greatclock512.chatgpt.site/",
+   "website": "https://aia-mcp.greatclock512.chatgpt.site/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "AIA MCP by PPEPLUS LTD is a public server for practicing and grading AI-agent invoice-approval decisions. It uses synthetic finance challenges and can compare two runs on the same cases. The public practice tools need no account, and paid assessments are quoted separately.",
+   "key_features": [
+    "Public practice challenges are free. A financial-document assessment licence is 199 pounds, and a private assessment pilot is listed at 99 pounds. Checked 29 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "Public practice challenges are free. A financial-document assessment licence is 199 pounds, and a private assessment pilot is listed at 99 pounds. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/aia-mcp-by-ppeplus-ltd.png",
+   "page": "https://agentscouthq.com/tools/aia-mcp-by-ppeplus-ltd.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-13"
+  },
+  {
+   "name": "Seedream.cc",
+   "slug": "seedream-cc",
+   "url": "https://seedream.cc/",
+   "website": "https://seedream.cc/",
+   "github": "",
+   "category": "image generation",
+   "description": "Seedream.cc is an independent image workspace for generating and editing pictures with Seedream and other models. It is not affiliated with ByteDance. You can start from a prompt or reference photos, check the credit cost before a job, and use the same balance for video and music tools.",
+   "key_features": [
+    "Yearly plans are listed at 9.99, 24.99, and 79.99 US dollars a month. The pricing page said subscriptions were unavailable, and one-time credit packs start at 29.99 US dollars. Checked 29 Dec 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "Yearly plans are listed at 9.99, 24.99, and 79.99 US dollars a month. The pricing page said subscriptions were unavailable, and one-time credit packs start at 29.99 US dollars. Checked 29 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/seedream-cc.png",
+   "page": "https://agentscouthq.com/tools/seedream-cc.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-14"
+  },
+  {
+   "name": "Appy Smart Links",
+   "slug": "appy-smart-links",
+   "url": "https://appy.to/docs/mcp",
+   "website": "https://appy.to/docs/mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Appy Smart Links lets an AI assistant create and edit smart links and answer questions about clicks and installs. The hosted server is included on the Business and Enterprise plans. A free plan covers a few links, and paid plans add deeplinks, analytics, and team access.",
+   "key_features": [
+    "Free includes 4 links. Pro is 9.99 US dollars a month or 99 US dollars a year. Business, which includes the assistant connection, is 39.99 US dollars a month or 399 US dollars a year. Checked 29 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Free includes 4 links. Pro is 9.99 US dollars a month or 99 US dollars a year. Business, which includes the assistant connection, is 39.99 US dollars a month or 399 US dollars a year. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/appy-smart-links.png",
+   "page": "https://agentscouthq.com/tools/appy-smart-links.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "SEOryon",
+   "slug": "seoryon",
+   "url": "https://seoryon.com/",
+   "website": "https://seoryon.com/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "SEOryon is an AI SEO agent that researches search results, writes articles in a brand voice, and publishes them to a connected site. You can approve each topic, or on higher plans let it publish on a schedule. It also tracks where a brand is cited in AI answers.",
+   "key_features": [
+    "A 3-day trial writes 3 articles and asks for a card. Starter is 49 euros a month, Pro is 99 euros, and Growth is 149 euros, excluding VAT. Checked 29 Dec 2026.",
+    "Active",
+    "Research the web",
+    "Voice & phone calls",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "A 3-day trial writes 3 articles and asks for a card. Starter is 49 euros a month, Pro is 99 euros, and Growth is 149 euros, excluding VAT. Checked 29 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media",
+    "support",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "voice & phone calls",
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/seoryon.png",
+   "page": "https://agentscouthq.com/tools/seoryon.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "SharkFoto",
+   "slug": "sharkfoto",
+   "url": "https://sharkfoto.com/",
+   "website": "https://sharkfoto.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "SharkFoto is a browser studio for making and editing images, videos, and music. It offers text-to-image, image-to-video, background removal, upscaling, and song tools, plus a set of free converters that need no sign-up. Paid plans add monthly credits and a commercial licence.",
+   "key_features": [
+    "A free account includes 10 credits. Personal is 9 US dollars a month when billed yearly, and Professional is 27 US dollars a month when billed yearly. Checked 29 Dec 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "A free account includes 10 credits. Personal is 9 US dollars a month when billed yearly, and Professional is 27 US dollars a month when billed yearly. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/sharkfoto.png",
+   "page": "https://agentscouthq.com/tools/sharkfoto.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "VideoNira",
+   "slug": "videonira",
+   "url": "https://videonira.com/",
+   "website": "https://videonira.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "VideoNira is a browser studio for directing AI video, stills, and audio. You can start from text, an image, or reference media, then choose film styles, camera moves, and lighting. New accounts receive welcome credits, and failed jobs return the reserved credits.",
+   "key_features": [
+    "New verified accounts receive 145 free credits. Yearly plans start at 11.99 US dollars a month, and one-time credit packs start at 4.99 US dollars. Checked 29 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "New verified accounts receive 145 free credits. Yearly plans start at 11.99 US dollars a month, and one-time credit packs start at 4.99 US dollars. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/videonira.png",
+   "page": "https://agentscouthq.com/tools/videonira.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "Juice-1 AI Design Generator",
+   "slug": "juice-1-ai-design-generator",
+   "url": "https://juiceai.ai/",
+   "website": "https://juiceai.ai/",
+   "github": "",
+   "category": "graphic design & branding",
+   "description": "Juice-1 AI Design Generator turns a written brief into a complete HTML page, app screen, or slide deck. It uses its own design model, offers trained visual styles, and can attach brand images. A side catalog of other image models shares the same credit pool, and coding assistants can request a design through its server.",
+   "key_features": [
+    "Starter is 19.90 US dollars a month, or 11.94 US dollars a month when billed yearly. A prepaid developer balance prices one design at 1.04 US dollars. Checked 29 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Starter is 19.90 US dollars a month, or 11.94 US dollars a month when billed yearly. A prepaid developer balance prices one design at 1.04 US dollars. Checked 29 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "graphic design & branding"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/juice-1-ai-design-generator.png",
+   "page": "https://agentscouthq.com/tools/juice-1-ai-design-generator.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-17"
+  },
+  {
+   "name": "ShapePeek",
+   "slug": "shapepeek",
+   "url": "https://shapepeek.com/",
+   "website": "https://shapepeek.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "ShapePeek is a free body visualizer that draws 2D and 3D figures from height, weight, and optional tape measurements. The proportion math and image export run in the browser. Optional photo previews and higher-resolution exports are sold as one-time credit packs.",
+   "key_features": [
+    "The visualizers are free with no signup. One-time credit packs start at 5.99 US dollars for 8 credits or 12.99 US dollars for 25 credits. Checked 29 Dec 2026.",
+    "Active",
+    "Generate images"
+   ],
+   "pricing": "The visualizers are free with no signup. One-time credit packs start at 5.99 US dollars for 8 credits or 12.99 US dollars for 25 credits. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate images"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/shapepeek.png",
+   "page": "https://agentscouthq.com/tools/shapepeek.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "HandleHaul",
+   "slug": "handlehaul",
+   "url": "https://handlehaul.com/",
+   "website": "https://handlehaul.com/",
+   "github": "",
+   "category": "agent infra",
+   "description": "HandleHaul is an API for public social data from Instagram, TikTok, and other networks. One key returns profiles, posts, comments, and transcripts as JSON, and failed calls cost nothing. Assistants can use the same key through a hosted connection.",
+   "key_features": [
+    "Plans start at 49 US dollars a month. Pay as you go starts at 20 US dollars, and a verified work email gets free live calls. Checked 29 Dec 2026.",
+    "Active",
+    "Voice & phone calls"
+   ],
+   "pricing": "Plans start at 49 US dollars a month. Pay as you go starts at 20 US dollars, and a verified work email gets free live calls. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/handlehaul.png",
+   "page": "https://agentscouthq.com/tools/handlehaul.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "CarsXE MCP Server",
+   "slug": "carsxe-mcp-server",
+   "url": "https://carsxe.com/",
+   "website": "https://carsxe.com/",
+   "github": "",
+   "category": "agent infra",
+   "description": "CarsXE is a vehicle data service that decodes VINs and license plates and returns specs, history, market values, images, and recalls. Developers can call the API, and agents can use the hosted server. A sandbox includes a small lifetime credit grant.",
+   "key_features": [
+    "Sandbox is free with 100 lifetime credits for a work email. Starter is 69 US dollars a month, and Pro is 299 US dollars a month. Checked 29 Dec 2026.",
+    "Active",
+    "Write code",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Sandbox is free with 100 lifetime credits for a work email. Starter is 69 US dollars a month, and Pro is 299 US dollars a month. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/carsxe-mcp-server.png",
+   "page": "https://agentscouthq.com/tools/carsxe-mcp-server.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Crumb402",
+   "slug": "crumb402",
+   "url": "https://crumb402.com/",
+   "website": "https://crumb402.com/",
+   "github": "",
+   "category": "data & analytics",
+   "description": "Crumb402 turns a public web page into structured facts for an AI agent. It reads static HTML, returns metadata and an excerpt, and can compare a saved fingerprint on a later visit. There is no API key, and a fixed sample is free.",
+   "key_features": [
+    "A successful inspection is listed at 0.005 US dollars, paid per request. The free sample needs no wallet. Checked 29 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "A successful inspection is listed at 0.005 US dollars, paid per request. The free sample needs no wallet. Checked 29 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "data & analytics"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/crumb402.png",
+   "page": "https://agentscouthq.com/tools/crumb402.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Rock Identify",
+   "slug": "rock-identify",
+   "url": "https://rockidentify.net/",
+   "website": "https://rockidentify.net/",
+   "github": "",
+   "category": "vision",
+   "description": "Rock Identify suggests what a rock, mineral, fossil, or gem is from one to three photos. It explains the visible clues and lists lookalikes, and you can ask a follow-up question. Free use allows three identifications a day, and a paid plan raises the daily limit.",
+   "key_features": [
+    "Without an account, three identifications a day are free. Plus is 9.99 US dollars a month or 29.99 US dollars a year. Checked 29 Dec 2026.",
+    "Active",
+    "Computer vision"
+   ],
+   "pricing": "Without an account, three identifications a day are free. Plus is 9.99 US dollars a month or 29.99 US dollars a year. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "computer vision"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/rock-identify.png",
+   "page": "https://agentscouthq.com/tools/rock-identify.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "MapScan.ai",
+   "slug": "mapscan-ai",
+   "url": "https://mapscan.ai/",
+   "website": "https://mapscan.ai/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "MapScan manages a Google Business Profile by drafting review replies, publishing posts, tracking local rankings, and texting back missed calls. You can approve drafts or switch to autopilot. A free reviews plan needs no card, and paid plans are priced per location.",
+   "key_features": [
+    "Free Reviews is 0 dollars with no card. Review Pro is 59 dollars a month per location. Local Growth is 600 dollars a month per location, or 500 dollars a month when billed yearly. Checked 29 Dec 2026.",
+    "Active",
+    "Voice & phone calls",
+    "Monitor & evaluate agents",
+    "Sales & support"
+   ],
+   "pricing": "Free Reviews is 0 dollars with no card. Review Pro is 59 dollars a month per location. Local Growth is 600 dollars a month per location, or 500 dollars a month when billed yearly. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "monitor & evaluate agents",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mapscan-ai.png",
+   "page": "https://agentscouthq.com/tools/mapscan-ai.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Siren Affiliates",
+   "slug": "siren-affiliates",
+   "url": "https://www.sirenaffiliates.com/",
+   "website": "https://www.sirenaffiliates.com/",
+   "github": "",
+   "category": "sales & marketing",
+   "description": "Siren Affiliates tracks partner sales and calculates commissions across affiliate, referral, loyalty, and royalty programs. You can run it as a WordPress plugin or as a hosted service. Free plans are available, and paid plans add payout tools and more channels.",
+   "key_features": [
+    "WordPress Lite and a hosted free plan cost nothing. Paid WordPress licences are listed from 229 to 499 dollars a year, and hosted plans start at 149 dollars a month. Checked 29 Dec 2026.",
+    "Active",
+    "Write code",
+    "Monitor & evaluate agents",
+    "Sales & support"
+   ],
+   "pricing": "WordPress Lite and a hosted free plan cost nothing. Paid WordPress licences are listed from 229 to 499 dollars a year, and hosted plans start at 149 dollars a month. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "monitor & evaluate agents",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/siren-affiliates.png",
+   "page": "https://agentscouthq.com/tools/siren-affiliates.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "ProveCart",
+   "slug": "provecart",
+   "url": "https://provecart.com/",
+   "website": "https://provecart.com/",
+   "github": "",
+   "category": "agent infra",
+   "description": "ProveCart checks an AI agent's order, booking, or reservation against what the customer approved, before payment. It returns a match, review, or block result and does not hold the money. Developers can start with free checks, and businesses can request a supervised pilot.",
+   "key_features": [
+    "A developer key includes 100 free checks, and a 90-day supervised pilot is free. Paid checks are listed at 0.05, 0.10, and 0.25 USDC depending on the transaction type. Checked 29 Dec 2026.",
+    "Active",
+    "Sales & support"
+   ],
+   "pricing": "A developer key includes 100 free checks, and a 90-day supervised pilot is free. Paid checks are listed at 0.05, 0.10, and 0.25 USDC depending on the transaction type. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "support"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/provecart.png",
+   "page": "https://agentscouthq.com/tools/provecart.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "BetterTutor",
+   "slug": "bettertutor",
+   "url": "https://bettertutor.ai/",
+   "website": "https://bettertutor.ai/",
+   "github": "",
+   "category": "education & tutoring",
+   "description": "BetterTutor is a live AI video tutor that reads a student's homework and talks through the next step. Claire asks questions and gives one hint at a time rather than finishing the work. Sessions are paid by length, and new students can try the first minutes free.",
+   "key_features": [
+    "A 20-minute session is 19.95 US dollars, a 45-minute session is 34.95 US dollars, and the weekly plan is 169 US dollars for up to 200 minutes. The first 2 minutes are free, then 0.99 US dollars a minute. Checked 29 Dec 2026.",
+    "Active",
+    "Voice & phone calls"
+   ],
+   "pricing": "A 20-minute session is 19.95 US dollars, a 45-minute session is 34.95 US dollars, and the weekly plan is 169 US dollars for up to 200 minutes. The first 2 minutes are free, then 0.99 US dollars a minute. Checked 29 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media",
+    "research"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/bettertutor.png",
+   "page": "https://agentscouthq.com/tools/bettertutor.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Grinta",
+   "slug": "grinta",
+   "url": "https://github.com/josephsenior/Grinta-Coding-Agent",
+   "website": "https://github.com/josephsenior/Grinta-Coding-Agent",
+   "github": "https://github.com/josephsenior/Grinta-Coding-Agent",
+   "category": "coding",
+   "description": "Grinta is a local-first coding agent that plans a change, edits files, runs commands, and checks the result before it stops. Sessions, checkpoints, and command history stay on the machine. You can use a hosted model or a local model, and the project is released under the MIT license.",
+   "key_features": [
+    "Grinta is open source under the MIT license. Model usage is billed by whichever provider you connect. Checked 29 Dec 2026.",
+    "Active",
+    "Write code"
+   ],
+   "pricing": "Grinta is open source under the MIT license. Model usage is billed by whichever provider you connect. Checked 29 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "josephsenior/Grinta-Coding-Agent",
+   "github_stars": null,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/grinta.png",
+   "page": "https://agentscouthq.com/tools/grinta.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Klupt",
+   "slug": "klupt",
+   "url": "https://api.klupt.io/docs/mcp",
+   "website": "https://api.klupt.io/docs/mcp",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Klupt is a hosted Instagram data server that lets an assistant look up public profiles, followers, posts, reels, and comments. A tool call costs the same as the matching API call, and errors are free. A test key returns sample data at no cost.",
+   "key_features": [
+    "Calls start at 2 US dollars per 1,000 credits. Most lookups cost 1 credit, and a following page costs 2. Checked 29 Dec 2026.",
+    "Active",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Calls start at 2 US dollars per 1,000 credits. Most lookups cost 1 credit, and a following page costs 2. Checked 29 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/klupt.png",
+   "page": "https://agentscouthq.com/tools/klupt.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Mervadon: NotebookLM Workspace",
+   "slug": "mervadon-notebooklm-workspace",
+   "url": "https://mervadon.com/",
+   "website": "https://mervadon.com/",
+   "github": "",
+   "category": "research",
+   "description": "Mervadon is an independent Chrome extension for capturing webpages, selected passages, and supported AI conversations for NotebookLM. Records stay in the browser by default, and you choose which notebook receives an import. It is not affiliated with Google or NotebookLM.",
+   "key_features": [
+    "The maker's site and the Chrome Web Store listing do not publish a paid plan. A NotebookLM account is still required for imports. Checked 29 Dec 2026.",
+    "Active",
+    "Automate the browser",
+    "Research the web"
+   ],
+   "pricing": "The maker's site and the Chrome Web Store listing do not publish a paid plan. A NotebookLM account is still required for imports. Checked 29 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "research",
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser",
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mervadon-notebooklm-workspace.png",
+   "page": "https://agentscouthq.com/tools/mervadon-notebooklm-workspace.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "ChessVox MCP",
+   "slug": "chessvox-mcp",
+   "url": "https://chessvox.com/developers",
+   "website": "https://chessvox.com/developers",
+   "github": "",
+   "category": "MCP servers",
+   "description": "ChessVox MCP is a free chess server that returns a best move for a position, opening notes, rating changes, and the daily puzzle. It needs no account and no API key. Requests are rate limited, and deeper analysis stays on the ChessVox board.",
+   "key_features": [
+    "The API and assistant connection are free, with no key. Engine requests are limited per address. Checked 29 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The API and assistant connection are free, with no key. Engine requests are limited per address. Checked 29 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/chessvox-mcp.png",
+   "page": "https://agentscouthq.com/tools/chessvox-mcp.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "LoopCV",
+   "slug": "loopcv",
+   "url": "https://www.loopcv.pro/",
+   "website": "https://www.loopcv.pro/",
+   "github": "",
+   "category": "HR & recruiting",
+   "description": "LoopCV searches job boards for roles that match a CV and can apply or email recruiters on the job seeker's behalf. You set titles, locations, and filters, and you can review matches before they go out. A free plan covers a small monthly allowance, and paid plans raise the volume.",
+   "key_features": [
+    "The free plan includes 10 applications or recruiter emails a month. Standard is 19.99 US dollars a month, Premium is 59.99, and Done For You is 89.99. Checked 29 Dec 2026.",
+    "Active",
+    "Research the web"
+   ],
+   "pricing": "The free plan includes 10 applications or recruiter emails a month. Standard is 19.99 US dollars a month, Premium is 59.99, and Done For You is 89.99. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/loopcv.png",
+   "page": "https://agentscouthq.com/tools/loopcv.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "StonkMom Trading Bot Readiness Checker",
+   "slug": "stonkmom-trading-bot-readiness-checker",
+   "url": "https://stonkmom-bot-readiness.refreshingcoil32.chatgpt.site/",
+   "website": "https://stonkmom-bot-readiness.refreshingcoil32.chatgpt.site/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "StonkMom Trading Bot Readiness Checker is a free checklist for an AI-assisted stock trading bot. You mark which controls you have actually tested, and it returns a prioritized offline test plan. Agents can request the same assessment, and the checker does not ask for credentials or account data.",
+   "key_features": [
+    "The checker is free without a purchase. Checked 29 Dec 2026.",
+    "Active",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The checker is free without a purchase. Checked 29 Dec 2026.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "crypto"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/stonkmom-trading-bot-readiness-checker.png",
+   "page": "https://agentscouthq.com/tools/stonkmom-trading-bot-readiness-checker.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "StickAgent",
+   "slug": "stickagent",
+   "url": "https://stickagent.ai/",
+   "website": "https://stickagent.ai/",
+   "github": "",
+   "category": "browser/computer use",
+   "description": "StickAgent is a browser helper for Chrome, Firefox, and Edge that can read a page, find a button, and compare options when an AI provider is connected. Reminders and a focus timer work without an AI key. A business can also put Stick on its own site so visitors can ask questions.",
+   "key_features": [
+    "The extension is free. Stick Cloud is 4.99 US dollars a month, and AI usage is billed by the provider you connect. Checked 29 Dec 2026.",
+    "Active",
+    "Automate the browser"
+   ],
+   "pricing": "The extension is free. Stick Cloud is 4.99 US dollars a month, and AI usage is billed by the provider you connect. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "research"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/stickagent.png",
+   "page": "https://agentscouthq.com/tools/stickagent.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Summrs AI",
+   "slug": "summrs-ai",
+   "url": "https://summrsai.com/",
+   "website": "https://summrsai.com/",
+   "github": "",
+   "category": "video generation",
+   "description": "Summrs AI recreates viral video templates with your photos. You pick a scene, add a photo for each role, check the credit estimate, and download the finished clip. A free signup includes a few credits with watermarked downloads, and paid plans remove the watermark.",
+   "key_features": [
+    "Basic includes 18 signup credits. Starter is 100 US dollars charged yearly. Pro is 30 US dollars a month on the annual plan, or 49.90 US dollars month to month. Checked 29 Dec 2026.",
+    "Active"
+   ],
+   "pricing": "Basic includes 18 signup credits. Starter is 100 US dollars charged yearly. Pro is 30 US dollars a month on the annual plan, or 49.90 US dollars month to month. Checked 29 Dec 2026.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/summrs-ai.png",
+   "page": "https://agentscouthq.com/tools/summrs-ai.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-19"
+  },
+  {
+   "name": "Agent Studio",
+   "slug": "agent-studio",
+   "url": "https://eugen-maljas.com/en/software/agent_studio",
+   "website": "https://eugen-maljas.com/en/software/agent_studio",
+   "github": "",
+   "category": "browser/computer use",
+   "description": "Agent Studio is a Windows agent that can summarize PDFs, draft email replies, and open folders by voice or text. It asks before changes and can limit its work to a chosen folder. Standard uses Claude with your own API key, and Pro and Ultra add local models and developer tools.",
+   "key_features": [
+    "The US Microsoft Store lists Agent Studio at 28.49 US dollars, Pro at 94.49 US dollars, and Ultra at 141.99 US dollars. Claude usage is billed separately by Anthropic. Checked 29 Dec 2026.",
+    "Active",
+    "Automate the browser",
+    "Voice & phone calls"
+   ],
+   "pricing": "The US Microsoft Store lists Agent Studio at 28.49 US dollars, Pro at 94.49 US dollars, and Ultra at 141.99 US dollars. Claude usage is billed separately by Anthropic. Checked 29 Dec 2026.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2026-12-29",
+   "added": "2026-12-29",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "media",
+    "research"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser",
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agent-studio.png",
+   "page": "https://agentscouthq.com/tools/agent-studio.html",
    "maker_submitted": true,
    "submitted": "2026-12-19"
   }

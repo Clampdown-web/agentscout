@@ -420,3 +420,6 @@ pre.cmd{margin:0;padding:10px 12px;background:#111113;border:1px solid var(--lin
   .webbar{display:none}
   .fit{display:contents}
 }
+
+/* Independent-sample notice on the cover */
+.sample-notice{margin:8px 0 0;font-size:11.5px;line-height:1.5;font-weight:600;color:var(--text)}

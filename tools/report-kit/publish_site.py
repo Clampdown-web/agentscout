@@ -46,7 +46,11 @@ def esc(value) -> str:
 
 def png_size(path: Path) -> tuple[int, int]:
     raw = path.read_bytes()
-    return struct.unpack(">II", raw[16:24])
+    if path.suffix.lower() == ".png":
+        return struct.unpack(">II", raw[16:24])
+    from PIL import Image
+    with Image.open(path) as im:
+        return im.size
 
 
 def copy_assets() -> None:
@@ -131,7 +135,8 @@ def product_main(doc: dict, token: str) -> str:
     scorecard = json.loads((KIT / "sample-scorecard.json").read_text(encoding="utf-8"))
     steps = "".join(f"<li>{esc(step)}</li>" for step in scorecard["methodology"])
     areas = "".join(f"<li>{esc(row['area'])}</li>" for row in scorecard["scorecard"])
-    previews = sorted((ROOT / "assets" / "mcp-report" / "previews").glob("page-*.png"))
+    preview_dir = ROOT / "assets" / "mcp-report" / "previews"
+    previews = sorted(preview_dir.glob("page-*.webp")) or sorted(preview_dir.glob("page-*.png"))
     figures = []
     for path in previews:
         width, height = png_size(path)
@@ -156,6 +161,7 @@ def product_main(doc: dict, token: str) -> str:
 <section class="calm">
 <h1 style="text-align:left" data-pagefind-weight="10">MCP server test report</h1>
 <p class="lede" style="margin-left:0;text-align:left">A written test of one public MCP server. We connect, list the tools, call the safe ones, time the replies, and score the schema. You get a private page, a PDF, a dated badge, and a download of the evidence.</p>
+<p class="quick-answer">The MCP Server Test Report is a written test of one public MCP server. It is for makers who want a score, the evidence, and the fixes that would raise the score. The report is $19. The bundle with an AI Visibility Check is $39.</p>
 <p>{esc(catalog.delivery_promise(doc=doc))}. After you pay, email the public MCP URL to {esc(email)}.</p>
 <p>For how a site shows up in web search and AI-style search, see the <a href="ai-visibility-check.html">AI visibility check</a>.</p>
 <div class="report-offers">{cards}</div>
@@ -176,7 +182,7 @@ def product_main(doc: dict, token: str) -> str:
 <li>One free retest of the same server within 30 days after delivery.</li>
 </ul>
 <h2 style="font-size:19px;margin:28px 0 8px">Sample report</h2>
-<p>This sample is Microsoft Learn MCP, tested December 28, 2026. The private page is not in the sitemap. The PDF is the same report.</p>
+<p>This sample is Microsoft Learn MCP, tested December 28, 2026. Independent sample test. AgentScout is not affiliated with or endorsed by Microsoft. The private page is not in the sitemap. The PDF is the same report.</p>
 <p><a href="{esc(sample_page)}">Open the sample report</a> · <a href="{esc(sample_pdf)}">Download the sample PDF</a> · <a href="{esc(sample_page)}evidence.json">Download the sample evidence JSON</a> · <a href="{esc(sample_page)}evidence.csv">Download the sample evidence CSV</a></p>
 <div class="report-pages">{''.join(figures)}</div>
 <h2 style="font-size:19px;margin:28px 0 8px">Tested by AgentScout badge</h2>
@@ -252,11 +258,29 @@ def write_product_page(doc: dict, token: str) -> None:
                 "@type": "Product",
                 "name": "MCP Server Test Report",
                 "description": desc,
+                "url": "https://agentscouthq.com/mcp-test-report.html",
                 "offers": {
                     "@type": "Offer",
                     "price": str(mcp_price),
                     "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
+                    "url": "https://agentscouthq.com/mcp-test-report.html",
+                    "seller": {"@type": "Organization", "name": "AgentScout"},
+                    "deliveryLeadTime": catalog.delivery_promise(doc=doc),
+                },
+            },
+            {
+                "@type": "Product",
+                "name": "Bundle: MCP server test and AI visibility check",
+                "description": "Both reports: the MCP server test and an AI visibility check of the site you name.",
+                "url": "https://agentscouthq.com/mcp-test-report.html",
+                "offers": {
+                    "@type": "Offer",
+                    "price": str(bundle_price),
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://agentscouthq.com/mcp-test-report.html",
+                    "seller": {"@type": "Organization", "name": "AgentScout"},
                     "deliveryLeadTime": catalog.delivery_promise(doc=doc),
                 },
             },

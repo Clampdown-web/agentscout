@@ -38,7 +38,7 @@ _spec.loader.exec_module(build_report)
 
 CSS_V = "202612290330"
 ASSET_V = re.search(r'ASSET_V = "(\d+)"', (ROOT / "build_tasks.py").read_text(encoding="utf-8")).group(1)
-PAGE_CSS = f"ai-visibility-check.css?v={CSS_V}"
+PAGE_CSS = "ai-visibility-check.css?v=202612290416"
 CROSS = 'For how a site shows up in web search and AI-style search, see the <a href="ai-visibility-check.html">AI visibility check</a>.'
 REFUND_OLD = 'The offer is on the <a href="mcp-test-report.html">MCP server test report</a> page.'
 REFUND_NEW = 'The offers are on the <a href="mcp-test-report.html">MCP server test report</a> page and the <a href="ai-visibility-check.html">AI visibility check</a> page.'
@@ -131,7 +131,8 @@ def product_main(doc: dict, sample_slug: str) -> str:
     email = doc["questions_email"]
     scorecard = json.loads((KIT / "sample-scorecard.json").read_text(encoding="utf-8"))
     areas = "".join(f"<li>{esc(row)}</li>" for row in scorecard["scoring_method"])
-    previews = sorted((ROOT / "assets" / "ai-visibility-report" / "previews").glob("page-*.png"))
+    preview_dir = ROOT / "assets" / "ai-visibility-report" / "previews"
+    previews = sorted(preview_dir.glob("page-*.webp")) or sorted(preview_dir.glob("page-*.png"))
     figures = []
     for path in previews:
         width, height = publish_site.png_size(path)
@@ -148,6 +149,7 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <section class="calm">
 <h1 style="text-align:left" data-pagefind-weight="10">AI visibility check</h1>
 <p class="lede" style="margin-left:0;text-align:left">A written check of how one public site shows up when someone asks a real buyer question in web search and AI-style search. Rivals are scored on the same questions, and the report lists the sources those answers cite.</p>
+<p class="quick-answer">The AI Visibility Check is a written check of how one public site shows up in web search and AI-style search for real buyer questions. It is for makers who want to see whether those answers mention, cite, or recommend the site, and which sources they use. The check is $29. The bundle with an MCP Server Test Report is $39.</p>
 <p>{esc(catalog.delivery_promise(doc=doc))}. After you pay, email the public site URL to {esc(email)}.</p>
 <div class="report-offers">{cards}</div>
 <p class="report-ask"><a href="mailto:{esc(email)}">Questions? Email {esc(email)}</a></p>
@@ -161,7 +163,7 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <h2 style="font-size:19px;margin:28px 0 8px">What you get</h2>
 <ul><li>A private branded web page. It is not in the sitemap.</li><li>The same report as a downloadable PDF.</li><li>The evidence as JSON and CSV.</li><li>One free retest of the same site within 30 days after delivery.</li></ul>
 <h2 style="font-size:19px;margin:28px 0 8px">Sample report</h2>
-<p>This sample is AgentScout, tested December 28, 2026. The private page is not in the sitemap. The PDF is the same report.</p>
+<p>This sample is Ahrefs, tested December 28, 2026. Independent sample check. AgentScout is not affiliated with or endorsed by Ahrefs. The private page is not in the sitemap. The PDF is the same report.</p>
 <p><a href="{esc(sample_page)}">Open the sample report</a> · <a href="{esc(sample_pdf)}">Download the sample PDF</a> · <a href="{esc(sample_page)}evidence.json">Download the sample evidence JSON</a> · <a href="{esc(sample_page)}evidence.csv">Download the sample evidence CSV</a></p>
 <div class="report-pages">{''.join(figures)}</div>
 <h2 style="font-size:19px;margin:28px 0 8px">FAQ</h2>
@@ -231,11 +233,29 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
                 "@type": "Product",
                 "name": "AI Visibility Check",
                 "description": desc + " " + catalog.delivery_promise(doc=doc) + ".",
+                "url": "https://agentscouthq.com/ai-visibility-check.html",
                 "offers": {
                     "@type": "Offer",
                     "price": str(vis_price),
                     "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
+                    "url": "https://agentscouthq.com/ai-visibility-check.html",
+                    "seller": {"@type": "Organization", "name": "AgentScout"},
+                    "deliveryLeadTime": catalog.delivery_promise(doc=doc),
+                },
+            },
+            {
+                "@type": "Product",
+                "name": "Bundle: MCP server test and AI visibility check",
+                "description": "Both reports: the MCP server test and an AI visibility check of the site you name.",
+                "url": "https://agentscouthq.com/ai-visibility-check.html",
+                "offers": {
+                    "@type": "Offer",
+                    "price": str(bundle_price),
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://agentscouthq.com/ai-visibility-check.html",
+                    "seller": {"@type": "Organization", "name": "AgentScout"},
                     "deliveryLeadTime": catalog.delivery_promise(doc=doc),
                 },
             },

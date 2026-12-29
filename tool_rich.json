@@ -2522,7 +2522,8 @@
     "src_kind": "README",
     "long": [
       "Jevgrep helps coding agents find code by asking what it does. You ask a repository question and its jg command returns relevant files, reading leads and verbatim source excerpts in one response, giving the agent a starting point before it implements and tests a change.",
-      "In the maker's ten-task SWE-bench comparison, it completed the same 8 of 10 tasks as the baseline at lower cost. It requires Node.js 22+ and a key for Vercel AI Gateway, OpenRouter, OpenCode Zen or another supported endpoint, and is MIT-licensed."
+      "In the maker's ten-task SWE-bench comparison, it completed the same 8 of 10 tasks as the baseline at lower cost. It requires Node.js 22+ and a key for Vercel AI Gateway, OpenRouter, OpenCode Zen or another supported endpoint, and is MIT-licensed.",
+      "Jevgrep is a command-line search tool that helps coding agents find relevant files by asking what the code does. It returns matching files and source excerpts so the agent can start from the right place. In the maker's ten-task comparison it solved the same 8 of 10 tasks as the baseline, at lower cost."
     ],
     "who": "Developers whose coding agents waste time and tokens finding the right files in unfamiliar repos.",
     "features": [
@@ -2535,10 +2536,10 @@
     "sources": [
       "https://github.com/dzhng/jevgrep"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-29",
     "facts": {
       "repo": "https://github.com/dzhng/jevgrep",
-      "checked": "2026-10-18",
+      "checked": "2026-12-29",
       "stars": 2774,
       "forks": 210,
       "license": "the MIT License",
@@ -9521,7 +9522,8 @@
     "src_kind": "site",
     "long": [
       "Manifold MCP is a hosted MCP server that connects Claude, ChatGPT or Cursor to live SEO, AI-answer, Reddit, social, ad and lead data.",
-      "It offers 250 free credits a month."
+      "It offers 250 free credits a month.",
+      "Manifold MCP connects Claude, ChatGPT, Cursor, and other assistants to marketing data for search, AI answers, social posts, ads, and leads. A free plan includes 250 credits a month with no card. Paid plans start at 29 dollars a month and can track answers automatically."
     ],
     "who": "Marketers who want to research SEO, social and ads inside their AI assistant.",
     "features": [
@@ -9534,7 +9536,7 @@
     "sources": [
       "https://manifoldmcp.com"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-29",
     "pricing_v": {
       "free": true,
       "tiers": [
@@ -9557,6 +9559,9 @@
       "note": "Top-ups from $10 to $500 can be bought on Pro and Max.",
       "src": "https://www.manifoldmcp.com/pricing",
       "checked": "2026-10-18"
+    },
+    "facts": {
+      "checked": "2026-12-29"
     }
   },
   "modal": {
@@ -10785,7 +10790,8 @@
     "src_kind": "site",
     "long": [
       "Holo4 is H Company's family of open-weight computer-use models, released Oct 1, powering generalist computer-use agents.",
-      "H Company is an AI research lab and agentic platform; our listing notes 27B and 35B-A3B sizes."
+      "H Company is an AI research lab and agentic platform; our listing notes 27B and 35B-A3B sizes.",
+      "Holo4 is H Company's family of open-weight models for computer and mobile use, tool calls, and code. The published sizes include 27B and 35B mixture-of-experts models, with quantized builds for local use. H Company describes Holo4 as the model family behind its generalist computer-use agents."
     ],
     "who": "Researchers and developers building computer-use agents on open weights.",
     "features": [
@@ -10797,7 +10803,10 @@
     "sources": [
       "https://www.hcompany.ai"
     ],
-    "updated": "2026-10-18"
+    "updated": "2026-12-29",
+    "facts": {
+      "checked": "2026-12-29"
+    }
   },
   "openswarm": {
     "kind": "lite",
@@ -12757,7 +12766,8 @@
     "src_kind": "README",
     "long": [
       "TryVoice is a hands-free voice runtime for AI agents, so you can talk to your coding assistant without touching the keyboard.",
-      "It wraps agents like OpenClaw and Claude Code in a voice interface with wake-word activation and push-to-talk."
+      "It wraps agents like OpenClaw and Claude Code in a voice interface with wake-word activation and push-to-talk.",
+      "TryVoice is a hands-free voice runtime for coding agents such as Claude Code. It supports a wake word, push-to-talk, and spoken replies that can be interrupted. The open-source project runs in the browser and can connect to more than one agent session."
     ],
     "who": "Developers who want hands-free control of coding agents.",
     "features": [
@@ -12769,10 +12779,10 @@
     "sources": [
       "https://github.com/TryAILab/tryvoice-oss"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-29",
     "facts": {
       "repo": "https://github.com/TryAILab/tryvoice-oss",
-      "checked": "2026-10-18",
+      "checked": "2026-12-29",
       "stars": 160,
       "forks": 49,
       "license": "the Apache License 2.0",
@@ -12784,7 +12794,8 @@
     "src_kind": "README",
     "long": [
       "Cicero is a self-hosted voice interface for coding agents: you speak, it answers out loud, and your agent does the work.",
-      "You install it next to your existing agent and talk to it from a browser; our listing notes Claude Code, Codex, ACP and Telegram calls."
+      "You install it next to your existing agent and talk to it from a browser; our listing notes Claude Code, Codex, ACP and Telegram calls.",
+      "Cicero is a self-hosted voice interface for coding agents. You speak from a browser or a Telegram call, Cicero answers out loud, and the connected agent does the work. Local speech options can keep audio on your machine, and gated actions such as a push can wait for a spoken yes."
     ],
     "who": "Developers who want to talk to their coding agent remotely.",
     "features": [
@@ -12796,10 +12807,10 @@
     "sources": [
       "https://github.com/5uck1ess/cicero"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-29",
     "facts": {
       "repo": "https://github.com/5uck1ess/cicero",
-      "checked": "2026-10-18",
+      "checked": "2026-12-29",
       "stars": 64,
       "forks": 6,
       "license": "the MIT License",
@@ -12811,7 +12822,8 @@
     "src_kind": "README",
     "long": [
       "Voiceloop is a zero-dependency JavaScript library for a fast, interruptible voice-agent loop in the browser.",
-      "A live demo runs in your tab with no keys or install; our listing notes VAD, speech-to-text, LLM and text-to-speech stages."
+      "A live demo runs in your tab with no keys or install; our listing notes VAD, speech-to-text, LLM and text-to-speech stages.",
+      "Voiceloop is a JavaScript library for an interruptible voice loop in the browser, covering speech detection, transcription, the language model, and spoken replies. It has no runtime dependencies, and a live demo runs in the tab without keys. The library can stop speaking when the person starts talking again."
     ],
     "who": "Web developers adding voice agents to pages.",
     "features": [
@@ -12824,10 +12836,10 @@
     "sources": [
       "https://github.com/todoforai/voiceloop"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-29",
     "facts": {
       "repo": "https://github.com/todoforai/voiceloop",
-      "checked": "2026-10-18",
+      "checked": "2026-12-29",
       "stars": 6,
       "license": "the MIT License",
       "osi": true
@@ -14121,7 +14133,8 @@
     "src_kind": "README",
     "long": [
       "OpenPilot is an open-source AI agent harness for your laptop. Bring your own LLM API key and let an agent read, edit and run tools against a real folder.",
-      "You can optionally plug in TinyFish for live web search; our listing notes approvals for edits and commands."
+      "You can optionally plug in TinyFish for live web search; our listing notes approvals for edits and commands.",
+      "OpenPilot is an open-source desktop agent that uses an OpenAI-compatible model you choose. It can edit files, run terminal commands, search the web, and connect extra tools, with approvals for actions. A Windows app is available now, and the maker says macOS builds are coming."
     ],
     "who": "People who want a free local agent with any OpenAI-compatible model.",
     "features": [
@@ -14134,10 +14147,10 @@
     "sources": [
       "https://github.com/ibmshaikh/OpenPilot"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-29",
     "facts": {
       "repo": "https://github.com/ibmshaikh/OpenPilot",
-      "checked": "2026-10-18",
+      "checked": "2026-12-29",
       "stars": 19,
       "forks": 5,
       "license": "the MIT License",
@@ -17603,7 +17616,8 @@
     "src_kind": "site",
     "long": [
       "Roboflow is a vision AI platform for companies in the physical world, turning images, videos and streams into intelligence.",
-      "Our listing notes its agent picks models and builds and deploys vision apps, and plugs into Claude Code, Codex and Cursor via MCP."
+      "Our listing notes its agent picks models and builds and deploys vision apps, and plugs into Claude Code, Codex and Cursor via MCP.",
+      "Roboflow Agent is a computer-vision assistant that picks models, designs a workflow, and helps deploy a vision app. You describe what the system should see and do, and Agent builds the pipeline for cloud or on-device use. Coding agents such as Claude Code, Codex, and Cursor can hand vision tasks to it."
     ],
     "who": "Teams building vision apps.",
     "features": [
@@ -17615,7 +17629,7 @@
     "sources": [
       "https://roboflow.com"
     ],
-    "updated": "2026-10-18",
+    "updated": "2026-12-29",
     "pricing_v": {
       "free": true,
       "tiers": [
@@ -17638,6 +17652,9 @@
       "note": "These are Roboflow platform plans. Extra credits and data-labelling services are billed separately.",
       "src": "https://roboflow.com/pricing",
       "checked": "2026-10-18"
+    },
+    "facts": {
+      "checked": "2026-12-29"
     }
   },
   "twelvelabs-jockey-mcp": {
@@ -19417,7 +19434,8 @@
     "src_kind": "site",
     "long": [
       "The NVIDIA Open Agent Safety Platform is a reference architecture for monitoring AI agents continuously, which NVIDIA announced on its technical blog on September 28, 2026. It combines NVIDIA OpenShell, an open-source secure runtime that runs autonomous agents in sandboxes with kernel-level isolation, with NVIDIA Sentry running on BlueField-4 DPUs.",
-      "Sentry uses NVIDIA DOCA to extend monitoring and enforcement into the hardware. It links agent interactions, policy decisions and tool access into records of agent activity. In Vera Rubin POD systems, the DPU sits on the node's only path to the model, which gives out-of-band visibility and real-time policy enforcement. NVIDIA describes five principles: verifiable policy, out-of-band enforcement, controlling the path to the model, scaling agent authority with how visible its reasoning is, and shared responsibility."
+      "Sentry uses NVIDIA DOCA to extend monitoring and enforcement into the hardware. It links agent interactions, policy decisions and tool access into records of agent activity. In Vera Rubin POD systems, the DPU sits on the node's only path to the model, which gives out-of-band visibility and real-time policy enforcement. NVIDIA describes five principles: verifiable policy, out-of-band enforcement, controlling the path to the model, scaling agent authority with how visible its reasoning is, and shared responsibility.",
+      "NVIDIA Open Agent Safety Platform is a reference design for watching AI agents while they run. It pairs the open-source OpenShell runtime, which sandboxes agents, with NVIDIA Sentry on BlueField hardware for monitoring outside the agent's reach. NVIDIA published the design as a way to enforce policy and record agent activity."
     ],
     "who": "Platform and security teams designing how autonomous agents are contained and monitored, especially on NVIDIA infrastructure. OpenShell can be used on its own.",
     "features": [
@@ -19432,14 +19450,18 @@
       "https://developer.nvidia.com/blog/nvidia-open-agent-safety-platform-a-reference-for-continuous-in-silicon-agent-monitoring/"
     ],
     "cite": true,
-    "updated": "2026-10-18"
+    "updated": "2026-12-29",
+    "facts": {
+      "checked": "2026-12-29"
+    }
   },
   "coreweave-forge": {
     "kind": "lite",
     "src_kind": "site",
     "long": [
       "CoreWeave Forge is a platform for building and improving models and agents, launched on September 30, 2026. It covers the whole loop of running, observing, curating, improving and evaluating in one connected environment. It combines Weights & Biases Models, OpenPipe's post-training expertise and marimo-based notebooks with CoreWeave's own services, and it works with other models, frameworks and clouds.",
-      "At launch it included ARIA, a coding agent that analyzes experiment and agent-observability data and proposes next steps. It also included Agent Lens for observing production agents, Sandboxes for isolated runs, Registry for versioned checkpoints and agent configs, Post-Training (serverless RL and fine-tuning) and Inference. The Free plan costs $0 a month. Pro starts at $60 a month with a 30-day trial and is meant for teams with fewer than 50 employees. Enterprise is custom."
+      "At launch it included ARIA, a coding agent that analyzes experiment and agent-observability data and proposes next steps. It also included Agent Lens for observing production agents, Sandboxes for isolated runs, Registry for versioned checkpoints and agent configs, Post-Training (serverless RL and fine-tuning) and Inference. The Free plan costs $0 a month. Pro starts at $60 a month with a 30-day trial and is meant for teams with fewer than 50 employees. Enterprise is custom.",
+      "CoreWeave Forge is a platform for running, watching, evaluating, and improving models and agents in one place. It brings Weights and Biases tracking together with sandboxes, inference, and post-training, and existing Weights and Biases logins still work. A free plan is available, and Pro starts at 60 dollars a month."
     ],
     "who": "ML and agent teams that want tracing, evals, sandboxes and post-training in one place, including existing Weights & Biases users.",
     "features": [
@@ -19461,7 +19483,10 @@
       "https://www.coreweave.com/forge-pricing"
     ],
     "cite": true,
-    "updated": "2026-10-18"
+    "updated": "2026-12-29",
+    "facts": {
+      "checked": "2026-12-29"
+    }
   },
   "kore-ai-autoloop": {
     "kind": "lite",
@@ -56224,6 +56249,782 @@
     ],
     "facts": {
       "checked": "2026-12-28"
+    }
+  },
+  "baboondocs": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://baboondocs.com/"
+    ],
+    "long": [
+      "A six-slide deck with a chart and speaker notes took about five minutes in the maker's own run, and that run used the day's 50 free credits.",
+      "You can stop the assistant, change the file yourself, and ask for another revision in the same editor."
+    ],
+    "who": "People who want a native Office file without installing a desktop suite.",
+    "features": [
+      "Browser editor for slides, documents, and sheets",
+      "Attach a PDF, photo, or existing Office file",
+      "Download pptx, docx, xlsx, or PDF",
+      "Daily free credits"
+    ],
+    "faq": [
+      [
+        "Is BaboonDocs free?",
+        "Yes. The free plan gives 50 credits every day with no card. One deck costs 6 US dollars, and Pro is 19 US dollars a month. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "aia-mcp-by-ppeplus-ltd": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://aia-mcp.greatclock512.chatgpt.site/",
+      "https://headless-uiutyfnmrxr-tlbnawki-1408.wix-site-host.com/mcp-ai-agent-testing.html"
+    ],
+    "long": [
+      "The public catalogue includes foundation, exception, and stress challenges built from fictional invoices, and the scores are practice results rather than a certification.",
+      "A comparison run can show unsafe approvals and the simulated cost of paying an invoice that should have been held."
+    ],
+    "who": "Developers testing an invoice-approval agent before it touches real payments.",
+    "features": [
+      "Synthetic invoice challenges",
+      "Grading of approval decisions",
+      "Comparison of two workflow runs",
+      "Public practice with no account"
+    ],
+    "faq": [
+      [
+        "Does the public practice certify an agent?",
+        "No. The maker says synthetic results support review and do not certify real-world performance. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    },
+    "mcp": {
+      "endpoint": "https://aia-mcp.greatclock512.chatgpt.site/public/mcp",
+      "auth": "none for the public practice tools",
+      "note": "Technical connection details only. The old installer page is not linked."
+    }
+  },
+  "seedream-cc": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://seedream.cc/"
+    ],
+    "long": [
+      "Seedream 5.5 can start from a prompt or use up to 10 reference images, with output sizes up to 2K.",
+      "The site says it is not affiliated with or endorsed by ByteDance or the Seedream team."
+    ],
+    "who": "Creators making product photos, portraits, and short videos from one workspace.",
+    "features": [
+      "Text and reference image generation",
+      "Image editing and upscaling",
+      "Shared credit balance",
+      "Independent of ByteDance"
+    ],
+    "faq": [
+      [
+        "Is Seedream.cc the official Seedream service?",
+        "No. The maker says it is an independent workspace and is not affiliated with ByteDance. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "appy-smart-links": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://appy.to/docs/mcp"
+    ],
+    "long": [
+      "Business keys can list, create, update, and delete links, and can read click totals by country, device, and outcome.",
+      "Enterprise adds install attribution, in-app events, and revenue for connected apps."
+    ],
+    "who": "Marketers and developers running app campaigns who want link stats inside an assistant.",
+    "features": [
+      "Create and edit smart links",
+      "Click and install statistics",
+      "Business and Enterprise access",
+      "Custom link domains on paid plans"
+    ],
+    "faq": [
+      [
+        "Which Appy plans include the assistant connection?",
+        "The maker says the connection comes with Business and Enterprise. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    },
+    "mcp": {
+      "endpoint": "https://mcp.appy.to",
+      "auth": "secret key on Business or Enterprise"
+    }
+  },
+  "seoryon": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://seoryon.com/"
+    ],
+    "long": [
+      "It can publish to WordPress, Webflow, Wix, Ghost, and GoHighLevel, or through a webhook.",
+      "Search Console and Analytics access is read-only, and the maker says it does not trade backlinks between customers."
+    ],
+    "who": "Small marketing teams that want researched articles published without a separate writer and rank tracker.",
+    "features": [
+      "Article research and drafting",
+      "CMS publishing",
+      "AI-answer visibility checks",
+      "Topic approval before writing"
+    ],
+    "faq": [
+      [
+        "Can I approve articles before they publish?",
+        "Yes. Every plan starts in a mode where you approve each topic. Full autopilot is on Pro and Growth. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "sharkfoto": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://sharkfoto.com/"
+    ],
+    "long": [
+      "The studio groups image, video, audio, and 3D tools, and the free converters cover common image, video, and audio formats.",
+      "Paid plans include no watermark and a commercial licence, and unused credits reset each month."
+    ],
+    "who": "Creators and marketers producing product photos, short videos, and songs in a browser.",
+    "features": [
+      "Image generation and editing",
+      "Image-to-video tools",
+      "Music and speech tools",
+      "Free browser converters"
+    ],
+    "faq": [
+      [
+        "Does SharkFoto have a free plan?",
+        "Yes. A registered free plan includes 10 credits, and many converters need no sign-up. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "videonira": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://videonira.com/"
+    ],
+    "long": [
+      "The studio lists 69 filmmaker styles and 36 camera, lighting, and framing controls.",
+      "Omni Reference can combine images, clips, and audio tracks on supported models."
+    ],
+    "who": "Solo creators and marketers making cinematic clips, product shots, and short films.",
+    "features": [
+      "Text and image to video",
+      "Director style and camera controls",
+      "Welcome credits",
+      "Credit refunds on failed jobs"
+    ],
+    "faq": [
+      [
+        "Can I try VideoNira for free?",
+        "Eligible new accounts receive 145 welcome credits. Paid plans and one-time packs add more. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "juice-1-ai-design-generator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://juiceai.ai/"
+    ],
+    "long": [
+      "One Juice-1 design costs 2,400 credits and includes the HTML plus generated photos for the image slots.",
+      "You can preview desktop, tablet, and mobile layouts, then copy the HTML or download the file."
+    ],
+    "who": "People shipping landing pages, product screens, and pitch decks who want layout code rather than a flat mockup.",
+    "features": [
+      "HTML pages from a brief",
+      "Fourteen visual styles",
+      "Own design model plus other image models",
+      "Assistant connection for coding tools"
+    ],
+    "faq": [
+      [
+        "Does Juice-1 only wrap other models?",
+        "No. The maker describes Juice-1 as its own design model, with other image models available beside it. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "shapepeek": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://shapepeek.com/"
+    ],
+    "long": [
+      "You can compare two figures on the same floor line, and a paid pack raises that comparison to four figures.",
+      "The maker says measurements stay on the device and are not uploaded for the free visualizer."
+    ],
+    "who": "Adults comparing a current build with a goal weight, without creating an account.",
+    "features": [
+      "2D front and side figures",
+      "Interactive 3D view",
+      "On-device calculation",
+      "Optional photo previews"
+    ],
+    "faq": [
+      [
+        "Does ShapePeek upload my measurements?",
+        "The maker says the free visualizer runs in the browser and does not upload measurements. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "handlehaul": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://handlehaul.com/"
+    ],
+    "long": [
+      "Instagram and TikTok are generally available, and other networks are marked beta.",
+      "The maker says it reads only public pages and does not log in to private accounts."
+    ],
+    "who": "Builders of creator analytics, clipping payouts, and social dashboards.",
+    "features": [
+      "Public profile and post data",
+      "Failed calls are free",
+      "Assistant connection",
+      "Free trial calls"
+    ],
+    "faq": [
+      [
+        "Do I need an Instagram login?",
+        "No. The maker says you only need a HandleHaul key, and private profiles are not available. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "carsxe-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://carsxe.com/"
+    ],
+    "long": [
+      "A VIN lookup can return year, make, model, trim, engine, and equipment, and a plate lookup can resolve identity in many countries.",
+      "Failed lookups do not use credits, and monthly plan credits do not roll over."
+    ],
+    "who": "Dealers, insurers, and developers adding vehicle lookups to an app or agent.",
+    "features": [
+      "VIN and plate decoding",
+      "History and market value",
+      "Recall lookup",
+      "Hosted agent connection"
+    ],
+    "faq": [
+      [
+        "Are failed CarsXE lookups billed?",
+        "No. The maker says failed lookups and no-data errors do not use credits. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    },
+    "mcp": {
+      "endpoint": "https://mcp.carsxe.com/mcp",
+      "auth": "API key"
+    }
+  },
+  "crumb402": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://crumb402.com/"
+    ],
+    "long": [
+      "It checks robots rules and reads static HTML only, with a size cap and no browser rendering.",
+      "An unsigned inspection request returned a payment-required response when checked, which is the maker's signal that payment quotes are available."
+    ],
+    "who": "Developers building agents that monitor public pages for product, event, or job changes.",
+    "features": [
+      "Structured page facts",
+      "Change fingerprint",
+      "Pay per successful inspection",
+      "Free sample response"
+    ],
+    "faq": [
+      [
+        "Can I try Crumb402 without paying?",
+        "Yes. The fixed sample is free. A live inspection asks for payment. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "rock-identify": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://rockidentify.net/"
+    ],
+    "long": [
+      "The maker says a photo cannot confirm hardness or composition, so a result is an estimate.",
+      "Plus adds more daily requests, saved collections, and a more detailed value note."
+    ],
+    "who": "Hobbyists and students checking a find before asking a geologist.",
+    "features": [
+      "Photo identification",
+      "Lookalike explanations",
+      "Three free identifications a day",
+      "Follow-up questions"
+    ],
+    "faq": [
+      [
+        "Can a photo confirm what my rock is?",
+        "No. The maker says a photo can suggest matches, and a geologist or lab is needed to confirm composition. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "mapscan-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://mapscan.ai/"
+    ],
+    "long": [
+      "Healthcare accounts can use a privacy mode that leaves out names and patient details and holds every reply for approval.",
+      "The connection uses Google, and the maker says you can disconnect at any time."
+    ],
+    "who": "Local shops and clinics that want review replies and profile posts kept up without daily manual work.",
+    "features": [
+      "Review reply drafts",
+      "Google posts",
+      "Local ranking checks",
+      "Missed-call text back"
+    ],
+    "faq": [
+      [
+        "Can I approve MapScan replies before they go live?",
+        "Yes. You can approve drafts or switch to autopilot. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "siren-affiliates": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://www.sirenaffiliates.com/"
+    ],
+    "long": [
+      "The same engine can run store referrals, course royalties, and sales-team commissions.",
+      "Siren says it does not take a cut of partner payouts."
+    ],
+    "who": "Store owners, course creators, and sales teams that need to know who earned a commission.",
+    "features": [
+      "Affiliate and referral tracking",
+      "Commission rules",
+      "WordPress or hosted editions",
+      "Free plans"
+    ],
+    "faq": [
+      [
+        "Does Siren take a percentage of payouts?",
+        "No. The maker says you pay a licence or subscription and keep the payout amounts. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "provecart": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://provecart.com/"
+    ],
+    "long": [
+      "The check can compare item, date, time, party size, terms, and price.",
+      "ProveCart says it does not check bookings a guest makes directly on a website."
+    ],
+    "who": "Commerce and booking teams adding a pre-payment check for agent purchases.",
+    "features": [
+      "Pre-payment conformity check",
+      "Match, review, or block result",
+      "Does not hold funds",
+      "Free developer checks"
+    ],
+    "faq": [
+      [
+        "Does ProveCart take the customer's payment?",
+        "No. It returns a verdict, and the existing checkout still moves the money. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "bettertutor": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://bettertutor.ai/"
+    ],
+    "long": [
+      "A student can share a photo, a PDF, a screen, or just talk through the problem.",
+      "Parents can receive a recap, and recording stays off unless the account owner turns it on."
+    ],
+    "who": "Middle school, high school, and college students who want guided homework help.",
+    "features": [
+      "Live video tutoring",
+      "Hints instead of finished answers",
+      "Photo and screen sharing",
+      "Parent recap"
+    ],
+    "faq": [
+      [
+        "Will BetterTutor just give the answers?",
+        "No. The maker says Claire asks questions and gives hints so the student solves the problem. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "grinta": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://github.com/josephsenior/Grinta-Coding-Agent"
+    ],
+    "long": [
+      "Chat mode is read-only, Plan mode investigates before editing, and Agent mode can implement and test a change.",
+      "Confirmation levels range from confirming risky actions to a fuller autonomy setting, while critical policy blocks still apply."
+    ],
+    "who": "Developers running long coding tasks who want local checkpoints and a visible action history.",
+    "features": [
+      "Local sessions and checkpoints",
+      "Plan and agent modes",
+      "Hosted or local models",
+      "MIT license"
+    ],
+    "faq": [
+      [
+        "Does Grinta send the repository to its own cloud?",
+        "The maker says the control plane, commands, and session history stay on your machine. Model calls go to the provider you choose. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "klupt": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://api.klupt.io/docs/mcp"
+    ],
+    "long": [
+      "Follower and following lists can come back newest first when that order is available.",
+      "Private accounts are refused, and that refused call is free."
+    ],
+    "who": "Builders who need public Instagram data in Claude, Cursor, or another assistant.",
+    "features": [
+      "Public Instagram lookups",
+      "Hosted assistant connection",
+      "Sample-data test key",
+      "Per-call credits"
+    ],
+    "faq": [
+      [
+        "Can Klupt read private Instagram accounts?",
+        "No. The maker says it only covers public accounts and publicly visible data. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    },
+    "mcp": {
+      "endpoint": "https://api.klupt.io/mcp",
+      "auth": "API key"
+    }
+  },
+  "mervadon-notebooklm-workspace": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://mervadon.com/"
+    ],
+    "long": [
+      "You can capture from the extension popup, a page toolbar, or the right-click menu, then review the local inbox before importing.",
+      "Artifact generation runs through NotebookLM, not through a Mervadon cloud service."
+    ],
+    "who": "Students, analysts, and researchers organizing sources before they go into a notebook.",
+    "features": [
+      "Local source capture",
+      "Import into a chosen notebook",
+      "Duplicate capture checks",
+      "Independent of Google"
+    ],
+    "faq": [
+      [
+        "Is Mervadon an official Google product?",
+        "No. The maker says it is an independent extension and is not affiliated with Google or NotebookLM. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "chessvox-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://chessvox.com/developers"
+    ],
+    "long": [
+      "A best-move answer includes the evaluation and the main line the engine expects.",
+      "The hosted connection offers four tools: best move, opening lookup, rating change, and the daily puzzle."
+    ],
+    "who": "Developers adding chess analysis to an assistant or a small app.",
+    "features": [
+      "Best move from a position",
+      "Opening lookup",
+      "Rating change",
+      "No API key"
+    ],
+    "faq": [
+      [
+        "Do I need an account to use ChessVox MCP?",
+        "No. The maker says the API and the assistant connection work without an account or key. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    },
+    "mcp": {
+      "endpoint": "https://chessvox.com/api/mcp",
+      "auth": "none"
+    }
+  },
+  "loopcv": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://www.loopcv.pro/"
+    ],
+    "long": [
+      "You can upload more than one CV and compare which version gets more replies.",
+      "A browser extension can apply on boards that require a login, without asking LoopCV to store the password."
+    ],
+    "who": "Job seekers who want a daily search and application loop instead of copying the same form.",
+    "features": [
+      "Daily job matching",
+      "Optional auto-apply",
+      "Recruiter email outreach",
+      "Application tracking"
+    ],
+    "faq": [
+      [
+        "Is LoopCV free?",
+        "Yes. The free plan needs no card and includes a limited monthly allowance. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "stonkmom-trading-bot-readiness-checker": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://stonkmom-bot-readiness.refreshingcoil32.chatgpt.site/"
+    ],
+    "long": [
+      "Critical controls include keeping strategy decisions separate from order execution and keeping credentials out of source code.",
+      "The report is a checklist completion score, not a safety or profit score."
+    ],
+    "who": "Developers preparing a trading bot for offline tests before any live order path.",
+    "features": [
+      "Twelve readiness controls",
+      "Prioritized offline test plan",
+      "Agent-readable assessment",
+      "No credentials collected"
+    ],
+    "faq": [
+      [
+        "Does the checker place trades?",
+        "No. It records which controls you say you have tested and suggests offline checks. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "stickagent": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://stickagent.ai/"
+    ],
+    "long": [
+      "With a provider connected, Stick can click, type, and scroll, and the person still makes the final payment.",
+      "Notes stay in the browser unless Stick Cloud is turned on."
+    ],
+    "who": "People who want help using a website, and site owners who want guided answers for visitors.",
+    "features": [
+      "Page reading and comparison",
+      "Reminders and focus timer",
+      "Optional cloud sync",
+      "Website visitor helper"
+    ],
+    "faq": [
+      [
+        "Does StickAgent need an AI key?",
+        "Reminders and the focus timer work without a key. AI replies need a provider you connect. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "summrs-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://summrsai.com/"
+    ],
+    "long": [
+      "Templates cover dances, outfit changes, pet clips, and product reveals.",
+      "The maker says Summrs AI is independent and is not affiliated with Summrs."
+    ],
+    "who": "Creators remaking a short social video without filming the original routine.",
+    "features": [
+      "Viral video templates",
+      "Photo slots for each role",
+      "Credit estimate before generate",
+      "Image and motion tools"
+    ],
+    "faq": [
+      [
+        "Can I try Summrs AI without paying?",
+        "Yes. A free account includes 18 signup credits, and downloads stay watermarked until you pay. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    }
+  },
+  "agent-studio": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://eugen-maljas.com/en/software/agent_studio"
+    ],
+    "long": [
+      "Workflows can start by hand, on a schedule, or when a new file arrives in a folder.",
+      "The maker says Agent Studio is independent and is not affiliated with Anthropic, OpenAI, or Meta."
+    ],
+    "who": "Windows users who want an agent on the PC, with approval before files or programs change.",
+    "features": [
+      "Windows file and document tasks",
+      "Voice control",
+      "Approval before changes",
+      "Standard, Pro, and Ultra editions"
+    ],
+    "faq": [
+      [
+        "Does Agent Studio include a Claude subscription?",
+        "No. The maker says you need your own Anthropic API key, billed by Anthropic. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
     }
   }
 }

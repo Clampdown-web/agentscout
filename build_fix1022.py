@@ -55,7 +55,7 @@ def refresh_rest_counts():
     if not mcp:
         return
     s=open(path,encoding="utf-8").read()
-    n=re.sub(r"\d[\d,]*\+ MCP servers", f"{mcp}+ MCP servers", s, count=1)
+    n=re.sub(r"\d[\d,]*\+? MCP servers", f"{mcp} MCP servers", s, count=1)
     if n!=s:
         open(path,"w",encoding="utf-8").write(n)
 

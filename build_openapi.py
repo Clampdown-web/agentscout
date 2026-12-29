@@ -447,7 +447,7 @@ def build_commerce_files(tools_data):
                 "stripe_payment_link_id": "plink_1UVTM8KVzDFIUga8S8sTUEYk",
                 "page_url": B + "/bot-store/",
                 "checkout_url": "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03",
-                "description": "General-purpose uptime and inbox monitor for a customer's own SaaS ({{YOUR_COMPANY}}, {{YOUR_DOMAIN}}): scheduled HTTP checks, support-inbox triage, and routine recovery. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $39 one-time.",
+                "description": "Uptime and inbox monitor for your own SaaS: scheduled HTTP checks, support-inbox triage, and routine recovery. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $39 one-time.",
             },
             {
                 "id": "made-by-agentscout-seo-aeo-auditor",
@@ -461,7 +461,7 @@ def build_commerce_files(tools_data):
                 "stripe_payment_link_id": "plink_1UVTN9KVzDFIUga8hlFF6b5m",
                 "page_url": B + "/bot-store/",
                 "checkout_url": "https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05",
-                "description": "General-purpose technical SEO and Core Web Vitals auditor for {{YOUR_DOMAIN}}: page-speed checks, titles, canonicals, structured data, and Search Console deltas for {{YOUR_COMPANY}}. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $59 one-time.",
+                "description": "General-purpose technical SEO and Core Web Vitals auditor for your website: page-speed checks, titles, canonicals, structured data, and Search Console deltas for your company. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $59 one-time.",
             },
             {
                 "id": "made-by-agentscout-ci-analyst",
@@ -475,7 +475,7 @@ def build_commerce_files(tools_data):
                 "stripe_payment_link_id": "plink_1UVTNsKVzDFIUga8L9SU6bd5",
                 "page_url": B + "/bot-store/",
                 "checkout_url": "https://buy.stripe.com/4gM8wQelt11568RaDFe7m06",
-                "description": "General-purpose competitor and launch tracker for {{YOUR_COMPANY}}: rival product launches, pricing-page changes, and a morning brief. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $59 one-time.",
+                "description": "General-purpose competitor and launch tracker for your company: rival product launches, pricing-page changes, and a morning brief. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $59 one-time.",
             },
             {
                 "id": "made-by-agentscout-ceo-coordinator",
@@ -489,7 +489,7 @@ def build_commerce_files(tools_data):
                 "stripe_payment_link_id": "plink_1UVTOOKVzDFIUga8XtZvvoJG",
                 "page_url": B + "/bot-store/",
                 "checkout_url": "https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07",
-                "description": "General-purpose executive coordinator for {{YOUR_COMPANY}}: reads the uptime, SEO, and competitor briefs and writes the daily team plan. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $69 one-time.",
+                "description": "General-purpose executive coordinator for your company: reads the uptime, SEO, and competitor briefs and writes the daily team plan. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $69 one-time.",
             },
             {
                 "id": "made-by-agentscout-team-bundle",
@@ -503,7 +503,7 @@ def build_commerce_files(tools_data):
                 "stripe_payment_link_id": "plink_1UVTOsKVzDFIUga8IFPBfrph",
                 "page_url": B + "/bot-store/",
                 "checkout_url": "https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08",
-                "description": "All 4 general-purpose bots for {{YOUR_COMPANY}} ({{YOUR_DOMAIN}}): uptime and inbox monitoring, technical SEO and Core Web Vitals, competitor and launch tracking, and executive coordination, sharing one /workspace/handoff/ folder. $149 one-time (saves $77). Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable).",
+                "description": "All 4 general-purpose bots for your company and website: uptime and inbox monitoring, technical SEO and Core Web Vitals, competitor and launch tracking, and executive coordination, sharing one /workspace/handoff/ folder. $149 one-time (saves $77). Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable).",
             },
         ],
         "addons": _launch_pack_addon(B),

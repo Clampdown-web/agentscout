@@ -1,6 +1,52 @@
 {
  "items": [
   {
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMEJmQ1N1TmRvY2lUbGF3bnljaWFGbHJkU20zdmt0Sy1wdVNqVk9jVlZnbEZ6TGVGZHNkZUFHM09uVUp0RmtlcEpkeFhTQjNmbWl6UGl4SVpUUXdGNjNZX0lGNVhaMzNzR1JqcTRlSm4zVDh0WkF2WHk4Vml0UHZjczVYajJpTmQzcFV0NkJjOV8xZTE1STU2b3lhOHZReDdqTTdPbV82RWtRX0xFYnpRUU0tOFdXZk5rWDNHN1hmYWlob3EtekHSAcsBQVVfeXFMTVdXZ1NZWnZWR1JGYlpvOXQyLVlrWmhNNjVCNVJTSmpEOGJWVkFIV3M5anFveThuYko4VjU5NGFYeVlLcFMySjRZd29OUXFEeURPd1cwbmw4bGpyYkhfOFliSTlaaVRSM1RlOXpfdFVRTVNXclVjQm16T19KSnhlNENiZkZ6b0dJSG1FWmkzNGV2N29vY1RFdmw5UjNpVGt5bmJTNkwxc1E4czV4UHZzUXV4V1hwUFVpcklHd0tGdFI5MEEyYTdQRTB1RmM?oc=5",
+   "page": "news/2026/12/salesforce-ceo-marc-benioff-uses-ai-agent-to-unfollow-everyone-on-x.html",
+   "first_seen": "2026-12-29T04:50:26-08:00",
+   "title": "Salesforce CEO Marc Benioff uses AI agent to unfollow everyone on X except Elon Musk",
+   "source": "Storyboard18",
+   "date": "2026-12-29T11:31:03Z",
+   "tool": "agent"
+  },
+  {
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdHB3eV9DcVpZYjF5N2dGZjhsbG5qSW94cm9UN0RHTF9Qa2hBT0ZrODgxaWIxMlR0Tm5hU0V1RFFObG5vYXQ4dnZ5TklYZjNOU093UkdfX0xNeUh2cTBMVzBuWm4zbTJhM3lZSS1uMC1xZmxsM3VDMWFndFhfUTRXVVFoak1PTzZEYWRocVhR?oc=5",
+   "page": "news/2026/12/marc-benioff-says-an-ai-agent-unfollowed-everyone-on-x-except-elon.html",
+   "first_seen": "2026-12-29T04:50:26-08:00",
+   "title": "Marc Benioff says an AI agent unfollowed everyone on X except Elon Musk",
+   "source": "Business Insider",
+   "date": "2026-12-29T11:14:00Z",
+   "tool": "agent",
+   "summary": "Business Insider reports that Salesforce chief executive Marc Benioff said he programmed an AI agent to unfollow everyone on X except Elon Musk. In a December 29 post he called the change holiday cleaning after 17 years on the platform and said he wanted a simpler feed. He wrote that he does not use X the way he used to, and he apologized to anyone upset by the unfollows. He did not say why Musk was the only account left. Earlier in December, a tracker of tech executives said Benioff appeared to have dropped hundreds of accounts, and later about two thousand more. Those unexplained unfollows had prompted speculation before Benioff posted his explanation."
+  },
+  {
+   "url": "https://www.tao.media/openai-releases-three-prebuilt-agents-for-ci-diagnosis-and-pull-request-reviews/",
+   "page": "news/2026/12/openai-releases-prebuilt-agents-for-ci-diagnosis-and-pull-request.html",
+   "first_seen": "2026-12-29T04:50:26-08:00",
+   "title": "OpenAI releases prebuilt agents for CI diagnosis and pull request review",
+   "source": "tao.media",
+   "date": "2026-12-29T04:12:00Z",
+   "summary": "OpenAI has released three customizable agents in its Agents API beta. One diagnoses a failed continuous integration run, one reviews a pull request, and one checks a code change for security regressions. Each agent uses a model, task instructions, and read-only GitHub tools, and returns a report grounded in logs and source files. The CI agent reads failed job logs, finds the first relevant error, and compares it with earlier runs. It can compare runs, but it cannot retry jobs or change code. The review agent compares a pull request with its merge base and looks for a caller and a test before treating a change as a bug. The security agent checks who can reach changed code and what extra access they could gain. Teams can override the model, instructions, and tools for a session without changing the published template."
+  },
+  {
+   "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+   "page": "news/2026/12/codex-cloud-adds-live-iphone-and-ipad-app-previews.html",
+   "first_seen": "2026-12-29T04:50:26-08:00",
+   "title": "Codex Cloud adds live iPhone and iPad app previews",
+   "source": "9to5Mac",
+   "date": "2026-12-28T18:52:00Z",
+   "summary": "OpenAI has added live iPhone and iPad app previews to Codex Cloud. A person can describe an app in ChatGPT on a phone or a computer, try the preview beside the chat, and ask for changes. OpenAI says no Xcode setup is required for the preview. The feature is available to ChatGPT Plus, Pro, and Business users with Codex Cloud access. The preview runs in a browser and supports a subset of SwiftUI. Opening the private preview link does not install the app on the phone. Building, signing, and installing the native app still requires a Mac with Xcode."
+  },
+  {
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+   "page": "news/2026/12/aws-previews-bedrock-managed-agents-for-openai.html",
+   "first_seen": "2026-12-29T04:50:26-08:00",
+   "title": "AWS previews Bedrock Managed Agents for OpenAI",
+   "source": "AWS",
+   "date": "2026-12-28T18:00:00Z",
+   "summary": "Amazon Web Services has opened a preview of Bedrock Managed Agents for OpenAI. The service runs OpenAI's Codex agent loop on Amazon Bedrock, so a team does not have to host the loop, session storage, or context trimming itself. Inference and session state stay on Bedrock. Tools run on computing resources the customer controls, and existing AWS identity and permissions still apply. A session can last across many steps, and the example in the AWS post is an invoice checker that reviews a corrected invoice in the same session. Developers can give the agent instructions, skills, and tools exposed through MCP servers. The preview is aimed at long-running agent work where AWS runs the harness and the customer keeps control of tools and data."
+  },
+  {
    "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTE04SFpKN2FDWjhOa1Z5WjZvamtZS2QwdEpZblAzUHc0TjZVTzJ6ZW5xTkFVZE5JQzI0ZmpqVWxqM1NhUTctWHZxbnpVTlFBX1NjRzBGbGtmMFU1ZTd0d2p5RTc3Mkl6aTNmYXlDUXEwTDV2WUFxYWxaUndpRQ?oc=5",
    "page": "news/2026/12/chinese-tech-giants-scale-back-standalone-ai-agent-platforms.html",
    "first_seen": "2026-12-28T04:46:21-08:00",
@@ -26,6 +72,15 @@
    "source": "TechGig",
    "date": "2026-12-28T11:26:37Z",
    "tool": "agent"
+  },
+  {
+   "url": "https://global.newspim.com/news/view/20261228000475",
+   "page": "news/2026/12/kakao-starts-a-closed-beta-of-the-haats-personal-agent-in-kakaotalk.html",
+   "first_seen": "2026-12-29T04:50:26-08:00",
+   "title": "Kakao starts a closed beta of the Haats personal agent in KakaoTalk",
+   "source": "Newspim",
+   "date": "2026-12-28T05:36:00Z",
+   "summary": "Kakao is starting a closed beta of Haats, a personal AI agent that runs inside KakaoTalk. The agent can search or summarize conversations, help draft messages, and manage schedules without opening a separate app. Kakao plans to connect later features to shopping, gifts, and money transfers. The company also plans to fold its Kanana services into Haats over time. Newspim reports that the closed beta begins on December 29. Haats is separate from Ttoktok Dr., which Kakao launched earlier in December for public services such as train tickets and certificates."
   },
   {
    "url": "https://www.pymnts.com/news/artificial-intelligence/2026/amazon-could-open-door-to-meta-and-openai-shopping-agents/",

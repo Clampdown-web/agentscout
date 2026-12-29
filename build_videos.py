@@ -22,12 +22,12 @@ def pages(t):
             "cat_label": "MCP Setup",
             "badge": "60s Quickstart · Zero API Keys",
             "color": "#14b8a6",
-            "title": f"Connect AgentScout's Free MCP Server to Claude, Cursor & VS Code ({n_mcp:,}+ MCPs)",
-            "summary": f"Query all {n_tools:,}+ verified AI agent tools and {n_mcp:,}+ MCP servers directly inside Claude Desktop, Claude Code, Cursor, Windsurf, or Codex over Streamable HTTP or SSE — 100% free and read-only.",
+            "title": f"Connect AgentScout's Free MCP Server to Claude, Cursor & VS Code ({n_mcp:,} MCPs)",
+            "summary": f"Query all {n_tools:,} verified AI agent tools and {n_mcp:,} MCP servers directly inside Claude Desktop, Claude Code, Cursor, Windsurf, or Codex over Streamable HTTP or SSE — 100% free and read-only.",
             "video": "../assets/animations/agentscout-mcp-terminal.mp4",
-            "poster": "../assets/animations/agentscout-mcp-terminal-poster.png",
+            "poster": "../assets/animations/agentscout-mcp-terminal-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-mcp-terminal.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-mcp-terminal-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-mcp-terminal-poster.webp",
             "w": 1200,
             "h": 540,
             "duration": "PT7S",  # ffprobe 6.833s on agentscout-mcp-terminal.mp4, rounded
@@ -52,9 +52,9 @@ def pages(t):
             "title": "Deploy AgentScout's Pre-Trained Pro Bots ($39 / $59 / $59 / $69 / $149) & 25 AI Agent Packs ($35 / $119 / $349)",
             "summary": "See how 1. AgentScout Operations / Monitoring Bot ($39), 2. AgentScout SEO & AEO Growth Auditor Bot ($59), 3. AgentScout Market & Launch Intel Bot ($59), and 4. AgentScout CEO Coordinator Bot ($69) coordinate via shared workspace handoffs ($149 4-Bot Team Bundle, Save $77) — plus 25 role-specific AI Agent Packs ($35 for 1, $119 for 5, or $349 for all 25). Built for Grok Bot and compatible with Claude Code, Cursor, OpenAI Codex, and Lovable.",
             "video": "../assets/animations/agentscout-trained-bots-ad.mp4",
-            "poster": "../assets/animations/agentscout-trained-bots-ad-poster.png",
+            "poster": "../assets/animations/agentscout-trained-bots-ad-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-trained-bots-ad.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-trained-bots-ad-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-trained-bots-ad-poster.webp",
             "w": 1200,
             "h": 560,
             "duration": "PT20S",
@@ -78,9 +78,9 @@ def pages(t):
             "title": "How to Compare Coding Agents, Browser Agents & Frameworks Side-by-Side",
             "summary": "Use AgentScout's 87 head-to-head VS matrices and interactive comparison picker to evaluate pricing, open-source licenses, GitHub star velocity, local execution support, and MCP compatibility.",
             "video": "../assets/animations/agentscout-vs-arena.mp4",
-            "poster": "../assets/animations/agentscout-vs-arena-poster.png",
+            "poster": "../assets/animations/agentscout-vs-arena-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-vs-arena.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-vs-arena-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-vs-arena-poster.webp",
             "w": 1200,
             "h": 520,
             "duration": "PT20S",
@@ -102,12 +102,12 @@ def pages(t):
             "cat_label": "Pro Tips",
             "badge": "6-Agent Daily Verification",
             "color": "#6366f1",
-            "title": f"Inside AgentScout's 6-Agent Live Verification Terminal ({n_tools:,}+ Tools Checked Daily)",
-            "summary": f"Watch how our 6 autonomous verification agents scan GitHub repositories, test live HTTP/JSON-RPC endpoints, filter dead wrappers, and update {n_tools:,}+ listings across {n_cats} categories every morning.",
+            "title": f"Inside AgentScout's 6-Agent Live Verification Terminal ({n_tools:,} Tools Checked Daily)",
+            "summary": f"Watch how our 6 autonomous verification agents scan GitHub repositories, test live HTTP/JSON-RPC endpoints, filter dead wrappers, and update {n_tools:,} listings across {n_cats} categories every morning.",
             "video": "../assets/animations/agentscout-home-terminal.mp4",
-            "poster": "../assets/animations/agentscout-home-terminal-poster.png",
+            "poster": "../assets/animations/agentscout-home-terminal-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-home-terminal.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-home-terminal-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-home-terminal-poster.webp",
             "w": 1200,
             "h": 620,
             "duration": "PT20S",
@@ -132,9 +132,9 @@ def pages(t):
             "title": "How to Combine Free Browser Calculators with Ready-Made Agent Skills",
             "summary": f"Pair AgentScout's {n_ft} zero-signup browser calculators (Token Counter, Context Window Sizer, Cron Builder, JSON Schema Validator, AEO Checker) with installable skills for Grok Bot, Claude Code, Cursor, OpenAI Codex, and Windsurf.",
             "video": "../assets/animations/agentscout-bot-constellation.mp4",
-            "poster": "../assets/animations/agentscout-bot-constellation-poster.png",
+            "poster": "../assets/animations/agentscout-bot-constellation-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-bot-constellation.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-bot-constellation-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-bot-constellation-poster.webp",
             "w": 1200,
             "h": 540,
             "duration": "PT20S",
@@ -159,9 +159,9 @@ def pages(t):
             "title": "For Tool Makers: How to List Your AI Tool or MCP Server in the Directory ($0 / $15 / $49 / $99)",
             "summary": "Walkthrough of AgentScout's 4 Directory Listing packages for tool makers: from the $0 Free Forever Community Listing to same-day $15 Fast-Track, $49 30-Day Category Pin + Permanent SEO/AEO Placement, and $99 1-Week Sitewide Sponsor.",
             "video": "../assets/animations/agentscout-sponsor-placements.mp4",
-            "poster": "../assets/animations/agentscout-sponsor-placements-poster.png",
+            "poster": "../assets/animations/agentscout-sponsor-placements-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-sponsor-placements.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-sponsor-placements-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-sponsor-placements-poster.webp",
             "w": 1200,
             "h": 560,
             "duration": "PT20S",
@@ -186,9 +186,9 @@ def pages(t):
             "title": "How to Wire a 5-Layer Production AI Agent Stack (Coding + Browser + Memory + Sandbox + MCP)",
             "summary": "Step-by-step blueprint for combining a coding agent (OpenCode / Claude Code), browser runtime (Browser Use / Crawl4AI), live docs MCP (Context7), isolated microVM sandbox, and persistent memory.",
             "video": "../assets/animations/agentscout-workflow-infographic.mp4",
-            "poster": "../assets/animations/agentscout-workflow-infographic-poster.png",
+            "poster": "../assets/animations/agentscout-workflow-infographic-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-workflow-infographic.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-workflow-infographic-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-workflow-infographic-poster.webp",
             "w": 1200,
             "h": 480,
             "duration": "PT20S",
@@ -213,9 +213,9 @@ def pages(t):
             "title": "2026 AI Agent Category Radar: How We Score Speed, Open-Source Stars & Local Execution",
             "summary": "See how AgentScout benchmarks category leaders across Coding, Browser Automation, MCP Infrastructure, Crawling/RAG, and Multi-Agent Frameworks using live GitHub telemetry and daily link checks.",
             "video": "../assets/animations/agentscout-radar-infographic.mp4",
-            "poster": "../assets/animations/agentscout-radar-infographic-poster.png",
+            "poster": "../assets/animations/agentscout-radar-infographic-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-radar-infographic.mp4",
-            "poster_url": f"{B}assets/animations/agentscout-radar-infographic-poster.png",
+            "poster_url": f"{B}assets/animations/agentscout-radar-infographic-poster.webp",
             "w": 1200,
             "h": 540,
             "duration": "PT20S",
@@ -370,7 +370,7 @@ pills.forEach(function(btn){
         '<section class="vh-hero">'
         '<span class="vh-eyebrow">20s Step-by-Step · Pause &amp; Scrub Steps 1–3 · Zero Signup</span>'
         f'<h1 data-pagefind-weight="10">Quick-Start Guides, Walkthroughs &amp; Pro Tips ({len(guides)})</h1>'
-        f'<p>Twenty-second walkthroughs with three steps each: connect AgentScout\'s free MCP server (<code>com.agentscouthq/directory</code>) to Claude Code, Cursor &amp; VS Code, compare {n_tools:,}+ AI agents side-by-side, deploy our downloadable Pro Bots built by <span class="sr-only">AgentScout</span><img class="aswm" src="../logo-wordmark.svg" alt="" aria-hidden="true" width="168" height="32"> (<code>$39</code> / <code>$59</code> / <code>$59</code> / <code>$69</code> or all 4 for <code>$149</code>), and use {n_ft} free browser calculators. Pause or scrub to Step 1, Step 2, or Step 3.</p>'
+        f'<p>Twenty-second walkthroughs with three steps each: connect AgentScout\'s free MCP server (<code>com.agentscouthq/directory</code>) to Claude Code, Cursor &amp; VS Code, compare {n_tools:,} AI agents side-by-side, deploy our downloadable Pro Bots built by <span class="sr-only">AgentScout</span><img class="aswm" src="../logo-wordmark.svg" alt="" aria-hidden="true" width="168" height="32"> (<code>$39</code> / <code>$59</code> / <code>$59</code> / <code>$69</code> or all 4 for <code>$149</code>), and use {n_ft} free browser calculators. Pause or scrub to Step 1, Step 2, or Step 3.</p>'
         '<div style="display:flex;flex-wrap:wrap;gap:8px">'
         '<a class="btn primary" href="../mcp/connect.html" style="background:#14b8a6;border-color:#14b8a6;color:#042f2e;font-weight:700">Connect Free MCP Server →</a>'
         '<a class="btn primary" href="../bot-store/" style="background:linear-gradient(135deg,#f59e0b,#f97316);border-color:#f59e0b;color:#0a0906;font-weight:800">🤖 Shop Pre-Trained Pro Bots ($39 / $59 / $59 / $69 / $149) →</a>'
@@ -390,7 +390,7 @@ pills.forEach(function(btn){
         '<div class="vh-grid" data-pg>' + "".join(cards_html) + '</div>'
         '<section style="margin:28px 0">'
         '<h2 style="font-size:20px;margin:0 0 6px">6 Builder Pro Tips for Production AI Agent Stacks</h2>'
-        f'<p class="muted" style="margin:0 0 14px;font-size:14px">Battle-tested shortcuts from running AgentScout\'s daily verification pipeline across <span data-live-tools>{n_tools:,}+</span> tools and <span data-live-mcp>{n_mcp:,}+</span> MCP servers.</p>'
+        f'<p class="muted" style="margin:0 0 14px;font-size:14px">Battle-tested shortcuts from running AgentScout\'s daily verification pipeline across <span data-live-tools>{n_tools:,}</span> tools and <span data-live-mcp>{n_mcp:,}</span> MCP servers.</p>'
         f'<div class="vh-tips">{tips_html}</div>'
         '</section>'
         '<section style="max-width:860px;margin:28px 0">'

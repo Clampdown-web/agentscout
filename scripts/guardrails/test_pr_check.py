@@ -143,6 +143,9 @@ class SourceRulesTest(unittest.TestCase):
         # builders stay paired, the state files do not.
         self.assertIsNone(pages.source_outputs("data/lastmod.json"))
         self.assertIsNone(pages.source_outputs("data/trending.json"))
+        # Declined submissions, usually never listed, need no page change.
+        self.assertIsNone(pages.source_outputs("data/declined_tools.json"))
+        self.assertEqual(pages.source_outputs("data/takedown_blocklist.json"), ("tools/", "sitemap.xml"))
         self.assertEqual(pages.source_outputs("build_trending.py"), ("trending.html", "index.html"))
         self.assertTrue(pages.is_refresh_generated("data/trending.json"))
 
@@ -1299,6 +1302,31 @@ class ListingCopyLintTests(unittest.TestCase):
         )
         if result.returncode != 0:
             self.fail(result.stdout + "\n" + result.stderr)
+
+
+class DeclinedListTest(unittest.TestCase):
+    def failures(self, old, new):
+        from unittest import mock
+        import json
+        import pr_check
+
+        def blob(repo, sha, path):
+            value = old if sha == "base" else new
+            return None if value is None else json.dumps(value)
+
+        with mock.patch.object(pr_check, "_blob", side_effect=blob):
+            return pr_check.declined_list_failures(Path("."), "base", "head")
+
+    def test_future_decline_can_be_appended(self):
+        self.assertEqual(self.failures([{"slug": "one"}], [{"slug": "one"}, {"slug": "two"}]), [])
+
+    def test_earlier_declines_cannot_be_removed_or_duplicated(self):
+        old = [{"slug": "one"}, {"slug": "two"}]
+        self.assertTrue(self.failures(old, [{"slug": "one"}]))
+        self.assertTrue(self.failures(old, None))
+        self.assertTrue(self.failures(old, list(reversed(old))))
+        self.assertTrue(self.failures(old, old + [{"slug": "one"}]))
+        self.assertTrue(self.failures(old, {"slug": "one"}))
 
 
 if __name__ == "__main__":

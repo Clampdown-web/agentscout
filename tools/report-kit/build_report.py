@@ -7,10 +7,10 @@ or statuses — those come from the transcript.
 
 Usage:
   python3 build_report.py \\
-    --transcript ../../mcp-test-report-sample-2026-11-11.transcript.json \\
+    --transcript ../../mcp-test-report-sample-2026-12-28.transcript.json \\
     --scorecard sample-scorecard.json \\
     --html sample.html \\
-    --pdf ../../mcp-test-report-sample-2026-11-11.pdf
+    --pdf ../../mcp-test-report-sample-2026-12-28.pdf
 """
 from __future__ import annotations
 
@@ -533,7 +533,7 @@ def passrate_chart(rows: list[dict]) -> str:
     return "\n".join(parts)
 
 
-def page_header(subtitle: str, logo_src: str = "assets/logo/logo-mark-dark.svg", pill: str = "Sample") -> str:
+def page_header(subtitle: str, logo_src: str = "assets/logo/logo-mark-dark.svg", pill: str = "Sample report") -> str:
     return f"""
     <div class="page-head">
       <div class="brand">
@@ -547,7 +547,7 @@ def page_header(subtitle: str, logo_src: str = "assets/logo/logo-mark-dark.svg",
     </div>"""
 
 
-def page_footer(page: int, total: int, note: str = "Sample · not published") -> str:
+def page_footer(page: int, total: int, note: str = "Sample report · not published") -> str:
     return f"""
     <div class="page-foot">
       <div>AgentScout · MCP Server Test Report · {esc(note)}</div>
@@ -917,8 +917,8 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
     next_link = next_step.get("link_label") or "Email support@agentscouthq.com to request the free retest"
     whats_great = already_great_line(model)
     sample = bool(sc.get("sample", True))
-    pill = "Sample" if sample else "Private"
-    foot_note = "Sample · not published" if sample else "Private report"
+    pill = "Sample report" if sample else "Private"
+    foot_note = "Sample report · not published" if sample else "Private report"
     logo_src = web.get("logo_src") or "assets/logo/logo-mark-dark.svg"
     badge_src = web.get("badge_src") or "badge-sample.svg"
     css_href = web.get("css_href") or "report.css"
@@ -928,6 +928,9 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
 
     def footer(page: int, total: int) -> str:
         return page_footer(page, total, note=foot_note)
+
+    notice = (sc.get("sample_notice") or "").strip()
+    sample_notice_html = f'<p class="sample-notice">{esc(notice)}</p>' if notice else ""
 
     # Pages are collected then numbered so totals stay correct when sections move.
     pages: list[str] = []
@@ -976,6 +979,7 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
 
   {meters(sc)}
   <p class="cover-foot-note">{esc(sc['cover_blurb'])}</p>
+  {sample_notice_html}
   __FOOTER__
 </article>
 """)
@@ -1299,7 +1303,7 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
     webbar = ""
     if web.get("pdf_href"):
         webbar = (
-            '<p class="webbar"><span>Private AgentScout test report</span>'
+            f'<p class="webbar"><span>{"Sample report" if sample else "Private AgentScout test report"}</span>'
             f'<a href="{esc(web["pdf_href"])}">Download PDF</a>'
             '<a href="evidence.json">Evidence JSON</a>'
             '<a href="evidence.csv">Evidence CSV</a></p>\n'

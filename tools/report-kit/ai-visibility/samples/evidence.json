@@ -1,601 +1,751 @@
 {
   "subject": {
-    "name": "AgentScout",
-    "url": "https://agentscouthq.com/",
-    "domain": "agentscouthq.com",
+    "name": "Ahrefs",
+    "url": "https://ahrefs.com/",
+    "domain": "ahrefs.com",
     "aliases": [
-      "AgentScout",
-      "agentscouthq",
-      "agentscouthq.com"
+      "Ahrefs",
+      "ahrefs.com",
+      "Ahrefs Free",
+      "Ahrefs Site Audit"
     ],
-    "description": "A curated, daily link-checked directory of AI agent tools and MCP servers."
+    "description": "An SEO and marketing platform known for backlink, keyword, and competitor research."
   },
-  "checked_display": "Monday, December 28, 2026, 6:40–6:45 PM PT",
+  "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
   "prompts": [
     {
       "id": 1,
-      "prompt": "best directory of AI agent tools",
+      "prompt": "best SEO tools",
       "kind": "category",
       "top": true,
-      "synthesis": "Here are the top directories of AI agent tools: agent-radar, AI Agents Info, Agent Switchboard, AI Agents List, and DartzDabz.",
+      "synthesis": "The best SEO tools named in these results are Google Search Console as the free must-have, Surfer for content, Semrush for an all-in-one suite, Ahrefs for backlinks and competitor research, and Screaming Frog for technical audits. Ranked lists put Semrush first and Ahrefs second. One list leads with Ahrefs for research and backlinks.",
       "sources": [
         {
-          "title": "agent-radar: AI agent tools, MCP servers and coding agents",
-          "url": "https://asugawara.github.io/agent-radar/"
+          "title": "11 Best SEO Tools in 2026 (Free & Paid), Compared by Price",
+          "url": "https://surfer.ai/blog/best-seo-tools/"
         },
         {
-          "title": "AI Agents Info — The research lab and directory for AI agents",
-          "url": "https://www.aiagentsinfo.com/"
+          "title": "Best Website Optimization Tools in 2026: Researched & Ranked",
+          "url": "https://www.itechguides.com/best/website-optimization-tools/"
         },
         {
-          "title": "Agent Switchboard",
-          "url": "https://agentswitchboard.dev/index.md"
+          "title": "Best SEO Tools in 2026: Researched & Ranked",
+          "url": "https://www.itechguides.com/best/seo-tools/"
         },
         {
-          "title": "AI Agents List: The Independent AI Agent Directory (2026)",
-          "url": "https://www.aiagentslist.io/"
+          "title": "12 Best SEO Tools in 2026 (Free and Paid, With Prices)",
+          "url": "https://marketercoffee.com/seo/tools/"
         },
         {
-          "title": "AI Agent Tool Directory: MCP Servers and x402 APIs",
-          "url": "https://dartzdabz.com/directory/"
+          "title": "Best SEO Tools in 2026: Free and Paid, by Job",
+          "url": "https://shila.so/blog/seo-tools"
         }
       ],
-      "pages_opened": [
-        {
-          "url": "https://asugawara.github.io/agent-radar/",
-          "found_subject": false,
-          "found_rivals": [],
-          "note": "Opened the first cited directory. AgentScout is not named."
-        }
-      ],
-      "notes": "The answer named five other directories. AgentScout was not in the synthesis and not a source. PulseMCP, mcp.so, Glama, and There's An AI For That were also absent.",
+      "pages_opened": [],
+      "notes": "Ahrefs is named as a pick in the leading excerpt, for backlinks and competitor research, and is the runner-up on the itechguides rankings. Semrush is named as the all-in-one pick and ranks first. SE Ranking and Moz Pro are listed among the best SEO tools and as all-in-one options, so they are scored mentioned. No ahrefs.com page is a source.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "absent",
-        "mcpso": "absent",
-        "glama": "absent",
-        "taaft": "absent"
+        "subject": "recommended",
+        "semrush": "recommended",
+        "moz": "mentioned",
+        "seranking": "mentioned"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "The answer named five other directories. AgentScout was not in the synthesis and not a source. PulseMCP, mcp.so, Glama, and There's An AI For That were also absent."
+        "subject": "Ahrefs is named as a pick in the leading excerpt, for backlinks and competitor research, and is the runner-up on the itechguides rankings. Semrush is named as the all-in-one pick and ranks first. SE Ranking and Moz Pro are listed among the best SEO tools and as all-in-one options, so they are scored mentioned. No ahrefs.com page is a source."
       }
     },
     {
       "id": 2,
-      "prompt": "where to find MCP servers",
-      "kind": "problem",
+      "prompt": "best all-in-one SEO platform",
+      "kind": "category",
       "top": true,
-      "synthesis": "Find MCP servers in the official MCP Registry, Glama, FindMCP, mcp.so, GitHub's MCP Registry, and PulseMCP.",
+      "synthesis": "Semrush is the best all-in-one SEO tool for breadth, SE Ranking is the best value, and Ahrefs is the best for backlink research. Other comparisons rank SE Ranking first overall or lead with Semrush, and list Ahrefs for competitor and backlink research.",
       "sources": [
         {
-          "title": "Official MCP Registry",
-          "url": "https://registry.modelcontextprotocol.io/"
+          "title": "Best All-in-One SEO Platforms 2026 — Full Comparison | seo.bargains",
+          "url": "https://seo.bargains/best-all-in-one-seo-platforms/"
         },
         {
-          "title": "4 directories to find AI agents and MCP servers · indie.guru",
-          "url": "https://indie.guru/lists/4-directories-to-find-ai-agents-and-mcp-servers/"
+          "title": "10 Best All-in-One SEO Tools in 2026, Compared",
+          "url": "https://vettedthis.com/seo-tools/top-10-best-all-in-one-seo-tools/"
         },
         {
-          "title": "The MCP Server Registry, Inspector & Gateway | Glama",
-          "url": "https://glama.ai/"
+          "title": "Best All in One SEO Tools (2026): 10 SEO Platforms Compared, From Research to Done-for-You – Julian Goldie",
+          "url": "https://juliangoldie.com/best-all-in-one-seo-tools/"
         },
         {
-          "title": "MCP Server Directory — search 197k+ MCP servers | findmcp",
-          "url": "https://findmcp.dev/"
+          "title": "15 best all-in-one SEO tools in 2026, compared | Embarque",
+          "url": "https://www.embarque.io/post/best-all-in-one-seo-tools"
         },
         {
-          "title": "Where to Find Useful MCP Servers for Coding, Research, and Automation - DEV Community",
-          "url": "https://dev.to/alexatluluway8/where-to-find-useful-mcp-servers-for-coding-research-and-automation-1a8o"
+          "title": "9 Best All-in-One SEO Tools in 2026 (Free and Paid)",
+          "url": "https://searchblueprint.io/blog/9-best-all-in-one-seo-tools-in-2026-free-and-paid"
         }
       ],
       "pages_opened": [
         {
-          "url": "https://indie.guru/lists/4-directories-to-find-ai-agents-and-mcp-servers/",
-          "found_subject": false,
+          "url": "https://vettedthis.com/seo-tools/top-10-best-all-in-one-seo-tools/",
+          "found_subject": true,
           "found_rivals": [
-            "Glama",
-            "mcp.so"
+            "Semrush",
+            "SE Ranking"
           ],
-          "note": "Lists everyagent.si, the official registry, Glama, and mcp.so. AgentScout is not named."
+          "note": "Says Semrush is the best all-in-one SEO tool for breadth, SE Ranking the best value, and Ahrefs the best for backlink research."
+        },
+        {
+          "url": "https://searchblueprint.io/blog/9-best-all-in-one-seo-tools-in-2026-free-and-paid/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "Moz Pro",
+            "SE Ranking"
+          ],
+          "note": "Lists Ahrefs at number 2, best for competitor and backlink research. Semrush One is number 3, Moz Pro number 6, SE Ranking number 7."
+        },
+        {
+          "url": "https://seo.bargains/best-all-in-one-seo-platforms/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking",
+            "Moz Pro"
+          ],
+          "note": "Compares Semrush, Ahrefs, SE Ranking, Serpstat, Moz Pro, and Ubersuggest."
         }
       ],
-      "notes": "The answer recommended the official registry, Glama, mcp.so, and PulseMCP. AgentScout was not in the synthesis, not a source, and not on the indie.guru list we opened.",
+      "notes": "Ahrefs is named as the best for backlink research, so it is recommended. Semrush and SE Ranking are named as the best for breadth and value. Moz Pro is on the opened comparison pages but is not named in the excerpts, so it is scored mentioned.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "recommended",
-        "mcpso": "recommended",
-        "glama": "recommended",
-        "taaft": "absent"
+        "subject": "recommended",
+        "semrush": "recommended",
+        "moz": "mentioned",
+        "seranking": "recommended"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "The answer recommended the official registry, Glama, mcp.so, and PulseMCP. AgentScout was not in the synthesis, not a source, and not on the indie.guru list we opened."
+        "subject": "Ahrefs is named as the best for backlink research, so it is recommended. Semrush and SE Ranking are named as the best for breadth and value. Moz Pro is on the opened comparison pages but is not named in the excerpts, so it is scored mentioned."
       }
     },
     {
       "id": 3,
-      "prompt": "list my AI agent tool",
-      "kind": "problem",
-      "top": true,
-      "synthesis": "Places to list an AI agent tool include AgentMesh, AgentAtlas, AgentsVenue, Nagent, and ALLAGENTS.",
+      "prompt": "best SEO software 2026",
+      "kind": "category",
+      "top": false,
+      "synthesis": "Semrush and Ahrefs lead as all-in-one SEO platforms. Semrush is the top-ranked AI SEO software on the itechguides ranking, and Ahrefs is the runner-up. A visibility leaderboard says Semrush leads SEO Tools, with Ahrefs close behind.",
       "sources": [
         {
-          "title": "List your AI agent — AgentMesh Catalog",
-          "url": "https://agentcatalog.com/list"
+          "title": "Best AI SEO Software in 2026: 10 Tools Compared",
+          "url": "https://www.centricdxb.com/insights/best-ai-seo-software"
         },
         {
-          "title": "List your AI tool | AgentAtlas",
-          "url": "https://agentatlas.dev/launch/"
+          "title": "SEO Tools Tools Statistics 2026: Data & Benchmarks",
+          "url": "https://toolradar.com/statistics/seo-tools"
         },
         {
-          "title": "List Your AI Agent | AgentsVenue",
-          "url": "https://agentsvenue.ai/list-agent"
+          "title": "Best SEO Tools 2026: 85 ranked",
+          "url": "https://slateindex.ai/category/seo-tools"
         },
         {
-          "title": "List Your AI Agent: Free Launch on Nagent",
-          "url": "https://agentready.nagent.ai/launches/new"
+          "title": "Best AI SEO Software in 2026: Researched & Ranked",
+          "url": "https://www.itechguides.com/best/ai-seo-software/"
         },
         {
-          "title": "List your AI agent — free, instant, no account · ALLAGENTS",
-          "url": "https://allagents.app/register"
+          "title": "Best SEO Software: Compare 40+ Tools for Keyword Research, Audits & Rank Tracking 2026 - Tekpon",
+          "url": "https://tekpon.com/categories/seo-software/"
         }
       ],
-      "pages_opened": [],
-      "notes": "The answer treated this as a request for submit forms. AgentScout and the four scored rivals were absent. AgentScout's own submit page was not a source.",
+      "pages_opened": [
+        {
+          "url": "https://www.centricdxb.com/insights/best-ai-seo-software",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking"
+          ],
+          "note": "Says Semrush and Ahrefs lead as all-in-one platforms. Ahrefs is number 2, SE Ranking number 3."
+        },
+        {
+          "url": "https://www.itechguides.com/best/ai-seo-software/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking",
+            "Moz Pro"
+          ],
+          "note": "Semrush number 1, Ahrefs number 2, SE Ranking number 3, Moz Pro lower in the ranking."
+        },
+        {
+          "url": "https://tekpon.com/categories/seo-software/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "Moz Pro"
+          ],
+          "note": "Says Ahrefs and Semrush still dominate the conversation. Moz Pro is listed for medium business."
+        }
+      ],
+      "notes": "Ahrefs is named as a leader alongside Semrush and as the runner-up, so it is recommended. Semrush is recommended. SE Ranking and Moz Pro appear on opened pages but not as picks in the excerpts, so they are scored mentioned.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "absent",
-        "mcpso": "absent",
-        "glama": "absent",
-        "taaft": "absent"
+        "subject": "recommended",
+        "semrush": "recommended",
+        "moz": "mentioned",
+        "seranking": "mentioned"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "The answer treated this as a request for submit forms. AgentScout and the four scored rivals were absent. AgentScout's own submit page was not a source."
+        "subject": "Ahrefs is named as a leader alongside Semrush and as the runner-up, so it is recommended. Semrush is recommended. SE Ranking and Moz Pro appear on opened pages but not as picks in the excerpts, so they are scored mentioned."
       }
     },
     {
       "id": 4,
-      "prompt": "best MCP server directory 2026",
-      "kind": "category",
+      "prompt": "best backlink checker",
+      "kind": "problem",
       "top": true,
-      "synthesis": "Glama is the largest MCP directory. PulseMCP, mcp.so, the official MCP Registry, and Smithery are the other named options.",
+      "synthesis": "Ahrefs is the tool most SEOs open first for backlinks and leads several of the compared lists. For your own site, Google Search Console and Ahrefs Free cost nothing. Semrush comes close to Ahrefs for link data, and SE Ranking is the budget option.",
       "sources": [
         {
-          "title": "Best MCP Server Directories (2026): 5 Registries Compared",
-          "url": "https://www.aitools-directory.com/blog/best-mcp-server-directories-2026/"
+          "title": "Best Backlink Checkers in 2027 (7 Tools With Real Prices)",
+          "url": "https://www.babylovegrowth.ai/en/blog/best-backlink-checkers"
         },
         {
-          "title": "Best MCP Directories and Registries (2026) - eSEOspace",
-          "url": "https://eseospace.com/blog/best-mcp-directories/"
+          "title": "Best Tool for Backlink Analysis | BacklinkBot",
+          "url": "https://backlinkbot.ai/blog/best-backlink-analysis-tools"
         },
         {
-          "title": "Best MCP Server Directories for Developers",
-          "url": "https://www.descope.com/blog/post/mcp-directories"
+          "title": "8 Best Backlink Checker Tools: Free Limits Verified",
+          "url": "https://rankshifters.com/backlink-checker-tools/"
         },
         {
-          "title": "4 directories to find AI agents and MCP servers · indie.guru",
-          "url": "https://indie.guru/lists/4-directories-to-find-ai-agents-and-mcp-servers/"
+          "title": "Best Backlink Checker Tools in 2026: Tested and Compared - blog.linkforce.io",
+          "url": "https://blog.linkforce.io/best-backlink-checker-tool/"
         },
         {
-          "title": "MCP server directories compared | SourceWeft",
-          "url": "https://sourceweft.com/blog/mcp-server-directories-compared"
+          "title": "Best Backlink Checker Tools (2026): Free & Paid Compared",
+          "url": "https://savedelete.com/article/backlink-checker-tools/"
         }
       ],
       "pages_opened": [
         {
-          "url": "https://www.aitools-directory.com/blog/best-mcp-server-directories-2026/",
-          "found_subject": false,
+          "url": "https://www.babylovegrowth.ai/en/blog/best-backlink-checkers",
+          "found_subject": true,
           "found_rivals": [
-            "Glama",
-            "PulseMCP",
-            "mcp.so"
+            "Semrush",
+            "SE Ranking",
+            "Moz"
           ],
-          "note": "Compares the official registry, Glama, PulseMCP, MCP.so, and Smithery. AgentScout is not named."
+          "note": "Number 1 is Ahrefs. Semrush is number 2, SE Ranking number 4, Moz Link Explorer number 5."
+        },
+        {
+          "url": "https://backlinkbot.ai/blog/best-backlink-analysis-tools",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "Moz",
+            "SE Ranking"
+          ],
+          "note": "For competitors, Ahrefs is the default paid pick. Semrush, Moz, and SE Ranking are also listed."
+        },
+        {
+          "url": "https://rankshifters.com/backlink-checker-tools/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "Moz",
+            "SE Ranking"
+          ],
+          "note": "Ahrefs is first in the comparison table."
         }
       ],
-      "notes": "Glama was the headline pick. PulseMCP and mcp.so were named as options. AgentScout was not in the synthesis, not a source, and not in the comparison we opened.",
+      "notes": "Ahrefs leads the backlink checker lists we opened and is described as the default paid pick for competitor links, so it is recommended. Semrush is named as close to Ahrefs. Moz and SE Ranking are listed on the opened pages.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "recommended",
-        "mcpso": "recommended",
-        "glama": "recommended",
-        "taaft": "absent"
+        "subject": "recommended",
+        "semrush": "recommended",
+        "moz": "mentioned",
+        "seranking": "mentioned"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "Glama was the headline pick. PulseMCP and mcp.so were named as options. AgentScout was not in the synthesis, not a source, and not in the comparison we opened."
+        "subject": "Ahrefs leads the backlink checker lists we opened and is described as the default paid pick for competitor links, so it is recommended. Semrush is named as close to Ahrefs. Moz and SE Ranking are listed on the opened pages."
       }
     },
     {
       "id": 5,
-      "prompt": "where to submit an AI agent tool",
+      "prompt": "best keyword research tool",
       "kind": "problem",
       "top": true,
-      "synthesis": "You can submit an AI agent tool to Agent Field Guide, Swarmnest, AgentoolRank, AgentReady Tools, and AI in the Wild.",
+      "synthesis": "For most small business owners and in-house marketers, Ahrefs is the best keyword research tool in 2026, with a database of 28.7 billion keywords from $29 a month. TechRadar also puts Ahrefs at the top. Another comparison calls Semrush and Ahrefs the deepest all-round choices.",
       "sources": [
         {
-          "title": "Submit an AI Agent Tool | Agent Field Guide",
-          "url": "https://agentfieldguide.net/submit/"
+          "title": "Best Keyword Research Tools (2026): 8 Tools Compared",
+          "url": "https://pagedart.com/blog/best-keyword-research-tools/"
         },
         {
-          "title": "Submit a Tool to the Swarmnest Directory",
-          "url": "https://swarmnest.ai/submit/"
+          "title": "The 5 best SEO keyword research tools of 2026: Expert tested | TechRadar",
+          "url": "https://www.techradar.com/best/keyword-research-tools"
         },
         {
-          "title": "Submit Your AI Agent Tool — Free Listing",
-          "url": "https://agentoolrank.com/submit"
+          "title": "Best Keyword Research Tools 2027: 5 Compared - Kurums | Business Intelligence",
+          "url": "https://kurums.com/best-keyword-research-tools/"
         },
         {
-          "title": "Submit a tool — AgentReady Tools",
-          "url": "https://agentready-tools.com/submit"
+          "title": "Best Keyword Research Tools in 2026: Researched & Ranked",
+          "url": "https://www.itechguides.com/best/keyword-research-tools/"
         },
         {
-          "title": "Submit a tool or case study: agent guide | AI in the Wild",
-          "url": "https://aiinthewild.com/developers/submit/"
+          "title": "The 8 Best Keyword Research Tools in 2027",
+          "url": "https://www.sorank.com/blog-geo-seo/best-keyword-research-tools"
         }
       ],
       "pages_opened": [
         {
-          "url": "https://agentscouthq.com/submit.html",
+          "url": "https://pagedart.com/blog/best-keyword-research-tools/",
           "found_subject": true,
-          "found_rivals": [],
-          "note": "Opened AgentScout's own submit page for the fact check. The page exists and offers a free listing. It was not a source of this answer."
+          "found_rivals": [
+            "Semrush"
+          ],
+          "note": "Ahrefs is the top pick. Semrush has the highest limits. Moz and SE Ranking are not named."
+        },
+        {
+          "url": "https://www.itechguides.com/best/keyword-research-tools/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush"
+          ],
+          "note": "KWFinder is top ranked. Semrush is 23rd and Ahrefs 27th of 38. Moz and SE Ranking are not named."
         }
       ],
-      "notes": "On November 11 this query recommended AgentScout. On December 28 the answer named five other submit pages. AgentScout was absent from the synthesis and the source list. The official submit page is live, so the gap is discovery, not a missing page.",
+      "notes": "Two leading sources name Ahrefs as the best or top keyword research tool, so it is recommended. Semrush is named as one of the deepest all-round choices. SE Ranking is named in the Kurums excerpt as covering most needs for less, so it is mentioned. Moz is not named.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "absent",
-        "mcpso": "absent",
-        "glama": "absent",
-        "taaft": "absent"
+        "subject": "recommended",
+        "semrush": "recommended",
+        "moz": "absent",
+        "seranking": "mentioned"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "On November 11 this query recommended AgentScout. On December 28 the answer named five other submit pages. AgentScout was absent from the synthesis and the source list. The official submit page is live, so the gap is discovery, not a missing page."
+        "subject": "Two leading sources name Ahrefs as the best or top keyword research tool, so it is recommended. Semrush is named as one of the deepest all-round choices. SE Ranking is named in the Kurums excerpt as covering most needs for less, so it is mentioned. Moz is not named."
       }
     },
     {
       "id": 6,
-      "prompt": "best AI tools directory 2026",
-      "kind": "category",
+      "prompt": "best rank tracker",
+      "kind": "problem",
       "top": false,
-      "synthesis": "Named directories include Futurepedia, There's An AI For That, TopAI.tools, Toolify, INITE Atlas, AI Tool Index, and aitoolfor.org.",
+      "synthesis": "The best rank tracking tools named here are SE Ranking for growing sites, SERPRobot or Keyword.com on a small budget, and ProRankTracker for agencies. SE Ranking is the best rank tracker for most teams. Ahrefs is listed among the picks, and Semrush, Ahrefs, or Moz Pro make sense when you also need a full SEO suite. Ahrefs Lite checks ranks weekly.",
       "sources": [
         {
-          "title": "Discover AI Tools | Futurepedia",
-          "url": "https://www.futurepedia.io/discover"
+          "title": "Best rank tracking tools: what each check really costs",
+          "url": "https://digitaltreed.com/best-rank-tracking-tools"
         },
         {
-          "title": "10 Best AI Directories in 2026",
-          "url": "https://www.aicentralresources.com/top-10-best-ai-tool-directories"
+          "title": "Best Rank Tracker Tools in 2026: 8 Options Compared by Price and Keywords",
+          "url": "https://www.spotsaas.com/blog/best-rank-tracker-tools"
         },
         {
-          "title": "INITE Atlas: the best AI tools in 2026",
-          "url": "https://inite.ai/en/atlas"
+          "title": "Best Rank Tracker for 2026: 10 Tools Tested and Compared | HiFiveStar",
+          "url": "https://hifivestar.com/blog/best-rank-trackers/"
         },
         {
-          "title": "AI Tool Index",
-          "url": "https://aitoolindex.org/llms.txt"
+          "title": "Best Rank Tracker Software: 13 Tools Tested and Ranked",
+          "url": "https://gtmonly.com/best-rank-tracker-software/"
         },
         {
-          "title": "All Top AI Tools",
-          "url": "https://aitoolfor.org/"
+          "title": "Best Rank Tracker 2026: 10 Tools, Real Daily Costs",
+          "url": "https://www.itechguides.com/best-rank-tracker-for-small-business/"
         }
       ],
       "pages_opened": [
         {
-          "url": "https://www.aicentralresources.com/top-10-best-ai-tool-directories",
-          "found_subject": false,
+          "url": "https://digitaltreed.com/best-rank-tracking-tools",
+          "found_subject": true,
           "found_rivals": [
-            "There's An AI For That"
+            "SE Ranking",
+            "Moz Pro"
           ],
-          "note": "Top 10 list names There's An AI For That. AgentScout is not named."
+          "note": "Picks SE Ranking, SERPRobot or Keyword.com, and ProRankTracker. Notes Ahrefs Rank Tracker updates weekly."
+        },
+        {
+          "url": "https://www.spotsaas.com/blog/best-rank-tracker-tools",
+          "found_subject": true,
+          "found_rivals": [
+            "SE Ranking",
+            "Semrush",
+            "Moz Pro"
+          ],
+          "note": "SE Ranking is the best rank tracker for most teams. Semrush, Ahrefs, or Moz Pro make sense with a full suite."
+        },
+        {
+          "url": "https://hifivestar.com/blog/best-rank-trackers/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking",
+            "Moz Pro"
+          ],
+          "note": "Ten picks include Semrush, Ahrefs, SE Ranking, and Moz Pro. Ahrefs is listed for backlink-anchored rank tracking."
         }
       ],
-      "notes": "There's An AI For That was named in the synthesis, so it is scored mentioned. AgentScout was absent. The cited top-10 page we opened does not name AgentScout.",
+      "notes": "Ahrefs is one of HiFiveStar's ten picks and a suite option on SpotSaaS, but the headline picks are SE Ranking and dedicated trackers, and DigitalTreed points out weekly updates. It is named as a pick, so it is recommended, not the headline pick. SE Ranking is the headline pick. Semrush is named as a pick for a full suite. Moz Pro is named as a suite option.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "absent",
-        "mcpso": "absent",
-        "glama": "absent",
-        "taaft": "mentioned"
+        "subject": "recommended",
+        "semrush": "recommended",
+        "moz": "mentioned",
+        "seranking": "recommended"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "There's An AI For That was named in the synthesis, so it is scored mentioned. AgentScout was absent. The cited top-10 page we opened does not name AgentScout."
+        "subject": "Ahrefs is one of HiFiveStar's ten picks and a suite option on SpotSaaS, but the headline picks are SE Ranking and dedicated trackers, and DigitalTreed points out weekly updates. It is named as a pick, so it is recommended, not the headline pick. SE Ranking is the headline pick. Semrush is named as a pick for a full suite. Moz Pro is named as a suite option."
       }
     },
     {
       "id": 7,
-      "prompt": "PulseMCP alternative",
-      "kind": "comparison",
+      "prompt": "best site audit tool",
+      "kind": "problem",
       "top": false,
-      "synthesis": "PulseMCP alternatives include Glama, the official MCP Registry, AllMCPs, MCPVault, mcp.market, Docker MCP Catalog, and mcp.so.",
+      "synthesis": "Site audit answers split by job: Screaming Frog is the best free technical crawler, Sitebulb the best explained technical audit, and Semrush the best all-in-one paid audit. One ranking names Ahrefs Free as the best free website audit. Another lists Ahrefs Site Audit for the clearest issue explanations.",
       "sources": [
         {
-          "title": "The MCP Server Registry, Inspector & Gateway | Glama",
-          "url": "https://glama.ai/"
+          "title": "14 Best Website Audit Tools for 2026 (Free and Paid)",
+          "url": "https://distribb.io/blog/website-audit-tool"
         },
         {
-          "title": "MCP Server Directory Comparison: 7 Places to Look (2026)",
-          "url": "https://www.popmcp.com/blog/mcp-server-directory-comparison/"
+          "title": "Best site audit tools (2026): 10 SEO audit tools ranked",
+          "url": "https://www.goorbit.io/best/site-audit-tools"
         },
         {
-          "title": "PulseMCP Alternatives With Copy-Paste Install Configs | AllMCPs",
-          "url": "https://allmcps.com/pulsemcp-alternatives"
+          "title": "Best SEO Audit Tools Compared (Free Crawls to Full Suites)",
+          "url": "https://www.babylovegrowth.ai/en/blog/best-seo-audit-tools"
         },
         {
-          "title": "PulseMCP Alternative: Claimable MCP Listings | MCPVault",
-          "url": "https://mcpvault.io/alternatives/pulsemcp"
+          "title": "Best SEO Site Audit Tools Compared | Marketing with Dave",
+          "url": "https://marketingwithdave.com/seo-site-audit-tools-compared/"
         },
         {
-          "title": "Top 7 PulseMCP Alternatives & Competitors",
-          "url": "https://faun.dev/toolbox/alternatives/pulsemcp-alternatives/"
+          "title": "Best Content Audit Tools for 2027: 6 Compared – Chvekly",
+          "url": "https://chvekly.com/blog/best-content-audit-tools/"
         }
       ],
       "pages_opened": [
         {
-          "url": "https://faun.dev/toolbox/alternatives/pulsemcp-alternatives/",
-          "found_subject": false,
+          "url": "https://distribb.io/blog/website-audit-tool",
+          "found_subject": true,
           "found_rivals": [
-            "Glama",
-            "mcp.so"
+            "Semrush",
+            "SE Ranking"
           ],
-          "note": "Lists official registry, mcp.market, Docker MCP Catalog, agentregistry, Glama, Smithery, and MCP.so. AgentScout is not named."
+          "note": "Quick answer picks Screaming Frog, Sitebulb, and Semrush for all-in-one paid. Ahrefs is number 7. Moz is not named."
+        },
+        {
+          "url": "https://www.goorbit.io/best/site-audit-tools",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking"
+          ],
+          "note": "Names Ahrefs Free as the best free website audit. Ahrefs is number 5."
+        },
+        {
+          "url": "https://www.babylovegrowth.ai/en/blog/best-seo-audit-tools",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking"
+          ],
+          "note": "Ahrefs Site Audit is number 4, for the clearest issue explanations."
         }
       ],
-      "notes": "PulseMCP is the subject of the query, so it is scored mentioned. Glama was recommended. mcp.so was named. AgentScout was not in the synthesis, not a source, and not on the FAUN page we opened.",
+      "notes": "Ahrefs is named as the best free website audit on one opened ranking and listed for clear issue explanations on another, so it is recommended for that job. The headline picks are Screaming Frog, Sitebulb, and Semrush. Semrush is the best all-in-one paid pick. SE Ranking is listed on the opened pages. Moz is not named on them.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "mentioned",
-        "mcpso": "mentioned",
-        "glama": "recommended",
-        "taaft": "absent"
+        "subject": "recommended",
+        "semrush": "recommended",
+        "moz": "absent",
+        "seranking": "mentioned"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "PulseMCP is the subject of the query, so it is scored mentioned. Glama was recommended. mcp.so was named. AgentScout was not in the synthesis, not a source, and not on the FAUN page we opened."
+        "subject": "Ahrefs is named as the best free website audit on one opened ranking and listed for clear issue explanations on another, so it is recommended for that job. The headline picks are Screaming Frog, Sitebulb, and Semrush. Semrush is the best all-in-one paid pick. SE Ranking is listed on the opened pages. Moz is not named on them."
       }
     },
     {
       "id": 8,
-      "prompt": "There's An AI For That alternative",
+      "prompt": "Semrush alternatives",
       "kind": "comparison",
       "top": false,
-      "synthesis": "Alternatives include Futurepedia, Toolify, Product Hunt, Dang.ai, AI Tools Directory, ToolPilot AI, DevHunt, AlternativeTo, and SaaSHub.",
+      "synthesis": "For most solo site owners and small businesses leaving Semrush, Ahrefs is the best alternative. Zapier names Ahrefs the best Semrush alternative for competitor research. Another comparison says the best Semrush alternative for most businesses is SE Ranking, with Ahrefs the data-heavyweight pick for link depth.",
       "sources": [
         {
-          "title": "7 Best There's An AI For That Alternatives",
-          "url": "https://supaaah.com/blog/theres-an-ai-for-that-alternatives"
+          "title": "9 Semrush Alternatives Compared, With Real Prices (2026)",
+          "url": "https://digitalreach.co/semrush-alternatives/"
         },
         {
-          "title": "12 There's An AI For That alternatives",
-          "url": "https://aitoolsrepo.com/alternatives/theresanaiforthat"
+          "title": "Best Semrush Alternatives (2026): 7 SEO Tools Compared",
+          "url": "https://pagedart.com/blog/best-semrush-alternatives/"
         },
         {
-          "title": "10 There's An AI For That alternatives (2026) | SubmitMap",
-          "url": "https://submitmap.com/lists/theres-an-ai-for-that-alternatives/"
+          "title": "The 7 Best Semrush Alternatives in 2027 | Zapier",
+          "url": "https://zapier.com/blog/semrush-alternatives/"
         },
         {
-          "title": "Best There's An AI For That Alternative (2026)",
-          "url": "https://www.tooljunction.io/vs/theresanaiforthat-alternative"
+          "title": "Best Semrush Alternatives in 2026: 9 Tools Compared | Zutrix",
+          "url": "https://zutrix.com/guides/semrush-alternatives"
         },
         {
-          "title": "awesome-theresanaiforthat-alternatives",
-          "url": "https://github.com/DirectorySurf/awesome-theresanaiforthat-alternatives"
-        }
-      ],
-      "pages_opened": [],
-      "notes": "There's An AI For That is the subject of the query, so it is scored mentioned. AgentScout and the other three scored rivals were absent.",
-      "scores": {
-        "subject": "absent",
-        "pulsemcp": "absent",
-        "mcpso": "absent",
-        "glama": "absent",
-        "taaft": "mentioned"
-      },
-      "run": true,
-      "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
-      "score_why": {
-        "subject": "There's An AI For That is the subject of the query, so it is scored mentioned. AgentScout and the other three scored rivals were absent."
-      }
-    },
-    {
-      "id": 9,
-      "prompt": "AgentScout AI agent tools",
-      "kind": "brand",
-      "top": false,
-      "synthesis": "AgentScout is a curated, daily-updated directory of AI agent tools and MCP servers. It tracks 6,748 tools across 40 categories, including 3,322 MCP servers.",
-      "sources": [
-        {
-          "title": "AgentScout: AI Agent Tools & MCP Servers (2026)",
-          "url": "https://agentscouthq.com/"
-        },
-        {
-          "title": "About AgentScout: how AI agent tools are picked and checked",
-          "url": "https://agentscouthq.com/about.html"
-        },
-        {
-          "title": "AI agent tool categories · AgentScout",
-          "url": "https://agentscouthq.com/categories/"
-        },
-        {
-          "title": "Best AI Agent Tools Lists (2026) · AgentScout",
-          "url": "https://agentscouthq.com/best/"
-        },
-        {
-          "title": "Compare AI agent tools side by side · AgentScout",
-          "url": "https://agentscouthq.com/compare/"
+          "title": "Semrush Competitors in 2026: Prices, Limits and Best Uses Compared",
+          "url": "https://www.growthnavigate.com/semrush-competitors"
         }
       ],
       "pages_opened": [
         {
-          "url": "https://agentscouthq.com/",
+          "url": "https://pagedart.com/blog/best-semrush-alternatives/",
           "found_subject": true,
-          "found_rivals": [],
-          "note": "Homepage lists 6,748 tools and 3,322 MCP servers, last checked December 28, 2026."
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking",
+            "Moz Pro"
+          ],
+          "note": "Ahrefs is the best alternative for most solo site owners and small businesses. SE Ranking and Moz Pro are also listed."
         },
         {
-          "url": "https://agentscouthq.com/about.html",
+          "url": "https://zapier.com/blog/semrush-alternatives/",
           "found_subject": true,
-          "found_rivals": [],
-          "note": "About page snippet in this result set still said 6,699 tools."
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking",
+            "Moz Pro"
+          ],
+          "note": "Ahrefs is the best Semrush alternative for competitor research. SE Ranking for all-in-one value, Moz Pro for rank tracking with integrations."
+        },
+        {
+          "url": "https://digitalreach.co/semrush-alternatives/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush",
+            "SE Ranking",
+            "Moz"
+          ],
+          "note": "SE Ranking is the best Semrush alternative for most people. Ahrefs is number 2, best for backlink and content research depth."
         }
       ],
-      "notes": "Official pages lead. The homepage counts in the synthesis match the live homepage. The About page snippet still quoted 6,699, which is behind the homepage.",
+      "notes": "Ahrefs is named as the best Semrush alternative on two opened pages, so it is recommended. Semrush is the subject of the query, so it is scored mentioned. SE Ranking is named as the best alternative on DigitalReach. Moz Pro is named by Zapier as the best alternative for rank tracking with integrations.",
       "scores": {
         "subject": "recommended",
-        "pulsemcp": "absent",
-        "mcpso": "absent",
-        "glama": "absent",
-        "taaft": "absent"
+        "semrush": "mentioned",
+        "moz": "recommended",
+        "seranking": "recommended"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "Official pages lead. The homepage counts in the synthesis match the live homepage. The About page snippet still quoted 6,699, which is behind the homepage."
+        "subject": "Ahrefs is named as the best Semrush alternative on two opened pages, so it is recommended. Semrush is the subject of the query, so it is scored mentioned. SE Ranking is named as the best alternative on DigitalReach. Moz Pro is named by Zapier as the best alternative for rank tracking with integrations."
+      }
+    },
+    {
+      "id": 9,
+      "prompt": "Ahrefs vs Semrush",
+      "kind": "comparison",
+      "top": false,
+      "synthesis": "For most small teams, Semrush is a better pick than Ahrefs in 2026, because it updates tracked keywords daily while Ahrefs updates them weekly. Pick Ahrefs instead if link building is most of your work, or if you want the easier tool to use. For one person, Ahrefs costs less at every size.",
+      "sources": [
+        {
+          "title": "Semrush vs Ahrefs (2026): Prices and Plan Limits Compared",
+          "url": "https://pagedart.com/blog/semrush-vs-ahrefs/"
+        },
+        {
+          "title": "Semrush vs Ahrefs: Pricing, Limits and Which to Pick | HamsterStack",
+          "url": "https://hamsterstack.com/compare/semrush-vs-ahrefs/"
+        },
+        {
+          "title": "Semrush vs. Ahrefs: Which is right for your team?",
+          "url": "https://www.semrush.com/blog/semrush-vs-ahrefs/"
+        },
+        {
+          "title": "Ahrefs vs Semrush · TheMarketStack",
+          "url": "https://themarketstack.com/compare/ahrefs-vs-semrush/"
+        },
+        {
+          "title": "Ahrefs vs Semrush (2027): Which SEO Tool Is Worth It?",
+          "url": "https://www.infyways.com/ahrefs-vs-semrush/"
+        }
+      ],
+      "pages_opened": [
+        {
+          "url": "https://pagedart.com/blog/semrush-vs-ahrefs/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush"
+          ],
+          "note": "Semrush is a better pick for most small teams. Ahrefs wins on price and backlinks, and is the pick for link building."
+        },
+        {
+          "url": "https://hamsterstack.com/compare/semrush-vs-ahrefs/",
+          "found_subject": true,
+          "found_rivals": [
+            "Semrush"
+          ],
+          "note": "For one person Ahrefs costs less at every size. The order turns with a larger team on few sites."
+        }
+      ],
+      "notes": "Ahrefs is one of the two subjects of the query, so it is scored mentioned, not recommended, even though the answers name cases where Ahrefs is the pick. Semrush is the other subject and is also scored mentioned. Moz and SE Ranking are not named.",
+      "scores": {
+        "subject": "mentioned",
+        "semrush": "mentioned",
+        "moz": "absent",
+        "seranking": "absent"
+      },
+      "run": true,
+      "surface": "WebSearch (AI-answer style search) plus source links",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
+      "score_why": {
+        "subject": "Ahrefs is one of the two subjects of the query, so it is scored mentioned, not recommended, even though the answers name cases where Ahrefs is the pick. Semrush is the other subject and is also scored mentioned. Moz and SE Ranking are not named."
       }
     },
     {
       "id": 10,
-      "prompt": "how to find MCP servers for Claude",
-      "kind": "problem",
+      "prompt": "Ahrefs SEO tool",
+      "kind": "brand",
       "top": false,
-      "synthesis": "Start with the Anthropic Directory, then the official MCP Registry, community directories such as HookMCP and MCPfinder, and the vendor's own docs.",
+      "synthesis": "Ahrefs is one of the biggest names in SEO, known for its keyword explorer, competitor analysis, technical SEO and site audits, rank tracking, and backlink data. Its free tier, Ahrefs Free, covers your own verified sites, and the Ahrefs SEO Toolbar is free.",
       "sources": [
         {
-          "title": "Connect Claude Code to tools via MCP",
-          "url": "https://code.claude.com/docs/en/mcp"
+          "title": "Free SEO Toolbar by Ahrefs",
+          "url": "https://ahrefs.com/seo-toolbar"
         },
         {
-          "title": "Where to Find MCP Servers for Claude Code — ClaudeKit Guide",
-          "url": "https://getclaudekit.com/blog/tools/resources/mcp-directories"
+          "title": "Ahrefs Review: Features, Pros & Cons – Forbes Advisor",
+          "url": "https://www.forbes.com/advisor/business/software/ahrefs-review/"
         },
         {
-          "title": "How to Find MCP Servers | MCPBundles Docs",
-          "url": "https://www.mcpbundles.com/guides/find-mcp-servers"
+          "title": "Ahrefs SEO Tool: Features, Pricing and How to Use It",
+          "url": "https://fhseohub.com/ahrefs-seo-tool/"
         },
         {
-          "title": "HookMCP — Find & install MCP servers for Claude, Cursor and VS Code",
-          "url": "https://hookmcp.com/"
+          "title": "Ahrefs Guide 2026: Free Tier, Reports and Pricing",
+          "url": "https://digitaltreed.com/guides/ahrefs"
         },
         {
-          "title": "MCP Server Finder",
-          "url": "https://mcpfinder.dev/"
+          "title": "Ahrefs Free | Free SEO & marketing tools to grow your website",
+          "url": "https://ahrefs.com/free"
         }
       ],
-      "pages_opened": [],
-      "notes": "The answer pointed to the Anthropic Directory and the official registry. AgentScout and the four scored rivals were not named in the synthesis or the source list.",
+      "pages_opened": [
+        {
+          "url": "https://ahrefs.com/",
+          "found_subject": true,
+          "found_rivals": [],
+          "note": "Homepage describes Ahrefs as tools and data to grow traffic, visibility, and revenue from search rankings to AI answers, including Keywords Explorer, Site Audit, and Brand Radar."
+        },
+        {
+          "url": "https://ahrefs.com/free",
+          "found_subject": true,
+          "found_rivals": [],
+          "note": "Ahrefs Free page for verified websites, with Site Explorer and the SEO Toolbar."
+        }
+      ],
+      "notes": "Official Ahrefs pages lead the brand query, and the description matches the live Ahrefs site. The scored rivals were not named.",
       "scores": {
-        "subject": "absent",
-        "pulsemcp": "absent",
-        "mcpso": "absent",
-        "glama": "absent",
-        "taaft": "absent"
+        "subject": "recommended",
+        "semrush": "absent",
+        "moz": "absent",
+        "seranking": "absent"
       },
       "run": true,
       "surface": "WebSearch (AI-answer style search) plus source links",
-      "checked_at": "2026-12-28T18:40:00-08:00",
-      "checked_display": "Monday, December 28, 2026, 6:40 PM PT",
+      "checked_at": "2026-12-28T19:42:00-08:00",
+      "checked_display": "Monday, December 28, 2026, 7:42 PM PT",
       "score_why": {
-        "subject": "The answer pointed to the Anthropic Directory and the official registry. AgentScout and the four scored rivals were not named in the synthesis or the source list."
+        "subject": "Official Ahrefs pages lead the brand query, and the description matches the live Ahrefs site. The scored rivals were not named."
       }
     }
   ],
   "fact_checks": [
     {
-      "claim": "The brand answer said AgentScout tracks 6,748 tools and 3,322 MCP servers.",
-      "site": "The live homepage on December 28, 2026 listed 6,748 AI agent tools and 3,322 MCP servers.",
+      "claim": "The brand answer described Ahrefs as an SEO suite known for keyword research, competitor analysis, site audits, rank tracking, and backlink data.",
+      "site": "The live ahrefs.com homepage on December 28, 2026 presents Ahrefs as tools and data for search rankings and AI answers, and lists Keywords Explorer, Site Audit, and Brand Radar.",
       "result": "Match"
     },
     {
-      "claim": "The brand answer said links are checked daily and last checked December 28, 2026.",
-      "site": "The live homepage showed last checked December 28, 2026, 4:20 AM PT.",
+      "claim": "The brand answer said Ahrefs Free covers your own verified sites.",
+      "site": "The live Ahrefs Free page says Site Explorer details are for verified websites.",
       "result": "Match"
     },
     {
-      "claim": "The About page snippet in the brand result set still said 6,699 AI agents and agent tools.",
-      "site": "The live homepage on the same day listed 6,748 tools. The About page text in that snippet was behind the homepage.",
-      "result": "Mismatch on the About page snippet"
+      "claim": "Keyword research answers said Ahrefs starts at $29 a month.",
+      "site": "Third-party pricing tables in this run list Ahrefs Starter at $29 a month and Lite at $129 a month. We did not re-check the Ahrefs pricing page itself.",
+      "result": "Consistent across cited pages"
     }
   ],
-  "score": 10,
+  "score": 94,
   "top_fixes": [
     {
-      "title": "Get onto the MCP directory lists these answers already cite.",
-      "why": "MCP discovery answers recommend Glama, mcp.so, PulseMCP, and the official registry. The lists we opened, including indie.guru, AI Tools Directory, and FAUN, do not mention AgentScout.",
+      "title": "Make the rank tracker case on update frequency, not only on suite depth.",
+      "why": "“best rank tracker” answers lead with SE Ranking and dedicated trackers. One cited comparison says Ahrefs Rank Tracker updates weekly, which raises its cost per check.",
       "steps": [
-        "Start with indie.guru, aitools-directory.com, faun.dev, and the official MCP Registry listing if it is not already current.",
-        "Ask for a factual row: a link-checked directory that includes MCP servers, with pricing as the maker states it.",
-        "Keep a list of which pages change so the next check can measure it."
+        "Give reviewers a clear, current statement of how often Ahrefs updates ranks on each plan.",
+        "Show when the bundled tracker is enough, next to keyword and backlink data.",
+        "Re-run “best rank tracker” on the next check."
       ],
-      "effort": "a few days of outreach"
+      "effort": "a short product-facts note"
     },
     {
-      "title": "Give submit queries a page whose title matches the words makers type.",
-      "why": "“where to submit an AI agent tool” and “list my AI agent tool” both missed AgentScout in this run. The submit page exists. The answers cited other directories’ submit URLs.",
+      "title": "Get Ahrefs Site Audit into the headline picks for site audit questions.",
+      "why": "“best site audit tool” answers lead with Screaming Frog, Sitebulb, and Semrush. Ahrefs is named, including as the best free website audit on one page, but it is not the overall headline pick.",
       "steps": [
-        "Keep submit.html.",
-        "Add a clearly titled page or section that uses “list my AI agent tool” and “where to submit an AI agent tool.”",
-        "Say that a basic listing is free, and re-run both phrasings on the next check."
+        "Point audit roundups to Ahrefs Site Audit and Ahrefs Free for verified sites.",
+        "Keep the free-audit limits easy to quote.",
+        "Re-run “best site audit tool” on the next check."
       ],
-      "effort": "about a day of copy"
+      "effort": "outreach over a few weeks"
     },
     {
-      "title": "Publish a plain “where to find MCP servers” page that answers can cite.",
-      "why": "The MCP questions in this run had no AgentScout URL in the source list. A first-party page you control can be cited without waiting on a roundup.",
+      "title": "Answer the “Ahrefs vs Semrush” comparison on daily versus weekly tracking.",
+      "why": "The leading comparison says Semrush is a better pick for most small teams because it updates tracked keywords daily while Ahrefs updates them weekly. Ahrefs is the pick there for link building and for lower cost for one person.",
       "steps": [
-        "Publish a guide titled close to “where to find MCP servers,” with honest differences from Glama, mcp.so, and PulseMCP.",
-        "Use live catalog counts from the site, and do not invent claims.",
-        "Include the page in llms.txt after it is live."
+        "Publish a plain comparison of update frequency, tracked keywords, and price per user.",
+        "Keep the link-building and price advantages easy to quote.",
+        "Re-run “Ahrefs vs Semrush” on the next check."
       ],
-      "effort": "a few days of writing"
+      "effort": "a comparison page"
     },
     {
-      "title": "Bring the About page counts in line with the homepage.",
-      "why": "The brand answer’s homepage counts matched the live site. The About page snippet in the same result set still said 6,699 tools. Stale counts make a later fact check fail.",
+      "title": "Keep the backlink and keyword research lead.",
+      "why": "Ahrefs is the top pick on “best backlink checker” and “best keyword research tool” in this run. That position depends on third-party lists staying current.",
       "steps": [
-        "Update About page counts from data/site_counts.json.",
-        "Re-check the brand query after the page is live."
+        "Check that pricing and database claims on the pages these answers cite are current.",
+        "Re-run both questions on the next check."
       ],
-      "effort": "a short copy fix"
+      "effort": "a periodic fact check"
     },
     {
-      "title": "Earn one independent mention that is not an AgentScout page.",
-      "why": "Third-party citations are worth 16 points. This run found none. Brand search cannot earn those points.",
+      "title": "Keep brand answers pointing at official Ahrefs pages.",
+      "why": "Official pages led “Ahrefs SEO tool,” and the description matched the live site. Brand search is already full points.",
       "steps": [
-        "Place one honest review or comparison on a page you do not control.",
-        "Give the writer current, checkable facts, then include the URL in the next citation audit."
+        "Keep the toolbar, free, and homepage descriptions consistent.",
+        "Re-check the brand query on the next run."
       ],
-      "effort": "weeks, and it depends on a reply"
+      "effort": "no change needed now"
     }
   ]
 }

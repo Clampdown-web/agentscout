@@ -31,6 +31,19 @@ def _words(text: str) -> int:
     return len(text.split())
 
 
+def _public_pack_text(text: str) -> str:
+    # Only the storefront preview is rewritten; downloadable packages keep their setup placeholders.
+    replacements = {
+        "{{YOUR_COMPANY}}": "your company",
+        "{{YOUR_DOMAIN}}": "your website",
+        "{{YOUR_OWNER_NAME}}": "the owner",
+        "{{YOUR_SUPPORT_EMAIL}}": "your support email",
+    }
+    for placeholder, wording in replacements.items():
+        text = text.replace(placeholder, wording)
+    return text
+
+
 def _lead(agent: dict) -> str:
     brand = agent["product_name"]
     first = agent["promise"].strip().split(". ")[0].rstrip(".")
@@ -155,9 +168,9 @@ def write_pack_pages() -> list[str]:
         )
         hosts = "".join(f"<li>{X.e(host)}</li>" for host in HOSTS)
         chips = "".join(f"<li>{X.e(chip)}</li>" for chip in agent.get("chips") or [])
-        heuristics = "".join(f"<li>{X.e(rule)}</li>" for rule in agent["heuristics"])
+        heuristics = "".join(f"<li>{X.e(_public_pack_text(rule))}</li>" for rule in agent["heuristics"])
         routines = "".join(
-            "<li><b>" + X.e(rtitle) + "</b> <code>" + X.e(cron) + "</code><p>" + X.e(prompt) + "</p></li>"
+            "<li><b>" + X.e(rtitle) + "</b> <code>" + X.e(cron) + "</code><p>" + X.e(_public_pack_text(prompt)) + "</p></li>"
             for _rid, cron, rtitle, prompt in agent["routines"]
         )
         related = _related(index)

@@ -43,10 +43,11 @@ def h1_name(text: str) -> str:
 def hosts_in(text: str) -> list[str]:
     found = []
     for raw in _URL.findall(text or ""):
-        host = host_key(raw.rstrip(").,;"))
+        cleaned = raw.rstrip(").,;")
+        host = host_key(cleaned)
         if not host or host == "agentscouthq.com" or host.endswith(".agentscouthq.com"):
             continue
-        found.append(host)
+        found.append(cleaned)
     return found
 
 

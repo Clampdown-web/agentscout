@@ -3,7 +3,8 @@
 
 Fails when tools/lovable.html is missing the 25 AI Agent Packs section,
 when that section is duplicated, or when the page lost its nav, footer,
-neon pills, JSON-LD, or the $35/$119/$349 Stripe Payment Links.
+JSON-LD, or the $35/$119/$349 Stripe Payment Links. The Lovable nav must
+match the other tool pages and must not carry neon pills.
 Also checks the Bot Store still carries those same Payment Links.
 """
 from __future__ import annotations
@@ -135,7 +136,16 @@ def _chrome_checks() -> list[tuple[bool, str]]:
     checks.append(("SoftwareApplication" in page, "tools/lovable.html has SoftwareApplication JSON-LD"))
     nav = re.search(r"<nav\b[^>]*>.*?</nav>", page, re.S)
     checks.append((bool(nav), "tools/lovable.html has the sitewide nav"))
-    checks.append((bool(nav) and "npill" in nav.group(0), "tools/lovable.html nav has neon pills"))
+    checks.append((bool(nav) and "npill" not in nav.group(0), "tools/lovable.html nav has no neon pills"))
+    ref = ROOT / "tools" / "corpusiq.html"
+    ref_nav = None
+    if ref.is_file():
+        ref_match = re.search(r"<nav\b[^>]*>.*?</nav>", ref.read_text(encoding="utf-8"), re.S)
+        ref_nav = ref_match.group(0) if ref_match else None
+    checks.append((
+        bool(nav) and bool(ref_nav) and nav.group(0) == ref_nav,
+        "tools/lovable.html nav matches the standard tools/*.html nav",
+    ))
     foot = re.search(r"<footer\b[^>]*>.*?</footer>", page, re.S)
     checks.append((bool(foot), "tools/lovable.html has the sitewide footer"))
     checks.append((bool(foot) and "bot-store/" in foot.group(0), "tools/lovable.html footer links to the Bot Store"))
