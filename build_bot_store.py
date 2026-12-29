@@ -61,10 +61,10 @@ a.bs-badge:hover{border-color:#a3e635;color:#ecfccb;text-decoration:none}
 .bs-card-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%}
 .bs-price{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em}
 .bs-price small{font-size:12px;font-weight:600;color:#d6d3d1;margin-left:4px}
-.bs-tag{font-size:11px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,.18);color:#fde68a;border:1px solid rgba(245,158,11,.4)}
+.bs-tag{font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.05em;padding:4px 10px;border-radius:999px;background:rgba(245,158,11,.18);color:#fde68a;border:1px solid rgba(245,158,11,.4)}
 .bs-card h2{margin:6px auto 4px;font-size:18px;color:#fff;line-height:1.3;text-align:center}
 .bs-card p{margin:0 auto;font-size:13.5px;color:#d6d3d1;line-height:1.55;text-align:center;padding:0 8px;box-sizing:border-box}
-.bs-compat-line{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:7px;font-size:11.5px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#ecfccb}
+.bs-compat-line{display:inline-block;margin-top:8px;padding:4px 9px;border-radius:7px;font-size:12px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.14);color:#ecfccb}
 .bs-list{list-style:none;padding:0 8px;margin:12px auto 18px;text-align:center;box-sizing:border-box;font-size:13px;color:#e7e5e4;line-height:1.55;width:100%}
 .bs-list li{margin:4px 0}
 .bs-manifest{padding:12px 14px;border-radius:10px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.1);font-size:12px;color:#d6d3d1;line-height:1.5;overflow-wrap:anywhere;text-align:center;width:100%;box-sizing:border-box}
@@ -187,7 +187,7 @@ def pages(t):
         f'<span>📦 <b>WHAT YOU ARE BUYING HERE:</b> Downloadable Pre-Trained AI Bot ZIP Packages (<code>SYSTEM.md</code> + Scheduled Cron Routines + <code>SKILL.md</code> Playbooks + Python 3 Scripts + <code>mcp.json</code> + Single-Organization <code>LICENSE.txt</code>). <b>What\'s inside every .zip:</b> <code>README-QUICKSTART.md</code> (5-minute step-by-step setup guide for Grok Bot, Claude Code, Cursor &amp; OpenAI Codex). The 4-Bot Bundle also includes <code>README-TEAM-BUNDLE.md</code>. <b>Built for Grok Bot (also compatible with Claude Code, Cursor &amp; Codex).</b> <b>This is NOT a directory listing boost.</b></span>'
         f'<a href="../submit.html">Want to list or boost your AI tool in the AgentScout directory instead? ($0 / $15 / $39/mo / $49 / $99) →</a>'
         f'</div>'
-        f'<figure class="bs-vid"><video autoplay loop muted playsinline controls preload="metadata" poster="../assets/animations/agentscout-trained-bots-ad-poster.png?v={__import__("build_seo_new").animation_cache_buster()}" width="1200" height="640" style="aspect-ratio:1200/640"><source src="../assets/animations/agentscout-trained-bots-ad.mp4?v={__import__("build_seo_new").animation_cache_buster()}" type="video/mp4"></video></figure>'
+        f'<figure class="bs-vid"><video autoplay loop muted playsinline controls preload="metadata" poster="../assets/animations/agentscout-trained-bots-ad-poster.webp?v={__import__("build_seo_new").animation_cache_buster()}" width="1200" height="640" style="aspect-ratio:1200/640"><source src="../assets/animations/agentscout-trained-bots-ad.mp4?v={__import__("build_seo_new").animation_cache_buster()}" type="video/mp4"></video></figure>'
         f'<div class="bs-filters" role="toolbar" aria-label="Filter Bot Store by category">'
         f'<button type="button" class="bs-fbtn" data-filter="all" aria-pressed="true">All Bots (5)</button>'
         f'<button type="button" class="bs-fbtn" data-filter="ops" aria-pressed="false">🟢 Operations &amp; QA</button>'
@@ -330,7 +330,7 @@ def pages(t):
                 "@type": "VideoObject",
                 "name": "AgentScout Bot Store: 4 Pre-Trained AI Bots ($39/$59/$59/$69) & $149 4-Bot Team Bundle",
                 "description": "30 fps showcase of the 4 downloadable pre-trained AgentScout bots and the $149 Full 4-Bot Company-in-a-Box Team Bundle. Built for Grok Bot and compatible with Claude Code, Cursor, and OpenAI Codex.",
-                "thumbnailUrl": B + "assets/animations/agentscout-trained-bots-ad-poster.png",
+                "thumbnailUrl": B + "assets/animations/agentscout-trained-bots-ad-poster.webp",
                 "contentUrl": B + "assets/animations/agentscout-trained-bots-ad.mp4",
                 "uploadDate": "2026-10-28T02:00:00-07:00",
                 "duration": "PT20S"

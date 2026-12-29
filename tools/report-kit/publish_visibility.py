@@ -131,7 +131,8 @@ def product_main(doc: dict, sample_slug: str) -> str:
     email = doc["questions_email"]
     scorecard = json.loads((KIT / "sample-scorecard.json").read_text(encoding="utf-8"))
     areas = "".join(f"<li>{esc(row)}</li>" for row in scorecard["scoring_method"])
-    previews = sorted((ROOT / "assets" / "ai-visibility-report" / "previews").glob("page-*.png"))
+    preview_dir = ROOT / "assets" / "ai-visibility-report" / "previews"
+    previews = sorted(preview_dir.glob("page-*.webp")) or sorted(preview_dir.glob("page-*.png"))
     figures = []
     for path in previews:
         width, height = publish_site.png_size(path)

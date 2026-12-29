@@ -529,8 +529,7 @@ def _sync_index_counts():
     # carry rel="nofollow". Idempotent: only the form without rel is rewritten.
     s = s.replace('<a class="cattile" href="?cat=', '<a class="cattile" rel="nofollow" href="?cat=')
     s = s.replace('<a class="cattile" href="?uc=', '<a class="cattile" rel="nofollow" href="?uc=')
-    # Homepage VideoObject / poster alt: floor-rounded public headlines
-    # (6,000+ / 3,200+) derived from tools.json, not a stale literal.
+    # Homepage VideoObject / poster alt: exact catalog totals from site_counts.
     import build_counts as _bc
     _ht = _bc.headline_tools_label(n)
     _hm = _bc.headline_mcp_label(_mcp)

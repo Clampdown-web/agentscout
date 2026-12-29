@@ -1,4 +1,4 @@
-/* Submit-form Turnstile. api.js is in the page head (explicit render, onload=asTsLoad).
+/* Submit-form Turnstile. api.js loads when the visitor focuses or starts the form.
    This file installs asTsLoad as soon as it runs, and honors a head stub that set
    asTsLoaded if api.js finished first. Siteverify stays on the worker.
    The widget is rendered with retry auto, refresh-expired auto, and a 2s
@@ -309,10 +309,37 @@
     if (root.asTsLoaded || (root.turnstile && typeof root.turnstile.render === "function")) apiReady = true;
   }
 
+  var apiLoading = false;
+
+  function loadApi() {
+    if (!root.document) return;
+    if (apiReady || (root.turnstile && typeof root.turnstile.render === "function")) {
+      apiReady = true;
+      if (started) renderWidget();
+      return;
+    }
+    if (apiLoading) return;
+    apiLoading = true;
+    var s = root.document.createElement("script");
+    s.src = SCRIPT;
+    s.async = true;
+    s.defer = true;
+    root.document.head.appendChild(s);
+  }
+
+  function bindFormLoad() {
+    var form = $("sf") || (root.document && root.document.querySelector("form"));
+    if (!form || form.dataset.tsBound) return;
+    form.dataset.tsBound = "1";
+    form.addEventListener("focusin", loadApi);
+    form.addEventListener("pointerdown", loadApi);
+  }
+
   function start() {
     if (started || !root.document) return;
     started = true;
     root.asTsLoad = onLoad;
+    bindFormLoad();
     root.asTsErr = onError;
     root.asTsOk = onSuccess;
     root.asTsExpired = onExpired;
@@ -396,6 +423,7 @@
     planWidgetError: planWidgetError,
     widgetSize: widgetSize,
     start: start,
+    loadApi: loadApi,
     readToken: readToken,
     postJson: postJson,
     invalidate: invalidate,

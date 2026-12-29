@@ -222,7 +222,7 @@ def filters():
     s=re.sub(r'<!--bt-anim-->.*?<!--/bt-anim-->','',s,flags=re.S)
     s=re.sub(r'<!--btf-->.*?<!--/btf-->','',s,flags=re.S)
     s=s.replace('<input id="bt-q" type="hidden" value="">','')
-    ui=('<!--bt-anim--><figure style="margin:16px 0 20px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#080810"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-bot-constellation-poster.png" style="display:block;width:100%;height:auto;max-width:100%"><source src="../assets/animations/agentscout-bot-constellation.mp4" type="video/mp4"></video></figure><!--/bt-anim--><!--btf--><div class="btf"><div class="btf-s" hidden><label for="bt-q" class="sr-only">Search bot templates</label><input id="bt-q" type="search" placeholder="Search by name, creator, task or platform" autocomplete="off" enterkeyhint="search" hidden></div>'
+    ui=('<!--bt-anim--><figure style="margin:16px 0 20px;border-radius:14px;overflow:hidden;border:1px solid var(--line);background:#080810"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-bot-constellation-poster.webp" style="display:block;width:100%;height:auto;max-width:100%"><source src="../assets/animations/agentscout-bot-constellation.mp4" type="video/mp4"></video></figure><!--/bt-anim--><!--btf--><div class="btf"><div class="btf-s" hidden><label for="bt-q" class="sr-only">Search bot templates</label><input id="bt-q" type="search" placeholder="Search by name, creator, task or platform" autocomplete="off" enterkeyhint="search" hidden></div>'
         '<p class="btf-lbl" id="btf-cl">Use case</p><div class="btf-cats" role="group" aria-labelledby="btf-cl"><button type="button" class="chip on" data-c="all" aria-pressed="true">All uses</button>'
         +"".join(f'<button type="button" class="chip" data-c="{k}" aria-pressed="false">{esc(v)} <span aria-hidden="true">· {cnt[k]}</span></button>' for k,v in CATS.items() if cnt[k])+
         f'</div><p id="bt-status" class="btf-st" role="status" aria-live="polite">Showing {total} of {total} templates</p></div><!--/btf-->')
@@ -358,7 +358,7 @@ def made_by_agentscout_html(total=None):
         '<a class="mba-btn" href="../videos/#guide-trained-bots" style="flex:1 1 auto;max-width:100%;box-sizing:border-box;background:rgba(132,204,22,.18);border:1.5px solid #a3e635;color:#ecfccb">🎬 Watch Bot Demo →</a>'
         '</div>'
         '</div>'
-        '<figure class="mba-vid"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-trained-bots-ad-poster.png" width="1200" height="560" style="aspect-ratio:1200/560"><source src="../assets/animations/agentscout-trained-bots-ad.mp4" type="video/mp4"></video></figure>'
+        '<figure class="mba-vid"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-trained-bots-ad-poster.webp" width="1200" height="560" style="aspect-ratio:1200/560"><source src="../assets/animations/agentscout-trained-bots-ad.mp4" type="video/mp4"></video></figure>'
         '<div class="mba-grid">'
         # Card 1: $39 Operations / Monitoring Bot — Neon Lime Green (#84cc16 / #a3e635)
         '<div class="mba-card neon-lime">'

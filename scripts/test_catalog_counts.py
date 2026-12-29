@@ -55,16 +55,9 @@ def _fmt(n: int) -> str:
 
 
 def plus_ok(n: int, value: int, plus: bool) -> bool:
-    if n == value:
-        return True
-    if not plus or n > value:
+    if plus:
         return False
-    floor = int(value * 0.95 // 50) * 50
-    if n >= floor:
-        return True
-    # Same rule as scripts/check_counts.py: a listing pitch may use the nearest-1,000 floor.
-    thousand = (int(value) // 1000) * 1000
-    return thousand > 0 and n == thousand
+    return n == value
 
 
 def visible(html: str) -> str:

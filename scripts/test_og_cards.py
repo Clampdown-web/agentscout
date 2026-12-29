@@ -55,19 +55,20 @@ class OgCardTest(unittest.TestCase):
         again = build_og.apply_meta(out, url, "MagenticLite, on AgentScout")
         self.assertEqual(again, out)
 
-    def test_static_cards_keep_generic_counts(self):
-        self.assertEqual(build_counts.pitch_tools_label(5716), "5,000+ AI agent tools")
-        self.assertEqual(build_counts.pitch_mcp_label(3177), "3,000+ MCP servers")
+    def test_static_cards_keep_exact_counts(self):
+        self.assertEqual(build_counts.pitch_tools_label(5716), "5,716 AI agent tools")
+        self.assertEqual(build_counts.pitch_mcp_label(3177), "3,177 MCP servers")
         tools_pitch, mcp_pitch = build_og.pitches()
         blob = " ".join(str(part) for row in build_og.static_specs() for part in row)
         self.assertIn("The AI agent tools actually worth trying.", blob)
         self.assertIn(tools_pitch, blob)
         self.assertIn("Written test of a public MCP server", blob)
-        self.assertNotIn("5,716", blob)
-        self.assertNotIn("3,177", blob)
+        self.assertNotIn("5,000+", blob)
+        self.assertNotIn("3,000+", blob)
         counts = build_counts.load()
-        self.assertNotIn(f"{counts['tools']:,}", blob)
-        self.assertNotIn(f"{counts['mcp_servers']:,}", blob)
+        self.assertIn(f"{counts['tools']:,}", blob)
+        self.assertNotIn(f"{counts['tools']:,}+", blob)
+        self.assertNotIn(f"{counts['mcp_servers']:,}+", blob)
 
 
 if __name__ == "__main__":

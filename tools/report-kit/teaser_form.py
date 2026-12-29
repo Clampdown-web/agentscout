@@ -1,11 +1,10 @@
 """Shared free-teaser form markup for the two paid report pages."""
 from __future__ import annotations
 
-TEASER_JS_V = "202612290330"
+TEASER_JS_V = "202612290720"
 TURNSTILE_HEAD = (
     '<link rel="preconnect" href="https://challenges.cloudflare.com">'
     "<script>window.asTsLoad=window.asTsLoad||function(){window.asTsLoaded=1};</script>"
-    '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=asTsLoad" async defer></script>'
 )
 TURNSTILE_SCRIPTS = (
     f'<script src="submit-turnstile.js?v={TEASER_JS_V}"></script>'
@@ -48,7 +47,11 @@ def teaser_block(default_report: str) -> str:
 
 
 def stamp_teaser_assets(html: str) -> str:
-    if "challenges.cloudflare.com/turnstile/v0/api.js" not in html:
+    html = html.replace(
+        '<script src="https://challenges.cloudflare.com/turnstile/v0/api.js?render=explicit&onload=asTsLoad" async defer></script>',
+        "",
+    )
+    if "challenges.cloudflare.com" not in html:
         html = html.replace('<meta name="viewport"', TURNSTILE_HEAD + '<meta name="viewport"', 1)
     if "report-teaser.js" not in html:
         html = html.replace("</body>", TURNSTILE_SCRIPTS + "</body>", 1)
