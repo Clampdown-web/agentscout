@@ -6,7 +6,7 @@ Images only use stable facts (name, category, pricing, story date). Catalog coun
 generic pitch from build_counts (5,000+ / 3,000+) or the live tools.json figures on MCP cards.
 Written only when bytes change; images for pages that no longer exist are deleted.
 These PNGs are produced by this build script. The Cloudflare image worker is not involved and is not deployed from here.
-Run at the end of build_site.py. stamp_share_tags() runs again after later passes rewrite submit/sponsor."""
+Run at the end of build_site.py. stamp_share_tags() runs again after later passes rewrite submit.html."""
 import glob,re,os,json,html,io,hashlib,build_og_neon
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 B="https://agentscouthq.com/"; W,H=1200,630; OUT="og"
@@ -114,7 +114,6 @@ def static_specs():
     return [
         ("index.html","og.png","AgentScout","The AI agent tools actually worth trying.","Curated, link-checked, updated daily.",None),
         ("submit.html","og/submit.png","Submit","Submit your AI agent tool","Free community listing. We review every submission and check the links.",tools_pitch),
-        ("sponsor.html","og/sponsor.png","Sponsor","Get Your AI Agent or MCP Server in Front of Builders Ready to Try It","Free listing, fast-track, category pin, or a sitewide sponsor.",tools_pitch),
         ("newsletter.html","og/newsletter.png","Newsletter","AgentScout Weekly","One short email a week with the best new AI agents, launches and what's worth trying.",None),
         ("mcp-test-report.html","og/mcp-test-report.png","MCP","MCP server test report","Written test of a public MCP server, with a private report, PDF, and dated badge.",None),
         ("ai-visibility-check.html","og/ai-visibility-check.png","Check","AI visibility check","How a public site shows up in web search and AI-style search, with rivals and cited sources.",None),
@@ -162,6 +161,8 @@ def stamp_share_tags():
     for image,entry in cache.items():
         page=_page_for(image)
         if not page or not os.path.exists(page): continue
+        # /sponsor.html is a noindex redirect stub. Do not stamp share tags or a missing og image onto it.
+        if page == "sponsor.html": continue
         key=_ck(entry)
         if not key: continue
         s=open(page).read(); s2=apply_meta(s,f"{B}{image}?v={key[:10]}",_ca(entry) or home_alt)
@@ -173,6 +174,7 @@ def stamp_share_tags():
             if not fn.endswith(".html"): continue
             page=os.path.normpath(os.path.join(root,fn))
             if page.startswith("./"): page=page[2:]
+            if page == "sponsor.html": continue
             try: s=open(page,encoding="utf-8").read()
             except UnicodeError: continue
             if "og.png" not in s: continue

@@ -63,11 +63,30 @@ class OgCardTest(unittest.TestCase):
         self.assertIn("The AI agent tools actually worth trying.", blob)
         self.assertIn(tools_pitch, blob)
         self.assertIn("Written test of a public MCP server", blob)
+        self.assertNotIn("sponsor.html", blob)
+        self.assertNotIn("og/sponsor.png", blob)
+        self.assertFalse(os.path.exists(os.path.join(ROOT, "og", "sponsor.png")))
         self.assertNotIn("5,716", blob)
         self.assertNotIn("3,177", blob)
         counts = build_counts.load()
         self.assertNotIn(f"{counts['tools']:,}", blob)
         self.assertNotIn(f"{counts['mcp_servers']:,}", blob)
+
+    def test_stamp_share_tags_leaves_the_sponsor_redirect_alone(self):
+        path = os.path.join(ROOT, "sponsor.html")
+        before = open(path, encoding="utf-8").read()
+        self.assertNotIn("og:image", before)
+        self.assertNotIn("og/sponsor.png", before)
+        cwd = os.getcwd()
+        os.chdir(ROOT)
+        try:
+            build_og.stamp_share_tags()
+        finally:
+            os.chdir(cwd)
+        after = open(path, encoding="utf-8").read()
+        self.assertEqual(after, before)
+        self.assertNotIn("og:image", after)
+        self.assertNotIn("twitter:image", after)
 
 
 if __name__ == "__main__":

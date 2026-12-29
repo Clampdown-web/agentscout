@@ -736,7 +736,7 @@ def _quality_finish():
     build_logocheck.listings_gate()
     _bsn_final.charset_first()
     import build_og as _bog
-    _bog.stamp_share_tags()  # submit/sponsor are rewritten from the template after the image pass
+    _bog.stamp_share_tags()  # submit.html is rewritten from the template after the image pass
     # answer_blocks runs before the final sitemap, so the
     # "full review pages" count has to be rewritten from the final sitemap.
     _stamp_reviewed_count()
