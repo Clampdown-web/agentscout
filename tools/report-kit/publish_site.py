@@ -78,7 +78,7 @@ def render_sample(doc: dict) -> str:
     (report_dir / "badge.svg").write_text(badge, encoding="utf-8")
     kit_html = KIT / "sample.html"
     kit_pdf = KIT / "samples" / "mcp-test-report-sample-2026-12-28.pdf"
-    kit_html.write_text(build_report.render_html(model), encoding="utf-8")
+    kit_html.write_text(build_report.render_html(model, web={"robots": "noindex, nofollow"}), encoding="utf-8")
     build_report.render_pdf(kit_html, kit_pdf)
     shutil.copyfile(kit_pdf, report_dir / "report.pdf")
     build_report.write_evidence(model, report_dir)

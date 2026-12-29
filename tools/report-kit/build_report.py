@@ -956,7 +956,7 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
         <li><span class="lbl">Runs</span><span class="val">{model['runs']} (latency p50 over all runs; schema and tool-call bodies from run 1)</span></li>
         <li><span class="lbl">Server</span><span class="val">{esc(server.get('name'))} · version {esc(server.get('version'))}</span></li>
         <li><span class="lbl">Protocol</span><span class="val">{esc(model['protocol'])}</span></li>
-        <li><span class="lbl">Listing</span><span class="val">{esc(t['listed_url'])}</span></li>
+        <li><span class="lbl">Listing</span><span class="val"><a href="{esc(t['listed_url'])}">{esc(t['listed_url'])}</a></span></li>
       </ul>
     </div>
     <div class="score-wrap">
@@ -1370,7 +1370,7 @@ def main(argv=None) -> int:
     model = build_model(transcript, scorecard)
     badge_date = scorecard.get("badge_date") or scorecard.get("tested_display") or ""
     write_badge_svg(args.badge, scorecard["score"], scorecard["score_max"], badge_date)
-    html_out = render_html(model)
+    html_out = render_html(model, web={"robots": "noindex, nofollow"})
     args.html.parent.mkdir(parents=True, exist_ok=True)
     args.html.write_text(html_out)
     if args.evidence_dir:
