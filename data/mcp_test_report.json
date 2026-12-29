@@ -6,8 +6,8 @@
       "id": "mcp-server-test",
       "sku": "AS-REPORT-MCP",
       "name": "MCP Server Test Report",
-      "price": 99,
-      "checkout_url": "https://buy.stripe.com/eVqaEY2CL6lp54Nh23e7m0h",
+      "price": 19,
+      "checkout_url": "https://buy.stripe.com/28EfZifpx9xBbtb3bde7m0B",
       "on_page": true,
       "in_catalog": true,
       "blurb": "A protocol test of one public MCP server: connectivity, tool calls, latency, schema, and a written score with the fixes that would raise it."
@@ -16,8 +16,8 @@
       "id": "ai-visibility",
       "sku": "AS-REPORT-VIS",
       "name": "AI Visibility Check",
-      "price": 99,
-      "checkout_url": "https://buy.stripe.com/8x26oI6T15hl2WF7rte7m0j",
+      "price": 29,
+      "checkout_url": "https://buy.stripe.com/bJe7sMfpxaBFap7eTVe7m0C",
       "on_page": false,
       "in_catalog": false,
       "blurb": "A written check of how one public site shows up in AI answers for real buyer questions, with the rivals compared and the cited sources listed. Sold on the AI visibility check page."
@@ -26,8 +26,8 @@
       "id": "bundle",
       "sku": "AS-REPORT-BUNDLE",
       "name": "Bundle: MCP server test and AI visibility check",
-      "price": 149,
-      "checkout_url": "https://buy.stripe.com/28E6oI7X59xB2WF3bde7m0l",
+      "price": 39,
+      "checkout_url": "https://buy.stripe.com/28E9AUfpx39dbtb8vxe7m0D",
       "on_page": true,
       "in_catalog": true,
       "blurb": "Both reports: the MCP server test and an AI visibility check of the site you name."

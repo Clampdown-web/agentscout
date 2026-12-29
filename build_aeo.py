@@ -424,6 +424,20 @@ def sync_robots():
 def _md_clean(val):
     return str(val or "").replace("|", "\\|").replace("\n", " ").strip()
 
+def _report_offer_lines():
+    """Regular report prices and Stripe links from the report JSON files."""
+    mcp = json.load(open("data/mcp_test_report.json", encoding="utf-8"))
+    vis = json.load(open("data/ai_visibility_check.json", encoding="utf-8"))
+    by_id = {row["id"]: row for row in mcp["products"]}
+    vis_row = next(row for row in vis["products"] if row["id"] == "ai-visibility")
+    mcp_row = by_id["mcp-server-test"]
+    bundle = by_id["bundle"]
+    return [
+        f"- **MCP Server Test Report (${mcp_row['price']} one-time)**: protocol test of one public MCP server, with a private page, PDF, and dated badge. Page: {B}mcp-test-report.html · Checkout: {mcp_row['checkout_url']}",
+        f"- **AI Visibility Check (${vis_row['price']} one-time)**: written check of how one public site shows up in AI answers for real buyer questions. Page: {B}ai-visibility-check.html · Checkout: {vis_row['checkout_url']}",
+        f"- **Two-report bundle (${bundle['price']} one-time)**: the MCP server test and the AI visibility check together. Checkout: {bundle['checkout_url']}",
+    ]
+
 def write_llms_full(t):
     """Generate /llms-full.txt: comprehensive single-file Markdown context for AI assistants, search engines, and RAG pipelines."""
     import build_counts
@@ -518,6 +532,10 @@ def write_llms_full(t):
         "- **30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time — Most Popular)**: Everything in $15 upgraded to a full 30-day top category pin (4x+ longer for $34 more), permanent inclusion in `/best/*-alternatives` and `/compare/` comparison tables, priority recommendation weight in `llms-full.txt` and MCP search (`com.agentscouthq/directory`), and a dedicated spotlight across both `@clampdown19` and `@AgentScoutHQ`. Checkout: https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00",
         f"- **1-Week Sitewide Sponsor + Newsletter Top Slot ($99 one-time — 1 Exclusive Slot, 7 Days)**: Everything in $49, plus 7 days in the exclusive sitewide top sponsor bar across all {n_pages:,}+ pages, homepage `#makers` showcase, and the top Sponsored by slot in Wednesday's AgentScout Weekly newsletter. Checkout: https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
         f"- **Refunds**: {B}refunds.html — full refund on the $15 fast-track if we decline the tool or if it is not listed within 2 days of payment (no refund once it is live); full refund on a sponsorship before the slot starts, then a prorated refund or no refund; no refund on a Bot Store download unless it is broken or not as described and reported within 7 days. Email support@agentscouthq.com.",
+        "",
+        "## Paid reports (`/mcp-test-report.html` and `/ai-visibility-check.html`)",
+        "",
+        *_report_offer_lines(),
         "",
         "## Made by AgentScout — Pre-Trained Pro Bots & 4-Bot Company-in-a-Box Bundle (`/bot-store/`)",
         "",

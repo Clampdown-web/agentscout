@@ -235,12 +235,12 @@ const TOOL_DEFS = [
   {
     name: "list_packages",
     title: "List AgentScout maker packages & pre-trained bots",
-    description: "List AgentScout's 5 maker listing packages ($0 with a 30-day review, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, $39/mo Sponsor Rail, $49 category pin, $99 1-week sponsor) and the Made by AgentScout pre-trained bot lineup.",
+    description: "List AgentScout's 5 maker listing packages ($0 with a 30-day review, $15 Fast-Track with a same-day Google sitemap submission, a Bing and IndexNow ping, and a launch post on @AgentScoutHQ and @clampdown19, $39/mo Sponsor Rail, $49 category pin, $99 1-week sponsor), the paid MCP server test and AI visibility reports, and the Made by AgentScout pre-trained bot lineup.",
     inputSchema: {
       type: "object",
       additionalProperties: false,
       properties: {
-        category: { type: "string", enum: ["all", "listing_package", "addon", "bot_template", "agent_pack"], description: "Filter by product category (default 'all')." },
+        category: { type: "string", enum: ["all", "listing_package", "addon", "bot_template", "agent_pack", "report"], description: "Filter by product category (default 'all')." },
       },
     },
     annotations: { readOnlyHint: true, openWorldHint: false, idempotentHint: true },
@@ -499,11 +499,13 @@ function listPackages(args) {
   const addons = (products.addons || []).map((item) => ({ ...item, group: "addon" }));
   const bots = (products.bot_templates || []).map((item) => ({ ...item, group: "bot_template" }));
   const packs = (products.agent_packs || []).map((item) => ({ ...item, group: "agent_pack" }));
-  let rows = [...listing, ...addons, ...bots, ...packs];
+  const reports = (products.reports || []).map((item) => ({ ...item, group: "report" }));
+  let rows = [...listing, ...addons, ...bots, ...packs, ...reports];
   if (filter === "listing_package") rows = listing;
   else if (filter === "addon") rows = addons;
   else if (filter === "bot_template") rows = bots;
   else if (filter === "agent_pack") rows = packs;
+  else if (filter === "report") rows = reports;
   return {
     source: "https://agentscouthq.com/",
     catalog_updated: products.updated,

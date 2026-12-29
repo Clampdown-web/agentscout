@@ -784,6 +784,34 @@ def ensure_start_here(s, page):
     return s
 _SERVICES_RE = re.compile(r'<section id="services" class="hsec".*?</section>', re.S)
 _SVC_BACK = '<!--svc:back--><a class="svc-back" href="#services">MCP server test and AI visibility reports</a><!--/svc:back-->'
+def stamp_home_service_prices(s):
+    """Keep homepage report cards on the regular prices in the report JSON files."""
+    mcp = _report_prices()
+    vis = json.loads(open("data/ai_visibility_check.json", encoding="utf-8").read())
+    mcp_price = next(p["price"] for p in mcp["products"] if p["id"] == "mcp-server-test")
+    vis_price = next(p["price"] for p in vis["products"] if p["id"] == "ai-visibility")
+    bundle_price = next(p["price"] for p in mcp["products"] if p["id"] == "bundle")
+    s = re.sub(
+        r'(<h3>MCP server test report</h3>.*?<p class="svc-price"><b>)\$\d+(</b></p>)',
+        rf"\1${mcp_price}\2",
+        s,
+        count=1,
+        flags=re.S,
+    )
+    s = re.sub(
+        r'(<h3>AI visibility check</h3>.*?<p class="svc-price"><b>)\$\d+(</b></p>)',
+        rf"\1${vis_price}\2",
+        s,
+        count=1,
+        flags=re.S,
+    )
+    s = re.sub(
+        r'(Both reports: <b>)\$\d+(</b>\.)',
+        rf"\1${bundle_price}\2",
+        s,
+        count=1,
+    )
+    return s
 def place_home_services(s):
     """Keep the Services cards directly after the hero.
 
@@ -792,6 +820,7 @@ def place_home_services(s):
     signup heading under the weekly box. The homepage already has that signup,
     so the footer Newsletter link points at it.
     """
+    s = stamp_home_service_prices(s)
     m = _SERVICES_RE.search(s)
     if not m:
         return s
@@ -1502,11 +1531,21 @@ def refunds_page():
         except json.JSONDecodeError:
             return m.group(0)
         graph=data.get("@graph") if isinstance(data, dict) else None
-        if not graph or any(item.get("@type")=="FAQPage" for item in graph):
+        if not graph:
             return m.group(0)
-        if not any(item.get("@type")=="BreadcrumbList" for item in graph):
-            return m.group(0)
-        graph.append(faq)
+        existing = next((item for item in graph if item.get("@type")=="FAQPage"), None)
+        if existing:
+            named = {q.get("name"): q for q in existing.get("mainEntity") or []}
+            for question_row in faq["mainEntity"]:
+                current = named.get(question_row["name"])
+                if current:
+                    current["acceptedAnswer"] = question_row["acceptedAnswer"]
+                else:
+                    existing.setdefault("mainEntity", []).insert(-1, question_row)
+        else:
+            if not any(item.get("@type")=="BreadcrumbList" for item in graph):
+                return m.group(0)
+            graph.append(faq)
         blob=json.dumps(data, ensure_ascii=False).replace("</","<\\/")
         return '<script type="application/ld+json">'+blob+'</script>'
     s2=re.sub(r'<script type="application/ld\+json">(.*?)</script>', _add_faq, s, flags=re.S)

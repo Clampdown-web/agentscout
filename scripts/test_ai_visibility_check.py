@@ -15,8 +15,8 @@ import catalog  # noqa: E402
 
 PRICES = json.loads((ROOT / "data" / "ai_visibility_check.json").read_text(encoding="utf-8"))
 SAMPLE = PRICES["sample_slug"]
-FULL = "https://buy.stripe.com/8x26oI6T15hl2WF7rte7m0j"
-BUNDLE = "https://buy.stripe.com/28E6oI7X59xB2WF3bde7m0l"
+FULL = "https://buy.stripe.com/bJe7sMfpxaBFap7eTVe7m0C"
+BUNDLE = "https://buy.stripe.com/28E9AUfpx39dbtb8vxe7m0D"
 PROMO = "https://buy.stripe.com/14A4gAdhpeRV2WFaDFe7m0i"
 PROMO_BUNDLE = "https://buy.stripe.com/bJe8wQ2CL39d0Ox8vxe7m0k"
 
@@ -30,7 +30,7 @@ class VisibilityPriceTest(unittest.TestCase):
         self.assertEqual(ids, ["ai-visibility", "mcp-server-test", "bundle"])
         vis = next(row for row in PRICES["products"] if row["id"] == "ai-visibility")
         self.assertEqual(vis["checkout_url"], FULL)
-        self.assertEqual(vis["price"], 99)
+        self.assertEqual(vis["price"], 29)
         self.assertNotIn("intro", vis)
         self.assertTrue(vis["on_page"])
         self.assertTrue(vis["in_catalog"])
@@ -94,7 +94,7 @@ class VisibilityPriceTest(unittest.TestCase):
     def test_catalog_lists_the_check_at_the_regular_price(self):
         products = json.loads((ROOT / "api" / "products.json").read_text(encoding="utf-8"))
         row = next(item for item in products["reports"] if item["id"] == "ai-visibility")
-        self.assertEqual(row["price_usd"], 99)
+        self.assertEqual(row["price_usd"], 29)
         self.assertEqual(row["checkout_url"], FULL)
         self.assertEqual(row["checkout_url_regular"], FULL)
         self.assertEqual(row["page_url"], "https://agentscouthq.com/ai-visibility-check.html")

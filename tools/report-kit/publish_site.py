@@ -173,7 +173,12 @@ def product_main(doc: dict, token: str) -> str:
 def write_product_page(doc: dict, token: str) -> None:
     src = (ROOT / "badges.html").read_text(encoding="utf-8")
     title = "MCP server test report · AgentScout"
-    desc = "Protocol test of a public MCP server, with a private report, PDF, and dated badge. $99. Bundle with an AI visibility check $149."
+    mcp_price = next(p["price"] for p in doc["products"] if p["id"] == "mcp-server-test")
+    bundle_price = next(p["price"] for p in doc["products"] if p["id"] == "bundle")
+    desc = (
+        "Protocol test of a public MCP server, with a private report, PDF, and dated badge. "
+        f"${mcp_price}. Bundle with an AI visibility check ${bundle_price}."
+    )
     src = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", src, count=1, flags=re.S)
     src = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + esc(desc) + m.group(2), src, count=1)
     src = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + "https://agentscouthq.com/mcp-test-report.html" + m.group(2), src, count=1)
@@ -305,9 +310,21 @@ def patch_sitemap(doc_has_page: bool = True) -> None:
     path.write_text(text, encoding="utf-8")
     llms = ROOT / "llms.txt"
     llm = llms.read_text(encoding="utf-8")
-    line = "- [MCP server test report](https://agentscouthq.com/mcp-test-report.html): protocol test of a public MCP server, with a private page, PDF, and dated badge\n"
+    mcp_price = next(p["price"] for p in catalog.load_prices()["products"] if p["id"] == "mcp-server-test")
+    line = (
+        "- [MCP server test report](https://agentscouthq.com/mcp-test-report.html): "
+        f"protocol test of a public MCP server, with a private page, PDF, and dated badge (${mcp_price})\n"
+    )
     if "mcp-test-report.html" not in llm:
         llm = llm.replace("- [Badges](https://agentscouthq.com/badges.html)\n", "- [Badges](https://agentscouthq.com/badges.html)\n" + line, 1)
+        llms.write_text(llm, encoding="utf-8")
+    else:
+        llm = re.sub(
+            r"- \[MCP server test report\]\(https://agentscouthq.com/mcp-test-report.html\):[^\n]*\n",
+            line,
+            llm,
+            count=1,
+        )
         llms.write_text(llm, encoding="utf-8")
 
 
@@ -349,6 +366,14 @@ def patch_refunds(doc: dict) -> None:
     marker = '<h2 style="font-size:19px;margin:32px 0 8px">EU and UK buyers</h2>'
     if "MCP server test reports and AI visibility checks" not in text:
         text = text.replace(marker, section + marker, 1)
+    else:
+        text = re.sub(
+            r'(<h2 style="font-size:19px;margin:32px 0 8px">MCP server test reports and AI visibility checks</h2>)<p>.*?</p>',
+            rf"\1<p>{esc(offered)}</p>",
+            text,
+            count=1,
+            flags=re.S,
+        )
     named = "; ".join(f'{p["name"]} ${p["price"]}' for p in doc["products"])
     answer = (
         "You get a full refund if you ask before testing starts, or if we cannot run the test at all "
@@ -378,6 +403,10 @@ def patch_refunds(doc: dict) -> None:
                 names = [q.get("name") for q in item.get("mainEntity") or []]
                 if question["name"] not in names:
                     item.setdefault("mainEntity", []).insert(-1, question)
+                else:
+                    for entry in item.get("mainEntity") or []:
+                        if entry.get("name") == question["name"]:
+                            entry["acceptedAnswer"] = question["acceptedAnswer"]
         blob = json.dumps(data, ensure_ascii=False).replace("</", "<\\/")
         return '<script type="application/ld+json">' + blob + "</script>"
 
@@ -391,11 +420,9 @@ def patch_products(doc: dict) -> None:
     data = json.loads(path.read_text(encoding="utf-8"))
     data["reports"] = rows
     graph = (data.get("schema_org") or {}).get("@graph") or []
-    skus = {item.get("sku") for item in graph}
+    by_sku = {item.get("sku"): item for item in graph}
     for row in rows:
-        if row["sku"] in skus:
-            continue
-        graph.append({
+        offer = {
             "@type": "Product",
             "sku": row["sku"],
             "name": row["name"],
@@ -409,7 +436,16 @@ def patch_products(doc: dict) -> None:
                 "url": row["checkout_url"],
                 "availability": "https://schema.org/InStock",
             },
-        })
+        }
+        existing = by_sku.get(row["sku"])
+        if existing is None:
+            graph.append(offer)
+            by_sku[row["sku"]] = offer
+        else:
+            existing["name"] = offer["name"]
+            existing["description"] = offer["description"]
+            existing["category"] = offer["category"]
+            existing["offers"] = offer["offers"]
     if "schema_org" in data:
         data["schema_org"]["@graph"] = graph
     text = json.dumps(data, indent=2, ensure_ascii=False) + "\n"

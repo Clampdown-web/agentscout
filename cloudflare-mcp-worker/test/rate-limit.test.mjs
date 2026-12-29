@@ -211,6 +211,16 @@ test("public MCP routes keep status, JSON-RPC shape, registry shape, and CORS", 
   const addonsBody = await addons.json();
   assert.equal(addonsBody.result.isError, false);
   assert.deepEqual(addonsBody.result.structuredContent.products, []);
+  const reports = await rpc({ jsonrpc: "2.0", id: 10, method: "tools/call", params: { name: "list_packages", arguments: { category: "report" } } });
+  const reportsBody = await reports.json();
+  assert.equal(reportsBody.result.isError, false);
+  const reportRows = Object.fromEntries(reportsBody.result.structuredContent.products.map((item) => [item.id, item]));
+  assert.equal(reportRows["mcp-server-test"].price_usd, 19);
+  assert.equal(reportRows["ai-visibility"].price_usd, 29);
+  assert.equal(reportRows["bundle"].price_usd, 39);
+  assert.equal(reportRows["mcp-server-test"].checkout_url, "https://buy.stripe.com/28EfZifpx9xBbtb3bde7m0B");
+  assert.equal(reportRows["ai-visibility"].checkout_url, "https://buy.stripe.com/bJe7sMfpxaBFap7eTVe7m0C");
+  assert.equal(reportRows["bundle"].checkout_url, "https://buy.stripe.com/28E9AUfpx39dbtb8vxe7m0D");
 
   const note = await rpc({ jsonrpc: "2.0", method: "notifications/initialized" });
   assert.equal(note.status, 202);

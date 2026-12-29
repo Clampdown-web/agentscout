@@ -100,9 +100,9 @@ class PriceConfigTest(unittest.TestCase):
         self.assertEqual(products, snap)
         rows = {row["id"]: row for row in products["reports"]}
         self.assertEqual(set(rows), {"mcp-server-test", "ai-visibility", "bundle"})
-        self.assertEqual(rows["mcp-server-test"]["price_usd"], 99)
-        self.assertEqual(rows["ai-visibility"]["price_usd"], 99)
-        self.assertEqual(rows["bundle"]["price_usd"], 149)
+        self.assertEqual(rows["mcp-server-test"]["price_usd"], 19)
+        self.assertEqual(rows["ai-visibility"]["price_usd"], 29)
+        self.assertEqual(rows["bundle"]["price_usd"], 39)
         for row in catalog.catalog_entries(PRICES):
             self.assertEqual(rows[row["id"]]["checkout_url"], row["checkout_url"])
             self.assertEqual(rows[row["id"]]["price_usd"], row["price_usd"])
@@ -124,8 +124,12 @@ class PriceConfigTest(unittest.TestCase):
         self.assertNotIn("$119", text)
         self.assertNotIn("intro", text.lower())
         home = (ROOT / "index.html").read_text(encoding="utf-8")
-        self.assertIn('<p class="svc-price"><b>$99</b></p>', home)
-        self.assertIn("Both reports: <b>$149</b>.", home)
+        self.assertIn('<p class="svc-price"><b>$19</b></p>', home)
+        self.assertIn('<p class="svc-price"><b>$29</b></p>', home)
+        self.assertIn("Both reports: <b>$39</b>.", home)
+        self.assertNotIn("<s>$19</s>", home)
+        self.assertNotIn("<s>$29</s>", home)
+        self.assertNotIn("<s>$39</s>", home)
         self.assertNotIn("<s>$99</s>", home)
         self.assertNotIn("<s>$149</s>", home)
 
