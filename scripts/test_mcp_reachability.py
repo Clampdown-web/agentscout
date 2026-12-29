@@ -109,7 +109,7 @@ class ReachabilityTests(unittest.TestCase):
         self.assertEqual(hand.group(0), bac.handshake_home_html(published))
         self.assertNotIn("live", hand.group(0).lower())
         self.assertNotIn("reachable", hand.group(0).lower())
-        self.assertNotIn(bac.HANDSHAKE_CADENCE, card.group(1))
+        self.assertNotIn("updated daily around", card.group(1))
         tally = bac.handshake_tally()
         self.assertIsNotNone(tally)
         self.assertEqual(tally["responded"] + tally["needs_auth"] + tally["failed"], tally["probed"])

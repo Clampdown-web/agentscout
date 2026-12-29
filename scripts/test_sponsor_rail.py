@@ -216,7 +216,7 @@ for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4
 assert cfg["price_usd"] == 39
 assert all(s.get("category") == "" for s in cfg["slots"])
 for needle in ["MONTHLY + FAST-TRACK", "Recurring · cancel anytime",
-               "Sitewide rail on 7,600+ pages", "Same-day review + 7-day pin",
+               "Sitewide rail on {:,} pages".format(int(__import__("json").load(open("data/site_counts.json"))["pages_sitemap"])), "Same-day review + 7-day pin",
                "FAQPage schema &amp; pros/cons", "Dual X account post: founder &amp; AgentScout",
                "Same-day indexing", "7-day launch report",
                "Includes the full Fast-Track launch package, then renews at $39/month",

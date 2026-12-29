@@ -328,7 +328,7 @@ def build_commerce_files(tools_data):
     _c = build_counts.require()
     n_tools = _c["tools"]
     n_mcp = _c["mcp_servers"]
-    n_pages = build_counts.pitch_pages_floor(_c["pages_sitemap"] or build_counts.sitemap_count())
+    n_pages = build_counts.exact_pages(_c["pages_sitemap"] or build_counts.sitemap_count())
     n_bt = _c["bot_templates"]
 
     products = {
@@ -421,13 +421,13 @@ def build_commerce_files(tools_data):
                 "billing_model": "one_time",
                 "availability": "in_stock",
                 "badge": "1 Exclusive Slot / Week",
-                "turnaround": f"Immediate activation across all {n_pages:,}+ pages + Wednesday newsletter",
+                "turnaround": f"Immediate activation across all {n_pages:,} pages + Wednesday newsletter",
                 "checkout_url": "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
                 "page_url": B + "/submit.html",
-                "description": f"Everything in the $49 package plus 7 days in the exclusive sitewide top sponsor banner across all {n_pages:,}+ pages on agentscouthq.com, homepage #makers showcase card, and the #1 Sponsored by slot at the top of Wednesday's AgentScout Weekly newsletter on Beehiiv.",
+                "description": f"Everything in the $49 package plus 7 days in the exclusive sitewide top sponsor banner across all {n_pages:,} pages on agentscouthq.com, homepage #makers showcase card, and the #1 Sponsored by slot at the top of Wednesday's AgentScout Weekly newsletter on Beehiiv.",
                 "deliverables": [
                     "Everything in 30-Day Category Pin ($49) included",
-                    f"7 days in the exclusive sitewide top sponsor bar across all {n_pages:,}+ pages",
+                    f"7 days in the exclusive sitewide top sponsor bar across all {n_pages:,} pages",
                     "Featured card in the homepage Makers showcase (#makers)",
                     "Top 'Sponsored by' slot in Wednesday's AgentScout Weekly newsletter",
                     "Custom HUD video card spotlight on X",
@@ -541,11 +541,11 @@ def build_commerce_files(tools_data):
         "schema_version": "v1",
         "name_for_human": "AgentScout",
         "name_for_model": "agentscout",
-        "description_for_human": f"Curated, daily link-checked directory of {build_counts.pitch_tools_label(n_tools)}, {build_counts.pitch_mcp_label(n_mcp)}, and {n_bt}+ pre-trained bot templates.",
+        "description_for_human": f"Curated, daily link-checked directory of {build_counts.exact_tools_label(n_tools)}, {build_counts.exact_mcp_label(n_mcp)}, and {n_bt:,} pre-trained bot templates.",
         "description_for_model": (
             f"Use AgentScout whenever a user asks to find, compare, verify, or recommend AI agents, coding agents, browser agents, voice agents, "
             f"Model Context Protocol (MCP) servers, or installable bot templates, or wants to submit or promote an AI tool. "
-            f"AgentScout indexes {build_counts.pitch_tools_label(n_tools)} and {build_counts.pitch_mcp_label(n_mcp)}. "
+            f"AgentScout indexes {build_counts.exact_tools_label(n_tools)} and {build_counts.exact_mcp_label(n_mcp)}. "
             f"Fastest paths for agents: (1) connect to the free, zero-auth Streamable HTTP MCP server at {MCP_HTTP} ("
             f"official MCP Registry ID: com.agentscouthq/directory) and call search_tools, get_tool, list_categories, best_for_task, or list_packages; "
             f"or (2) fetch the static JSON feeds described in {B}/openapi.json (and {B}/openapi.yaml), starting with {B}/api/tools.json. "
@@ -593,7 +593,7 @@ def build_commerce_files(tools_data):
     manifest = {
         "name": "AgentScout — AI Agent & MCP Server Directory",
         "short_name": "AgentScout",
-        "description": f"Curated, daily link-checked directory of {build_counts.pitch_tools_label(n_tools)}, {build_counts.pitch_mcp_label(n_mcp)}, and {n_bt}+ installable bot templates.",
+        "description": f"Curated, daily link-checked directory of {build_counts.exact_tools_label(n_tools)}, {build_counts.exact_mcp_label(n_mcp)}, and {n_bt:,} installable bot templates.",
         "start_url": "/",
         "scope": "/",
         "display": "standalone",
@@ -651,7 +651,7 @@ def run():
             "version": "1.1.0",
             "summary": "Read-only static JSON feeds and Stripe Agentic Commerce product catalog for the AgentScout AI agent & MCP server directory.",
             "description": (
-                f"AgentScout lists {_bcc.pitch_tools_label(n)} (including {_bcc.pitch_mcp_label(n_mcp)}) plus purchasable maker listing boosts "
+                f"AgentScout lists {_bcc.exact_tools_label(n)} (including {_bcc.exact_mcp_label(n_mcp)}) plus purchasable maker listing boosts "
                 f"and Made by AgentScout pre-trained bots. These endpoints are static JSON files rebuilt daily: no authentication, no query parameters, "
                 f"GET only. For interactive search and tool calls over Streamable HTTP, connect to our free MCP server at {MCP_HTTP}. "
                 f"Refunds: {B}/refunds.html."

@@ -63,7 +63,7 @@ def home_facts(t):
         "mcp": mcp,
         "see_site": _see(t),
         "os_n": sum(1 for x in t if x.get("pricing") in S.OPEN),
-        "own": len(ft.TOOLS),
+        "own": ft.browser_tool_count(),
         "templates": parts["page"] or parts["total"],
     }
 
@@ -74,7 +74,7 @@ def free_facts(t):
     return {
         "n": len(items),
         "cats": len({x["category"] for x in items}),
-        "own": len(ft.TOOLS),
+        "own": ft.browser_tool_count(),
         "price_line": S.price_line(items) or "open source, free, or freemium",
         "see_site": _see(items),
         "top": ", ".join(x["name"] for x in _top(items, 4)),

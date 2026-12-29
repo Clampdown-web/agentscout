@@ -23,13 +23,13 @@ import build_aicite as bac
 atexit._clear()
 
 _HS = re.compile(
-    r"Handshake check: (?P<probed>[\d,]+) of (?P<remote>[\d,]+) remote servers? checked(?P<so_far> so far)?\."
+    r"Handshake check: (?P<probed>[\d,]+) of (?P<remote>[\d,]+) remote servers? checked"
+    r"(?:, (?P<day>[A-Z][a-z]+ \d{1,2}, \d{4}))?(?P<so_far> so far)?\."
     r"(?P<once> The catalog of remote endpoints has been checked once\.)?"
     r"(?: Of those, (?P<responded>[\d,]+) answered with a tools list"
     r"(?: \((?P<pct>[0-9.]+)% of remote servers handshake-checked\))?"
     r", (?P<auth>[\d,]+) asked for auth, (?P<failed>[\d,]+) failed\.)?"
-    r" This is the initialize \+ tools/list probe, updated daily around 7:15 AM Pacific, "
-    r"separate from the link check around 7 AM PT\."
+    r"(?: This is the initialize \+ tools/list probe\.)?"
 )
 
 
@@ -99,9 +99,12 @@ class HandshakeWordingTests(unittest.TestCase):
         self.assertIn(f"{expect['needs_auth']:,} asked for auth", text)
         self.assertIn(f"{expect['failed']:,} failed", text)
         self.assertNotIn(f"of {expect['remote'] + expect['local_only']:,}", text)
-        self.assertIn("initialize + tools/list", text)
-        self.assertIn("7:15 AM Pacific", text)
-        self.assertIn("around 7 AM PT", text)
+        self.assertNotIn("7:15 AM Pacific", text)
+        self.assertNotIn("around 7 AM PT", text)
+        self.assertNotIn("updated daily", text)
+        day = bac._handshake_probe_day(data)
+        if day:
+            self.assertIn(day, text)
         self.assertNotIn("MCP servers", text)
         if expect["complete"]:
             self.assertNotIn("so far", text)
@@ -262,7 +265,7 @@ class HandshakeWordingTests(unittest.TestCase):
         self.assertNotIn("7:15", text)
         self.assertNotIn("live", text.lower())
         self.assertNotIn("reachable", text.lower())
-        self.assertNotIn(bac.HANDSHAKE_CADENCE, text)
+        self.assertNotIn("updated daily around", text)
         self.assertIn(f"<b>{expect['probed']:,} of {expect['remote']:,}</b>", html)
         self.assertIn(f"<b>{expect['responded']:,}</b><span>answered</span>", html)
         self.assertIn(f"<b>{expect['needs_auth']:,}</b><span>asked for auth</span>", html)
@@ -431,7 +434,7 @@ class PublishedPageTests(unittest.TestCase):
         self.assertNotIn("reachable", hand.lower())
         self.assertNotIn("tools/list", card)
         self.assertNotIn("7:15 AM Pacific", card)
-        self.assertNotIn(bac.HANDSHAKE_CADENCE, home)
+        self.assertNotIn("updated daily around", home)
         self.assertNotIn(bac.handshake_sentence(), home)
         self.assertIn('href="mcp/status/"', card)
         self.assertIn(">MCP status", card)

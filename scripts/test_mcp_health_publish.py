@@ -849,6 +849,50 @@ class OpenHealthPrTests(unittest.TestCase):
                 )
         self.assertIn("unexpected gh JSON", str(caught.exception))
 
+    def test_approves_action_required_pull_request_runs(self):
+        calls = []
+
+        def run(argv, **_kwargs):
+            calls.append(list(argv))
+            if argv[:3] == ["gh", "run", "list"]:
+                return self._result(stdout=json.dumps([
+                    {
+                        "databaseId": 11,
+                        "event": "pull_request",
+                        "status": "completed",
+                        "conclusion": "action_required",
+                        "workflowName": "guardrails",
+                    },
+                    {
+                        "databaseId": 12,
+                        "event": "workflow_dispatch",
+                        "status": "completed",
+                        "conclusion": "success",
+                        "workflowName": "guardrails",
+                    },
+                ]))
+            return self._result(stdout="{}")
+
+        approved = publish.approve_held_runs("owner/repo", "bot/mcp-health-day-1", run=run)
+        self.assertEqual(approved, ["guardrails"])
+        self.assertTrue(any(call[:4] == ["gh", "api", "-X", "POST"] and call[-1].endswith("/actions/runs/11/approve") for call in calls))
+        self.assertFalse(any(call[-1].endswith("/actions/runs/12/approve") for call in calls if call and str(call[-1]).endswith("/approve")))
+
+    def test_pr_guardrails_waits_until_the_pull_request_check_passes(self):
+        seen = {"n": 0}
+
+        def run(argv, **_kwargs):
+            seen["n"] += 1
+            if seen["n"] == 1:
+                return self._result(stdout="CodeQL\tpass\t3s\thttps://example.test\n")
+            return self._result(stdout="guardrails\tpass\t6m\thttps://example.test\n")
+
+        missing = publish.wait_for_pr_guardrails(
+            "owner/repo", 454, run=run, sleep=lambda _s: None, clock=lambda: 0, timeout=30, poll=1,
+        )
+        self.assertEqual(missing, [])
+        self.assertGreaterEqual(seen["n"], 2)
+
     def test_one_gh_json_helper(self):
         import inspect
 

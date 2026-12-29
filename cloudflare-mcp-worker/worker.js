@@ -1,6 +1,8 @@
 /**
  * AgentScout read-only MCP worker.
- * Commerce data comes from products_snapshot.json.
+ * Commerce data is fetched from https://agentscouthq.com/api/products.json and
+ * cached for 10 minutes, so package copy that carries catalog counts stays current
+ * between deploys. products_snapshot.json is the fallback when that fetch fails.
  * The tool catalog is fetched from https://agentscouthq.com/api/tools.json and
  * cached for 10 minutes, so a site build refreshes search without another deploy.
  * catalog_snapshot.json is the fallback when that fetch fails.
@@ -44,8 +46,10 @@ const MAX_METHOD = 128;
 const BUNDLED_TOOLS = Array.isArray(catalog.tools) ? catalog.tools : [];
 const BUNDLED_BY_SLUG = new Map(BUNDLED_TOOLS.map((tool) => [tool.slug, tool]));
 const CATALOG_URL = "https://agentscouthq.com/api/tools.json";
+const PRODUCTS_URL = "https://agentscouthq.com/api/products.json";
 const CATALOG_TTL_MS = 10 * 60 * 1000;
 let catalogMemory = null;
+let productsMemory = null;
 
 function bundledView() {
   return {
@@ -133,6 +137,24 @@ export function catalogFromApi(data) {
     bySlug: new Map(tools.map((tool) => [tool.slug, tool])),
     source: "api",
   };
+}
+
+export async function loadProducts(fetcher) {
+  // Node tests have no Worker cache. They keep using the bundled snapshot.
+  if (!fetcher && typeof caches === "undefined") return products;
+  const now = Date.now();
+  if (productsMemory && now - productsMemory.at < CATALOG_TTL_MS) return productsMemory.view;
+  const fetchImpl = fetcher || fetch;
+  try {
+    const response = await fetchImpl(PRODUCTS_URL, { cf: { cacheTtl: 600, cacheEverything: true } });
+    if (!response.ok) throw new Error(String(response.status));
+    const data = await response.json();
+    if (!data || typeof data !== "object") throw new Error("empty");
+    productsMemory = { at: now, view: data };
+    return data;
+  } catch {
+    return productsMemory ? productsMemory.view : products;
+  }
 }
 
 export async function loadCatalog(fetcher) {
@@ -493,13 +515,14 @@ function listCategories(view) {
   return { ...baseEnvelope(view), total_tools: view.tools.length, categories };
 }
 
-function listPackages(args) {
+function listPackages(args, catalogProducts) {
+  const feed = catalogProducts || products;
   const filter = args.category || "all";
-  const listing = (products.packages || []).map((item) => ({ ...item, group: "listing_package" }));
-  const addons = (products.addons || []).map((item) => ({ ...item, group: "addon" }));
-  const bots = (products.bot_templates || []).map((item) => ({ ...item, group: "bot_template" }));
-  const packs = (products.agent_packs || []).map((item) => ({ ...item, group: "agent_pack" }));
-  const reports = (products.reports || []).map((item) => ({ ...item, group: "report" }));
+  const listing = (feed.packages || []).map((item) => ({ ...item, group: "listing_package" }));
+  const addons = (feed.addons || []).map((item) => ({ ...item, group: "addon" }));
+  const bots = (feed.bot_templates || []).map((item) => ({ ...item, group: "bot_template" }));
+  const packs = (feed.agent_packs || []).map((item) => ({ ...item, group: "agent_pack" }));
+  const reports = (feed.reports || []).map((item) => ({ ...item, group: "report" }));
   let rows = [...listing, ...addons, ...bots, ...packs, ...reports];
   if (filter === "listing_package") rows = listing;
   else if (filter === "addon") rows = addons;
@@ -508,12 +531,12 @@ function listPackages(args) {
   else if (filter === "report") rows = reports;
   return {
     source: "https://agentscouthq.com/",
-    catalog_updated: products.updated,
+    catalog_updated: feed.updated,
     note: PRICE_NOTE,
     protocol: "stripe-agentic-commerce-v1",
     products_feed_url: "https://agentscouthq.com/api/products.json",
     acp_manifest_url: "https://agentscouthq.com/.well-known/acp.json",
-    pack_pricing: products.pack_pricing || null,
+    pack_pricing: feed.pack_pricing || null,
     pack_tier_urls: PACK_TIER_URLS,
     total_products: rows.length,
     products: rows,
@@ -549,7 +572,7 @@ function logMcpQuery(tool, rawQuery, rawCategory, matches) {
   }));
 }
 
-function callTool(view, name, args) {
+async function callTool(view, name, args) {
   const input = plainObject(args) ? args : {};
   if (name === "search_tools") {
     const data = searchTools(view, input);
@@ -576,12 +599,12 @@ function callTool(view, name, args) {
     return { data };
   }
   if (name === "list_categories") return { data: listCategories(view) };
-  if (name === "list_packages") return { data: listPackages(input) };
+  if (name === "list_packages") return { data: listPackages(input, await loadProducts()) };
   if (typeof name !== "string" || name.length > 80 || /[\u0000-\u001f]/.test(name)) return { error: "Unknown tool." };
   return { error: `Unknown tool '${name}'.` };
 }
 
-function handleRpc(view, message) {
+async function handleRpc(view, message) {
   const parsedId = rpcId(message);
   if (parsedId.error) return rpcError(null, -32600, "Invalid Request");
   const id = parsedId.id;
@@ -605,7 +628,7 @@ function handleRpc(view, message) {
   if (method === "tools/list") return { jsonrpc: "2.0", id, result: { tools: TOOL_DEFS } };
   if (method === "tools/call") {
     const name = params.name;
-    const called = callTool(view, name, params.arguments || {});
+    const called = await callTool(view, name, params.arguments || {});
     if (called.error) return toolResult(id, { error: called.error }, true);
     return toolResult(id, called.data, !!called.isError);
   }
@@ -733,7 +756,7 @@ export default {
         console.log(JSON.stringify({ message: "mcp notification", method: "POST", path: logToken(url.pathname), status }));
         return emptyResponse(202, extra);
       }
-      const result = handleRpc(view, message);
+      const result = await handleRpc(view, message);
       if (result == null) {
         status = 202;
         return emptyResponse(202, extra);

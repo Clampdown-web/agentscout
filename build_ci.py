@@ -1,9 +1,9 @@
 """Competitive-intel pass (owner-approved Oct 22 2026 PT):
 - /skills/: Agent Skills section with install commands copied from each project's own README (checked Oct 22 2026).
 - Homepage hero line + og/twitter description: "<N> MCP servers, link-checked daily", N from tools.json.
-- Free listing vs other directories (low–high from data/competitor_listing_prices.json; no competitor named, owner request Oct 22 2026) on index.html and submit.html. The comparison footnote stamps the Pacific build date as "Month Day, Year".
+- Free listing vs other directories (low–high from data/competitor_listing_prices.json; no competitor named, owner request Oct 22 2026) on index.html and submit.html. The comparison footnote stamps checked_on from that file as "Month D, YYYY".
 Idempotent (marker blocks). Every count is computed from tools.json."""
-import json,re,html,os
+import json,re,html,os,datetime
 import pacific
 e=lambda s:html.escape(str(s),quote=True)
 B="https://agentscouthq.com/"
@@ -56,13 +56,26 @@ def listing_prices(path="data/competitor_listing_prices.json"):
         prices.append(p)
     if not prices: raise SystemExit(f"build_ci: no prices marked include_in_range in {path}")
     return min(prices), max(prices), data
-def price_check_day(when=None):
-    """Pacific calendar date for the comparison footnote, e.g. December 28, 2026."""
-    day=when or pacific.today()
+def price_check_day(when=None, data=None):
+    """Competitor check date for the comparison footnote, e.g. November 5, 2026.
+
+    The monthly price routine writes checked_on (YYYY-MM-DD) in
+    data/competitor_listing_prices.json. The page follows that file.
+    `when` is accepted for tests that pass a date directly.
+    """
+    if when is not None:
+        day=when
+    else:
+        payload=data if data is not None else listing_prices()[2]
+        raw=str((payload or {}).get("checked_on") or "").strip()
+        try:
+            day=datetime.date.fromisoformat(raw)
+        except Exception:
+            raise SystemExit(f"build_ci: competitor_listing_prices.json checked_on is missing or not YYYY-MM-DD: {raw!r}")
     return day.strftime("%B %-d, %Y")
 def cmp_table():
     lo,hi,data=listing_prices()
-    day=price_check_day()
+    day=price_check_day(data=data)
     cap=f"Free listing vs {_usd(lo)}–{_usd(hi)} elsewhere"
     other=f"{_usd(lo)} to {_usd(hi)} to get listed"
     foot=f"Prices checked {day}, may change."

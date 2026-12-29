@@ -133,8 +133,7 @@ def reach_sentence_html(st):
 # Running initialize + tools/list count. Separate from the link-check sentence above.
 # Local-only rows stay out of the denominator. Needs-auth is not a tools/list answer.
 HEALTH_SUMMARY="data/mcp-health/summary.json"
-HANDSHAKE_CADENCE=("This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, "
-                   "separate from the link check around 7 AM PT.")
+HANDSHAKE_CADENCE=""  # time wording dropped; the sentence carries the last probe date
 _TALLY_KEYS=("remote","local_only","probed","responded","needs_auth","failed","complete")
 def _is_tally(obj):
     return isinstance(obj, dict) and all(k in obj for k in _TALLY_KEYS)
@@ -205,6 +204,32 @@ def handshake_tally(source=None, path=None):
 def _remote_pct(responded, remote):
     """Responded share of remote servers, one decimal. Same figure on every surface."""
     return f"{(100.0*int(responded)/int(remote)):.1f}"
+def _handshake_probe_day(source=None, path=None):
+    """Pacific 'Month D, YYYY' of the last probe recorded in summary.json."""
+    raw=source if isinstance(source, dict) and not _is_tally(source) else None
+    if raw is None:
+        raw=_load_handshake_summary(path or HEALTH_SUMMARY)
+    latest=""
+    if isinstance(raw, dict):
+        servers=raw.get("servers") if isinstance(raw.get("servers"), dict) else None
+        if servers:
+            for row in servers.values():
+                if not isinstance(row, dict):
+                    continue
+                stamp=str(row.get("last_checked") or "")
+                if stamp>latest:
+                    latest=stamp
+        if not latest:
+            latest=str(raw.get("generated") or "")
+    if not latest:
+        return ""
+    try:
+        day=latest[:10]
+        y,m,d=map(int, day.split("-"))
+        import datetime as _dt
+        return _dt.date(y,m,d).strftime("%B %-d, %Y")
+    except Exception:
+        return ""
 def handshake_sentence(source=None, path=None):
     """Public running count. No catalog-wide percentage until every remote server has a probe."""
     tally=source if _is_tally(source) else handshake_tally(source, path)
@@ -215,12 +240,14 @@ def handshake_sentence(source=None, path=None):
     responded=int(tally["responded"])
     needs_auth=int(tally["needs_auth"])
     failed=int(tally["failed"])
+    day=_handshake_probe_day(source, path)
+    dated=(", "+day) if day else ""
     if remote<=0:
         return ("Handshake check: no remote servers are in the summary yet. "
-                "Local-only servers are not part of this probe. "+HANDSHAKE_CADENCE)
+                "Local-only servers are not part of this probe.")
     noun="remote server" if remote==1 else "remote servers"
     complete=bool(tally["complete"])
-    head=f"Handshake check: {probed:,} of {remote:,} {noun} checked"
+    head=f"Handshake check: {probed:,} of {remote:,} {noun} checked{dated}"
     head += "." if complete else " so far."
     if complete:
         head+=" The catalog of remote endpoints has been checked once."
@@ -229,7 +256,7 @@ def handshake_sentence(source=None, path=None):
         if complete:
             answered+=f" ({_remote_pct(responded, remote)}% of remote servers handshake-checked)"
         head+=f" Of those, {answered}, {needs_auth:,} asked for auth, {failed:,} failed."
-    return head+" "+HANDSHAKE_CADENCE
+    return head+" This is the initialize + tools/list probe."
 def handshake_count_html(source=None):
     """The status-page line that sits beside the link-check numbers."""
     hs=handshake_sentence(source)

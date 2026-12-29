@@ -11,6 +11,8 @@ def pages(t):
     n_bt = c["bot_templates"]
     n_mcp = c["mcp_servers"]
     n_cats = c["categories"]
+    n_ft = __import__("build_free_tools").browser_tool_count()
+    n_tasks = len(__import__("build_tasks").TASKS)
     today_iso = datetime.datetime.combine(pacific.today(), datetime.time(8, 0), pacific.PT).isoformat()
 
     guides = [
@@ -125,10 +127,10 @@ def pages(t):
             "id": "guide-bot-constellation",
             "cat": "bots",
             "cat_label": "Bot Templates",
-            "badge": "19 Free Browser Calculators",
+            "badge": f"{n_ft} Free Browser Calculators",
             "color": "#10b981",
             "title": "How to Combine Free Browser Calculators with Ready-Made Agent Skills",
-            "summary": "Pair AgentScout's 19 zero-signup browser calculators (Token Counter, Context Window Sizer, Cron Builder, JSON Schema Validator, AEO Checker) with installable skills for Grok Bot, Claude Code, Cursor, OpenAI Codex, and Windsurf.",
+            "summary": f"Pair AgentScout's {n_ft} zero-signup browser calculators (Token Counter, Context Window Sizer, Cron Builder, JSON Schema Validator, AEO Checker) with installable skills for Grok Bot, Claude Code, Cursor, OpenAI Codex, and Windsurf.",
             "video": "../assets/animations/agentscout-bot-constellation.mp4",
             "poster": "../assets/animations/agentscout-bot-constellation-poster.png",
             "video_url": f"{B}assets/animations/agentscout-bot-constellation.mp4",
@@ -143,7 +145,7 @@ def pages(t):
             ],
             "snippet": "npx skills add agentscout/mcp-discovery",
             "links": [
-                ("../free-tools.html", "Launch 19 Free Browser Calculators →"),
+                ("../free-tools.html", f"Launch {n_ft} Free Browser Calculators →"),
                 ("../skills/", "Browse Agent Skills with Install Commands →"),
                 ("../quiz.html", "Take the 30-Second Agent Finder Quiz →"),
             ],
@@ -197,7 +199,7 @@ def pages(t):
             ],
             "snippet": 'claude mcp add --transport http agentscout https://mcp.agentscouthq.com/mcp',
             "links": [
-                ("../tasks/", "Browse AI Agents by Task (86 Guides) →"),
+                ("../tasks/", f"Browse AI Agents by Task ({n_tasks} Guides) →"),
                 ("../best/mcp-servers-for-claude-code.html", "Best MCP Servers for Claude Code →"),
                 ("../best/open-source-browser-automation-agents.html", "Best Open-Source Browser Agents →"),
             ],
@@ -233,7 +235,7 @@ def pages(t):
 
     pro_tips = [
         ("⚡ Zero-Key MCP Discovery", f"Point Claude Code, Cursor, or Grok Bot to https://mcp.agentscouthq.com/mcp (Streamable HTTP) or https://mcp.agentscouthq.com/mcp to search all {n_tools:,} tools live without an API key.", "../mcp/connect.html", "Setup MCP →"),
-        ("🧮 Size Context & Cost Before You Build", "Run the Token Counter, Context Window Sizer, and Agent Run Cost Estimator in your browser before picking a model tier.", "../free-tools.html", "Open 19 Free Calculators →"),
+        ("🧮 Size Context & Cost Before You Build", "Run the Token Counter, Context Window Sizer, and Agent Run Cost Estimator in your browser before picking a model tier.", "../free-tools.html", f"Open {n_ft} Free Calculators →"),
         ("🤖 Buy Pre-Trained Pro Bots ($39–$149) & 25 AI Agent Packs ($35–$349)", "Buy our 4 Flagship Pro Bots ($39 / $59 / $59 / $69 or $149 4-Bot Bundle) or 25 role-specific AI Agent Packs ($35 single, $119 for 5, or $349 for all 25) — compatible with Grok Bot, Claude Code, Cursor, Codex & Lovable.", "../bot-store/", "Open Bot Store →"),
         ("📄 Ground LLMs with llms-full.txt", "Pass https://agentscouthq.com/llms-full.txt into Cursor @Docs, NotebookLM, or Claude Projects for full category tables and verified MCP endpoints.", "../llms-full.txt", "Open llms-full.txt →"),
         ("🔒 Filter for Local-First & MIT/Apache", "Need zero data egress? Filter by Open Source + Local execution on /best/local-offline-ai-agents.html or query runs_locally='offline' via MCP.", "../best/local-offline-ai-agents.html", "Local AI Agents →"),
@@ -368,11 +370,11 @@ pills.forEach(function(btn){
         '<section class="vh-hero">'
         '<span class="vh-eyebrow">20s Step-by-Step · Pause &amp; Scrub Steps 1–3 · Zero Signup</span>'
         f'<h1 data-pagefind-weight="10">Quick-Start Guides, Walkthroughs &amp; Pro Tips ({len(guides)})</h1>'
-        f'<p>Twenty-second walkthroughs with three steps each: connect AgentScout\'s free MCP server (<code>com.agentscouthq/directory</code>) to Claude Code, Cursor &amp; VS Code, compare {n_tools:,}+ AI agents side-by-side, deploy our downloadable Pro Bots built by <span class="sr-only">AgentScout</span><img class="aswm" src="../logo-wordmark.svg" alt="" aria-hidden="true" width="168" height="32"> (<code>$39</code> / <code>$59</code> / <code>$59</code> / <code>$69</code> or all 4 for <code>$149</code>), and use 19 free browser calculators. Pause or scrub to Step 1, Step 2, or Step 3.</p>'
+        f'<p>Twenty-second walkthroughs with three steps each: connect AgentScout\'s free MCP server (<code>com.agentscouthq/directory</code>) to Claude Code, Cursor &amp; VS Code, compare {n_tools:,}+ AI agents side-by-side, deploy our downloadable Pro Bots built by <span class="sr-only">AgentScout</span><img class="aswm" src="../logo-wordmark.svg" alt="" aria-hidden="true" width="168" height="32"> (<code>$39</code> / <code>$59</code> / <code>$59</code> / <code>$69</code> or all 4 for <code>$149</code>), and use {n_ft} free browser calculators. Pause or scrub to Step 1, Step 2, or Step 3.</p>'
         '<div style="display:flex;flex-wrap:wrap;gap:8px">'
         '<a class="btn primary" href="../mcp/connect.html" style="background:#14b8a6;border-color:#14b8a6;color:#042f2e;font-weight:700">Connect Free MCP Server →</a>'
         '<a class="btn primary" href="../bot-store/" style="background:linear-gradient(135deg,#f59e0b,#f97316);border-color:#f59e0b;color:#0a0906;font-weight:800">🤖 Shop Pre-Trained Pro Bots ($39 / $59 / $59 / $69 / $149) →</a>'
-        '<a class="btn" href="../free-tools.html" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)">19 Free Browser Calculators →</a>'
+        f'<a class="btn" href="../free-tools.html" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)">{n_ft} Free Browser Calculators →</a>'
         '</div></section>'
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0">'
         '<div class="vh-pills" role="group" aria-label="Filter video guides by topic">'
