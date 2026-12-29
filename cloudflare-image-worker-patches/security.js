@@ -271,31 +271,36 @@ async function rejectStatsKey(request, env) {
   return null;
 }
 
-async function turnstileToken(request) {
+async function readSubmitJson(request) {
   const length = Number(request.headers.get("content-length") || "0");
-  if (Number.isFinite(length) && length > MAX_TURNSTILE_BODY) return "";
+  if (Number.isFinite(length) && length > MAX_TURNSTILE_BODY) return null;
   let text = "";
   try {
     text = await request.clone().text();
   } catch {
-    return "";
+    return null;
   }
-  if (text.length > MAX_TURNSTILE_BODY) return "";
+  if (text.length > MAX_TURNSTILE_BODY) return null;
   try {
     const data = JSON.parse(text);
-    const token = data && typeof data === "object" ? data.turnstileToken : "";
-    return typeof token === "string" ? token : "";
+    return data && typeof data === "object" && !Array.isArray(data) ? data : null;
   } catch {
-    return "";
+    return null;
   }
 }
 
-async function rejectTurnstile(request, env) {
-  if (!turnstileEnabled(env)) return null;
-  const url = new URL(request.url);
-  if (request.method !== "POST" || !TURNSTILE_PATHS.has(normalizePath(url.pathname))) return null;
+export function isTeaserSubmitBody(data) {
+  return !!data && data.type === "teaser";
+}
+
+async function turnstileToken(request) {
+  const data = await readSubmitJson(request);
+  const token = data ? data.turnstileToken : "";
+  return typeof token === "string" ? token : "";
+}
+
+async function siteverifyToken(request, env, token) {
   const secret = env && env.TURNSTILE_SECRET;
-  const token = await turnstileToken(request);
   const ip = clientIp(request);
   if (typeof secret !== "string" || !secret || !token || token.length > MAX_TURNSTILE_TOKEN || !ip) {
     return json(request, { error: "Bot check failed." }, 403);
@@ -317,10 +322,37 @@ async function rejectTurnstile(request, env) {
   } catch {
     return json(request, { error: "Bot check failed." }, 403);
   }
+  const url = new URL(request.url);
   return turnstileRejection(request, data, {
     pathname: url.pathname,
     requireSubmitAction: submitActionRequired(env),
   });
+}
+
+/** Always siteverify. Used by teaser requests even when TURNSTILE_ENABLED is unset. */
+export async function verifyTurnstileFailClosed(request, env) {
+  const token = await turnstileToken(request);
+  return siteverifyToken(request, env, token);
+}
+
+export function markTeaserTurnstileOk(env) {
+  if (!env || typeof env !== "object") return env;
+  return new Proxy(env, {
+    get(target, key) {
+      if (key === "TEASER_TURNSTILE_OK") return true;
+      return target[key];
+    },
+  });
+}
+
+async function rejectTurnstile(request, env) {
+  const url = new URL(request.url);
+  if (request.method !== "POST" || !TURNSTILE_PATHS.has(normalizePath(url.pathname))) return null;
+  const payload = await readSubmitJson(request);
+  const teaser = normalizePath(url.pathname) === "/submit" && isTeaserSubmitBody(payload);
+  if (!teaser && !turnstileEnabled(env)) return null;
+  const token = payload && typeof payload.turnstileToken === "string" ? payload.turnstileToken : "";
+  return siteverifyToken(request, env, token);
 }
 
 // Exact "true" only, same rule as TURNSTILE_ENABLED. Unset, "false", or any
@@ -547,6 +579,11 @@ export function protect(worker) {
       const turnstileBlocked = await rejectTurnstile(request, env);
       if (turnstileBlocked) return turnstileBlocked;
       let next = request;
+      let passedEnv = env;
+      if (request.method === "POST" && normalizePath(new URL(request.url).pathname) === "/submit") {
+        const payload = await readSubmitJson(request);
+        if (isTeaserSubmitBody(payload)) passedEnv = markTeaserTurnstileOk(env);
+      }
       const pathNow = normalizePath(new URL(request.url).pathname);
       if (reviewPost(pathNow, request.method) || trackedPost(pathNow, request.method)) {
         const capped = await limitedBody(request, reviewPost(pathNow, request.method) ? MAX_REVIEW_BODY : MAX_TRACK_BODY);
@@ -562,7 +599,7 @@ export function protect(worker) {
       installFetchGuard();
       let response;
       try {
-        response = await inner(next, hardenLimiters(maskTurnstileEnv(next, env)), ctx);
+        response = await inner(next, hardenLimiters(maskTurnstileEnv(next, passedEnv)), ctx);
       } catch {
         console.error(JSON.stringify({ message: "image request failed", path: pathNow, status: 500 }));
         return json(next, { error: "The request failed." }, 500);
