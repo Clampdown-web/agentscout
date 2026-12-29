@@ -671,6 +671,9 @@
          "items": {
           "type": "string"
          }
+        },
+        "delivery_promise": {
+         "type": "string"
         }
        },
        "required": [
@@ -687,7 +690,8 @@
         "checkout_url_regular",
         "page_url",
         "description",
-        "deliverables"
+        "deliverables",
+        "delivery_promise"
        ]
       }
      },

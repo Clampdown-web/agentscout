@@ -126,6 +126,7 @@ function asListingLogo(u){
     }catch(e){return ""}
   }
   if(!/^\/?assets\/[A-Za-z0-9._/-]+$/.test(raw))return "";
+  if(/\.png$/i.test(raw))return raw.replace(/\.png$/i,".webp");
   return raw;
 }
 const AS={

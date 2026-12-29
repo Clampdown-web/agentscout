@@ -467,6 +467,8 @@ components:
                 type: "array"
                 items:
                   type: "string"
+              delivery_promise:
+                type: "string"
             required:
               - "id"
               - "sku"
@@ -482,6 +484,7 @@ components:
               - "page_url"
               - "description"
               - "deliverables"
+              - "delivery_promise"
         agent_packs:
           type: "array"
           items:

@@ -41,16 +41,17 @@ class PlacementPreviewTest(unittest.TestCase):
         self.assertIn("Escape", self.js)
         self.assertIn("aria-modal", self.submit)
 
-    def test_hero_uses_rounded_live_counts(self):
-        self.assertIn("6,000+", self.submit)
-        self.assertIn("7,000+", self.submit)
-        self.assertIn('data-live-tools-k', self.submit)
-        self.assertIn('data-live-pages-k', self.submit)
+    def test_hero_uses_exact_live_counts(self):
+        self.assertNotIn("6,000+", self.submit)
+        self.assertNotIn("7,000+", self.submit)
+        self.assertIn('data-live-tools', self.submit)
+        self.assertIn('data-live-pages', self.submit)
         self.assertIn("Basic community listings on AgentScout", self.submit)
-        self.assertIn("thousand_floor", self.tasks)
-        self.assertIn("pitch_pages_floor", self.tasks)
+        self.assertIn("tools_exact", self.tasks)
+        self.assertIn("pages_exact", self.tasks)
+        self.assertNotIn("thousand_floor", self.tasks)
+        self.assertNotIn("floorK", self.sponsor)
         self.assertIn("data-live-tools-k", self.sponsor)
-        self.assertIn("floorK", self.sponsor)
 
     def test_existing_submit_controls_remain(self):
         for needle in (

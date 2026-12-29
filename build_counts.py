@@ -302,26 +302,21 @@ def require(tools=None):
 
 
 def thousand_floor(n):
-    """Rounded floor for listing pitches: nearest 1,000, so the claim stays true as the catalog grows.
-
-    A total under 1,000 stays exact. A pitch must not say 0+.
-    """
-    n = int(n or 0)
-    floored = (n // 1000) * 1000
-    return floored if floored else n
+    """Exact catalog total. Kept so older callers cannot reintroduce a 1,000 floor."""
+    return int(n or 0)
 
 
 def pitch_tools_label(n):
-    return f"{thousand_floor(n):,}+ AI agent tools"
+    return exact_tools_label(n)
 
 
 def pitch_mcp_label(n):
-    return f"{thousand_floor(n):,}+ MCP servers"
+    return exact_mcp_label(n)
 
 
 def pitch_pages_floor(n):
-    """Sitemap page pitches use the same thousand floor as the tool and MCP lines."""
-    return thousand_floor(n)
+    """Sitemap page pitches use the exact sitemap total."""
+    return exact_pages(n)
 
 
 def exact_tools_label(n):
@@ -336,22 +331,21 @@ def exact_pages(n):
     return int(n or 0)
 
 
-def hundred_floor(n):
-    """Floor used in homepage headlines: 6,007 -> 6,000+, 3,206 -> 3,200+.
+def exact_pages_label(n):
+    return f"{exact_pages(n):,} sitemap pages"
 
-    A total under 100 stays exact. A headline must not say 0+.
-    """
-    n = int(n or 0)
-    floored = (n // 100) * 100
-    return floored if floored else n
+
+def hundred_floor(n):
+    """Exact catalog total. Kept so older callers cannot reintroduce a 100 floor."""
+    return int(n or 0)
 
 
 def headline_tools_label(n):
-    return f"{hundred_floor(n):,}+ AI agent tools"
+    return exact_tools_label(n)
 
 
 def headline_mcp_label(n):
-    return f"{hundred_floor(n):,}+ MCP servers"
+    return exact_mcp_label(n)
 
 
 def indexable_tool_pages(path="sitemap.xml"):

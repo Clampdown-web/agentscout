@@ -46,7 +46,11 @@ def esc(value) -> str:
 
 def png_size(path: Path) -> tuple[int, int]:
     raw = path.read_bytes()
-    return struct.unpack(">II", raw[16:24])
+    if path.suffix.lower() == ".png":
+        return struct.unpack(">II", raw[16:24])
+    from PIL import Image
+    with Image.open(path) as im:
+        return im.size
 
 
 def copy_assets() -> None:
@@ -131,7 +135,8 @@ def product_main(doc: dict, token: str) -> str:
     scorecard = json.loads((KIT / "sample-scorecard.json").read_text(encoding="utf-8"))
     steps = "".join(f"<li>{esc(step)}</li>" for step in scorecard["methodology"])
     areas = "".join(f"<li>{esc(row['area'])}</li>" for row in scorecard["scorecard"])
-    previews = sorted((ROOT / "assets" / "mcp-report" / "previews").glob("page-*.png"))
+    preview_dir = ROOT / "assets" / "mcp-report" / "previews"
+    previews = sorted(preview_dir.glob("page-*.webp")) or sorted(preview_dir.glob("page-*.png"))
     figures = []
     for path in previews:
         width, height = png_size(path)

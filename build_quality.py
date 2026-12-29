@@ -221,10 +221,23 @@ def _merge_faq(html_s, pairs):
         if isinstance(node, dict):
             if node.get("@type") == "FAQPage" and isinstance(node.get("mainEntity"), list):
                 have = {q.get("name") for q in node["mainEntity"] if isinstance(q, dict)}
+                pending = []
                 for q, a in pairs:
                     plain = re.sub("<[^>]+>", "", a)
                     if q not in have:
-                        node["mainEntity"].append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain}})
+                        pending.append({"@type": "Question", "name": q, "acceptedAnswer": {"@type": "Answer", "text": plain}})
+                if pending:
+                    # Keep the approved homepage FAQ order: quality-guide questions
+                    # sit after the listing-cost answer, then the remaining directory FAQs.
+                    insert_at = None
+                    for i, item in enumerate(node["mainEntity"]):
+                        if isinstance(item, dict) and item.get("name") == "How much does it cost to list or feature an AI agent on AgentScout?":
+                            insert_at = i + 1
+                            break
+                    if insert_at is None:
+                        node["mainEntity"].extend(pending)
+                    else:
+                        node["mainEntity"][insert_at:insert_at] = pending
                 found["ok"] = True
             for v in node.values():
                 walk(v)

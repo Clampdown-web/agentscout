@@ -105,7 +105,7 @@ def _n(s):
 def _num(d):
     m=re.search(r"\b(\d[\d,]*) (?:link-checked |similar |free |open-source )?(?:[A-Za-z&/-]+ ){0,4}?(?:tools|agents|picks|servers|frameworks|apps|models)\b",d); return m.group(1) if m else None
 def pitches():
-    """Generic catalog lines. Floored to the thousand so a card stays true as the directory grows."""
+    """Exact catalog lines from data/site_counts.json."""
     import build_counts
     c=build_counts.load() or {}
     return build_counts.pitch_tools_label(c.get("tools") or 0), build_counts.pitch_mcp_label(c.get("mcp_servers") or 0)
