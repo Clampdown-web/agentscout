@@ -7,23 +7,29 @@ generic pitch from build_counts (5,000+ / 3,000+) or the live tools.json figures
 Written only when bytes change; images for pages that no longer exist are deleted.
 These PNGs are produced by this build script. The Cloudflare image worker is not involved and is not deployed from here.
 Run at the end of build_site.py. stamp_share_tags() runs again after later passes rewrite submit.html."""
-import glob,re,os,json,html,io,hashlib,build_og_neon
-from PIL import Image,ImageDraw,ImageFont,ImageFilter
+import glob,re,os,json,html,io,hashlib
 B="https://agentscouthq.com/"; W,H=1200,630; OUT="og"
 FONT="data/fonts/Inter-Variable.ttf"; CACHE="data/og_cache.json"; TPL="v4"  # bump TPL when the design changes
 TPL_FILE="data/detail.tpl"
 BG=(11,13,18); INK=(244,246,252); MUTED=(186,194,208); PUR=(147,147,255); CYAN=(45,226,230)
 CHIP=(23,26,34); LINE=(70,84,120)
 _fc={}
+def _pil():
+    """Share-tag stamping does not need Pillow. Image rendering does."""
+    from PIL import Image, ImageDraw, ImageFont, ImageFilter
+    return Image, ImageDraw, ImageFont, ImageFilter
+
 def F(size,wght):
     k=(size,wght)
     if k not in _fc:
+        _Image, _ImageDraw, ImageFont, _ImageFilter = _pil()
         f=ImageFont.truetype(FONT,size); f.set_variation_by_axes([min(32,max(14,size)),wght]); _fc[k]=f
     return _fc[k]
 def _px(im):
     return im.get_flattened_data() if hasattr(im,"get_flattened_data") else im.getdata()
 def logo_tile(path,inner,tile,radius):
     """Rounded chip for a tool mark. Dark marks sit on a light chip so they stay visible; others sit on the card color."""
+    Image, ImageDraw, _ImageFont, _ImageFilter = _pil()
     L=Image.open(path).convert("RGBA"); L.thumbnail((inner,inner),Image.LANCZOS)
     lum=[0.2126*r+0.7152*g+0.0722*b for r,g,b,a in _px(L) if a>200]
     light=bool(lum) and (sum(lum)/len(lum))<96
@@ -43,6 +49,7 @@ _base=None
 def base():
     global _base
     if _base is None:
+        Image, ImageDraw, _ImageFont, ImageFilter = _pil()
         im=Image.new("RGB",(W,H),BG); g=Image.new("RGB",(W,H),(0,0,0)); d=ImageDraw.Draw(g)
         d.ellipse([W-560,-280,W+180,420],fill=(78,48,190))
         d.ellipse([-220,H-340,560,H+220],fill=(8,120,150))
@@ -66,6 +73,7 @@ def wrap(d,text,font,maxw,maxl):
         lines[-1]=l.rstrip(",:;·-")+"…"
     return lines
 def render(kind,title,sub,stat,logo=None):
+    Image, ImageDraw, _ImageFont, _ImageFilter = _pil()
     im=base(); d=ImageDraw.Draw(im)
     pf=F(22,600); label=kind.upper(); pw=d.textlength(label,font=pf)+36
     d.rounded_rectangle([W-72-pw,58,W-72,102],radius=22,fill=(16,22,36),outline=CYAN,width=2)
@@ -264,6 +272,7 @@ def run(t):
         out=fixed or f"{OUT}/{f[:-5]}.png"; keep.add(out); c["pages"]+=1
         if c["pages"]%500==0: print("og progress",c,flush=True)
         import build_counts
+        import build_og_neon
         sig=build_counts.signature()
         logo_hash=hashlib.sha1(open(logo,"rb").read()).hexdigest() if logo else ""
         body=[TPL,"neon2",neon] if neon else [TPL,label,title,sub,stat,logo,logo_hash]
