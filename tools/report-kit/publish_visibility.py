@@ -148,6 +148,7 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <section class="calm">
 <h1 style="text-align:left" data-pagefind-weight="10">AI visibility check</h1>
 <p class="lede" style="margin-left:0;text-align:left">A written check of how one public site shows up when someone asks a real buyer question in web search and AI-style search. Rivals are scored on the same questions, and the report lists the sources those answers cite.</p>
+<p class="quick-answer">The AI Visibility Check is a written check of how one public site shows up in web search and AI-style search for real buyer questions. It is for makers who want to see whether those answers mention, cite, or recommend the site, and which sources they use. The check is $29. The bundle with an MCP Server Test Report is $39.</p>
 <p>{esc(catalog.delivery_promise(doc=doc))}. After you pay, email the public site URL to {esc(email)}.</p>
 <div class="report-offers">{cards}</div>
 <p class="report-ask"><a href="mailto:{esc(email)}">Questions? Email {esc(email)}</a></p>
@@ -231,11 +232,29 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
                 "@type": "Product",
                 "name": "AI Visibility Check",
                 "description": desc + " " + catalog.delivery_promise(doc=doc) + ".",
+                "url": "https://agentscouthq.com/ai-visibility-check.html",
                 "offers": {
                     "@type": "Offer",
                     "price": str(vis_price),
                     "priceCurrency": "USD",
                     "availability": "https://schema.org/InStock",
+                    "url": "https://agentscouthq.com/ai-visibility-check.html",
+                    "seller": {"@type": "Organization", "name": "AgentScout"},
+                    "deliveryLeadTime": catalog.delivery_promise(doc=doc),
+                },
+            },
+            {
+                "@type": "Product",
+                "name": "Bundle: MCP server test and AI visibility check",
+                "description": "Both reports: the MCP server test and an AI visibility check of the site you name.",
+                "url": "https://agentscouthq.com/ai-visibility-check.html",
+                "offers": {
+                    "@type": "Offer",
+                    "price": str(bundle_price),
+                    "priceCurrency": "USD",
+                    "availability": "https://schema.org/InStock",
+                    "url": "https://agentscouthq.com/ai-visibility-check.html",
+                    "seller": {"@type": "Organization", "name": "AgentScout"},
                     "deliveryLeadTime": catalog.delivery_promise(doc=doc),
                 },
             },
