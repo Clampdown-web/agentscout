@@ -6,7 +6,9 @@ This pass runs after that rewrite (and after later enrichment passes) and
 inserts the packs section once. A second run replaces the same marked block,
 so the section is never duplicated.
 
-Nav, footer, neon pills, and JSON-LD already on the page are left in place.
+Nav, footer, and JSON-LD already on the page are left in place. The nav is
+copied from another tool page and must stay the standard tool-page nav,
+without neon pills.
 Stripe Payment Links for the $35 / $119 / $349 packs are the
 same Payment Links as the Bot Store.
 """
@@ -155,6 +157,8 @@ def _shell_page() -> str:
             block = nav.group(0)
             if depth:
                 block = re.sub(r'(href|src)=(["\'])(?!https?:|mailto:|#|javascript:|\.\./|/)', rf"\1=\2{depth}", block)
+            if "npill" in block:
+                raise SystemExit("tools/lovable.html nav must match the standard tool-page nav and must not include neon pills")
             html = re.sub(r"<nav\b[^>]*>.*?</nav>", lambda _m: block, html, count=1, flags=re.S)
         if foot:
             block = foot.group(0)

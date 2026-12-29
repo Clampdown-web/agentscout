@@ -734,5 +734,53 @@
   "reason": "TLS error",
   "first_failed": "2026-12-26",
   "queued_on": "2026-12-28"
+ },
+ {
+  "slug": "nitrostack",
+  "name": "NitroStack",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-27",
+  "queued_on": "2026-12-29"
+ },
+ {
+  "slug": "proxyllm-mcp",
+  "name": "Proxyllm Mcp",
+  "email": null,
+  "reason": "GitHub repo deleted and the site is not reachable",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-29"
+ },
+ {
+  "slug": "coordigent",
+  "name": "Coordigent",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-27",
+  "queued_on": "2026-12-29"
+ },
+ {
+  "slug": "qr-cloud",
+  "name": "QR Cloud",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-27",
+  "queued_on": "2026-12-29"
+ },
+ {
+  "slug": "portkey-ai-gateway",
+  "name": "Portkey AI Gateway",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-27",
+  "queued_on": "2026-12-29"
+ },
+ {
+  "slug": "folkbench-switch",
+  "name": "Folkbench Switch",
+  "email": null,
+  "reason": "GitHub repo deleted and the site is not reachable",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-29"
  }
 ]
