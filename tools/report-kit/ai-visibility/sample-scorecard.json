@@ -1,45 +1,46 @@
 {
   "product_title": "AI Visibility Check",
   "sample": true,
-  "score": 10,
+  "score": 94,
   "score_max": 100,
-  "tested_display": "Monday, December 28, 2026, 6:40–6:45 PM PT",
+  "tested_display": "Monday, December 28, 2026, 7:42 PM PT",
   "timezone_label": "America/Los_Angeles (Pacific Time)",
-  "subject_name": "AgentScout",
-  "subject_url": "https://agentscouthq.com/",
-  "cover_blurb": "A brand search still finds AgentScout and describes the live catalog correctly. On the buyer questions in this run, AgentScout did not appear. The November 11 sample had two non-brand recommendations. This run has none.",
-  "whats_great": "A search for the brand is clean: official pages lead, and the homepage counts in the answer match the live site (6,748 tools, 3,322 MCP servers, last checked December 28, 2026).",
-  "verdict": "On December 28, 2026, AgentScout showed up when the query used its name, and nowhere else in this set of ten questions.\n\nThe November 11 sample scored 27 because two buyer questions recommended AgentScout from its own pages. Those two questions, “best directory of AI agent tools” and “where to submit an AI agent tool,” did not name AgentScout in this run. MCP discovery answers still send people to the official registry, Glama, mcp.so, and PulseMCP.\n\nThis check used public web search and AI-style search. It did not open signed-in chat products.",
+  "subject_name": "Ahrefs",
+  "subject_url": "https://ahrefs.com/",
+  "sample_notice": "Independent sample check. AgentScout is not affiliated with or endorsed by Ahrefs.",
+  "cover_blurb": "Ahrefs was recommended on eight of the nine non-brand buyer questions, including all three category questions, backlink and keyword research, and “Semrush alternatives.” On “Ahrefs vs Semrush” it is scored mentioned, because it is one of the two subjects of that query.",
+  "whats_great": "Ahrefs is named as a pick across category, backlink, keyword, and Semrush-alternative questions, and official Ahrefs pages lead the brand search.",
+  "verdict": "On December 28, 2026, Ahrefs showed up as a recommended pick on eight of the nine buyer questions that did not depend on it being the subject of the query, and official pages led the brand search.\n\nThe answers most often frame Ahrefs as the pick for backlinks, competitor research, and keyword research. Semrush is more often the pick for breadth, and SE Ranking for rank tracking value. On “Ahrefs vs Semrush,” the leading comparison says Semrush is the better pick for most small teams, and Ahrefs is the pick when link building is most of the work.\n\nThis check used public web search and AI-style search. It did not open signed-in chat products.",
   "what_this_means": [
-    "If someone already knows the name AgentScout, the official pages lead and the catalog counts in that answer match the live homepage.",
-    "If someone asks where to find directories, MCP servers, or a place to submit a tool, this run did not show AgentScout.",
-    "The submit page is live. The gap on “where to submit an AI agent tool” is that the answer did not cite it, not that the page is missing.",
-    "Start with pages and third-party lists that those buyer questions already cite, then email support for the free retest within 30 days."
+    "When someone asks for the best SEO tools, an all-in-one SEO platform, or SEO software, this run named Ahrefs as a pick, usually next to Semrush.",
+    "Backlink and keyword research are where Ahrefs is named as the top pick most clearly.",
+    "Rank tracking and site audit answers still name Ahrefs, but the headline picks there are SE Ranking, Screaming Frog, Sitebulb, and Semrush.",
+    "The head-to-head “Ahrefs vs Semrush” answers are mixed: Semrush is the pick for most small teams in the leading comparison, and Ahrefs is the pick for link building and for lower cost for one person."
   ],
   "scorecard": [
     {
       "id": "category",
       "area": "Category discovery",
-      "points": 0,
+      "points": 30,
       "max": 30,
-      "tone": "fail",
-      "why": "Three category prompts, 10 points each if recommended. AgentScout was absent on all three."
+      "tone": "pass",
+      "why": "Three category prompts, 10 points each if recommended. Ahrefs was recommended on all three."
     },
     {
       "id": "problem",
       "area": "Problem and how-to queries",
-      "points": 0,
+      "points": 28,
       "max": 28,
-      "tone": "fail",
-      "why": "Four problem prompts, 7 points each if recommended. AgentScout was absent on all four, including the submit query that scored on November 11."
+      "tone": "pass",
+      "why": "Four problem prompts, 7 points each if recommended. Ahrefs was recommended on backlink checker, keyword research, rank tracker, and site audit."
     },
     {
       "id": "comparison",
       "area": "Comparison queries",
-      "points": 0,
+      "points": 10,
       "max": 16,
-      "tone": "fail",
-      "why": "Two comparison prompts. AgentScout was absent from both."
+      "tone": "warn",
+      "why": "Two comparison prompts. Ahrefs was recommended for “Semrush alternatives” (8). On “Ahrefs vs Semrush” it is a subject of the query, so it is scored mentioned (2)."
     },
     {
       "id": "brand",
@@ -47,15 +48,15 @@
       "points": 10,
       "max": 10,
       "tone": "pass",
-      "why": "Official pages lead for “AgentScout AI agent tools,” and the synthesis matches the live homepage counts."
+      "why": "Official Ahrefs pages lead for “Ahrefs SEO tool,” and the description matches the live site."
     },
     {
       "id": "citations",
       "area": "Third-party citations",
-      "points": 0,
+      "points": 16,
       "max": 16,
-      "tone": "fail",
-      "why": "No third-party page that we opened named AgentScout. Own-site pages do not count."
+      "tone": "pass",
+      "why": "Every third-party page we opened from a non-brand answer names Ahrefs. Four distinct pages earn the full 16. Ahrefs’ own pages do not count."
     }
   ],
   "scoring_method": [
@@ -71,110 +72,125 @@
     "mentioned": "Named in passing in the synthesis, or named on a cited page we opened, but not recommended and not a source URL. A product that is only the subject of the query is scored mentioned, not recommended.",
     "absent": "Not in the synthesis, not a source URL, and not found on the cited pages we opened."
   },
+  "questions_note": "Prompt 9, “Ahrefs vs Semrush,” names Ahrefs, so Ahrefs is scored mentioned there, not recommended. Prompt 8, “Semrush alternatives,” names Semrush, so Semrush is scored mentioned there. Prompt 10 is a brand search: official pages leading is expected, and it is not counted in the share-of-answer table on the previous page.",
+  "citation_targets_intro": "Third-party pages that were sources of a non-brand answer in this run, where Ahrefs is named but is not the headline pick. We opened each of these pages in this check.",
+  "citation_targets": [
+    {
+      "url": "https://digitaltreed.com/best-rank-tracking-tools",
+      "why": "Cited for “best rank tracker.” Picks SE Ranking, SERPRobot or Keyword.com, and ProRankTracker, and notes that Ahrefs Rank Tracker updates weekly.",
+      "realistic": "Already named. The gap is the weekly-update framing."
+    },
+    {
+      "url": "https://distribb.io/blog/website-audit-tool",
+      "why": "Cited for “best site audit tool.” The quick answer picks Screaming Frog, Sitebulb, and Semrush. Ahrefs is listed at number 7.",
+      "realistic": "Already named, not a headline pick."
+    },
+    {
+      "url": "https://pagedart.com/blog/semrush-vs-ahrefs/",
+      "why": "Cited for “Ahrefs vs Semrush.” Says Semrush is a better pick for most small teams, and Ahrefs is the pick for link building.",
+      "realistic": "Already named. Mixed verdict."
+    },
+    {
+      "url": "https://digitalreach.co/semrush-alternatives/",
+      "why": "Cited for “Semrush alternatives.” SE Ranking is the best alternative for most people. Ahrefs is number 2, for link depth.",
+      "realistic": "Already named, second to SE Ranking."
+    }
+  ],
+  "working_heading": "Third-party pages that already name Ahrefs",
+  "working_intro": "These opened pages were sources of non-brand answers and name Ahrefs as a pick. Ahrefs’ own pages are not counted as third-party citations.",
+  "first_party_already_working": [
+    {
+      "url": "https://pagedart.com/blog/best-keyword-research-tools/",
+      "why": "Cited for “best keyword research tool.” Ahrefs is the top pick."
+    },
+    {
+      "url": "https://www.babylovegrowth.ai/en/blog/best-backlink-checkers",
+      "why": "Cited for “best backlink checker.” Ahrefs is number 1."
+    },
+    {
+      "url": "https://pagedart.com/blog/best-semrush-alternatives/",
+      "why": "Cited for “Semrush alternatives.” Ahrefs is the best alternative for most solo site owners and small businesses."
+    },
+    {
+      "url": "https://vettedthis.com/seo-tools/top-10-best-all-in-one-seo-tools/",
+      "why": "Cited for “best all-in-one SEO platform.” Ahrefs is the best for backlink research."
+    }
+  ],
+  "landscape_heading": "Other tools that appeared, not scored as rivals",
+  "landscape_text": "Google Search Console appeared often as the free starting point, especially for backlinks to your own site. Screaming Frog and Sitebulb were the headline picks on site audit questions. Dedicated rank trackers such as AccuRanker, SERPRobot, Keyword.com, and ProRankTracker appeared on rank tracker questions. They are part of the landscape, but they were not among the three rivals scored on every prompt.",
+  "fixes_intro_tail": "For this sample, they are the places where Ahrefs is named but is not the headline pick.",
   "top_fixes": [
     {
-      "title": "Get onto the MCP directory lists these answers already cite.",
-      "why": "MCP discovery answers recommend Glama, mcp.so, PulseMCP, and the official registry. The lists we opened, including indie.guru, AI Tools Directory, and FAUN, do not mention AgentScout.",
+      "title": "Make the rank tracker case on update frequency, not only on suite depth.",
+      "why": "“best rank tracker” answers lead with SE Ranking and dedicated trackers. One cited comparison says Ahrefs Rank Tracker updates weekly, which raises its cost per check.",
       "steps": [
-        "Start with indie.guru, aitools-directory.com, faun.dev, and the official MCP Registry listing if it is not already current.",
-        "Ask for a factual row: a link-checked directory that includes MCP servers, with pricing as the maker states it.",
-        "Keep a list of which pages change so the next check can measure it."
+        "Give reviewers a clear, current statement of how often Ahrefs updates ranks on each plan.",
+        "Show when the bundled tracker is enough, next to keyword and backlink data.",
+        "Re-run “best rank tracker” on the next check."
       ],
-      "effort": "a few days of outreach"
+      "effort": "a short product-facts note"
     },
     {
-      "title": "Give submit queries a page whose title matches the words makers type.",
-      "why": "“where to submit an AI agent tool” and “list my AI agent tool” both missed AgentScout in this run. The submit page exists. The answers cited other directories’ submit URLs.",
+      "title": "Get Ahrefs Site Audit into the headline picks for site audit questions.",
+      "why": "“best site audit tool” answers lead with Screaming Frog, Sitebulb, and Semrush. Ahrefs is named, including as the best free website audit on one page, but it is not the overall headline pick.",
       "steps": [
-        "Keep submit.html.",
-        "Add a clearly titled page or section that uses “list my AI agent tool” and “where to submit an AI agent tool.”",
-        "Say that a basic listing is free, and re-run both phrasings on the next check."
+        "Point audit roundups to Ahrefs Site Audit and Ahrefs Free for verified sites.",
+        "Keep the free-audit limits easy to quote.",
+        "Re-run “best site audit tool” on the next check."
       ],
-      "effort": "about a day of copy"
+      "effort": "outreach over a few weeks"
     },
     {
-      "title": "Publish a plain “where to find MCP servers” page that answers can cite.",
-      "why": "The MCP questions in this run had no AgentScout URL in the source list. A first-party page you control can be cited without waiting on a roundup.",
+      "title": "Answer the “Ahrefs vs Semrush” comparison on daily versus weekly tracking.",
+      "why": "The leading comparison says Semrush is a better pick for most small teams because it updates tracked keywords daily while Ahrefs updates them weekly. Ahrefs is the pick there for link building and for lower cost for one person.",
       "steps": [
-        "Publish a guide titled close to “where to find MCP servers,” with honest differences from Glama, mcp.so, and PulseMCP.",
-        "Use live catalog counts from the site, and do not invent claims.",
-        "Include the page in llms.txt after it is live."
+        "Publish a plain comparison of update frequency, tracked keywords, and price per user.",
+        "Keep the link-building and price advantages easy to quote.",
+        "Re-run “Ahrefs vs Semrush” on the next check."
       ],
-      "effort": "a few days of writing"
+      "effort": "a comparison page"
     },
     {
-      "title": "Bring the About page counts in line with the homepage.",
-      "why": "The brand answer’s homepage counts matched the live site. The About page snippet in the same result set still said 6,699 tools. Stale counts make a later fact check fail.",
+      "title": "Keep the backlink and keyword research lead.",
+      "why": "Ahrefs is the top pick on “best backlink checker” and “best keyword research tool” in this run. That position depends on third-party lists staying current.",
       "steps": [
-        "Update About page counts from data/site_counts.json.",
-        "Re-check the brand query after the page is live."
+        "Check that pricing and database claims on the pages these answers cite are current.",
+        "Re-run both questions on the next check."
       ],
-      "effort": "a short copy fix"
+      "effort": "a periodic fact check"
     },
     {
-      "title": "Earn one independent mention that is not an AgentScout page.",
-      "why": "Third-party citations are worth 16 points. This run found none. Brand search cannot earn those points.",
+      "title": "Keep brand answers pointing at official Ahrefs pages.",
+      "why": "Official pages led “Ahrefs SEO tool,” and the description matched the live site. Brand search is already full points.",
       "steps": [
-        "Place one honest review or comparison on a page you do not control.",
-        "Give the writer current, checkable facts, then include the URL in the next citation audit."
+        "Keep the toolbar, free, and homepage descriptions consistent.",
+        "Re-check the brand query on the next run."
       ],
-      "effort": "weeks, and it depends on a reply"
+      "effort": "no change needed now"
     }
   ],
   "further_improvements": [
-    "The category answer named smaller directories such as agent-radar, AI Agents List, and Agent Switchboard. They are the current peers on that question.",
-    "Unrelated GitHub repositories named agentscout still exist. A consistent agentscouthq.com mention in third-party writeups reduces that collision."
+    "Semrush is the rival named most often as the pick for breadth. SE Ranking is the rival named most often for value and rank tracking.",
+    "Moz appeared less often than Semrush or SE Ranking, and was absent from the keyword research and site audit pages we opened."
   ],
   "further_note": "These two items did not change the score. They are still worth watching.",
   "methodology": [
-    "Ten buyer prompts, five marked top, written as questions a buyer or maker would type.",
-    "For each prompt, ran public web search and AI-style search on December 28, 2026, and saved the synthesis plus its source links.",
-    "Scored AgentScout and four rivals on one rung: recommended, cited, mentioned, or absent.",
-    "Opened cited comparison pages where the answer depended on a list, and checked each opened page for an AgentScout mention.",
-    "Checked brand-answer counts against the live homepage and the About page snippet.",
+    "Ten buyer prompts, five marked top, written as questions a buyer would type about SEO tools.",
+    "For each prompt, ran public web search and AI-style search on December 28, 2026, and saved the answer plus its source links.",
+    "Scored Ahrefs and three rivals, Semrush, Moz, and SE Ranking, on one rung: recommended, cited, mentioned, or absent.",
+    "Opened cited comparison pages where the answer depended on a list, and checked each opened page for an Ahrefs mention.",
+    "Checked the brand answer against the live ahrefs.com homepage and the Ahrefs Free page.",
     "Did not invent results. Surfaces that were not run are listed as not run."
   ],
   "out_of_scope": [
     "Signed-in chat products. This check uses public web search and AI-style search only.",
-    "Changing agentscouthq.com, sending outreach, or publishing this sample as a customer report."
+    "Changing ahrefs.com, sending outreach, or publishing this sample as a customer report."
   ],
-  "disclaimer": "This is a point-in-time visibility check of a public website. Results can change as search indexes update. Share-of-answer figures apply only to the public web search and AI-style search run on this date, plus the cited pages we opened. Nothing in this sample was published as a customer report.",
+  "disclaimer": "Independent sample check. AgentScout is not affiliated with or endorsed by Ahrefs. This is a point-in-time visibility check of a public website. Results can change as search indexes update. Share-of-answer figures apply only to the public web search and AI-style search run on this date, plus the cited pages we opened. Nothing in this sample was published as a customer report.",
   "badge_date": "Dec 28, 2026",
   "next_step": {
     "title": "Next step",
     "body": "After you make these fixes, email support for the free retest within 30 days. We will run the same prompts again and show whether the score improved.",
     "link_label": "Email support@agentscouthq.com to request the free retest"
-  },
-  "citation_targets": [
-    {
-      "url": "https://indie.guru/lists/4-directories-to-find-ai-agents-and-mcp-servers/",
-      "why": "Cited for “where to find MCP servers.” Lists Glama and mcp.so. AgentScout is not named.",
-      "realistic": "Yes — ask to be added to the list."
-    },
-    {
-      "url": "https://www.aitools-directory.com/blog/best-mcp-server-directories-2026/",
-      "why": "Cited for “best MCP server directory 2026.” Compares five MCP directories. AgentScout is not named.",
-      "realistic": "Yes"
-    },
-    {
-      "url": "https://faun.dev/toolbox/alternatives/pulsemcp-alternatives/",
-      "why": "Cited for “PulseMCP alternative.” Seven alternatives, no AgentScout.",
-      "realistic": "Yes"
-    },
-    {
-      "url": "https://www.aicentralresources.com/top-10-best-ai-tool-directories",
-      "why": "Cited for “best AI tools directory 2026.” Top 10 does not include AgentScout.",
-      "realistic": "Yes — pitch as the agent and MCP specialist."
-    }
-  ],
-  "first_party_already_working": [
-    {
-      "url": "https://agentscouthq.com/",
-      "why": "Led the brand query. Homepage counts matched the live site."
-    },
-    {
-      "url": "https://agentscouthq.com/submit.html",
-      "why": "The submit page is live. It was not cited on the submit questions in this run."
-    }
-  ]
+  }
 }

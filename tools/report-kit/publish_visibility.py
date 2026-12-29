@@ -161,7 +161,7 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <h2 style="font-size:19px;margin:28px 0 8px">What you get</h2>
 <ul><li>A private branded web page. It is not in the sitemap.</li><li>The same report as a downloadable PDF.</li><li>The evidence as JSON and CSV.</li><li>One free retest of the same site within 30 days after delivery.</li></ul>
 <h2 style="font-size:19px;margin:28px 0 8px">Sample report</h2>
-<p>This sample is AgentScout, tested December 28, 2026. The private page is not in the sitemap. The PDF is the same report.</p>
+<p>This sample is Ahrefs, tested December 28, 2026. Independent sample check. AgentScout is not affiliated with or endorsed by Ahrefs. The private page is not in the sitemap. The PDF is the same report.</p>
 <p><a href="{esc(sample_page)}">Open the sample report</a> · <a href="{esc(sample_pdf)}">Download the sample PDF</a> · <a href="{esc(sample_page)}evidence.json">Download the sample evidence JSON</a> · <a href="{esc(sample_page)}evidence.csv">Download the sample evidence CSV</a></p>
 <div class="report-pages">{''.join(figures)}</div>
 <h2 style="font-size:19px;margin:28px 0 8px">FAQ</h2>
