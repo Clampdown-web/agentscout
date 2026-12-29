@@ -51,6 +51,14 @@ def load_json(path: Path):
     return json.loads(path.read_text())
 
 
+def sample_pill(m: dict) -> str:
+    return "Sample report" if m["scorecard"].get("sample", True) else "Private report"
+
+
+def subject_name(m: dict) -> str:
+    return m["scorecard"].get("subject_name") or m["captures"]["subject"]["name"]
+
+
 def rung_chip(rung: str) -> str:
     cls = RUNG_CLASS.get(rung, "abs")
     lab = RUNG_LABEL.get(rung, rung or "Absent")
@@ -86,7 +94,7 @@ def score_ring_svg(score: int, score_max: int) -> str:
     </div>'''
 
 
-def page_head(section: str, pages: int, page: int) -> str:
+def page_head(section: str, pages: int, page: int, m: dict) -> str:
     return f'''
     <div class="page-head">
       <div class="brand">
@@ -95,15 +103,15 @@ def page_head(section: str, pages: int, page: int) -> str:
       </div>
       <div class="head-meta">
         <span>{esc(section)}</span>
-        <span class="pill">Sample</span>
+        <span class="pill">{sample_pill(m)}</span>
       </div>
     </div>'''
 
 
-def page_foot(page: int, pages: int) -> str:
+def page_foot(page: int, pages: int, m: dict) -> str:
     return f'''
     <div class="page-foot">
-      <div>AgentScout · AI Visibility Check · Sample · not published</div>
+      <div>AgentScout · AI Visibility Check · {sample_pill(m)} · not published</div>
       <div>agentscouthq.com</div>
       <div class="pg">{page} / {pages}</div>
     </div>'''
@@ -286,7 +294,7 @@ def render_cover(m: dict) -> str:
     </div>
     <div class="head-meta">
       <span>agentscouthq.com</span>
-      <span class="pill">Sample</span>
+      <span class="pill">{sample_pill(m)}</span>
     </div>
   </div>
 
@@ -297,7 +305,7 @@ def render_cover(m: dict) -> str:
       <div class="endpoint">{esc(sc["subject_url"])}</div>
       <ul class="meta-list">
         <li><span class="lbl">Tested</span><span class="val">{esc(sc["tested_display"])}</span></li>
-        <li><span class="lbl">Subject</span><span class="val">A curated directory of AI agent tools and MCP servers</span></li>
+        <li><span class="lbl">Subject</span><span class="val">{esc(cap["subject"].get("description") or sc["subject_name"])}</span></li>
         <li><span class="lbl">Rivals</span><span class="val">{esc(rivals)}</span></li>
         <li><span class="lbl">Prompts</span><span class="val">{share["n_all"]} buyer questions ({share["n_top"]} marked top). All {share["n_run"]} were run.</span></li>
         <li><span class="lbl">Surfaces</span><span class="val">Public web search and AI-style search, plus cited pages we opened. Signed-in chat products were not part of this check.</span></li>
@@ -321,7 +329,8 @@ def render_cover(m: dict) -> str:
 
   <div class="cover-meters cover-meters-5">{''.join(meters)}</div>
   <p class="cover-foot-note">{esc(sc["cover_blurb"])}</p>
-  {page_foot(1, pages)}
+  {('<p class="sample-notice">' + esc(sc["sample_notice"]) + '</p>') if sc.get("sample_notice") else ''}
+  {page_foot(1, pages, m)}
 </article>'''
 
 
@@ -347,7 +356,7 @@ def render_summary(m: dict) -> str:
     as_nb = share["nonbrand"]["subject"]
     verdict_paras = [p.strip() for p in sc["verdict"].split("\n\n") if p.strip()]
     return f'''<article class="sheet sheet-summary">
-  {page_head("Summary", pages, 2)}
+  {page_head("Summary", pages, 2, m)}
   <div class="body">
     <div class="sec means">
       <h2>What this means for you</h2>
@@ -375,10 +384,10 @@ def render_summary(m: dict) -> str:
       <div class="stat"><div class="n">{as_nb["present"]}/{share["n_nonbrand"]}</div><div class="l">Non-brand presence</div></div>
       <div class="stat"><div class="n">{as_nb["recommended"]}</div><div class="l">Times recommended</div></div>
       <div class="stat"><div class="n warnc">{len(m["third_party"])}</div><div class="l">Third-party citations</div></div>
-      <div class="stat"><div class="n">10/10</div><div class="l">Brand search</div></div>
+      <div class="stat"><div class="n">{esc(next((a["points"] for a in sc["scorecard"] if a["id"] == "brand"), 0))}/{esc(next((a["max"] for a in sc["scorecard"] if a["id"] == "brand"), 10))}</div><div class="l">Brand search</div></div>
     </div>
   </div>
-  {page_foot(2, pages)}
+  {page_foot(2, pages, m)}
 </article>'''
 
 
@@ -400,7 +409,7 @@ def render_charts(m: dict) -> str:
             "</tr>"
         )
     return f'''<article class="sheet sheet-share">
-  {page_head("Share of answer", pages, 3)}
+  {page_head("Share of answer", pages, 3, m)}
   <div class="body">
     <div class="sec card chart-card">
       <h2>Share of answer on {share["n_nonbrand"]} non-brand prompts</h2>
@@ -426,11 +435,12 @@ def render_charts(m: dict) -> str:
     </div>
     {surfaces_foot(m)}
   </div>
-  {page_foot(3, pages)}
+  {page_foot(3, pages, m)}
 </article>'''
 
 
 def render_questions(m: dict) -> str:
+    sc = m["scorecard"]
     cap = m["captures"]
     share = m["share"]
     pages = m["pages"]
@@ -454,36 +464,25 @@ def render_questions(m: dict) -> str:
             "</tr>"
         )
     return f'''<article class="sheet sheet-questions">
-  {page_head("Per-question results", pages, 4)}
+  {page_head("Per-question results", pages, 4, m)}
   <div class="body">
     <div class="sec">
       <h2>Score on each prompt</h2>
       <p class="tiny" style="margin-top:-4px;margin-bottom:10px">Scoring is conservative. Recommended means the answer named the site as a pick or a place to start or submit. Cited means the site’s own page was a source, but the synthesis did not clearly recommend it. Mentioned means a passing name in the synthesis or on a cited page we opened. Absent means we did not find it. A product that is only the subject of the query is scored mentioned, not recommended.</p>
       <div class="table-wrap">
         <table>
-          <thead><tr><th>Prompt</th><th class="ctr">AgentScout</th>{head_rivals}</tr></thead>
+          <thead><tr><th>Prompt</th><th class="ctr">{esc(subject_name(m))}</th>{head_rivals}</tr></thead>
           <tbody>{''.join(body)}</tbody>
         </table>
       </div>
-      <p class="tiny" style="margin-top:6px">TAAFT is There’s An AI For That. Prompt 3, “list my AI agent tool,” was chosen as maker language. The answer treated it as a request for a catalog, not a submit form, and AgentScout was absent. The clearer wording, “where to submit an AI agent tool,” is prompt 5. Prompt 9 is a brand search: official pages leading is expected, and it is not counted in the share-of-answer table on the previous page.</p>
+      <p class="tiny" style="margin-top:6px">{esc(sc.get("questions_note") or "A brand search is expected to lead with official pages, and it is not counted in the share-of-answer table on the previous page.")}</p>
     </div>
   </div>
-  {page_foot(4, pages)}
+  {page_foot(4, pages, m)}
 </article>'''
 
 
-PROMPT_NOTES = {
-    1: "The synthesis picks Skillful.sh for breadth, AgentScout as a practical curated and link-checked directory, and AgentShortlist for use-case rankings. AgentScout’s official homepage was a cited source. PulseMCP, mcp.so, Glama, and There’s An AI For That did not appear.",
-    2: "The answer sends people to the official MCP Registry first, then PulseMCP, mcp.so, Smithery, Glama, and MCP.Directory. We opened the cited index at automationswitch.com/mcp. It lists 18 directories and does not include AgentScout.",
-    3: "Chosen as maker language (“list my tool”). The answer returned catalogs of agent tools (Agent Field Guide, AIMap, agentools.sh, and others), not submit forms. AgentScout and all four rivals were absent. See prompt 5 for the clearer submit wording.",
-    4: "The synthesis calls Glama the best MCP directory for 2026, with the official registry as the canonical metadata source. PulseMCP and mcp.so are named on cited articles we checked, so they are scored mentioned. AgentScout is not in the synthesis, not a source, and not in the explainx.ai top 10 we opened.",
-    5: "The synthesis names AgentScout among the places to submit an AI agent tool, and the official submit page was a cited source. The four scored rivals did not appear. This is the query where AgentScout’s own submit page does the work.",
-    6: "The sources were smaller 2026 directories and review sites (Raunak’s Radar, Chat AI Tools, AIToolCrux, The Independent AI, best-ai.org). AgentScout was absent. So were There’s An AI For That and Futurepedia in this particular result set. That is a finding about this surface on this date, not a claim that those incumbents are generally invisible.",
-    7: "The synthesis recommends Glama, the official registry, Docker MCP Catalog, mcp.so, and MCPVault. We opened all five cited comparison pages. None of them name AgentScout. PulseMCP is the subject of the query, so it is scored mentioned.",
-    8: "The synthesis recommends Futurepedia, Future Tools, Toolify, PoweredByAI, and Product Hunt. We opened three cited listicles, including a November 2026 top 10 and a 13-alternative check dated November 4, 2026. AgentScout is on none of them. There’s An AI For That is the subject of the query.",
-    9: "All five sources are official AgentScout pages (home, about, new, best, and tasks). The official site leads and the description is accurate. No third-party review appeared. Unrelated GitHub repositories also named “agentscout” did not appear in this result set.",
-    10: "The answer itself is about Anthropic’s Connectors Directory and Claude Code commands. A cited guide (mcpstepbystep.com, verified October 8, 2026) names PulseMCP, mcp.so, and Glama, so those rivals are scored mentioned. AgentScout is not in the synthesis, not a source, and not in that guide.",
-}
+PROMPT_NOTES: dict[int, str] = {}
 
 
 def render_notes(m: dict) -> str:
@@ -500,7 +499,7 @@ def render_notes(m: dict) -> str:
       </div>'''
         )
     return f'''<article class="sheet sheet-notes">
-  {page_head("What the answers said", pages, 5)}
+  {page_head("What the answers said", pages, 5, m)}
   <div class="body">
     <div class="sec">
       <h2>Prompt notes</h2>
@@ -508,7 +507,7 @@ def render_notes(m: dict) -> str:
       {''.join(blocks)}
     </div>
   </div>
-  {page_foot(5, pages)}
+  {page_foot(5, pages, m)}
 </article>'''
 
 
@@ -533,11 +532,11 @@ def render_citations(m: dict) -> str:
             "</tr>"
         )
     return f'''<article class="sheet sheet-cites">
-  {page_head("Citation audit", pages, 8)}
+  {page_head("Citation audit", pages, 8, m)}
   <div class="body">
     <div class="sec">
       <h2>Pages the answers already pull from</h2>
-      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">These are realistic outreach targets: third-party pages that were sources of a non-brand answer in this run, and that do not currently name AgentScout. We opened each of these pages in this check.</p>
+      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">{esc(sc.get("citation_targets_intro") or ("Third-party pages that were sources of a non-brand answer in this run. We opened each of these pages in this check."))}</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Page</th><th>Why it matters</th><th>Realistic?</th></tr></thead>
@@ -546,8 +545,8 @@ def render_citations(m: dict) -> str:
       </div>
     </div>
     <div class="sec" style="margin-top:8px">
-      <h2>Pages that already work — all first-party</h2>
-      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">These are the only pages that put AgentScout into a non-brand answer in this check. They are official AgentScout URLs. No third-party page that we opened named the directory.</p>
+      <h2>{esc(sc.get("working_heading") or "Pages that already work — all first-party")}</h2>
+      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">{esc(sc.get("working_intro") or ("These are the pages that put " + subject_name(m) + " into a non-brand answer in this check."))}</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Page</th><th>Why it matters</th></tr></thead>
@@ -556,11 +555,11 @@ def render_citations(m: dict) -> str:
       </div>
     </div>
     <div class="sec" style="margin-top:8px">
-      <h2>Other directories that appeared, not scored as rivals</h2>
-      <p>On the headline agent-directory query, Skillful.sh, AgentShortlist, DeepYard, and Fushu were cited. On MCP queries, the official MCP Registry, Smithery, Docker MCP Catalog, MCP.Directory, and MCPVault appeared often. On general AI-directory queries, Futurepedia, Future Tools, Toolify, PoweredByAI, and Product Hunt were recommended. They are part of the landscape, but they were not among the four rivals scored on every prompt.</p>
+      <h2>{esc(sc.get("landscape_heading") or "Other sites that appeared, not scored as rivals")}</h2>
+      <p>{esc(sc.get("landscape_text") or "")}</p>
     </div>
   </div>
-  {page_foot(8, pages)}
+  {page_foot(8, pages, m)}
 </article>'''
 
 
@@ -580,15 +579,15 @@ def render_fixes(m: dict) -> str:
             </div>''')
     also = "".join(f"<li>{esc(x)}</li>" for x in sc.get("further_improvements") or [])
     return f'''<article class="sheet sheet-fixes">
-  {page_head("Top fixes", pages, 10)}
+  {page_head("Top fixes", pages, 10, m)}
   <div class="body">
     <div class="sec">
       <h2>Top 5 fixes</h2>
-      <p style="margin-top:-4px;margin-bottom:10px">These are the changes that would close the largest remaining gaps in the score. None of them requires a change to how the directory itself is curated.</p>
+      <p style="margin-top:-4px;margin-bottom:10px">These are the changes that would close the largest remaining gaps in the score. {esc(sc.get("fixes_intro_tail") or "")}</p>
       {''.join(blocks)}
     </div>
   </div>
-  {page_foot(10, pages)}
+  {page_foot(10, pages, m)}
 </article>'''
 
 
@@ -602,7 +601,7 @@ def render_method(m: dict) -> str:
     also = "".join(f"<li>{esc(x)}</li>" for x in sc.get("further_improvements") or [])
     nxt = sc["next_step"]
     return f'''<article class="sheet sheet-method">
-  {page_head("Methodology and disclaimer", pages, 11)}
+  {page_head("Methodology and disclaimer", pages, 11, m)}
 
   <div class="body">
     <div class="next-step">
@@ -642,7 +641,7 @@ def render_method(m: dict) -> str:
       <ol>{also}</ol>
     </div>
   </div>
-  {page_foot(11, pages)}
+  {page_foot(11, pages, m)}
 </article>'''
 
 
@@ -695,11 +694,11 @@ def render_appendix(m: dict) -> str:
             "</tr>"
         )
     return f'''<article class="sheet sheet-appendix">
-  {page_head("Appendix", pages, 12)}
+  {page_head("Appendix", pages, 12, m)}
   <div class="body">
     <div class="sec">
       <h2>Appendix: Prompt log</h2>
-      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">Every prompt below was actually run. All ten were checked on {esc(m["scorecard"]["tested_display"])}, on public web search and AI-style search plus the source links it returned. “Opened” means we fetched the page in this check and searched it for an AgentScout mention. Nothing in this table was invented.</p>
+      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">Every prompt below was actually run. All ten were checked on {esc(m["scorecard"]["tested_display"])}, on public web search and AI-style search plus the source links it returned. “Opened” means we fetched the page in this check and searched it for an {esc(subject_name(m))} mention. Nothing in this table was invented.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th class="num">#</th><th>Prompt</th><th>Status</th><th>Answer sources</th><th>Pages opened</th></tr></thead>
@@ -709,7 +708,7 @@ def render_appendix(m: dict) -> str:
     </div>
     </div>
   </div>
-  {page_foot(12, pages)}
+  {page_foot(12, pages, m)}
 </article>'''
 
 
@@ -730,7 +729,7 @@ def _excerpt_blocks(prompts: list[dict]) -> str:
 def render_excerpts(m: dict, prompts: list[dict], page: int, title: str) -> str:
     pages = m["pages"]
     return f'''<article class="sheet">
-  {page_head("Answer excerpts", pages, page)}
+  {page_head("Answer excerpts", pages, page, m)}
   <div class="body">
     <div class="sec">
       <h2>{esc(title)}</h2>
@@ -738,7 +737,7 @@ def render_excerpts(m: dict, prompts: list[dict], page: int, title: str) -> str:
       {_excerpt_blocks(prompts)}
     </div>
   </div>
-  {page_foot(page, pages)}
+  {page_foot(page, pages, m)}
 </article>'''
 
 
@@ -755,11 +754,11 @@ def render_facts(m: dict) -> str:
             "</tr>"
         )
     return f'''<article class="sheet">
-  {page_head("Fact checks", pages, 9)}
+  {page_head("Fact checks", pages, 9, m)}
   <div class="body">
     <div class="sec">
       <h2>Claims checked against the live site</h2>
-      <p class="tiny">Each row compares a statement from the brand answer with the public AgentScout pages on the check date.</p>
+      <p class="tiny">Each row compares a statement from the brand answer with the public {esc(subject_name(m))} pages on the check date.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th>Claim in the answer</th><th>What the site showed</th><th>Result</th></tr></thead>
@@ -768,7 +767,7 @@ def render_facts(m: dict) -> str:
       </div>
     </div>
   </div>
-  {page_foot(9, pages)}
+  {page_foot(9, pages, m)}
 </article>'''
 
 
@@ -816,7 +815,7 @@ def render_html(m: dict, web: dict | None = None) -> str:
     webbar = ""
     if web.get("pdf_href"):
         webbar = (
-            '<p class="webbar"><span>Private AgentScout report</span>'
+            f'<p class="webbar"><span>{"Sample report" if sc.get("sample", True) else "Private AgentScout report"}</span>'
             f'<a href="{esc(web["pdf_href"])}">Download PDF</a>'
             '<a href="evidence.json">Evidence JSON</a>'
             '<a href="evidence.csv">Evidence CSV</a></p>\n'

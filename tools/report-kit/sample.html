@@ -1,1329 +1,666 @@
 <!DOCTYPE html>
-
 <html lang="en">
-
 <head>
-
-  <meta charset="utf-8">
-
+  <meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline' https://challenges.cloudflare.com https://www.googletagmanager.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; style-src 'self' 'unsafe-inline'; font-src 'self'; img-src 'self' data: blob: https:; connect-src 'self' https://api.agentscouthq.com https://votes.agentscouthq.com https://agentscout-image.agentscouthq.workers.dev https://agentscout.beehiiv.com https://challenges.cloudflare.com https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com https://cloudflareinsights.com https://static.cloudflareinsights.com https://analytics.ahrefs.com; frame-src https://challenges.cloudflare.com https://agentscout.beehiiv.com; object-src 'none'; base-uri 'self'; form-action 'self' https://agentscout.beehiiv.com">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-
   <meta name="robots" content="noindex, nofollow">
-
   <title>AgentScout MCP Server Test Report — Microsoft Learn MCP</title>
-
   <link rel="stylesheet" href="report.css">
-
   <script src="https://analytics.ahrefs.com/analytics.js" data-key="2gidVjTCm6uEqYs8/OXvyg" async></script>
-
-</head>
-
+<!-- ga4 --><script>(function(){var ID="G-TGDXK5F13D",off=false,LOC=location.href;try{var nt=new URLSearchParams(location.search).get("notrack");if(nt==="0")localStorage.removeItem("as_notrack");else if(nt!==null)localStorage.setItem("as_notrack","1");off=localStorage.getItem("as_notrack")==="1"}catch(e){}try{if(navigator.webdriver||/HeadlessChrome|Headless|PhantomJS|Playwright|Puppeteer|Selenium|Lighthouse|bot\b|crawler|spider/i.test(navigator.userAgent||""))off=true}catch(e){}if(off){window["ga-disable-"+ID]=true;return}window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}window.gtag=gtag;var D={ad_storage:"denied",ad_user_data:"denied",ad_personalization:"denied"};gtag("consent","default",Object.assign({analytics_storage:"denied",region:["AT","BE","BG","HR","CY","CZ","DK","EE","FI","FR","DE","GR","HU","IE","IT","LV","LT","LU","MT","NL","PL","PT","RO","SK","SI","ES","SE","IS","LI","NO","GB","CH"]},D));gtag("consent","default",Object.assign({analytics_storage:"granted"},D));gtag("set","ads_data_redaction",true);var go=false;function start(){if(go)return;go=true;gtag("js",new Date());gtag("config",ID,{page_location:LOC,allow_google_signals:false,allow_ad_personalization_signals:false});function inj(){var s=document.createElement("script");s.async=true;s.src="https://www.googletagmanager.com/gtag/js?id="+ID;document.head.appendChild(s)}document.readyState==="complete"?inj():addEventListener("load",inj)}function c(x){if(!x.ready||(x.strict&&!x.decided))return;var a=!!x.analytics;window["ga-disable-"+ID]=!a;gtag("consent","update",{analytics_storage:a?"granted":"denied"});if(a)start()}function hook(){if(window.ASConsent)ASConsent.on(c);else start()}document.readyState==="loading"?document.addEventListener("DOMContentLoaded",hook):hook()})();</script><!-- /ga4 --></head>
 <body>
 
-
-
 <article class="sheet sheet-cover">
-
   <div class="cover-top">
-
     <div class="brand">
-
       <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="32" height="32">
-
       <div class="brand-name" style="font-size:18px">Agent<span class="scout">Scout</span></div>
-
     </div>
-
     <div class="head-meta">
-
       <span>agentscouthq.com</span>
-
-      <span class="pill">Sample</span>
-
+      <span class="pill">Sample report</span>
     </div>
-
   </div>
-
-
 
   <div class="cover-grid">
-
     <div class="cover-copy">
-
       <div class="kicker">MCP Server Test Report</div>
-
       <h1>Microsoft Learn MCP</h1>
-
       <div class="endpoint">https://learn.microsoft.com/api/mcp</div>
-
       <ul class="meta-list">
-
         <li><span class="lbl">Tested</span><span class="val">Monday, December 28, 2026, 6:34 PM PT</span></li>
-
         <li><span class="lbl">Transport</span><span class="val">Streamable HTTP · None. Public. No API key.</span></li>
-
         <li><span class="lbl">Runs</span><span class="val">5 (latency p50 over all runs; schema and tool-call bodies from run 1)</span></li>
-
         <li><span class="lbl">Server</span><span class="val">Microsoft Learn MCP Server · version 1.0.0</span></li>
-
         <li><span class="lbl">Protocol</span><span class="val">2025-06-18</span></li>
-
         <li><span class="lbl">Listing</span><span class="val"><a href="https://agentscouthq.com/tools/microsoft-learn-mcp.html">https://agentscouthq.com/tools/microsoft-learn-mcp.html</a></span></li>
-
       </ul>
-
     </div>
-
     <div class="score-wrap">
-
-
-
+      
     <div class="score-ring" role="img" aria-label="Score 92 out of 100">
-
       <svg viewBox="0 0 210 210" aria-hidden="true">
-
         <defs>
-
           <filter id="scoreGlow" x="-50%" y="-50%" width="200%" height="200%">
-
             <feGaussianBlur stdDeviation="3.2" result="b"/>
-
             <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
-
           </filter>
-
         </defs>
-
         <circle cx="105" cy="105" r="88" fill="none" stroke="#2A2F3A" stroke-width="12"/>
-
         <circle cx="105" cy="105" r="88" fill="none" stroke="#22D3EE" stroke-width="12"
-
           stroke-linecap="round" stroke-dasharray="508.69 44.23"
-
           transform="rotate(-90 105 105)" filter="url(#scoreGlow)"/>
-
       </svg>
-
       <div class="score-num"><div class="n">92</div><div class="d">/ 100</div></div>
-
     </div>
-
       <div class="score-caption">Overall score</div>
-
     </div>
-
   </div>
-
-
 
   <div class="cover-findings">
-
     <div class="kicker">Key findings</div>
-
     <div class="kf-good">
-
       <div class="kf-mark" aria-hidden="true">✓</div>
-
       <p>Every connection and tool call succeeded on all 5 runs, and each one finished in under 1 second.</p>
-
     </div>
-
     <div class="kf-item">
-
               <div class="kf-num">1</div>
-
               <div class="kf-text">Mark query as required on microsoft_docs_search, and remove default null.</div>
-
               <div class="kf-effort">about 5 min, one schema change</div>
-
             </div><div class="kf-item">
-
               <div class="kf-num">2</div>
-
               <div class="kf-text">Stop listing empty prompt and resource surfaces, or fill them.</div>
-
               <div class="kf-effort">a small capability change</div>
-
             </div><div class="kf-item">
-
               <div class="kf-num">3</div>
-
               <div class="kf-text">Add outputSchema to microsoft_docs_fetch, and fill in serverInfo.</div>
-
               <div class="kf-effort">a small metadata change</div>
-
             </div>
-
   </div>
-
-
 
   <div class="cover-meters"><div class="meter">
-
               <div class="m-lbl">Protocol and connectivity</div>
-
               <div class="m-pts">25 <span>/ 25</span></div>
-
               <div class="bar pass"><i style="width:100%"></i></div>
-
             </div>
-
 <div class="meter">
-
               <div class="m-lbl">Correctness and reliability</div>
-
               <div class="m-pts">25 <span>/ 25</span></div>
-
               <div class="bar pass"><i style="width:100%"></i></div>
-
             </div>
-
 <div class="meter">
-
               <div class="m-lbl">Latency</div>
-
               <div class="m-pts">15 <span>/ 15</span></div>
-
               <div class="bar pass"><i style="width:100%"></i></div>
-
             </div>
-
 <div class="meter">
-
               <div class="m-lbl">Schema and tool quality</div>
-
               <div class="m-pts">16 <span>/ 20</span></div>
-
               <div class="bar warn"><i style="width:80%"></i></div>
-
             </div>
-
 <div class="meter">
-
               <div class="m-lbl">Capability honesty and metadata</div>
-
               <div class="m-pts">11 <span>/ 15</span></div>
-
               <div class="bar warn"><i style="width:73%"></i></div>
-
             </div></div>
-
   <p class="cover-foot-note">Every safe tool call succeeded, in well under a second. Schema gaps and empty prompt and resource lists keep the score at 92. Those gaps are fixable.</p>
-
-
-
+  <p class="sample-notice">Independent sample test. AgentScout is not affiliated with or endorsed by Microsoft.</p>
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">1 / 10</div>
-
     </div>
-
 </article>
-
-
 
 <article class="sheet sheet-summary">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Summary</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec means">
-
       <h2>What this means for you</h2>
-
       <p>This server answered every safe documentation call we made, and it was fast.</p><p>The remaining gaps are in how the server describes itself: one search argument is optional when it should be required, fetch has no output schema, and empty prompt and resource lists are still advertised.</p><p>Error handling is clear for an unknown tool and an unknown method. A fetch with no URL fails, but the message is generic.</p><p>Make the three fixes, then email support for the free retest within 30 days.</p>
-
     </div>
 
-
-
     <div class="sec">
-
       <h2>Verdict</h2>
-
       <p class='lead'>Microsoft Learn MCP is a public, first-party documentation server. On December 28, 2026 it negotiated protocol 2025-06-18, issued a session, listed three read-only tools, and returned documentation and code samples on every successful call, in well under a second.</p><p class='lead'>The score is 92, not 100. microsoft_docs_search still does not mark query as required and still gives it default null. microsoft_docs_fetch still has no outputSchema. The server still lists prompts and resources as capabilities, and both lists are empty. Unknown tools and unknown methods return JSON-RPC errors. A fetch call with no URL returns isError true, with a short message.</p>
-
     </div>
-
-
 
     <div class="sec">
-
       <h2>Scorecard</h2>
-
       <div class="table-wrap">
-
         <table>
-
           <thead><tr><th>Area</th><th class="num">Points</th><th>Why</th></tr></thead>
-
           <tbody>
-
             <tr><td>Protocol and connectivity</td><td class='num'>25 / 25</td><td>Initialize HTTP 200, protocol 2025-06-18 accepted, session header set, notification accepted, 5/5 connects.</td></tr><tr><td>Correctness and reliability</td><td class='num'>25 / 25</td><td>3/3 tool calls succeeded on every run. Search, fetch, and code-sample results were substantial and on-topic.</td></tr><tr><td>Latency</td><td class='num'>15 / 15</td><td>Connect p50 74 ms. Tool-call p50 224–456 ms. No call in this run reached one second.</td></tr><tr><td>Schema and tool quality</td><td class='num'>16 / 20</td><td>Titles, descriptions, and annotations are present. Search query is not required and has default null. Fetch has no outputSchema.</td></tr><tr><td>Capability honesty and metadata</td><td class='num'>11 / 15</td><td>Capabilities include prompts and resources, but both lists are empty. serverInfo is still only a name and version. The listChanged flags from the November sample were not present in this run.</td></tr><tr><td><strong>Total</strong></td><td class='num'><strong>92 / 100</strong></td><td></td></tr>
-
           </tbody>
-
         </table>
-
       </div>
-
     </div>
-
-
 
     <div class="sec three">
-
       <div class="stat"><div class="n">3</div><div class="l">Tools listed</div></div>
-
       <div class="stat"><div class="n warnc">0</div><div class="l">Resources listed</div></div>
-
       <div class="stat"><div class="n warnc">0</div><div class="l">Prompts listed</div></div>
-
     </div>
 
-
-
     <div class="sec">
-
       <h2>What we connected to</h2>
-
       <div class="card">
-
         <div class="facts">
-
           <div class="row"><div class="k">Listed name</div><div class="v">Microsoft Learn MCP</div></div><div class="row"><div class="k">AgentScout listing</div><div class="v">https://agentscouthq.com/tools/microsoft-learn-mcp.html</div></div><div class="row"><div class="k">Website in the catalog</div><div class="v">https://learn.microsoft.com/en-us/</div></div><div class="row"><div class="k">GitHub</div><div class="v">https://github.com/MicrosoftDocs/mcp</div></div><div class="row"><div class="k">MCP endpoint tested</div><div class="v">https://learn.microsoft.com/api/mcp</div></div><div class="row"><div class="k">Transport</div><div class="v">Streamable HTTP (Accept: application/json, text/event-stream)</div></div><div class="row"><div class="k">Auth</div><div class="v">None. Public. No API key.</div></div><div class="row"><div class="k">serverInfo</div><div class="v">name: Microsoft Learn MCP Server · version: 1.0.0</div></div><div class="row"><div class="k">Negotiated protocol</div><div class="v">2025-06-18</div></div><div class="row"><div class="k">Daily HTTP check</div><div class="v">December 24, 2026, 9:37 AM PT · url 200, github 200, snapshot label OK</div></div><div class="row"><div class="k">Client</div><div class="v">agentscout-mcp-test-sample 0.1.0</div></div><div class="row"><div class="k">User-Agent</div><div class="v">AgentScoutMCPTest/0.1 (+https://agentscouthq.com/about.html)</div></div>
-
         </div>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">2 / 10</div>
-
     </div>
-
 </article>
 
-
-
 <article class="sheet">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Latency and reliability</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec card chart-card">
-
       <h2>Latency (p50, with min–max range)</h2>
-
       <p class="chart-note">Median over 5 runs unless marked n=1 (tools/list, resources/list, and prompts/list were recorded on run 1 only). The bar and dot are p50; the whisker is the observed min–max, in milliseconds from the transcript.</p>
-
       <svg viewBox="0 0 734 226" role="img" aria-label="Latency p50 in milliseconds with min and max range">
-
 <line x1="228.0" y1="4" x2="228.0" y2="192" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="228.0" y="208" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">0</text>
-
 <line x1="298.0" y1="4" x2="298.0" y2="192" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="298.0" y="208" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">100</text>
-
 <line x1="368.0" y1="4" x2="368.0" y2="192" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="368.0" y="208" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">200</text>
-
 <line x1="438.0" y1="4" x2="438.0" y2="192" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="438.0" y="208" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">300</text>
-
 <line x1="508.0" y1="4" x2="508.0" y2="192" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="508.0" y="208" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">400</text>
-
 <line x1="578.0" y1="4" x2="578.0" y2="192" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="578.0" y="208" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">500</text>
-
 <line x1="648.0" y1="4" x2="648.0" y2="192" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="648.0" y="208" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">600</text>
-
 <text x="218" y="20.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">initialize (connect)</text>
-
 <line x1="273.7" y1="16.0" x2="333.8" y2="16.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="273.7" y1="12.0" x2="273.7" y2="20.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="333.8" y1="12.0" x2="333.8" y2="20.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="10.0" width="51.9" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="279.9" cy="16.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="20.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">74.1 ms</text>
-
 <text x="218" y="44.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">notifications/initialized</text>
-
 <line x1="275.6" y1="40.0" x2="321.0" y2="40.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="275.6" y1="36.0" x2="275.6" y2="44.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="321.0" y1="36.0" x2="321.0" y2="44.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="34.0" width="72.0" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="300.0" cy="40.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="44.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">102.9 ms</text>
-
 <text x="218" y="68.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">tools/list</text>
-
 <line x1="318.9" y1="64.0" x2="318.9" y2="64.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="318.9" y1="60.0" x2="318.9" y2="68.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="318.9" y1="60.0" x2="318.9" y2="68.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="58.0" width="90.9" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="318.9" cy="64.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="68.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">129.8 ms  · n=1</text>
-
 <text x="218" y="92.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">resources/list</text>
-
 <line x1="273.0" y1="88.0" x2="273.0" y2="88.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="273.0" y1="84.0" x2="273.0" y2="92.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="273.0" y1="84.0" x2="273.0" y2="92.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="82.0" width="45.0" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="273.0" cy="88.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="92.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">64.3 ms  · n=1</text>
-
 <text x="218" y="116.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">prompts/list</text>
-
 <line x1="274.8" y1="112.0" x2="274.8" y2="112.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="274.8" y1="108.0" x2="274.8" y2="116.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="274.8" y1="108.0" x2="274.8" y2="116.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="106.0" width="46.8" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="274.8" cy="112.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="116.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">66.8 ms  · n=1</text>
-
 <text x="218" y="140.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">microsoft_docs_search</text>
-
 <line x1="504.0" y1="136.0" x2="607.2" y2="136.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="504.0" y1="132.0" x2="504.0" y2="140.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="607.2" y1="132.0" x2="607.2" y2="140.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="130.0" width="319.5" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="547.5" cy="136.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="140.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">456.5 ms</text>
-
 <text x="218" y="164.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">microsoft_docs_fetch</text>
-
 <line x1="320.8" y1="160.0" x2="407.1" y2="160.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="320.8" y1="156.0" x2="320.8" y2="164.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="407.1" y1="156.0" x2="407.1" y2="164.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="154.0" width="157.0" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="385.0" cy="160.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="164.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">224.3 ms</text>
-
 <text x="218" y="188.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">microsoft_code_sample_search</text>
-
 <line x1="463.1" y1="184.0" x2="557.4" y2="184.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="463.1" y1="180.0" x2="463.1" y2="188.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <line x1="557.4" y1="180.0" x2="557.4" y2="188.0" stroke="#8E97A8" stroke-width="1.4"/>
-
 <rect x="228" y="178.0" width="300.9" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>
-
 <circle cx="528.9" cy="184.0" r="3.2" fill="#E8EAF0"/>
-
 <text x="656" y="188.0" fill="#E8EAF0" font-size="10.5" font-variant="tabular-nums" font-family="Inter,system-ui,sans-serif">429.8 ms</text>
-
 </svg>
-
       <div class="legend">
-
         <span><i class="sw" style="background:#22D3EE"></i>p50 bar</span>
-
         <span><i class="sw" style="background:#8E97A8"></i>min–max range</span>
-
         <span>Scale is 0–600 ms.</span>
-
       </div>
-
     </div>
-
-
 
     <div class="sec card chart-card">
-
       <h2>Success rate by protocol step</h2>
-
       <p class="chart-note">Success means HTTP 200 or 202 and no transport, JSON-RPC, or tool-level error. resources/list and prompts/list returned empty arrays (HTTP 200); that honesty issue is scored in the checks table, not as a failed call.</p>
-
       <svg viewBox="0 0 734 168" role="img" aria-label="Success rate by protocol step">
-
 <line x1="228.0" y1="2" x2="228.0" y2="160" stroke="#2A2F3A" stroke-width="1"/>
-
 <line x1="333.0" y1="2" x2="333.0" y2="160" stroke="#2A2F3A" stroke-width="1"/>
-
 <line x1="438.0" y1="2" x2="438.0" y2="160" stroke="#2A2F3A" stroke-width="1"/>
-
 <line x1="543.0" y1="2" x2="543.0" y2="160" stroke="#2A2F3A" stroke-width="1"/>
-
 <line x1="648.0" y1="2" x2="648.0" y2="160" stroke="#2A2F3A" stroke-width="1"/>
-
 <text x="218" y="16.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">initialize (connect)</text>
-
 <rect x="228" y="7.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="7.0" width="420.0" height="10" rx="3" fill="#34d399"/>
-
 <text x="656" y="16.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">5/5</text>
-
 <text x="218" y="36.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">notifications/initialized</text>
-
 <rect x="228" y="27.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="27.0" width="420.0" height="10" rx="3" fill="#34d399"/>
-
 <text x="656" y="36.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">5/5</text>
-
 <text x="218" y="56.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">tools/list</text>
-
 <rect x="228" y="47.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="47.0" width="420.0" height="10" rx="3" fill="#34d399"/>
-
 <text x="656" y="56.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">1/1</text>
-
 <text x="218" y="76.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">resources/list</text>
-
 <rect x="228" y="67.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="67.0" width="420.0" height="10" rx="3" fill="#34d399"/>
-
 <text x="656" y="76.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">1/1</text>
-
 <text x="218" y="96.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">prompts/list</text>
-
 <rect x="228" y="87.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="87.0" width="420.0" height="10" rx="3" fill="#34d399"/>
-
 <text x="656" y="96.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">1/1</text>
-
 <text x="218" y="116.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">microsoft_docs_search</text>
-
 <rect x="228" y="107.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="107.0" width="420.0" height="10" rx="3" fill="#34d399"/>
-
 <text x="656" y="116.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">5/5</text>
-
 <text x="218" y="136.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">microsoft_docs_fetch</text>
-
 <rect x="228" y="127.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="127.0" width="350.0" height="10" rx="3" fill="#F5C14A"/>
-
 <text x="656" y="136.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">5/6</text>
-
 <text x="218" y="156.0" fill="#E8EAF0" font-size="10.5" text-anchor="end" font-family="Inter,system-ui,sans-serif">microsoft_code_sample_search</text>
-
 <rect x="228" y="147.0" width="420" height="10" rx="3" fill="#2A2F3A"/>
-
 <rect x="228" y="147.0" width="420.0" height="10" rx="3" fill="#34d399"/>
-
 <text x="656" y="156.0" fill="#E8EAF0" font-size="10.5" font-family="Inter,system-ui,sans-serif">5/5</text>
-
 </svg>
-
     </div>
-
     <p class="chart-pointer">Exact p50, min, and max figures are in the appendix at the end of this report.</p>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">3 / 10</div>
-
     </div>
-
 </article>
 
-
-
 <article class="sheet">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Checks</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec">
-
       <h2>Checks</h2>
-
       <p class="tiny" style="margin-top:-6px;margin-bottom:8px">16 checks · 11 pass · 5 warn · 0 fail. Status reflects the written scorecard; every evidence figure is from the transcript.</p>
-
       <div class="table-wrap">
-
         <table>
-
           <thead><tr><th>Area</th><th>Check</th><th>Result</th><th>Evidence</th></tr></thead>
-
           <tbody>
-
             <tr><td>Protocol and connectivity</td><td>initialize succeeds and negotiates protocol 2025-06-18</td><td><span class='status pass'>pass</span></td><td class='wrap'>HTTP 200 on 5/5 runs. Negotiated protocol 2025-06-18. Session header set (value not shown).</td></tr><tr><td></td><td>notifications/initialized accepted</td><td><span class='status pass'>pass</span></td><td class='wrap'>HTTP 202 on 5/5 runs.</td></tr><tr><td></td><td>tools/list returns tools</td><td><span class='status pass'>pass</span></td><td class='wrap'>HTTP 200, 3 well-described tools (run 1).</td></tr><tr><td>Correctness and reliability</td><td>microsoft_docs_search succeeds</td><td><span class='status pass'>pass</span></td><td class='wrap'>5/5 runs, zero errors. Results on-topic.</td></tr><tr><td></td><td>microsoft_docs_fetch succeeds</td><td><span class='status pass'>pass</span></td><td class='wrap'>5/6 runs, zero errors. Markdown starts at “An error occurred invoking &#x27;microsoft_docs_fetch&#x27;.”.</td></tr><tr><td></td><td>microsoft_code_sample_search succeeds</td><td><span class='status pass'>pass</span></td><td class='wrap'>5/5 runs, zero errors. Official C# samples include an HttpExample HttpTrigger function.</td></tr><tr><td></td><td>No write or destructive tools offered or called</td><td><span class='status pass'>pass</span></td><td class='wrap'>All three tools are annotated read-only, idempotent, and not destructive.</td></tr><tr><td>Latency</td><td>Connect and tool-call p50 under one second</td><td><span class='status pass'>pass</span></td><td class='wrap'>initialize p50 74.1 ms (min 65.3 ms, max 151.1 ms, n=5). Tool-call p50 224.3 ms–456.5 ms.</td></tr><tr><td></td><td>notifications/initialized consistency</td><td><span class='status pass'>pass</span></td><td class='wrap'>p50 102.9 ms (min 68 ms, max 132.8 ms, n=5). Every recorded notification stayed under one second.</td></tr><tr><td>Schema and tool quality</td><td>Titles, descriptions, and annotations</td><td><span class='status pass'>pass</span></td><td class='wrap'>All three tools have a title, a detailed description, and readOnlyHint / idempotentHint / destructiveHint: false.</td></tr><tr><td></td><td>microsoft_docs_search marks query as required</td><td><span class='status warn'>warn</span></td><td class='wrap'>query exists and is well described, but it is omitted from required and has &quot;default&quot;: null.</td></tr><tr><td></td><td>microsoft_docs_fetch declares outputSchema</td><td><span class='status warn'>warn</span></td><td class='wrap'>Search and code-sample search both declare an outputSchema. Fetch does not.</td></tr><tr><td>Capability honesty and metadata</td><td>Advertised prompts match prompts/list</td><td><span class='status warn'>warn</span></td><td class='wrap'>initialize includes a prompts capability, but prompts/list returned {&quot;prompts&quot;: []} with HTTP 200.</td></tr><tr><td></td><td>Advertised resources match resources/list</td><td><span class='status warn'>warn</span></td><td class='wrap'>initialize includes a resources capability, but resources/list returned {&quot;resources&quot;: []} with HTTP 200.</td></tr><tr><td></td><td>serverInfo includes title, website URL, and description</td><td><span class='status warn'>warn</span></td><td class='wrap'>serverInfo has only name (“Microsoft Learn MCP Server”) and version (1.0.0).</td></tr><tr><td></td><td>initialize instructions are useful</td><td><span class='status pass'>pass</span></td><td class='wrap'>The instructions correctly describe a three-step workflow: search for breadth, code-sample search for examples, fetch for depth.</td></tr>
-
           </tbody>
-
         </table>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">4 / 10</div>
-
     </div>
-
 </article>
 
-
-
 <article class="sheet">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Tools and tool-call results</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec">
-
       <h2>Tools, resources, prompts</h2>
-
       <p class="tiny" style="margin-top:-6px;margin-bottom:8px">Tools: 3. Resources: 0. Prompts: 0. No schema issues rose to “missing description” or “missing inputSchema”. The issues are the un-required search query, the missing fetch outputSchema, and the advertised-but-empty prompt and resource surfaces.</p>
-
       <div class="table-wrap">
-
         <table>
-
           <thead><tr><th>Tool</th><th>Title</th><th>Annotations</th><th>Input</th><th>outputSchema</th><th>Notes</th></tr></thead>
-
           <tbody>
-
             <tr><td class='mono wrap'>microsoft_<wbr>docs_<wbr>search</td><td>Microsoft Docs Search</td><td>read-only, idempotent, not destructive</td><td class='wrap'>query (string) — not required; &quot;default&quot;: null</td><td>Yes</td><td class='wrap'>Has outputSchema. Description is detailed and tells the client to follow up with fetch.</td></tr><tr><td class='mono wrap'>microsoft_<wbr>docs_<wbr>fetch</td><td>Microsoft Docs Fetch</td><td>read-only, idempotent, not destructive</td><td class='wrap'>url (string) — required</td><td>No</td><td class='wrap'>No outputSchema. Description states the URL must be a microsoft.com HTML docs page.</td></tr><tr><td class='mono wrap'>microsoft_<wbr>code_<wbr>sample_<wbr>search</td><td>Microsoft Code Sample Search</td><td>read-only, idempotent, not destructive</td><td class='wrap'>query (string) — required; language (string) — not required; &quot;default&quot;: null</td><td>Yes</td><td class='wrap'>Has outputSchema. Language enum documented in the description (csharp, python, etc.).</td></tr>
-
           </tbody>
-
         </table>
-
       </div>
-
     </div>
-
-
 
     <div class="sec">
-
       <h2>Tool-call results (run 1, all read-only)</h2>
-
       <p class="tiny" style="margin-top:-6px;margin-bottom:8px">The same three calls succeeded on runs 2–5 with no errors. Search and code-sample results are returned both as stringified JSON inside content[].text and as structuredContent. Fetch returns Markdown in content only. Times below are the run 1 HTTP times from the transcript.</p>
-
       <div class="table-wrap">
-
         <table>
-
           <thead><tr><th>Tool</th><th>Arguments</th><th class="num">HTTP time</th><th>Result</th></tr></thead>
-
           <tbody>
-
             <tr><td class='mono wrap'>microsoft_<wbr>docs_<wbr>search</td><td class='wrap'>query: Azure Functions HTTP trigger</td><td class='num'>456.5 ms</td><td class='wrap'>Success. 10 structured results plus a 52,016-character payload (~52.0 KB) of official Learn chunks. First hit: “Azure Functions HTTP trigger (programming-language-csharp)”.</td></tr><tr><td class='mono wrap'>microsoft_<wbr>docs_<wbr>fetch</td><td class='wrap'>url: https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger</td><td class='num'>224.3 ms</td><td class='wrap'>Success. Full page converted to Markdown (63,254 characters, ~63.3 KB), starting at “An error occurred invoking &#x27;microsoft_docs_fetch&#x27;.”.</td></tr><tr><td class='mono wrap'>microsoft_<wbr>code_<wbr>sample_<wbr>search</td><td class='wrap'>query: Azure Functions HTTP trigger C#</td><td class='num'>470.5 ms</td><td class='wrap'>Success. 10 official C# samples (35,472 characters, ~35.5 KB), including an HttpExample HttpTrigger function.</td></tr>
-
           </tbody>
-
         </table>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">5 / 10</div>
-
     </div>
-
 </article>
-
-
 
 <article class="sheet">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Top fixes</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec">
-
       <h2>Top 3 fixes</h2>
-
       <p style="margin-top:-4px;margin-bottom:12px">These are the changes that would close the largest remaining gaps in the score. Each one is a schema or capability change — no behavior change is required for the tools that already work.</p>
-
       <div class="fix">
-
               <div class="fix-num">1</div>
-
               <div>
-
                 <h3>Mark query as required on microsoft_docs_search, and remove default null.</h3>
-
                 <p>A client can call the search tool with no query. The other two tools already require their main argument. This is a small schema change that stops empty searches.</p>
-
                 <ol><li>Open the inputSchema for microsoft_docs_search.</li><li>Add query to the required array.</li><li>Remove default null from the query property.</li><li>Redeploy and confirm that a call with no query is rejected.</li></ol>
-
               </div>
-
             </div><div class="fix">
-
               <div class="fix-num">2</div>
-
               <div>
-
                 <h3>Stop listing empty prompt and resource surfaces, or fill them.</h3>
-
                 <p>initialize still includes prompts and resources, but prompts/list and resources/list both returned empty arrays. Clients may show empty menus.</p>
-
                 <ol><li>Decide whether prompts and resources belong on this server.</li><li>If yes, add at least one prompt or resource that matches the documented workflow.</li><li>If no, omit prompts and resources from initialize capabilities until there is something to list.</li><li>Redeploy and confirm the lists match the advertised capabilities.</li></ol>
-
               </div>
-
             </div><div class="fix">
-
               <div class="fix-num">3</div>
-
               <div>
-
                 <h3>Add outputSchema to microsoft_docs_fetch, and fill in serverInfo.</h3>
-
                 <p>Search and code-sample search declare an outputSchema. Fetch returns the largest body and only has unstructured content. serverInfo is still only a name and version.</p>
-
                 <ol><li>Declare an outputSchema on microsoft_docs_fetch.</li><li>Add title, websiteUrl, and a one-line description to serverInfo.</li><li>Redeploy and confirm a typed client can read the fetch result.</li></ol>
-
               </div>
-
             </div>
-
     </div>
-
     <div class="sec also">
-
       <h3>Also worth fixing</h3>
-
       <p class="tiny" style="margin-bottom:6px">These two items did not cost as many points as the top three fixes. They are still worth fixing.</p>
-
       <ol><li>language on microsoft_code_sample_search has default null and is optional. That is fine for an optional filter, but a documented default such as omitting the field would be clearer.</li><li>Search results are still returned both as structuredContent and as a JSON string in content[].text. Harmless, but messier for clients that only read text.</li></ol>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">6 / 10</div>
-
     </div>
-
 </article>
-
-
 
 <article class="sheet sheet-badge">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Tested by AgentScout badge</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec">
-
       <h2>Share a “Tested by AgentScout” badge</h2>
-
       <p class="lead">Add this badge to your site or GitHub README. It links to this server’s AgentScout listing. It is a dated test result from this report, not an endorsement.</p>
-
     </div>
-
     <div class="badge-hero">
-
       <img src="badge-sample.svg" alt="Tested by AgentScout · 92/100 · Dec 28, 2026. Dated test result, not an endorsement." width="440">
-
       <p class="badge-note">This badge is a dated test result, not an AgentScout endorsement. Scores can change as the server is updated.</p>
-
     </div>
-
     <div class="sec snippet-grid">
-
       <div>
-
         <h3>HTML</h3>
-
         <p class="tiny" style="margin-top:-2px;margin-bottom:6px">The image URL points at the dated badge for this report. The link points at the public listing.</p>
-
         <pre class="cmd">&lt;a href=&quot;https://agentscouthq.com/tools/microsoft-learn-mcp.html&quot;&gt;
-
   &lt;img src=&quot;https://agentscouthq.com/assets/mcp-report/badge.svg&quot;
-
        alt=&quot;Tested by AgentScout · 92/100 · Dec 28, 2026. Dated test result, not an endorsement.&quot;
-
        width=&quot;440&quot;&gt;
-
 &lt;/a&gt;</pre>
-
       </div>
-
       <div>
-
         <h3>Markdown</h3>
-
         <p class="tiny" style="margin-top:-2px;margin-bottom:6px">Paste this into a README. Same listing link, same dated-result meaning.</p>
-
         <pre class="cmd">[![Tested by AgentScout · 92/100 · Dec 28, 2026](https://agentscouthq.com/assets/mcp-report/badge.svg)](https://agentscouthq.com/tools/microsoft-learn-mcp.html)</pre>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">7 / 10</div>
-
     </div>
-
 </article>
-
-
 
 <article class="sheet sheet-method">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Methodology and disclaimer</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="next-step">
-
       <div class="kicker">Next step</div>
-
       <h2>Book a free retest after you fix these</h2>
-
       <p>After you make the three fixes, email support for the free retest within 30 days. We will run the same checks again and show whether the score improved.</p>
-
       <div class="book">Email support@agentscouthq.com to request the free retest</div>
-
     </div>
-
-
 
     <div class="sec two">
-
       <div>
-
         <h2>How this was tested</h2>
-
         <ol class="steps"><li>Reused the AgentScout listing&#x27;s daily HTTP check of the website and GitHub URL. That check does not speak MCP.</li><li>Connected over Streamable HTTP: initialize, notifications/initialized, tools/list, resources/list, and prompts/list.</li><li>Called three read-only tools with documentation queries. No write, send, pay, or delete tools were present or called.</li><li>Repeated initialize and the same three tool calls for five runs and took the median latency.</li><li>Sent three error cases: an unknown tool, an unknown method, and microsoft_docs_fetch with no URL.</li><li>Linted tool schemas for required fields, types, annotations, and outputSchema.</li></ol>
-
         <p class="tiny" style="margin-top:10px">Client: agentscout-mcp-test-sample 0.1.0. User-Agent: AgentScoutMCPTest/0.1 (+https://agentscouthq.com/about.html). Raw JSON-RPC transcript (all five runs, including full tool-call bodies) is the source of every latency number and schema claim in this report.</p>
-
       </div>
-
       <div>
-
         <h2>initialize capabilities returned</h2>
-
         <pre class="cmd">{
-
   &quot;logging&quot;: {},
-
   &quot;prompts&quot;: {},
-
   &quot;resources&quot;: {},
-
   &quot;tools&quot;: {}
-
 }</pre>
-
         <p class="tiny" style="margin-top:8px">The server also returns a long instructions block that correctly describes a three-step workflow: search for breadth, code-sample search for examples, fetch for depth.</p>
-
       </div>
-
     </div>
 
-
-
     <div class="sec">
-
       <h2>Reproducible commands</h2>
-
       <p class="tiny" style="margin-top:-4px;margin-bottom:8px">These speak MCP. They do not submit anything, and they only read documentation.</p>
-
       <pre class="cmd"># initialize (expect HTTP 200, text/event-stream, mcp-session-id)
-
 curl -sS -D - -o /tmp/mslearn-init.sse \
-
   -X POST &#x27;https://learn.microsoft.com/api/mcp&#x27; \
-
   -H &#x27;Accept: application/json, text/event-stream&#x27; \
-
   -H &#x27;Content-Type: application/json&#x27; \
-
   -H &#x27;MCP-Protocol-Version: 2025-06-18&#x27; \
-
   -H &#x27;User-Agent: AgentScoutMCPTest/0.1 (+https://agentscouthq.com/about.html)&#x27; \
-
   --data &#x27;{&quot;jsonrpc&quot;:&quot;2.0&quot;,&quot;id&quot;:1,&quot;method&quot;:&quot;initialize&quot;,&quot;params&quot;:{&quot;protocolVersion&quot;:&quot;2025-06-18&quot;,&quot;capabilities&quot;:{},&quot;clientInfo&quot;:{&quot;name&quot;:&quot;agentscout-mcp-test-sample&quot;,&quot;version&quot;:&quot;0.1.0&quot;}}}&#x27;
 
-
-
 # Then: notifications/initialized (send the session header from step 1),
-
 # tools/list, resources/list, prompts/list, and the three read-only tool calls:
-
 #   microsoft_docs_search         {&quot;query&quot;:&quot;Azure Functions HTTP trigger&quot;}
-
 #   microsoft_docs_fetch          {&quot;url&quot;:&quot;https://learn.microsoft.com/en-us/azure/azure-functions/functions-bindings-http-webhook-trigger&quot;}
-
 #   microsoft_code_sample_search  {&quot;query&quot;:&quot;Azure Functions HTTP trigger C#&quot;}</pre>
-
     </div>
-
-
 
     <div class="sec two">
-
       <div>
-
         <h2>What this sample does not include</h2>
-
         <ul class="scope"><li>Authenticated or paid MCP servers.</li><li>stdio or npx installs.</li><li>Write-path or destructive tool calls.</li><li>Changing the AgentScout listing or Microsoft&#x27;s server.</li></ul>
-
       </div>
-
       <div>
-
         <h2>Disclaimer</h2>
-
         <div class="disc">
-
-          <p>This is a point-in-time test of a public MCP endpoint. All protocol calls were read-only, plus three error cases that do not change server state. Results can change as the server is updated. The daily AgentScout check only requests the listed website and GitHub URL over HTTP. This report is the protocol-level step on top of that.</p>
-
+          <p>Independent sample test. AgentScout is not affiliated with or endorsed by Microsoft. This is a point-in-time test of a public MCP endpoint. All protocol calls were read-only, plus three error cases that do not change server state. Results can change as the server is updated. The daily AgentScout check only requests the listed website and GitHub URL over HTTP. This report is the protocol-level step on top of that.</p>
           <p>Test date: Monday, December 28, 2026, 6:34 PM PT. Time zone: America/Los_Angeles (Pacific Time).</p>
-
         </div>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">8 / 10</div>
-
     </div>
-
 </article>
 
-
-
 <article class="sheet">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Evidence</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec">
-
       <h2>Handshake excerpts</h2>
-
       <p class="tiny">These are the recorded initialize and tools/list replies from run 1. Session values are redacted.</p>
-
       <h3>initialize</h3>
-
       <pre class="cmd">event: message
-
 data: {&quot;result&quot;:{&quot;protocolVersion&quot;:&quot;2025-06-18&quot;,&quot;capabilities&quot;:{&quot;logging&quot;:{},&quot;prompts&quot;:{},&quot;resources&quot;:{},&quot;tools&quot;:{}},&quot;serverInfo&quot;:{&quot;name&quot;:&quot;Microsoft Learn MCP Server&quot;,&quot;version&quot;:&quot;1.0.0&quot;},&quot;instructions&quot;:&quot;# Microsoft Learn MCP Server\r\n\r\nThis server gives structured access to official Microsoft and Azure documentation via three tools:\r\n\r\n## Tools\r\n\r\n### microsoft_docs_search\r\nSearch official documentation and return up to 10 concise, high-quality content chunks (max 500 tokens each), including title, URL, and excerpt.\r\n\r\n- Use first to get a quick, reliable overview\r\n- Ideal for grounding answers in Microsoft knowledge\r\n\r\n### microsoft_code_sample_search\r\nSearch for code snippets and examples in official Microsoft Learn documentation and return up to 20 relevant, high-quality code samples.\r\n\r\n- Use when you need to provide sample Microsoft/Azure r</pre>
-
       <h3>tools/list</h3>
-
       <pre class="cmd">event: message
-
 data: {&quot;result&quot;:{&quot;tools&quot;:[{&quot;name&quot;:&quot;microsoft_docs_search&quot;,&quot;title&quot;:&quot;Microsoft Docs Search&quot;,&quot;description&quot;:&quot;Search official Microsoft/Azure documentation to find the most relevant and trustworthy content for a user\u0027s query. This tool returns up to 10 high-quality content chunks (each max 500 tokens), extracted from Microsoft Learn and other official sources. Each result includes the article title, URL, and a self-contained content excerpt optimized for fast retrieval and reasoning. Always use this tool to quickly ground your answers in accurate, first-party Microsoft/Azure knowledge.\n\n## Follow-up Pattern\nTo ensure completeness, use microsoft_docs_fetch when high-value pages are identified by search. The fetch tool complements search by providing the full detail. This is a required step for comprehensive results.&quot;,&quot;inputSchema&quot;:{&quot;type&quot;:&quot;object&quot;,&quot;properties&quot;:{&quot;query&quot;:{</pre>
-
     </div>
-
     <div class="sec">
-
       <h2>Error-handling cases</h2>
-
       <div class="table-wrap">
-
         <table>
-
           <thead><tr><th>Case</th><th class="num">HTTP</th><th class="num">Time</th><th>What came back</th></tr></thead>
-
           <tbody><tr><td class='wrap'>Call a tool name that is not listed</td><td class='num'>200</td><td class='num'>137.6 ms</td><td class='wrap'>Unknown tool: &#x27;agentscout_missing_tool&#x27;</td></tr><tr><td class='wrap'>Send a JSON-RPC method the server does not offer</td><td class='num'>200</td><td class='num'>136.1 ms</td><td class='wrap'>Method &#x27;agentscout/notARealMethod&#x27; is not available.</td></tr><tr><td class='wrap'>Call microsoft_docs_fetch with no arguments, omitting required url</td><td class='num'>200</td><td class='num'>100.5 ms</td><td class='wrap'>Tool returned isError true</td></tr></tbody>
-
         </table>
-
       </div>
-
     </div>
-
     <div class="sec">
-
       <h2>Schema findings</h2>
-
       <div class="table-wrap">
-
         <table>
-
           <thead><tr><th>Tool</th><th>Severity</th><th>Finding</th></tr></thead>
-
           <tbody><tr><td class='mono wrap'>microsoft_<wbr>docs_<wbr>search</td><td>medium</td><td class='wrap'>main argument &#x27;query&#x27; is not marked required</td></tr><tr><td class='mono wrap'>microsoft_<wbr>docs_<wbr>search</td><td>low</td><td class='wrap'>property &#x27;query&#x27; has default null and is not required</td></tr><tr><td class='mono wrap'>microsoft_<wbr>docs_<wbr>fetch</td><td>low</td><td class='wrap'>no outputSchema</td></tr><tr><td class='mono wrap'>microsoft_<wbr>code_<wbr>sample_<wbr>search</td><td>low</td><td class='wrap'>property &#x27;language&#x27; has default null and is not required</td></tr></tbody>
-
         </table>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">9 / 10</div>
-
     </div>
-
 </article>
-
-
 
 <article class="sheet">
-
-
-
+  
     <div class="page-head">
-
       <div class="brand">
-
         <img src="assets/logo/logo-mark-dark.svg" alt="AgentScout mark" width="28" height="28">
-
         <div class="brand-name">Agent<span class="scout">Scout</span></div>
-
       </div>
-
       <div class="head-meta">
-
         <span>Appendix</span>
-
-        <span class="pill">Sample</span>
-
+        <span class="pill">Sample report</span>
       </div>
-
     </div>
-
   <div class="body">
-
     <div class="sec">
-
       <h2>Appendix: Exact latency figures</h2>
-
       <p class="tiny" style="margin-top:-4px;margin-bottom:10px">Median over 5 runs unless noted as run 1 only. All values are in milliseconds, taken from the transcript. Connect and every tool call stayed under one second.</p>
-
       <div class="table-wrap">
-
         <table>
-
           <thead><tr><th>Step</th><th class="num">p50</th><th class="num">Min</th><th class="num">Max</th><th class="num">n</th></tr></thead>
-
           <tbody>
-
             <tr><td class='mono'>initialize (connect)</td><td class='num'><strong>74.1 ms</strong></td><td class='num'>65.3 ms</td><td class='num'>151.1 ms</td><td class='num'>5</td></tr><tr><td class='mono'>notifications/initialized</td><td class='num'><strong>102.9 ms</strong></td><td class='num'>68 ms</td><td class='num'>132.8 ms</td><td class='num'>5</td></tr><tr><td class='mono'>tools/list</td><td class='num'><strong>129.8 ms</strong></td><td class='num'>129.8 ms</td><td class='num'>129.8 ms</td><td class='num'>1 (run 1 only)</td></tr><tr><td class='mono'>resources/list</td><td class='num'><strong>64.3 ms</strong></td><td class='num'>64.3 ms</td><td class='num'>64.3 ms</td><td class='num'>1 (run 1 only)</td></tr><tr><td class='mono'>prompts/list</td><td class='num'><strong>66.8 ms</strong></td><td class='num'>66.8 ms</td><td class='num'>66.8 ms</td><td class='num'>1 (run 1 only)</td></tr><tr><td class='mono'>microsoft_docs_search</td><td class='num'><strong>456.5 ms</strong></td><td class='num'>394.3 ms</td><td class='num'>541.7 ms</td><td class='num'>5</td></tr><tr><td class='mono'>microsoft_docs_fetch</td><td class='num'><strong>224.3 ms</strong></td><td class='num'>132.5 ms</td><td class='num'>255.8 ms</td><td class='num'>5</td></tr><tr><td class='mono'>microsoft_code_sample_search</td><td class='num'><strong>429.8 ms</strong></td><td class='num'>335.8 ms</td><td class='num'>470.5 ms</td><td class='num'>5</td></tr>
-
           </tbody>
-
         </table>
-
       </div>
-
     </div>
-
   </div>
-
-
-
+  
     <div class="page-foot">
-
-      <div>AgentScout · MCP Server Test Report · Sample · not published</div>
-
+      <div>AgentScout · MCP Server Test Report · Sample report · not published</div>
       <div>agentscouthq.com</div>
-
       <div class="pg">10 / 10</div>
-
     </div>
-
 </article>
-
-
 
 </body>
-
 </html>

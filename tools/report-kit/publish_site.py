@@ -176,7 +176,7 @@ def product_main(doc: dict, token: str) -> str:
 <li>One free retest of the same server within 30 days after delivery.</li>
 </ul>
 <h2 style="font-size:19px;margin:28px 0 8px">Sample report</h2>
-<p>This sample is Microsoft Learn MCP, tested December 28, 2026. The private page is not in the sitemap. The PDF is the same report.</p>
+<p>This sample is Microsoft Learn MCP, tested December 28, 2026. Independent sample test. AgentScout is not affiliated with or endorsed by Microsoft. The private page is not in the sitemap. The PDF is the same report.</p>
 <p><a href="{esc(sample_page)}">Open the sample report</a> · <a href="{esc(sample_pdf)}">Download the sample PDF</a> · <a href="{esc(sample_page)}evidence.json">Download the sample evidence JSON</a> · <a href="{esc(sample_page)}evidence.csv">Download the sample evidence CSV</a></p>
 <div class="report-pages">{''.join(figures)}</div>
 <h2 style="font-size:19px;margin:28px 0 8px">Tested by AgentScout badge</h2>
