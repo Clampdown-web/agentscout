@@ -10,9 +10,9 @@ Usage:
     --captures captures.json \
     --scorecard sample-scorecard.json \
     --html sample.html \
-    --pdf ../ai-visibility-check-sample-2026-11-11.pdf \
+    --pdf ../ai-visibility-check-sample-2026-12-28.pdf \
     --previews previews \
-    --preview-prefix ../ai-visibility-check-sample-2026-11-11
+    --preview-prefix ../ai-visibility-check-sample-2026-12-28
 """
 from __future__ import annotations
 
