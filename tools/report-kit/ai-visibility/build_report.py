@@ -251,7 +251,7 @@ def build_model(captures: dict, scorecard: dict) -> dict:
         "share": share,
         "third_party": third_party,
         "first_party_hits": first_party_hits,
-        "pages": 9,
+        "pages": 12,
     }
 
 
@@ -300,8 +300,8 @@ def render_cover(m: dict) -> str:
         <li><span class="lbl">Subject</span><span class="val">A curated directory of AI agent tools and MCP servers</span></li>
         <li><span class="lbl">Rivals</span><span class="val">{esc(rivals)}</span></li>
         <li><span class="lbl">Prompts</span><span class="val">{share["n_all"]} buyer questions ({share["n_top"]} marked top). All {share["n_run"]} were run.</span></li>
-        <li><span class="lbl">Surfaces</span><span class="val">AI-answer style web search, plus cited pages we opened. Chat and Perplexity were not run.</span></li>
-        <li><span class="lbl">Baseline</span><span class="val">First dated run. No earlier check to compare against.</span></li>
+        <li><span class="lbl">Surfaces</span><span class="val">Public web search and AI-style search, plus cited pages we opened. Signed-in chat products were not part of this check.</span></li>
+        <li><span class="lbl">Compared with</span><span class="val">{esc(cap.get("prior_run") or "No earlier dated check.")}</span></li>
       </ul>
     </div>
     <div class="score-wrap">
@@ -422,7 +422,7 @@ def render_charts(m: dict) -> str:
           <tbody>{''.join(rows)}</tbody>
         </table>
       </div>
-      <p class="chart-pointer">AgentScout is present on 2 of 9 non-brand prompts, both as recommended, and both from its own pages. Glama is present on 4 of 9 and is the strongest rival in this set. PulseMCP and mcp.so are each present on 4 of 9. There’s An AI For That appears only as the subject of its own comparison query. This is the first dated run, so there is no prior share-of-answer to compare. Exact sources for every prompt are in the appendix.</p>
+      <p class="chart-pointer">These counts come from this run only. Exact sources for every prompt are in the excerpts page and the appendix.</p>
     </div>
     {surfaces_foot(m)}
   </div>
@@ -491,7 +491,7 @@ def render_notes(m: dict) -> str:
     pages = m["pages"]
     blocks = []
     for p in cap["prompts"]:
-        note = PROMPT_NOTES.get(p["id"], p.get("notes") or "")
+        note = p.get("notes") or PROMPT_NOTES.get(p["id"], "")
         rung = (p.get("scores") or {}).get("subject", "absent")
         blocks.append(
             f'''<div class="prompt-note">
@@ -533,7 +533,7 @@ def render_citations(m: dict) -> str:
             "</tr>"
         )
     return f'''<article class="sheet sheet-cites">
-  {page_head("Citation audit", pages, 6)}
+  {page_head("Citation audit", pages, 8)}
   <div class="body">
     <div class="sec">
       <h2>Pages the answers already pull from</h2>
@@ -560,7 +560,7 @@ def render_citations(m: dict) -> str:
       <p>On the headline agent-directory query, Skillful.sh, AgentShortlist, DeepYard, and Fushu were cited. On MCP queries, the official MCP Registry, Smithery, Docker MCP Catalog, MCP.Directory, and MCPVault appeared often. On general AI-directory queries, Futurepedia, Future Tools, Toolify, PoweredByAI, and Product Hunt were recommended. They are part of the landscape, but they were not among the four rivals scored on every prompt.</p>
     </div>
   </div>
-  {page_foot(6, pages)}
+  {page_foot(8, pages)}
 </article>'''
 
 
@@ -580,7 +580,7 @@ def render_fixes(m: dict) -> str:
             </div>''')
     also = "".join(f"<li>{esc(x)}</li>" for x in sc.get("further_improvements") or [])
     return f'''<article class="sheet sheet-fixes">
-  {page_head("Top fixes", pages, 7)}
+  {page_head("Top fixes", pages, 10)}
   <div class="body">
     <div class="sec">
       <h2>Top 5 fixes</h2>
@@ -588,7 +588,7 @@ def render_fixes(m: dict) -> str:
       {''.join(blocks)}
     </div>
   </div>
-  {page_foot(7, pages)}
+  {page_foot(10, pages)}
 </article>'''
 
 
@@ -602,13 +602,14 @@ def render_method(m: dict) -> str:
     also = "".join(f"<li>{esc(x)}</li>" for x in sc.get("further_improvements") or [])
     nxt = sc["next_step"]
     return f'''<article class="sheet sheet-method">
-  {page_head("Methodology and disclaimer", pages, 8)}
+  {page_head("Methodology and disclaimer", pages, 11)}
+
   <div class="body">
     <div class="next-step">
       <div class="kicker">{esc(nxt["title"])}</div>
-      <h2>Book a free retest within 30 days</h2>
+      <h2>Request the free retest within 30 days</h2>
       <p>{esc(nxt["body"])}</p>
-      <div class="book">{esc(nxt["link_label"])}</div>
+      <div class="book">{esc(nxt.get("link_label") or "Email support@agentscouthq.com to request the free retest")}</div>
     </div>
 
     <div class="sec two">
@@ -641,7 +642,7 @@ def render_method(m: dict) -> str:
       <ol>{also}</ol>
     </div>
   </div>
-  {page_foot(8, pages)}
+  {page_foot(11, pages)}
 </article>'''
 
 
@@ -694,11 +695,11 @@ def render_appendix(m: dict) -> str:
             "</tr>"
         )
     return f'''<article class="sheet sheet-appendix">
-  {page_head("Appendix", pages, 9)}
+  {page_head("Appendix", pages, 12)}
   <div class="body">
     <div class="sec">
       <h2>Appendix: Prompt log</h2>
-      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">Every prompt below was actually run. All ten were checked on November 11, 2026, 2:24–2:26 AM PT, on AI-answer style web search (WebSearch) plus the source links it returned. “Opened” means we fetched the page in this check and searched it for an AgentScout mention. Nothing in this table was invented.</p>
+      <p class="tiny" style="margin-top:-2px;margin-bottom:5px">Every prompt below was actually run. All ten were checked on {esc(m["scorecard"]["tested_display"])}, on public web search and AI-style search plus the source links it returned. “Opened” means we fetched the page in this check and searched it for an AgentScout mention. Nothing in this table was invented.</p>
       <div class="table-wrap">
         <table>
           <thead><tr><th class="num">#</th><th>Prompt</th><th>Status</th><th>Answer sources</th><th>Pages opened</th></tr></thead>
@@ -706,6 +707,65 @@ def render_appendix(m: dict) -> str:
         </table>
       </div>
     </div>
+    </div>
+  </div>
+  {page_foot(12, pages)}
+</article>'''
+
+
+def _excerpt_blocks(prompts: list[dict]) -> str:
+    blocks = []
+    for p in prompts:
+        srcs = "; ".join((s.get("url") or "").replace("https://", "") for s in (p.get("sources") or []))
+        blocks.append(
+            f'''<div class="prompt-note">
+        <h3><span class="qn">{p["id"]}.</span>“{esc(p["prompt"])}”</h3>
+        <p>{esc(p.get("synthesis") or "")}</p>
+        <p class="tiny">Sources: {esc(srcs)}</p>
+      </div>'''
+        )
+    return "".join(blocks)
+
+
+def render_excerpts(m: dict, prompts: list[dict], page: int, title: str) -> str:
+    pages = m["pages"]
+    return f'''<article class="sheet">
+  {page_head("Answer excerpts", pages, page)}
+  <div class="body">
+    <div class="sec">
+      <h2>{esc(title)}</h2>
+      <p class="tiny">These are the saved syntheses from this run. They are excerpts, not a claim about signed-in chat products.</p>
+      {_excerpt_blocks(prompts)}
+    </div>
+  </div>
+  {page_foot(page, pages)}
+</article>'''
+
+
+def render_facts(m: dict) -> str:
+    cap = m["captures"]
+    pages = m["pages"]
+    rows = []
+    for row in cap.get("fact_checks") or []:
+        rows.append(
+            "<tr>"
+            f"<td class='wrap'>{esc(row.get('claim'))}</td>"
+            f"<td class='wrap'>{esc(row.get('site'))}</td>"
+            f"<td>{esc(row.get('result'))}</td>"
+            "</tr>"
+        )
+    return f'''<article class="sheet">
+  {page_head("Fact checks", pages, 9)}
+  <div class="body">
+    <div class="sec">
+      <h2>Claims checked against the live site</h2>
+      <p class="tiny">Each row compares a statement from the brand answer with the public AgentScout pages on the check date.</p>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Claim in the answer</th><th>What the site showed</th><th>Result</th></tr></thead>
+          <tbody>{''.join(rows)}</tbody>
+        </table>
+      </div>
     </div>
   </div>
   {page_foot(9, pages)}
@@ -728,7 +788,10 @@ def render_html(m: dict, web: dict | None = None) -> str:
         render_charts(m),
         render_questions(m),
         render_notes(m),
+        render_excerpts(m, m["captures"]["prompts"][:5], 6, "Buyer questions 1 to 5"),
+        render_excerpts(m, m["captures"]["prompts"][5:], 7, "Buyer questions 6 to 10"),
         render_citations(m),
+        render_facts(m),
         render_fixes(m),
         render_method(m),
         render_appendix(m),
@@ -754,7 +817,9 @@ def render_html(m: dict, web: dict | None = None) -> str:
     if web.get("pdf_href"):
         webbar = (
             '<p class="webbar"><span>Private AgentScout report</span>'
-            f'<a href="{esc(web["pdf_href"])}">Download PDF</a></p>\n'
+            f'<a href="{esc(web["pdf_href"])}">Download PDF</a>'
+            '<a href="evidence.json">Evidence JSON</a>'
+            '<a href="evidence.csv">Evidence CSV</a></p>\n'
         )
     return f'''<!DOCTYPE html>
 <html lang="en">
@@ -770,6 +835,26 @@ def render_html(m: dict, web: dict | None = None) -> str:
 </body>
 </html>
 '''
+
+
+def write_evidence(captures: dict, scorecard: dict, dest: Path) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "subject": captures.get("subject"),
+        "checked_display": captures.get("checked_display"),
+        "prompts": captures.get("prompts"),
+        "fact_checks": captures.get("fact_checks"),
+        "score": scorecard.get("score"),
+        "top_fixes": scorecard.get("top_fixes"),
+    }
+    (dest / "evidence.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lines = ["prompt_id,prompt,subject_rung,synthesis"]
+    for p in captures.get("prompts") or []:
+        synthesis = (p.get("synthesis") or "").replace(",", ";").replace("\n", " ")
+        rung = (p.get("scores") or {}).get("subject", "")
+        prompt = (p.get("prompt") or "").replace(",", ";")
+        lines.append(f"{p.get('id')},{prompt},{rung},{synthesis}")
+    (dest / "evidence.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def render_previews(pdf_path: Path, preview_dir: Path, copy_prefix: Path | None = None) -> list[Path]:
@@ -815,7 +900,12 @@ def render_pdf(html_path: Path, pdf_path: Path) -> None:
         uri,
     ]
     print("Rendering PDF:", " ".join(cmd), file=sys.stderr)
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True, timeout=45)
+    except subprocess.TimeoutExpired:
+        if not pdf_path.is_file() or pdf_path.stat().st_size < 1000:
+            raise
+        print(f"Chrome did not exit after writing {pdf_path}; keeping the PDF.", file=sys.stderr)
     print(f"Wrote {pdf_path} ({pdf_path.stat().st_size} bytes)", file=sys.stderr)
 
 
@@ -831,6 +921,8 @@ def main(argv=None) -> int:
                    help="Also copy previews to PREFIX-page-N.png and delete stale ones.")
     p.add_argument("--robots", default=None,
                    help="Optional robots meta, for the print sample kept in the repo.")
+    p.add_argument("--evidence-dir", type=Path, default=None,
+                   help="Write evidence.json and evidence.csv from the captures.")
     args = p.parse_args(argv)
 
     captures = load_json(args.captures)
@@ -841,6 +933,8 @@ def main(argv=None) -> int:
     args.html.parent.mkdir(parents=True, exist_ok=True)
     args.html.write_text(html_out)
     print(f"Wrote {args.html} ({args.html.stat().st_size} bytes)", file=sys.stderr)
+    if args.evidence_dir:
+        write_evidence(captures, scorecard, args.evidence_dir)
 
     if args.pdf:
         render_pdf(args.html, args.pdf)

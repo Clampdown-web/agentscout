@@ -67,9 +67,10 @@ class VisibilityPriceTest(unittest.TestCase):
         self.assertNotIn("noindex", page[:2500])
         self.assertIn("styles.css?v=", page)
         self.assertIn("ai-visibility-check.css?v=", page)
-        self.assertIn("ChatGPT", page)
-        self.assertIn("Perplexity", page)
-        self.assertIn("Google AI Overviews", page)
+        self.assertIn("web search and AI-style search", page)
+        self.assertNotIn("ChatGPT", page)
+        self.assertNotIn("Perplexity", page)
+        self.assertIn("Delivered within 2 business days", page)
 
     def test_private_sample_is_noindex_and_absent_from_the_sitemap(self):
         report = ROOT / "r" / SAMPLE / "index.html"
@@ -82,7 +83,10 @@ class VisibilityPriceTest(unittest.TestCase):
         self.assertIn("default-src 'self'", html)
         self.assertIn("#0A0A0B", (ROOT / "assets" / "ai-visibility-report" / "report.css").read_text(encoding="utf-8"))
         self.assertIn("#FF8A3D", html)
-        self.assertEqual(len(re.findall(r'class="sheet\b', html)), 9)
+        self.assertGreaterEqual(len(re.findall(r'class="sheet\b', html)), 9)
+        self.assertNotIn("Chat and Perplexity were not run", html)
+        pages = list((ROOT / "assets" / "ai-visibility-report" / "previews").glob("page-*.png"))
+        self.assertEqual(len(pages), len(re.findall(r'class="sheet\b', html)))
         self.assertIn("G-TGDXK5F13D", html)
         sitemap = "".join(p.read_text(encoding="utf-8") for p in sorted(ROOT.glob("sitemap*.xml")))  # Dec 10 split: index + section files
         self.assertNotIn(f"/r/{SAMPLE}", sitemap)

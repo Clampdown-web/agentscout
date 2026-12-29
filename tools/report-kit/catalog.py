@@ -30,6 +30,15 @@ def selling(product: dict, doc: dict) -> tuple[int, str]:
     return int(product["price"]), product["checkout_url"]
 
 
+def delivery_promise(product: dict | None = None, doc: dict | None = None) -> str:
+    """One field per report. Change it in the report JSON, not in page copy."""
+    if product and product.get("delivery_promise"):
+        return str(product["delivery_promise"])
+    if doc and doc.get("delivery_promise"):
+        return str(doc["delivery_promise"])
+    return "Delivered within 2 business days"
+
+
 def _deliverables(product_id: str) -> list[str]:
     if product_id == "ai-visibility":
         return [
@@ -79,5 +88,6 @@ def catalog_entries(doc: dict | None = None) -> list[dict]:
             "page_url": page,
             "description": product["blurb"],
             "deliverables": _deliverables(product_id),
+            "delivery_promise": delivery_promise(product, source),
         })
     return rows

@@ -184,9 +184,16 @@ def schema_issues(tools):
                 issues.append({"tool": name, "issue": f"property '{pname}' has no description", "severity": "low"})
             if not pschema.get("type") and not pschema.get("anyOf") and not pschema.get("$ref") and not pschema.get("oneOf"):
                 issues.append({"tool": name, "issue": f"property '{pname}' has no type", "severity": "medium"})
+            looks_main = pname.lower() in {"query", "q", "url", "id", "name", "path", "text"}
+            if looks_main and pname not in required:
+                issues.append({"tool": name, "issue": f"main argument '{pname}' is not marked required", "severity": "medium"})
+            if pschema.get("default", "__missing__") is None and pname not in required:
+                issues.append({"tool": name, "issue": f"property '{pname}' has default null and is not required", "severity": "low"})
         for r in required:
             if r not in props:
                 issues.append({"tool": name, "issue": f"required '{r}' not in properties", "severity": "high"})
+        if not t.get("outputSchema"):
+            issues.append({"tool": name, "issue": "no outputSchema", "severity": "low"})
         # annotate annotations
         ann = t.get("annotations") or {}
         if t.get("name") and not ann and "readOnlyHint" not in t:
@@ -293,14 +300,83 @@ def run_once(call_plan=None, do_lists=True):
             is_err = True
         call_results.append({"name": name, "arguments": args, "entry_index": len(c.transcript) - 1, "error": is_err, "ms": e["http_ms"]})
 
+    error_cases = []
+    if do_lists:
+        error_cases = run_error_cases(c, tools)
+
     meta = {
         "init": init_res,
         "lists": lists,
         "call_plan": plan,
         "call_results": call_results,
+        "error_cases": error_cases,
         "session": "[redacted]" if c.session else None,
     }
     return c, timings, errors, meta, init_res
+
+
+def _error_summary(entry):
+    res = result_of(entry)
+    rpc = None
+    is_error = None
+    if isinstance(res, dict) and res.get("_rpc_error"):
+        rpc = res["_rpc_error"]
+    elif isinstance(res, dict):
+        is_error = bool(res.get("isError"))
+    return {
+        "http_status": entry.get("http_status"),
+        "http_ms": entry.get("http_ms"),
+        "transport_error": entry.get("error"),
+        "rpc_error": rpc,
+        "isError": is_error,
+        "preview": (entry.get("raw_preview") or "")[:400],
+    }
+
+
+def run_error_cases(client, tools):
+    """Read-only error probes. Never calls a write, send, pay, or delete tool."""
+    cases = []
+    unknown = client.call("tools/call", {"name": "agentscout_missing_tool", "arguments": {}}, timeout=20)
+    cases.append({
+        "id": "unknown_tool",
+        "label": "Call a tool name that is not listed",
+        "request": {"name": "agentscout_missing_tool", "arguments": {}},
+        **_error_summary(unknown),
+    })
+    unknown_method = client.call("agentscout/notARealMethod", {}, timeout=20)
+    cases.append({
+        "id": "unknown_method",
+        "label": "Send a JSON-RPC method the server does not offer",
+        "request": {"method": "agentscout/notARealMethod"},
+        **_error_summary(unknown_method),
+    })
+    target = None
+    for tool in tools or []:
+        name = tool.get("name") or ""
+        if WRITEISH.search(name):
+            continue
+        schema = tool.get("inputSchema") or {}
+        required = schema.get("required") or []
+        if required:
+            target = (name, required[0])
+            break
+    if target:
+        name, field = target
+        missing = client.call("tools/call", {"name": name, "arguments": {}}, timeout=20)
+        cases.append({
+            "id": "missing_required",
+            "label": f"Call {name} with no arguments, omitting required {field}",
+            "request": {"name": name, "arguments": {}},
+            "omitted": field,
+            **_error_summary(missing),
+        })
+    else:
+        cases.append({
+            "id": "missing_required",
+            "label": "No listed read-only tool declared a required argument, so this case was not run",
+            "skipped": True,
+        })
+    return cases
 
 
 def p50(vals):
@@ -404,6 +480,7 @@ def main(argv=None):
             {**r, "response_summary": summarize_content(r.get("entry_index"))}
             for r in (meta1.get("call_results") or [])
         ],
+        "error_cases": meta1.get("error_cases") or [],
         "transcript_run1": c1.transcript,
         "transcripts_extra_runs": extra_transcripts,
     }

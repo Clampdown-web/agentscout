@@ -59,6 +59,15 @@ def p50_bar_tone(p50: float) -> str:
     return "pass"
 
 
+def _excerpt(transcript: dict, method: str) -> str:
+    for entry in transcript.get("transcript_run1") or []:
+        req = entry.get("request") or {}
+        if req.get("method") == method:
+            preview = entry.get("raw_preview") or json.dumps(entry.get("messages") or [], ensure_ascii=False)
+            return preview[:900]
+    return ""
+
+
 def build_model(transcript: dict, scorecard: dict) -> dict:
     timings = transcript["timings_ms"]
     target = transcript["target"]
@@ -289,9 +298,10 @@ def build_model(transcript: dict, scorecard: dict) -> dict:
         {
             "group": "Latency",
             "check": "notifications/initialized consistency",
-            "status": "warn",
+            "status": "pass" if notif["max"] < 1000 else "warn",
             "evidence": f"p50 {fmt_ms(notif['p50'])} (min {fmt_ms(notif['min'])}, max {fmt_ms(notif['max'])}, n={notif['n']}). "
-            f"One outlier at {fmt_ms(notif['max'])} on run 3 (still under one second, HTTP 202).",
+            f"Every recorded notification stayed under one second." if notif["max"] < 1000 else
+            f"p50 {fmt_ms(notif['p50'])} (min {fmt_ms(notif['min'])}, max {fmt_ms(notif['max'])}, n={notif['n']}).",
         },
         {
             "group": "Schema and tool quality",
@@ -314,14 +324,22 @@ def build_model(transcript: dict, scorecard: dict) -> dict:
         {
             "group": "Capability honesty and metadata",
             "check": "Advertised prompts match prompts/list",
-            "status": "fail",
-            "evidence": "initialize advertises prompts.listChanged: true, but prompts/list returned {\"prompts\": []} with HTTP 200.",
+            "status": "warn",
+            "evidence": (
+                "initialize includes a prompts capability, but prompts/list returned {\"prompts\": []} with HTTP 200."
+                if "prompts" in (transcript.get("initialize_capabilities") or {})
+                else "prompts/list returned an empty list."
+            ),
         },
         {
             "group": "Capability honesty and metadata",
             "check": "Advertised resources match resources/list",
-            "status": "fail",
-            "evidence": "initialize advertises resources.listChanged: true, but resources/list returned {\"resources\": []} with HTTP 200.",
+            "status": "warn",
+            "evidence": (
+                "initialize includes a resources capability, but resources/list returned {\"resources\": []} with HTTP 200."
+                if "resources" in (transcript.get("initialize_capabilities") or {})
+                else "resources/list returned an empty list."
+            ),
         },
         {
             "group": "Capability honesty and metadata",
@@ -403,6 +421,10 @@ def build_model(transcript: dict, scorecard: dict) -> dict:
         "protocol": transcript["initialize_protocolVersion"],
         "capabilities": transcript["initialize_capabilities"],
         "errors": transcript.get("errors") or [],
+        "error_cases": transcript.get("error_cases") or [],
+        "schema_issues": transcript.get("schema_issues") or [],
+        "init_excerpt": _excerpt(transcript, "initialize"),
+        "tools_excerpt": _excerpt(transcript, "tools/list"),
         "runs": transcript["runs"],
         "tool_count": transcript["tool_count"],
         "resource_count": transcript["resource_count"],
@@ -427,7 +449,7 @@ def score_ring(score: int, maximum: int) -> str:
           </filter>
         </defs>
         <circle cx="105" cy="105" r="{r}" fill="none" stroke="#2A2F3A" stroke-width="12"/>
-        <circle cx="105" cy="105" r="{r}" fill="none" stroke="#9393FF" stroke-width="12"
+        <circle cx="105" cy="105" r="{r}" fill="none" stroke="#22D3EE" stroke-width="12"
           stroke-linecap="round" stroke-dasharray="{dash:.2f} {gap:.2f}"
           transform="rotate(-90 105 105)" filter="url(#scoreGlow)"/>
       </svg>
@@ -455,7 +477,7 @@ def latency_chart(rows: list[dict]) -> str:
         xx = x(t)
         parts.append(f'<line x1="{xx:.1f}" y1="{top}" x2="{xx:.1f}" y2="{top + row_h * len(rows) - 4}" stroke="#2A2F3A" stroke-width="1"/>')
         parts.append(
-            f'<text x="{xx:.1f}" y="{top + row_h * len(rows) + 12}" fill="#8E97A8" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">{t}</text>'
+            f'<text x="{xx:.1f}" y="{top + row_h * len(rows) + 12}" fill="#A9B0BE" font-size="9" text-anchor="middle" font-family="Inter,system-ui,sans-serif">{t}</text>'
         )
     for i, r in enumerate(rows):
         cy = top + i * row_h + row_h / 2
@@ -471,7 +493,7 @@ def latency_chart(rows: list[dict]) -> str:
         parts.append(f'<line x1="{x1:.1f}" y1="{cy-4}" x2="{x1:.1f}" y2="{cy+4}" stroke="#8E97A8" stroke-width="1.4"/>')
         # p50 bar from 0
         parts.append(
-            f'<rect x="{left}" y="{bar_y}" width="{max(x50-left, 1):.1f}" height="12" rx="3" fill="#9393FF" fill-opacity="0.92"/>'
+            f'<rect x="{left}" y="{bar_y}" width="{max(x50-left, 1):.1f}" height="12" rx="3" fill="#22D3EE" fill-opacity="0.92"/>'
         )
         # p50 marker
         parts.append(f'<circle cx="{x50:.1f}" cy="{cy}" r="3.2" fill="#E8EAF0"/>')
@@ -621,7 +643,7 @@ def logo_mark_svg(x: float, y: float, size: float = 32) -> str:
         f'<g transform="translate({x:.2f} {y:.2f}) scale({s:.4f})">'
         '<circle cx="13.5" cy="13.5" r="9" fill="none" stroke="#ffffff" stroke-width="3"/>'
         '<path d="M20.3 20.3L28 28" stroke="#ffffff" stroke-width="3.2" stroke-linecap="round"/>'
-        '<path d="M13.5 8.2Q14.2 12.8 18.8 13.5Q14.2 14.2 13.5 18.8Q12.8 14.2 8.2 13.5Q12.8 12.8 13.5 8.2Z" fill="#7373ff"/>'
+        '<path d="M13.5 8.2Q14.2 12.8 18.8 13.5Q14.2 14.2 13.5 18.8Q12.8 14.2 8.2 13.5Q12.8 12.8 13.5 8.2Z" fill="#38BDF8"/>'
         "</g>"
     )
 
@@ -649,12 +671,12 @@ def build_badge_svg(score: int, score_max: int, date_label: str) -> str:
     x += _text_width(font500, "Tested by ", size_main)
     chunks.append(_text_paths(font600, "Agent", size_main, x, baseline, "#E8EAF0"))
     x += _text_width(font600, "Agent", size_main)
-    chunks.append(_text_paths(font600, "Scout", size_main, x, baseline, "#7373ff"))
+    chunks.append(_text_paths(font600, "Scout", size_main, x, baseline, "#38BDF8"))
     x += _text_width(font600, "Scout", size_main)
     chunks.append(_text_paths(font500, "  ·  ", size_main, x, baseline, "#8E97A8"))
     x += _text_width(font500, "  ·  ", size_main)
     score_text = f"{score}/{score_max}"
-    chunks.append(_text_paths(font700, score_text, size_score, x, baseline, "#9393FF"))
+    chunks.append(_text_paths(font700, score_text, size_score, x, baseline, "#22D3EE"))
     x += _text_width(font700, score_text, size_score)
     chunks.append(_text_paths(font500, "  ·  ", size_main, x, baseline, "#8E97A8"))
     x += _text_width(font500, "  ·  ", size_main)
@@ -677,11 +699,37 @@ def build_badge_svg(score: int, score_max: int, date_label: str) -> str:
       <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
     </filter>
   </defs>
-  <rect x="1.2" y="1.2" width="{width-2.4:.2f}" height="{height-2.4}" rx="12" fill="#0E1015" stroke="#9393FF" stroke-width="1.6" filter="url(#badgeGlow)"/>
+  <rect x="1.2" y="1.2" width="{width-2.4:.2f}" height="{height-2.4}" rx="12" fill="#0B0D14" stroke="#22D3EE" stroke-width="1.6" filter="url(#badgeGlow)"/>
   {logo}
   {body}
 </svg>
 '''
+
+
+def write_evidence(model: dict, dest: Path) -> None:
+    dest.mkdir(parents=True, exist_ok=True)
+    payload = {
+        "endpoint": model["target"].get("endpoint"),
+        "protocol": model.get("protocol"),
+        "tool_count": model.get("tool_count"),
+        "latency": model.get("latency_rows"),
+        "calls": model.get("call_rows"),
+        "schema_issues": model.get("schema_issues"),
+        "error_cases": model.get("error_cases"),
+        "checks": model.get("checks"),
+    }
+    (dest / "evidence.json").write_text(json.dumps(payload, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    lines = ["kind,name,detail"]
+    for row in model.get("latency_rows") or []:
+        lines.append(f"latency,{row['label']},{row['p50']}")
+    for row in model.get("call_rows") or []:
+        detail = (row.get("note") or "").replace(",", ";")
+        lines.append(f"call,{row['name']},{detail}")
+    for row in model.get("schema_issues") or []:
+        lines.append(f"schema,{row.get('tool')},{(row.get('issue') or '').replace(',', ';')}")
+    for row in model.get("error_cases") or []:
+        lines.append(f"error,{row.get('id')},{(row.get('label') or '').replace(',', ';')}")
+    (dest / "evidence.csv").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
 def write_badge_svg(path: Path, score: int, score_max: int, date_label: str) -> None:
@@ -851,22 +899,23 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
         "This badge is a dated test result, not an AgentScout endorsement. "
         "Scores can change as the server is updated."
     )
+    web = web or {}
+    badge_url = web.get("badge_src") or "https://agentscouthq.com/assets/mcp-report/badge.svg"
     html_snippet = (
         f'<a href="{listing_url}">\n'
-        f'  <img src="(badge image URL added at launch)"\n'
+        f'  <img src="{badge_url}"\n'
         f'       alt="{badge_alt}. Dated test result, not an endorsement."\n'
         f'       width="440">\n'
         f"</a>"
     )
     md_snippet = (
-        f"[![{badge_alt}](badge image URL added at launch)]({listing_url})"
+        f"[![{badge_alt}]({badge_url})]({listing_url})"
     )
     next_step = sc.get("next_step") or {}
     next_title = next_step.get("title") or "Next step"
     next_body = next_step.get("body") or ""
-    next_link = next_step.get("link_label") or "https://agentscouthq.com/ (booking link added at launch)"
+    next_link = next_step.get("link_label") or "Email support@agentscouthq.com to request the free retest"
     whats_great = already_great_line(model)
-    web = web or {}
     sample = bool(sc.get("sample", True))
     pill = "Sample" if sample else "Private"
     foot_note = "Sample · not published" if sample else "Private report"
@@ -982,12 +1031,12 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
   <div class="body">
     <div class="sec card chart-card">
       <h2>Latency (p50, with min–max range)</h2>
-      <p class="chart-note">Median over {model['runs']} runs unless marked n=1 (tools/list, resources/list, and prompts/list were recorded on run 1 only). Connect and every tool call stayed under one second. The bar and dot are p50; the whisker is the observed min–max, in milliseconds from the transcript.</p>
+      <p class="chart-note">Median over {model['runs']} runs unless marked n=1 (tools/list, resources/list, and prompts/list were recorded on run 1 only). The bar and dot are p50; the whisker is the observed min–max, in milliseconds from the transcript.</p>
       {latency_chart(model['latency_rows'])}
       <div class="legend">
-        <span><i class="sw" style="background:#9393FF"></i>p50 bar</span>
+        <span><i class="sw" style="background:#22D3EE"></i>p50 bar</span>
         <span><i class="sw" style="background:#8E97A8"></i>min–max range</span>
-        <span>Scale is 0–600 ms, just above the observed maximum of {fmt_ms(max(r['max'] for r in model['latency_rows']))}.</span>
+        <span>Scale is 0–{600 if max(r['max'] for r in model['latency_rows']) <= 600 else 'the observed maximum'} ms.</span>
       </div>
     </div>
 
@@ -1091,7 +1140,7 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
     <div class="sec snippet-grid">
       <div>
         <h3>HTML</h3>
-        <p class="tiny" style="margin-top:-2px;margin-bottom:6px">The image URL will be filled in at launch. The link already points at the public listing.</p>
+        <p class="tiny" style="margin-top:-2px;margin-bottom:6px">The image URL points at the dated badge for this report. The link points at the public listing.</p>
         <pre class="cmd">{esc(html_snippet)}</pre>
       </div>
       <div>
@@ -1153,6 +1202,60 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
 </article>
 """)
 
+    error_rows = []
+    for case in model.get("error_cases") or []:
+        if case.get("skipped"):
+            error_rows.append(f"<tr><td>{esc(case.get('label'))}</td><td colspan='3'>Not run</td></tr>")
+            continue
+        rpc = case.get("rpc_error") or {}
+        detail = rpc.get("message") if isinstance(rpc, dict) else ""
+        if case.get("isError"):
+            detail = detail or "Tool returned isError true"
+        error_rows.append(
+            f"<tr><td class='wrap'>{esc(case.get('label'))}</td>"
+            f"<td class='num'>{esc(case.get('http_status'))}</td>"
+            f"<td class='num'>{fmt_ms(case.get('http_ms'))}</td>"
+            f"<td class='wrap'>{esc(detail or case.get('preview') or '')}</td></tr>"
+        )
+    schema_rows = "".join(
+        f"<tr><td class='mono wrap'>{ident(row.get('tool'))}</td><td>{esc(row.get('severity'))}</td><td class='wrap'>{esc(row.get('issue'))}</td></tr>"
+        for row in (model.get("schema_issues") or [])
+    ) or "<tr><td colspan='3'>No schema issues recorded.</td></tr>"
+    pages.append(f"""
+<article class="sheet">
+  {header("Evidence")}
+  <div class="body">
+    <div class="sec">
+      <h2>Handshake excerpts</h2>
+      <p class="tiny">These are the recorded initialize and tools/list replies from run 1. Session values are redacted.</p>
+      <h3>initialize</h3>
+      <pre class="cmd">{esc(model.get("init_excerpt") or "No initialize excerpt in the transcript.")}</pre>
+      <h3>tools/list</h3>
+      <pre class="cmd">{esc(model.get("tools_excerpt") or "No tools/list excerpt in the transcript.")}</pre>
+    </div>
+    <div class="sec">
+      <h2>Error-handling cases</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Case</th><th class="num">HTTP</th><th class="num">Time</th><th>What came back</th></tr></thead>
+          <tbody>{''.join(error_rows) or '<tr><td colspan="4">No error cases in this transcript.</td></tr>'}</tbody>
+        </table>
+      </div>
+    </div>
+    <div class="sec">
+      <h2>Schema findings</h2>
+      <div class="table-wrap">
+        <table>
+          <thead><tr><th>Tool</th><th>Severity</th><th>Finding</th></tr></thead>
+          <tbody>{schema_rows}</tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+  __FOOTER__
+</article>
+""")
+
     pages.append(f"""
 <article class="sheet">
   {header("Appendix")}
@@ -1197,7 +1300,9 @@ curl -sS -D - -o /tmp/mslearn-init.sse \\
     if web.get("pdf_href"):
         webbar = (
             '<p class="webbar"><span>Private AgentScout test report</span>'
-            f'<a href="{esc(web["pdf_href"])}">Download PDF</a></p>\n'
+            f'<a href="{esc(web["pdf_href"])}">Download PDF</a>'
+            '<a href="evidence.json">Evidence JSON</a>'
+            '<a href="evidence.csv">Evidence CSV</a></p>\n'
         )
 
     return f"""<!DOCTYPE html>
@@ -1235,7 +1340,12 @@ def render_pdf(html_path: Path, pdf_path: Path) -> None:
         uri,
     ]
     print("Rendering PDF:", " ".join(cmd), file=sys.stderr)
-    subprocess.run(cmd, check=True)
+    try:
+        subprocess.run(cmd, check=True, timeout=45)
+    except subprocess.TimeoutExpired:
+        if not pdf_path.is_file() or pdf_path.stat().st_size < 1000:
+            raise
+        print(f"Chrome did not exit after writing {pdf_path}; keeping the PDF.", file=sys.stderr)
     print(f"Wrote {pdf_path} ({pdf_path.stat().st_size} bytes)", file=sys.stderr)
 
 
@@ -1251,6 +1361,8 @@ def main(argv=None) -> int:
                    help="Directory for page-N.png previews (pdftoppm). Requires --pdf.")
     p.add_argument("--preview-prefix", type=Path, default=None,
                    help="Also copy previews to PREFIX-page-N.png and delete stale ones.")
+    p.add_argument("--evidence-dir", type=Path, default=None,
+                   help="Write evidence.json and evidence.csv from the transcript.")
     args = p.parse_args(argv)
 
     transcript = load_json(args.transcript)
@@ -1261,6 +1373,8 @@ def main(argv=None) -> int:
     html_out = render_html(model)
     args.html.parent.mkdir(parents=True, exist_ok=True)
     args.html.write_text(html_out)
+    if args.evidence_dir:
+        write_evidence(model, args.evidence_dir)
     print(f"Wrote {args.html} ({args.html.stat().st_size} bytes)", file=sys.stderr)
     if args.pdf:
         render_pdf(args.html, args.pdf)

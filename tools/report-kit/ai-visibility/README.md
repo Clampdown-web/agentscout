@@ -35,7 +35,7 @@ python3 build_report.py \
    - Brand search (10)
    - Third-party citations (16) — the customer’s own pages do not count
 8. **Build** with `build_report.py` as above, pointing `--captures`, `--scorecard`, `--html`, `--pdf`, and `--previews` at the customer files. Always also produce page PNGs; some phones cannot preview the PDF in chat.
-9. **Do not publish, email, or change the customer’s site** as part of the check. The booking link on the next-step page stays a clearly marked placeholder until a live path exists.
+9. **Do not publish, email, or change the customer’s site** as part of the check. The next step is an email to support for the free retest within 30 days. Do not invent a booking URL.
 
 ## Inputs
 
