@@ -193,7 +193,7 @@ SOURCE_OUTPUTS = {
     "build_free_tools.py": ("free-tools/", "free-tools.html", "free-tools-rest.html", "sitemap.xml"),
     "build_leaderboard.py": ("leaderboard/", "sitemap.xml"),
     "build_search.py": ("search/", "sitemap.xml"),
-    "build_sponsor.py": ("submit.html",),
+    "build_sponsor.py": ("submit.html", "sponsor.html"),
     "build_redirects.py": ("tools/", "categories/", "tasks/", "s/", "best/", "news/", "compare/", "bot-templates/", "r/", "sitemap.xml"),
     "build_status.py": ("mcp/", "sitemap.xml"),
     "build_landing.py": ("s/", "for/", "sitemap.xml"),

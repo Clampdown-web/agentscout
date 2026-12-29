@@ -129,6 +129,14 @@ PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
         ["python3", "scripts/guardrails/proof_pack_pages.py"],
         ["bot-store"],
     ),
+    # build_og.py stamps share tags onto existing pages. A change that only
+    # drops the retired sponsor card must not rewrite those pages. The proof
+    # re-runs stamp_share_tags and requires the committed HTML to stay
+    # byte-identical. argv[0] contains "scripts/", so the search-index hook stays off.
+    "build_og.py": (
+        ["python3", "scripts/guardrails/proof_og_stamp.py"],
+        ["*.html", "data/detail.tpl"],
+    ),
 }
 PROOF_TIMEOUT_SECONDS = 300
 
