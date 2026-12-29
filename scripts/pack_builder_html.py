@@ -133,7 +133,14 @@ def pack_section_html() -> str:
 
     prepare_packs()
     cards = public_cards()
+    from pack_pages import _public_pack_text
+
     for card in cards:
+        card["heuristics"] = [_public_pack_text(rule) for rule in card["heuristics"]]
+        card["routines"] = [
+            {**routine, "prompt": _public_pack_text(routine["prompt"])}
+            for routine in card["routines"]
+        ]
         card["testedOn"] = tested_line(card["slug"])
         card["worksWith"] = works_with_for_zip(ROLE_ZIP / f"{card['slug']}.zip")
         card["startHere"] = GUIDE_LINE

@@ -49,9 +49,9 @@
 </section>
 <section class="pack-block">
 <h2>Trained Judgment Rules &amp; Heuristics</h2>
-<ul class="pack-rules"><li>Every note includes the payment link and the invoice number.</li><li>Tone climbs with age: upcoming, polite, firm, owner. It does not start at a threat.</li><li>A written dispute pauses the ladder.</li><li>Late fees exist only when the contract says so.</li><li>Buckets are current, 1-30, 31-60, 61-90, and older.</li><li>Past 30 days, {{YOUR_OWNER_NAME}} sees the note before it goes out.</li></ul>
+<ul class="pack-rules"><li>Every note includes the payment link and the invoice number.</li><li>Tone climbs with age: upcoming, polite, firm, owner. It does not start at a threat.</li><li>A written dispute pauses the ladder.</li><li>Late fees exist only when the contract says so.</li><li>Buckets are current, 1-30, 31-60, 61-90, and older.</li><li>Past 30 days, the owner sees the note before it goes out.</li></ul>
 <h2>Scheduled routines</h2>
-<ul class="pack-routines"><li><b>Dunning draft queue</b> <code>0 9 * * 1-5</code><p>Draft today&#x27;s receivable notes for {{YOUR_COMPANY}}. Do not send.</p></li><li><b>Weekly AR aging</b> <code>0 9 * * 1</code><p>Produce the aging buckets and the total open receivable.</p></li><li><b>Thursday 30+ day &amp; disputed invoice review</b> <code>0 14 * * 4</code><p>Compile 30+ day overdue accounts and paused disputed invoices for {{YOUR_OWNER_NAME}} at {{YOUR_COMPANY}}. Do not send.</p></li></ul>
+<ul class="pack-routines"><li><b>Dunning draft queue</b> <code>0 9 * * 1-5</code><p>Draft today&#x27;s receivable notes for your company. Do not send.</p></li><li><b>Weekly AR aging</b> <code>0 9 * * 1</code><p>Produce the aging buckets and the total open receivable.</p></li><li><b>Thursday 30+ day &amp; disputed invoice review</b> <code>0 14 * * 4</code><p>Compile 30+ day overdue accounts and paused disputed invoices for the owner at your company. Do not send.</p></li></ul>
 </section>
 <h2>What you get</h2>
 <table class="pack-spec">
