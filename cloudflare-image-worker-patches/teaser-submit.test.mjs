@@ -115,25 +115,55 @@ describe("teaser requests", { concurrency: false }, () => {
       assert.equal(record.report, "mcp");
       assert.equal(record.email, "maker@example.com");
       assert.equal(record.fulfill, "Email a basic score and one finding.");
-      assert.equal(sent.length, 2);
+      assert.equal(sent.length, 1);
+      assert.equal(TEASER_NOTIFY_TO, "support@agentscouthq.com");
       assert.equal(sent[0].to, TEASER_NOTIFY_TO);
       assert.equal(sent[0].subject, TEASER_SUBJECT);
-      assert.equal(sent[1].to, "maker@example.com");
-      assert.match(sent[1].text, /basic score and one finding/);
-      assert.match(sent[1].text, /2 business days/);
+      assert.match(sent[0].text, /Requester email: maker@example.com/);
+      assert.equal(sent.some((message) => message.to === "maker@example.com"), false);
+      assert.deepEqual(result.body, {
+        ok: true,
+        type: "teaser",
+        key,
+        report: "mcp",
+        emailSent: true,
+        receiptSent: false,
+        delivery: "Delivered within 2 business days",
+      });
       assert.equal(/instant result/.test(sent[0].text), false);
     });
   });
 
   test("valid AI visibility teaser stores a domain", async () => {
     const kv = fakeKv();
+    const sent = [];
     await withSiteverify(siteverifyOk, async () => {
       const body = teaserBody({ report: "visibility", target: "https://www.Example.com/path" });
-      const result = await handleTeaserSubmit(body, kv, Date.now(), null, turnstileEnv(), post(body));
+      const result = await handleTeaserSubmit(body, kv, Date.now(), async (message) => { sent.push(message); }, turnstileEnv(), post(body));
       assert.equal(result.status, 200);
+      assert.deepEqual(sent.map((message) => message.to), ["support@agentscouthq.com"]);
+      assert.equal(sent.some((message) => message.to === body.email), false);
       const record = JSON.parse([...kv.store.values()][0].value);
       assert.equal(record.report, "visibility");
       assert.equal(record.target, "example.com");
+    });
+  });
+
+  test("support notification failure still stores the request and sends no requester email", async () => {
+    const kv = fakeKv();
+    const attempts = [];
+    await withSiteverify(siteverifyOk, async () => {
+      const body = teaserBody();
+      const result = await handleTeaserSubmit(body, kv, Date.now(), async (message) => {
+        attempts.push(message.to);
+        throw new Error("mail unavailable");
+      }, turnstileEnv(), post(body));
+      assert.equal(result.status, 200);
+      assert.equal(result.body.ok, true);
+      assert.equal(result.body.emailSent, false);
+      assert.equal(result.body.receiptSent, false);
+      assert.equal(kv.store.size, 1);
+      assert.deepEqual(attempts, ["support@agentscouthq.com"]);
     });
   });
 

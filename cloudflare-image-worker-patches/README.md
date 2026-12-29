@@ -202,8 +202,9 @@ or the visibility check, and this change adds no mail provider or secret.
 
 A valid request is stored under `teaser:<uuid>` in the same submissions KV as
 tool listings (90-day TTL) and emailed to `support@agentscouthq.com` with
-subject `Free teaser request`. The requester also gets a receipt that the
-basic score and one finding will be emailed within 2 business days. The team
+subject `Free teaser request`. The requester gets no automatic confirmation
+email; the sales page confirms the request and says that a basic score and one
+finding will be emailed within 2 business days. The team
 fulfills the teaser from that inbox.
 
 Copy `teaser-submit.js` next to `prompt-submit.js`. In `handleSubmit`, before

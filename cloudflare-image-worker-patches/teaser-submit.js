@@ -15,7 +15,8 @@ import { verifyTurnstileFailClosed } from "./security.js";
  * not add a mail provider or secret. A valid request is stored in the same
  * submissions KV as tool listings (`teaser:` keys) and forwarded to
  * support@agentscouthq.com so the team can email a basic score and one
- * finding within 2 business days.
+ * finding within 2 business days. The requester gets no automatic confirmation
+ * email; the page itself confirms the request.
  *
  * Turnstile is fail-closed here. protect() verifies teaser tokens even when
  * TURNSTILE_ENABLED is unset, then sets TEASER_TURNSTILE_OK so this module
@@ -168,22 +169,6 @@ export function buildTeaserNotificationEmail(record, key) {
   return { to: TEASER_NOTIFY_TO, subject: TEASER_SUBJECT, text: textBody, html };
 }
 
-export function buildTeaserReceiptEmail(record) {
-  const label = reportLabel(record.report);
-  const textBody = [
-    `We received your free teaser request for the ${label}.`,
-    `Target: ${record.target}`,
-    "We will email a basic score and one finding within 2 business days.",
-    "This is not an instant result.",
-    "Questions: support@agentscouthq.com",
-  ].join("\n");
-  const html = `<p>We received your free teaser request for the ${escapeHtml(label)}.</p>`
-    + `<p>Target: ${escapeHtml(record.target)}</p>`
-    + "<p>We will email a basic score and one finding within 2 business days. This is not an instant result.</p>"
-    + "<p>Questions: support@agentscouthq.com</p>";
-  return { to: record.email, subject: "AgentScout teaser request received", text: textBody, html };
-}
-
 function newId() {
   if (typeof crypto !== "undefined" && typeof crypto.randomUUID === "function") {
     return crypto.randomUUID();
@@ -239,19 +224,12 @@ export async function handleTeaserSubmit(body, kv, now = Date.now(), mailer = nu
     return { handled: true, status: 503, body: { error: "Teaser storage is not configured." } };
   }
   let emailSent = false;
-  let receiptSent = false;
   if (typeof mailer === "function") {
     try {
       await mailer(buildTeaserNotificationEmail(validated.record, key));
       emailSent = true;
     } catch {
       emailSent = false;
-    }
-    try {
-      await mailer(buildTeaserReceiptEmail(validated.record));
-      receiptSent = true;
-    } catch {
-      receiptSent = false;
     }
   }
   return {
@@ -263,7 +241,7 @@ export async function handleTeaserSubmit(body, kv, now = Date.now(), mailer = nu
       key,
       report: validated.record.report,
       emailSent,
-      receiptSent,
+      receiptSent: false,
       delivery: TEASER_DELIVERY,
     },
   };
