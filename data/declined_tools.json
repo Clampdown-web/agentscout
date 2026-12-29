@@ -637,5 +637,68 @@
     ],
     "declined_on": "2026-12-28",
     "reason": "face/performer swap policy"
+  },
+  {
+    "slug": "creamclip",
+    "name": "CreamClip",
+    "domains": [
+      "creamclip.com"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "uncensored AI video generator for mature content; adult or NSFW content generators not listed"
+  },
+  {
+    "slug": "seed3d3",
+    "name": "Seed3D3",
+    "domains": [
+      "seed3d3.org"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "unofficial third-party tool using ByteDance Seed3D model branding"
+  },
+  {
+    "slug": "passumi",
+    "name": "Passumi",
+    "domains": [
+      "passumi.com"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "timed mock-exam practice site, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "geardex",
+    "name": "GearDex",
+    "domains": [
+      "geardex.app"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "photography business management platform, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "heyapis",
+    "name": "HeyAPIs",
+    "domains": [
+      "heyapis.com"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "model reseller gateway"
+  },
+  {
+    "slug": "learn-credit-repair",
+    "name": "Learn Credit Repair",
+    "domains": [
+      "learncreditrepair.org"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "credit repair training and certification course, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "yes-ai",
+    "name": "Yes AI",
+    "domains": [
+      "yesai.su"
+    ],
+    "declined_on": "2026-12-28",
+    "reason": "third-party AI model API reseller"
   }
 ]

@@ -24,6 +24,7 @@ Exit 1 prints every failure. Exit 0 means the pull request passed.
 
 from __future__ import annotations
 
+import json
 import os
 import re
 import subprocess
@@ -316,6 +317,41 @@ def additions_today(repo: Path, main_ref: str, today: date) -> tuple[list[str], 
     return added, None
 
 
+def declined_list_failures(repo: Path, base: str | None, head: str) -> list[str]:
+    # Future declines may be appended alone; earlier declines must remain.
+    path = "data/declined_tools.json"
+
+    def slugs(raw: str | None) -> list[str] | None:
+        if raw is None:
+            return None
+        try:
+            rows = json.loads(raw)
+        except json.JSONDecodeError:
+            return None
+        if not isinstance(rows, list):
+            return None
+        result = []
+        for row in rows:
+            if not isinstance(row, dict) or not isinstance(row.get("slug"), str) or not row["slug"].strip():
+                return None
+            result.append(row["slug"])
+        return result
+
+    new = slugs(_blob(repo, head, path))
+    if new is None:
+        return [f"{path} must be a list of declined tools, each with a slug."]
+    if len(new) != len(set(new)):
+        return [f"{path} contains duplicate declined tool slugs."]
+    old_raw = _blob(repo, base, path)
+    if old_raw is not None:
+        old = slugs(old_raw)
+        if old is None:
+            return [f"Could not read the previous {path} to verify that earlier declines remain."]
+        if new[:len(old)] != old:
+            return [f"{path} removes, renames, or reorders an earlier declined tool. Append new declines at the end."]
+    return []
+
+
 def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: date) -> list[str]:
     rows, diff_error = _name_status(repo, base, head)
     if diff_error:
@@ -409,6 +445,8 @@ def evaluate(repo: Path, base: str, head: str, body: str, main_ref: str, today: 
     _already, history_error = additions_today(repo, main_ref, today)
     if new_indexable and history_error:
         failures.append(history_error)
+    if "data/declined_tools.json" in changed:
+        failures.extend(declined_list_failures(repo, sitemap_base, head))
     failures.extend(lint_listing_copy.failures(repo, base, head))
     failures.extend(lint_seo_terms.failures(repo, base, head))
     failures.extend(listing_quality_gate.blocking_messages(repo, base, head))

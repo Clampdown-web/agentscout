@@ -40,7 +40,7 @@ Runs are serialized. The workflow concurrency group lets one refresh run at a ti
 
 ## Declined submissions
 
-A maker submission that was declined stays out of the catalog. Append one object to `data/declined_tools.json` (`slug`, `name`, `domains`, `declined_on`, `reason`). The next build skips a tool whose slug, name (any case), or website domain matches, and logs a `DECLINED:` line. `python3 scripts/check_declined.py` exits non-zero if that tool is still in `tools.json` or on a real `tools/*.html` page. A redirect stub is not a listing.
+A maker submission that was declined stays out of the catalog. Append one object to `data/declined_tools.json` (`slug`, `name`, `domains`, `declined_on`, `reason`). The next build skips a tool whose slug, name (any case), or website domain matches, and logs a `DECLINED:` line. `python3 scripts/check_declined.py` exits non-zero if that tool is still in `tools.json` or on a real `tools/*.html` page. A redirect stub is not a listing. For tools that were never listed, append the new entry directly to `data/declined_tools.json`; no page, sitemap, or test-list change is needed. Existing declined entries must remain.
 
 ## Morning pipeline
 

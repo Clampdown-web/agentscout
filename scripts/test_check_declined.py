@@ -95,9 +95,10 @@ class CheckDeclinedTest(unittest.TestCase):
 
     def test_seed_lists_the_declines(self):
         rows = json.loads((ROOT / "data" / "declined_tools.json").read_text(encoding="utf-8"))
-        self.assertEqual(
-            [row["slug"] for row in rows],
-            [
+        slugs = [row["slug"] for row in rows]
+        # Existing declines must stay, in order. Future declines can be
+        # appended to data/declined_tools.json alone.
+        expected = [
                 "affine", "scanmysaas", "valuedge", "ai-character-swap", "airapvideomk", "tilla",
                 "webdrift-website-assistant", "common-ground", "onehop",
                 "sipplay", "autroly", "kling-4-0", "happywanai", "happy-wan-app", "happywanhub",
@@ -118,8 +119,10 @@ class CheckDeclinedTest(unittest.TestCase):
                 "legislatureiq", "media-coverage-iq",
                 "dibbi", "autocat", "runwhere", "ideatoshort",
                 "muse-video", "deep-face-cam", "visomaster",
-            ],
-        )
+                "creamclip", "seed3d3", "passumi", "geardex", "heyapis", "learn-credit-repair", "yes-ai",
+        ]
+        self.assertEqual(slugs[:len(expected)], expected)
+        self.assertEqual(len(slugs), len(set(slugs)), "duplicate declined tool slugs")
         by_slug = {row["slug"]: row for row in rows}
         self.assertEqual(by_slug["affine"]["domains"], ["affine.pro"])
         self.assertEqual(by_slug["scanmysaas"]["domains"], ["scanmysaas.com"])
