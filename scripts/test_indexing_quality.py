@@ -42,6 +42,7 @@ def test_sitemap_drop():
     assert not X.sitemap_drop(B + "best/cognee-alternatives.html")
     assert not X.sitemap_drop(B + "best/langchain-alternatives.html")
     assert X.sitemap_drop(B + "sponsor.html")
+    assert X.sitemap_drop(B + "r/r43ay13wYZLIK8LsX9Oe_CMy/")
     assert not X.sitemap_drop(B + "news.html")
     assert not X.sitemap_drop(B + "news/")
     assert not X.sitemap_drop(B + "news/2026/11/")
@@ -93,7 +94,14 @@ def test_honest_titles():
 
 
 def _locs(path):
-    return re.findall(r"<loc>([^<]+)</loc>", Path(path).read_text(encoding="utf-8"))
+    text = Path(path).read_text(encoding="utf-8")
+    if "<sitemapindex" in text:
+        locs = []
+        for loc in re.findall(r"<loc>([^<]+)</loc>", text):
+            name = loc.rsplit("/", 1)[-1]
+            locs.extend(re.findall(r"<loc>([^<]+)</loc>", (ROOT / name).read_text(encoding="utf-8")))
+        return locs
+    return re.findall(r"<loc>([^<]+)</loc>", text)
 
 
 def _head(path):
@@ -125,10 +133,12 @@ def check_built_tree():
     print(f"built-tree sitemap ok: {len(locs)} locs, {len(stories)} story pages, {len(nonkept)} non-kept alternatives, "
           f"20/20 kept alternatives, sponsor out, {len(hubs)} monthly hubs")
 
-    assert not (ROOT / "sponsor.html").exists(), "sponsor.html should not be published"
+    sponsor = (ROOT / "sponsor.html").read_text(encoding="utf-8")
+    assert 'name="robots" content="noindex, follow"' in sponsor, "sponsor.html must stay noindex"
+    assert 'http-equiv="refresh" content="0; url=/submit.html"' in sponsor
     story_files = sorted(p for p in (ROOT / "news").glob("*/*/*.html") if p.name != "index.html")
     assert story_files, "no built news story pages found"
-    bad = [str(p.relative_to(ROOT)) for p in story_files if _noindex(p)]
+    bad = [str(p.relative_to(ROOT)) for p in story_files if _noindex(p) and 'http-equiv="refresh"' not in _head(p)]
     assert not bad, f"story pages still noindex: {bad[:5]}"
     alt_files = sorted((ROOT / "best").glob("*-alternatives.html"))
     bad = [str(p.relative_to(ROOT)) for p in alt_files if _noindex(p) and 'http-equiv="refresh"' not in _head(p)]

@@ -23,9 +23,11 @@ STATE = {"followers": {"clampdown19": 10, "agentscouthq": 2, "as_of": "2026-12-0
          "mcp_live": {"count": 5, "as_of": "2026-12-01"}, "visits": {"avg7": 400, "as_of": "2026-12-01"}}
 
 def _real_page():
-    """sponsor.html is unpublished; /sponsor.html redirects to submit.html."""
+    """sponsor.html is a noindex redirect stub to submit.html."""
     root = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")
-    assert not os.path.exists(os.path.join(root, "sponsor.html"))
+    stub = open(os.path.join(root, "sponsor.html"), encoding="utf-8").read()
+    assert 'http-equiv="refresh" content="0; url=/submit.html"' in stub
+    assert 'name="robots" content="noindex, follow"' in stub
     redirects = open(os.path.join(root, "_redirects"), encoding="utf-8").read()
     assert "/sponsor.html /submit.html 301" in redirects
     return open(os.path.join(root, "submit.html"), encoding="utf-8").read()

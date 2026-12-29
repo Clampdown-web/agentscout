@@ -1,6 +1,6 @@
 """Standing recheck (Oct 18, 2026): run after every build and before every commit. Exit 1 if any check fails.
 Checks: duplicates (scripts/dedupe_check.py), off-topic share per list page (scripts/check_relevance.py --strict),
-logos (scripts/check_logos.py, when present), no sideways scroll on phones (scripts/check_overflow.py), sponsor.html stays unpublished and /sponsor.html redirects to submit.html, listing quality (scripts/guards/listing_quality_gate.py, docs/LISTING_RULES.md). Stripe links stay."""
+logos (scripts/check_logos.py, when present), no sideways scroll on phones (scripts/check_overflow.py), sponsor.html is a noindex redirect to submit.html, listing quality (scripts/guards/listing_quality_gate.py, docs/LISTING_RULES.md). Stripe links stay."""
 import subprocess,sys,os,re
 os.chdir(os.path.dirname(os.path.dirname(os.path.abspath(__file__))))
 def run(name,cmd):
@@ -21,9 +21,10 @@ sub=open("submit.html").read() if os.path.exists("submit.html") else ""; sm=open
 stripe_ok=('buy.stripe.com/3cIaEY6T15hlfJr135e7m0e' in sub and 'buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00' in sub and 'buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01' in sub)
 redirect_ok="/sponsor.html /submit.html 301" in redirects
 in_sitemap=bool(re.search(r"<loc>[^<]*sponsor\.html</loc>", sm))
-gone=not os.path.exists("sponsor.html")
-ok=gone and (not in_sitemap) and stripe_ok and redirect_ok
-print(f"[{'ok' if ok else 'FAIL'}] sponsor page removed: gone={gone}, in sitemap={in_sitemap}, stripe_links={stripe_ok}, redirect={redirect_ok}")
+stub=open("sponsor.html").read() if os.path.exists("sponsor.html") else ""
+stub_ok=('http-equiv="refresh" content="0; url=/submit.html"' in stub and 'name="robots" content="noindex, follow"' in stub and "location.replace('/submit.html')" in stub)
+ok=stub_ok and (not in_sitemap) and stripe_ok and redirect_ok
+print(f"[{'ok' if ok else 'FAIL'}] sponsor redirect stub: stub={stub_ok}, in sitemap={in_sitemap}, stripe_links={stripe_ok}, redirect={redirect_ok}")
 if not ok:
     print("RECHECK FAILED: sponsor")
     sys.exit(1)

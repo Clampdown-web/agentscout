@@ -566,8 +566,13 @@ def stripe_file_problems(root: Path) -> list[str]:
     store = _read(root, "bot-store/index.html")
     templates = _read(root, "bot-templates/index.html")
     problems = []
-    if (root / "sponsor.html").is_file():
-        problems.append("sponsor.html is still published")
+    sponsor = root / "sponsor.html"
+    if not sponsor.is_file():
+        problems.append("sponsor.html redirect stub is missing")
+    else:
+        html = sponsor.read_text(encoding="utf-8", errors="replace")
+        if 'name="robots" content="noindex, follow"' not in html or "/submit.html" not in html:
+            problems.append("sponsor.html is not the noindex redirect to submit.html")
     if not acp:
         problems.append(".well-known/acp.json is missing")
     for label, url in DIRECTORY_STRIPE.items():

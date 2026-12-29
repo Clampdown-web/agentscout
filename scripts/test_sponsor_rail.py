@@ -18,8 +18,12 @@ assert taken == {}, taken
 assert all(not s["url"] and not s["logo"] for s in cfg["slots"])
 
 css = open("styles.css").read()
-# Pricing lives on submit.html. /sponsor.html is a Cloudflare 301, not a published page.
-assert not os.path.exists("sponsor.html")
+# Pricing lives on submit.html. /sponsor.html is a noindex HTML redirect; _redirects keeps the Cloudflare 301.
+_sponsor = open("sponsor.html").read()
+assert 'http-equiv="refresh" content="0; url=/submit.html"' in _sponsor
+assert 'rel="canonical" href="https://agentscouthq.com/submit.html"' in _sponsor
+assert 'name="robots" content="noindex, follow"' in _sponsor
+assert "location.replace('/submit.html')" in _sponsor
 assert "/sponsor.html /submit.html 301" in open("_redirects").read()
 assert "sp-tape-pulse" not in css
 # TASK-67: 46px top-rail space reserved from first paint (no refresh jump),
@@ -285,8 +289,9 @@ before = open("submit.html").read()
 build_sponsor_rail.refresh()
 assert open("submit.html").read() == before
 import build_sponsor
-assert not hasattr(build_sponsor, "write_redirect")
-assert not os.path.exists("sponsor.html")
+assert hasattr(build_sponsor, "write_sponsor_redirect")
+assert os.path.exists("sponsor.html")
+assert 'name="robots" content="noindex, follow"' in open("sponsor.html").read()
 os.environ["NO_PAGEFIND"] = "1"
 import build_tasks
 before_policy = open("ad-policy.html").read()

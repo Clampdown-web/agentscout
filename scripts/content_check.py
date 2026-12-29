@@ -247,12 +247,23 @@ def _hidden_slugs(root: Path) -> set[str]:
 def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
     """Every tools.json page is indexable and listed, except Kagi Search (id 5699).
 
-    sponsor.html is not published. News, alternatives,
-    redirects, search, and other non-tool pages are not checked here.
+    sponsor.html is a noindex redirect to submit.html and must stay out of the sitemap.
+    News, alternatives, redirects, search, and other non-tool pages are not checked here.
     """
     bad: list[str] = []
-    if (root / "sponsor.html").is_file():
-        bad.append("sponsor.html is still published")
+    sponsor = root / "sponsor.html"
+    if not sponsor.is_file():
+        bad.append("sponsor.html redirect stub is missing")
+    else:
+        html = sponsor.read_text(encoding="utf-8", errors="replace")
+        if 'http-equiv="refresh" content="0; url=/submit.html"' not in html:
+            bad.append("sponsor.html is missing the submit.html refresh")
+        if 'rel="canonical" href="https://agentscouthq.com/submit.html"' not in html:
+            bad.append("sponsor.html canonical must point at submit.html")
+        if 'name="robots" content="noindex, follow"' not in html:
+            bad.append("sponsor.html must stay noindex, follow")
+        if "location.replace('/submit.html')" not in html:
+            bad.append("sponsor.html is missing the submit.html location.replace")
     if f"{SITE}sponsor.html" in sitemap:
         bad.append("sitemap includes sponsor.html")
     kagi = "kagi-search"

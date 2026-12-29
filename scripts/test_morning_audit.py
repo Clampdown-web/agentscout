@@ -80,6 +80,15 @@ def _fixture(tools: int = 2, mcp: int = 1) -> Path:
             + "</body></html>"
         )
         _write(tmp, rel, page)
+    _write(
+        tmp,
+        "sponsor.html",
+        '<!doctype html><html><head><meta http-equiv="refresh" content="0; url=/submit.html">'
+        '<link rel="canonical" href="https://agentscouthq.com/submit.html">'
+        '<meta name="robots" content="noindex, follow"><title>Moved · AgentScout</title>'
+        "<script>location.replace('/submit.html')</script></head>"
+        '<body><p>Pricing now lives on <a href="/submit.html">submit.html</a>.</p></body></html>',
+    )
     _write(tmp, "styles.css", CSS)
     _write(tmp, "app.js", APP)
     _write(tmp, "categories.json", json.dumps(["coding", "other"]))
@@ -386,7 +395,9 @@ class EntrypointTest(unittest.TestCase):
 
     def test_sponsor_page_is_not_published(self):
         self.assertEqual(morning_audit.FROZEN_NAV_PAGES, set())
-        self.assertFalse((ROOT / "sponsor.html").exists())
+        stub = (ROOT / "sponsor.html").read_text(encoding="utf-8")
+        self.assertIn('name="robots" content="noindex, follow"', stub)
+        self.assertIn("/submit.html", stub)
         self.assertEqual(morning_audit.frozen_nav_problems(ROOT), [])
         problems = morning_audit.stripe_file_problems(ROOT)
         self.assertFalse(any("sponsor.html" in item for item in problems), problems)

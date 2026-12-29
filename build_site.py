@@ -1,7 +1,7 @@
 """Generates use-case tags, slugs and static detail pages from tools.json."""
 import subprocess as _sp,sys as _sys; _sp.run([_sys.executable,'scripts/update_latest_issue.py'])  # newsletter Latest issue (Oct 20 2026)
 import os
-# Pricing lives on submit.html. sponsor.html is not published. The exit hook
+# Pricing lives on submit.html. /sponsor.html is a noindex redirect stub. The exit hook
 # refreshes saved audience stats, the submit rail, and the homepage/menu cards.
 import atexit as _atx_sp
 def _restore_sponsor():

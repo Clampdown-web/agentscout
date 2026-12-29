@@ -1,5 +1,5 @@
 """Badges section, comparison pages, badges page and sitemap. Called from build_site.py."""
-import json,re,datetime
+import json,re,datetime,os
 import pacific
 import atexit as _ax0
 def _pf_last():
@@ -176,11 +176,38 @@ def indexable_extra_urls():
             if _seo._launch_indexable(rel):
                 out.append(B + rel)
     return out
+def _sitemap_file_for(u):
+    """Local HTML path for a sitemap URL, or None when the URL is not a site page."""
+    if not u.startswith(B):
+        return None
+    rel = u[len(B):]
+    if rel in ("", "/"):
+        return "index.html"
+    if rel.endswith("/"):
+        return rel + "index.html"
+    return rel
+
 def sitemap_drop(u):
-    """True when a URL must not appear in sitemap.xml: the retired sponsor.html path.
-    News stories, monthly hubs, and alternatives pages stay. Redirect stubs are
-    left out by the writers that emit them, not by this filter."""
-    return u==B+"sponsor.html"
+    """True when a URL must not appear in sitemap.xml.
+
+    Always drops the sponsor.html redirect. Also drops a URL whose HTML file is
+    noindex or a meta-refresh stub, and drops /r/ private reports. Missing files
+    stay the caller's problem so unit tests can pass fixture URLs. News stories,
+    monthly hubs, and alternatives pages stay.
+    """
+    if u == B + "sponsor.html" or u.rstrip("/") == B + "sponsor.html":
+        return True
+    path = _sitemap_file_for(u)
+    if not path:
+        return False
+    if path == "r" or path.startswith("r/"):
+        return True
+    if not os.path.isfile(path):
+        return False
+    head = open(path, encoding="utf-8", errors="replace").read(4000)
+    if 'name="robots" content="noindex' in head or 'http-equiv="refresh"' in head:
+        return True
+    return False
 NOINDEX_TAG='<meta name="robots" content="noindex,follow">'
 def add_noindex(html):
     """Insert a noindex,follow robots meta after <head>; idempotent (TASK-18)."""
@@ -447,6 +474,9 @@ def split_sitemap_sections(root="."):
     locs=[u for u,_ in entries]
     if B+"sponsor.html" in locs: raise SystemExit("split_sitemap_sections: sponsor.html must stay out of the sitemap")
     if B+"tools/kagi-search.html" in locs: raise SystemExit("split_sitemap_sections: Kagi Search must stay out of the sitemap")
+    entries=[(loc,lm) for loc,lm in entries if not sitemap_drop(loc)]
+    locs=[u for u,_ in entries]
+    if any("/r/" in u for u in locs): raise SystemExit("split_sitemap_sections: private /r/ reports must stay out of the sitemap")
     by={name:[] for name,_ in SITEMAP_SECTIONS}
     for loc,lm in entries: by[sitemap_section_for_url(loc)].append((loc,lm))
     counts={}

@@ -1,6 +1,6 @@
 """Shared live metrics (`api/metrics.json`) + reusable 5-tier package cards for submit.html.
-Pricing and submissions live on submit.html. /sponsor.html is not generated; Cloudflare
-Pages `_redirects` sends that path to submit.html."""
+Pricing and submissions live on submit.html. /sponsor.html is a noindex redirect stub
+to submit.html. GitHub Pages ignores `_redirects`, so the HTML stub is what visitors hit."""
 import json, html, os, glob, re
 from datetime import datetime
 import pacific
@@ -266,12 +266,31 @@ def live_metrics_script(d="", catalog=True):
         f'fetch("{d}api/metrics.json",{{cache:"no-cache"}}).then(function(r){{return r.ok?r.json():null}}).then(function(m){{if(!m)return;if(m.tools_count)setAll("[data-live-tools]",fmt(m.tools_count));if(m.tools_count)setAll("[data-live-tools-k]",fmt(floorK(m.tools_count))+"+");if(m.mcp_servers_count)setAll("[data-live-mcp]",fmt(m.mcp_servers_count));if(m.categories_count)setAll("[data-live-cats]",fmt(m.categories_count));if(m.indexed_pages_count)setAll("[data-live-pages]",fmt(m.indexed_pages_count));if(m.indexed_pages_count)setAll("[data-live-pages-k]",fmt(floorK(m.indexed_pages_count))+"+");if(m.x_clampdown19_followers)setAll("[data-live-clampdown]",fmt(m.x_clampdown19_followers)+"+");if(m.x_combined_followers)setAll("[data-live-x-followers]",fmt(m.x_combined_followers)+"+");if(m.pageviews_30d)setAll("[data-live-pv30]",fmt(m.pageviews_30d)+"+");if(m.weekly_page_views)setAll("[data-live-pv7]",fmt(m.weekly_page_views)+"+");if(m.updated_display)setAll("[data-live-updated]",m.updated_display);}}).catch(function(){{}});{tail}}})()</script>'
     )
 
+SPONSOR_REDIRECT_HTML = """<!doctype html>
+<html lang="en"><head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="refresh" content="0; url=/submit.html">
+<link rel="canonical" href="https://agentscouthq.com/submit.html">
+<meta name="robots" content="noindex, follow">
+<title>Moved · AgentScout</title>
+<script>location.replace('/submit.html')</script>
+</head><body>
+<p>Pricing now lives on <a href="/submit.html">submit.html</a>.</p>
+</body></html>
+"""
+
+
+def write_sponsor_redirect():
+    """Keep the GitHub Pages stub. A rebuild must not delete it or turn it into a listing page."""
+    open("sponsor.html", "w", encoding="utf-8").write(SPONSOR_REDIRECT_HTML)
+
+
 def build(t):
-    # Pricing cards are written by build_tasks.submit_page. This builder only
-    # refreshes api/metrics.json and must not write sponsor.html.
+    # Pricing cards are written by build_tasks.submit_page. This builder
+    # refreshes api/metrics.json and rewrites the /sponsor.html redirect stub.
     load_metrics(t)
-    if os.path.exists("sponsor.html"):
-        os.remove("sponsor.html")
+    write_sponsor_redirect()
     return
 
 
