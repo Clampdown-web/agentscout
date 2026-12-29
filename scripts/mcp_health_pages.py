@@ -46,6 +46,14 @@ CADENCE_FALLBACK = (
     "This is the initialize + tools/list probe, updated daily around 7:15 AM Pacific, "
     "separate from the link check around 7 AM PT."
 )
+_HANDSHAKE_OLD = re.compile(
+    r"Handshake check: .*?separate from the link check around 7 AM PT\.",
+    re.S,
+)
+_HANDSHAKE_NEW = re.compile(
+    r"Handshake check: .*?failed\.(?: This is the initialize \+ tools/list probe\.)?",
+    re.S,
+)
 
 
 def _quiet_builder_hooks() -> None:
@@ -154,10 +162,11 @@ def rewrite_document(
 
     text = resp_re.sub(resp_sub, text)
 
-    if sentence and cadence:
-        pattern = re.compile(r"Handshake check: .*?" + re.escape(cadence), re.S)
+    if sentence:
         # A lambda keeps a "\1" in generated text from being read as a backreference.
-        text = pattern.sub(lambda _match: sentence, text)
+        text = _HANDSHAKE_OLD.sub(lambda _match: sentence, text)
+        if sentence not in text:
+            text = _HANDSHAKE_NEW.sub(lambda _match: sentence, text)
 
     if home_html and not escaped and _HAND_ROW.search(text):
         text = _HAND_ROW.sub(lambda _match: home_html, text, count=1)
@@ -212,7 +221,7 @@ def rebuild_pages(root: Path) -> dict:
     servers = mrr.summary_servers(root, reload=True)
     sentence = bac.handshake_sentence(path=str(summary_path))
     home_html = bac.handshake_home_html(path=str(summary_path))
-    cadence = bac.HANDSHAKE_CADENCE
+    cadence = bac.HANDSHAKE_CADENCE or CADENCE_FALLBACK
     sitemap_path = root / "sitemap.xml"
     before_sitemap = sitemap_path.read_text(encoding="utf-8") if sitemap_path.is_file() else ""
     changed = 0

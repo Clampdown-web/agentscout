@@ -114,9 +114,11 @@ def slot_card(cfg, s):
             f"Sponsor%20Rail%20Slot%20{s['id']}%20(%24{price}%2Fmonth)"
         )
         extra = ""
+    import build_counts
+    pages = build_counts.exact_pages((build_counts.load() or {}).get("pages_sitemap") or build_counts.sitemap_count())
     points = "".join(
         f"<li>{p}</li>" for p in (
-            "Sitewide rail on 7,600+ pages",
+            f"Sitewide rail on {pages:,} pages",
             "Same-day review + 7-day pin",
             "FAQPage schema &amp; pros/cons",
             "Dual X account post: founder &amp; AgentScout",

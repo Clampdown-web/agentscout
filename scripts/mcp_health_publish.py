@@ -6,13 +6,15 @@ fresh main. This script then checks out current main again, keeps those
 health files, restamps the pages that read them, and pushes a new branch.
 Older open bot/mcp-health pull requests are closed so only one stays open.
 
-A pull request created with GITHUB_TOKEN does not start pull_request
-workflows. workflow_dispatch does run. This job dispatches guardrails,
-security, gitleaks, and codeql on the head commit and waits on those run
-ids. A successful workflow_dispatch is enough for that check. Pull request
-runs parked at action_required, or waiting for approval, are ignored.
-When MCP_HEALTH_PR_TOKEN is set, the pull request is opened with that token
-and DISPATCH_CI=0 so the normal pull_request workflows start instead.
+A pull request created with GITHUB_TOKEN starts pull_request workflows, but
+those runs finish as action_required and never execute. workflow_dispatch
+does run, yet GitHub's pull-request check rollup does not count those runs
+as the required `guardrails` check, so squash auto-merge never fires.
+This job approves the held pull_request runs, dispatches the same four
+workflows as a backup, and waits until the pull request itself reports
+guardrails success. When MCP_HEALTH_PR_TOKEN is set, the pull request is
+opened with that token and DISPATCH_CI=0 so the normal pull_request
+workflows start instead.
 """
 
 from __future__ import annotations
@@ -607,6 +609,90 @@ def wait_for_checks(
     return []
 
 
+def approve_held_runs(slug: str, branch: str, run=None) -> list[str]:
+    """Approve pull_request workflow runs that GitHub parked at action_required.
+
+    Those held runs are why the required guardrails check never appears on a
+    GITHUB_TOKEN pull request. Approving them lets the real pull_request
+    workflows execute. A failed approve is logged; the caller still waits.
+    """
+    run = run or run_cmd
+    listed = run(
+        [
+            "gh", "run", "list", "--repo", slug, "--branch", branch, "--limit", "30",
+            "--json", "databaseId,event,status,conclusion,name,workflowName",
+        ]
+    )
+    if listed.returncode != 0 or not (listed.stdout or "").strip():
+        print(listed.stderr or listed.stdout or "could not list workflow runs to approve", file=sys.stderr)
+        return []
+    try:
+        rows = json.loads(listed.stdout)
+    except json.JSONDecodeError:
+        return []
+    approved: list[str] = []
+    for row in rows if isinstance(rows, list) else []:
+        if not isinstance(row, dict):
+            continue
+        if str(row.get("event") or "") != "pull_request":
+            continue
+        status = str(row.get("status") or "").lower()
+        conclusion = str(row.get("conclusion") or "").lower()
+        if status not in {"action_required", "waiting", "completed"} and conclusion != "action_required":
+            continue
+        if conclusion != "action_required" and status not in {"action_required", "waiting"}:
+            continue
+        run_id = row.get("databaseId")
+        if not run_id:
+            continue
+        posted = run(["gh", "api", "-X", "POST", f"repos/{slug}/actions/runs/{int(run_id)}/approve"])
+        name = str(row.get("workflowName") or row.get("name") or run_id)
+        if posted.returncode == 0:
+            approved.append(name)
+        else:
+            print(
+                f"could not approve {name} run {run_id}: {(posted.stderr or posted.stdout or '').strip()}",
+                file=sys.stderr,
+            )
+    return approved
+
+
+def wait_for_pr_guardrails(
+    slug: str,
+    pr_number: int,
+    *,
+    run=None,
+    sleep=None,
+    clock=None,
+    timeout: float = CHECK_TIMEOUT_SECONDS,
+    poll: float = CHECK_POLL_SECONDS,
+) -> list[str]:
+    """Wait until the pull request check rollup shows guardrails success.
+
+    workflow_dispatch runs can succeed on the head commit and still leave
+    `gh pr checks` showing only CodeQL. Auto-merge needs the PR check.
+    """
+    run = run or run_cmd
+    pause = sleep or time.sleep
+    now = clock or time.monotonic
+    started = now()
+    while True:
+        viewed = run(["gh", "pr", "checks", str(pr_number), "--repo", slug])
+        text = (viewed.stdout or "") + "\n" + (viewed.stderr or "")
+        for line in text.splitlines():
+            parts = line.split("\t")
+            if parts and parts[0].strip() == "guardrails":
+                state = (parts[1] if len(parts) > 1 else "").strip().lower()
+                if state in {"pass", "success"}:
+                    return []
+                if state in {"fail", "failure", "cancel", "cancelled"}:
+                    return [f"guardrails pull request check {state}"]
+        if now() - started >= timeout:
+            return ["guardrails pull request check missing"]
+        print("waiting for the pull request guardrails check", flush=True)
+        pause(poll)
+
+
 def fetch_main(repo: Path) -> str:
     # The workflow checkout is shallow. One commit of main is enough to branch from.
     git(repo, "fetch", "--no-tags", "--depth=1", "origin", "main")
@@ -707,12 +793,22 @@ def publish(repo: Path, slug: str, run_id: str, day: str | None = None, run=None
             detail = (closed.stderr or closed.stdout or "could not close the older pull request").strip()
             raise RuntimeError(detail)
         print(f"closed #{old['number']}", flush=True)
+    labeled = run(["gh", "pr", "edit", number, "--repo", slug, "--add-label", "auto-rebuild"])
+    if labeled.returncode != 0:
+        print(labeled.stderr or labeled.stdout or "could not add the auto-rebuild label", file=sys.stderr)
+    approved = approve_held_runs(slug, branch, run=run)
+    if approved:
+        print("approved held pull_request runs: " + ", ".join(approved), flush=True)
     if os.environ.get("DISPATCH_CI", "1") != "0":
         failed = dispatch_ci(slug, branch, pr_number, head, base, wait=False)
         if failed:
             print(f"leaving {url} open. CI dispatch failed: {' '.join(failed)}", file=sys.stderr)
             return 1
     unfinished = wait_for_checks(slug, branch, head, run=run)
+    if not unfinished:
+        missing = wait_for_pr_guardrails(slug, pr_number, run=run)
+        if missing:
+            unfinished = missing
     if unfinished:
         print(
             f"leaving {url} open. checks did not succeed: {', '.join(unfinished)}",

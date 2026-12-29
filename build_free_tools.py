@@ -178,6 +178,21 @@ document.querySelectorAll("textarea:not([readonly]),select,input").forEach(funct
          ("Are these files production-ready?","They are starter scaffolds. Review them, add real tool code and check each framework's documentation for the latest options.")]
     return wrap("agent-setup-generator","AI agent setup generator","Describe your agent once and get starter config files and system prompts for Claude Code, Codex, Cursor, CrewAI, LangChain and the OpenAI Agents SDK.",inner,faq,js,t)
 
+def browser_tool_pages(root="free-tools"):
+    """Actual AgentScout browser-tool pages: free-tools/*.html excluding index.html."""
+    folder=os.path.join(os.path.dirname(os.path.abspath(__file__)), root) if not os.path.isabs(root) else root
+    if not os.path.isdir(folder):
+        folder=root
+    if not os.path.isdir(folder):
+        return []
+    names=[]
+    for name in sorted(os.listdir(folder)):
+        if name.endswith(".html") and name!="index.html":
+            names.append(name)
+    return names
+def browser_tool_count(root="free-tools"):
+    pages=browser_tool_pages(root)
+    return len(pages) if pages else len(TOOLS)
 def hub_cards(d=""):
     """Cards for the free-tools.html hub (AgentScout's own tools)."""
     return "".join(f'<div class="card tile" style="position:relative"><a class="stretch" href="{d}free-tools/{s}.html" aria-label="{e(n)}"></a><div class="ct"><span class="ico"><span aria-hidden="true">{ic}</span></span><div class="tn"><h3>{e(n)}</h3><div class="badges"><span class="b new">Free</span></div></div></div><p class="hook">{e(desc)}</p></div>' for s,n,desc,ic in TOOLS)

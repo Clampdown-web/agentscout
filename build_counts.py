@@ -324,6 +324,18 @@ def pitch_pages_floor(n):
     return thousand_floor(n)
 
 
+def exact_tools_label(n):
+    return f"{int(n or 0):,} AI agent tools"
+
+
+def exact_mcp_label(n):
+    return f"{int(n or 0):,} MCP servers"
+
+
+def exact_pages(n):
+    return int(n or 0)
+
+
 def hundred_floor(n):
     """Floor used in homepage headlines: 6,007 -> 6,000+, 3,206 -> 3,200+.
 

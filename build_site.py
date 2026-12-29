@@ -646,6 +646,12 @@ build_tasks.sitewide(t)
 import build_seo_new as _bsn; _bsn.bt_rename(); _bsn.unify_all_nav_and_footer(); _bsn.sync_animations(t); _bsn.charset_first()  # charset within first 1024 bytes (Oct 21 2026)
 import build_lovable; build_lovable.run()  # after every tools/*.html rewrite: 25 AI Agent Packs on /tools/lovable.html
 import build_status; build_status.apply(t)  # link-check evidence, status.json, best-page dates already in build_aeo
+# best/mcp-server-directories.html and best/best-mcp-servers-2026.html read status.json.
+# They are first written in build_extras.build(), before this status pass, so rebuild them now.
+import build_best as _bb_late
+_bb_late.mcp_2026_page(t)
+import build_mcp_directories as _bmd_late
+_bmd_late.page()
 import build_seo_trim; build_seo_trim.run(t)  # title<=60 / desc<=156 trims, /best/ index Quick answer, Verification card on every listing (owner-approved Oct 29 2026)
 import build_alt; build_alt.run(t)  # descriptive alt text on tool logos (Search Console playbook, Nov 17 2026)
 import build_title_brand; build_title_brand.run()  # every page <title> keeps ' · AgentScout'; over-cap titles lose description words, never the brand. Fails the build if any title lacks it (owner rule Dec 2 2026)

@@ -397,7 +397,7 @@ def patch_index(recs):
             s = s2
     s = s.replace(
         "AgentScout hosts the index and the short description. The Add button opens the publisher's own listing, repo, or marketplace.",
-        "AgentScout hosts a page for each of the 195 templates, plus this index. The Add button still opens the publisher's own listing, repo, or marketplace.",
+        f"AgentScout hosts a page for each of the {__import__('build_bot_templates').live_bot_template_count()} templates, plus this index. The Add button still opens the publisher's own listing, repo, or marketplace.",
     )
     s = s.replace(
         "Open the template page on this site if there is one, then use Add.",
