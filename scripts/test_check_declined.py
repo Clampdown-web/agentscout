@@ -118,6 +118,7 @@ class CheckDeclinedTest(unittest.TestCase):
                 "legislatureiq", "media-coverage-iq",
                 "dibbi", "autocat", "runwhere", "ideatoshort",
                 "muse-video", "deep-face-cam", "visomaster",
+                "creamclip", "seed3d3", "passumi", "geardex", "heyapis", "learn-credit-repair", "yes-ai",
             ],
         )
         by_slug = {row["slug"]: row for row in rows}
