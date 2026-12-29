@@ -1,17 +1,13 @@
 {
- "date": "2026-12-28",
- "slug": "nessflow",
- "name": "NessFlow",
- "why": "A standout MCP servers tool for builders: run and read SEO site audits: issues, health score, fixes, rankings and logs.",
+ "date": "2026-12-29",
+ "slug": "open-source",
+ "name": "Open Source",
+ "why": "A standout MCP servers tool for builders: A living, machine-readable catalog of open-source projects with practical summaries, categories, quality signals and transparent scoring.",
  "category": "MCP servers",
- "description": "Run and read SEO site audits: issues, health score, fixes, rankings and logs.",
- "logo": "https://agentscouthq.com/assets/logos/nessflow.png",
- "page": "https://agentscouthq.com/tools/nessflow.html",
+ "description": "A living, machine-readable catalog of open-source projects with practical summaries, categories, quality signals and transparent scoring.",
+ "logo": "https://agentscouthq.com/assets/logos/open-source.png",
+ "page": "https://agentscouthq.com/tools/open-source.html",
  "history": [
-  {
-   "date": "2026-10-29",
-   "slug": "adobe-firefly"
-  },
   {
    "date": "2026-10-30",
    "slug": "mindflow"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-28",
    "slug": "nessflow"
+  },
+  {
+   "date": "2026-12-29",
+   "slug": "open-source"
   }
  ]
 }

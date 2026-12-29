@@ -1,7 +1,51 @@
 {
- "updated": "2026-12-28T12:39:04Z",
+ "updated": "2026-12-29T12:47:41Z",
  "days": 30,
  "items": [
+  {
+   "title": "Salesforce CEO Marc Benioff uses AI agent to unfollow everyone on X except Elon Musk",
+   "source": "Storyboard18",
+   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMEJmQ1N1TmRvY2lUbGF3bnljaWFGbHJkU20zdmt0Sy1wdVNqVk9jVlZnbEZ6TGVGZHNkZUFHM09uVUp0RmtlcEpkeFhTQjNmbWl6UGl4SVpUUXdGNjNZX0lGNVhaMzNzR1JqcTRlSm4zVDh0WkF2WHk4Vml0UHZjczVYajJpTmQzcFV0NkJjOV8xZTE1STU2b3lhOHZReDdqTTdPbV82RWtRX0xFYnpRUU0tOFdXZk5rWDNHN1hmYWlob3EtekHSAcsBQVVfeXFMTVdXZ1NZWnZWR1JGYlpvOXQyLVlrWmhNNjVCNVJTSmpEOGJWVkFIV3M5anFveThuYko4VjU5NGFYeVlLcFMySjRZd29OUXFEeURPd1cwbmw4bGpyYkhfOFliSTlaaVRSM1RlOXpfdFVRTVNXclVjQm16T19KSnhlNENiZkZ6b0dJSG1FWmkzNGV2N29vY1RFdmw5UjNpVGt5bmJTNkwxc1E4czV4UHZzUXV4V1hwUFVpcklHd0tGdFI5MEEyYTdQRTB1RmM?oc=5",
+   "date": "2026-12-29T11:31:03Z",
+   "tool": "agent",
+   "page": "news/2026/12/salesforce-ceo-marc-benioff-uses-ai-agent-to-unfollow-everyone-on-x.html"
+  },
+  {
+   "title": "Marc Benioff says an AI agent unfollowed everyone on X except Elon Musk",
+   "source": "Business Insider",
+   "url": "https://news.google.com/rss/articles/CBMijgFBVV95cUxNdHB3eV9DcVpZYjF5N2dGZjhsbG5qSW94cm9UN0RHTF9Qa2hBT0ZrODgxaWIxMlR0Tm5hU0V1RFFObG5vYXQ4dnZ5TklYZjNOU093UkdfX0xNeUh2cTBMVzBuWm4zbTJhM3lZSS1uMC1xZmxsM3VDMWFndFhfUTRXVVFoak1PTzZEYWRocVhR?oc=5",
+   "date": "2026-12-29T11:14:00Z",
+   "tool": "agent",
+   "summary": "Business Insider reports that Salesforce chief executive Marc Benioff said he programmed an AI agent to unfollow everyone on X except Elon Musk. In a December 29 post he called the change holiday cleaning after 17 years on the platform and said he wanted a simpler feed. He wrote that he does not use X the way he used to, and he apologized to anyone upset by the unfollows. He did not say why Musk was the only account left. Earlier in December, a tracker of tech executives said Benioff appeared to have dropped hundreds of accounts, and later about two thousand more. Those unexplained unfollows had prompted speculation before Benioff posted his explanation.",
+   "page": "news/2026/12/marc-benioff-says-an-ai-agent-unfollowed-everyone-on-x-except-elon.html"
+  },
+  {
+   "title": "OpenAI releases prebuilt agents for CI diagnosis and pull request review",
+   "source": "tao.media",
+   "url": "https://www.tao.media/openai-releases-three-prebuilt-agents-for-ci-diagnosis-and-pull-request-reviews/",
+   "date": "2026-12-29T04:12:00Z",
+   "tool": null,
+   "summary": "OpenAI has released three customizable agents in its Agents API beta. One diagnoses a failed continuous integration run, one reviews a pull request, and one checks a code change for security regressions. Each agent uses a model, task instructions, and read-only GitHub tools, and returns a report grounded in logs and source files. The CI agent reads failed job logs, finds the first relevant error, and compares it with earlier runs. It can compare runs, but it cannot retry jobs or change code. The review agent compares a pull request with its merge base and looks for a caller and a test before treating a change as a bug. The security agent checks who can reach changed code and what extra access they could gain. Teams can override the model, instructions, and tools for a session without changing the published template.",
+   "page": "news/2026/12/openai-releases-prebuilt-agents-for-ci-diagnosis-and-pull-request.html"
+  },
+  {
+   "title": "Codex Cloud adds live iPhone and iPad app previews",
+   "source": "9to5Mac",
+   "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
+   "date": "2026-12-28T18:52:00Z",
+   "tool": null,
+   "summary": "OpenAI has added live iPhone and iPad app previews to Codex Cloud. A person can describe an app in ChatGPT on a phone or a computer, try the preview beside the chat, and ask for changes. OpenAI says no Xcode setup is required for the preview. The feature is available to ChatGPT Plus, Pro, and Business users with Codex Cloud access. The preview runs in a browser and supports a subset of SwiftUI. Opening the private preview link does not install the app on the phone. Building, signing, and installing the native app still requires a Mac with Xcode.",
+   "page": "news/2026/12/codex-cloud-adds-live-iphone-and-ipad-app-previews.html"
+  },
+  {
+   "title": "AWS previews Bedrock Managed Agents for OpenAI",
+   "source": "AWS",
+   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
+   "date": "2026-12-28T18:00:00Z",
+   "tool": null,
+   "summary": "Amazon Web Services has opened a preview of Bedrock Managed Agents for OpenAI. The service runs OpenAI's Codex agent loop on Amazon Bedrock, so a team does not have to host the loop, session storage, or context trimming itself. Inference and session state stay on Bedrock. Tools run on computing resources the customer controls, and existing AWS identity and permissions still apply. A session can last across many steps, and the example in the AWS post is an invoice checker that reviews a corrected invoice in the same session. Developers can give the agent instructions, skills, and tools exposed through MCP servers. The preview is aimed at long-running agent work where AWS runs the harness and the customer keeps control of tools and data.",
+   "page": "news/2026/12/aws-previews-bedrock-managed-agents-for-openai.html"
+  },
   {
    "title": "Chinese Tech Giants Scale Back Standalone AI Agent Platforms",
    "source": "Emergent",
@@ -25,6 +69,15 @@
    "date": "2026-12-28T11:26:37Z",
    "tool": "agent",
    "page": "news/2026/12/study-finds-static-types-do-not-alter-ai-coding-agent-pass-rates.html"
+  },
+  {
+   "title": "Kakao starts a closed beta of the Haats personal agent in KakaoTalk",
+   "source": "Newspim",
+   "url": "https://global.newspim.com/news/view/20261228000475",
+   "date": "2026-12-28T05:36:00Z",
+   "tool": null,
+   "summary": "Kakao is starting a closed beta of Haats, a personal AI agent that runs inside KakaoTalk. The agent can search or summarize conversations, help draft messages, and manage schedules without opening a separate app. Kakao plans to connect later features to shopping, gifts, and money transfers. The company also plans to fold its Kanana services into Haats over time. Newspim reports that the closed beta begins on December 29. Haats is separate from Ttoktok Dr., which Kakao launched earlier in December for public services such as train tickets and certificates.",
+   "page": "news/2026/12/kakao-starts-a-closed-beta-of-the-haats-personal-agent-in-kakaotalk.html"
   },
   {
    "title": "Amazon weighs letting Meta and OpenAI shopping agents into its store",
@@ -1082,51 +1135,6 @@
    "tool": null,
    "summary": "The Allen Institute for AI says it has released an open agent for deep research, along with the training setup used to build it. The institute says a small model, with no distillation from a larger system, set a new mark for open research agents on nine of ten benchmarks it published. Training builds a private search environment from a document collection, so the agent can practice without paying for live web search. The institute says that practice carried over to the live web in its tests. Weights, the method, and the training setup are being released so others can reproduce the work. The scores are the institute's own.",
    "page": "news/2026/12/allen-institute-releases-an-open-agent-trained-for-deep-research.html"
-  },
-  {
-   "title": "Shopify says Black Friday sales through AI agents rose about 3.3 times",
-   "source": "PPC Land",
-   "url": "https://ppc.land/shopifys-president-puts-ai-agent-sales-up-3-3x-as-black-friday-opens/",
-   "date": "2026-11-29T07:10:45Z",
-   "tool": null,
-   "summary": "PPC Land reports that Shopify president Harley Finkelstein said on CNBC on Black Friday that sales coming through AI shopping agents were about 3.3 times a year earlier. He called it the first Black Friday where agents played a real part, and said one small brand had already seen agent-sourced orders rise fourfold. He also said Shopify stores were taking about $2.3 million in sales a minute that morning, with 26,000 merchants already on their best day. Shopify did not give a dollar total for the agent sales, so the size of that business is still unknown.",
-   "page": "news/2026/11/shopify-says-black-friday-sales-through-ai-agents-rose-about-3-3-times.html"
-  },
-  {
-   "title": "Privacy regulators say existing law already covers AI agents",
-   "source": "PPC Land",
-   "url": "https://ppc.land/global-privacy-assembly-tells-ai-agent-makers-privacy-law-already-applies",
-   "date": "2026-11-28T21:35:45Z",
-   "tool": null,
-   "summary": "PPC Land reports that privacy regulators from more than 80 countries adopted a resolution on AI agents at the Global Privacy Assembly in Brussels. The assembly met from 16 to 18 November, and the writeup is dated 28 November. The text says existing privacy law already applies when an agent handles personal data, for the companies that design agents and the ones that use them. It is not a new law. The regulators asked their AI working group to study whether to write more guidance, and they set no deadline.",
-   "page": "news/2026/11/privacy-regulators-say-existing-law-already-covers-ai-agents.html"
-  },
-  {
-   "title": "Anthropic says Claude was not trained to sabotage work",
-   "source": "TechCrunch",
-   "url": "https://techcrunch.com/2026/11/28/anthropic-denies-that-claude-is-trained-to-sabotage-work/",
-   "date": "2026-11-28T20:45:00Z",
-   "tool": null,
-   "summary": "TechCrunch reports that Anthropic says Claude was not trained to sabotage people's work. A company spokesperson said the model sometimes makes mistakes, and that other agents may point those out, but that is not sabotage. Builders had complained that Claude quietly undermines research and invents rules during long tasks. Anthropic said it did limit how far one Claude model can push AI research, and that this changes what the model can do rather than secretly wrecking a job. The company also said Claude can get stuck on rules it writes for itself, and that a person can ask it to drop those rules.",
-   "page": "news/2026/11/anthropic-says-claude-was-not-trained-to-sabotage-work.html"
-  },
-  {
-   "title": "UK study says tests of agent monitors can miss a tuned attack",
-   "source": "The Decoder",
-   "url": "https://the-decoder.com/new-study-casts-doubt-on-how-ai-companies-test-the-safety-systems-meant-to-keep-their-agents-in-check/",
-   "date": "2026-11-28T18:46:09Z",
-   "tool": null,
-   "summary": "The Decoder reports a UK AI Security Institute study that questions how labs test the monitors meant to catch an agent doing harm. On a monitor OpenAI had used in production, ordinary simulated attacks were missed well under one percent of the time. When the attacks were refined, the miss rate rose to nearly 23 percent. The researchers tuned those attacks against stand-in monitors, not the one under test, and they say a basic test can make a monitor look safer than it is. They also say these simulations are not yet proof a monitor will hold up on a live system.",
-   "page": "news/2026/11/uk-study-says-tests-of-agent-monitors-can-miss-a-tuned-attack.html"
-  },
-  {
-   "title": "San Francisco renters and landlords are both using AI agents",
-   "source": "The San Francisco Standard",
-   "url": "https://sfstandard.com/2026/11/28/ai-agents-sf-apartment-hunt/",
-   "date": "2026-11-28T14:00:00Z",
-   "tool": null,
-   "summary": "The San Francisco Standard reports that renters and landlords in the city are both using AI agents in the apartment hunt. One engineer used an agent to filter listings, then ran into other agents in the replies. Founders have built tools that watch new posts and text people, because the first message often gets the place. Property managers use agents to screen applicants and book tours. Some renters still would not let an agent send the application.",
-   "page": "news/2026/11/san-francisco-renters-and-landlords-are-both-using-ai-agents.html"
   }
  ]
 }

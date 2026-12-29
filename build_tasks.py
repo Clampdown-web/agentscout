@@ -1187,6 +1187,15 @@ def ensure_shared_scripts(f, s, d):
         track=_src_script(s, "track.js")
         if track:
             s=s[:track.end()]+f'<script src="{d}share.js?v={ASSET_V}"></script>'+s[track.end():]
+    # ad-policy.html is rebuilt by ad_policy_page() and is outside build_share's page list.
+    # Load share.js the same way the other content pages do: deferred, after track.js.
+    if f=="ad-policy.html" and "share.js?v=" not in s:
+        track=_src_script(s, "track.js")
+        tag=f'<script src="{d}share.js?v={ASSET_V}" defer></script>'
+        if track:
+            s=s[:track.end()]+tag+s[track.end():]
+        elif "</body>" in s:
+            s=s.replace("</body>", tag+"</body>", 1)
     s=ensure_consent_banner(f, s, d)
     return s
 _LINK_A=re.compile(r"<a\b[^>]*>.*?</a>", re.S)

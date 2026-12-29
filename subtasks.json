@@ -64,34 +64,51 @@
 "terminal-agents"
 ],
 "nvidia-open-agent-safety-platform": [
+"sandboxes",
 "guardrails",
 "observability",
-"terminal-agents"
+"terminal-agents",
+"images-design"
 ],
 "coreweave-forge": [
+"planning-tasks",
 "sandboxes",
+"agent-auth",
 "evals",
 "fine-tuning"
 ],
-"roboflow-agent": [],
+"roboflow-agent": [
+"workflow-automation",
+"local-models",
+"images-design"
+],
 "voiceloop": [
 "voice-phone",
 "browser-automation",
-"agent-frameworks"
+"agent-frameworks",
+"subtitles-transcripts",
+"dialogue-cleanup"
 ],
 "cicero": [
 "voice-phone",
 "chat-app-agents",
 "browser-automation",
-"local-models"
+"local-models",
+"dialogue-cleanup"
 ],
 "tryvoice": [
-"voice-phone"
+"voice-phone",
+"browser-automation"
 ],
 "holo4-h-company": [
-"computer-use"
+"voice-phone",
+"computer-use",
+"local-models",
+"mixing",
+"mobile"
 ],
 "manifold-mcp": [
+"planning-tasks",
 "sales-agents",
 "marketing-agents",
 "mcp-servers"
@@ -102,6 +119,7 @@
 ],
 "openpilot": [
 "computer-use",
+"terminal-agents",
 "video-editing"
 ],
 "openswarm": [
@@ -25067,5 +25085,116 @@
 "images-design"
 ],
 "contentsling": [],
-"catcasa-rental-search": []
+"catcasa-rental-search": [],
+"baboondocs": [
+"vector-rag",
+"browser-automation",
+"ide-agents",
+"video-editing"
+],
+"aia-mcp-by-ppeplus-ltd": [
+"stem-separation"
+],
+"seedream-cc": [
+"video-editing",
+"video",
+"images-design"
+],
+"appy-smart-links": [
+"planning-tasks",
+"video-editing"
+],
+"seoryon": [
+"planning-tasks",
+"voice-phone",
+"marketing-agents",
+"research-agents"
+],
+"sharkfoto": [
+"planning-tasks",
+"browser-automation",
+"color-upscaling",
+"video-editing",
+"video",
+"images-design"
+],
+"videonira": [
+"browser-automation",
+"video",
+"images-design"
+],
+"juice-1-ai-design-generator": [
+"computer-use",
+"images-design"
+],
+"shapepeek": [
+"browser-automation",
+"images-design"
+],
+"handlehaul": [
+"voice-phone",
+"subtitles-transcripts"
+],
+"carsxe-mcp-server": [
+"voice-phone",
+"sandboxes",
+"mcp-servers",
+"images-design"
+],
+"crumb402": [],
+"rock-identify": [
+"planning-tasks"
+],
+"mapscan-ai": [
+"planning-tasks",
+"voice-phone",
+"local-models"
+],
+"siren-affiliates": [
+"planning-tasks",
+"sales-agents"
+],
+"provecart": [
+"agent-payments"
+],
+"bettertutor": [
+"video"
+],
+"grinta": [
+"planning-tasks",
+"local-models",
+"video-editing"
+],
+"klupt": [
+"voice-phone"
+],
+"mervadon-notebooklm-workspace": [
+"notebooks",
+"browser-automation"
+],
+"chessvox-mcp": [],
+"loopcv": [
+"planning-tasks",
+"email-agents"
+],
+"stonkmom-trading-bot-readiness-checker": [
+"trading-agents",
+"planning-tasks",
+"agent-auth",
+"local-models"
+],
+"stickagent": [
+"browser-automation"
+],
+"summrs-ai": [
+"planning-tasks",
+"video-editing",
+"video"
+],
+"agent-studio": [
+"vector-rag",
+"voice-phone",
+"email-agents",
+"local-models"
+]
 }

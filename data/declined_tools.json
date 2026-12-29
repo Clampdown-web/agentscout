@@ -700,5 +700,1448 @@
     ],
     "declined_on": "2026-12-28",
     "reason": "third-party AI model API reseller"
+  },
+  {
+    "slug": "synap402",
+    "name": "Synap402",
+    "domains": [
+      "synap402.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "API gateway reseller: one API key for third-party models"
+  },
+  {
+    "slug": "farsirouter-mcp-server",
+    "name": "FarsiRouter MCP Server",
+    "domains": [
+      "farsirouter.ir"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "API gateway reseller of third-party AI models"
+  },
+  {
+    "slug": "syntx-ai",
+    "name": "SYNTX.AI",
+    "domains": [
+      "syntx.ai"
+    ],
+    "declined_on": "2026-12-20",
+    "reason": "third-party model reseller / token gateway with no agent or tool of its own"
+  },
+  {
+    "slug": "seed-audio",
+    "name": "Seed Audio",
+    "domains": [
+      "seedaudio-ai.com"
+    ],
+    "declined_on": "2026-12-20",
+    "reason": "unofficial third-party wrapper using ByteDance Seed Audio branding"
+  },
+  {
+    "slug": "nb3-image",
+    "name": "NB3 Image",
+    "domains": [
+      "nb3image.com"
+    ],
+    "declined_on": "2026-12-20",
+    "reason": "third-party Nano Banana clone branded around Google's model name"
+  },
+  {
+    "slug": "nanobanana3-cloud",
+    "name": "nanobanana3.cloud",
+    "domains": [
+      "nanobanana3.cloud"
+    ],
+    "declined_on": "2026-12-20",
+    "reason": "third-party Nano Banana clone"
+  },
+  {
+    "slug": "nanobanana3ai-cloud",
+    "name": "nanobanana3ai.cloud",
+    "domains": [
+      "nanobanana3ai.cloud"
+    ],
+    "declined_on": "2026-12-20",
+    "reason": "third-party Nano Banana clone"
+  },
+  {
+    "slug": "coinpulsehq",
+    "name": "CoinPulseHQ",
+    "domains": [
+      "coinpulsehq.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "crypto news site, not AI"
+  },
+  {
+    "slug": "hindu-calendar",
+    "name": "Hindu Calendar",
+    "domains": [
+      "hinducalendar.net"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "generic reference site, not AI"
+  },
+  {
+    "slug": "soundboardup",
+    "name": "SoundboardUp",
+    "domains": [
+      "soundboardup.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "generic soundboard site, not AI"
+  },
+  {
+    "slug": "weko-pro",
+    "name": "WEKO.PRO",
+    "domains": [
+      "weko.pro"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "trading/brokerage platform, not AI agent; restricted-jurisdiction trading risk"
+  },
+  {
+    "slug": "momento-camera",
+    "name": "Momento Camera",
+    "domains": [
+      "momento.camera"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "event photo-sharing, not AI"
+  },
+  {
+    "slug": "two-strangers",
+    "name": "Two Strangers",
+    "domains": [
+      "twostrangers.org"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "anonymous stranger chat site, not AI agent; safety risk"
+  },
+  {
+    "slug": "ascii-art-maker",
+    "name": "Ascii Art Maker",
+    "domains": [
+      "asciiartmaker.net"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "generic ASCII converter, not AI"
+  },
+  {
+    "slug": "secret-santa-generator",
+    "name": "Secret Santa Generator",
+    "domains": [
+      "secretsantagenerator.cc"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "generic name-draw utility, not AI"
+  },
+  {
+    "slug": "somarkit",
+    "name": "Somarkit",
+    "domains": [
+      "somarkit.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "AI tools directory (aggregator) from same maker"
+  },
+  {
+    "slug": "age",
+    "name": "AGE",
+    "domains": [
+      "audyglobal.in"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "digital marketing agency, not AI tool"
+  },
+  {
+    "slug": "pornwork-app",
+    "name": "PornWork App",
+    "domains": [
+      "pornworkapp.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "adult/NSFW AI image generator"
+  },
+  {
+    "slug": "tiny-ranker",
+    "name": "Tiny Ranker",
+    "domains": [
+      "tinyranker.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "generic SEO rank tracker, not AI agent"
+  },
+  {
+    "slug": "enigma-vault",
+    "name": "Enigma Vault",
+    "domains": [
+      "enigmavault.io"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "generic data encryption/tokenization platform, not AI agent"
+  },
+  {
+    "slug": "gemini-omni",
+    "name": "Gemini Omni",
+    "domains": [
+      "gemini-omni.dev"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "brand misuse risk (Google Gemini name)"
+  },
+  {
+    "slug": "bril",
+    "name": "Bril",
+    "domains": [
+      "blog.brilindia.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "hair-care online store, not AI"
+  },
+  {
+    "slug": "travel-vaidya",
+    "name": "Travel Vaidya",
+    "domains": [
+      "travelvaidya.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "tour operator, not AI"
+  },
+  {
+    "slug": "evoltsoft",
+    "name": "Evoltsoft",
+    "domains": [
+      "evoltsoft.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "fleet charging software, not AI agent"
+  },
+  {
+    "slug": "legal-bharat-services",
+    "name": "Legal Bharat Services",
+    "domains": [
+      "legalbharatservices.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "FSSAI licence filing service, not AI"
+  },
+  {
+    "slug": "dr-bhalla-ultrasound-and-imaging-point",
+    "name": "Dr. Bhalla Ultrasound and Imaging Point",
+    "domains": [
+      "drbhallausg.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "medical clinic, not AI"
+  },
+  {
+    "slug": "procurement-doctors",
+    "name": "Procurement Doctors",
+    "domains": [
+      "procurementdoctors.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "procurement consulting firm, not AI tool"
+  },
+  {
+    "slug": "eastrouter",
+    "name": "EastRouter",
+    "domains": [
+      "eastrouter.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "third-party model API gateway reselling access (same basis as Code By AI decline), not an individual agent tool"
+  },
+  {
+    "slug": "eggapi",
+    "name": "EggAPI",
+    "domains": [
+      "eggapi.ai"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "third-party image/video model API gateway reselling access (same basis as Code By AI decline)"
+  },
+  {
+    "slug": "yingxiang-luma-luma",
+    "name": "Yingxiang Luma (映想 Luma)",
+    "domains": [
+      "fastmailbo666.xyz"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "Chinese-language generic AI workbench on a throwaway-looking domain (fastmailbo666.xyz), 1-line landing page, AI-assisted wording"
+  },
+  {
+    "slug": "agintent",
+    "name": "Agintent",
+    "domains": [
+      "agintent.com"
+    ],
+    "declined_on": "2026-12-12",
+    "reason": "protocol concept / reference runtime stage, not a finished product"
+  },
+  {
+    "slug": "finecure-pharmaceuticals",
+    "name": "Finecure Pharmaceuticals",
+    "domains": [
+      "finecurepharma.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "pharma manufacturer, not AI"
+  },
+  {
+    "slug": "susbio-ecotreat",
+    "name": "SUSBIO ECOTREAT",
+    "domains": [
+      "susbio.in"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "sewage treatment plant product, not AI"
+  },
+  {
+    "slug": "aavishkarit",
+    "name": "AavishkarIT",
+    "domains": [
+      "aavishkarit.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "CRM consulting service, not AI"
+  },
+  {
+    "slug": "agenz",
+    "name": "Agenz",
+    "domains": [
+      "agenz.co.in"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "storytelling/marketing agency, not AI tool"
+  },
+  {
+    "slug": "sabrtrader",
+    "name": "SabrTrader",
+    "domains": [
+      "sabrtrader.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "Windows order-flow trading platform (marketing says AI-powered) not an AI agent/MCP tool"
+  },
+  {
+    "slug": "hamster-tri-hybrid-split-ac",
+    "name": "Hamster Tri-Hybrid Split AC",
+    "domains": [
+      "hamsteraircon.in"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "air conditioner product, not AI"
+  },
+  {
+    "slug": "read-to-camera",
+    "name": "Read to Camera",
+    "domains": [
+      "readtocamera.app"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "iPhone teleprompter app (AI script helper is a minor feature)"
+  },
+  {
+    "slug": "i-pets",
+    "name": "I ❤️ PETs",
+    "domains": [
+      "i-love-pets.github.io"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "static privacy-tech field guide, not AI"
+  },
+  {
+    "slug": "visaprop-com",
+    "name": "VISAPROP.COM",
+    "domains": [
+      "visaprop.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "flight itinerary/hotel voucher PDF generator, not AI agent"
+  },
+  {
+    "slug": "rollupbanners-ng",
+    "name": "Rollupbanners.ng",
+    "domains": [
+      "rollupbanners.ng"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "printing company, not AI"
+  },
+  {
+    "slug": "sharh",
+    "name": "SHARH",
+    "domains": [
+      "sharh.ae"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "UAE business-sale marketplace (AI buyer matching is a side feature), not an AI agent tool"
+  },
+  {
+    "slug": "crestform",
+    "name": "Crestform",
+    "domains": [
+      "crestform.io"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "general intake form software, not AI"
+  },
+  {
+    "slug": "yumeloop",
+    "name": "Yumeloop",
+    "domains": [
+      "yumeloop.chat"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "romance/dark-romance interactive fiction and character chat platform; entertainment, NSFW risk"
+  },
+  {
+    "slug": "cleanship-marine-services",
+    "name": "Cleanship Marine Services",
+    "domains": [
+      "cleanship.co"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "marine cleaning service, not AI"
+  },
+  {
+    "slug": "halcyon-pain-management-centre",
+    "name": "Halcyon Pain Management Centre",
+    "domains": [
+      "halcyonpainfree.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "medical clinic, not AI"
+  },
+  {
+    "slug": "propnewz",
+    "name": "PropNewz",
+    "domains": [
+      "propnewz.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "property discovery portal, not AI"
+  },
+  {
+    "slug": "soundbuttons-com",
+    "name": "SoundButtons.com",
+    "domains": [
+      "soundbuttons.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "meme soundboard site, not AI"
+  },
+  {
+    "slug": "traki",
+    "name": "Traki",
+    "domains": [
+      "traki.io"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "call tracking/IVR routing software; AI phone agent is a minor feature"
+  },
+  {
+    "slug": "unbound-ai",
+    "name": "Unbound AI",
+    "domains": [
+      "unboundai.net"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "'uncensored and unrestricted' AI image/video generator, NSFW risk (same family as VideoAny)"
+  },
+  {
+    "slug": "deepfake",
+    "name": "DeepFake",
+    "domains": [
+      "deepfakeai.pro"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "face-swap/deepfake generator, misuse risk (precedent DeepSwapAI/FaceSwapAI)"
+  },
+  {
+    "slug": "heyocty",
+    "name": "HeyOcty",
+    "domains": [
+      "heyocty.com"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "AI chat replies and paid-media sales for OnlyFans/Fansly/Fanvue creators, adult content"
+  },
+  {
+    "slug": "removesynthid",
+    "name": "RemoveSynthID",
+    "domains": [
+      "removesynthid.app"
+    ],
+    "declined_on": "2026-12-13",
+    "reason": "strips SynthID/C2PA AI-provenance watermarks, circumvention/misuse risk"
+  },
+  {
+    "slug": "vadzo-imaging",
+    "name": "Vadzo Imaging",
+    "domains": [
+      "vadzoimaging.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "embedded camera module supplier, not an AI tool"
+  },
+  {
+    "slug": "ugcbundle",
+    "name": "UGCBundle",
+    "domains": [
+      "ugcbundle.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "stock reaction-clip library, not an AI tool"
+  },
+  {
+    "slug": "planmytrip",
+    "name": "PlanMyTrip",
+    "domains": [
+      "planmytriphere.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "travel agency, not an AI tool"
+  },
+  {
+    "slug": "dr-vishwannath-hiremath",
+    "name": "Dr. Vishwannath Hiremath",
+    "domains": [
+      "drvishwannathhiremath.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "dental clinic website, not an AI tool"
+  },
+  {
+    "slug": "qxp-india",
+    "name": "QXP India",
+    "domains": [
+      "qxpindia.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "travel itinerary provider, not an AI tool"
+  },
+  {
+    "slug": "doon-defence-dreamers-ltd",
+    "name": "Doon Defence Dreamers ltd",
+    "domains": [
+      "doondefencedreamers.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "defence exam coaching institute, not an AI tool"
+  },
+  {
+    "slug": "cap-rate-calculator-online",
+    "name": "Cap Rate Calculator Online",
+    "domains": [
+      "capratecalculatoronline.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "non-AI real estate calculator (maker says not AI-powered)"
+  },
+  {
+    "slug": "labelcost",
+    "name": "LabelCost",
+    "domains": [
+      "labelcost.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "non-AI FDA nutrition label/recipe cost calculator"
+  },
+  {
+    "slug": "topkaroge",
+    "name": "TopKaroge",
+    "domains": [
+      "topkaroge.in"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "maths coaching/education service"
+  },
+  {
+    "slug": "digitrix-ai-receptionist",
+    "name": "Digitrix AI Receptionist",
+    "domains": [
+      "digitrix.net"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "web design studio / services agency, not a tool"
+  },
+  {
+    "slug": "pika-h3-flex",
+    "name": "Pika H3 Flex",
+    "domains": [
+      "pikah3flex.com"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "brand confusion; uses the Pika name of the already-listed Pika (pika.art) with no affiliation or not-affiliated notice, and it is an unrelated generic multi-model video site"
+  },
+  {
+    "slug": "z-image-turbo",
+    "name": "Z Image Turbo",
+    "domains": [
+      "zimage.ink"
+    ],
+    "declined_on": "2026-12-14",
+    "reason": "near-duplicate from the same site-template network as Seedream.cc, which is already queued (#1086), so we already list that platform and a second copy would add nothing for visitors"
+  },
+  {
+    "slug": "orbis-by-ashvya",
+    "name": "Orbis by Ashvya",
+    "domains": [
+      "orbisbyashvya.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a marketing agency, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "email-signatures-for-cpanel",
+    "name": "Email Signatures for cPanel",
+    "domains": [
+      "cpanelsignatures.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "an email signature management service, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "ashvya-services",
+    "name": "Ashvya Services",
+    "domains": [
+      "ashvyaservices.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a business financing and registration services firm, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "keepmydomain",
+    "name": "KeepMyDomain",
+    "domains": [
+      "keepmydomain.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a domain expiry monitoring service, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "911-garage-door-repair-pros",
+    "name": "911 Garage Door Repair Pros",
+    "domains": [
+      "911garagedoorrepairpros.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a garage door repair service, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "inspectprohq",
+    "name": "InspectProHQ",
+    "domains": [
+      "inspectprohq.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "home inspection business software, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "innocito",
+    "name": "Innocito",
+    "domains": [
+      "innocito.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "an engineering services company, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "clinic-living-plus",
+    "name": "Clinic Living Plus",
+    "domains": [
+      "cliniclivingplus.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a medical clinic, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "woke-collection",
+    "name": "Woke Collection",
+    "domains": [
+      "wokecollection.in"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a jewellery store, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "secondary-school-education",
+    "name": "Secondary School Education",
+    "domains": [
+      "sujathaschool.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a school, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "photoview",
+    "name": "PhotoView",
+    "domains": [
+      "photoview.io"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a photography portfolio website builder, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "ritustudio",
+    "name": "RituStudio",
+    "domains": [
+      "rituart.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "an art studio and gallery, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "quickkitlab",
+    "name": "QuickKitLab",
+    "domains": [
+      "quickkitlab.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a set of general browser-based developer utilities, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "fresh-invites",
+    "name": "Fresh Invites",
+    "domains": [
+      "freshinvites.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "an invite and referral code sharing site, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "crossingcams",
+    "name": "CrossingCams",
+    "domains": [
+      "crossingcams.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a border wait-time information site, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "the-indus-craft-co",
+    "name": "The Indus Craft Co.",
+    "domains": [
+      "theinduscraftco.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a handicrafts exporter, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "infotronicx",
+    "name": "Infotronicx",
+    "domains": [
+      "infotronicx.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "an enterprise software, RFID and IoT company, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "forever-vent",
+    "name": "Forever Vent",
+    "domains": [
+      "forevervent.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "an air duct and dryer vent cleaning service, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "safari-world-tours",
+    "name": "Safari World Tours",
+    "domains": [
+      "safariworldtours.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a safari tour operator, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "moltskin-browser",
+    "name": "Moltskin Browser",
+    "domains": [],
+    "declined_on": "2026-12-16",
+    "reason": "anti-detect fingerprint browser built to evade bot detection, abuse-adjacent"
+  },
+  {
+    "slug": "outreach-index",
+    "name": "Outreach Index",
+    "domains": [
+      "outreach-index.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a research and comparison site for outreach tools, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "desi-machines",
+    "name": "Desi Machines",
+    "domains": [
+      "desimachines.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a construction equipment price comparison site, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "raisemoney",
+    "name": "RaiseMoney",
+    "domains": [
+      "raisemoney.ventures"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a founder community and fundraising service, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "giraffe-hosting",
+    "name": "Giraffe Hosting",
+    "domains": [
+      "giraffehosting.co.uk"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a web hosting provider, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "wahaya-it",
+    "name": "Wahaya IT",
+    "domains": [
+      "wahayait.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a managed IT and cybersecurity services provider, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "texas-dental-implants",
+    "name": "Texas Dental Implants",
+    "domains": [
+      "texas-dental-implants.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a dental practice, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "goalisb-mba-admission-consultants",
+    "name": "GOALisB - MBA Admission Consultants",
+    "domains": [
+      "goalisb.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "an MBA admissions consulting service, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "openlaunch",
+    "name": "OpenLaunch",
+    "domains": [
+      "openlaunch.co"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a product launch platform, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "sku-reconcile-lab",
+    "name": "SKU Reconcile Lab",
+    "domains": [],
+    "declined_on": "2026-12-16",
+    "reason": "marketplace seller page selling a CSV inventory tool and 3D props, not an AI tool"
+  },
+  {
+    "slug": "chanakya-investments",
+    "name": "Chanakya Investments",
+    "domains": [
+      "chanakyainvestments.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a stock market training institute, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "appliedagents-ai-workflow-test-kit",
+    "name": "AppliedAgents AI Workflow Test Kit",
+    "domains": [
+      "appliedagents.com.au"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "free downloadable checklist from a consultancy, not an AI tool"
+  },
+  {
+    "slug": "heggstad-court-petitions",
+    "name": "Heggstad court petitions",
+    "domains": [
+      "heggstadhelp.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "a legal services firm, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "faceswapfox",
+    "name": "FaceSwapFox",
+    "domains": [
+      "faceswapfox.com"
+    ],
+    "declined_on": "2026-12-16",
+    "reason": "consumer face-swap tool (deepfake risk; matches Oct 30 FaceSwapAI/DeepSwapAI declines)"
+  },
+  {
+    "slug": "apisea",
+    "name": "APISea",
+    "domains": [
+      "apisea.ai"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "API gateway reseller: one API key for third-party AI models"
+  },
+  {
+    "slug": "slowed-and-reverb",
+    "name": "Slowed and Reverb",
+    "domains": [
+      "slowrv.com"
+    ],
+    "declined_on": "2026-12-18",
+    "reason": "it is a browser audio speed-and-reverb editor rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "prime-carpet-upholstery-cleaning",
+    "name": "PRIME Carpet & Upholstery Cleaning",
+    "domains": [
+      "primecarpetcleaning.ca"
+    ],
+    "declined_on": "2026-12-18",
+    "reason": "it is a carpet and upholstery cleaning service rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "seolevelup-website-design-seo-company",
+    "name": "SEOLEVELUP Website Design SEO Company",
+    "domains": [
+      "seolevelup.com"
+    ],
+    "declined_on": "2026-12-18",
+    "reason": "it is a website design and SEO agency rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "stonkmom-ai-stock-trading-bot-development-skills",
+    "name": "StonkMom — AI Stock Trading Bot Development Skills",
+    "domains": [
+      "stonkmom-trading-bot-resources.refreshingcoil32.chatgpt.site"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is an educational skills/prompt resource page hosted on a chatgpt.site subdomain without a usable logo rather than a standalone AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "snapshrink",
+    "name": "SnapShrink",
+    "domains": [
+      "snapshrinktools.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a browser-only image compression and conversion utility without AI agent or MCP functionality"
+  },
+  {
+    "slug": "iosentrix",
+    "name": "ioSENTRIX",
+    "domains": [
+      "iosentrix.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a cybersecurity and penetration testing firm rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "chef-akilas-indian-meals",
+    "name": "Chef Akila’s Indian Meals",
+    "domains": [
+      "chefakila.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is an e-commerce ready-meals business rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "betta-fish-market-uk",
+    "name": "Betta Fish Market UK",
+    "domains": [
+      "bettafishmarket.co.uk"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a fish marketplace rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "los-angeles-trenchless-sewer",
+    "name": "Los Angeles Trenchless Sewer",
+    "domains": [
+      "losangelestrenchlesssewer.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a local sewer repair service rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "sunrise-international",
+    "name": "Sunrise International",
+    "domains": [
+      "sunriselegalservices.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is an immigration and study-abroad consultancy rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "audio-intensity",
+    "name": "Audio Intensity",
+    "domains": [
+      "audiointensity.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a car audio retailer and manufacturer rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "bullet-nomad",
+    "name": "Bullet Nomad",
+    "domains": [],
+    "declined_on": "2026-12-19",
+    "reason": "it is an offline mobile roguelike shooter game rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "sriggle",
+    "name": "Sriggle",
+    "domains": [
+      "sriggle.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is cloud travel management software for tour operators rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "hemant-k-rohera-research-and-publications-index",
+    "name": "Hemant K. Rohera Research and Publications Index",
+    "domains": [
+      "hemantrohera.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a personal academic publications index page rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "portrait-to-skin",
+    "name": "Portrait to Skin",
+    "domains": [
+      "portraittoskin.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a browser-only photo-to-Minecraft-skin converter without AI agent or MCP functionality"
+  },
+  {
+    "slug": "amlookingfor",
+    "name": "amlookingfor",
+    "domains": [
+      "amlookingfor.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a software deals and grants search aggregator rather than an AI agent, MCP server, or AI tool, and the site currently blocks automated checks with HTTP 403"
+  },
+  {
+    "slug": "urgiclinic-urgent-care",
+    "name": "UrgiClinic Urgent Care",
+    "domains": [
+      "urgiclinic.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a walk-in urgent care medical clinic rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "walkicare-walk-in-clinic",
+    "name": "WalkiCare Walk-In Clinic",
+    "domains": [
+      "walkicare.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is a walk-in medical clinic rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "invoice-factoring-solutions",
+    "name": "Invoice Factoring Solutions",
+    "domains": [
+      "invfactoring.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is an invoice factoring financial service rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "all-about-confucius-analects",
+    "name": "All About Confucius & Analects",
+    "domains": [
+      "myconfucius.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is an interactive classical study app rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "sitesplaced",
+    "name": "SitesPlaced",
+    "domains": [
+      "sitesplaced.com"
+    ],
+    "declined_on": "2026-12-19",
+    "reason": "it is an online store builder rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "ainave",
+    "name": "AINave",
+    "domains": [
+      "ainave.com"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a directory and launch platform for AI products rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "traffiklist-com",
+    "name": "traffiklist.com",
+    "domains": [
+      "traffiklist.com"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a weekly launch board and directory for indie makers rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "thrivexdna",
+    "name": "ThriveXDNA",
+    "domains": [
+      "thrivexdna.com"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a fitness, insurance and personal finance platform rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "dailyplay-ai",
+    "name": "DailyPlay.ai",
+    "domains": [
+      "dailyplay.ai"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a no-code gamification and mini-game platform for brands rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "payoutfees-com",
+    "name": "payoutfees.com",
+    "domains": [
+      "payoutfees.com"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a set of eBay and marketplace fee and profit calculators rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "5-letter-word-helper",
+    "name": "5 letter word helper",
+    "domains": [
+      "5letterwordfinders.com"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a word puzzle helper for crosswords and word games rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "fiund",
+    "name": "Fiund",
+    "domains": [
+      "fiund.com"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a managed marketplace for licensing AI training data rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "upthos-tools",
+    "name": "UPTHOS Tools",
+    "domains": [
+      "tools.upthos.com"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a set of browser tools and guides for non-resident founders forming a US LLC rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "pocketkit-browser-tools",
+    "name": "PocketKit Browser Tools",
+    "domains": [
+      "pocketkit-tools.github.io"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "it is a collection of local browser and desktop file utilities that do not use AI, rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "soarai",
+    "name": "SoarAI",
+    "domains": [
+      "soarai.in"
+    ],
+    "declined_on": "2026-12-23",
+    "reason": "we could not find a usable logo, favicon or social preview image for it after checking the site, and every listed tool needs one"
+  },
+  {
+    "slug": "orluna",
+    "name": "Orluna",
+    "domains": [
+      "orluna.ai"
+    ],
+    "declined_on": "2026-12-24",
+    "reason": "crypto token presale landing page with no live self-serve AI product"
+  },
+  {
+    "slug": "percepco-ltd",
+    "name": "Percepco Ltd",
+    "domains": [
+      "percepco.co.uk"
+    ],
+    "declined_on": "2026-12-25",
+    "reason": "it is a custom software development and digital agency rather than a self-serve AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "arktan",
+    "name": "Arktan",
+    "domains": [
+      "arktan.com"
+    ],
+    "declined_on": "2026-12-25",
+    "reason": "it is an adult/NSFW review directory rather than a family-safe AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "veo3o1",
+    "name": "Veo3o1",
+    "domains": [
+      "veo3o1.com"
+    ],
+    "declined_on": "2026-12-25",
+    "reason": "the site and domain rely on third-party model branding (Veo 3.1) rather than an independent product brand"
+  },
+  {
+    "slug": "cadri-commander",
+    "name": "Cadri Commander",
+    "domains": [
+      "cadri.app"
+    ],
+    "declined_on": "2026-12-25",
+    "reason": "it is a general Windows file manager and PDF/Git utility rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "duty-free-guide",
+    "name": "Duty-Free Guide",
+    "domains": [
+      "customs-duty-guide.pages.dev"
+    ],
+    "declined_on": "2026-12-25",
+    "reason": "it is a general travel customs and duty-free allowance calculator rather than an AI agent, MCP server, or AI tool"
+  },
+  {
+    "slug": "rankmention",
+    "name": "RankMention",
+    "domains": [
+      "rankmention.com"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "it is a done-for-you marketing service rather than an AI agent, MCP server or AI tool people can use themselves"
+  },
+  {
+    "slug": "autoteambuilder",
+    "name": "AutoTeamBuilder",
+    "domains": [
+      "autoteambuilder.com"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "it is a network-marketing team-building and referral sign-up platform where AI is a side feature, rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "claude-summit-miami-hackathon-2027",
+    "name": "Claude Summit Miami · Hackathon 2027",
+    "domains": [
+      "ia.miami"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "it is an in-person event and hackathon rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "digiidhub",
+    "name": "DIGIIDHUB",
+    "domains": [
+      "digiidhub.com"
+    ],
+    "declined_on": "2026-12-27",
+    "reason": "it is a digital business card, menu and screen platform rather than an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "futuro-ai-receptionist",
+    "name": "Futuro AI Receptionist",
+    "domains": [
+      "futurodigitalconsultancy.com/ai-receptionist-demo/"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined: the submitted URL is a consultancy demo, not a self-serve AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "unscatter",
+    "name": "Unscatter",
+    "domains": [
+      "unscatter-app.pages.dev"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined: the submitted site is a waitlist with no usable AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "akra",
+    "name": "AKRA",
+    "domains": [
+      "zivaihq.ai.studio/akra"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined: the submitted path is an agency landing page, not a self-serve AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "verifiedwidget",
+    "name": "Verified Widget",
+    "domains": [
+      "verifiedwidget.com"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "Google reviews widget for websites, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "abliterated-ai",
+    "name": "Abliterated AI",
+    "domains": [
+      "abliteratedai.io"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "abliterated model API for red teaming and security research, uncensored-model access"
+  },
+  {
+    "slug": "iserve-inc",
+    "name": "ISERVE INC",
+    "domains": [
+      "iserveinc.io"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "trade finance, surety and insurance service, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "airealty-global",
+    "name": "AI Realty Global",
+    "domains": [
+      "airealty.global"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined on Dec 29; the site returned a bot-check page and no usable product description"
+  },
+  {
+    "slug": "teamtrait",
+    "name": "TeamTrait",
+    "domains": [
+      "teamtrait.com"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined on Dec 29; the site returned a Cloudflare block and no usable product description"
+  },
+  {
+    "slug": "infrapulse",
+    "name": "InfraPulse",
+    "domains": [
+      "infrapulse.ai"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "data, computing and AI services company, not a self-serve AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "airap-pro",
+    "name": "AI Rap Generator",
+    "domains": [
+      "airap.pro"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined on Dec 29"
+  },
+  {
+    "slug": "ai-shirube",
+    "name": "AI Shirube",
+    "domains": [
+      "aishirube.com"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "Japanese directory of AI tools, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "visomaster-studio",
+    "name": "VisoMaster Studio",
+    "domains": [
+      "visomaster.studio"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "face-swap app, same face or performer swap policy as the earlier VisoMaster decline"
+  },
+  {
+    "slug": "grap3",
+    "name": "Grape",
+    "domains": [
+      "grap3.com"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined on Dec 29; the public page describes a DAG ecosystem and does not show a usable AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "agent-link",
+    "name": "Agent Link",
+    "domains": [
+      "agent-link-first.agentlink-lab.workers.dev"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "agent directory, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "iadnan-agent-api",
+    "name": "IAdnan Agent API",
+    "domains": [
+      "iadnan-agent-api.bubbly-llama-1598.chatgpt.site"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined on Dec 29"
+  },
+  {
+    "slug": "bazaarfox",
+    "name": "BazaarFox",
+    "domains": [
+      "bazaarfox.com"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined on Dec 29; the site returned a bot-check page and no usable product description"
+  },
+  {
+    "slug": "monkey-vision",
+    "name": "Monkey Vision",
+    "domains": [
+      "monkeyvision.co"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "website and brand studio, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "agent-playbook",
+    "name": "Agent Playbook",
+    "domains": [
+      "agentplaybook.pages.dev"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "collection of AI agent use-case writeups, not an AI agent, MCP server or AI tool"
+  },
+  {
+    "slug": "counthatch",
+    "name": "CountHatch",
+    "domains": [
+      "counthatch.deed.page"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "stocktake CSV comparison tool with no AI agent or MCP function"
+  },
+  {
+    "slug": "whisper-flow",
+    "name": "Whisper Flow",
+    "domains": [
+      "whisperflow.app"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined on Dec 29"
+  },
+  {
+    "slug": "framov-seedance-2-6",
+    "name": "Framov Seedance 2.6",
+    "domains": [
+      "framov.com/seedance-2-6"
+    ],
+    "declined_on": "2026-12-29",
+    "reason": "owner declined this Seedance 2.6 path only; the Framov domain stays eligible for queued submission #1541"
   }
 ]
