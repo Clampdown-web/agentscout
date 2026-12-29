@@ -38,7 +38,7 @@ _spec.loader.exec_module(build_report)
 
 CSS_V = "202612290330"
 ASSET_V = re.search(r'ASSET_V = "(\d+)"', (ROOT / "build_tasks.py").read_text(encoding="utf-8")).group(1)
-PAGE_CSS = f"ai-visibility-check.css?v={CSS_V}"
+PAGE_CSS = "ai-visibility-check.css?v=202612290416"
 CROSS = 'For how a site shows up in web search and AI-style search, see the <a href="ai-visibility-check.html">AI visibility check</a>.'
 REFUND_OLD = 'The offer is on the <a href="mcp-test-report.html">MCP server test report</a> page.'
 REFUND_NEW = 'The offers are on the <a href="mcp-test-report.html">MCP server test report</a> page and the <a href="ai-visibility-check.html">AI visibility check</a> page.'
