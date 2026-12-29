@@ -612,7 +612,25 @@ var refUrl=asExtRef();postSub(JSON.stringify(PR?{name:n,website:"",github:"",cat
     import build_ci
     page=build_ci.place_block(page,"free",build_ci.cmp_table(),'<form id="sf"',after=False)
     page=tune_submit_paint(page)
-    open("submit.html","w").write(page); return canon
+    open("submit.html","w").write(page)
+    # submit_page rewrites the whole file, so put back the rail slots, audience
+    # stats, and the submit share image that later passes expect to find.
+    try:
+        import build_sponsor_rail
+        build_sponsor_rail.refresh()
+    except Exception as exc:
+        print("submit rail refresh skipped:", exc)
+    try:
+        import build_sponsor_stats
+        build_sponsor_stats.refresh_submit()
+    except Exception as exc:
+        print("submit stats refresh skipped:", exc)
+    try:
+        import build_og
+        build_og.stamp_share_tags()
+    except Exception as exc:
+        print("submit share image skipped:", exc)
+    return canon
 
 
 # Head keeps the Turnstile stub and preconnect. api.js loads only after the

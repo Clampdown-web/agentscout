@@ -182,6 +182,7 @@ def pages(t):
           f'<p class="lede" style="margin-left:0;text-align:left">MCP (Model Context Protocol) servers plug Claude, Cursor, Codex and other AI clients into your databases, apps and data. Instead of one giant list, start with the job you need done. Each task links to a ranked page with a short guide to choosing.</p>'
           f'{_sh}'
           f'<p style="font-size:14px">Use AgentScout from your AI client: <a href="connect.html">connect to the free AgentScout MCP server</a>.</p>'
+          f'<p style="font-size:14px"><a href="../mcp-test-report.html">MCP server test report</a>: a written test of a public MCP server, with a private page and PDF.</p>'
           f'<p style="font-size:14px">Jump to</p>{jump}'
           f'<figure style="margin:18px 0 24px;border-radius:14px;overflow:hidden;border:1px solid var(--border);background:#080810"><video autoplay loop muted playsinline preload="metadata" poster="../assets/animations/agentscout-mcp-terminal-poster.webp" style="display:block;width:100%;height:auto;max-width:100%"><source src="../assets/animations/agentscout-mcp-terminal.mp4" type="video/mp4"></video></figure>'
           f'<p class="muted" style="margin:0 0 6px;font-size:13.5px"><strong>How we ranked them:</strong> GitHub stars recorded on each listing, then visitor star ratings, then the most recent code push, then listing maturity. Every server is listed in our <a href="../categories/mcp-servers.html">MCP servers category</a>; links checked {asof}. No paid placements.</p>'
