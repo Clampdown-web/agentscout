@@ -1419,3 +1419,19 @@ html.plb-open,body.plb-open{overflow:hidden}
 .plb-body img{display:block;width:100%;height:auto;border-radius:10px;background:#0B0D14}
 .plb-note{margin:0;padding:8px 16px 14px;color:#A9B0BE;font-size:12.5px;line-height:1.4}
 @media(max-width:640px){.plb{padding:10px;align-items:stretch}.plb-dialog{width:100%;max-height:100%;border-radius:12px}.pkg-preview{padding:8px}.pkg-preview picture,.pkg-preview img{flex-basis:64px;width:64px;height:40px}}
+
+/* Homepage-style main page titles on every other page (owner-approved Dec 29 2026).
+   Same look as the homepage hero title: Space Grotesk 700, tight tracking, #F8FAFC in dark mode,
+   and the indigo-to-cyan gradient on the last phrase (<span class="hl">, added by build_page_titles.py).
+   The homepage hero itself is styled by home-critical.css and is not changed here. */
+body:not(.home):not(.home) h1{font-family:"Space Grotesk",Inter,"Inter Fallback",system-ui,sans-serif;font-weight:700;font-size:clamp(30px,4.2vw,44px);letter-spacing:-.035em;line-height:1.08}
+@media(min-width:700px){body:not(.home):not(.home) h1{font-size:clamp(32px,2.5vw + 20px,56px)}}
+@media(max-width:329px){body:not(.home):not(.home) h1{font-size:26px}}
+html[data-theme=dark] body:not(.home):not(.home) h1{color:#F8FAFC}
+html[data-theme=dark] body:not(.home):not(.home) h1 .hl{background:linear-gradient(92deg,#818CF8 0%,#38BDF8 55%,#22D3EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+html[data-theme=light] body:not(.home):not(.home) h1 .hl{background:linear-gradient(92deg,#4F46E5 0%,#4338CA 55%,#0369A1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body:not(.home):not(.home) h1 .hl{white-space:normal}
+/* Bot templates index: the old red heading and flame are gone; use the shared title look. */
+body:not(.home):not(.home) h1.bt-h1{align-items:baseline;column-gap:.3em}
+html[data-theme=dark] body:not(.home):not(.home) h1.bt-h1{color:#F8FAFC}
+html[data-theme=light] body:not(.home):not(.home) h1.bt-h1{color:var(--text)}
