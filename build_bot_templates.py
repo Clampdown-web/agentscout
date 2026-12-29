@@ -218,7 +218,7 @@ def filters():
         return re.sub(r'data-q="[^"]*"',lambda _:f'data-q="{esc(txt)}"',li,count=1)
     s=re.sub(r'<li class="bt-row".*?</li>',dq,s,flags=re.S)
     s=re.sub(r'<span id="bt-count"[^>]*>.*?</span>','',s)
-    s=re.sub(r'((?:Bot templates|AI bot templates|Grok Bot templates, plugins &amp; skills))</h1>',rf'\1<span id="bt-count" class="bt-count" aria-label="{total} templates">{total}</span></h1>',s,count=1)
+    s=re.sub(r'((?:Bot templates|AI bot templates|Grok Bot templates, plugins &amp; skills|Grok Bot templates, <span class="hl">plugins &amp; skills</span>)(?:</span>)?)</h1>',rf'\1<span id="bt-count" class="bt-count" aria-label="{total} templates">{total}</span></h1>',s,count=1)
     s=re.sub(r'<!--bt-anim-->.*?<!--/bt-anim-->','',s,flags=re.S)
     s=re.sub(r'<!--btf-->.*?<!--/btf-->','',s,flags=re.S)
     s=s.replace('<input id="bt-q" type="hidden" value="">','')

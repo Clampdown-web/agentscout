@@ -136,7 +136,7 @@ def answer_blocks(t):
         if 'id="bt-count"' not in s and bn:  # build_bot_templates only adds the count badge to 'Bot templates</h1>'; restore it after the rename
             s=re.sub(r'(<h1 class="bt-h1"[^>]*>.*?)(</h1>)',lambda mm:mm.group(1)+f'<span id="bt-count" class="bt-count" aria-label="{bn} templates">{bn}</span>'+mm.group(2),s,1,flags=re.S)
         import json as J; ncb=len(J.load(open("data/bot-templates-community.json"))) if os.path.exists("data/bot-templates-community.json") else 0
-        s=re.sub(r'(</svg>)(?:AI bot templates|Bot templates|Grok Bot templates, plugins &amp; skills)(<span id="bt-count")',r'\1Grok Bot templates, plugins &amp; skills\2',s,1)
+        s=re.sub(r'(<h1 class="bt-h1"[^>]*>(?:<svg\b.*?</svg>)?)(?:AI bot templates|Bot templates)((?:\s*<span class="hl">)?<span id="bt-count"|</h1>)',r'\1Grok Bot templates, plugins &amp; skills\2',s,1)
         faq=[("What are Grok Bot templates?",f"Ready-made bots you can import into Grok Bot and use right away. This page lists {bn} templates, skills, plugins and workflows, including {ncb} community-made Grok Bot templates, plus templates for Claude, Codex, OpenClaw, Cursor and n8n."),
              ("Are these templates free?","Yes. Every template here is free to import or install. Some connect to apps or APIs that have their own plans."),
              ("How are templates checked?",f"Each template's link, name, description, category and maker credit is checked before it is listed, and the list is re-checked regularly. Last checked {d}."),
