@@ -7,10 +7,10 @@ or statuses — those come from the transcript.
 
 Usage:
   python3 build_report.py \\
-    --transcript ../../mcp-test-report-sample-2026-11-11.transcript.json \\
+    --transcript ../../mcp-test-report-sample-2026-12-28.transcript.json \\
     --scorecard sample-scorecard.json \\
     --html sample.html \\
-    --pdf ../../mcp-test-report-sample-2026-11-11.pdf
+    --pdf ../../mcp-test-report-sample-2026-12-28.pdf
 """
 from __future__ import annotations
 

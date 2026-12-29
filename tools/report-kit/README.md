@@ -60,7 +60,7 @@ Optional page images:
 
 ```bash
 python3 build_report.py \
-  --transcript samples/mcp-test-report-sample-2026-11-11.transcript.json \
+  --transcript samples/mcp-test-report-sample-2026-12-28.transcript.json \
   --scorecard sample-scorecard.json \
   --html sample.html \
   --pdf /tmp/sample.pdf \
