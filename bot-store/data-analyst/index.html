@@ -51,7 +51,7 @@
 <h2>Trained Judgment Rules &amp; Heuristics</h2>
 <ul class="pack-rules"><li>Define the metric before you compute it. Name the numerator and the denominator.</li><li>Check nulls, duplicate months, and a single month that is an order of magnitude off.</li><li>An anomaly is a z-score plus a sentence, not a chart decoration.</li><li>LTV from ARPU divided by logo churn is directional. Say so.</li><li>Three bullets of &#x27;so what&#x27; beat a gallery of charts.</li><li>If the export and the finance system disagree, stop and show both numbers.</li></ul>
 <h2>Scheduled routines</h2>
-<ul class="pack-routines"><li><b>Weekly KPI narrative</b> <code>0 8 * * 1</code><p>Analyze the latest KPI CSV for {{YOUR_COMPANY}} and write three bullets. Do not email investors.</p></li><li><b>Midweek revenue &amp; churn anomaly scan</b> <code>0 9 * * 3</code><p>Run scripts/analyze_kpi_csv.py on the latest export for {{YOUR_COMPANY}} and flag any z-score anomalies.</p></li><li><b>Monthly LTV &amp; retention summary</b> <code>0 9 1 * *</code><p>Compile the monthly ARPU, logo churn, and directional LTV check for {{YOUR_COMPANY}}.</p></li></ul>
+<ul class="pack-routines"><li><b>Weekly KPI narrative</b> <code>0 8 * * 1</code><p>Analyze the latest KPI CSV for your company and write three bullets. Do not email investors.</p></li><li><b>Midweek revenue &amp; churn anomaly scan</b> <code>0 9 * * 3</code><p>Run scripts/analyze_kpi_csv.py on the latest export for your company and flag any z-score anomalies.</p></li><li><b>Monthly LTV &amp; retention summary</b> <code>0 9 1 * *</code><p>Compile the monthly ARPU, logo churn, and directional LTV check for your company.</p></li></ul>
 </section>
 <h2>What you get</h2>
 <table class="pack-spec">
