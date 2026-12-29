@@ -15,13 +15,13 @@
 .report-pages img{width:100%;height:auto;display:block}
 .report-pages figcaption{font-size:12px;color:var(--muted);padding:6px 8px}
 .report-ask{margin:8px 0 0}
-section.report-teaser{margin:22px 0 8px;padding:18px 16px 16px;border-radius:14px;background:#0A0A0B;background-image:none;border:1px solid #FF8A3D}
-section.report-teaser h2{margin:0 0 8px;font-size:19px;color:#FF8A3D;background:none;-webkit-background-clip:border-box;background-clip:border-box}
-section.report-teaser p{margin:0 0 10px}
-section.report-teaser .teaser-form{display:grid;gap:8px;max-width:560px;margin-top:12px}
-section.report-teaser .teaser-form label{font-size:14px}
-section.report-teaser .teaser-form input,section.report-teaser .teaser-form select{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #3A2A22;background:#141210;color:inherit}
-section.report-teaser .teaser-form .btn.primary{justify-self:start;background:#FF8A3D;border:0;color:#1A1008}
+.report-teaser{margin:22px 0 8px;padding:18px 16px 16px;border-radius:14px;background:#0B0D14;border:1px solid transparent;background-image:linear-gradient(#0B0D14,#0B0D14),linear-gradient(90deg,#6366F1,#06B6D4);background-origin:border-box;background-clip:padding-box,border-box}
+.report-teaser h2{margin:0 0 8px;font-size:19px;background:linear-gradient(90deg,#6366F1,#06B6D4);-webkit-background-clip:text;background-clip:text;color:transparent}
+.report-teaser p{margin:0 0 10px}
+.teaser-form{display:grid;gap:8px;max-width:560px;margin-top:12px}
+.teaser-form label{font-size:14px}
+.teaser-form input,.teaser-form select{width:100%;box-sizing:border-box;min-height:44px;padding:8px 10px;border-radius:10px;border:1px solid #2A3144;background:#0E1220;color:inherit}
+.teaser-form .btn.primary{justify-self:start;background:linear-gradient(90deg,#6366F1,#06B6D4);border:0;color:#fff}
 .teaser-hp{position:absolute;left:-9999px;width:1px;height:1px;overflow:hidden}
 #sf-turnstile{margin-top:8px;min-height:65px}
 #serr,#sfts{color:#fda4af;min-height:20px;margin:0;font-size:14px}
