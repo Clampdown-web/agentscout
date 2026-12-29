@@ -135,6 +135,8 @@ def product_main(doc: dict, sample_slug: str) -> str:
         )
     sample_page = f"r/{sample_slug}/"
     sample_pdf = f"r/{sample_slug}/report.pdf"
+    vis_price = next(p["price"] for p in doc["products"] if p["id"] == "ai-visibility")
+    bundle_price = next(p["price"] for p in doc["products"] if p["id"] == "bundle")
     return f'''<div class="crumb"><a href="index.html">AgentScout</a> / AI visibility check</div>
 <section class="calm">
 <h1 style="text-align:left" data-pagefind-weight="10">AI visibility check</h1>
@@ -159,7 +161,7 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <h3 style="font-size:16px;margin:16px 0 6px">What do I get?</h3>
 <p>A private branded web page and a downloadable PDF of the same report. The page is noindex. After delivery you get one free retest of the same site within 30 days.</p>
 <h3 style="font-size:16px;margin:16px 0 6px">What does it cost?</h3>
-<p>The check is $99. The bundle with the MCP server test is $149.</p>
+<p>The check is ${vis_price}. The bundle with the MCP server test is ${bundle_price}.</p>
 <h3 style="font-size:16px;margin:16px 0 6px">Can I get a refund?</h3>
 <p>You get a full refund if you ask before testing starts, or if the site cannot be checked at all. Once the report is delivered, there is no refund. The full rules are on the <a href="refunds.html">refund policy</a>.</p>
 </section>'''
@@ -168,7 +170,12 @@ def product_main(doc: dict, sample_slug: str) -> str:
 def write_product_page(doc: dict, sample_slug: str) -> None:
     src = (ROOT / "mcp-test-report.html").read_text(encoding="utf-8")
     title = "AI visibility check · AgentScout"
-    desc = "How a public site shows up in AI answers for real buyer questions, with rivals and cited sources. Private page and PDF. $99. Bundle $149."
+    vis_price = next(p["price"] for p in doc["products"] if p["id"] == "ai-visibility")
+    bundle_price = next(p["price"] for p in doc["products"] if p["id"] == "bundle")
+    desc = (
+        "How a public site shows up in AI answers for real buyer questions, with rivals and cited sources. "
+        f"Private page and PDF. ${vis_price}. Bundle ${bundle_price}."
+    )
     src = re.sub(r"<title>.*?</title>", f"<title>{esc(title)}</title>", src, count=1, flags=re.S)
     src = re.sub(r'(<meta name="description" content=")[^"]*(")', lambda m: m.group(1) + esc(desc) + m.group(2), src, count=1)
     src = re.sub(r'(<link rel="canonical" href=")[^"]*(")', lambda m: m.group(1) + "https://agentscouthq.com/ai-visibility-check.html" + m.group(2), src, count=1)
@@ -194,7 +201,7 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
         ("What do I get?",
          "A private branded web page and a downloadable PDF of the same report. The page is noindex. After delivery you get one free retest of the same site within 30 days."),
         ("What does it cost?",
-         "The check is $99. The bundle with the MCP server test is $149."),
+         f"The check is ${vis_price}. The bundle with the MCP server test is ${bundle_price}."),
         ("Can I get a refund?",
          "You get a full refund if you ask before testing starts, or if the site cannot be checked at all. Once the report is delivered, there is no refund. The full rules are on the refund policy."),
     ]
@@ -274,12 +281,24 @@ def patch_sitemap() -> None:
     path.write_text(text, encoding="utf-8")
     llms = ROOT / "llms.txt"
     llm = llms.read_text(encoding="utf-8")
-    line = "- [AI visibility check](https://agentscouthq.com/ai-visibility-check.html): how a public site shows up in AI answers for real buyer questions, with a private page and PDF\n"
+    vis_price = next(p["price"] for p in catalog.load_visibility()["products"] if p["id"] == "ai-visibility")
+    line = (
+        "- [AI visibility check](https://agentscouthq.com/ai-visibility-check.html): "
+        f"how a public site shows up in AI answers for real buyer questions, with a private page and PDF (${vis_price})\n"
+    )
     if "ai-visibility-check.html" not in llm:
-        needle = "- [MCP server test report](https://agentscouthq.com/mcp-test-report.html): protocol test of a public MCP server, with a private page, PDF, and dated badge\n"
-        if needle not in llm:
+        mcp_line = next((row for row in llm.splitlines(True) if "mcp-test-report.html" in row), "")
+        if not mcp_line:
             raise SystemExit("llms.txt is missing the MCP test report line")
-        llm = llm.replace(needle, needle + line, 1)
+        llm = llm.replace(mcp_line, mcp_line + line, 1)
+        llms.write_text(llm, encoding="utf-8")
+    else:
+        llm = re.sub(
+            r"- \[AI visibility check\]\(https://agentscouthq.com/ai-visibility-check.html\):[^\n]*\n",
+            line,
+            llm,
+            count=1,
+        )
         llms.write_text(llm, encoding="utf-8")
 
 
