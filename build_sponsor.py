@@ -20,6 +20,72 @@ REFUND_LINE = (
     f"Email support@agentscouthq.com. Policy: {REFUND_URL}"
 )
 
+PLACEMENT_PREVIEWS = {
+    "fast_29": {
+        "thumb": "thumb-latest",
+        "label": "See where the $15 Fast-Track shows",
+    },
+    "featured_49": {
+        "thumb": "thumb-homepage",
+        "label": "See where the $49 Category Pin shows",
+    },
+    "sponsor_99": {
+        "thumb": "thumb-homepage",
+        "label": "See where the $99 Sitewide Sponsor shows",
+    },
+    "rail_39": {
+        "thumb": "thumb-homepage",
+        "label": "See where the $39/mo Sponsor Rail shows",
+    },
+}
+
+
+def placement_preview_btn(pkg):
+    """Compact preview control that opens the red-outline placement map."""
+    spec = PLACEMENT_PREVIEWS[pkg]
+    thumb = spec["thumb"]
+    return (
+        f'<button type="button" class="pkg-preview" data-placement-preview="{pkg}" '
+        f'aria-haspopup="dialog" aria-controls="placement-lightbox" aria-label="{html.escape(spec["label"])}">'
+        f'<picture>'
+        f'<source srcset="assets/placement-previews/{thumb}.webp" type="image/webp">'
+        f'<img src="assets/placement-previews/{thumb}.png" alt="" width="72" height="45" decoding="async">'
+        f'</picture>'
+        f'<span class="pkg-preview-copy">'
+        f'<span class="pkg-preview-title">See where it shows</span>'
+        f'<span class="pkg-preview-sub">View placement map</span>'
+        f'</span>'
+        f'<span class="pkg-preview-go" aria-hidden="true">↗</span>'
+        f'</button>'
+    )
+
+
+def placement_lightbox_html():
+    """Accessible lightbox shell. placement-preview.js fills the map and tabs."""
+    return (
+        '<div id="placement-lightbox" class="plb" hidden>'
+        '<div class="plb-backdrop" data-plb-close></div>'
+        '<div class="plb-dialog" role="dialog" aria-modal="true" aria-labelledby="plb-title" tabindex="-1">'
+        '<div class="plb-head">'
+        '<p class="plb-kicker">Placement preview</p>'
+        '<h2 id="plb-title">Where this package appears</h2>'
+        '<button type="button" class="plb-close" aria-label="Close placement preview">×</button>'
+        '</div>'
+        '<div class="plb-tabs" role="tablist" aria-label="Placement maps" hidden>'
+        '<button type="button" class="plb-tab" role="tab" id="plb-tab-home" data-map="home" '
+        'aria-controls="plb-panel" aria-selected="true">Homepage</button>'
+        '<button type="button" class="plb-tab" role="tab" id="plb-tab-latest" data-map="latest" '
+        'aria-controls="plb-panel" aria-selected="false" tabindex="-1">Latest tools &amp; category page</button>'
+        '</div>'
+        '<div class="plb-body" id="plb-panel" role="tabpanel">'
+        '<img id="plb-img" alt="" width="1280" height="1544" decoding="async">'
+        '</div>'
+        '<p class="plb-note">Each red outline marks a paid placement. Close the preview to return to the same package.</p>'
+        '</div></div>'
+        '<script defer src="placement-preview.js"></script>'
+    )
+
+
 def pay_note(prefix=""):
     """EU/UK immediate-delivery line and the refund policy, placed by a pay button."""
     href = f"{prefix}refunds.html"
@@ -126,6 +192,7 @@ def packages_grid(t, m=None, on_submit=False):
         </ul>
       </div>
       <div class="pkg-foot">
+        {placement_preview_btn("fast_29")}
         <a class="btn primary pkg-cta pkg-cta-fast" href="{STRIPE_FAST_URL}" target="_blank" rel="noopener noreferrer">Fast-Track for $15 via Stripe →</a>
         {pay_note("")}
         <div class="pkg-xmoney">Or pay <b>$15</b> via <b>X Money</b> to <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer">@clampdown19</a></div>
@@ -148,6 +215,7 @@ def packages_grid(t, m=None, on_submit=False):
         </ul>
       </div>
       <div class="pkg-foot">
+        {placement_preview_btn("featured_49")}
         <a class="btn primary pkg-cta pkg-cta-pop" href="{STRIPE_49}" target="_blank" rel="noopener noreferrer">Get Featured for $49 via Stripe →</a>
         {pay_note("")}
         <div class="pkg-xmoney">Or pay <b>$49</b> via <b>X Money</b> to <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer">@clampdown19</a></div>
@@ -170,6 +238,7 @@ def packages_grid(t, m=None, on_submit=False):
         </ul>
       </div>
       <div class="pkg-foot">
+        {placement_preview_btn("sponsor_99")}
         <a class="btn primary pkg-cta pkg-cta-vip" href="{STRIPE_99}" target="_blank" rel="noopener noreferrer">Book 1-Week Sponsor ($99) →</a>
         {pay_note("")}
         <div class="pkg-xmoney">Or pay <b>$99</b> via <b>X Money</b> to <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer">@clampdown19</a></div>
@@ -194,7 +263,7 @@ def live_metrics_script(d="", catalog=True):
     return (
         f'<script data-live-metrics>(function(){{function fmt(n){{return Number(n).toLocaleString("en-US")}}function setAll(sel,val){{var els=document.querySelectorAll(sel);for(var i=0;i<els.length;i++){assign}}}'
         f'function floorK(n){{n=Number(n)||0;var f=Math.floor(n/1000)*1000;return f||n}}'
-        f'fetch("{d}api/metrics.json",{{cache:"no-cache"}}).then(function(r){{return r.ok?r.json():null}}).then(function(m){{if(!m)return;if(m.tools_count)setAll("[data-live-tools]",fmt(m.tools_count));if(m.mcp_servers_count)setAll("[data-live-mcp]",fmt(m.mcp_servers_count));if(m.categories_count)setAll("[data-live-cats]",fmt(m.categories_count));if(m.indexed_pages_count)setAll("[data-live-pages]",fmt(m.indexed_pages_count));if(m.x_clampdown19_followers)setAll("[data-live-clampdown]",fmt(m.x_clampdown19_followers)+"+");if(m.x_combined_followers)setAll("[data-live-x-followers]",fmt(m.x_combined_followers)+"+");if(m.pageviews_30d)setAll("[data-live-pv30]",fmt(m.pageviews_30d)+"+");if(m.weekly_page_views)setAll("[data-live-pv7]",fmt(m.weekly_page_views)+"+");if(m.updated_display)setAll("[data-live-updated]",m.updated_display);}}).catch(function(){{}});{tail}}})()</script>'
+        f'fetch("{d}api/metrics.json",{{cache:"no-cache"}}).then(function(r){{return r.ok?r.json():null}}).then(function(m){{if(!m)return;if(m.tools_count)setAll("[data-live-tools]",fmt(m.tools_count));if(m.tools_count)setAll("[data-live-tools-k]",fmt(floorK(m.tools_count))+"+");if(m.mcp_servers_count)setAll("[data-live-mcp]",fmt(m.mcp_servers_count));if(m.categories_count)setAll("[data-live-cats]",fmt(m.categories_count));if(m.indexed_pages_count)setAll("[data-live-pages]",fmt(m.indexed_pages_count));if(m.indexed_pages_count)setAll("[data-live-pages-k]",fmt(floorK(m.indexed_pages_count))+"+");if(m.x_clampdown19_followers)setAll("[data-live-clampdown]",fmt(m.x_clampdown19_followers)+"+");if(m.x_combined_followers)setAll("[data-live-x-followers]",fmt(m.x_combined_followers)+"+");if(m.pageviews_30d)setAll("[data-live-pv30]",fmt(m.pageviews_30d)+"+");if(m.weekly_page_views)setAll("[data-live-pv7]",fmt(m.weekly_page_views)+"+");if(m.updated_display)setAll("[data-live-updated]",m.updated_display);}}).catch(function(){{}});{tail}}})()</script>'
     )
 
 def build(t):
