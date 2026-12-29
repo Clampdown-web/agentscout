@@ -165,7 +165,10 @@ SOURCE_OUTPUTS = {
     "data/absorbed_sets.json": ("s/", "for/", "sitemap.xml"),
     "data/bot-templates-cats.json": ("bot-templates/", "sitemap.xml"),
     "data/noindex_list.json": BROAD,
-    "data/declined_tools.json": ("tools/", "sitemap.xml"),
+    # data/declined_tools.json records declined submissions, usually tools
+    # that were never listed, so adding one changes no page or sitemap.
+    # scripts/check_declined.py still fails if a declined tool remains in
+    # tools.json or on a published tool page.
     # data/trending.json and data/lastmod.json are generated build
     # state, not authored sources: build_trending.py caches the last
     # good /trending fetch there, and build_lastmod.py keeps its
