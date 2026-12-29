@@ -27,8 +27,9 @@ sys.path.insert(0, str(ROOT))
 import build_report  # noqa: E402
 import catalog  # noqa: E402
 import csp as site_csp  # noqa: E402
+import teaser_form  # noqa: E402
 
-CSS_V = "202612281900"
+CSS_V = "202612290330"
 ASSET_V = re.search(r'ASSET_V = "(\d+)"', (ROOT / "build_tasks.py").read_text(encoding="utf-8")).group(1)
 PAYNOTE = (
     '<p class="paynote" style="flex:1 1 100%;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:8px auto 0;white-space:normal;overflow-wrap:anywhere;'
@@ -159,6 +160,7 @@ def product_main(doc: dict, token: str) -> str:
 <p>For how a site shows up in web search and AI-style search, see the <a href="ai-visibility-check.html">AI visibility check</a>.</p>
 <div class="report-offers">{cards}</div>
 <p class="report-ask"><a href="mailto:{esc(email)}">Questions? Email {esc(email)}</a></p>
+{teaser_form.teaser_block("mcp")}
 <h2 style="font-size:19px;margin:28px 0 8px">What is tested</h2>
 <p>The score covers these areas:</p>
 <ul>{areas}</ul>
@@ -275,6 +277,7 @@ def write_product_page(doc: dict, token: str) -> None:
         src = src.replace(f'href="styles.css?v={ASSET_V}">', f'href="styles.css?v={ASSET_V}">' + css, 1)
     main = product_main(doc, token)
     src = re.sub(r"(<main class=\"wrap\" data-pagefind-body>).*(</main>)", lambda m: m.group(1) + main + m.group(2), src, count=1, flags=re.S)
+    src = teaser_form.stamp_teaser_assets(src)
     (ROOT / "mcp-test-report.html").write_text(src, encoding="utf-8")
 
 

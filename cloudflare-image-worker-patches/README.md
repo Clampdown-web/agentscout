@@ -193,6 +193,70 @@ emailText = appendReferrerEmailLine(emailText, record.referrer);
 node --test cloudflare-image-worker-patches/submission-referrer.test.mjs
 ```
 
+## Free teaser requests (`teaser-submit.js`)
+
+Owner-approved free teaser for the two paid reports. The sales pages post
+`type: "teaser"` to the same `POST /submit` endpoint. This is a store-and-forward
+path, not automatic scoring: the image worker cannot run the MCP protocol test
+or the visibility check, and this change adds no mail provider or secret.
+
+A valid request is stored under `teaser:<uuid>` in the same submissions KV as
+tool listings (90-day TTL) and emailed to `support@agentscouthq.com` with
+subject `Free teaser request`. The requester also gets a receipt that the
+basic score and one finding will be emailed within 2 business days. The team
+fulfills the teaser from that inbox.
+
+Copy `teaser-submit.js` next to `prompt-submit.js`. In `handleSubmit`, before
+prompt and tool validation:
+
+```js
+import { handleTeaserSubmit } from "./teaser-submit.js";
+
+const teaser = await handleTeaserSubmit(
+  body,
+  env.<submissions-KV-binding>,
+  Date.now(),
+  sendMail,
+  env,
+  request,
+);
+if (teaser.handled) return Response.json(teaser.body, { status: teaser.status });
+```
+
+`sendMail` is the same helper tool submissions already use (`{ to, subject, text, html }`).
+No new env var or secret. `TURNSTILE_SECRET` stays the existing review/submit secret.
+
+Turnstile for `type: "teaser"` is fail-closed even when `TURNSTILE_ENABLED` is
+unset. `protect()` siteverifies those POSTs, then sets `TEASER_TURNSTILE_OK` so
+the module does not spend the single-use token twice. Missing token, missing
+secret, failed verify, honeypot (`company`), and invalid email / report /
+target are rejected. Tool, update, and prompt posts are unchanged.
+
+Deploy **agentscout-image** only, after this pull request is merged, and only
+with the owner's separate OK. Do not deploy from this repository.
+
+1. Copy `security.js`, `teaser-submit.js`, and `prompt-submit.js` (if not already
+   copied) into the agentscout-image project. Keep `entry.js` as `main` if that
+   is what the live worker already uses. Point the `ssrf.js` import in
+   `security.js` at the copy already used by this worker.
+2. Wire `handleTeaserSubmit` as above. Keep the existing `handlePromptSubmit`
+   call after it.
+3. Keep the existing Wrangler name `agentscout-image`, the existing
+   `ratelimits` bindings, `TURNSTILE_ENABLED = "true"`, and the existing
+   `TURNSTILE_SECRET`. Do not add vars.
+4. From the image-worker project: `npx wrangler deploy`
+5. Publish the Pages site (this repo) so the sales pages send `turnstileToken`.
+
+Rollback: restore the previous `agentscout-image` deployment in the Cloudflare
+dashboard (Workers → agentscout-image → Deployments). The previous worker
+ignores unknown JSON keys the same way it already ignores `company`, so a
+teaser POST is not stored until this module is wired; after rollback the sales
+form should be removed or it will fail closed on the old handler.
+
+```sh
+node --test cloudflare-image-worker-patches/teaser-submit.test.mjs
+```
+
 ## Test the patch before you copy it
 
 From the agentscout repo root:

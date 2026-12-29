@@ -30,12 +30,13 @@ import catalog  # noqa: E402
 import csp as site_csp  # noqa: E402
 import ga4  # noqa: E402
 import publish_site  # noqa: E402
+import teaser_form  # noqa: E402
 
 _spec = importlib.util.spec_from_file_location("visibility_build_report", KIT / "build_report.py")
 build_report = importlib.util.module_from_spec(_spec)
 _spec.loader.exec_module(build_report)
 
-CSS_V = "202612281900"
+CSS_V = "202612290330"
 ASSET_V = re.search(r'ASSET_V = "(\d+)"', (ROOT / "build_tasks.py").read_text(encoding="utf-8")).group(1)
 PAGE_CSS = f"ai-visibility-check.css?v={CSS_V}"
 CROSS = 'For how a site shows up in web search and AI-style search, see the <a href="ai-visibility-check.html">AI visibility check</a>.'
@@ -150,6 +151,7 @@ def product_main(doc: dict, sample_slug: str) -> str:
 <p>{esc(catalog.delivery_promise(doc=doc))}. After you pay, email the public site URL to {esc(email)}.</p>
 <div class="report-offers">{cards}</div>
 <p class="report-ask"><a href="mailto:{esc(email)}">Questions? Email {esc(email)}</a></p>
+{teaser_form.teaser_block("visibility")}
 <p>Testing a public MCP server instead? See the <a href="mcp-test-report.html">MCP server test report</a>, or buy both in the bundle.</p>
 <h2 style="font-size:19px;margin:28px 0 8px">What the check covers</h2>
 <p>The score is 100 points, split across the questions a buyer or maker would actually type:</p>
@@ -254,6 +256,7 @@ def write_product_page(doc: dict, sample_slug: str) -> None:
         src = src.replace(f'href="styles.css?v={ASSET_V}">', f'href="styles.css?v={ASSET_V}"><link rel="stylesheet" href="{PAGE_CSS}">', 1)
     main = product_main(doc, sample_slug)
     src = re.sub(r"(<main class=\"wrap\" data-pagefind-body>).*(</main>)", lambda m: m.group(1) + main + m.group(2), src, count=1, flags=re.S)
+    src = teaser_form.stamp_teaser_assets(src)
     (ROOT / "ai-visibility-check.html").write_text(src, encoding="utf-8")
 
 
