@@ -138,7 +138,7 @@ def load_metrics(t):
         "packages": {
             "free": {"name": "Free Community Listing", "price_usd": 0, "billing": "free", "color": "#14b8a6", "url": "https://agentscouthq.com/submit.html#free-form"},
             "fast_track_29": {"name": "Fast-Track + 7-Day Launch Boost", "price_usd": 15, "billing": "one-time", "color": "#0ea5e9", "stripe_url": STRIPE_FAST_URL, "x_money": "@clampdown19"},
-            "featured_49": {"name": "30-Day Category Pin + Permanent SEO/AEO Placement", "price_usd": 49, "billing": "one-time (30 days + permanent SEO/AEO)", "color": "#6366f1", "stripe_url": STRIPE_49, "x_money": "@clampdown19"},
+            "featured_49": {"name": "30-Day Category Pin + Permanent SEO/AEO Placement", "price_usd": 49, "billing": "one-time (30 days + permanent SEO/AEO)", "color": "#0ea5e9", "stripe_url": STRIPE_49, "x_money": "@clampdown19"},
             "weekly_sponsor_99": {"name": "1-Week Sitewide Sponsor + Newsletter Top Slot", "price_usd": 99, "billing": "one-time (7 days)", "color": "#ec4899", "stripe_url": STRIPE_99, "x_money": "@clampdown19"}
         }
     }
@@ -205,12 +205,12 @@ def packages_grid(t, m=None, on_submit=False):
           <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg>★ MOST POPULAR · BEST VALUE · $49 ONE-TIME</span>
         </div>
         <h3>30-Day Category Pin + Permanent SEO/AEO Placement</h3>
-        <div class="pkg-price"><span class="pkg-amt">$49</span><span class="pkg-per">one-time · 30-day pin + permanent SEO/AEO</span></div>
+        <div class="pkg-price"><span class="pkg-amt">$49</span><span class="pkg-per">one-time · 30-day pin + labeled Sponsored spot</span></div>
         <p class="pkg-sub">4x+ longer category pin for $34 more — while other directories charge $49 for 5-day boosts.</p>
         <ul class="pkg-list">
           <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Everything in $15 Fast-Track, upgraded to 30 days:</b> Full <b>30-day</b> top category pin + homepage Featured Makers strip</span></li>
-          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Permanent <code style="font-size:12.5px">/best/</code> &amp; <code style="font-size:12.5px">/compare/</code> placement:</b> Permanent inclusion in our high-intent <a href="best/">/best/*-alternatives</a> and <a href="compare/">/compare/</a> comparison tables</span></li>
-          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Priority AI &amp; MCP weight:</b> Priority recommendation weight in <code style="font-size:12.5px">llms-full.txt</code> and MCP search (<code style="font-size:12.5px">com.agentscouthq/directory</code>)</span></li>
+          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Labeled Sponsored spot:</b> a labeled Sponsored spot on related <a href="best/">/best/</a> and <a href="compare/">/compare/</a> pages, kept separate from our rankings</span></li>
+          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Labeled sponsored entry:</b> a labeled sponsored entry in our AI feeds and MCP search (<code style="font-size:12.5px">com.agentscouthq/directory</code>). Our rankings are never paid, and sponsored spots are always labeled.</span></li>
           <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Dual X spotlight + Newsletter:</b> Dedicated spotlight across <b>both</b> <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> &amp; <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> (<span data-live-x-followers>{fmt(m["x_combined_followers"])}</span> combined followers) + Wednesday newsletter highlight</span></li>
         </ul>
       </div>
@@ -231,7 +231,7 @@ def packages_grid(t, m=None, on_submit=False):
         <div class="pkg-price"><span class="pkg-amt">$99</span><span class="pkg-per">one-time · 7 days · 1 exclusive slot</span></div>
         <p class="pkg-sub">Own the exclusive sitewide top sponsor banner across every page on AgentScout plus the #1 newsletter slot.</p>
         <ul class="pkg-list">
-          <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Everything in $49 Category Pin included:</b> Full 30-day category pin + permanent <code style="font-size:12.5px">/best/</code> &amp; <code style="font-size:12.5px">/compare/</code> tables</span></li>
+          <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Everything in $49 Category Pin included:</b> Full 30-day category pin + a labeled Sponsored spot on related <code style="font-size:12.5px">/best/</code> &amp; <code style="font-size:12.5px">/compare/</code> pages</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>7-day Sitewide Top Sponsor Bar:</b> Exclusive banner across all <b data-live-pages>{fmt(__import__("build_counts").exact_pages(m["indexed_pages_count"]))}</b> pages + homepage <code style="font-size:12.5px">#makers</code> showcase</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Newsletter #1 Top Slot:</b> Primary &ldquo;Sponsored by&rdquo; banner (logo, pitch &amp; CTA) at the top of Wednesday&#x27;s <a href="newsletter.html">AgentScout Weekly</a> (first-come, first-served — if booked, you still get everything else plus the next available top-10 Coming in Hot spot, like #2 or #3)</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>2x X Spotlight Threads:</b> Launch-day + weekend spotlight across <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> &amp; <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> (<span data-live-x-followers>{fmt(m["x_combined_followers"])}</span> combined reach)</span></li>

@@ -121,7 +121,7 @@ class VisibilityPriceTest(unittest.TestCase):
         tool = (ROOT / "tools" / "agent.html").read_text(encoding="utf-8")
         self.assertIn('href="../mcp-test-report.html">MCP server test</a><a href="../ai-visibility-check.html">AI visibility check</a>', tool)
         refunds = (ROOT / "refunds.html").read_text(encoding="utf-8")
-        self.assertIn("MCP server test reports and AI visibility checks", refunds)
+        self.assertIn("MCP server test reports and AI visibility checks", re.sub(r"<[^>]+>", "", refunds))
         self.assertIn('href="ai-visibility-check.html">AI visibility check</a>', refunds)
 
 

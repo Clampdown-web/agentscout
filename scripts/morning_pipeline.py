@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Morning pipeline. The first failing check stops the run.
 
-Steps, in order: the visits guard, the news guard, the listing quality gate,
+Steps, in order: the visits refresh, the visits guard, the news guard, the listing quality gate,
 recheck, predeploy, the local audit, tests, then the live audit. A failing
 step writes reports/pipeline-failure-<Pacific date>.md, prints
 one PIPELINE FAILED line, and returns that step's exit code. Later steps do
@@ -38,6 +38,7 @@ TEST_SCRIPTS = (
     "scripts/test_listing_quality_gate.py",
     "scripts/test_fast_track_publish.py",
     "scripts/test_fasttrack_autopublish.py",
+    "scripts/test_refresh_cloudflare_visits.py",
 )
 
 
@@ -55,6 +56,7 @@ class Outcome:
 
 def pipeline_steps() -> list[Step]:
     return [
+        Step("visits_refresh"),
         Step("visits_guard"),
         Step("news_guard"),
         Step("listing_quality"),
@@ -82,6 +84,11 @@ def failure_report_path(root: Path, when: datetime) -> Path:
 def command_for(name: str, root: Path | None = None) -> list[list[str]]:
     base = root or ROOT
     py = sys.executable
+    if name == "visits_refresh":
+        # Pull yesterday's full Pacific day when a Cloudflare token is present.
+        # A feed that is already current is kept. A stale feed with no token fails
+        # here so a missed 4 AM pull cannot leave rebuilds publishing Dec 28 stats.
+        return [[py, str(base / "scripts" / "refresh_cloudflare_visits.py")]]
     if name == "visits_guard":
         # TASK-41/42: fail loudly if the 4 AM visits feed was not written into the saved
         # stats, or is stale (failed Cloudflare pull left the old feed in place).

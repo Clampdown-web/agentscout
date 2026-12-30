@@ -13,6 +13,7 @@ parser = argparse.ArgumentParser()
 parser.add_argument("--site-dir", default="/workspace/agent-tool-finder", help="Path to site repo/worktree")
 parser.add_argument("--only", default="", help="Optional subset: walkthroughs or gifs")
 parser.add_argument("--preview", action="store_true", help="Save three walkthrough preview frames and skip MP4 encode")
+parser.add_argument("--file", default="", help="Render one walkthrough file stem, such as agentscout-home-terminal")
 ARGS, _ = parser.parse_known_args()
 
 SITE_DIR = os.path.abspath(ARGS.site_dir)
@@ -742,7 +743,7 @@ def build_sponsor_placements_infographic():
     tiers = [
         ("$0 Free Community", "FREE", (20, 184, 166), "30-day review", "Permanent /tools/<slug> + MCP + llms.txt", 3),
         ("$15 Fast-Track Boost", "7-DAY PIN", (14, 165, 233), "Same-day priority review", "7-day /new.html pin + FAQ schema + @AgentScoutHQ", 2),
-        ("$49 Category Pin ★", "30-DAY PIN", (99, 102, 241), "4x+ longer top category pin", "Permanent /best/ & /compare/ tables + both X accts", 1),
+        ("$49 Category Pin ★", "30-DAY PIN", (99, 102, 241), "4x+ longer top category pin", "Labeled Sponsored /best/ and /compare/ spot + both X accts", 1),
         ("$99 1-Week Sitewide VIP", "EXCLUSIVE", (236, 72, 153), f"Top bar on all {LIVE_PAGE_COUNT:,} pages", "Homepage #makers + #1 Newsletter Top Banner", 0),
     ]
 
@@ -1359,12 +1360,13 @@ def _caret(t, done):
 
 def _draw_outline(d, F, spec, ch, lp):
     accent = spec["accent"]
+    done_col = spec.get("done", (52, 211, 153))
     for i in range(3):
         y = 56 + i * 160
         done = i < ch
         active = i == ch
-        border = (52, 211, 153) if done else (accent if active else (55, 64, 88))
-        fill = (12, 32, 28) if done else ((14, 22, 40) if active else (11, 14, 24))
+        border = done_col if done else (accent if active else (55, 64, 88))
+        fill = (12, 28, 36) if done else ((14, 22, 40) if active else (11, 14, 24))
         _panel(d, (16, y, 292, y + 148), fill, border, 2 if active else 1, 12)
         d.text((28, y + 12), f"STEP {i + 1} OF 3", font=F["b12"], fill=border)
         tag = "DONE" if done else ("IN PROGRESS" if active else "UP NEXT")
@@ -1378,7 +1380,7 @@ def _draw_outline(d, F, spec, ch, lp):
             d.rounded_rectangle([28, y + 122, 28 + int(248 * frac), y + 134], radius=5, fill=border)
 
 
-def _draw_hud(d, F, W, H, t, actions, accent):
+def _draw_hud(d, F, W, H, t, actions, accent, done_col=(52, 211, 153)):
     ch, _lp = _chapter(t)
     y0 = H - 78
     _panel(d, (16, y0, W - 17, H - 12), (8, 12, 22), accent, 2, 12)
@@ -1397,7 +1399,7 @@ def _draw_hud(d, F, W, H, t, actions, accent):
         d.rounded_rectangle([x, by, x + seg, by + bh], radius=5, fill=(30, 38, 58))
         frac = max(0.0, min(1.0, (t - a) / (b - a)))
         if frac > 0.01:
-            col = (52, 211, 153) if frac >= 0.999 else accent
+            col = done_col if frac >= 0.999 else accent
             d.rounded_rectangle([x, by, x + max(4, seg * frac), by + bh], radius=5, fill=col)
     d.text((28, y0 + 42), _fit(F["m13"], actions[ch], W - 64), font=F["m13"], fill=(226, 232, 240))
 
@@ -1535,7 +1537,7 @@ def scene_vs(d, F, t, ch, lp, box, accent):
         yy = _term(d, F, x0, y0, x1, y1, "Cursor vs Windsurf — verified rows", accent)
         rows = [("Pricing", "Usage credits", "Subscription", 0.66, 0.58), ("GitHub stars", "fast growth", "fast growth", 0.86, 0.8), ("License", "Proprietary", "Proprietary", 0.35, 0.35), ("Runs locally", "Cloud", "Partial", 0.22, 0.6), ("MCP support", "Yes", "Yes", 0.94, 0.9)]
         d.text((x0 + 180, yy + 6), "Cursor", font=F["b12"], fill=(56, 189, 248))
-        d.text((x0 + 460, yy + 6), "Windsurf", font=F["b12"], fill=(168, 85, 247))
+        d.text((x0 + 460, yy + 6), "Windsurf", font=F["b12"], fill=(129, 140, 248))
         for i, (name, la, lb, fa, fb) in enumerate(rows):
             if lp < i * 0.16:
                 break
@@ -1545,7 +1547,7 @@ def scene_vs(d, F, t, ch, lp, box, accent):
             d.rounded_rectangle([x0 + 170, y + 4, x0 + 400, y + 16], radius=5, fill=(30, 38, 58))
             d.rounded_rectangle([x0 + 170, y + 4, x0 + 170 + int(230 * fa * grow), y + 16], radius=5, fill=(56, 189, 248))
             d.rounded_rectangle([x0 + 450, y + 4, x0 + 680, y + 16], radius=5, fill=(30, 38, 58))
-            d.rounded_rectangle([x0 + 450, y + 4, x0 + 450 + int(230 * fb * grow), y + 16], radius=5, fill=(168, 85, 247))
+            d.rounded_rectangle([x0 + 450, y + 4, x0 + 450 + int(230 * fb * grow), y + 16], radius=5, fill=(129, 140, 248))
             d.text((x0 + 170, y + 20), la, font=F["m12"], fill=(148, 163, 184))
             d.text((x0 + 450, y + 20), lb, font=F["m12"], fill=(148, 163, 184))
     else:
@@ -1594,16 +1596,16 @@ def scene_home(d, F, t, ch, lp, box, accent):
         for i, (gate, text) in enumerate(bits):
             if lp < gate:
                 break
-            d.text((x0 + 34, yy + 88 + i * 22), text, font=F["m13"], fill=(52, 211, 153))
+            d.text((x0 + 34, yy + 88 + i * 22), text, font=F["m13"], fill=(34, 211, 238))
     else:
         yy = _term(d, F, x0, y0, x1, y1, "curl https://agentscouthq.com/llms.txt", accent)
         rows = [
-            ("$ curl -s https://agentscouthq.com/llms.txt | head", (52, 211, 153)),
+            ("$ curl -s https://agentscouthq.com/llms.txt | head", (34, 211, 238)),
             ("# AgentScout", (226, 232, 240)),
             (f"## Tools: {LIVE_TOOL_COUNT:,}", (125, 211, 252)),
             (f"## MCP servers: {LIVE_MCP_COUNT}", (125, 211, 252)),
-            ("## Link check: daily HTTP 200", (52, 211, 153)),
-            ("## Machine catalog ready for Cursor @Docs", (168, 85, 247)),
+            ("## Link check: daily HTTP 200", (34, 211, 238)),
+            ("## Machine catalog ready for Cursor @Docs", (56, 189, 248)),
         ]
         _lines(d, F, x0 + 18, yy + 12, rows, lp)
 
@@ -1811,7 +1813,8 @@ WALKTHROUGHS = [
     {
         "file": "agentscout-home-terminal",
         "kicker": "Verification",
-        "accent": (99, 102, 241),
+        "accent": (56, 189, 248),
+        "done": (34, 211, 238),
         "labels": ["Filter the directory", "Open a checked row", "Fetch llms.txt"],
         "details": [
             ("Turn on Free, open", "source, and coding"),
@@ -1845,7 +1848,8 @@ WALKTHROUGHS = [
     {
         "file": "agentscout-sponsor-placements",
         "kicker": "Get listed",
-        "accent": (236, 72, 153),
+        "accent": (56, 189, 248),
+        "done": (34, 211, 238),
         "labels": ["Submit free", "Fast-track $15", "Pin or sponsor"],
         "details": [
             ("Send the $0 form at", "/submit.html#free-form"),
@@ -1907,7 +1911,7 @@ def _frame_for(spec, t):
     d.text((WALK_W - 24 - _tw(F["b14"], kick), 20), kick, font=F["b14"], fill=(255, 255, 255))
     _draw_outline(d, F, spec, ch, lp)
     spec["scene"](d, F, t, ch, lp, (308, 52, WALK_W - 18, WALK_H - 90), spec["accent"])
-    _draw_hud(d, F, WALK_W, WALK_H, t, spec["actions"], spec["accent"])
+    _draw_hud(d, F, WALK_W, WALK_H, t, spec["actions"], spec["accent"], spec.get("done", (52, 211, 153)))
     return im
 
 
@@ -1917,6 +1921,9 @@ def render_site_walkthroughs():
     frames = int(DURATION * WALK_FPS)
     for spec in WALKTHROUGHS:
         name = spec["file"]
+        want = getattr(ARGS, "file", "")
+        if want and name != want:
+            continue
         if getattr(ARGS, "preview", False):
             os.makedirs("/tmp/walk_preview", exist_ok=True)
             for t in (3.0, 10.0, 17.0):

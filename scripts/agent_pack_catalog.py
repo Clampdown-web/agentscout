@@ -322,7 +322,7 @@ AGENTS = [
     ),
     agent(
         slug="video-editor", title="Video Editor", tagline="Cuts reels and shorts", dept="ops", stripe="ops",
-        color="#a78bfa", icon="film", skill_slug="shortform-cut-captions", script="format_captions_and_cuts.py",
+        color="#38bdf8", icon="film", skill_slug="shortform-cut-captions", script="format_captions_and_cuts.py",
         promise="Turn a transcript into captions, a silence cut list, and a 9:16 storyboard.",
         heuristics=[
             "The first three seconds must contain a change, a number, or a question. A logo card does not count.",
@@ -491,7 +491,7 @@ AGENTS = [
     ),
     agent(
         slug="personal-assistant", title="Personal Assistant", tagline="Runs your inbox and diary", dept="ops", stripe="ops",
-        color="#c084fc", icon="inbox", skill_slug="daily-exec-briefing", script="daily_exec_briefing.py",
+        color="#22d3ee", icon="inbox", skill_slug="daily-exec-briefing", script="daily_exec_briefing.py",
         promise="Turn the inbox and calendar into a morning brief with conflicts called out.",
         store_note="This role pack is $35 and is separate from the $39 Operations / Monitoring Bot. The package runs the buyer's inbox and diary, not a monitoring product for any other company.",
         heuristics=[
@@ -565,7 +565,7 @@ AGENTS = [
     ),
     agent(
         slug="recruiter", title="Recruiter", tagline="Screens and shortlists hires", dept="sales", stripe="ops",
-        color="#a78bfa", icon="users", skill_slug="candidate-rubric", script="score_candidate_rubric.py",
+        color="#38bdf8", icon="users", skill_slug="candidate-rubric", script="score_candidate_rubric.py",
         promise="Score candidates against a written rubric and write interview questions that test the work.",
         heuristics=[
             "The scorecard exists before the first resume is opened.",
@@ -804,7 +804,7 @@ AGENTS = [
     ),
     agent(
         slug="translator", title="Translator", tagline="Any language, instantly", dept="marketing", stripe="ops",
-        color="#c084fc", icon="lang", skill_slug="i18n-key-parity", script="verify_i18n_keys.py",
+        color="#22d3ee", icon="lang", skill_slug="i18n-key-parity", script="verify_i18n_keys.py",
         promise="Keep translations aligned to a glossary and prove the keys and placeholders still match.",
         heuristics=[
             "The glossary wins over a prettier synonym.",

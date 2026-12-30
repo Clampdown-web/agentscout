@@ -101,7 +101,7 @@ def pages(t):
             "cat": "protips",
             "cat_label": "Pro Tips",
             "badge": "6-Agent Daily Verification",
-            "color": "#6366f1",
+            "color": "#0ea5e9",
             "title": f"Inside AgentScout's 6-Agent Live Verification Terminal ({n_tools:,} Tools Checked Daily)",
             "summary": f"Watch how our 6 autonomous verification agents scan GitHub repositories, test live HTTP/JSON-RPC endpoints, filter dead wrappers, and update {n_tools:,} listings across {n_cats} categories every morning.",
             "video": "../assets/animations/agentscout-home-terminal.mp4",
@@ -168,7 +168,7 @@ def pages(t):
             "steps": [
                 "Submit your tool free at /submit.html#free-form ($0 forever, 30-day review, permanent /tools/<slug>.html page + MCP indexing).",
                 "Need same-day review + 7-day /new.html pin? Choose the $15 Fast-Track Launch Boost via Stripe or X Money (@clampdown19).",
-                "Want 30-day category top pin + permanent /best/ & /compare/ placement + X spotlight? Pick the $49 Most Popular tier or $99 1-Week Sitewide Sponsor."
+                "Want a 30-day category top pin plus a labeled Sponsored spot on related /best/ and /compare/ pages? Pick the $49 Most Popular tier or $99 1-Week Sitewide Sponsor. Our rankings are never paid, and sponsored spots are always labeled."
             ],
             "snippet": "curl -s https://agentscouthq.com/api/products.json | jq '.packages[] | {name, price_usd, checkout_url}'",
             "links": [
@@ -258,7 +258,7 @@ def pages(t):
 .vh-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .vh-pill{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
 .vh-pill:hover{border-color:#0ea5e9}
-.vh-pill.on{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(14,165,233,.3)}
+.vh-pill.on{background:linear-gradient(135deg,#0ea5e9,#0ea5e9);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(14,165,233,.3)}
 .vh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 28px}
 .vh-card{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;min-width:0;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .vh-vidwrap{position:relative;width:100%;background:#060810;border-bottom:1px solid var(--line);overflow:hidden;line-height:0}
@@ -296,7 +296,7 @@ def pages(t):
 .vh-code code{color:var(--text)}
 .vh-copy{background:var(--card);color:var(--text);border:1px solid var(--line)}
 .vh-hero .btn.primary{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important;box-shadow:none!important}
-.vh-hero .btn:not(.primary){background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+.vh-hero .btn:not(.primary){background:var(--card)!important;color:var(--text)!important;border-color:var(--box-line)!important}
 .vh-hero img.aswm{filter:none}
 html[data-theme=dark] .vh-hero img.aswm{filter:invert(1) hue-rotate(180deg)}
 .vh-vidwrap,.vh-vidwrap video{background:var(--soft)}
@@ -372,9 +372,9 @@ pills.forEach(function(btn){
         f'<h1 data-pagefind-weight="10">Quick-Start Guides, Walkthroughs &amp; Pro Tips ({len(guides)})</h1>'
         f'<p>Twenty-second walkthroughs with three steps each: connect AgentScout\'s free MCP server (<code>com.agentscouthq/directory</code>) to Claude Code, Cursor &amp; VS Code, compare {n_tools:,} AI agents side-by-side, deploy our downloadable Pro Bots built by <span class="sr-only">AgentScout</span><img class="aswm" src="../logo-wordmark.svg" alt="" aria-hidden="true" width="168" height="32"> (<code>$39</code> / <code>$59</code> / <code>$59</code> / <code>$69</code> or all 4 for <code>$149</code>), and use {n_ft} free browser calculators. Pause or scrub to Step 1, Step 2, or Step 3.</p>'
         '<div style="display:flex;flex-wrap:wrap;gap:8px">'
-        '<a class="btn primary" href="../mcp/connect.html" style="background:#14b8a6;border-color:#14b8a6;color:#042f2e;font-weight:700">Connect Free MCP Server →</a>'
-        '<a class="btn primary" href="../bot-store/" style="background:linear-gradient(135deg,#f59e0b,#f97316);border-color:#f59e0b;color:#0a0906;font-weight:800">🤖 Shop Pre-Trained Pro Bots ($39 / $59 / $59 / $69 / $149) →</a>'
-        f'<a class="btn" href="../free-tools.html" style="background:rgba(255,255,255,.08);color:#fff;border-color:rgba(255,255,255,.2)">{n_ft} Free Browser Calculators →</a>'
+        '<a class="btn primary" href="../mcp/connect.html" style="background:linear-gradient(92deg,#818cf8,#38bdf8 55%,#22d3ee);border-color:transparent;color:#0b1020;font-weight:700">Connect Free MCP Server →</a>'
+        '<a class="btn primary" href="../bot-store/" style="background:linear-gradient(92deg,#818cf8,#38bdf8 55%,#22d3ee);border-color:transparent;color:#0b1020;font-weight:800">🤖 Shop Pre-Trained Pro Bots ($39 / $59 / $59 / $69 / $149) →</a>'
+        f'<a class="btn" href="../free-tools.html" style="background:var(--card);color:var(--text);border-color:var(--box-line)">{n_ft} Free Browser Calculators →</a>'
         '</div></section>'
         '<div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:10px;margin:10px 0">'
         '<div class="vh-pills" role="group" aria-label="Filter video guides by topic">'
