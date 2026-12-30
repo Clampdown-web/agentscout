@@ -609,3 +609,12 @@ nav.sitenav .navburger:focus-visible{outline:2px solid #22d3ee;outline-offset:2p
 nav.sitenav .navburger-bars span:nth-child(1){background:#818cf8}
 nav.sitenav .navburger-bars span:nth-child(2){background:#38bdf8}
 nav.sitenav .navburger-bars span:nth-child(3){background:#22d3ee}
+
+/* Dec 29 2026 (owner): interactive focus/active states use brand cyan, not purple or the browser default. */
+.save:focus-visible,.vote:focus-visible,.pager .btn:focus-visible,.pager input:focus-visible,button:focus-visible,.btn:focus-visible,a.btn:focus-visible{
+  outline:2px solid #22d3ee;
+  outline-offset:2px;
+}
+.save:active,.vote:active,.pager .btn:active{border-color:#22d3ee}
+.save.on,.save[aria-pressed="true"]{border-color:#22d3ee}
+.card:focus-within{border-color:var(--box-line-hover)}

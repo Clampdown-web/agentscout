@@ -17,7 +17,7 @@ html[data-theme=dark] .ig-out img{background:var(--soft)}
 html[data-theme=dark] .ig-cta{background:var(--accent-soft)}
 
 /* Full-page generator hero (generate.html only; scoped to .gen-hero) */
-:root{--gen-art:url(assets/gen-art.webp?v=2026-12-29)}
+:root{--gen-art:url(assets/gen-art.webp?v=2026-12-30)}
 .gen-hero{position:relative;margin:8px 0 24px;padding:14px;border-radius:20px;background:#1c1f5a}
 .gen-inner{position:relative;padding:42px 24px;border-radius:14px;overflow:hidden;isolation:isolate;background:#EFEFFE var(--gen-art) center/cover no-repeat}
 .gen-inner::before{content:"";position:absolute;inset:0;z-index:-1;background:rgba(239,239,254,.3)}
@@ -68,3 +68,26 @@ html[data-theme=dark] .gen-card .ig-ex button{background:var(--soft);border-colo
 .gen-pg .crumb,.gen-pg .ig>h1,.gen-pg .ig>.lede,.gen-pg .ig>.ig-note,.gen-pg .ig-cta{text-align:center}
 .gen-pg .homegen{text-align:left}
 @media(max-width:640px){.gen-pg .ig>h1{font-size:26px;line-height:1.2}}
+
+/* Dec 30 2026 (owner): newsletter callout is a dark navy card with a soft cyan border; link is a visible brand link. */
+.ig-cta{background:#111422;border:1px solid rgba(56,189,248,.22)}
+html[data-theme=dark] .ig-cta{background:#111422;border:1px solid rgba(56,189,248,.22)}
+html[data-theme=light] .ig-cta{background:#f4fbff;border:1px solid rgba(2,132,199,.34)}
+.ig-cta a[data-nl]{
+  color:#22d3ee;
+  -webkit-text-fill-color:#22d3ee;
+  background-image:linear-gradient(92deg,#818cf8 0%,#38bdf8 55%,#22d3ee 100%);
+  -webkit-background-clip:text;
+  background-clip:text;
+  -webkit-text-fill-color:transparent;
+  text-decoration:underline;
+  text-decoration-color:#22d3ee;
+  text-underline-offset:3px;
+}
+html[data-theme=light] .ig-cta a[data-nl]{
+  background-image:linear-gradient(92deg,#4F46E5 0%,#4338CA 55%,#0369A1 100%);
+  text-decoration-color:#0369a1;
+}
+/* prompt chips */
+.ig-ex button,.gen-card .ig-ex button{border-color:rgba(56,189,248,.35)}
+html[data-theme=dark] .ig-ex button,html[data-theme=dark] .gen-card .ig-ex button{border-color:rgba(56,189,248,.35)}

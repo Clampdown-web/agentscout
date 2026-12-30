@@ -88,3 +88,18 @@ html[data-theme=light] .saved-heart{background:none;color:#fff;-webkit-text-fill
 nav.sitenav a.mrow[href$="saved.html"] .mico svg{fill:#fff;stroke:#38bdf8}
 html[data-theme=light] nav.sitenav a.mrow[href$="saved.html"] .mico svg{fill:#fff;stroke:#0284c7}
 
+/* Dec 29 2026 (owner): tool-card save hearts — white fill + cyan outline; saved = filled cyan. */
+.save svg,.save svg path{fill:#fff;stroke:#38bdf8}
+.save.on svg,.save.on svg path{fill:#22d3ee;stroke:#22d3ee}
+html[data-theme=light] .save svg,html[data-theme=light] .save svg path{fill:#fff;stroke:#0284c7}
+html[data-theme=light] .save.on svg,html[data-theme=light] .save.on svg path{fill:#0284c7;stroke:#0284c7}
+.save,.vote{border-color:var(--box-line)}
+
+/* Dec 29 2026 (owner): interactive focus/active states use brand cyan, not purple or the browser default. */
+.save:focus-visible,.vote:focus-visible,.pager .btn:focus-visible,.pager input:focus-visible,button:focus-visible,.btn:focus-visible,a.btn:focus-visible{
+  outline:2px solid #22d3ee;
+  outline-offset:2px;
+}
+.save:active,.vote:active,.pager .btn:active{border-color:#22d3ee}
+.save.on,.save[aria-pressed="true"]{border-color:#22d3ee}
+.card:focus-within{border-color:var(--box-line-hover)}

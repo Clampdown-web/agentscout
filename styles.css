@@ -306,7 +306,7 @@ h1.has-cico>.cico{width:.9em;height:.9em;color:var(--accent);margin-right:10px;v
 .rv-row input:checked+label~label{color:rgba(127,127,127,.45)}
 .rv-row:hover label{color:#f5b301}
 .rv-row label:hover~label{color:rgba(127,127,127,.45)}
-.rv-row input:focus-visible+label{outline:2px solid #6b8afd;outline-offset:2px;border-radius:4px}
+.rv-row input:focus-visible+label{outline:2px solid #22d3ee;outline-offset:2px;border-radius:4px}
 .rv-hp{position:absolute!important;left:-9999px;width:1px;height:1px;overflow:hidden}
 .rv-msg{min-height:1.5em;margin:10px 0 0;font-size:14px}
 .rv-note{font-size:13px;margin:6px 0 0}
@@ -1713,3 +1713,24 @@ html[data-theme=light] .saved-heart{background:none;color:#fff;-webkit-text-fill
 nav.sitenav a.mrow[href$="saved.html"] .mico svg{fill:#fff;stroke:#38bdf8}
 html[data-theme=light] nav.sitenav a.mrow[href$="saved.html"] .mico svg{fill:#fff;stroke:#0284c7}
 
+/* Dec 29 2026 (owner): tool-card save hearts — white fill + cyan outline; saved = filled cyan. */
+.save svg,.save svg path{fill:#fff;stroke:#38bdf8}
+.save.on svg,.save.on svg path{fill:#22d3ee;stroke:#22d3ee}
+html[data-theme=light] .save svg,html[data-theme=light] .save svg path{fill:#fff;stroke:#0284c7}
+html[data-theme=light] .save.on svg,html[data-theme=light] .save.on svg path{fill:#0284c7;stroke:#0284c7}
+.save,.vote{border-color:var(--box-line)}
+
+/* Dec 29 2026 (owner): interactive focus/active states use brand cyan, not purple or the browser default. */
+.save:focus-visible,.vote:focus-visible,.pager .btn:focus-visible,.pager input:focus-visible,button:focus-visible,.btn:focus-visible,a.btn:focus-visible{
+  outline:2px solid #22d3ee;
+  outline-offset:2px;
+}
+.save:active,.vote:active,.pager .btn:active{border-color:#22d3ee}
+.save.on,.save[aria-pressed="true"]{border-color:#22d3ee}
+.card:focus-within{border-color:var(--box-line-hover)}
+
+/* Dec 30 2026 (owner): More free AI tools list dividers are full width and consistent. */
+.ig > .guide-list a{display:flex;width:100%;box-sizing:border-box;border-top:1px solid rgba(148,163,184,.18)}
+.ig > .guide-list li:first-child a{border-top:0}
+html[data-theme=light] .ig > .guide-list a{border-top-color:rgba(2,132,199,.18)}
+html[data-theme=light] .ig > .guide-list li:first-child a{border-top:0}
