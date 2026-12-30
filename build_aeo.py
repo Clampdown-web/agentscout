@@ -529,7 +529,7 @@ def write_llms_full(t):
         "",
         f"- **Free Community Listing ($0 forever)**: 30-day review, permanent indexed `/tools/<slug>.html` page + `SoftwareApplication` schema, and listing in `llms.txt` & MCP server (`com.agentscouthq/directory`). Submit at {B}submit.html#free-form",
         "- **Fast-Track + 7-Day Launch Boost ($15 one-time)**: Same-day priority review (live in the next batch), 7-day featured pin on `/new.html` + category New & Featured row, full FAQ Page + pros/cons profile enrichment, a launch post on `@AgentScoutHQ` and `@clampdown19`. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow. Checkout: https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e",
-        "- **30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time — Most Popular)**: Everything in $15 upgraded to a full 30-day top category pin (4x+ longer for $34 more), permanent inclusion in `/best/*-alternatives` and `/compare/` comparison tables, priority recommendation weight in `llms-full.txt` and MCP search (`com.agentscouthq/directory`), and a dedicated spotlight across both `@clampdown19` and `@AgentScoutHQ`. Checkout: https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00",
+        "- **30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time — Most Popular)**: Everything in $15 upgraded to a full 30-day top category pin (4x+ longer for $34 more), a labeled Sponsored spot on related `/best/` and `/compare/` pages and a labeled sponsored entry in our AI feeds and MCP search (`com.agentscouthq/directory`), and a dedicated spotlight across both `@clampdown19` and `@AgentScoutHQ`. Checkout: https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00",
         f"- **1-Week Sitewide Sponsor + Newsletter Top Slot ($99 one-time — 1 Exclusive Slot, 7 Days)**: Everything in $49, plus 7 days in the exclusive sitewide top sponsor bar across all {n_pages:,} pages, homepage `#makers` showcase, and the top Sponsored by slot in Wednesday's AgentScout Weekly newsletter. Checkout: https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
         f"- **Refunds**: {B}refunds.html — full refund on the $15 fast-track if we decline the tool or if it is not listed within 2 days of payment (no refund once it is live); full refund on a sponsorship before the slot starts, then a prorated refund or no refund; no refund on a Bot Store download unless it is broken or not as described and reported within 7 days. Email support@agentscouthq.com.",
         "",
@@ -681,6 +681,42 @@ def write_llms_full(t):
         )
     L.append("")
 
+
+def sponsored_feed_section():
+    """Labeled sponsored entries for active $49/$99 placements. Never reorders editorial lists."""
+    import json as _json
+    from datetime import datetime as _dt
+    from zoneinfo import ZoneInfo as _ZI
+    try:
+        rows = _json.loads(open("featured.json", encoding="utf-8").read())
+    except Exception:
+        return []
+    if not isinstance(rows, list):
+        return []
+    today = _dt.now(_ZI("America/Los_Angeles")).date().isoformat()
+    lines = []
+    for entry in rows:
+        if not isinstance(entry, dict) or not entry.get("paid") or not entry.get("slug"):
+            continue
+        if entry.get("expires") and str(entry["expires"]) < today:
+            continue
+        note = str(entry.get("note") or "")
+        amount = entry.get("amount")
+        try:
+            amount = float(amount)
+        except (TypeError, ValueError):
+            amount = None
+        if not (amount in (49, 99) or "$49" in note or "$99" in note):
+            continue
+        slug = entry["slug"]
+        lines.append(f"- Sponsored: {slug} — https://agentscouthq.com/tools/{slug}.html")
+    if not lines:
+        return []
+    return ["## Sponsored", "", "These are labeled sponsored entries. They do not change the editorial order below.", ""] + lines + [""]
+
+    _sp = sponsored_feed_section()
+    if _sp:
+        L = _sp + L
     out_txt = "\n".join(L)
     open("llms-full.txt", "w").write(out_txt)
     import build_aicite as _bac_reach

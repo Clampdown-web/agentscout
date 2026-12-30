@@ -1752,3 +1752,8 @@ a:focus-visible,button:focus-visible,[role="button"]:focus-visible,label:focus-v
 @media (hover:none),(pointer:coarse){
   a:active,button:active,[role="button"]:active,summary:active,label:active{opacity:.86;transition:opacity 80ms ease}
 }
+/* Dec 30 2026: separate labeled Sponsored slot, not part of the editorial ranked list. */
+.sponsored-slot{border:1px solid rgba(56,189,248,.35);border-radius:12px;padding:12px 14px;margin:0 0 14px;background:transparent}
+.sponsored-slot .sponsored-label{margin:0 0 6px;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:#22d3ee}
+.sponsored-slot .sponsored-slot-item{display:inline-block;margin:0 12px 0 0;color:inherit;text-decoration:underline;text-underline-offset:2px}
+html[data-theme=light] .sponsored-slot .sponsored-label{color:#0369a1}

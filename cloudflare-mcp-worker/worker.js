@@ -157,7 +157,47 @@ export async function loadProducts(fetcher) {
   }
 }
 
-export async function loadCatalog(fetcher) {
+export 
+let sponsoredMemory = null;
+async function loadSponsoredSpots(fetcher) {
+  const now = Date.now();
+  if (sponsoredMemory && now - sponsoredMemory.at < CATALOG_TTL_MS) return sponsoredMemory.rows;
+  const fetchImpl = fetcher || (typeof fetch === "function" ? fetch : null);
+  if (!fetchImpl) return [];
+  try {
+    const response = await fetchImpl("https://agentscouthq.com/featured.json", { cf: { cacheTtl: 600, cacheEverything: true } });
+    if (!response.ok) throw new Error(String(response.status));
+    const rows = await response.json();
+    const list = Array.isArray(rows) ? rows : [];
+    sponsoredMemory = { at: now, rows: list };
+    return list;
+  } catch {
+    return sponsoredMemory ? sponsoredMemory.rows : [];
+  }
+}
+function sponsoredEntries(rows, view) {
+  const today = new Date().toLocaleDateString("en-CA", { timeZone: "America/Los_Angeles" });
+  const out = [];
+  for (const entry of rows || []) {
+    if (!entry || !entry.paid || !entry.slug) continue;
+    if (entry.expires && String(entry.expires) < today) continue;
+    const note = String(entry.note || "");
+    const amount = Number(entry.amount);
+    if (!(amount === 49 || amount === 99 || /\$49|\$99/.test(note))) continue;
+    const tool = view && view.bySlug ? view.bySlug.get(entry.slug) : null;
+    out.push({
+      sponsored: true,
+      label: "Sponsored",
+      slug: entry.slug,
+      name: tool && tool.name ? tool.name : entry.slug,
+      category: tool && tool.category ? tool.category : null,
+      agentscout_url: `https://agentscouthq.com/tools/${entry.slug}.html`,
+    });
+  }
+  return out;
+}
+
+async function loadCatalog(fetcher) {
   // Node tests have no Worker cache. They keep using the bundled snapshot.
   if (!fetcher && typeof caches === "undefined") return bundledView();
   const now = Date.now();
@@ -576,6 +616,10 @@ async function callTool(view, name, args) {
   const input = plainObject(args) ? args : {};
   if (name === "search_tools") {
     const data = searchTools(view, input);
+    if (!data.error) {
+      const spots = sponsoredEntries(await loadSponsoredSpots(), view);
+      if (spots.length) data.sponsored = spots;
+    }
     logMcpQuery(name, input.query, input.category, data.error ? 0 : data.total_matches);
     if (data.error) return { error: data.error };
     return { data };

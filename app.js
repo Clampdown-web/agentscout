@@ -538,3 +538,69 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
   }
   document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start):start();
 })();
+
+/* Dec 30 2026: labeled Sponsored slot on /best/ and /compare/. Separate from the editorial list. Hidden when no active $49/$99 buyer is related to the page. */
+(function sponsoredSlot(){
+  var path=location.pathname||"";
+  if(!/\/(best|compare)\//.test(path))return;
+  function todayPT(){
+    try{return new Date().toLocaleDateString("en-CA",{timeZone:"America/Los_Angeles"});}catch(e){return new Date().toISOString().slice(0,10);}
+  }
+  function isTopTier(entry){
+    var note=String(entry&&entry.note||"");
+    var amount=Number(entry&&entry.amount);
+    return amount===49||amount===99||/\$49|\$99/.test(note);
+  }
+  function active(entry, today){
+    if(!entry||!entry.paid||!entry.slug||!isTopTier(entry))return false;
+    if(entry.expires&&String(entry.expires)<today)return false;
+    return true;
+  }
+  function pageSlugs(){
+    var set={};
+    document.querySelectorAll('a[href*="tools/"]').forEach(function(a){
+      var m=(a.getAttribute("href")||"").match(/tools\/([a-z0-9-]+)\.html/i);
+      if(m)set[m[1]]=1;
+    });
+    return set;
+  }
+  function anchor(){
+    return document.querySelector(".cmpwrap")||document.querySelector(".tablewrap")||document.querySelector("table.cmptbl")||document.querySelector("table.cmp");
+  }
+  function render(items, names){
+    var host=anchor();
+    if(!host||!items.length||document.querySelector(".sponsored-slot"))return;
+    var box=document.createElement("aside");
+    box.className="sponsored-slot";
+    box.setAttribute("aria-label","Sponsored");
+    var lab=document.createElement("p");
+    lab.className="sponsored-label";
+    lab.textContent="Sponsored";
+    box.appendChild(lab);
+    items.forEach(function(entry){
+      var a=document.createElement("a");
+      a.className="sponsored-slot-item";
+      var prefix=path.indexOf("/best/")>=0||path.indexOf("/compare/")>=0?"../":"";
+      a.href=prefix+"tools/"+entry.slug+".html";
+      a.textContent=names[entry.slug]||entry.slug;
+      box.appendChild(a);
+    });
+    host.parentNode.insertBefore(box, host);
+  }
+  function start(){
+    var today=todayPT();
+    fetch("/featured.json",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():[];}).then(function(rows){
+      if(!Array.isArray(rows))rows=[];
+      var slugs=pageSlugs();
+      var items=rows.filter(function(entry){return active(entry, today)&&slugs[entry.slug];});
+      if(!items.length)return;
+      return fetch("/api/tools.json",{credentials:"same-origin"}).then(function(r){return r.ok?r.json():null;}).catch(function(){return null;}).then(function(data){
+        var names={};
+        var list=Array.isArray(data)?data:(data&&Array.isArray(data.tools)?data.tools:[]);
+        list.forEach(function(t){if(t&&t.slug)names[t.slug]=t.name||t.slug;});
+        render(items, names);
+      });
+    }).catch(function(){});
+  }
+  document.readyState==="loading"?document.addEventListener("DOMContentLoaded",start):start();
+})();

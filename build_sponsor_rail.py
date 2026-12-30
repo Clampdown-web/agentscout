@@ -194,7 +194,7 @@ def policy_html():
       <p><b>Disclosure &amp; Editorial Independence</b></p>
       <ul>
         <li>Every Sponsor Rail slot is clearly labeled as sponsored and uses <code>rel="sponsored noopener"</code> on the outbound link.</li>
-        <li>Paid placements never influence organic directory rankings, <code>/best/</code> or <code>/compare/</code> editorial inclusion, or review scores.</li>
+        <li>Our rankings are never paid, and sponsored spots are always labeled.</li>
       </ul>
       <h4>2. Prohibited Content</h4>
       <p>AgentScout is an independent directory for AI builders, developers, and teams. We do not accept Sponsor Rail placements promoting:</p>
