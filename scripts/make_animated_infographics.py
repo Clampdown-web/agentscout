@@ -1336,6 +1336,31 @@ def _fit(font, text, max_w):
     return text[:max(0, lo - 1)] + ell
 
 
+
+def _grad_bar(im, box, radius=5):
+    """Progress fill: #818cf8 -> #38bdf8 -> #22d3ee across the filled width."""
+    x0, y0, x1, y1 = [int(round(v)) for v in box]
+    if x1 <= x0 or y1 <= y0:
+        return
+    w, h = x1 - x0, y1 - y0
+    grad = Image.new("RGB", (w, h))
+    px = grad.load()
+    stops = ((0.0, (129, 140, 248)), (0.5, (56, 189, 248)), (1.0, (34, 211, 238)))
+    for x in range(w):
+        t = 0 if w == 1 else x / (w - 1)
+        if t <= 0.5:
+            u = t / 0.5
+            a, b = stops[0][1], stops[1][1]
+        else:
+            u = (t - 0.5) / 0.5
+            a, b = stops[1][1], stops[2][1]
+        col = tuple(int(round(a[i] + (b[i] - a[i]) * u)) for i in range(3))
+        for y in range(h):
+            px[x, y] = col
+    mask = Image.new("L", (w, h), 0)
+    ImageDraw.Draw(mask).rounded_rectangle([0, 0, w - 1, h - 1], radius=radius, fill=255)
+    im.paste(grad, (x0, y0), mask)
+
 def _panel(d, box, fill, outline, width=1, radius=12):
     d.rounded_rectangle(list(box), radius=radius, fill=fill, outline=outline, width=width)
 
@@ -1363,8 +1388,8 @@ def _draw_outline(d, F, spec, ch, lp):
         y = 56 + i * 160
         done = i < ch
         active = i == ch
-        border = (52, 211, 153) if done else (accent if active else (55, 64, 88))
-        fill = (12, 32, 28) if done else ((14, 22, 40) if active else (11, 14, 24))
+        border = (34, 211, 238) if done else (accent if active else (55, 64, 88))
+        fill = (8, 28, 36) if done else ((14, 22, 40) if active else (11, 14, 24))
         _panel(d, (16, y, 292, y + 148), fill, border, 2 if active else 1, 12)
         d.text((28, y + 12), f"STEP {i + 1} OF 3", font=F["b12"], fill=border)
         tag = "DONE" if done else ("IN PROGRESS" if active else "UP NEXT")
@@ -1375,7 +1400,7 @@ def _draw_outline(d, F, spec, ch, lp):
         d.rounded_rectangle([28, y + 122, 276, y + 134], radius=5, fill=(28, 34, 52))
         frac = 1.0 if done else (lp if active else 0.0)
         if frac > 0.01:
-            d.rounded_rectangle([28, y + 122, 28 + int(248 * frac), y + 134], radius=5, fill=border)
+            _grad_bar(d._image, [28, y + 122, 28 + int(248 * frac), y + 134], radius=5)
 
 
 def _draw_hud(d, F, W, H, t, actions, accent):
@@ -1397,8 +1422,7 @@ def _draw_hud(d, F, W, H, t, actions, accent):
         d.rounded_rectangle([x, by, x + seg, by + bh], radius=5, fill=(30, 38, 58))
         frac = max(0.0, min(1.0, (t - a) / (b - a)))
         if frac > 0.01:
-            col = (52, 211, 153) if frac >= 0.999 else accent
-            d.rounded_rectangle([x, by, x + max(4, seg * frac), by + bh], radius=5, fill=col)
+            _grad_bar(d._image, [x, by, x + max(4, seg * frac), by + bh], radius=5)
     d.text((28, y0 + 42), _fit(F["m13"], actions[ch], W - 64), font=F["m13"], fill=(226, 232, 240))
 
 
@@ -1407,7 +1431,7 @@ def _term(d, F, x0, y0, x1, y1, title, accent):
     d.rounded_rectangle([x0 + 2, y0 + 2, x1 - 2, y0 + 34], radius=10, fill=(16, 20, 34))
     d.ellipse([x0 + 14, y0 + 12, x0 + 24, y0 + 22], fill=(239, 68, 68))
     d.ellipse([x0 + 30, y0 + 12, x0 + 40, y0 + 22], fill=(245, 158, 11))
-    d.ellipse([x0 + 46, y0 + 12, x0 + 56, y0 + 22], fill=(16, 185, 129))
+    d.ellipse([x0 + 46, y0 + 12, x0 + 56, y0 + 22], fill=(34, 211, 238))
     d.text((x0 + 68, y0 + 9), _fit(F["m12"], title, (x1 - x0) - 86), font=F["m12"], fill=(160, 174, 196))
     return y0 + 46
 
@@ -1429,12 +1453,12 @@ def scene_mcp(d, F, t, ch, lp, box, accent):
         yy = _term(d, F, x0, y0, x1, y1, "bash — copy the one-line MCP command", accent)
         cmd = "claude mcp add --transport http agentscout https://mcp.agentscouthq.com/mcp"
         shown = _typed(cmd, min(1, lp / 0.7))
-        d.text((x0 + 18, yy + 16), "$ " + shown + _caret(t, lp >= 0.7), font=F["m13"], fill=(52, 211, 153))
+        d.text((x0 + 18, yy + 16), "$ " + shown + _caret(t, lp >= 0.7), font=F["m13"], fill=(34, 211, 238))
         d.text((x0 + 18, yy + 52), "Zero API key  ·  read-only  ·  Streamable HTTP", font=F["r12"], fill=(148, 163, 184))
         label = "COPIED" if lp > 0.78 else "COPY CLI"
-        _button(d, F, x0 + 18, yy + 90, 130, 34, label, (16, 185, 129) if lp > 0.78 else accent, (6, 16, 14))
+        _button(d, F, x0 + 18, yy + 90, 130, 34, label, (34, 211, 238) if lp > 0.78 else accent, (6, 16, 14))
         if lp > 0.78:
-            d.text((x0 + 164, yy + 98), "Copied to clipboard", font=F["b14"], fill=(52, 211, 153))
+            d.text((x0 + 164, yy + 98), "Copied to clipboard", font=F["b14"], fill=(34, 211, 238))
     elif ch == 1:
         yy = _term(d, F, x0, y0, x1, y1, "mcp.json — paste into Cursor, then Claude Desktop", accent)
         tab_a = lp < 0.48
@@ -1444,14 +1468,14 @@ def scene_mcp(d, F, t, ch, lp, box, accent):
             ('{', (148, 163, 184)),
             ('  "mcpServers": {', (125, 211, 252)),
             ('    "agentscout": {', (226, 232, 240)),
-            ('      "url": "https://mcp.agentscouthq.com/mcp"', (52, 211, 153)),
+            ('      "url": "https://mcp.agentscouthq.com/mcp"', (34, 211, 238)),
             ('    }', (226, 232, 240)),
             ('  }', (226, 232, 240)),
             ('}', (148, 163, 184)),
         ]
         _lines(d, F, x0 + 18, yy + 48, rows, lp)
         if lp > 0.88:
-            d.text((x0 + 18, y1 - 36), "Saved. Both clients now point at com.agentscouthq/directory.", font=F["b14"], fill=(52, 211, 153))
+            d.text((x0 + 18, y1 - 36), "Saved. Both clients now point at com.agentscouthq/directory.", font=F["b14"], fill=(34, 211, 238))
     else:
         yy = _term(d, F, x0, y0, x1, y1, "Claude Code — ask AgentScout MCP", accent)
         q = "Use AgentScout MCP to find the best open-source browser automation MCP."
@@ -1459,7 +1483,7 @@ def scene_mcp(d, F, t, ch, lp, box, accent):
         d.text((x0 + 18, yy + 32), _fit(F["r12"], _typed(q, min(1, lp / 0.45)), x1 - x0 - 40), font=F["r12"], fill=(226, 232, 240))
         if lp > 0.5:
             hits = [
-                (f"Browser Use  {LIVE_STARS['browser-use']}  HTTP 200", (168, 85, 247)),
+                (f"Browser Use  {LIVE_STARS['browser-use']}  HTTP 200", (56, 189, 248)),
                 (f"Stagehand    {LIVE_STARS['stagehand']}  HTTP 200", (14, 165, 233)),
                 (f"Crawl4AI     {LIVE_STARS['crawl4ai']}  HTTP 200", (236, 72, 153)),
             ]
@@ -1486,11 +1510,11 @@ def scene_bots(d, F, t, ch, lp, box, accent):
             d.text((x + 14, yy + 28), name, font=F["b14"], fill=(255, 255, 255))
             d.text((x + 14, yy + 56), price, font=F["m18"], fill=col)
             d.text((x + 14, yy + 84), "SELECTED" if on else "option", font=F["m12"], fill=col if on else (120, 130, 150))
-        _panel(d, (x0 + 18, yy + 130, x1 - 18, yy + 196), (12, 28, 24) if bundle else (12, 16, 28), (52, 211, 153) if bundle else (50, 64, 80), 3 if bundle else 1, 10)
+        _panel(d, (x0 + 18, yy + 130, x1 - 18, yy + 196), (8, 28, 36) if bundle else (12, 16, 28), (34, 211, 238) if bundle else (50, 64, 80), 3 if bundle else 1, 10)
         d.text((x0 + 34, yy + 148), "4-Bot Bundle ($149)  ·  25 AI Agent Packs ($35 / $119 / $349)", font=F["b16"], fill=(255, 255, 255))
-        d.text((x0 + 34, yy + 172), "Works with Grok Bot · Claude Code · Cursor · Codex · Lovable (Save up to $526)", font=F["m13"], fill=(52, 211, 153) if bundle else (148, 163, 184))
+        d.text((x0 + 34, yy + 172), "Works with Grok Bot · Claude Code · Cursor · Codex · Lovable (Save up to $526)", font=F["m13"], fill=(34, 211, 238) if bundle else (148, 163, 184))
         if bundle:
-            _button(d, F, x1 - 170, yy + 150, 130, 32, "SELECTED", (16, 185, 129), (6, 16, 14))
+            _button(d, F, x1 - 170, yy + 150, 130, 32, "SELECTED", (34, 211, 238), (6, 16, 14))
     elif ch == 1:
         yy = _term(d, F, x0, y0, x1, y1, "unzip agentscout-bots.zip", accent)
         d.rounded_rectangle([x0 + 18, yy + 12, x1 - 18, yy + 28], radius=6, fill=(30, 38, 58))
@@ -1499,22 +1523,22 @@ def scene_bots(d, F, t, ch, lp, box, accent):
         for i, name in enumerate(files):
             ready = lp > (i + 1) / (len(files) + 0.4)
             y = yy + 44 + i * 32
-            _panel(d, (x0 + 18, y, x1 - 18, y + 26), (14, 20, 32), (52, 211, 153) if ready else (40, 48, 68), 1, 6)
+            _panel(d, (x0 + 18, y, x1 - 18, y + 26), (14, 20, 32), (34, 211, 238) if ready else (40, 48, 68), 1, 6)
             mark = "OK" if ready else ".."
-            d.text((x0 + 30, y + 5), f"{mark}   {name}", font=F["m13"], fill=(52, 211, 153) if ready else (160, 170, 190))
+            d.text((x0 + 30, y + 5), f"{mark}   {name}", font=F["m13"], fill=(34, 211, 238) if ready else (160, 170, 190))
     else:
         yy = _term(d, F, x0, y0, x1, y1, "python3 setup_workspace.py --domain yoursite.com", accent)
         rows = [
-            ("$ python3 setup_workspace.py --domain yoursite.com", (52, 211, 153)),
+            ("$ python3 setup_workspace.py --domain yoursite.com", (34, 211, 238)),
             ("creating /workspace for yoursite.com", (226, 232, 240)),
             ("wrote SYSTEM.md, CLAUDE.md, .cursorrules, AGENTS.md, LOVABLE.md", (125, 211, 252)),
             ("installed cron routines", (226, 232, 240)),
-            ("linked mcp.json (zero API key)", (168, 85, 247)),
-            ("workspace ready", (52, 211, 153)),
+            ("linked mcp.json (zero API key)", (56, 189, 248)),
+            ("workspace ready", (34, 211, 238)),
         ]
         _lines(d, F, x0 + 18, yy + 14, rows, lp)
         if lp > 0.9:
-            _button(d, F, x0 + 18, y1 - 70, 160, 32, "SETUP DONE", (16, 185, 129), (6, 16, 14))
+            _button(d, F, x0 + 18, y1 - 70, 160, 32, "SETUP DONE", (34, 211, 238), (6, 16, 14))
 
 
 def scene_vs(d, F, t, ch, lp, box, accent):
@@ -1529,13 +1553,13 @@ def scene_vs(d, F, t, ch, lp, box, accent):
         if lp > 0.35:
             d.text((x0 + 374, yy + 50), _typed("Windsurf", min(1, (lp - 0.35) / 0.35)) + _caret(t, lp > 0.7), font=F["m15"], fill=(255, 255, 255))
         pressed = lp > 0.82
-        _button(d, F, x0 + 18, yy + 110, 180, 36, "COMPARE" if not pressed else "OPENED", (16, 185, 129) if pressed else accent, (6, 16, 14))
+        _button(d, F, x0 + 18, yy + 110, 180, 36, "COMPARE" if not pressed else "OPENED", (34, 211, 238) if pressed else accent, (6, 16, 14))
         d.text((x0 + 214, yy + 118), "Head-to-head matrix loads next", font=F["r12"], fill=(148, 163, 184))
     elif ch == 1:
         yy = _term(d, F, x0, y0, x1, y1, "Cursor vs Windsurf — verified rows", accent)
         rows = [("Pricing", "Usage credits", "Subscription", 0.66, 0.58), ("GitHub stars", "fast growth", "fast growth", 0.86, 0.8), ("License", "Proprietary", "Proprietary", 0.35, 0.35), ("Runs locally", "Cloud", "Partial", 0.22, 0.6), ("MCP support", "Yes", "Yes", 0.94, 0.9)]
         d.text((x0 + 180, yy + 6), "Cursor", font=F["b12"], fill=(56, 189, 248))
-        d.text((x0 + 460, yy + 6), "Windsurf", font=F["b12"], fill=(168, 85, 247))
+        d.text((x0 + 460, yy + 6), "Windsurf", font=F["b12"], fill=(56, 189, 248))
         for i, (name, la, lb, fa, fb) in enumerate(rows):
             if lp < i * 0.16:
                 break
@@ -1545,7 +1569,7 @@ def scene_vs(d, F, t, ch, lp, box, accent):
             d.rounded_rectangle([x0 + 170, y + 4, x0 + 400, y + 16], radius=5, fill=(30, 38, 58))
             d.rounded_rectangle([x0 + 170, y + 4, x0 + 170 + int(230 * fa * grow), y + 16], radius=5, fill=(56, 189, 248))
             d.rounded_rectangle([x0 + 450, y + 4, x0 + 680, y + 16], radius=5, fill=(30, 38, 58))
-            d.rounded_rectangle([x0 + 450, y + 4, x0 + 450 + int(230 * fb * grow), y + 16], radius=5, fill=(168, 85, 247))
+            d.rounded_rectangle([x0 + 450, y + 4, x0 + 450 + int(230 * fb * grow), y + 16], radius=5, fill=(56, 189, 248))
             d.text((x0 + 170, y + 20), la, font=F["m12"], fill=(148, 163, 184))
             d.text((x0 + 450, y + 20), lb, font=F["m12"], fill=(148, 163, 184))
     else:
@@ -1557,9 +1581,9 @@ def scene_vs(d, F, t, ch, lp, box, accent):
         d.rounded_rectangle([x0 + 18, yy + 70, x1 - 18, yy + 86], radius=6, fill=(30, 38, 58))
         d.rounded_rectangle([x0 + 18, yy + 70, x0 + 18 + int((x1 - x0 - 36) * lp), yy + 86], radius=6, fill=accent)
         d.text((x0 + 18, yy + 110), "Estimated run cost", font=F["b12"], fill=(148, 163, 184))
-        d.text((x0 + 18, yy + 132), f"${cost}/mo", font=F["m18"], fill=(52, 211, 153))
+        d.text((x0 + 18, yy + 132), f"${cost}/mo", font=F["m18"], fill=(34, 211, 238))
         if lp > 0.75:
-            d.text((x0 + 180, yy + 142), "Checked against published pricing", font=F["b14"], fill=(52, 211, 153))
+            d.text((x0 + 180, yy + 142), "Checked against published pricing", font=F["b14"], fill=(34, 211, 238))
 
 
 def scene_home(d, F, t, ch, lp, box, accent):
@@ -1594,16 +1618,16 @@ def scene_home(d, F, t, ch, lp, box, accent):
         for i, (gate, text) in enumerate(bits):
             if lp < gate:
                 break
-            d.text((x0 + 34, yy + 88 + i * 22), text, font=F["m13"], fill=(52, 211, 153))
+            d.text((x0 + 34, yy + 88 + i * 22), text, font=F["m13"], fill=(34, 211, 238))
     else:
         yy = _term(d, F, x0, y0, x1, y1, "curl https://agentscouthq.com/llms.txt", accent)
         rows = [
-            ("$ curl -s https://agentscouthq.com/llms.txt | head", (52, 211, 153)),
+            ("$ curl -s https://agentscouthq.com/llms.txt | head", (34, 211, 238)),
             ("# AgentScout", (226, 232, 240)),
             (f"## Tools: {LIVE_TOOL_COUNT:,}", (125, 211, 252)),
             (f"## MCP servers: {LIVE_MCP_COUNT}", (125, 211, 252)),
-            ("## Link check: daily HTTP 200", (52, 211, 153)),
-            ("## Machine catalog ready for Cursor @Docs", (168, 85, 247)),
+            ("## Link check: daily HTTP 200", (34, 211, 238)),
+            ("## Machine catalog ready for Cursor @Docs", (56, 189, 248)),
         ]
         _lines(d, F, x0 + 18, yy + 12, rows, lp)
 
@@ -1625,18 +1649,18 @@ def scene_calc(d, F, t, ch, lp, box, accent):
             ("cron   0 7 * * *     # daily 07:00 link check", (245, 158, 11)),
             ('mcp.json', (125, 211, 252)),
             ('{ "mcpServers": { "agentscout": {', (226, 232, 240)),
-            ('    "url": "https://mcp.agentscouthq.com/mcp" } } }', (52, 211, 153)),
+            ('    "url": "https://mcp.agentscouthq.com/mcp" } } }', (34, 211, 238)),
         ]
         _lines(d, F, x0 + 18, yy + 10, rows, lp)
         label = "COPIED" if lp > 0.75 else "COPY SNIPPET"
-        _button(d, F, x0 + 18, yy + 140, 160, 34, label, (16, 185, 129) if lp > 0.75 else accent, (6, 16, 14))
+        _button(d, F, x0 + 18, yy + 140, 160, 34, label, (34, 211, 238) if lp > 0.75 else accent, (6, 16, 14))
     else:
         yy = _term(d, F, x0, y0, x1, y1, "npx skills add agentscout/mcp-discovery", accent)
         rows = [
-            ("$ npx skills add agentscout/mcp-discovery", (52, 211, 153)),
+            ("$ npx skills add agentscout/mcp-discovery", (34, 211, 238)),
             ("resolved skill mcp-discovery", (226, 232, 240)),
             ("attached token-counter output", (125, 211, 252)),
-            ("skill ready for Grok, Claude Code, Cursor", (52, 211, 153)),
+            ("skill ready for Grok, Claude Code, Cursor", (34, 211, 238)),
         ]
         _lines(d, F, x0 + 18, yy + 8, rows, lp)
         nodes = ["Calculator", "Skill", "MCP"]
@@ -1658,20 +1682,20 @@ def scene_sponsor(d, F, t, ch, lp, box, accent):
             _panel(d, (x0 + 18, yy + 26 + i * 58, x1 - 18, yy + 58 + i * 58), (14, 20, 34), (50, 64, 88), 1, 8)
             d.text((x0 + 30, yy + 34 + i * 58), _typed(val, min(1, max(0, lp - i * 0.28) / 0.4)) + _caret(t, lp < 0.7), font=F["m13"], fill=(255, 255, 255))
         sent = lp > 0.78
-        _button(d, F, x0 + 18, yy + 140, 150, 34, "SUBMITTED" if sent else "SUBMIT FREE", (16, 185, 129) if sent else accent, (6, 16, 14))
+        _button(d, F, x0 + 18, yy + 140, 150, 34, "SUBMITTED" if sent else "SUBMIT FREE", (34, 211, 238) if sent else accent, (6, 16, 14))
         if sent:
-            d.text((x0 + 184, yy + 148), "Queued · $0 forever · 30-day review", font=F["b14"], fill=(52, 211, 153))
+            d.text((x0 + 184, yy + 148), "Queued · $0 forever · 30-day review", font=F["b14"], fill=(34, 211, 238))
     elif ch == 1:
         yy = _term(d, F, x0, y0, x1, y1, "Choose $15 Fast-Track — same-day review", accent)
         tiers = [("$0 Free", "standard queue", False), ("$15 Fast-Track", "same-day + 7-day pin", True), ("$49 Category Pin", "30 days + /best/", False)]
         for i, (name, blurb, focus) in enumerate(tiers):
             y = yy + 12 + i * 64
             on = focus and lp > 0.25
-            _panel(d, (x0 + 18, y, x1 - 18, y + 54), (14, 28, 24) if on else (14, 18, 30), accent if on else (50, 60, 80), 2 if on else 1, 8)
+            _panel(d, (x0 + 18, y, x1 - 18, y + 54), (8, 28, 36) if on else (14, 18, 30), accent if on else (50, 60, 80), 2 if on else 1, 8)
             d.text((x0 + 32, y + 8), name, font=F["b14"], fill=(255, 255, 255))
             d.text((x0 + 32, y + 28), blurb, font=F["r12"], fill=(186, 196, 214))
         if lp > 0.72:
-            _button(d, F, x1 - 160, yy + 88, 120, 30, "PAID", (16, 185, 129), (6, 16, 14))
+            _button(d, F, x1 - 160, yy + 88, 120, 30, "PAID", (34, 211, 238), (6, 16, 14))
     else:
         yy = _term(d, F, x0, y0, x1, y1, "Where the $49 pin and $99 1-week sponsor appear", accent)
         cells = ["Homepage", "/new/", "/best/", "/compare/", "Newsletter", "Sitewide"]
@@ -1684,7 +1708,7 @@ def scene_sponsor(d, F, t, ch, lp, box, accent):
             y = yy + 20 + row * 90
             _panel(d, (x, y, x + 230, y + 72), (14, 22, 36), accent, 2, 10)
             d.text((x + 14, y + 14), name, font=F["b14"], fill=(255, 255, 255))
-            d.text((x + 14, y + 38), "$49 pin" if i < 4 else "$99 (1 week)", font=F["m13"], fill=(52, 211, 153))
+            d.text((x + 14, y + 38), "$49 pin" if i < 4 else "$99 (1 week)", font=F["m13"], fill=(34, 211, 238))
 
 
 def scene_workflow(d, F, t, ch, lp, box, accent):
@@ -1702,7 +1726,7 @@ def scene_workflow(d, F, t, ch, lp, box, accent):
         state = "done" if ch > need or (ch == need and lp > 0.85) else ("now" if ch == need else "wait")
         if ch < need:
             state = "wait"
-        col = (52, 211, 153) if state == "done" else (accent if state == "now" else (50, 60, 80))
+        col = (34, 211, 238) if state == "done" else (accent if state == "now" else (50, 60, 80))
         _panel(d, (x0 + 18, y, x0 + 250, y + 44), (14, 22, 34), col, 2 if state == "now" else 1, 8)
         d.text((x0 + 30, y + 6), name, font=F["b14"], fill=(255, 255, 255))
         d.text((x0 + 30, y + 24), detail, font=F["m12"], fill=col)
@@ -1733,15 +1757,15 @@ def scene_radar(d, F, t, ch, lp, box, accent):
             _panel(d, (x0 + 18, y, x1 - 18, y + 40), (16, 24, 42) if hot else (12, 16, 28), accent if hot else (40, 50, 70), 2 if hot else 1, 8)
             d.text((x0 + 32, y + 11), f"{i + 1}  {name}", font=F["b14"], fill=(255, 255, 255))
             d.text((x0 + 360, y + 12), stars, font=F["m13"], fill=(125, 211, 252))
-            d.text((x0 + 560, y + 12), delta, font=F["m13"], fill=(52, 211, 153))
+            d.text((x0 + 560, y + 12), delta, font=F["m13"], fill=(34, 211, 238))
     elif ch == 1:
         yy = _term(d, F, x0, y0, x1, y1, "Filter runs_locally = offline", accent)
         on = lp > 0.2
-        _button(d, F, x0 + 18, yy + 8, 220, 30, "RUNS LOCALLY: ON" if on else "RUNS LOCALLY: OFF", (16, 185, 129) if on else (30, 41, 59), (6, 16, 14) if on else (220, 226, 236))
+        _button(d, F, x0 + 18, yy + 8, 220, 30, "RUNS LOCALLY: ON" if on else "RUNS LOCALLY: OFF", (34, 211, 238) if on else (30, 41, 59), (6, 16, 14) if on else (220, 226, 236))
         visible = [r for r in rows if (r[3] or not on)]
         for i, (name, stars, delta, _local) in enumerate(visible):
             y = yy + 50 + i * 44
-            _panel(d, (x0 + 18, y, x1 - 18, y + 36), (12, 28, 24), (52, 211, 153), 1, 8)
+            _panel(d, (x0 + 18, y, x1 - 18, y + 36), (8, 28, 36), (34, 211, 238), 1, 8)
             d.text((x0 + 32, y + 9), f"{name}   {stars}   {delta}   offline OK", font=F["m13"], fill=(226, 232, 240))
         if on:
             d.text((x0 + 250, yy + 14), "Cloud-only rows hidden. Metrics still link-checked.", font=F["r12"], fill=(186, 196, 214))
@@ -1751,9 +1775,9 @@ def scene_radar(d, F, t, ch, lp, box, accent):
         _panel(d, (x0 + 18, yy + 36, x1 - 18, yy + 72), (14, 20, 34), accent, 2, 8)
         d.text((x0 + 30, yy + 46), _typed("you@studio.dev", min(1, lp / 0.4)) + _caret(t, lp > 0.4), font=F["m13"], fill=(255, 255, 255))
         joined = lp > 0.62
-        _button(d, F, x0 + 18, yy + 90, 200, 34, "SUBSCRIBED" if joined else "GET WEDNESDAY RADAR", (16, 185, 129) if joined else accent, (6, 16, 14))
+        _button(d, F, x0 + 18, yy + 90, 200, 34, "SUBSCRIBED" if joined else "GET WEDNESDAY RADAR", (34, 211, 238) if joined else accent, (6, 16, 14))
         if joined:
-            d.text((x0 + 18, yy + 140), "6-block visual radar + 50-tool cheat sheet queued.", font=F["b14"], fill=(52, 211, 153))
+            d.text((x0 + 18, yy + 140), "6-block visual radar + 50-tool cheat sheet queued.", font=F["b14"], fill=(34, 211, 238))
 
 
 WALKTHROUGHS = [
@@ -1811,7 +1835,7 @@ WALKTHROUGHS = [
     {
         "file": "agentscout-home-terminal",
         "kicker": "Verification",
-        "accent": (99, 102, 241),
+        "accent": (56, 189, 248),
         "labels": ["Filter the directory", "Open a checked row", "Fetch llms.txt"],
         "details": [
             ("Turn on Free, open", "source, and coding"),
@@ -1828,7 +1852,7 @@ WALKTHROUGHS = [
     {
         "file": "agentscout-bot-constellation",
         "kicker": "Calculators",
-        "accent": (16, 185, 129),
+        "accent": (34, 211, 238),
         "labels": ["Count tokens", "Copy the snippet", "Attach the skill"],
         "details": [
             ("Size the prompt in the", "browser token counter"),
@@ -1862,7 +1886,7 @@ WALKTHROUGHS = [
     {
         "file": "agentscout-workflow-infographic",
         "kicker": "Stack",
-        "accent": (52, 211, 153),
+        "accent": (34, 211, 238),
         "labels": ["Code + docs", "Browser + sandbox", "Discovery MCP"],
         "details": [
             ("Pair OpenCode with", "Context7 so docs stay current"),
@@ -1948,7 +1972,9 @@ def render_site_walkthroughs():
         rc = proc.wait()
         if rc != 0:
             raise SystemExit(f"ffmpeg failed for {name} (exit {rc})")
-        print("walkthrough", name, os.path.getsize(mp4), os.path.getsize(poster))
+        webp = os.path.join(SITE_ANIM_DIR, name + "-poster.webp")
+        Image.open(poster).save(webp, "WEBP", quality=82, method=6)
+        print("walkthrough", name, os.path.getsize(mp4), os.path.getsize(poster), os.path.getsize(webp))
 
 def build_agent_packs_poster():
     """Static X/email poster for the 25 role packs. Clean titles, no Agent Agent."""
