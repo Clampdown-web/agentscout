@@ -395,6 +395,8 @@ html[data-theme=dark] .flabel,html[data-theme=dark] .card.fcard .flabel{backgrou
   .cmptbl:has(thead th:nth-child(7)) tbody th>*,
   .cmptbl:has(thead th:nth-child(7)) tbody td>*{grid-column:2;grid-row:1;min-width:0}
   .cmptbl:has(thead th:nth-child(7)) tbody td:nth-child(1)::before{content:"#"}
+  .cmptbl:has(thead th:nth-child(7)) tbody td:nth-child(1){display:flex;grid-template-columns:none;gap:0;align-items:baseline;font-weight:700}
+  .cmptbl:has(thead th:nth-child(7)) tbody td:nth-child(1)::before{content:"#";font-size:inherit;font-weight:inherit;letter-spacing:0;text-transform:none;color:inherit}
   .cmptbl:has(thead th:nth-child(7)) tbody th:nth-child(2)::before{content:"Tool"}
   .cmptbl:has(thead th:nth-child(7)) tbody td:nth-child(3)::before{content:"Pricing"}
   .cmptbl:has(thead th:nth-child(7)) tbody td:nth-child(4)::before{content:"Best for"}
