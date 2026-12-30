@@ -1215,9 +1215,9 @@ def ensure_shared_scripts(f, s, d):
         track=_src_script(s, "track.js")
         if track:
             s=s[:track.end()]+f'<script src="{d}share.js?v={ASSET_V}"></script>'+s[track.end():]
-    # ad-policy.html is rebuilt by ad_policy_page() and is outside build_share's page list.
+    # ad-policy.html and terms.html sit outside build_share's page list.
     # Load share.js the same way the other content pages do: deferred, after track.js.
-    if f=="ad-policy.html" and "share.js?v=" not in s:
+    if f in ("ad-policy.html", "terms.html") and "share.js?v=" not in s:
         track=_src_script(s, "track.js")
         tag=f'<script src="{d}share.js?v={ASSET_V}" defer></script>'
         if track:
