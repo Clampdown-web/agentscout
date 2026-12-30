@@ -335,8 +335,10 @@ footer.footcols .footpop a{display:inline-flex;align-items:center;justify-conten
   footer.footcols .footpop-label{display:block;flex:none;width:100%;margin:0 0 2px;padding-bottom:0;border-bottom:0;font-size:12px;text-align:center}
   footer.footcols .footpop a{display:flex;align-items:center;justify-content:center;width:100%;min-height:44px;padding:6px 0;font-size:14.5px;line-height:1.3;text-align:center;overflow-wrap:anywhere}
 }
-footer.footcols .footcol h2,footer.footcols .footpop-label{color:#0284c7}
-html[data-theme=dark] footer.footcols .footcol h2,html[data-theme=dark] footer.footcols .footpop-label{color:#38bdf8}
+footer.footcols .footcol h2{color:#0369a1}
+footer.footcols .footpop-label{color:#0284c7}
+html[data-theme=dark] footer.footcols .footcol h2{color:#22d3ee}
+html[data-theme=dark] footer.footcols .footpop-label{color:#38bdf8}
 html.as-pad .scrollbtns{bottom:calc(var(--as-pad,190px) + 12px + env(safe-area-inset-bottom))}
 @media(orientation:landscape) and (max-height:500px){
   .scrollbtns{right:calc(8px + env(safe-area-inset-right));bottom:calc(8px + env(safe-area-inset-bottom));gap:8px}
@@ -410,7 +412,6 @@ body.home .filter-more>summary,
 .pkg-chip,
 .pkg-featured .pkg-amt,
 .mcta .mkicker,
-footer.footcols .footcol h2,
 footer.footcols .footpop-label,
 .eplabel,
 .gb-t b,
@@ -450,7 +451,6 @@ html[data-theme=dark] body.home .filter-more>summary,
 html[data-theme=dark] .pkg-chip,
 html[data-theme=dark] .pkg-featured .pkg-amt,
 html[data-theme=dark] .mcta .mkicker,
-html[data-theme=dark] footer.footcols .footcol h2,
 html[data-theme=dark] footer.footcols .footpop-label,
 html[data-theme=dark] .eplabel,
 html[data-theme=dark] .gb-t b,

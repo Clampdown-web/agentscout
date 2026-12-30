@@ -444,11 +444,6 @@
   "name": "Agent Rescue Desk Production Triage",
   "pricing": "See site"
  },
- "agent-services": {
-  "link": "not checked",
-  "name": "Agent Services",
-  "pricing": "Usage-based"
- },
  "agent-surface": {
   "link": "OK",
   "name": "Agent Surface",
@@ -575,7 +570,7 @@
   "pricing": "See site"
  },
  "agentproof": {
-  "link": "OK",
+  "link": "Error",
   "name": "AgentProof",
   "pricing": "See site"
  },
@@ -665,7 +660,7 @@
   "pricing": "Open source"
  },
  "ahel": {
-  "link": "Error",
+  "link": "OK",
   "name": "Ahel",
   "pricing": "See site"
  },
@@ -768,6 +763,11 @@
   "link": "OK",
   "name": "AI Visibility",
   "pricing": "See site"
+ },
+ "aia-mcp-by-ppeplus-ltd": {
+  "link": "not checked",
+  "name": "G.A.I.nMark™ by PPEPLUS LTD",
+  "pricing": "Freemium"
  },
  "aicasepredict": {
   "link": "OK",
@@ -1370,7 +1370,7 @@
   "pricing": "Open source + cloud"
  },
  "appy-smart-links": {
-  "link": "OK",
+  "link": "not checked",
   "name": "Appy Smart Links",
   "pricing": "Freemium"
  },
@@ -3375,7 +3375,7 @@
   "pricing": "See site"
  },
  "chessvox-mcp": {
-  "link": "OK",
+  "link": "not checked",
   "name": "ChessVox MCP",
   "pricing": "Free"
  },
@@ -4664,11 +4664,6 @@
   "name": "Decision Log",
   "pricing": "See site"
  },
- "decispher": {
-  "link": "not checked",
-  "name": "Decispher",
-  "pricing": "Freemium"
- },
  "decktype": {
   "link": "OK",
   "name": "Decktype",
@@ -4683,11 +4678,6 @@
   "link": "OK",
   "name": "deed.page",
   "pricing": "Freemium"
- },
- "deedarc-mcp-server": {
-  "link": "not checked",
-  "name": "DeedArc MCP Server",
-  "pricing": "Free"
  },
  "deep-recall-getdeeprecall-com": {
   "link": "OK",
@@ -5348,11 +5338,6 @@
   "link": "OK",
   "name": "ELDRICK Golf Club Fitting",
   "pricing": "See site"
- },
- "elek-mcp": {
-  "link": "not checked",
-  "name": "Elek MCP",
-  "pricing": "Free"
  },
  "elementor-mcp": {
   "link": "OK",
@@ -6634,11 +6619,6 @@
   "name": "fynk MCP Server",
   "pricing": "Open source"
  },
- "g-a-i-nmark-tm-by-ppeplus-ltd": {
-  "link": "not checked",
-  "name": "G.A.I.nMark(TM) by PPEPLUS LTD",
-  "pricing": "Freemium"
- },
  "g-maps-crawl": {
   "link": "OK",
   "name": "G Maps Crawl",
@@ -7150,7 +7130,7 @@
   "pricing": "See site"
  },
  "grandet": {
-  "link": "OK",
+  "link": "Error",
   "name": "Grandet",
   "pricing": "See site"
  },
@@ -7445,7 +7425,7 @@
   "pricing": "Open source"
  },
  "handsome-local": {
-  "link": "Error",
+  "link": "OK",
   "name": "Handsome Local",
   "pricing": "See site"
  },
@@ -9015,7 +8995,7 @@
   "pricing": "See site"
  },
  "klupt": {
-  "link": "OK",
+  "link": "not checked",
   "name": "Klupt",
   "pricing": "Usage-based"
  },
@@ -12254,11 +12234,6 @@
   "name": "OnlineFitness.app",
   "pricing": "See site"
  },
- "onlinestoredata": {
-  "link": "not checked",
-  "name": "OnlineStoreData",
-  "pricing": "Freemium"
- },
  "onlymcp": {
   "link": "OK",
   "name": "OnlyMCP",
@@ -12855,7 +12830,7 @@
   "pricing": "Open source"
  },
  "parahuman": {
-  "link": "OK",
+  "link": "Error",
   "name": "Parahuman",
   "pricing": "See site"
  },
@@ -15304,11 +15279,6 @@
   "name": "Shodh Memory",
   "pricing": "Open source"
  },
- "shopblips-mcp": {
-  "link": "not checked",
-  "name": "Shopblips MCP",
-  "pricing": "Freemium"
- },
  "shopsavvy": {
   "link": "OK",
   "name": "ShopSavvy",
@@ -15564,11 +15534,6 @@
   "name": "Sprixen",
   "pricing": "Open source"
  },
- "spronta": {
-  "link": "not checked",
-  "name": "Spronta",
-  "pricing": "Freemium"
- },
  "spytrend": {
   "link": "OK",
   "name": "Spytrend",
@@ -15640,7 +15605,7 @@
   "pricing": "Freemium"
  },
  "stonkmom-trading-bot-readiness-checker": {
-  "link": "OK",
+  "link": "not checked",
   "name": "StonkMom Trading Bot Readiness Checker",
   "pricing": "Free"
  },
