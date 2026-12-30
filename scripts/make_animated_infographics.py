@@ -1537,7 +1537,7 @@ def scene_vs(d, F, t, ch, lp, box, accent):
         yy = _term(d, F, x0, y0, x1, y1, "Cursor vs Windsurf — verified rows", accent)
         rows = [("Pricing", "Usage credits", "Subscription", 0.66, 0.58), ("GitHub stars", "fast growth", "fast growth", 0.86, 0.8), ("License", "Proprietary", "Proprietary", 0.35, 0.35), ("Runs locally", "Cloud", "Partial", 0.22, 0.6), ("MCP support", "Yes", "Yes", 0.94, 0.9)]
         d.text((x0 + 180, yy + 6), "Cursor", font=F["b12"], fill=(56, 189, 248))
-        d.text((x0 + 460, yy + 6), "Windsurf", font=F["b12"], fill=(168, 85, 247))
+        d.text((x0 + 460, yy + 6), "Windsurf", font=F["b12"], fill=(129, 140, 248))
         for i, (name, la, lb, fa, fb) in enumerate(rows):
             if lp < i * 0.16:
                 break
@@ -1547,7 +1547,7 @@ def scene_vs(d, F, t, ch, lp, box, accent):
             d.rounded_rectangle([x0 + 170, y + 4, x0 + 400, y + 16], radius=5, fill=(30, 38, 58))
             d.rounded_rectangle([x0 + 170, y + 4, x0 + 170 + int(230 * fa * grow), y + 16], radius=5, fill=(56, 189, 248))
             d.rounded_rectangle([x0 + 450, y + 4, x0 + 680, y + 16], radius=5, fill=(30, 38, 58))
-            d.rounded_rectangle([x0 + 450, y + 4, x0 + 450 + int(230 * fb * grow), y + 16], radius=5, fill=(168, 85, 247))
+            d.rounded_rectangle([x0 + 450, y + 4, x0 + 450 + int(230 * fb * grow), y + 16], radius=5, fill=(129, 140, 248))
             d.text((x0 + 170, y + 20), la, font=F["m12"], fill=(148, 163, 184))
             d.text((x0 + 450, y + 20), lb, font=F["m12"], fill=(148, 163, 184))
     else:
@@ -1848,7 +1848,8 @@ WALKTHROUGHS = [
     {
         "file": "agentscout-sponsor-placements",
         "kicker": "Get listed",
-        "accent": (236, 72, 153),
+        "accent": (56, 189, 248),
+        "done": (34, 211, 238),
         "labels": ["Submit free", "Fast-track $15", "Pin or sponsor"],
         "details": [
             ("Send the $0 form at", "/submit.html#free-form"),
