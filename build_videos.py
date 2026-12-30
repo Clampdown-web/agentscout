@@ -157,7 +157,7 @@ def pages(t):
             "badge": "For AI Tool Makers & Founders",
             "color": "#ec4899",
             "title": "For Tool Makers: How to List Your AI Tool or MCP Server in the Directory ($0 / $15 / $49 / $99)",
-            "summary": "Walkthrough of AgentScout's 4 Directory Listing packages for tool makers: from the $0 Free Forever Community Listing to same-day $15 Fast-Track, $49 30-Day Category Pin + Permanent SEO/AEO Placement, and $99 1-Week Sitewide Sponsor.",
+            "summary": "Walkthrough of AgentScout's 4 Directory Listing packages for tool makers: from the $0 Free Forever Community Listing to same-day $15 Fast-Track, $49 30-Day Category Pin + Sponsored SEO/AEO Placement, and $99 1-Week Sitewide Sponsor.",
             "video": "../assets/animations/agentscout-sponsor-placements.mp4",
             "poster": "../assets/animations/agentscout-sponsor-placements-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-sponsor-placements.mp4",

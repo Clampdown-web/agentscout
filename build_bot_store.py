@@ -134,12 +134,12 @@ document.addEventListener("click", function (ev) {
   var href = String(a.href || "").split("?")[0].replace(/\\/$/, "");
   var known = {
     "https://buy.stripe.com/00w6oI0uDaBF8gZ5jle7m09": ["as-pack-1", 35],
-    "https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08": ["as-bot-bundle-149", 149],
-    "https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d": ["as-pack-25", 349],
-    "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03": ["as-bot-ops-39", 39],
-    "https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05": ["as-bot-seo-aeo-59", 59],
-    "https://buy.stripe.com/4gM8wQelt11568RaDFe7m06": ["as-bot-market-intel-59", 59],
-    "https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07": ["as-bot-ceo-69", 69],
+    "https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08?client_reference_id=bundle-4": ["as-bot-bundle-149", 149],
+    "https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d?client_reference_id=all25": ["as-pack-25", 349],
+    "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03?client_reference_id=ops-monitor": ["as-bot-ops-39", 39],
+    "https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05?client_reference_id=seo-aeo": ["as-bot-seo-aeo-59", 59],
+    "https://buy.stripe.com/4gM8wQelt11568RaDFe7m06?client_reference_id=market-intel": ["as-bot-market-intel-59", 59],
+    "https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07?client_reference_id=ceo-coordinator": ["as-bot-ceo-69", 69],
     "https://buy.stripe.com/9B600kfpx4dhbtb8vxe7m0a": ["as-pack-5", 119]
   };
   var row = known[href] || null;
@@ -162,7 +162,7 @@ def _launch_markup():
         return ""
     return "<!-- TODO(owner): LAUNCH_PROMO in build_bot_store.py is off. Create the Stripe promotion code, set LAUNCH_PROMO to that code, and only then add a launch-discount line with prefilled checkout links. Do not invent a percent off or a strikethrough price. -->"
 
-LEAD = """<section class="bs-lead" aria-labelledby="bs-lead-h"><h1 id="bs-lead-h" data-pagefind-weight="10">Bot Store</h1><p>Three checkouts. Every other bot, pack, and Stripe link is under See all.</p></section>""" + _launch_markup() + """<div class="bs-pick-grid"><article class="bs-pick"><p class="bs-pick-kicker">One role</p><h2>Single AI Agent Pack</h2><p class="bs-pick-price">$35 <small>one time</small></p><p>One downloadable role pack: a skill file, three scheduled routines, and a Python script. Choose the role in the full catalog.</p><a class="bs-btn bs-pick-buy" data-product="as-pack-1" data-price="35" href="https://buy.stripe.com/00w6oI0uDaBF8gZ5jle7m09" target="_blank" rel="noopener noreferrer">Buy one pack — $35</a><p class="paynote" style="flex:1 1 100%;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:8px auto 0;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45;text-align:center;color:var(--muted)">EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. <a href="../refunds.html">Refund policy</a>.</p></article><article class="bs-pick bs-pick-featured"><p class="bs-pick-kicker">Five roles</p><h2>5-Pack</h2><p class="bs-pick-price">$119 <small>one time</small></p><p>Five role packs in one checkout. Pick the roles in the full catalog. The $149 flagship 4-bot bundle stays under See all.</p><a class="bs-btn bs-pick-buy" data-product="as-pack-5" data-price="119" href="https://buy.stripe.com/9B600kfpx4dhbtb8vxe7m0a" target="_blank" rel="noopener noreferrer">Buy 5 packs — $119</a><p class="paynote" style="flex:1 1 100%;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:8px auto 0;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45;text-align:center;color:var(--muted)">EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. <a href="../refunds.html">Refund policy</a>.</p></article><article class="bs-pick"><p class="bs-pick-kicker">All 25 roles</p><h2>All 25 Mega Pack</h2><p class="bs-pick-price">$349 <small>one time</small></p><p>Every role pack in one checkout. That works out to $13.96 a pack, against $35 bought one at a time.</p><a class="bs-btn bs-pick-buy" data-product="as-pack-25" data-price="349" href="https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d?client_reference_id=all25" target="_blank" rel="noopener noreferrer">Buy all 25 — $349</a><p class="paynote" style="flex:1 1 100%;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:8px auto 0;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45;text-align:center;color:var(--muted)">EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. <a href="../refunds.html">Refund policy</a>.</p></article></div>"""
+LEAD = """<section class="bs-lead" aria-labelledby="bs-lead-h"><h1 id="bs-lead-h" data-pagefind-weight="10">Bot Store</h1><p>Three checkouts. Every other bot, pack, and Stripe link is under See all.</p></section>""" + _launch_markup() + """<div class="bs-pick-grid"><article class="bs-pick"><p class="bs-pick-kicker">One role</p><h2>Single AI Agent Pack</h2><p class="bs-pick-price">$35 <small>one time</small></p><p>One downloadable role pack: a skill file, three scheduled routines, and a Python script. Choose the role in the full catalog.</p><a class="bs-btn bs-pick-buy" data-product="as-pack-1" data-price="35" href="#ai-agent-packs">Buy one pack — $35</a><p class="paynote" style="flex:1 1 100%;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:8px auto 0;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45;text-align:center;color:var(--muted)">EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. <a href="../refunds.html">Refund policy</a>.</p></article><article class="bs-pick bs-pick-featured"><p class="bs-pick-kicker">Five roles</p><h2>5-Pack</h2><p class="bs-pick-price">$119 <small>one time</small></p><p>Five role packs in one checkout. Pick the roles in the full catalog. The $149 flagship 4-bot bundle stays under See all.</p><a class="bs-btn bs-pick-buy" data-product="as-pack-5" data-price="119" href="#ai-agent-packs">Buy 5 packs — $119</a><p class="paynote" style="flex:1 1 100%;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:8px auto 0;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45;text-align:center;color:var(--muted)">EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. <a href="../refunds.html">Refund policy</a>.</p></article><article class="bs-pick"><p class="bs-pick-kicker">All 25 roles</p><h2>All 25 Mega Pack</h2><p class="bs-pick-price">$349 <small>one time</small></p><p>Every role pack in one checkout. That works out to $13.96 a pack, against $35 bought one at a time.</p><a class="bs-btn bs-pick-buy" data-product="as-pack-25" data-price="349" href="https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d?client_reference_id=all25" target="_blank" rel="noopener noreferrer">Buy all 25 — $349</a><p class="paynote" style="flex:1 1 100%;min-width:0;max-width:100%;width:100%;box-sizing:border-box;margin:8px auto 0;white-space:normal;overflow-wrap:anywhere;font-size:13px;line-height:1.45;text-align:center;color:var(--muted)">EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. <a href="../refunds.html">Refund policy</a>.</p></article></div>"""
 
 def pages(t):
     os.makedirs("bot-store", exist_ok=True)
@@ -355,7 +355,7 @@ def pages(t):
                             "sku": "as-bot-ops-39",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "General-purpose uptime and inbox monitor for your company and website. Built for Grok Bot (also compatible with Claude Code, Cursor & Codex).",
-                            "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03"}
+                            "offers": {"@type": "Offer", "price": "39.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03?client_reference_id=ops-monitor"}
                         }
                     },
                     {
@@ -367,7 +367,7 @@ def pages(t):
                             "sku": "as-bot-seo-aeo-59",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "General-purpose technical SEO and Core Web Vitals auditor for your website. Built for Grok Bot (also compatible with Claude Code, Cursor & Codex).",
-                            "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05"}
+                            "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05?client_reference_id=seo-aeo"}
                         }
                     },
                     {
@@ -379,7 +379,7 @@ def pages(t):
                             "sku": "as-bot-market-intel-59",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "General-purpose competitor and launch tracker for your company. Built for Grok Bot (also compatible with Claude Code, Cursor & Codex).",
-                            "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/4gM8wQelt11568RaDFe7m06"}
+                            "offers": {"@type": "Offer", "price": "59.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/4gM8wQelt11568RaDFe7m06?client_reference_id=market-intel"}
                         }
                     },
                     {
@@ -391,7 +391,7 @@ def pages(t):
                             "sku": "as-bot-ceo-69",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "General-purpose executive coordinator for your company. Built for Grok Bot (also compatible with Claude Code, Cursor & Codex).",
-                            "offers": {"@type": "Offer", "price": "69.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07"}
+                            "offers": {"@type": "Offer", "price": "69.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07?client_reference_id=ceo-coordinator"}
                         }
                     },
                     {
@@ -403,7 +403,7 @@ def pages(t):
                             "sku": "as-bot-bundle-149",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "All 4 general-purpose bots for your company and website: uptime, technical SEO and Core Web Vitals, competitor tracking, and executive coordination. $149 (Save $77). Built for Grok Bot (also compatible with Claude Code, Cursor & Codex).",
-                            "offers": {"@type": "Offer", "price": "149.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08"}
+                            "offers": {"@type": "Offer", "price": "149.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08?client_reference_id=bundle-4"}
                         }
                     },
                     {
@@ -415,7 +415,7 @@ def pages(t):
                             "sku": "as-pack-1",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "One downloadable role pack: a skill file, three scheduled routines, and a Python script.",
-                            "offers": {"@type": "Offer", "price": "35.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/00w6oI0uDaBF8gZ5jle7m09"}
+                            "offers": {"@type": "Offer", "price": "35.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://agentscouthq.com/bot-store/#ai-agent-packs"}
                         }
                     },
                     {
@@ -427,7 +427,7 @@ def pages(t):
                             "sku": "as-pack-5",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "Five role packs in one checkout.",
-                            "offers": {"@type": "Offer", "price": "119.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/9B600kfpx4dhbtb8vxe7m0a"}
+                            "offers": {"@type": "Offer", "price": "119.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://agentscouthq.com/bot-store/#ai-agent-packs"}
                         }
                     },
                     {
@@ -439,7 +439,7 @@ def pages(t):
                             "sku": "as-pack-25",
                             "brand": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com"},
                             "description": "Every role pack in one checkout.",
-                            "offers": {"@type": "Offer", "price": "349.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d"}
+                            "offers": {"@type": "Offer", "price": "349.00", "priceCurrency": "USD", "availability": "https://schema.org/InStock", "url": "https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d?client_reference_id=all25"}
                         }
                     }
                 ]

@@ -167,7 +167,7 @@ def _agent_packs(base):
             "billing_model": "one_time",
             "availability": "in_stock",
             "page_url": base + "/bot-store/#ap-dock",
-            "checkout_url": tier["url"],
+            "checkout_url": tier["url"] + ("?client_reference_id=all25" if tier["count"] == 25 else ""),
             "stripe_payment_link_id": tier["plink"],
             "checkout_label": tier["label"],
             "description": f"{tier['label']}. Regular ${tier['regular']}. ${round(tier['price'] / tier['count'], 2)} per bot.",
@@ -394,7 +394,7 @@ def build_commerce_files(tools_data):
             {
                 "id": "category-pin-30-day",
                 "sku": "AS-PIN-49",
-                "name": "30-Day Category Pin + Permanent SEO/AEO Placement",
+                "name": "30-Day Category Pin + Sponsored SEO/AEO Placement",
                 "category": "directory_boost",
                 "price_usd": 49,
                 "billing_model": "one_time",
@@ -446,7 +446,7 @@ def build_commerce_files(tools_data):
                 "compatibility": "Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable)",
                 "stripe_payment_link_id": "plink_1UVTM8KVzDFIUga8S8sTUEYk",
                 "page_url": B + "/bot-store/",
-                "checkout_url": "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03",
+                "checkout_url": "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03?client_reference_id=ops-monitor",
                 "description": "Uptime and inbox monitor for your own SaaS: scheduled HTTP checks, support-inbox triage, and routine recovery. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $39 one-time.",
             },
             {
@@ -460,7 +460,7 @@ def build_commerce_files(tools_data):
                 "compatibility": "Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable)",
                 "stripe_payment_link_id": "plink_1UVTN9KVzDFIUga8hlFF6b5m",
                 "page_url": B + "/bot-store/",
-                "checkout_url": "https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05",
+                "checkout_url": "https://buy.stripe.com/14A7sMfpx6lp9l3aDFe7m05?client_reference_id=seo-aeo",
                 "description": "General-purpose technical SEO and Core Web Vitals auditor for your website: page-speed checks, titles, canonicals, structured data, and Search Console deltas for your company. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $59 one-time.",
             },
             {
@@ -474,7 +474,7 @@ def build_commerce_files(tools_data):
                 "compatibility": "Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable)",
                 "stripe_payment_link_id": "plink_1UVTNsKVzDFIUga8L9SU6bd5",
                 "page_url": B + "/bot-store/",
-                "checkout_url": "https://buy.stripe.com/4gM8wQelt11568RaDFe7m06",
+                "checkout_url": "https://buy.stripe.com/4gM8wQelt11568RaDFe7m06?client_reference_id=market-intel",
                 "description": "General-purpose competitor and launch tracker for your company: rival product launches, pricing-page changes, and a morning brief. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $59 one-time.",
             },
             {
@@ -488,7 +488,7 @@ def build_commerce_files(tools_data):
                 "compatibility": "Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable)",
                 "stripe_payment_link_id": "plink_1UVTOOKVzDFIUga8XtZvvoJG",
                 "page_url": B + "/bot-store/",
-                "checkout_url": "https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07",
+                "checkout_url": "https://buy.stripe.com/9B69AU2CLh031SB8vxe7m07?client_reference_id=ceo-coordinator",
                 "description": "General-purpose executive coordinator for your company: reads the uptime, SEO, and competitor briefs and writes the daily team plan. Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable). $69 one-time.",
             },
             {
@@ -502,7 +502,7 @@ def build_commerce_files(tools_data):
                 "compatibility": "Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable)",
                 "stripe_payment_link_id": "plink_1UVTOsKVzDFIUga8IFPBfrph",
                 "page_url": B + "/bot-store/",
-                "checkout_url": "https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08",
+                "checkout_url": "https://buy.stripe.com/fZueVe5OX7pt1SB6npe7m08?client_reference_id=bundle-4",
                 "description": "All 4 general-purpose bots for your company and website: uptime and inbox monitoring, technical SEO and Core Web Vitals, competitor and launch tracking, and executive coordination, sharing one /workspace/handoff/ folder. $149 one-time (saves $77). Built for Grok Bot (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable).",
             },
         ],
@@ -519,7 +519,7 @@ def build_commerce_files(tools_data):
                     "regular_usd": tier["regular"],
                     "save_usd": tier["save"],
                     "per_bot_usd": round(tier["price"] / tier["count"], 2),
-                    "checkout_url": tier["url"],
+                    "checkout_url": tier["url"] + ("?client_reference_id=all25" if tier["count"] == 25 else ""),
                     "stripe_payment_link_id": tier["plink"],
                     "label": tier["label"],
                 }
@@ -554,14 +554,14 @@ def build_commerce_files(tools_data):
             f"For makers or purchasing agents looking to submit a tool, buy featured placement, or purchase Made by AgentScout pre-trained bots, "
             f"fetch {B}/api/products.json (or {B}/.well-known/acp.json) for instant Stripe Checkout links: "
             f"Directory Listing Packages: Free Community Listing ($0 at {B}/submit.html#free-form), Fast-Track + 7-Day Launch Boost ($15 one-time), "
-            f"30-Day Category Pin + Permanent SEO/AEO Placement ($49 one-time, Most Popular), and 1-Week Sitewide Sponsor + Newsletter Top Slot ($99, 1 week); "
+            f"30-Day Category Pin + Sponsored SEO/AEO Placement ($49 one-time, Most Popular), and 1-Week Sitewide Sponsor + Newsletter Top Slot ($99, 1 week); "
             f"plus AgentScout Bot Store Pre-Trained AI Bots (also compatible with Claude Code, Cursor, OpenAI Codex & Lovable) at {B}/bot-store/: "
             f"1. Operations / Monitoring Bot ($39), 2. SEO & AEO Growth Auditor Bot ($59), 3. Market & Launch Intel Bot ($59), "
             f"4. CEO Coordinator Bot ($69), and Full 4-Bot Company-in-a-Box Team Bundle ($149, Save $77). "
             f"The Bot Store also sells 25 role-trained AI Agent Packs at $35 each "
-            f"(https://buy.stripe.com/00w6oI0uDaBF8gZ5jle7m09), "
-            f"5 for $119 (https://buy.stripe.com/9B600kfpx4dhbtb8vxe7m0a), "
-            f"and all 25 for $349 (https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d). "
+            f"(https://agentscouthq.com/bot-store/#ai-agent-packs), "
+            f"5 for $119 (https://agentscouthq.com/bot-store/#ai-agent-packs), "
+            f"and all 25 for $349 (https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d?client_reference_id=all25). "
             f"Those prices are separate from the flagship bots. "
             f"Refunds: {B}/refunds.html."
         ),

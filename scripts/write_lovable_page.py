@@ -33,8 +33,10 @@ MARK_END = "<!--/lovable-agent-packs-->"
 SECTION_ID = "lovable-agent-packs"
 
 def _pay(price: int, label: str) -> str:
+    if price in (35, 119):
+        return f'<a href="../bot-store/#ai-agent-packs">{label}</a>'
     return (
-        f'<a href="{STRIPE[price]}" target="_blank" rel="noopener noreferrer">{label}</a>'
+        f'<a href="{STRIPE[price]}?client_reference_id=all25" target="_blank" rel="noopener noreferrer">{label}</a>'
     )
 
 SECTION_INNER = f'''<section id="{SECTION_ID}">
