@@ -46,9 +46,10 @@
   function isShown(item) {
     if (item.hidden) return false;
     if (item._pgOff) return true;
-    try {
-      if (getComputedStyle(item).display === "none") return false;
-    } catch (e) { /* fall through */ }
+    /* Filters hide with the hidden attribute. Skip getComputedStyle unless
+       this item already carries an inline display, which avoids a style
+       read on every row of a long list. */
+    if (item.style && item.style.display === "none") return false;
     return true;
   }
 
