@@ -266,6 +266,8 @@ def pages(t):
 .vh-body{padding:16px;display:flex;flex-direction:column;gap:10px;flex:1;min-width:0}
 .vh-meta{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px}
 .vh-badge{display:inline-flex;align-items:center;padding:3px 10px;border-radius:999px;font-size:11px;font-weight:700;letter-spacing:.02em}
+.vh-badge-dir{background:rgba(56,189,248,.08);border:1px solid rgba(56,189,248,.35);color:#22d3ee}
+html[data-theme=light] .vh-badge-dir{color:#0369a1}
 .vh-title{margin:0;font-size:17px;line-height:1.35;color:var(--text)}
 .vh-sum{margin:0;font-size:13.5px;line-height:1.5;color:var(--muted)}
 .vh-steps{margin:2px 0;padding-left:18px;font-size:13px;line-height:1.5;color:var(--text)}
@@ -317,7 +319,7 @@ html[data-theme=dark] .vh-hero img.aswm{filter:invert(1) hue-rotate(180deg)}
             f'</video></div>'
             f'<div class="vh-body">'
             f'<div class="vh-meta">'
-            f'<span class="vh-badge" style="background:{g["color"]}22;border:1px solid {g["color"]}77;color:{g["color"]}">{e(g["cat_label"])} · {e(g["badge"])}</span>'
+            (f'<span class="vh-badge vh-badge-dir">{e(g["cat_label"])} · {e(g["badge"])}</span>' if g["id"]=="guide-sponsor-submit" else f'<span class="vh-badge" style="background:{g["color"]}22;border:1px solid {g["color"]}77;color:{g["color"]}">{e(g["cat_label"])} · {e(g["badge"])}</span>')
             f'<span class="muted" style="font-size:12px">Guide #{idx} · 20s Step-by-Step Walkthrough</span>'
             f'</div>'
             f'<h2 class="vh-title">{e(g["title"])}</h2>'
