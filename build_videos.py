@@ -296,7 +296,7 @@ def pages(t):
 .vh-code code{color:var(--text)}
 .vh-copy{background:var(--card);color:var(--text);border:1px solid var(--line)}
 .vh-hero .btn.primary{background:var(--text)!important;color:var(--bg)!important;border-color:var(--text)!important;box-shadow:none!important}
-.vh-hero .btn:not(.primary){background:var(--card)!important;color:var(--text)!important;border-color:var(--line)!important}
+.vh-hero .btn:not(.primary){background:var(--card)!important;color:var(--text)!important;border-color:var(--box-line)!important}
 .vh-hero img.aswm{filter:none}
 html[data-theme=dark] .vh-hero img.aswm{filter:invert(1) hue-rotate(180deg)}
 .vh-vidwrap,.vh-vidwrap video{background:var(--soft)}
