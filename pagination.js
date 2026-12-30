@@ -1,8 +1,7 @@
 /* Shared 12-per-page numbered pagination (TASK-28, Dec 11 2026).
    One component for every listing page. Modelled on the homepage pager
    (index.html, PR #346): same .pager markup/classes, same pageItems
-   windowing, 12 items per page, First/Previous/Next/Last, Page X of N,
-   Go to page. Pages opt in with data-pg on the list container and
+   windowing, 12 items per page, previous/next arrows, outlined page numbers, Go to page. Pages opt in with data-pg on the list container and
    data-pg-item naming the items (default: direct children). The pager
    paginates only the items other scripts have not hidden (filters use
    the hidden attribute), and resets to page 1 when a filter changes.
@@ -57,8 +56,8 @@
     var itemSel = box.getAttribute("data-pg-item") || ":scope > *";
     var label = box.getAttribute("data-pg-label") || "Pages";
     var page = 1;
-    var nav = null, ofEl = null, numsEl = null, jumpEl = null, jumpIn = null;
-    var firstBtn = null, prevBtn = null, nextBtn = null, lastBtn = null;
+    var nav = null, numsEl = null, jumpEl = null, jumpIn = null;
+    var prevBtn = null, nextBtn = null;
 
     function allItems() {
       var found;
@@ -77,25 +76,20 @@
       nav = el("nav", "pager");
       nav.setAttribute("aria-label", label);
       nav.hidden = true;
-      ofEl = el("span", "pg-of");
-      ofEl.setAttribute("aria-live", "polite");
-      nav.appendChild(ofEl);
-      var top = el("div", "pg-top");
-      firstBtn = el("button", "btn pg-step", "\u00AB First");
-      firstBtn.type = "button";
-      prevBtn = el("button", "btn pg-step", "\u2039 Previous");
+      var top = el("div", "pg-row");
+      prevBtn = el("button", "btn pg-step pg-arrow");
       prevBtn.type = "button";
-      nextBtn = el("button", "btn pg-step", "Next \u203A");
+      prevBtn.setAttribute("aria-label", "Previous page");
+      prevBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>';
+      nextBtn = el("button", "btn pg-step pg-arrow");
       nextBtn.type = "button";
-      lastBtn = el("button", "btn pg-step", "Last \u00BB");
-      lastBtn.type = "button";
-      top.appendChild(firstBtn);
+      nextBtn.setAttribute("aria-label", "Next page");
+      nextBtn.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18l6-6-6-6"/></svg>';
       top.appendChild(prevBtn);
-      top.appendChild(nextBtn);
-      top.appendChild(lastBtn);
-      nav.appendChild(top);
       numsEl = el("ul", "pg-nums");
-      nav.appendChild(numsEl);
+      top.appendChild(numsEl);
+      top.appendChild(nextBtn);
+      nav.appendChild(top);
       jumpEl = el("form", "pg-jump");
       jumpEl.setAttribute("novalidate", "");
       var lab = el("label", null, "Go to page");
@@ -124,10 +118,8 @@
         var b = e.target.closest("button");
         if (!b || b.disabled) return;
         if (b.dataset.pg) goPage(+b.dataset.pg, true);
-        else if (b === firstBtn) goPage(1, true);
         else if (b === prevBtn) goPage(page - 1, true);
         else if (b === nextBtn) goPage(page + 1, true);
-        else if (b === lastBtn) goPage(totalPages(), true);
       });
       jumpEl.addEventListener("submit", function (e) {
         e.preventDefault();
@@ -155,11 +147,10 @@
         else { it.style.display = "none"; it._pgOff = true; }
       });
       if (!nav) buildNav();
-      if (n <= 1) { nav.hidden = true; numsEl.innerHTML = ""; ofEl.textContent = ""; return; }
+      if (n <= 1) { nav.hidden = true; numsEl.innerHTML = ""; return; }
       nav.hidden = false;
-      ofEl.textContent = "Page " + page + " of " + n;
-      firstBtn.disabled = prevBtn.disabled = page <= 1;
-      nextBtn.disabled = lastBtn.disabled = page >= n;
+      prevBtn.disabled = page <= 1;
+      nextBtn.disabled = page >= n;
       jumpIn.max = n;
       numsEl.innerHTML = pageItems(page, n).map(function (x) {
         if (x === "\u2026") return '<li class="pg-gap" aria-hidden="true">\u2026</li>';
