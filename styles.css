@@ -288,7 +288,7 @@ h1.has-cico>.cico{width:.9em;height:.9em;color:var(--accent);margin-right:10px;v
 .sharemenu a,.sharemenu button{display:block;width:100%;text-align:left;padding:9px 10px;border-radius:6px;font:inherit;font-size:14px;color:var(--text);background:none;border:0;cursor:pointer;text-decoration:none;box-sizing:border-box}
 .sharemenu a:hover,.sharemenu button:hover,.sharemenu a:focus-visible,.sharemenu button:focus-visible{background:var(--line);outline:none}
 .shareacts{display:flex;margin:4px 0 18px}.shareacts.center{justify-content:center}
-.rv{margin:0 0 32px;padding:20px;border:1px solid var(--line,rgba(127,127,127,.25));border-radius:12px;min-height:300px}
+.rv{margin:0 0 32px;padding:20px;border:1px solid var(--box-line,rgba(56,189,248,.22));border-radius:12px;min-height:300px}
 .rv h2{margin-top:0}
 .rv-sum{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-height:28px;margin:0 0 12px}
 .rv-stars{--r:0;display:inline-block;font-size:18px;line-height:1;letter-spacing:2px;background:linear-gradient(90deg,#f5b301 calc(var(--r)/5*100%),rgba(127,127,127,.35) calc(var(--r)/5*100%));-webkit-background-clip:text;background-clip:text;color:transparent}
@@ -296,7 +296,7 @@ h1.has-cico>.cico{width:.9em;height:.9em;color:var(--accent);margin-right:10px;v
 .rv-item{padding:12px 0;border-top:1px solid var(--line,rgba(127,127,127,.2))}
 .rv-item p{margin:6px 0 0;white-space:pre-wrap}
 .rv-form label{display:block;font-size:14px;margin:12px 0 4px}
-.rv-form textarea,.rv-form input[type=text]{width:100%;max-width:560px;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--line,rgba(127,127,127,.4));background:transparent;color:inherit}
+.rv-form textarea,.rv-form input[type=text]{width:100%;max-width:560px;box-sizing:border-box;font:inherit;padding:8px 10px;border-radius:8px;border:1px solid var(--box-line,rgba(56,189,248,.22));background:transparent;color:inherit}
 .rv-pick{border:0;padding:0;margin:0}
 .rv-pick legend{font-size:14px;padding:0;margin:0 0 4px}
 .rv-row{display:inline-flex;gap:2px}
@@ -1734,3 +1734,9 @@ html[data-theme=light] .save.on svg,html[data-theme=light] .save.on svg path{fil
 .ig > .guide-list li:first-child a{border-top:0}
 html[data-theme=light] .ig > .guide-list a{border-top-color:rgba(2,132,199,.18)}
 html[data-theme=light] .ig > .guide-list li:first-child a{border-top:0}
+
+/* Badge copy boxes and Light/Dark tabs. .embed{display:flex} otherwise overrides the hidden attribute. */
+[data-bdpanel][hidden]{display:none!important}
+.embed textarea,.bdg textarea{background:var(--bg);color:var(--text);border:1px solid var(--box-line)}
+.embed .btn,.bdg .btn{border-color:var(--accent);color:var(--accent);background:transparent;box-shadow:none}
+.embed .btn:hover,.bdg .btn:hover,.embed .btn:focus-visible,.bdg .btn:focus-visible{border-color:var(--accent);color:var(--accent)}
