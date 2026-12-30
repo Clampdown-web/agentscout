@@ -340,6 +340,8 @@ def is_generated_output(path: str) -> bool:
         return True
     if rel.startswith("sitemap-") and rel.endswith(".xml") and "/" not in rel:
         return True  # section sitemaps (sitemap-tools.xml, ...) are generated output too
+    if rel in ("llms.txt", "llms-full.txt"):
+        return True  # build_aeo.py and build_extras.py write these published files
     return is_published_html(rel)
 
 
