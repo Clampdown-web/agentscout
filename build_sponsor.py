@@ -138,7 +138,7 @@ def load_metrics(t):
         "packages": {
             "free": {"name": "Free Community Listing", "price_usd": 0, "billing": "free", "color": "#14b8a6", "url": "https://agentscouthq.com/submit.html#free-form"},
             "fast_track_29": {"name": "Fast-Track + 7-Day Launch Boost", "price_usd": 15, "billing": "one-time", "color": "#0ea5e9", "stripe_url": STRIPE_FAST_URL, "x_money": "@clampdown19"},
-            "featured_49": {"name": "30-Day Category Pin + Permanent SEO/AEO Placement", "price_usd": 49, "billing": "one-time (30 days + permanent SEO/AEO)", "color": "#6366f1", "stripe_url": STRIPE_49, "x_money": "@clampdown19"},
+            "featured_49": {"name": "30-Day Category Pin + Permanent SEO/AEO Placement", "price_usd": 49, "billing": "one-time (30 days + permanent SEO/AEO)", "color": "#0ea5e9", "stripe_url": STRIPE_49, "x_money": "@clampdown19"},
             "weekly_sponsor_99": {"name": "1-Week Sitewide Sponsor + Newsletter Top Slot", "price_usd": 99, "billing": "one-time (7 days)", "color": "#ec4899", "stripe_url": STRIPE_99, "x_money": "@clampdown19"}
         }
     }

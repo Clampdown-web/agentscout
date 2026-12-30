@@ -135,7 +135,7 @@ STYLE=('''<style>
 .fmini-body{display:flex;flex-direction:column;gap:2px;min-width:0;flex:1 1 auto}
 .fmini-top{display:flex;align-items:center;gap:6px;min-width:0;max-width:100%}
 .fmini-name,.fall-name{font-weight:700;font-size:14px;line-height:1.25;min-width:0;overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
-.fbadge{flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;padding:2px 6px;border-radius:999px;background:#5B5BF7;color:#fff}
+.fbadge{flex:none;font-size:10px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;line-height:1.4;padding:2px 6px;border-radius:999px;background:#0284c7;color:#fff}
 .fmini-blurb{display:block;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:12.5px;line-height:1.35;color:var(--muted)}
 .fmore{margin:12px 0 0;font-size:14px}.fmore a{font-weight:700}
 .fall{margin-top:14px;min-width:0;max-width:100%;scroll-margin-top:84px}
@@ -175,10 +175,10 @@ html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=
 .fchips li{font-size:12px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid rgba(147,147,255,.45);color:var(--text)}
 .fbtns{display:flex;gap:10px;margin-top:auto}
 .fbtn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid rgba(147,147,255,.55);font-weight:700;font-size:14px;text-decoration:none;color:var(--text);box-sizing:border-box}
-.fbtn-main{background:#5B5BF7;border-color:#5B5BF7;color:#fff}
+.fbtn-main{background:#0284c7;border-color:#0284c7;color:#fff}
 @media(max-width:700px){.frow,.frow-2,.frow-3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.fbtns{flex-direction:column}.fbtn{width:100%;flex:none}.fbig{padding:14px}}
-html[data-theme=dark] .fchips li{background:rgba(91,91,247,.14)}
+html[data-theme=dark] .fchips li{background:rgba(56,189,248,.14)}
 /* Latest tools + category pin boxes: 3-col desktop grid, horizontal swipe on mobile. */
 #featlist.feat-pin{max-width:100%;min-width:0;overflow-x:clip;contain:paint}
 #featlist.feat-pin .frow,#featlist.feat-pin .frow-2,#featlist.feat-pin .frow-3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;justify-content:stretch}

@@ -15,29 +15,26 @@ def main() -> int:
         "data-tk-live",
         "data-tk-date",
         "assets/toolkit-explainer.mp4",
-        "Expand Full Screen",
-        "tk-overlay",
-        "100dvh",
-        "requestFullscreen",
-        "webkitEnterFullscreen",
-        "playbackRate",
-        "60-Second Starter Stack Builder",
+        '<video id="tk-video" controls playsinline',
+        '60-Second Starter <span class="hl">Stack Builder</span>',
         "Grow on X",
         "Ship Apps Faster",
         "Automate Ops",
         "Connect MCPs",
-        "Copy-Ready Prompt Vault",
+        'Copy-Ready <span class="hl">Prompt Vault</span>',
         "Grok Build",
         "Wire a live MCP server and smoke test",
-        "The 5-Step Builder Loop",
-        "Live Searchable Tool Showcase",
+        'The 5-Step <span class="hl">Builder Loop</span>',
+        'Live Searchable <span class="hl">Tool Showcase</span>',
         "tools/tenured.html",
         "tools/ai-check.html",
-        "Explore the Rest of AgentScout",
+        'Explore the <span class="hl">Rest of AgentScout</span>',
         'rel="canonical" href="https://agentscouthq.com/toolkit.html"',
         "app.js?v=202612200447",
     ):
         assert needle in page, f"toolkit.html missing {needle}"
+    for gone in ("Expand Full Screen", "Playback speed", "tk-overlay", "tk-expand", "tk-speed"):
+        assert gone not in page, f"toolkit.html still has removed control {gone}"
     assert page.count("<h1") == 1, "toolkit.html must have one H1"
     assert "Sponsor or Featured Slots" not in page
 
