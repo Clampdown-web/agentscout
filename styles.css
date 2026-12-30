@@ -1435,3 +1435,136 @@ body:not(.home):not(.home) h1 .hl{white-space:normal}
 body:not(.home):not(.home) h1.bt-h1{align-items:baseline;column-gap:.3em}
 html[data-theme=dark] body:not(.home):not(.home) h1.bt-h1{color:#F8FAFC}
 html[data-theme=light] body:not(.home):not(.home) h1.bt-h1{color:var(--text)}
+
+
+/* Brand recolor (owner-approved Dec 29 2026): white magnifier, indigo-to-cyan star,
+   darker blue lens, and indigo-to-cyan accents on purple buttons and purple text. */
+:root{--brand-grad:linear-gradient(92deg,#818cf8 0%,#38bdf8 55%,#22d3ee 100%);--brand-grad-light:linear-gradient(92deg,#4f46e5 0%,#4338ca 55%,#0369a1 100%)}
+html[data-theme=dark] a.logo img,
+html[data-theme=dark] .logo img,
+html[data-theme=dark] img.aswm{
+  filter:none!important;
+  content:url("/logo-wordmark-dark.svg")!important;
+}
+.hero-scout .hs-star,html[data-theme=dark] .hero-scout .hs-star{fill:url(#hs-star-grad)!important}
+.hero-scout .hs-lens,html[data-theme=dark] .hero-scout .hs-lens{fill:#2a4f86!important}
+html[data-theme=dark] .hero-scout .hs-glass,html[data-theme=dark] .hero-scout .hs-handle{stroke:#f8fafc!important}
+
+/* Purple buttons -> indigo-to-cyan gradient, dark label like the approved mock-up. */
+.btn.primary,
+html[data-theme=dark] .btn.primary,
+.btn.primary:hover,
+html[data-theme=dark] .btn.primary:hover,
+.pkg-cta-free,.btn.primary.pkg-cta-free,
+.pkg-cta-fast,.btn.primary.pkg-cta-fast,
+.pkg-cta-pop,.btn.primary.pkg-cta-pop,
+.pkg-cta-vip,.btn.primary.pkg-cta-vip,
+.hms-btn-main,
+html[data-theme=dark] .pkg-cta-free,html[data-theme=dark] .btn.primary.pkg-cta-free,
+html[data-theme=dark] .pkg-cta-fast,html[data-theme=dark] .btn.primary.pkg-cta-fast,
+html[data-theme=dark] .pkg-cta-pop,html[data-theme=dark] .btn.primary.pkg-cta-pop,
+html[data-theme=dark] .pkg-cta-vip,html[data-theme=dark] .btn.primary.pkg-cta-vip,
+.lb-board .btn.primary,
+.pager .pg-n[aria-current=page]{
+  background:linear-gradient(92deg,#818cf8,#38bdf8 55%,#22d3ee)!important;
+  border-color:transparent!important;
+  color:#0b1020!important;
+  -webkit-text-fill-color:#0b1020!important;
+}
+@media(max-width:959px){
+  nav.sitenav .nav-submit>summary{
+    background:linear-gradient(92deg,#818cf8,#38bdf8 55%,#22d3ee)!important;
+    color:#0b1020!important;
+    -webkit-text-fill-color:#0b1020!important;
+  }
+}
+
+/* Purple text and text links -> indigo-to-cyan gradient. */
+.eyebrow,
+.b.cat,
+.featured .label,
+.ico,
+.news .nm a,
+.nitem .nm a,
+.hg-head h2,
+.hg-head a,
+.quizcta a,
+.cp-match a,
+.lb-more,
+.quiet-feature a,
+body.home .verify-slim .vs-reach>a,
+.as-bar a,
+nav.sitenav .navpanel a.msee,
+body.home .svc-links a,
+.catpager a,
+body.home .hero-quiet,
+body.home .filter-more>summary,
+.pkg-chip,
+.pkg-featured .pkg-amt,
+.mcta .mkicker,
+footer.footcols .footcol h2,
+footer.footcols .footpop-label,
+.eplabel,
+.gb-t b,
+.gencall,
+.news li::before,
+body.home .scard-meta,
+.hero-stats .hs-link,
+a.hs-link,
+[style*="color:var(--accent)"],
+[style*="color:#5B5BF7"],
+[style*="color:#5b5bf7"]{
+  background-image:var(--brand-grad-light)!important;
+  -webkit-background-clip:text!important;
+  background-clip:text!important;
+  color:transparent!important;
+  -webkit-text-fill-color:transparent!important;
+}
+html[data-theme=dark] .eyebrow,
+html[data-theme=dark] .b.cat,
+html[data-theme=dark] .featured .label,
+html[data-theme=dark] .ico,
+html[data-theme=dark] .news .nm a,
+html[data-theme=dark] .nitem .nm a,
+html[data-theme=dark] .hg-head h2,
+html[data-theme=dark] .hg-head a,
+html[data-theme=dark] .quizcta a,
+html[data-theme=dark] .cp-match a,
+html[data-theme=dark] .lb-more,
+html[data-theme=dark] .quiet-feature a,
+html[data-theme=dark] body.home .verify-slim .vs-reach>a,
+html[data-theme=dark] .as-bar a,
+html[data-theme=dark] nav.sitenav .navpanel a.msee,
+html[data-theme=dark] body.home .svc-links a,
+html[data-theme=dark] .catpager a,
+html[data-theme=dark] body.home .hero-quiet,
+html[data-theme=dark] body.home .filter-more>summary,
+html[data-theme=dark] .pkg-chip,
+html[data-theme=dark] .pkg-featured .pkg-amt,
+html[data-theme=dark] .mcta .mkicker,
+html[data-theme=dark] footer.footcols .footcol h2,
+html[data-theme=dark] footer.footcols .footpop-label,
+html[data-theme=dark] .eplabel,
+html[data-theme=dark] .gb-t b,
+html[data-theme=dark] .gencall,
+html[data-theme=dark] .news li::before,
+html[data-theme=dark] body.home .scard-meta,
+html[data-theme=dark] .hero-stats .hs-link,
+html[data-theme=dark] a.hs-link,
+html[data-theme=dark] [style*="color:var(--accent)"],
+html[data-theme=dark] [style*="color:#5B5BF7"],
+html[data-theme=dark] [style*="color:#5b5bf7"]{
+  background-image:var(--brand-grad)!important;
+}
+@media(min-width:960px){
+  nav.sitenav .nav-submit>summary{
+    background-image:var(--brand-grad-light)!important;
+    -webkit-background-clip:text!important;
+    background-clip:text!important;
+    color:transparent!important;
+    -webkit-text-fill-color:transparent!important;
+  }
+  html[data-theme=dark] nav.sitenav .nav-submit>summary{
+    background-image:var(--brand-grad)!important;
+  }
+}
