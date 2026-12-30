@@ -37,7 +37,15 @@ def _strip_hl(inner):
     # remove only our own wrappers (idempotence)
     while HL_OPEN in inner:
         i = inner.find(HL_OPEN)
-        j = inner.find("</span>", i)
+        depth, j = 0, -1
+        for m in re.finditer(r"<span\b|</span>", inner[i + len(HL_OPEN):]):
+            if m.group(0) == "</span>":
+                if depth == 0:
+                    j = i + len(HL_OPEN) + m.start()
+                    break
+                depth -= 1
+            else:
+                depth += 1
         if j < 0:
             break
         inner = inner[:i] + inner[i + len(HL_OPEN):j] + inner[j + 7:]
@@ -77,8 +85,8 @@ def choose_start(ws):
     if n <= 1:
         return None
     plain = " ".join(ws)
-    if len(html.unescape(plain)) <= 12:
-        return None  # very short titles stay white
+    # Dec 29 2026 (owner): short multi-word titles such as "Latest tools" and "Bot Store"
+    # get the gradient on the last word too. Only single-word titles stay white.
     start = None
     # Part after the last colon, when it is a short phrase (like "The AI Agent Directory").
     col = max(i for i, w in enumerate(ws) if w.endswith(":")) if any(w.endswith(":") for w in ws) else -1
@@ -117,7 +125,16 @@ def choose_start(ws):
 def heading(inner, bot_index=False):
     inner = FLAME.sub("", inner)
     inner = _strip_hl(inner)
-    if any(c in inner for c in OWN_STYLE):
+    # Dec 29 2026 (owner): the toolkit and Bot Store pack headings get the shared gradient too.
+    if "tk-shimmer" in inner:
+        inner = inner.replace('class="tk-shimmer"', 'class="hl"')
+        return inner
+    if "pack-brand" in inner:
+        # gradient on the last phrase (role + "Agent"), keeping the existing spans and wording
+        if 'class="hl"' not in inner:
+            inner = inner.replace('<span class="pack-role">', '<span class="hl"><span class="pack-role">', 1)
+            k = inner.rfind("</span>")
+            inner = inner[:k + 7] + "</span>" + inner[k + 7:]
         return inner
     tokens, words = split_words(inner)
     if not words:
