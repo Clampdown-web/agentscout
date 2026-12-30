@@ -10,8 +10,9 @@ html[data-theme=dark] body.home header.hero{position:relative;isolation:isolate;
 html[data-theme=dark] body.home header.hero::before{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background-image:linear-gradient(rgba(148,163,255,.055) 1px,transparent 1px),linear-gradient(90deg,rgba(148,163,255,.055) 1px,transparent 1px);background-size:44px 44px;-webkit-mask-image:radial-gradient(80% 90% at 30% 0%,#000 0%,transparent 75%);mask-image:radial-gradient(80% 90% at 30% 0%,#000 0%,transparent 75%)}
 body.home header.hero h1{font-family:"Space Grotesk",Inter,"Inter Fallback",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;line-height:1.08;max-width:none;margin:2px 0 12px}
 html[data-theme=dark] body.home header.hero h1{color:#F8FAFC}
-html[data-theme=dark] body.home header.hero h1 .hl{background:linear-gradient(92deg,#818CF8 0%,#38BDF8 55%,#22D3EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap}
-html[data-theme=light] body.home header.hero h1 .hl{background:linear-gradient(92deg,#4F46E5 0%,#4338CA 55%,#0369A1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap}
+html[data-theme=dark] body.home header.hero h1 .hl,
+html[data-theme=light] body.home header.hero h1 .hl{background:linear-gradient(92deg,#60a5fa 0%,#38bdf8 55%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent;white-space:nowrap}
+body.home h2 .hl{background:linear-gradient(92deg,#60a5fa 0%,#38bdf8 55%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 html[data-theme=dark] body.home header.hero .lede{color:#B6BED1}
 html[data-theme=dark] body.home header.hero .eyebrow{background:rgba(56,189,248,.16);border:1px solid rgba(56,189,248,.35);color:#bae6fd}
 html[data-theme=dark] body.home header.hero .hero-stats{background:rgba(17,20,34,.78);border-color:rgba(56,189,248,.22);box-shadow:0 10px 40px rgba(0,0,0,.35),inset 0 1px 0 rgba(255,255,255,.04);backdrop-filter:blur(6px)}

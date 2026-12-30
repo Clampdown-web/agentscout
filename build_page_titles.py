@@ -1,12 +1,11 @@
-"""Homepage-style main page titles (owner-approved Dec 29 2026).
+"""Heading gradient sweep (owner-approved Dec 30 2026).
 
-Every published page's main <h1> uses the homepage hero title look (styles.css,
-end of file). This pass wraps the last phrase of each main h1 in
-<span class="hl"> so it gets the homepage indigo-to-cyan gradient, and removes
-the old flame and red colour from the bot templates index heading.
+Every multi-word section or page heading keeps the text up to and including the
+last comma white and puts the gradient on what follows. With no comma, the
+gradient goes on the last word, or the last two words for headings of 4+ words.
+Card, tool, item and video titles stay white.
 
-Idempotent. Only h1 markup changes: wording, badges, icons, links and counts stay.
-The homepage (index.html) is never touched.
+Idempotent. Only heading markup changes: wording, badges, icons, links and counts stay.
 Run by build_site.py as a final pass; can also run by hand: python3 build_page_titles.py
 """
 import glob, html, os, re, sys
@@ -82,73 +81,32 @@ def split_words(inner):
 def choose_start(ws):
     """Index of the first word of the gradient phrase, or None for white only."""
     n = len(ws)
-    if n == 1:
-        return 0  # Dec 29 2026 (owner): one-word titles get the full gradient.
-    if n < 1:
-        return None
-    plain = " ".join(ws)
-    # Dec 29 2026 (owner): short multi-word titles such as "Latest tools" and "Bot Store"
-    # get the gradient on the last word too. Single-word titles get the gradient on the whole word.
-    start = None
-    # Part after the last colon, when it is a short phrase (like "The AI Agent Directory").
-    col = max(i for i, w in enumerate(ws) if w.endswith(":")) if any(w.endswith(":") for w in ws) else -1
-    if 0 <= col < n - 1 and 2 <= n - 1 - col <= 4:
-        start = col + 1
-    if start is None:
-        if n == 2:
-            start = 1
-        elif n <= 4:
-            start = n - 2
-        else:
-            start = n - 3
-        if re.fullmatch(r"\(\d[\d,+]*\)", ws[-1]) and start > 1:
-            start -= 1  # a trailing year belongs with the phrase before it
-    while start < n - 1 and ws[start].lower().strip(",") in CONNECTORS:
-        start += 1
-    # keep bracketed / quoted phrases together
-    for op, cl in (("(", ")"), ("[", "]"), ("“", "”"), ('"', '"')):
-        prefix = " ".join(ws[:start])
-        if prefix.count(op) > prefix.count(cl):
-            k = start - 1
-            while k > 0 and op not in ws[k]:
-                k -= 1
-            if k > 0:
-                start = k
-            else:
-                k = start
-                while k < n - 1 and cl not in ws[k]:
-                    k += 1
-                start = min(k + 1, n - 1)
-    if start <= 0:
-        start = 0 if n == 1 else 1
-    return start
+    if n < 2:
+        return None  # one-word headings stay white
+    comma = None
+    for i, w in enumerate(ws):
+        if w.endswith(",") or w.endswith("，"):
+            comma = i
+    if comma is not None and comma < n - 1:
+        return comma + 1
+    if n >= 4:
+        return n - 2
+    return n - 1
 
 
-def heading(inner, bot_index=False):
+def heading(inner, bot_index=False, white_only=False):
     inner = FLAME.sub("", inner)
     inner = _strip_hl(inner)
-    # Dec 29 2026 (owner): the toolkit and Bot Store pack headings get the shared gradient too.
+    if white_only:
+        return inner
     if "tk-shimmer" in inner:
         inner = inner.replace('class="tk-shimmer"', 'class="hl"')
-        return inner
-    if "pack-brand" in inner:
-        # gradient on the last phrase (role + "Agent"), keeping the existing spans and wording
-        if 'class="hl"' not in inner:
-            inner = inner.replace('<span class="pack-role">', '<span class="hl"><span class="pack-role">', 1)
-            k = inner.rfind("</span>")
-            inner = inner[:k + 7] + "</span>" + inner[k + 7:]
         return inner
     tokens, words = split_words(inner)
     if not words:
         return inner
     ws = [w[3] for w in words]
-    if bot_index:
-        # Owner-approved split: "Grok Bot templates," white, "plugins & skills" gradient.
-        start = next((k for k, w in enumerate(ws) if w == "plugins"), None)
-        if start is None:
-            start = choose_start(ws)
-    else:
-        start = choose_start(ws)
+    start = choose_start(ws)
     if start is None or start >= len(words):
         return inner
     sel = words[start:]
@@ -181,24 +139,73 @@ def fix_bot_index_css(s):
     return s
 
 
+H2 = re.compile(r"(<h2\b[^>]*>)(.*?)(</h2>)", re.S)
+SKIP_H1_PREFIXES = ("tools/",)
+SKIP_H1_EXACT = set()
+
+
+def _item_title_page(rel):
+    if rel.startswith("tools/"):
+        return True
+    if rel.startswith("bot-templates/") and rel != "bot-templates/index.html":
+        return True
+    if rel.startswith("bot-store/") and rel != "bot-store/index.html":
+        return True
+    return False
+
+
+def _skip_h2(open_tag, inner, before):
+    if "vh-title" in open_tag:
+        return True
+    # Skip only headings that sit inside a footer or a card/item/video title block.
+    stack = []
+    for m in re.finditer(r"<(/)?([a-zA-Z0-9]+)([^>]*)>", before):
+        closing, tag, attrs = m.group(1), m.group(2).lower(), m.group(3)
+        if tag in VOID:
+            continue
+        if closing:
+            for j in range(len(stack) - 1, -1, -1):
+                if stack[j][0] == tag:
+                    del stack[j:]
+                    break
+            continue
+        classes = set()
+        cm = re.search(r"""\bclass\s*=\s*["']([^"']*)["']""", attrs)
+        if cm:
+            classes = set(cm.group(1).split())
+        stack.append((tag, classes))
+    for tag, classes in stack:
+        if tag == "footer":
+            return True
+        if classes & {"card", "tile", "mkcard", "vh-card", "rcard"}:
+            return True
+    return False
+
+
 def transform(rel, s):
     rel = rel.replace(os.sep, "/")
-    if rel == "index.html" or "<h1" not in s:
+    if "<h1" not in s and "<h2" not in s:
         return s
-    if not re.search(r"<link\b[^>]*href=[\"'][^\"']*styles\.css", s):
+    if not re.search(r"<link\b[^>]*href=[\"'][^\"']*(?:styles|home-critical)\.css", s):
         return s
     bot_index = rel == "bot-templates/index.html"
     if bot_index:
         s = fix_bot_index_css(s)
-    # only the first h1 in the body is the main title
     body = s.find("<body")
     head, rest = (s[:body], s[body:]) if body >= 0 else ("", s)
     m = H1.search(rest)
-    if not m:
-        return s
-    new_inner = heading(m.group(2), bot_index)
-    rest = rest[:m.start(2)] + new_inner + rest[m.end(2):]
-    return head + rest
+    if m:
+        new_inner = heading(m.group(2), bot_index, white_only=_item_title_page(rel))
+        rest = rest[:m.start(2)] + new_inner + rest[m.end(2):]
+    out = []
+    pos = 0
+    for hm in H2.finditer(rest):
+        out.append(rest[pos:hm.start(2)])
+        skip = _skip_h2(hm.group(1), hm.group(2), rest[:hm.start()])
+        out.append(heading(hm.group(2), white_only=skip))
+        pos = hm.end(2)
+    out.append(rest[pos:])
+    return head + "".join(out)
 
 
 ONE_WORD_CONVERTED = 0
