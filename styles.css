@@ -1740,3 +1740,15 @@ html[data-theme=light] .ig > .guide-list li:first-child a{border-top:0}
 .embed textarea,.bdg textarea{background:var(--bg);color:var(--text);border:1px solid var(--box-line)}
 .embed .btn,.bdg .btn{border-color:var(--accent);color:var(--accent);background:transparent;box-shadow:none}
 .embed .btn:hover,.bdg .btn:hover,.embed .btn:focus-visible,.bdg .btn:focus-visible{border-color:var(--accent);color:var(--accent)}
+
+/* Dec 30 2026 (owner): no bluish tap-highlight box on touch. Keyboard users keep a thin cyan focus-visible ring. */
+html,a,button,[role="button"],label,summary,input,select,textarea,.card{-webkit-tap-highlight-color:transparent}
+.gencall{-webkit-tap-highlight-color:transparent}
+a:focus:not(:focus-visible),button:focus:not(:focus-visible),[role="button"]:focus:not(:focus-visible),label:focus:not(:focus-visible),summary:focus:not(:focus-visible),.logo:focus:not(:focus-visible),.card:focus:not(:focus-visible){outline:none}
+input:focus:not(:focus-visible),select:focus:not(:focus-visible),textarea:focus:not(:focus-visible){outline:none}
+a:focus-visible,button:focus-visible,[role="button"]:focus-visible,label:focus-visible,summary:focus-visible,.logo:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:2px solid rgba(34,211,238,.6);outline-offset:2px}
+.card:focus-within:not(:has(:focus-visible)){border-color:var(--box-line)}
+.card.tile:focus-within:not(:has(:focus-visible)){transform:none;box-shadow:none}
+@media (hover:none),(pointer:coarse){
+  a:active,button:active,[role="button"]:active,summary:active,label:active{opacity:.86;transition:opacity 80ms ease}
+}
