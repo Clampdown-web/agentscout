@@ -1,0 +1,138 @@
+{
+  "week": "2026-w50",
+  "start": "2026-12-07",
+  "end": "2026-12-13",
+  "frozen": "2026-12-30",
+  "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by stars gained, then rating count, then name.",
+  "weights": {},
+  "signals": {
+    "stars": {
+      "available": false,
+      "baseline": null,
+      "end": null,
+      "reason": "No GitHub star snapshots bracket this Pacific week, so stars gained that week are not counted."
+    },
+    "ratings": {
+      "available": true,
+      "baseline": "2026-12-06",
+      "end": "2026-12-12",
+      "reason": null
+    },
+    "page_views": {
+      "available": false,
+      "reason": "Cloudflare visit refresh stores sitewide totals, not views of each tool page."
+    }
+  },
+  "top": [
+    {
+      "rank": 1,
+      "slug": "13f-chat",
+      "name": "13F.chat",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 2,
+      "slug": "8791-digital-sanctuary",
+      "name": "8791 Digital Sanctuary",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 3,
+      "slug": "ai-hairstyle",
+      "name": "AI Hairstyle",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 4,
+      "slug": "ai-minecraft-skin-generator",
+      "name": "AI Minecraft Skin Generator",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 5,
+      "slug": "ai-weight-loss-simulator",
+      "name": "AI Weight Loss Simulator",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 6,
+      "slug": "aisa-shopping",
+      "name": "AISA Shopping",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 7,
+      "slug": "aivideowatch",
+      "name": "AIVideoWatch",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 8,
+      "slug": "anarlog",
+      "name": "Anarlog",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 9,
+      "slug": "api-anything",
+      "name": "API Anything",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 10,
+      "slug": "apiko",
+      "name": "APIKO",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    }
+  ]
+}

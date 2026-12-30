@@ -1,0 +1,140 @@
+{
+  "week": "2026-w46",
+  "start": "2026-11-09",
+  "end": "2026-11-15",
+  "frozen": "2026-12-30",
+  "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by stars gained, then rating count, then name.",
+  "weights": {
+    "bay": 1.0
+  },
+  "signals": {
+    "stars": {
+      "available": false,
+      "baseline": null,
+      "end": null,
+      "reason": "No GitHub star snapshots bracket this Pacific week, so stars gained that week are not counted."
+    },
+    "ratings": {
+      "available": true,
+      "baseline": "2026-11-08",
+      "end": "2026-11-15",
+      "reason": null
+    },
+    "page_views": {
+      "available": false,
+      "reason": "Cloudflare visit refresh stores sitewide totals, not views of each tool page."
+    }
+  },
+  "top": [
+    {
+      "rank": 1,
+      "slug": "heyeddi-ci",
+      "name": "HeyEddi CI",
+      "score": 1.0,
+      "stars_gained": 0,
+      "ratings_gained": 1,
+      "reviews_gained": 1,
+      "rating_count": 1,
+      "bay": 4.25
+    },
+    {
+      "rank": 2,
+      "slug": "1toolring",
+      "name": "1ToolRing",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 3,
+      "slug": "1zheai",
+      "name": "1ZheAI",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 4,
+      "slug": "360-alert",
+      "name": "360 Alert",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 5,
+      "slug": "402proof",
+      "name": "402Proof",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 6,
+      "slug": "aaron-marketing-skills",
+      "name": "Aaron Marketing Skills",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 7,
+      "slug": "agency-orchestrator",
+      "name": "Agency Orchestrator",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 8,
+      "slug": "agent-garrett",
+      "name": "Agent Garrett",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 9,
+      "slug": "agent-skills-addy-osmani",
+      "name": "Agent Skills (Addy Osmani)",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 10,
+      "slug": "agentic-awesome-skills",
+      "name": "Agentic Awesome Skills",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    }
+  ]
+}

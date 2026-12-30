@@ -148,11 +148,210 @@ def paid(x):
 
 def week_tools(tools, start, end, current=False):
     rows = [x for x in tools if not x.get("seed") and not x.get("catalog_only") and start.isoformat() <= (x.get("added") or "") <= end.isoformat()]
+    wid = week_span(start)[2]
+    rows = rank_rows(rows, start, end, wid, freeze=end < pt_today())
     if current:
         have = {x["slug"] for x in rows}
         rows += [x for x in tools if paid(x) and x["slug"] not in have]
-    rows.sort(key=lambda x: (x.get("added") or "", x.get("name") or ""), reverse=True)
     return rows
+
+
+RANK_NOTE = (
+    "Weekly ranks use GitHub stars gained and visitor ratings that week. "
+    "Page views are left out: the visit feed is sitewide, not per tool page. Never paid."
+)
+
+
+def _snap_dates(folder):
+    if not os.path.isdir(folder):
+        return []
+    return sorted(fn[:-5] for fn in os.listdir(folder) if fn.endswith(".json") and len(fn) == 15)
+
+
+def _snap_on_or_before(folder, day):
+    iso = day.isoformat() if hasattr(day, "isoformat") else str(day)
+    prior = [d for d in _snap_dates(folder) if d <= iso]
+    return prior[-1] if prior else None
+
+
+def _load_snap(folder, day):
+    if not day:
+        return {}
+    path = os.path.join(folder, f"{day}.json")
+    if not os.path.exists(path):
+        return {}
+    return json.load(open(path, encoding="utf-8"))
+
+
+def bay(rating):
+    """Same Bayesian score as build_leaderboard.bay."""
+    if not rating or not rating.get("count"):
+        return 0.0
+    return (float(rating["avg"]) * int(rating["count"]) + 12) / (int(rating["count"]) + 3)
+
+
+def _reviews_by(slug, end):
+    """Approved reviews with a timestamp on or before the Pacific week end."""
+    path = "reviews.json"
+    if not os.path.exists(path):
+        return []
+    tools = json.load(open(path, encoding="utf-8")).get("tools") or {}
+    cutoff = datetime.datetime.combine(end + datetime.timedelta(days=1), datetime.time(), PT).timestamp() * 1000
+    out = []
+    for rev in (tools.get(slug) or {}).get("reviews") or []:
+        ts = rev.get("ts") or 0
+        if ts and ts < cutoff:
+            out.append(rev)
+    return out
+
+
+def week_signals(start, end):
+    """Snapshot dates that can measure this Pacific week. Missing brackets stay unused."""
+    day_before = start - datetime.timedelta(days=1)
+    star_base = _snap_on_or_before("data/stars", day_before)
+    star_end = _snap_on_or_before("data/stars", end)
+    stars_ok = bool(
+        star_base and star_end and star_base >= day_before.isoformat() and star_end >= start.isoformat() and star_base < star_end
+    )
+    rate_base = _snap_on_or_before("data/ratings", day_before)
+    rate_end = _snap_on_or_before("data/ratings", end)
+    ratings_ok = bool(rate_base and rate_end and rate_end >= start.isoformat())
+    return {
+        "stars": {
+            "available": stars_ok,
+            "baseline": star_base if stars_ok else None,
+            "end": star_end if stars_ok else None,
+            "reason": None if stars_ok else "No GitHub star snapshots bracket this Pacific week, so stars gained that week are not counted.",
+        },
+        "ratings": {
+            "available": ratings_ok,
+            "baseline": rate_base if ratings_ok else None,
+            "end": rate_end if ratings_ok else None,
+            "reason": None if ratings_ok else "No visitor-rating snapshots cover this Pacific week.",
+        },
+        "page_views": {
+            "available": False,
+            "reason": "Cloudflare visit refresh stores sitewide totals, not views of each tool page.",
+        },
+    }
+
+
+def score_week(rows, start, end):
+    signals = week_signals(start, end)
+    stars0 = _load_snap("data/stars", signals["stars"]["baseline"]) if signals["stars"]["available"] else {}
+    stars1 = _load_snap("data/stars", signals["stars"]["end"]) if signals["stars"]["available"] else {}
+    rate0 = _load_snap("data/ratings", signals["ratings"]["baseline"]) if signals["ratings"]["available"] else {}
+    rate1 = _load_snap("data/ratings", signals["ratings"]["end"]) if signals["ratings"]["available"] else {}
+    week_start_ms = datetime.datetime.combine(start, datetime.time(), PT).timestamp() * 1000
+    raw = []
+    for x in rows:
+        slug = x["slug"]
+        stars_gained = 0
+        if signals["stars"]["available"] and x.get("github") and slug in stars0 and slug in stars1:
+            stars_gained = max(0, int(stars1[slug]) - int(stars0[slug]))
+        ratings_gained = 0
+        rating_count = 0
+        if signals["ratings"]["available"]:
+            rating_count = int(rate1.get(slug) or 0)
+            ratings_gained = max(0, rating_count - int(rate0.get(slug) or 0))
+        reviews = _reviews_by(slug, end)
+        reviews_gained = sum(1 for rev in reviews if (rev.get("ts") or 0) >= week_start_ms)
+        if reviews and rating_count < len(reviews):
+            rating_count = len(reviews)
+        bay_week = 0.0
+        if ratings_gained or reviews_gained:
+            if reviews:
+                avg = sum(float(rev.get("stars") or 0) for rev in reviews) / len(reviews)
+                bay_week = bay({"avg": avg, "count": max(rating_count, len(reviews))})
+            elif rating_count:
+                bay_week = bay({"avg": 0, "count": rating_count})
+        raw.append({
+            "slug": slug,
+            "name": x.get("name") or slug,
+            "stars_gained": stars_gained,
+            "ratings_gained": ratings_gained,
+            "reviews_gained": reviews_gained,
+            "rating_count": rating_count,
+            "bay": round(bay_week, 4),
+            "tool": x,
+        })
+    max_stars = max((r["stars_gained"] for r in raw), default=0)
+    max_bay = max((r["bay"] for r in raw), default=0)
+    use_stars = signals["stars"]["available"] and max_stars > 0
+    use_bay = max_bay > 0
+    for r in raw:
+        parts = []
+        if use_stars:
+            parts.append(r["stars_gained"] / max_stars)
+        if use_bay:
+            parts.append(r["bay"] / max_bay)
+        r["score"] = round(sum(parts) / len(parts), 6) if parts else 0.0
+    raw.sort(key=lambda r: (-r["score"], -r["stars_gained"], -r["rating_count"], (r["name"] or "").lower()))
+    return raw, signals, use_stars, use_bay
+
+
+def rank_path(wid):
+    return f"data/launch-ranks/{wid}.json"
+
+
+def freeze_week(rows, start, end, wid):
+    path = rank_path(wid)
+    if os.path.exists(path):
+        return json.load(open(path, encoding="utf-8"))
+    scored, signals, use_stars, use_bay = score_week(rows, start, end)
+    weights = {}
+    if use_stars and use_bay:
+        weights = {"stars_gained": 0.5, "bay": 0.5}
+    elif use_stars:
+        weights = {"stars_gained": 1.0}
+    elif use_bay:
+        weights = {"bay": 1.0}
+    payload = {
+        "week": wid,
+        "start": start.isoformat(),
+        "end": end.isoformat(),
+        "frozen": pt_today().isoformat(),
+        "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by stars gained, then rating count, then name.",
+        "weights": weights,
+        "signals": signals,
+        "top": [
+            {
+                "rank": i,
+                "slug": r["slug"],
+                "name": r["name"],
+                "score": r["score"],
+                "stars_gained": r["stars_gained"],
+                "ratings_gained": r["ratings_gained"],
+                "reviews_gained": r["reviews_gained"],
+                "rating_count": r["rating_count"],
+                "bay": r["bay"],
+            }
+            for i, r in enumerate(scored[:10], 1)
+        ],
+    }
+    os.makedirs("data/launch-ranks", exist_ok=True)
+    json.dump(payload, open(path, "w", encoding="utf-8"), indent=2)
+    open(path, "a", encoding="utf-8").write("\n")
+    return payload
+
+
+def rank_rows(rows, start, end, wid, freeze=False):
+    if not rows:
+        return rows
+    if freeze and end >= RANK_NOT_BEFORE:
+        frozen = freeze_week(rows, start, end, wid)
+        order = {item["slug"]: item["rank"] for item in frozen.get("top") or []}
+        scored, _, _, _ = score_week(rows, start, end)
+        by_slug = {r["slug"]: r for r in scored}
+        def key(x):
+            if x["slug"] in order:
+                return (0, order[x["slug"]], "")
+            r = by_slug.get(x["slug"]) or {}
+            return (1, -float(r.get("score") or 0), (x.get("name") or "").lower())
+        return sorted(rows, key=key)
+    scored, _, _, _ = score_week(rows, start, end)
+    order = {r["slug"]: i for i, r in enumerate(scored)}
+    return sorted(rows, key=lambda x: order.get(x["slug"], 10**6))
 
 
 def launch_svg(slug, rank, label):
@@ -201,10 +400,15 @@ def assign_ranks(tools):
         return None
     a, b, w = found
     label = f"{fmt_short(a)}–{fmt_short(b)}"
-    for i, x in enumerate(week_tools(tools, a, b, current=False)[:10], 1):
-        launch_svg(x["slug"], i, label)
-        X.LAUNCH_RANKS[x["slug"]] = (i, w, label)
+    frozen = freeze_week(week_tools_unranked(tools, a, b), a, b, w)
+    for item in frozen.get("top") or []:
+        launch_svg(item["slug"], item["rank"], label)
+        X.LAUNCH_RANKS[item["slug"]] = (item["rank"], w, label)
     return found
+
+
+def week_tools_unranked(tools, start, end):
+    return [x for x in tools if not x.get("seed") and not x.get("catalog_only") and start.isoformat() <= (x.get("added") or "") <= end.isoformat()]
 
 
 def _added_short(iso):
@@ -294,14 +498,14 @@ def launch_page(tools, start, end, wid, current):
         prefix = f"{len(rows)} tools added {label}."
         if npages > 1:
             prefix += f" Page {n} of {npages}."
-        ranked = "Ranked by votes this week, then by the date added." if open_week else "Ranked by that week’s votes, then by the date added."
+        ranked = ("Provisional order for the open week. " if open_week else "Final order for that closed week. ") + RANK_NOTE
         prefix = f"{prefix} {ranked}"
         visible = _fit_names(prefix, top_names, limit=10_000)
         desc = _fit_names(prefix, top_names, limit=156)
         when = "this week" if open_week else label
         top = chunk[:3]
         qa = (f"The newest additions on this page are {e(', '.join(x['name'] for x in top))}." if top else "No tools were added in this week.")
-        qa += f" This page covers tools launched {e(when)}. Vote counts start at zero and come from the server, one vote per visitor per day. Ties stay in the order the tools were added, newest first."
+        qa += f" This page covers tools launched {e(when)}. {e(RANK_NOTE)} Ties break by stars gained, then rating count, then name."
         items = []
         list_items = []
         offset = (n - 1) * PAGE_SIZE
@@ -453,6 +657,7 @@ def badge_page_note():
     s = open(path, encoding="utf-8").read()
     note = ('<h2 style="font-size:18px;margin:32px 0 8px">#N this week</h2>'
             '<p>After a Pacific week has ended (Monday through Sunday), the top 10 tools on that week’s <a href="launches/">launch board</a> get a badge with the rank and the week baked into the image, so it still says the truth later. '
+            + RANK_NOTE + ' '
             'A week that is still open does not get a rank badge. Showing a badge is a thank-you. It does not change your rank and it does not earn a Featured spot.</p>')
     if "#N this week" not in s:
         s = s.replace("<h2 id=\"featured-badge\"", note + "<h2 id=\"featured-badge\"", 1)
@@ -559,7 +764,7 @@ def chrome():
         open("mcp/index.html", "w", encoding="utf-8").write(mcp)
     new = open("new.html", encoding="utf-8").read()
     if "launches/" not in new.split("<h1", 1)[-1][:800]:
-        new = new.replace("</h1>", '</h1><p><a href="launches/">Weekly launch board</a> ranks this week’s tools by server-side votes.</p>', 1)
+        new = new.replace("</h1>", '</h1><p><a href="launches/">Weekly launch board</a> ranks each closed week by GitHub stars gained and visitor ratings. Never paid.</p>', 1)
     def wrap(m):
         slug = m.group(1)
         inner = m.group(2)
@@ -662,11 +867,18 @@ def llms():
     import build_seo
     build_seo.llms_extra()
     s = open("llms.txt", encoding="utf-8").read()
+    before = s
+    s = s.replace(
+        "tools added each ISO week (Pacific), with server-side upvotes.",
+        "tools added each ISO week (Pacific). Closed weeks rank by GitHub stars gained and visitor ratings. Never paid.",
+    )
+    if s != before:
+        open("llms.txt", "w", encoding="utf-8").write(s)
     if "## Launches and status" not in s:
         s += (
             "\n## Launches and status\n\n"
             f"- [How AgentScout started]({B}how-it-started.html): founder-run, mostly automated with AI agents. @clampdown19 (m lk) makes the calls.\n"
-            f"- [Weekly launch board]({B}launches/): tools added each ISO week (Pacific), with server-side upvotes.\n"
+            f"- [Weekly launch board]({B}launches/): tools added each ISO week (Pacific). Closed weeks rank by GitHub stars gained and visitor ratings. Never paid.\n"
             f"- [MCP server status]({B}mcp/status/): up, down, and not-yet-checked counts. Updated daily, around 7 AM PT.\n"
             f"- Refunds: {B}refunds.html\n"
             f"- Fast-Track ($15) includes: {BS.FAST_TRACK_INDEX_LINE}\n"
@@ -690,16 +902,18 @@ def emails(tools):
     )
     found = closed_rank_week(tools)
     parts = ["<!doctype html><meta charset=\"utf-8\"><title>DRAFT weekly rank badges — do not send until the owner approves</title>",
-             "<p>Draft only. Not approved to send. A rank is final only after that Pacific week has ended.</p>"]
+             "<p>Draft only. Not approved to send. A rank is final only after that Pacific week has ended.</p>",
+             f"<p>{e(RANK_NOTE)}</p>"]
     if not found:
         start, end, wid = week_span(pt_today())
-        parts.append(f"<p>No final ranks. {e(wid)} ({e(fmt_short(start))}–{e(fmt_day(end))}) is still open, or no eligible week has closed yet. Earlier weeks are not backfilled.</p>")
+        parts.append(f"<p>No final ranks. {e(wid)} ({e(fmt_short(start))}–{e(fmt_day(end))}) is still open, or no eligible week has closed yet.</p>")
     else:
         a, b, wid = found
-        rows = week_tools(tools, a, b, current=False)[:10]
-        for i, x in enumerate(rows, 1):
-            parts.append(f"<h2>#{i} {e(x['name'])}</h2><p>Thank you. Your rank for {e(wid)} is #{i}. The badge is optional and does not change placement.</p>")
-            parts.append(f'<p><img src="../../badges/launch/{e(x["slug"])}.svg" alt="Launched on AgentScout, #{i} this week" width="260" height="54"></p>')
+        frozen = json.load(open(rank_path(wid), encoding="utf-8")) if os.path.exists(rank_path(wid)) else freeze_week(week_tools_unranked(tools, a, b), a, b, wid)
+        for item in frozen.get("top") or []:
+            i = item["rank"]
+            parts.append(f"<h2>#{i} {e(item['name'])}</h2><p>Thank you. Your rank for {e(wid)} is #{i}. The badge is optional and does not change placement.</p>")
+            parts.append(f'<p><img src="../../badges/launch/{e(item["slug"])}.svg" alt="Launched on AgentScout, #{i} this week" width="260" height="54"></p>')
     open("data/outreach/weekly-rank-badge-drafts.html", "w", encoding="utf-8").write("\n".join(parts))
 
 

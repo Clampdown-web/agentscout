@@ -1,0 +1,140 @@
+{
+  "week": "2026-w52",
+  "start": "2026-12-21",
+  "end": "2026-12-27",
+  "frozen": "2026-12-30",
+  "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by stars gained, then rating count, then name.",
+  "weights": {
+    "bay": 1.0
+  },
+  "signals": {
+    "stars": {
+      "available": false,
+      "baseline": null,
+      "end": null,
+      "reason": "No GitHub star snapshots bracket this Pacific week, so stars gained that week are not counted."
+    },
+    "ratings": {
+      "available": true,
+      "baseline": "2026-12-20",
+      "end": "2026-12-27",
+      "reason": null
+    },
+    "page_views": {
+      "available": false,
+      "reason": "Cloudflare visit refresh stores sitewide totals, not views of each tool page."
+    }
+  },
+  "top": [
+    {
+      "rank": 1,
+      "slug": "corehu-gpu-catalog-mcp",
+      "name": "CoreHu GPU Catalog MCP",
+      "score": 1.0,
+      "stars_gained": 0,
+      "ratings_gained": 1,
+      "reviews_gained": 1,
+      "rating_count": 1,
+      "bay": 4.25
+    },
+    {
+      "rank": 2,
+      "slug": "tour-de-castles",
+      "name": "Tour de Castles",
+      "score": 1.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 1,
+      "rating_count": 1,
+      "bay": 4.25
+    },
+    {
+      "rank": 3,
+      "slug": "1mv",
+      "name": "1MV",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 4,
+      "slug": "agent-guard-usdc-receipt-check",
+      "name": "Agent Guard USDC Receipt Check",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 5,
+      "slug": "agent-inside",
+      "name": "Agent Inside",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 6,
+      "slug": "agent-inspect",
+      "name": "agent-inspect",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 7,
+      "slug": "ai-bridge",
+      "name": "AI Bridge",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 8,
+      "slug": "ai-check",
+      "name": "AI Check",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 9,
+      "slug": "ai-image-editor",
+      "name": "AI Image Editor",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 10,
+      "slug": "ai-lyrics-changer",
+      "name": "AI Lyrics Changer",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    }
+  ]
+}

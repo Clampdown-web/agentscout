@@ -1,0 +1,140 @@
+{
+  "week": "2026-w49",
+  "start": "2026-11-30",
+  "end": "2026-12-06",
+  "frozen": "2026-12-30",
+  "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by stars gained, then rating count, then name.",
+  "weights": {
+    "bay": 1.0
+  },
+  "signals": {
+    "stars": {
+      "available": false,
+      "baseline": null,
+      "end": null,
+      "reason": "No GitHub star snapshots bracket this Pacific week, so stars gained that week are not counted."
+    },
+    "ratings": {
+      "available": true,
+      "baseline": "2026-11-29",
+      "end": "2026-12-06",
+      "reason": null
+    },
+    "page_views": {
+      "available": false,
+      "reason": "Cloudflare visit refresh stores sitewide totals, not views of each tool page."
+    }
+  },
+  "top": [
+    {
+      "rank": 1,
+      "slug": "serapeum-professional",
+      "name": "Serapeum Professional",
+      "score": 1.0,
+      "stars_gained": 0,
+      "ratings_gained": 1,
+      "reviews_gained": 0,
+      "rating_count": 1,
+      "bay": 3.0
+    },
+    {
+      "rank": 2,
+      "slug": "23step",
+      "name": "23step",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 3,
+      "slug": "agent-flights",
+      "name": "Agent Flights",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 4,
+      "slug": "agent-skills",
+      "name": "Agent Skills",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 5,
+      "slug": "agentero",
+      "name": "Agentero",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 6,
+      "slug": "agents-md",
+      "name": "AGENTS.md",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 7,
+      "slug": "ai-christmas-pics",
+      "name": "AI Christmas Pics",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 8,
+      "slug": "aifontgen",
+      "name": "AIFontGen",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 9,
+      "slug": "airmusic",
+      "name": "AirMusic",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 10,
+      "slug": "archybase",
+      "name": "ArchyBase",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    }
+  ]
+}
