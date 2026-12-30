@@ -512,6 +512,7 @@ document.readyState==="loading"?document.addEventListener("DOMContentLoaded",fun
       }
       track.appendChild(half);
     }
+    tape.addEventListener("touchend",function(ev){var t=ev.target&&ev.target.closest?ev.target.closest(".sp-tape-item"):null;if(t)setTimeout(function(){if(document.activeElement===t)t.blur();},0);},{passive:true});
     tape.appendChild(track);
     return tape;
   }
