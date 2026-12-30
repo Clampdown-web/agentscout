@@ -155,7 +155,7 @@ STYLE=('''<style>
 .fmini-lg .fmini-a{padding:12px 14px;min-height:48px}.fmini-lg .fmini-name{font-size:15px}
 .spon-lg{padding:18px 20px}.spon-lg img{width:56px;height:56px}.spon-lg .spon-name{font-size:17px}
 .spon-xl{padding:20px 22px}.spon-xl img{width:64px;height:64px}.spon-xl .spon-name{font-size:18px}
-html[data-theme=dark] body.home #featlist.hsec{background:#0d1222;border-color:rgba(147,147,255,.5)}
+html[data-theme=dark] body.home #featlist.hsec{background:#0d1222;border-color:rgba(56,189,248,.5)}
 html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:#070a14;border-color:rgba(56,189,248,.4)}
 /* Big Fast-Track card: 56px logo, full 2-line pitch, fact chips, two buttons. */
 .frow{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -172,9 +172,9 @@ html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=
 .fpitch{margin:0;font-size:14.5px;line-height:1.45;color:var(--muted);overflow:hidden;display:-webkit-box;-webkit-line-clamp:2;line-clamp:2;-webkit-box-orient:vertical}
 .fpitch-full{overflow:visible;display:block;-webkit-line-clamp:none;line-clamp:none}
 .fchips{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.fchips li{font-size:12px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid rgba(147,147,255,.45);color:var(--text)}
+.fchips li{font-size:12px;font-weight:600;line-height:1.35;padding:4px 10px;border-radius:999px;border:1px solid rgba(56,189,248,.45);color:var(--text)}
 .fbtns{display:flex;gap:10px;margin-top:auto}
-.fbtn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid rgba(147,147,255,.55);font-weight:700;font-size:14px;text-decoration:none;color:var(--text);box-sizing:border-box}
+.fbtn{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:10px 14px;border-radius:10px;border:1px solid rgba(56,189,248,.55);font-weight:700;font-size:14px;text-decoration:none;color:var(--text);box-sizing:border-box}
 .fbtn-main{background:#0284c7;border-color:#0284c7;color:#fff}
 @media(max-width:700px){.frow,.frow-2,.frow-3{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:480px){.fbtns{flex-direction:column}.fbtn{width:100%;flex:none}.fbig{padding:14px}}
