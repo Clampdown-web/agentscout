@@ -1,21 +1,57 @@
 {
- "updated": "2026-12-29T12:47:41Z",
+ "updated": "2026-12-30T12:41:01Z",
  "sources": [
   "TechCrunch",
   "The Verge",
-  "Hacker News",
   "Google News",
   "Hugging Face",
   "X"
  ],
  "items": [
   {
-   "title": "Salesforce CEO Marc Benioff uses AI agent to unfollow everyone on X except Elon Musk",
-   "source": "Storyboard18",
-   "url": "https://news.google.com/rss/articles/CBMixgFBVV95cUxPMEJmQ1N1TmRvY2lUbGF3bnljaWFGbHJkU20zdmt0Sy1wdVNqVk9jVlZnbEZ6TGVGZHNkZUFHM09uVUp0RmtlcEpkeFhTQjNmbWl6UGl4SVpUUXdGNjNZX0lGNVhaMzNzR1JqcTRlSm4zVDh0WkF2WHk4Vml0UHZjczVYajJpTmQzcFV0NkJjOV8xZTE1STU2b3lhOHZReDdqTTdPbV82RWtRX0xFYnpRUU0tOFdXZk5rWDNHN1hmYWlob3EtekHSAcsBQVVfeXFMTVdXZ1NZWnZWR1JGYlpvOXQyLVlrWmhNNjVCNVJTSmpEOGJWVkFIV3M5anFveThuYko4VjU5NGFYeVlLcFMySjRZd29OUXFEeURPd1cwbmw4bGpyYkhfOFliSTlaaVRSM1RlOXpfdFVRTVNXclVjQm16T19KSnhlNENiZkZ6b0dJSG1FWmkzNGV2N29vY1RFdmw5UjNpVGt5bmJTNkwxc1E4czV4UHZzUXV4V1hwUFVpcklHd0tGdFI5MEEyYTdQRTB1RmM?oc=5",
-   "date": "2026-12-29T11:31:03Z",
-   "tool": "agent",
-   "page": "news/2026/12/salesforce-ceo-marc-benioff-uses-ai-agent-to-unfollow-everyone-on-x.html"
+   "title": "Mav opens an MCP server for insurance agencies",
+   "source": "Mav",
+   "url": "https://hiremav.com/blog/stop-using-ai-like-a-search-engine-manual-work-is-a-bug-episode-15",
+   "date": "2026-12-30T12:00:00Z",
+   "tool": null,
+   "summary": "Mav released its official MCP server on December 30 so agency owners can ask questions across the data they already keep in Mav. The company describes it as a connector in Claude and a plugin in GPT and Gemini. The announcement says the internal tool had been used to check sales scripts, quoting time, and call transcripts. Setup instructions are published by Mav. The release is aimed at insurance agencies that want Mav beside the other systems they already use.",
+   "page": "news/2026/12/mav-opens-an-mcp-server-for-insurance-agencies.html"
+  },
+  {
+   "title": "Google adds session forks and MCP apps to Antigravity",
+   "source": "AI Agent Update",
+   "url": "https://aiagentupdate.com/post/google-antigravity-remote-agents-fork-mcp-2026-12-30",
+   "date": "2026-12-30T08:00:00Z",
+   "tool": null,
+   "summary": "Google announced four updates for Antigravity remote agents on December 29 for personal accounts. Remote agents run in Google-managed cloud and keep working after a browser closes. The updates include forking a running remote session into a new sandbox, interactive MCP apps in remote web chats, and two-way plugin sync between the desktop and web apps. An enhanced file viewer is also listed for the desktop app. Coverage notes that some of these pieces first appeared in a December 22 desktop changelog, and that December 29 is the announcement and availability date.",
+   "page": "news/2026/12/google-adds-session-forks-and-mcp-apps-to-antigravity.html"
+  },
+  {
+   "title": "Callgeist launches a platform for portable MCP apps",
+   "source": "Get Ready for Agents",
+   "url": "https://www.getreadyforagents.com/news/callgeist-mcp-app-platform-launch/",
+   "date": "2026-12-29T18:00:00Z",
+   "tool": null,
+   "summary": "Callgeist released a platform that sits between MCP servers and several AI agents. Developers can build interactive applications that combine MCP tools and keep them available across Claude, ChatGPT, and other interfaces. The company says the platform encrypts server credentials and can hand a session from one agent to another. It also plans a marketplace for shareable MCP applications. The launch note is dated December 29, 2026.",
+   "page": "news/2026/12/callgeist-launches-a-platform-for-portable-mcp-apps.html"
+  },
+  {
+   "title": "Tabi Connect brings freight pricing into Claude and ChatGPT",
+   "source": "GlobeNewswire",
+   "url": "https://www.globenewswire.com/news-release/2026/12/29/3428124/0/en/tabi-connect-brings-freight-pricing-intelligence-into-claude-and-chatgpt-with-the-new-tabi-mcp-connector.html",
+   "date": "2026-12-29T16:00:00Z",
+   "tool": null,
+   "summary": "Tabi Connect, a freight pricing platform for truckload brokers, launched an MCP connector on December 29. Brokers can ask for a quote, a win rate, volatile lanes, or why a rate came out a certain way from inside Claude or ChatGPT. Answers use the brokerage's own lanes, customers, markup, and rules. The connector can read data and create quotes, and the company says it does not edit pricing parameters, rules, or customers. It is available to Tabi Connect customers at no extra cost.",
+   "page": "news/2026/12/tabi-connect-brings-freight-pricing-into-claude-and-chatgpt.html"
+  },
+  {
+   "title": "PostPeer ships agent skills and a hosted social MCP server",
+   "source": "ACCESS Newswire",
+   "url": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/postpeer-announces-agent-skills-1.2.0-to-help-ai-agents-publish-1565690",
+   "date": "2026-12-29T07:30:00Z",
+   "tool": null,
+   "summary": "PostPeer announced Agent Skills 1.2.0 on December 29 so AI agents can publish, schedule, and manage social posts across connected accounts. The company also offers a hosted MCP server, installable skills, and an API. Supported networks named in the release include X, Instagram, YouTube, TikTok, Facebook, LinkedIn, Threads, Pinterest, Bluesky, and Google Business. Skills can be installed in coding environments such as Claude Code, Cursor, Codex, and Windsurf. A person adds the hosted server to a compatible client and signs in with a PostPeer access key.",
+   "page": "news/2026/12/postpeer-ships-agent-skills-and-a-hosted-social-mcp-server.html"
   },
   {
    "title": "OpenAI releases prebuilt agents for CI diagnosis and pull request review",
@@ -43,42 +79,6 @@
    "tool": null,
    "summary": "Amazon Web Services has opened a preview of Bedrock Managed Agents for OpenAI. The service runs OpenAI's Codex agent loop on Amazon Bedrock, so a team does not have to host the loop, session storage, or context trimming itself. Inference and session state stay on Bedrock. Tools run on computing resources the customer controls, and existing AWS identity and permissions still apply. A session can last across many steps, and the example in the AWS post is an invoice checker that reviews a corrected invoice in the same session. Developers can give the agent instructions, skills, and tools exposed through MCP servers. The preview is aimed at long-running agent work where AWS runs the harness and the customer keeps control of tools and data.",
    "page": "news/2026/12/aws-previews-bedrock-managed-agents-for-openai.html"
-  },
-  {
-   "title": "Kakao starts a closed beta of the Haats personal agent in KakaoTalk",
-   "source": "Newspim",
-   "url": "https://global.newspim.com/news/view/20261228000475",
-   "date": "2026-12-28T05:36:00Z",
-   "tool": null,
-   "summary": "Kakao is starting a closed beta of Haats, a personal AI agent that runs inside KakaoTalk. The agent can search or summarize conversations, help draft messages, and manage schedules without opening a separate app. Kakao plans to connect later features to shopping, gifts, and money transfers. The company also plans to fold its Kanana services into Haats over time. Newspim reports that the closed beta begins on December 29. Haats is separate from Ttoktok Dr., which Kakao launched earlier in December for public services such as train tickets and certificates.",
-   "page": "news/2026/12/kakao-starts-a-closed-beta-of-the-haats-personal-agent-in-kakaotalk.html"
-  },
-  {
-   "title": "Amazon weighs letting Meta and OpenAI shopping agents into its store",
-   "source": "PYMNTS",
-   "url": "https://www.pymnts.com/news/artificial-intelligence/2026/amazon-could-open-door-to-meta-and-openai-shopping-agents/",
-   "date": "2026-12-27T18:00:00Z",
-   "tool": null,
-   "summary": "PYMNTS reports that Amazon is discussing possible shopping-agent deals with Meta and OpenAI, citing a Financial Times report from December 25. Amazon currently blocks both companies' agents. Last week it partnered with the startup Instinct, which can recommend Amazon products, while checkout still happens on Amazon's own app or site. Amazon declined to comment on the FT report when PYMNTS asked. No deal with Meta or OpenAI has been announced.",
-   "page": "news/2026/12/amazon-weighs-letting-meta-and-openai-shopping-agents-into-its-store.html"
-  },
-  {
-   "title": "MCP reference servers stop Git errors from returning URL credentials",
-   "source": "ReMynd",
-   "url": "https://remyndai.com/blog/mcp-servers-2-10-0-git-credential-redaction-filesystem-2-6-and-typescript-7/",
-   "date": "2026-12-27T16:00:00Z",
-   "tool": null,
-   "summary": "ReMynd reports that the official MCP reference servers published version 2.10.0 on December 25. The Git server now redacts error messages that could quote a remote URL containing a token, a leak GitHub rated high severity. The filesystem server now refuses a whole-file text read over 4 MiB and can return a compact directory tree. The Git and Time servers now need Python 3.11 or later. ReMynd says it read the release notes and advisory and had not run the servers itself.",
-   "page": "news/2026/12/mcp-reference-servers-stop-git-errors-from-returning-url-credentials.html"
-  },
-  {
-   "title": "T3 Code adds GitHub Copilot and starts MCP servers on demand",
-   "source": "AI Tech Journal",
-   "url": "https://aitechjournal.org/news/t3-code-github-copilot-on-demand-mcp/",
-   "date": "2026-12-27T12:00:00Z",
-   "tool": null,
-   "summary": "AI Tech Journal reports that Ping Labs released T3 Code 0.1.18 on December 26, adding GitHub Copilot as a built-in provider. Developers can open a Copilot thread beside other coding agents, but the update does not include a Copilot subscription, and the provider stays off until someone turns it on. The app runs the Copilot command-line tool on the same machine and still follows organisation settings. The same release changes how the gateway starts some local MCP servers: the first session discovers the tools, and later sessions can start the process when a tool is first called. The journal says the change is meant to leave fewer unused processes running, and that it did not measure memory savings.",
-   "page": "news/2026/12/t3-code-adds-github-copilot-and-starts-mcp-servers-on-demand.html"
   }
  ]
 }

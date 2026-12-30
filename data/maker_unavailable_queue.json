@@ -782,5 +782,29 @@
   "reason": "GitHub repo deleted and the site is not reachable",
   "first_failed": "2026-12-29",
   "queued_on": "2026-12-29"
+ },
+ {
+  "slug": "binderwork",
+  "name": "Binderwork",
+  "email": null,
+  "reason": "HTTP 530",
+  "first_failed": "2026-12-28",
+  "queued_on": "2026-12-30"
+ },
+ {
+  "slug": "handsome-local",
+  "name": "Handsome Local",
+  "email": null,
+  "reason": "HTTP 410",
+  "first_failed": "2026-12-30",
+  "queued_on": "2026-12-30"
+ },
+ {
+  "slug": "mokker",
+  "name": "Mokker",
+  "email": null,
+  "reason": "parked or for-sale domain",
+  "first_failed": "2026-12-30",
+  "queued_on": "2026-12-30"
  }
 ]

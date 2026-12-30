@@ -83,6 +83,8 @@ def looks_parked(url, body):
     if "godaddy" in text and ("parking" in text or "for sale" in text or "is parked" in text): return True
     if "afternic" in text and "for sale" in text: return True
     if "is parked" in text and ("domain" in text or "godaddy" in text): return True
+    if "domain registration has expired" in text: return True
+    if "parked domain" in text and ("expired" in text or "renew" in text): return True
     return False
 def _probe_result(u, opener=None):
     """(code, meta). meta.dns is set when the host is not a public address. meta.tls marks a TLS failure stored as 403."""

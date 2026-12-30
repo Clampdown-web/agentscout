@@ -1,17 +1,13 @@
 {
- "date": "2026-12-29",
- "slug": "open-source",
- "name": "Open Source",
- "why": "A standout MCP servers tool for builders: A living, machine-readable catalog of open-source projects with practical summaries, categories, quality signals and transparent scoring.",
- "category": "MCP servers",
- "description": "A living, machine-readable catalog of open-source projects with practical summaries, categories, quality signals and transparent scoring.",
- "logo": "https://agentscouthq.com/assets/logos/open-source.png",
- "page": "https://agentscouthq.com/tools/open-source.html",
+ "date": "2026-12-30",
+ "slug": "pixeltable",
+ "name": "Pixeltable",
+ "why": "A standout memory & RAG tool for builders: multimodal data layer that combines storage, transforms, indexing and retrieval in one Python library for building agents over images, video and documents.",
+ "category": "memory & RAG",
+ "description": "Multimodal data layer that combines storage, transforms, indexing and retrieval in one Python library for building agents over images, video and documents.",
+ "logo": "https://agentscouthq.com/assets/logos/pixeltable.png",
+ "page": "https://agentscouthq.com/tools/pixeltable.html",
  "history": [
-  {
-   "date": "2026-10-30",
-   "slug": "mindflow"
-  },
   {
    "date": "2026-10-31",
    "slug": "butterbase"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-29",
    "slug": "open-source"
+  },
+  {
+   "date": "2026-12-30",
+   "slug": "pixeltable"
   }
  ]
 }

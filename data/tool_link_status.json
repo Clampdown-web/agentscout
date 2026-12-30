@@ -379,6 +379,9 @@
    "url": 200,
    "github": 200
   },
+  "agent-studio": {
+   "url": 200
+  },
   "agent-substrate": {
    "url": 200,
    "github": 200
@@ -1520,6 +1523,9 @@
    "url": 200,
    "github": 200
   },
+  "baboondocs": {
+   "url": 200
+  },
   "babyagi": {
    "url": 200,
    "github": 200
@@ -1535,7 +1541,7 @@
    "url": 200
   },
   "backlink-and-brand-mention-builder": {
-   "url": 503
+   "url": 200
   },
   "backlog-md": {
    "url": 200
@@ -1688,6 +1694,9 @@
    "url": 200
   },
   "betterppt": {
+   "url": 200
+  },
+  "bettertutor": {
    "url": 200
   },
   "bex": {
@@ -1858,7 +1867,8 @@
    "github": 200
   },
   "bothire": {
-   "url": 200
+   "url": 403,
+   "note": "tls"
   },
   "botika": {
    "url": 200
@@ -2104,6 +2114,9 @@
    "url": 200
   },
   "carioapp": {
+   "url": 200
+  },
+  "carsxe-mcp-server": {
    "url": 200
   },
   "cartesia-sonic": {
@@ -2984,6 +2997,9 @@
   "crucible": {
    "url": 200,
    "github": 200
+  },
+  "crumb402": {
+   "url": 200
   },
   "crumplepop": {
    "url": 200
@@ -4564,6 +4580,9 @@
   "griffin-ai": {
    "url": 200
   },
+  "grinta": {
+   "url": 200
+  },
   "grok-bot": {
    "url": 200
   },
@@ -4600,7 +4619,7 @@
    "url": 200
   },
   "gta-6-ai-filter": {
-   "url": 200
+   "url": 403
   },
   "guaca": {
    "url": 200,
@@ -4611,8 +4630,9 @@
    "github": 200
   },
   "guardrails-ai": {
-   "url": 404,
-   "github": 200
+   "url": 403,
+   "github": 200,
+   "note": "tls"
   },
   "gufo": {
    "url": 200,
@@ -4649,6 +4669,9 @@
    "github": 200
   },
   "hamming-ai": {
+   "url": 200
+  },
+  "handlehaul": {
    "url": 200
   },
   "handoff": {
@@ -5277,7 +5300,7 @@
    "url": 200
   },
   "izotope-ozone-12": {
-   "url": 200
+   "url": 429
   },
   "izotope-rx-12": {
    "url": 429
@@ -5367,6 +5390,9 @@
   "judgeval": {
    "url": 200,
    "github": 200
+  },
+  "juice-1-ai-design-generator": {
+   "url": 200
   },
   "julep": {
    "url": 200,
@@ -6106,6 +6132,9 @@
    "url": 200,
    "github": 200
   },
+  "loopcv": {
+   "url": 200
+  },
   "loopforge": {
    "url": 200,
    "github": 200
@@ -6335,6 +6364,9 @@
   "mapmyapp": {
    "url": 200
   },
+  "mapscan-ai": {
+   "url": 200
+  },
   "marble-world-labs": {
    "url": 200
   },
@@ -6523,6 +6555,9 @@
    "url": 200
   },
   "merrows": {
+   "url": 200
+  },
+  "mervadon-notebooklm-workspace": {
    "url": 200
   },
   "mesh3dai": {
@@ -6795,7 +6830,8 @@
    "url": 200
   },
   "mokker": {
-   "url": 200
+   "url": 200,
+   "note": "parked"
   },
   "moli": {
    "url": 200,
@@ -8352,7 +8388,7 @@
    "url": 200
   },
   "photo-to-sticker": {
-   "url": 200
+   "url": 503
   },
   "photodirector": {
    "url": 200
@@ -8770,6 +8806,9 @@
   "proton": {
    "url": 200,
    "github": 200
+  },
+  "provecart": {
+   "url": 200
   },
   "publishplenty": {
    "url": 200
@@ -9252,6 +9291,9 @@
   "robylon": {
    "url": 200
   },
+  "rock-identify": {
+   "url": 200
+  },
   "rocketride": {
    "url": 200,
    "github": 200
@@ -9558,6 +9600,9 @@
   "seedance-ai-dev": {
    "url": 200
   },
+  "seedream-cc": {
+   "url": 200
+  },
   "seedream55ai": {
    "url": 200
   },
@@ -9612,6 +9657,9 @@
    "url": 200,
    "github": 200
   },
+  "seoryon": {
+   "url": 200
+  },
   "serapeum-professional": {
    "url": 200
   },
@@ -9622,6 +9670,12 @@
    "url": 200
   },
   "shadeform": {
+   "url": 200
+  },
+  "shapepeek": {
+   "url": 200
+  },
+  "sharkfoto": {
    "url": 200
   },
   "sharpe-labs": {
@@ -9744,6 +9798,9 @@
    "url": 200
   },
   "siphotoeditor": {
+   "url": 200
+  },
+  "siren-affiliates": {
    "url": 200
   },
   "siyuan": {
@@ -10098,6 +10155,9 @@
   "stemtab": {
    "url": 200
   },
+  "stickagent": {
+   "url": 200
+  },
   "stickseo": {
    "url": 200
   },
@@ -10163,6 +10223,9 @@
    "url": 200
   },
   "summarize-text-from-image": {
+   "url": 200
+  },
+  "summrs-ai": {
    "url": 200
   },
   "sundae": {
@@ -11238,6 +11301,9 @@
   "videoify": {
    "url": 200
   },
+  "videonira": {
+   "url": 200
+  },
   "videosi": {
    "url": 200
   },
@@ -11860,5 +11926,5 @@
    "url": 200
   }
  },
- "last_run": "2026-12-29 04:39"
+ "last_run": "2026-12-30 04:41"
 }

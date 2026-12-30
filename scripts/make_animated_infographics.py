@@ -103,9 +103,9 @@ def load_logo(path, size):
 
 TOOLS = [
     ("OpenCode", "Coding Agent", f"{LIVE_STARS['opencode']} · Open Source", "/workspace/agent-tool-finder/assets/logos/opencode.png", (14, 165, 233), 0.96),
-    ("Browser Use", "Browser Agent", f"{LIVE_STARS['browser-use']} · Open Source", "/workspace/agent-tool-finder/assets/logos/browser-use.png", (168, 85, 247), 0.91),
+    ("Browser Use", "Browser Agent", f"{LIVE_STARS['browser-use']} · Open Source", "/workspace/agent-tool-finder/assets/logos/browser-use.png", (129, 140, 248), 0.91),
     ("Context7 MCP", "MCP Server", f"{LIVE_STARS['context7']} · Free", "/workspace/agent-tool-finder/assets/logos/context7.png", (20, 184, 166), 0.86),
-    ("Crawl4AI", "Web & RAG", f"{LIVE_STARS['crawl4ai']} · Open Source", "/workspace/agent-tool-finder/assets/logos/crawl4ai.png", (236, 72, 153), 0.87),
+    ("Crawl4AI", "Web & RAG", f"{LIVE_STARS['crawl4ai']} · Open Source", "/workspace/agent-tool-finder/assets/logos/crawl4ai.png", (34, 211, 238), 0.87),
     ("FastMCP", "MCP Framework", f"{LIVE_STARS['fastmcp']} · Python MCP", "/workspace/agent-tool-finder/assets/logos/fastmcp.png", (99, 102, 241), 0.78),
     ("Serena MCP", "Coding MCP", f"{LIVE_STARS['serena']} · Semantic IDE", "/workspace/agent-tool-finder/assets/logos/serena.png", (245, 158, 11), 0.76),
 ]
@@ -140,13 +140,13 @@ def build_newsletter_radar_gif():
         for y in range(0, H, 40):
             d.line([(0, y), (W, y)], fill=(22, 24, 42, 255), width=1)
 
-        d.rounded_rectangle([6, 6, W - 7, H - 7], radius=16, outline=(139, 92, 246, 180), width=2)
+        d.rounded_rectangle([6, 6, W - 7, H - 7], radius=16, outline=(56, 189, 248, 180), width=2)
 
         im.paste(brand_logo, (32, 22), brand_logo)
         d.text((72, 25), "AgentScout", font=fnt(FONT_BOLD, 20), fill=(255, 255, 255, 255))
 
         pill_x = 205
-        d.rounded_rectangle([pill_x, 23, pill_x + 255, 49], radius=13, fill=(88, 28, 135, 110), outline=(236, 72, 153, 220), width=1)
+        d.rounded_rectangle([pill_x, 23, pill_x + 255, 49], radius=13, fill=(30, 58, 95, 110), outline=(34, 211, 238, 220), width=1)
         dot_r = int(4 + 2 * pulse)
         d.ellipse([pill_x + 14 - dot_r, 36 - dot_r, pill_x + 14 + dot_r, 36 + dot_r], fill=(52, 211, 153, 255))
         d.text((pill_x + 28, 29), "LIVE RADAR · DAILY VERIFIED", font=f_pill, fill=(253, 224, 247, 255))
@@ -235,11 +235,11 @@ def build_workflow_gif():
             ("Context7 MCP", "Live versioned docs in IDE", "/workspace/agent-tool-finder/assets/logos/context7.png"),
             ("Crawl4AI", "Clean Markdown web extraction", "/workspace/agent-tool-finder/assets/logos/crawl4ai.png"),
         ]),
-        ("STAGE 02 · CODING & PLAN", "Multi-File Repo Execution", (168, 85, 247), [
+        ("STAGE 02 · CODING & PLAN", "Multi-File Repo Execution", (129, 140, 248), [
             ("OpenCode", f"Terminal coding agent ({LIVE_STARS['opencode']})", "/workspace/agent-tool-finder/assets/logos/opencode.png"),
             ("Serena MCP", "Semantic symbol retrieval & edit", "/workspace/agent-tool-finder/assets/logos/serena.png"),
         ]),
-        ("STAGE 03 · BROWSER QA", "End-to-End Verification", (236, 72, 153), [
+        ("STAGE 03 · BROWSER QA", "End-to-End Verification", (34, 211, 238), [
             ("Browser Use", "Autonomous browser actions", "/workspace/agent-tool-finder/assets/logos/browser-use.png"),
             ("FastMCP", "Custom MCP tool server deploy", "/workspace/agent-tool-finder/assets/logos/fastmcp.png"),
         ]),
@@ -355,11 +355,11 @@ def build_x_4x5_60fps_mp4():
         for y in range(0, H, 45):
             d.line([(0, y), (W, y)], fill=(22, 24, 42, 255), width=1)
 
-        d.rounded_rectangle([10, 10, W - 11, H - 11], radius=24, outline=(139, 92, 246, 200), width=3)
+        d.rounded_rectangle([10, 10, W - 11, H - 11], radius=24, outline=(56, 189, 248, 200), width=3)
 
         im.paste(brand_logo, (44, 38), brand_logo)
         d.text((100, 42), "AgentScout", font=fnt(FONT_BOLD, 28), fill=(255, 255, 255, 255))
-        d.rounded_rectangle([290, 38, 630, 74], radius=18, fill=(88, 28, 135, 120), outline=(236, 72, 153, 220), width=2)
+        d.rounded_rectangle([290, 38, 630, 74], radius=18, fill=(30, 58, 95, 120), outline=(34, 211, 238, 220), width=2)
         dot_r = int(5 + 3 * pulse)
         d.ellipse([312 - dot_r, 56 - dot_r, 312 + dot_r, 56 + dot_r], fill=(52, 211, 153, 255))
         d.text((330, 47), "LIVE STACK TELEMETRY", font=f_pill, fill=(253, 224, 247, 255))
@@ -401,7 +401,7 @@ def build_x_4x5_60fps_mp4():
             px = bx0 + int(((t * 2 + idx * 0.19) % 1.0) * fw)
             d.ellipse([px - 7, by0 + 3, px + 7, by0 + bh - 3], fill=(255, 255, 255, 255))
 
-        d.rounded_rectangle([44, H - 72, W - 44, H - 24], radius=12, fill=(22, 20, 42, 255), outline=(236, 72, 153, 180), width=1)
+        d.rounded_rectangle([44, H - 72, W - 44, H - 24], radius=12, fill=(22, 20, 42, 255), outline=(34, 211, 238, 180), width=1)
         d.text((68, H - 59), "⚡ Free 50-Tool Cheat Sheet: agentscout.beehiiv.com/subscribe  ·  agentscouthq.com", font=f_foot, fill=(253, 224, 247, 255))
 
         im.convert("RGB").save(f"{tmp_dir}/frame_{fi:03d}.png")
@@ -457,7 +457,7 @@ def build_mcp_terminal_infographic():
         ("DISCOVERY", "SCAN", (245, 158, 11), "Scans GitHub & registries", f"Checked {LIVE_TOOL_COUNT:,} tools"),
         ("LINK CHECK", "PASS", (16, 185, 129), "Daily HTTP 200 verifier", "99.6% live · 0 dead URLs"),
         ("MCP ROUTER", "LIVE", (14, 165, 233), "Streamable HTTP + SSE", "com.agentscouthq/directory"),
-        ("AEO / LLMS", "SYNC", (168, 85, 247), "llms.txt + JSON-LD schema", f"{LIVE_PAGE_COUNT:,} indexed pages"),
+        ("AEO / LLMS", "SYNC", (129, 140, 248), "llms.txt + JSON-LD schema", f"{LIVE_PAGE_COUNT:,} indexed pages"),
         ("CLIENT HUB", "0 KEY", (20, 184, 166), "Claude · Cursor · Codex", "100% Free · Read-Only"),
     ]
 
@@ -496,7 +496,7 @@ def build_mcp_terminal_infographic():
         d.text((W - 390, 84), "verified tools", font=f_card_s, fill=(148, 163, 184, 255))
         d.text((W - 235, 54), f"{LIVE_MCP_COUNT}", font=fnt(FONT_MONO, 26), fill=(52, 211, 153, 255))
         d.text((W - 235, 84), "MCP servers", font=f_card_s, fill=(148, 163, 184, 255))
-        d.text((W - 115, 54), "$0", font=fnt(FONT_MONO, 26), fill=(168, 85, 247, 255))
+        d.text((W - 115, 54), "$0", font=fnt(FONT_MONO, 26), fill=(129, 140, 248, 255))
         d.text((W - 115, 84), "free forever", font=f_card_s, fill=(148, 163, 184, 255))
 
         # LEFT COLUMN: 5 Agent Pipeline Modules (x=24..300)
@@ -522,7 +522,7 @@ def build_mcp_terminal_infographic():
 
         nodes = [
             (410, 198, "Claude Code", (14, 165, 233)),
-            (615, 198, "Cursor / IDE", (168, 85, 247)),
+            (615, 198, "Cursor / IDE", (129, 140, 248)),
             (835, 198, "MCP Router", (20, 184, 166)),
             (1055, 198, "Verified Tools", (16, 185, 129)),
         ]
@@ -744,11 +744,11 @@ def build_sponsor_placements_infographic():
         ("$0 Free Community", "FREE", (20, 184, 166), "30-day review", "Permanent /tools/<slug> + MCP + llms.txt", 3),
         ("$15 Fast-Track Boost", "7-DAY PIN", (14, 165, 233), "Same-day priority review", "7-day /new.html pin + FAQ schema + @AgentScoutHQ", 2),
         ("$49 Category Pin ★", "30-DAY PIN", (99, 102, 241), "4x+ longer top category pin", "Labeled Sponsored /best/ and /compare/ spot + both X accts", 1),
-        ("$99 1-Week Sitewide VIP", "EXCLUSIVE", (236, 72, 153), f"Top bar on all {LIVE_PAGE_COUNT:,} pages", "Homepage #makers + #1 Newsletter Top Banner", 0),
+        ("$99 1-Week Sitewide VIP", "EXCLUSIVE", (34, 211, 238), f"Top bar on all {LIVE_PAGE_COUNT:,} pages", "Homepage #makers + #1 Newsletter Top Banner", 0),
     ]
 
     zones = [
-        (f"ZONE 1 · SITEWIDE TOP SPONSOR BAR ({LIVE_PAGE_COUNT:,} PAGES) + #1 NEWSLETTER BANNER", "Exclusive 1 slot/wk · Seen on every tool, comparison & guide page + Wednesday Beehiiv top slot", (236, 72, 153), "$99 (1 week) VIP"),
+        (f"ZONE 1 · SITEWIDE TOP SPONSOR BAR ({LIVE_PAGE_COUNT:,} PAGES) + #1 NEWSLETTER BANNER", "Exclusive 1 slot/wk · Seen on every tool, comparison & guide page + Wednesday Beehiiv top slot", (34, 211, 238), "$99 (1 week) VIP"),
         ("ZONE 2 · 30-DAY #1 CATEGORY PIN + PERMANENT /best/ & /compare/ TABLES", "Pinned #1 in your category for 30 full days + permanent comparison & alternatives rows + priority MCP weight", (99, 102, 241), "$49 ★ MOST POPULAR"),
         ("ZONE 3 · SAME-DAY FAST-TRACK + 7-DAY /new.html LAUNCH BOOST + X POST", "Skip the 30-day review queue · Full FAQPage & pros/cons enrichment · 7-day New & Featured pin", (14, 165, 233), "$15 FAST-TRACK"),
         ("ZONE 4 · PERMANENT INDEXED TOOL PAGE + MCP SERVER + LLMS.TXT", f"100% free forever · Indexed across {LIVE_TOOL_COUNT:,} tools & com.agentscouthq/directory MCP server", (20, 184, 166), "$0 FREE FOREVER"),
@@ -861,8 +861,8 @@ def build_vs_arena_infographic():
     name_a, sub_a, scores_a, name_b, sub_b, scores_b = pair
     axes = ["Autonomy", "MCP Native", "Self-Host", "GitHub Pulse", "Cost Value", "Ecosystem"]
 
-    col_a = (14, 165, 233)   # Neon Cyan
-    col_b = (236, 72, 153)   # Neon Pink
+    col_a = (56, 189, 248)   # Sky
+    col_b = (34, 211, 238)   # Cyan
 
     for fi in range(FRAMES):
         t = fi / FRAMES
@@ -877,7 +877,7 @@ def build_vs_arena_infographic():
         for y in range(0, H, 36):
             d.line([(0, y), (W, y)], fill=(18, 22, 38, 255), width=1)
 
-        d.rounded_rectangle([8, 8, W - 9, H - 9], radius=18, fill=(10, 12, 22, 255), outline=(236, 72, 153, 190), width=2)
+        d.rounded_rectangle([8, 8, W - 9, H - 9], radius=18, fill=(10, 12, 22, 255), outline=(34, 211, 238, 190), width=2)
         d.rounded_rectangle([10, 10, W - 11, 46], radius=14, fill=(16, 20, 34, 255))
         d.ellipse([24, 22, 36, 34], fill=(239, 68, 68, 255))
         d.ellipse([44, 22, 56, 34], fill=(245, 158, 11, 255))
@@ -927,7 +927,7 @@ def build_vs_arena_infographic():
         d.text((270, 160), f"● {name_b}", font=f_mono_s, fill=(251, 113, 133, 255))
 
         # Right Panel: Tug-of-War Metric Bars (x=530..1174, y=114..486)
-        d.rounded_rectangle([530, 114, W - 24, 486], radius=14, fill=(12, 16, 28, 255), outline=(236, 72, 153, 130), width=1)
+        d.rounded_rectangle([530, 114, W - 24, 486], radius=14, fill=(12, 16, 28, 255), outline=(34, 211, 238, 130), width=1)
         d.text((550, 126), f"SIDE-BY-SIDE BENCHMARK BARS  ·  {name_a.upper()}  vs  {name_b.upper()}", font=f_mono_s, fill=(148, 163, 184, 255))
 
         for i, ax_name in enumerate(axes):
@@ -980,11 +980,11 @@ def build_bot_constellation_infographic():
     brand_logo = load_logo(LOGO_PATH, 34)
 
     orbits = [
-        ("Grok Bot Templates", f"{LIVE_BT_COUNT} Ready-Made", (139, 92, 246), "/bot-templates/"),
+        ("Grok Bot Templates", f"{LIVE_BT_COUNT} Ready-Made", (56, 189, 248), "/bot-templates/"),
         ("Browser Calculators", f"{LIVE_FT_COUNT} Free Tools", (16, 185, 129), "/free-tools.html"),
         ("Claude & Cursor Skills", "One-Click Setup", (14, 165, 233), "/bot-templates/"),
         ("MCP Server Hub", f"{LIVE_MCP_COUNT} Verified", (20, 184, 166), "/mcp/"),
-        ("Open-Source Agents", "890+ Free Repos", (236, 72, 153), "/best/free-ai-agents.html"),
+        ("Open-Source Agents", f"{LIVE_OS_COUNT} Free Repos", (34, 211, 238), "/best/free-ai-agents.html"),
         ("AI Image Generator", "FLUX.1 No-Signup", (245, 158, 11), "/generate.html"),
     ]
 
@@ -1007,7 +1007,7 @@ def build_bot_constellation_infographic():
         for y in range(0, H, 36):
             d.line([(0, y), (W, y)], fill=(18, 22, 38, 255), width=1)
 
-        d.rounded_rectangle([8, 8, W - 9, H - 9], radius=18, fill=(10, 12, 22, 255), outline=(139, 92, 246, 200), width=2)
+        d.rounded_rectangle([8, 8, W - 9, H - 9], radius=18, fill=(10, 12, 22, 255), outline=(56, 189, 248, 200), width=2)
         d.rounded_rectangle([10, 10, W - 11, 46], radius=14, fill=(16, 20, 34, 255))
         d.ellipse([24, 22, 36, 34], fill=(239, 68, 68, 255))
         d.ellipse([44, 22, 56, 34], fill=(245, 158, 11, 255))
@@ -1019,7 +1019,7 @@ def build_bot_constellation_infographic():
         d.text((70, 82), f"{LIVE_BT_COUNT} installable bot templates & skills + {LIVE_FT_COUNT} zero-signup browser calculators + {LIVE_TOOL_COUNT:,} verified tools:", font=f_sub, fill=(148, 163, 184, 255))
 
         # Left Panel: Orbital Node-Graph Constellation (x=26..610, y=114..486)
-        d.rounded_rectangle([26, 114, 610, 486], radius=14, fill=(12, 16, 28, 255), outline=(139, 92, 246, 140), width=1)
+        d.rounded_rectangle([26, 114, 610, 486], radius=14, fill=(12, 16, 28, 255), outline=(56, 189, 248, 140), width=1)
         d.text((42, 126), "LIVE ECOSYSTEM CONSTELLATION · 6 INTERCONNECTED HUBS", font=f_mono_s, fill=(148, 163, 184, 255))
 
         cx, cy = 318, 308
@@ -1109,7 +1109,7 @@ def build_home_terminal_infographic():
     agents = [
         ("SCANNER", "SCAN", (245, 158, 11), "GitHub + MCP registries", "flags new tools, never auto-lists", "next: OpenCode · +420★ today"),
         ("LINK & RUG CHECK", "PASS", (239, 68, 68), "HTTP 200 + dead-link filter", "nothing listed before a pass", "filtered 14 dead/spam submissions"),
-        ("BENCHMARK SIZER", "IDLE", (139, 92, 246), "scores stars, velocity & pricing", "never invents paid rankings", "100% factual listing metadata"),
+        ("BENCHMARK SIZER", "IDLE", (56, 189, 248), "scores stars, velocity & pricing", "never invents paid rankings", "100% factual listing metadata"),
         ("MCP VERIFIER", "LIVE", (16, 185, 129), "tests JSON-RPC & SSE endpoints", "verifies zero-auth & schemas", f"{LIVE_MCP_COUNT} MCP servers · 99.6% up"),
         ("AEO / LOGGER", "WRITE", (245, 158, 11), "writes JSON-LD + llms.txt", "no listing without a verified log", f"{LIVE_PAGE_COUNT:,} pages indexed · 14ms"),
         ("YOU (BUILDER)", "READING", (14, 165, 233), "compare & connect in 10 seconds", "stopped guessing, started shipping", f"{LIVE_BT_COUNT} templates · {LIVE_FT_COUNT} free tools"),
@@ -1119,7 +1119,7 @@ def build_home_terminal_infographic():
         ("OpenCode", f"{LIVE_STARS['opencode']} · CLI", "PASS", (16, 185, 129)),
         ("FakeAI-Wrapper", "404 Dead URL", "FILTERED", (239, 68, 68)),
         ("Context7 MCP", f"{LIVE_STARS['context7']} · MCP", "PASS", (14, 165, 233)),
-        ("Browser Use", f"{LIVE_STARS['browser-use']} · Web", "PASS", (168, 85, 247)),
+        ("Browser Use", f"{LIVE_STARS['browser-use']} · Web", "PASS", (129, 140, 248)),
     ]
 
     log_rows = [
@@ -1229,7 +1229,7 @@ def build_home_terminal_infographic():
         d.text((356, 370), "MCP Support: Native Client + Tool Server · Checked today", font=f_card_s, fill=(195, 205, 230, 255))
         d.text((356, 390), "reason: verified repo, active commits, 0 broken docs links", font=f_mono_s, fill=(251, 191, 36, 255))
 
-        d.rounded_rectangle([760, 292, W - 20, 412], radius=12, fill=(8, 11, 19, 255), outline=(139, 92, 246, 130), width=1)
+        d.rounded_rectangle([760, 292, W - 20, 412], radius=12, fill=(8, 11, 19, 255), outline=(56, 189, 248, 130), width=1)
         d.text((774, 302), "$ tail -f agentscout-verify.log", font=f_mono_b, fill=(167, 139, 250, 255))
         d.text((774, 326), f"07:00 SCAN  {LIVE_TOOL_COUNT:,} tools + {LIVE_MCP_COUNT} MCPs queued", font=f_mono_s, fill=(52, 211, 153, 255))
         d.text((774, 346), "07:04 DROP  SpamWrapper (404 / no docs)", font=f_mono_s, fill=(248, 113, 113, 255))
@@ -1461,9 +1461,9 @@ def scene_mcp(d, F, t, ch, lp, box, accent):
         d.text((x0 + 18, yy + 32), _fit(F["r12"], _typed(q, min(1, lp / 0.45)), x1 - x0 - 40), font=F["r12"], fill=(226, 232, 240))
         if lp > 0.5:
             hits = [
-                (f"Browser Use  {LIVE_STARS['browser-use']}  HTTP 200", (168, 85, 247)),
+                (f"Browser Use  {LIVE_STARS['browser-use']}  HTTP 200", (129, 140, 248)),
                 (f"Stagehand    {LIVE_STARS['stagehand']}  HTTP 200", (14, 165, 233)),
-                (f"Crawl4AI     {LIVE_STARS['crawl4ai']}  HTTP 200", (236, 72, 153)),
+                (f"Crawl4AI     {LIVE_STARS['crawl4ai']}  HTTP 200", (34, 211, 238)),
             ]
             for i, (label, col) in enumerate(hits):
                 if lp < 0.55 + i * 0.12:
@@ -1511,7 +1511,7 @@ def scene_bots(d, F, t, ch, lp, box, accent):
             ("creating /workspace for yoursite.com", (226, 232, 240)),
             ("wrote SYSTEM.md, CLAUDE.md, .cursorrules, AGENTS.md, LOVABLE.md", (125, 211, 252)),
             ("installed cron routines", (226, 232, 240)),
-            ("linked mcp.json (zero API key)", (168, 85, 247)),
+            ("linked mcp.json (zero API key)", (129, 140, 248)),
             ("workspace ready", (52, 211, 153)),
         ]
         _lines(d, F, x0 + 18, yy + 14, rows, lp)

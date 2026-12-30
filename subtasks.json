@@ -3472,7 +3472,11 @@
 "research-agents",
 "search-apis"
 ],
-"decagon": [],
+"decagon": [
+"voice-phone",
+"email-agents",
+"workflow-automation"
+],
 "lyro-by-tidio": [
 "sales-agents",
 "support-agents"
@@ -4956,6 +4960,8 @@
 "mastering"
 ],
 "emastered": [
+"planning-tasks",
+"stem-separation",
 "mastering"
 ],
 "cryomix": [
@@ -5247,6 +5253,7 @@
 "images-design"
 ],
 "logo-diffusion": [
+"planning-tasks",
 "vector-rag",
 "video-editing"
 ],
@@ -5309,7 +5316,9 @@
 "mastering",
 "images-design"
 ],
-"cascadeur": [],
+"cascadeur": [
+"virtual-production-mocap"
+],
 "skybox-ai": [
 "games"
 ],
@@ -5354,7 +5363,7 @@
 "images-design"
 ],
 "backflip": [
-"images-design"
+"video-editing"
 ],
 "accurig": [
 "workflow-automation"
@@ -5379,7 +5388,11 @@
 "arko-ai": [
 "images-design"
 ],
-"mnml-ai": [],
+"mnml-ai": [
+"planning-tasks",
+"color-upscaling",
+"video-editing"
+],
 "lookx-ai": [
 "fine-tuning"
 ],
@@ -5489,8 +5502,9 @@
 ],
 "pebblely": [],
 "flair-ai": [
+"planning-tasks",
 "no-code-apps",
-"images-design"
+"video"
 ],
 "pixelcut": [],
 "botika": [
@@ -5507,7 +5521,9 @@
 "color-upscaling",
 "images-design"
 ],
-"aragon-ai": [],
+"aragon-ai": [
+"video-editing"
+],
 "headshotpro": [],
 "betterpic": [
 "video-editing"
@@ -5539,7 +5555,12 @@
 "video-editing",
 "mobile"
 ],
-"facetune": [],
+"facetune": [
+"planning-tasks",
+"ide-agents",
+"video-editing",
+"video"
+],
 "portraitpro": [
 "computer-use"
 ],
@@ -25196,5 +25217,213 @@
 "voice-phone",
 "email-agents",
 "local-models"
+],
+"sleuthxbt": [
+"agent-wallets",
+"planning-tasks",
+"ide-agents"
+],
+"cotton-for-sales": [
+"planning-tasks",
+"voice-phone",
+"email-agents",
+"sales-agents"
+],
+"openvfx": [
+"agent-frameworks",
+"images-design",
+"games"
+],
+"rasel": [
+"planning-tasks",
+"chat-app-agents"
+],
+"remynd": [
+"planning-tasks",
+"voice-phone",
+"chat-app-agents",
+"computer-use",
+"local-models",
+"subtitles-transcripts"
+],
+"vamigrc": [
+"guardrails"
+],
+"deedarc-mcp-server": [
+"mcp-servers"
+],
+"object-remover": [
+"video"
+],
+"yena-ai-talent-sourcer": [
+"voice-phone",
+"email-agents",
+"sales-agents",
+"mcp-servers"
+],
+"agentceres": [
+"planning-tasks",
+"sales-agents",
+"marketing-agents",
+"research-agents"
+],
+"elek-mcp": [
+"local-models"
+],
+"ai-webtracker": [
+"planning-tasks",
+"sales-agents",
+"marketing-agents",
+"research-agents"
+],
+"omnipresence": [
+"marketing-agents",
+"agent-frameworks"
+],
+"ai-ghost-mannequin": [
+"images-design"
+],
+"spronta": [],
+"postdrip": [
+"video-editing",
+"images-design"
+],
+"ai-dance-generators": [
+"video-editing",
+"video"
+],
+"ai-art-generator": [
+"images-design"
+],
+"magai": [
+"agent-memory",
+"planning-tasks",
+"voice-phone",
+"video",
+"images-design"
+],
+"agentfortress": [
+"agent-payments",
+"computer-use",
+"video-editing"
+],
+"gablewalk": [
+"planning-tasks",
+"voice-phone",
+"stem-separation"
+],
+"imgtextfix": [
+"vector-rag",
+"video-editing",
+"images-design"
+],
+"tabmaker": [
+"browser-automation"
+],
+"pakt": [
+"trading-agents",
+"agent-payments"
+],
+"decispher": [
+"code-review",
+"agent-memory",
+"chat-app-agents",
+"rules-config"
+],
+"agent-services": [
+"agent-payments",
+"voice-phone",
+"ai-dubbing-voices"
+],
+"onlinestoredata": [
+"vector-rag"
+],
+"bosbase": [
+"agent-memory",
+"planning-tasks",
+"text-to-sql",
+"email-agents",
+"mcp-servers",
+"local-models"
+],
+"play": [
+"agent-wallets",
+"agent-payments",
+"games"
+],
+"shopblips-mcp": [
+"sales-agents"
+],
+"noca": [
+"planning-tasks",
+"browser-automation",
+"computer-use",
+"sandboxes",
+"terminal-agents",
+"stem-separation"
+],
+"roque": [
+"agent-payments",
+"planning-tasks",
+"computer-use",
+"local-models"
+],
+"stint-browser": [
+"browser-automation",
+"images-design"
+],
+"left-on-readme": [
+"local-models",
+"terminal-agents"
+],
+"tesser": [
+"agent-payments",
+"parallel-orchestration",
+"planning-tasks",
+"local-models"
+],
+"hatamoto": [
+"text-to-sql",
+"web-scraping",
+"mcp-servers",
+"rules-config"
+],
+"agentsrank": [],
+"consequential": [
+"planning-tasks",
+"token-costs",
+"marketing-agents",
+"mcp-servers"
+],
+"fastbrowse": [
+"planning-tasks",
+"browser-automation",
+"local-models"
+],
+"infinitary": [
+"planning-tasks",
+"computer-use",
+"multi-agent",
+"mobile"
+],
+"2kw-ai": [
+"voice-phone",
+"email-agents"
+],
+"gflow-cli": [
+"token-costs",
+"mcp-servers",
+"terminal-agents",
+"video",
+"images-design"
+],
+"aware": [
+"planning-tasks",
+"ide-agents",
+"video-editing"
+],
+"bloodmotion": [
+"browser-automation",
+"video"
 ]
 }
