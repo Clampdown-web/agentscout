@@ -218,7 +218,7 @@ SOURCE_OUTPUTS = {
     "build_related.py": ("tools/",),
     "build_rich.py": ("tools/",),
     "build_reviews.py": ("tools/",),
-    "build_aeo.py": ("best/", "mcp/", "s/", "sitemap.xml"),
+    "build_aeo.py": ("best/", "mcp/", "s/", "sitemap.xml", "llms-full.txt", "llms.txt"),
     "build_lastmod.py": ("sitemap.xml",),
     "build_seo_follow.py": ("sitemap.xml", "tools/", "best/"),
     "build_aicite.py": ("mcp/", "sitemap.xml"),
