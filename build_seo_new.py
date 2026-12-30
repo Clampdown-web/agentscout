@@ -115,7 +115,7 @@ def answer_blocks(t):
             '<script>(function(){var v=document.currentScript.previousElementSibling;if(!v||v.tagName!=="VIDEO")return;function arm(){if(v.dataset.armed)return;v.dataset.armed="1";if(v.dataset.poster&&!v.getAttribute("poster"))v.poster=v.dataset.poster;v.autoplay=true;v.preload="auto";var p=v.play();if(p&&p.catch)p.catch(function(){});}if(!("IntersectionObserver" in window)){arm();return}var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting})){io.disconnect();arm()}},{rootMargin:"240px 0px"});io.observe(v)})();</script>'
             '<div style="padding:10px 14px;font-size:13px;color:#cbd5e1;border-top:1px solid rgba(56,189,248,.22);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px">'
             '<span><strong>AgentScout Terminal:</strong> 6 autonomous agents scanning GitHub &amp; MCP registries, filtering dead links, benchmarking velocity &amp; verifying JSON-RPC endpoints daily.</span>'
-            '<a href="mcp/connect.html" style="color:#e8eaf0;font-weight:650;text-decoration:none">Connect MCP server</a>'
+            '<a href="mcp/connect.html" style="color:#22d3ee;font-weight:650;text-decoration:none">Connect MCP server</a>'
             '</div></div>'
         )
         # Decorative muted loop, not a watch page. Do not emit VideoObject JSON-LD:
