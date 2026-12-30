@@ -117,7 +117,11 @@ def heading(inner, bot_index=False, white_only=False):
         off0 = sum(len(t) for t in tokens[:i0]) + a0
         off1 = sum(len(t) for t in tokens[:i1]) + b1
         mid = inner[off0:off1]
-        if not re.search(r"<(?!/?(?:code|em|strong|b|i|span)\b)[^>]*>", mid) and 'bt-count' not in mid:
+        balanced = all(
+            len(re.findall(rf"<{tag}\b", mid)) == mid.count(f"</{tag}>")
+            for tag in ("code", "em", "strong", "b", "i", "span")
+        )
+        if balanced and not re.search(r"<(?!/?(?:code|em|strong|b|i|span)\b)[^>]*>", mid) and 'bt-count' not in mid:
             return inner[:off0] + HL_OPEN + mid + "</span>" + inner[off1:]
     # keep trailing whitespace outside the span
     by_tok = {}
