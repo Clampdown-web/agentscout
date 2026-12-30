@@ -1009,6 +1009,24 @@ def _unpark_chrome(s, held):
     if held.get("foot"): s=s.replace("\x00ASFOOT\x00", held["foot"], 1)
     return s
 
+
+def ensure_terms_footer(s):
+    """Company footer links Terms of Service just before Privacy choices, after the Ad Policy link."""
+    def fix(m):
+        foot = m.group(0)
+        if "terms.html" in foot:
+            return foot
+        def ins(a):
+            prefix = a.group(1)
+            return f'<a href="{prefix}terms.html">Terms of Service</a>' + a.group(0)
+        return re.sub(
+            r'<a href="((?:\.\./)*|/)privacy\.html#privacy-choices"',
+            ins,
+            foot,
+            count=1,
+        )
+    return re.sub(r'<footer\b.*?</footer>', fix, s, count=1, flags=re.S)
+
 def ensure_refund_footer(s):
     """Company footer links the refund policy. Column footers are parked during the link rewrite, so this runs after they are restored."""
     def fix(m):
@@ -1417,6 +1435,7 @@ def sitewide(t):
             s=s.replace('</body>',_bsp.live_metrics_script("", catalog=False)+'</body>',1)
         s=_unpark_chrome(s, chrome)
         s=ensure_refund_footer(s)
+        s=ensure_terms_footer(s)
         s=_once_submit_menu(s)
         s=_restore_redirect_chrome(s, held)
         if f=="index.html":
