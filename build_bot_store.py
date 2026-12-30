@@ -287,11 +287,11 @@ def pages(t):
         f'</div></article>'
         # Expansion card: Request a Custom Bot / Next Bot Drop
         f'<article id="custom-bot-drop" class="bs-card neon-custom" data-bs-cat="all ops seo intel exec bundle" style="grid-column:1 / -1">'
-        f'<div class="bs-card-top"><span class="bs-price" style="color:#d8b4fe;font-size:20px">🚀 Next Bot Drop / Custom Bot Build</span><span class="bs-tag" style="background:rgba(168,85,247,.22);border:1.5px solid #c084fc;color:#f3e8ff">New Bots Added Regularly</span></div>'
+        f'<div class="bs-card-top"><span class="bs-price" style="color:#d8b4fe;font-size:20px">🚀 Next Bot Drop / Custom Bot Build</span><span class="bs-tag" style="background:rgba(168,85,247,.22);border:1.5px solid #22d3ee;color:#f3e8ff">New Bots Added Regularly</span></div>'
         f'<h2>Need a Custom Pre-Trained AI Bot or Specialized Multi-Agent Team?</h2>'
         f'<p>We are expanding the AgentScout Bot Store with new domain-specific Grok Bots (GitHub PR Reviewer Bot, Founder Outbound CRM Bot, Beehiiv Newsletter Editor Bot, and Security Watchtower Bot). Want early access to the next drop or a custom-trained bot wired for your stack?</p>'
         f'<div class="bs-actions">'
-        f'<a class="bs-btn" href="mailto:support@agentscouthq.com?subject=Custom%20Bot%20Request%20%2F%20Next%20Bot%20Drop" style="background:rgba(168,85,247,.22);border:1.5px solid #c084fc;color:#f3e8ff;flex:0 1 auto">Request a Custom Bot (support@agentscouthq.com) →</a>'
+        f'<a class="bs-btn" href="mailto:support@agentscouthq.com?subject=Custom%20Bot%20Request%20%2F%20Next%20Bot%20Drop" style="background:rgba(168,85,247,.22);border:1.5px solid #22d3ee;color:#f3e8ff;flex:0 1 auto">Request a Custom Bot (support@agentscouthq.com) →</a>'
         f'<a class="bs-btn" href="../bot-templates/#bt-featured" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#e5e7eb;flex:0 1 auto">Browse {n_bt} Free Community Bot Templates →</a>'
         f'</div></article>'
         f'</div>'

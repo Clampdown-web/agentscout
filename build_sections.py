@@ -86,8 +86,8 @@ def build(t):
     # Daily generator background: same file + version the site's generate.css uses (daily routine bumps ?v=)
     css=open("generate.css").read(); mv=re.search(r"--gen-art:url\((assets/gen-art\.webp\?v=[^)]+)\)",css)
     rel=mv.group(1) if mv else "assets/gen-art.webp"
-    daily={"image":B+rel,"path":rel,"overlay":{"light":"rgba(239,239,254,0.5)","dark":"rgba(37,38,77,0.55)"},"base":{"light":"#EFEFFE","dark":"#25264D"},
-        "border":{"light":"#5B5BF7","dark":"#9393FF"},"radius":12,"updated":out["updated"]}
+    daily={"image":B+rel,"path":rel,"overlay":{"light":"rgba(239,239,254,0.5)","dark":"rgba(12,42,58,0.55)"},"base":{"light":"#EFEFFE","dark":"#0c2a3a"},
+        "border":{"light":"#0284c7","dark":"#38bdf8"},"radius":12,"updated":out["updated"]}
     json.dump(daily,open("api/generator-daily.json","w"),indent=1)
     out["generate"]["daily"]=daily
     json.dump(out,open("api/sections.json","w"),ensure_ascii=False,separators=(",",":"))

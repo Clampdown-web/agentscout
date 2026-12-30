@@ -101,7 +101,7 @@ def pages(t):
             "cat": "protips",
             "cat_label": "Pro Tips",
             "badge": "6-Agent Daily Verification",
-            "color": "#6366f1",
+            "color": "#0ea5e9",
             "title": f"Inside AgentScout's 6-Agent Live Verification Terminal ({n_tools:,} Tools Checked Daily)",
             "summary": f"Watch how our 6 autonomous verification agents scan GitHub repositories, test live HTTP/JSON-RPC endpoints, filter dead wrappers, and update {n_tools:,} listings across {n_cats} categories every morning.",
             "video": "../assets/animations/agentscout-home-terminal.mp4",
@@ -258,7 +258,7 @@ def pages(t):
 .vh-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .vh-pill{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
 .vh-pill:hover{border-color:#0ea5e9}
-.vh-pill.on{background:linear-gradient(135deg,#0ea5e9,#6366f1);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(14,165,233,.3)}
+.vh-pill.on{background:linear-gradient(135deg,#0ea5e9,#0ea5e9);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(14,165,233,.3)}
 .vh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 28px}
 .vh-card{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;min-width:0;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .vh-vidwrap{position:relative;width:100%;background:#060810;border-bottom:1px solid var(--line);overflow:hidden;line-height:0}

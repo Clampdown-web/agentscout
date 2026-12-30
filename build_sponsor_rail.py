@@ -28,9 +28,9 @@ RAIL_CSS = """    #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#
     .rail-slot-right{min-width:0}
     .rail-slot-price{margin:0;font-size:22px;font-weight:800;color:var(--text)}
     .rail-slot-terms{margin:0;color:var(--muted);font-size:13px}
-    .rail-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#6366f1;border:1px solid #6366f1;border-radius:999px;padding:2px 8px;margin:0 0 8px}
+    .rail-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#0ea5e9;border:1px solid #0ea5e9;border-radius:999px;padding:2px 8px;margin:0 0 8px}
     .rail-slot-points{margin:0;padding-left:16px;color:var(--muted);font-size:13px;line-height:1.5}
-    .rail-callout{background:rgba(99,102,241,.12);border:1px solid rgba(99,102,241,.45);border-radius:12px;padding:12px 14px;margin:14px 0;color:var(--text)}
+    .rail-callout{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);border-radius:12px;padding:12px 14px;margin:14px 0;color:var(--text)}
     .rail-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
     .rail-slot-name{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .rail-slot-name img{width:20px;height:20px;border-radius:4px;flex-shrink:0}
