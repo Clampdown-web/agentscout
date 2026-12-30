@@ -1428,9 +1428,13 @@ body:not(.home):not(.home) h1{font-family:"Space Grotesk",Inter,"Inter Fallback"
 @media(min-width:700px){body:not(.home):not(.home) h1{font-size:clamp(32px,2.5vw + 20px,56px)}}
 @media(max-width:329px){body:not(.home):not(.home) h1{font-size:26px}}
 html[data-theme=dark] body:not(.home):not(.home) h1{color:#F8FAFC}
-html[data-theme=dark] body:not(.home):not(.home) h1 .hl{background:linear-gradient(92deg,#818CF8 0%,#38BDF8 55%,#22D3EE 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-html[data-theme=light] body:not(.home):not(.home) h1 .hl{background:linear-gradient(92deg,#4F46E5 0%,#4338CA 55%,#0369A1 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
-body:not(.home):not(.home) h1 .hl{white-space:normal}
+html[data-theme=dark] body:not(.home):not(.home) h1 .hl,
+html[data-theme=light] body:not(.home):not(.home) h1 .hl,
+html[data-theme=dark] h2 .hl,
+html[data-theme=light] h2 .hl,
+body.home h2 .hl{background:linear-gradient(92deg,#60a5fa 0%,#38bdf8 55%,#22d3ee 100%);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+body:not(.home):not(.home) h1 .hl,h2 .hl{white-space:normal}
+h2.vh-title,h2.vh-title .hl,.card h2,.card h3,.tile h3,.mkcard h3,.rcard h3{background:none!important;-webkit-text-fill-color:currentColor!important;color:inherit}
 /* Bot templates index: the old red heading and flame are gone; use the shared title look. */
 body:not(.home):not(.home) h1.bt-h1{align-items:baseline;column-gap:.3em}
 html[data-theme=dark] body:not(.home):not(.home) h1.bt-h1{color:#F8FAFC}

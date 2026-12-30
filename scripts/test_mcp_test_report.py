@@ -131,7 +131,7 @@ class PriceConfigTest(unittest.TestCase):
             "By the pay buttons, you agree that delivery starts right away. If you are in the EU or the UK, that agreement ends the 14-day right to cancel.",
             text,
         )
-        self.assertIn("MCP server test reports and AI visibility checks", text)
+        self.assertIn("MCP server test reports and AI visibility checks", re.sub(r"<[^>]+>", "", text))
         self.assertIn("What is the refund for an MCP server test report, an AI visibility check, or the bundle?", text)
         for row in PRICES["products"]:
             self.assertIn(f'${row["price"]}', text)
