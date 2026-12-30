@@ -27,8 +27,11 @@ class OgCardTest(unittest.TestCase):
         self.assertEqual(im.size, (1200, 630))
         r, g, b = im.getpixel((12, 40))
         self.assertLess(r + g + b, 80)
-        self.assertEqual(im.getpixel((20, 3)), (147, 147, 255))
-        self.assertEqual(im.getpixel((900, 3)), (45, 226, 230))
+        left = im.getpixel((20, 3))
+        right = im.getpixel((1100, 3))
+        self.assertGreater(left[2], left[0])  # brand bar starts blue, not purple-red
+        self.assertGreater(right[1], right[0])  # brand bar ends cyan
+        self.assertNotEqual(left, (147, 147, 255))
         bright = 0
         for y in range(190, 280, 3):
             for x in range(230, 900, 6):
