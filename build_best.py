@@ -106,7 +106,8 @@ def page(t,P,asof):
           f'<h2 style="font-size:16px;margin:32px 0 10px">Browse by category</h2><div class="badges">{catl}</div>'
           f'<h2 style="font-size:16px;margin:24px 0 8px">Related</h2><ul class="guide-list">{"".join(f"<li>{a}</li>" for a in related)}</ul>'
           f'<p style="margin-top:12px"><a href="./">All best lists →</a></p>'
-          f'<p class="disclose">Facts come from our directory listings; pricing is as each maker states it and GitHub stars are as recorded on each listing. Check official sites before you choose.</p></section>')
+          f'{X.sponsored_slot_html(t, "../", f)}'
+          f'<p class="disclose">Facts come from our directory listings; pricing is as each maker states it and GitHub stars are as recorded on each listing. Our rankings are never paid, and sponsored spots are always labeled. Check official sites before you choose.</p></section>')
     open(path,"w").write(X.shell("../",title,desc,canon,body,ld)); return canon,h,len(items)
 def hub(t,made,alt=()):
     canon=B+"best/"; title="Best AI Agent Tools Lists (2026) · AgentScout"

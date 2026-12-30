@@ -742,7 +742,7 @@ def build_sponsor_placements_infographic():
     tiers = [
         ("$0 Free Community", "FREE", (20, 184, 166), "30-day review", "Permanent /tools/<slug> + MCP + llms.txt", 3),
         ("$15 Fast-Track Boost", "7-DAY PIN", (14, 165, 233), "Same-day priority review", "7-day /new.html pin + FAQ schema + @AgentScoutHQ", 2),
-        ("$49 Category Pin ★", "30-DAY PIN", (99, 102, 241), "4x+ longer top category pin", "Permanent /best/ & /compare/ tables + both X accts", 1),
+        ("$49 Category Pin ★", "30-DAY PIN", (99, 102, 241), "4x+ longer top category pin", "Labeled Sponsored /best/ and /compare/ spot + both X accts", 1),
         ("$99 1-Week Sitewide VIP", "EXCLUSIVE", (236, 72, 153), f"Top bar on all {LIVE_PAGE_COUNT:,} pages", "Homepage #makers + #1 Newsletter Top Banner", 0),
     ]
 

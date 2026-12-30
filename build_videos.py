@@ -168,7 +168,7 @@ def pages(t):
             "steps": [
                 "Submit your tool free at /submit.html#free-form ($0 forever, 30-day review, permanent /tools/<slug>.html page + MCP indexing).",
                 "Need same-day review + 7-day /new.html pin? Choose the $15 Fast-Track Launch Boost via Stripe or X Money (@clampdown19).",
-                "Want 30-day category top pin + permanent /best/ & /compare/ placement + X spotlight? Pick the $49 Most Popular tier or $99 1-Week Sitewide Sponsor."
+                "Want a 30-day category top pin plus a labeled Sponsored spot on related /best/ and /compare/ pages? Pick the $49 Most Popular tier or $99 1-Week Sitewide Sponsor. Our rankings are never paid, and sponsored spots are always labeled."
             ],
             "snippet": "curl -s https://agentscouthq.com/api/products.json | jq '.packages[] | {name, price_usd, checkout_url}'",
             "links": [
