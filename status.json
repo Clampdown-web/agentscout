@@ -1,17 +1,17 @@
 {
  "catalog": {
   "mcp_servers": 3334,
-  "live": 3285,
+  "live": 3284,
   "down": 42,
-  "checked": 3327,
-  "not_yet_checked": 7,
+  "checked": 3326,
+  "not_yet_checked": 8,
   "directory_last_checked": "2026-12-30",
   "mcp_last_checked": "2026-12-30 04:27",
   "timezone": "America/Los_Angeles",
   "history": [
    {
     "date": "2026-12-30",
-    "note": "3,285 of 3,327 checked servers live, 42 down, +7 listed, not yet checked",
+    "note": "3,284 of 3,326 checked servers live, 42 down, +8 listed, not yet checked",
     "time": "04:27"
    },
    {
@@ -2452,21 +2452,6 @@
      "date": "2026-12-25",
      "note": "live (url 200)",
      "time": "04:21"
-    }
-   ]
-  },
-  {
-   "slug": "aia-mcp-by-ppeplus-ltd",
-   "name": "G.A.I.nMark(TM) by PPEPLUS LTD",
-   "page": "https://agentscouthq.com/tools/aia-mcp-by-ppeplus-ltd.html",
-   "status": "live",
-   "last_checked": "2026-12-30 04:27",
-   "detail": "url 200",
-   "history": [
-    {
-     "date": "2026-12-30",
-     "note": "live (url 200)",
-     "time": "04:27"
     }
    ]
   },
@@ -20389,6 +20374,13 @@
      "time": "04:37"
     }
    ]
+  },
+  {
+   "slug": "g-a-i-nmark-tm-by-ppeplus-ltd",
+   "name": "G.A.I.nMark(TM) by PPEPLUS LTD",
+   "page": "https://agentscouthq.com/tools/g-a-i-nmark-tm-by-ppeplus-ltd.html",
+   "status": "not yet checked",
+   "unverified": true
   },
   {
    "slug": "g-maps-crawl",
