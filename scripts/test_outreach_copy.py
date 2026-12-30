@@ -68,9 +68,11 @@ class OutreachCopyTest(unittest.TestCase):
             for stale in STALE_FPS + RETIRED_PACKS:
                 snippet = _hit(body, stale)
                 self.assertFalse(snippet, f"{name} still says {stale}: {snippet}")
-        self.assertIn(agent_pack_catalog.PACK_TIERS["tier_1"]["url"], html)
-        self.assertIn(agent_pack_catalog.PACK_TIERS["tier_5"]["url"], html)
-        self.assertIn(agent_pack_catalog.PACK_TIERS["tier_25"]["url"], html)
+        self.assertIn("https://agentscouthq.com/bot-store/#ai-agent-packs", html)
+        self.assertIn(agent_pack_catalog.PACK_TIERS["tier_1"]["url"] + "?client_reference_id=", html)
+        self.assertIn(agent_pack_catalog.PACK_TIERS["tier_25"]["url"] + "?client_reference_id=all25", html)
+        self.assertIn("client_reference_id=ops-monitor", html)
+        self.assertIn("client_reference_id=bundle-4", html)
         self.assertIn("$15 Fast-Track", _text("data/outreach/paid-listing-confirmation.html"))
 
     def test_briefing_and_pitch_copy_does_not_claim_60fps(self):
