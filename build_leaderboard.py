@@ -98,7 +98,7 @@ def svg(n):
     w=max(200,int(len(txt)*7.4)+58)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="54" viewBox="0 0 {w} 54" role="img" aria-label="{e(txt)}">'
             f'<rect x=".5" y=".5" width="{w-1}" height="53" rx="10" fill="#ffffff" stroke="#e4e4ea"/>'
-            f'<circle cx="24" cy="25" r="9" fill="none" stroke="#111111" stroke-width="3"/><path d="M31 32l7 7" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/>'
+            f'<defs><linearGradient id="aslogo" gradientUnits="userSpaceOnUse" x1="14.5" y1="15.5" x2="34.5" y2="35.5"><stop offset="0" stop-color="#818cf8"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs><g transform="translate(10.5 11.5)"><circle cx="13.5" cy="13.5" r="7.5" fill="#2a4f86"/><circle cx="13.5" cy="13.5" r="9" fill="none" stroke="#111111" stroke-width="3"/><path d="M20.3 20.3L28 28" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/><path d="M13.5 8.2Q14.2 12.8 18.8 13.5Q14.2 14.2 13.5 18.8Q12.8 14.2 8.2 13.5Q12.8 12.8 13.5 8.2Z" fill="url(#aslogo)"/></g>'
             f'<text x="46" y="24" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="13" font-weight="700" fill="#111111">{e(txt)}</text>'
             f'<text x="46" y="40" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="11" fill="#5b5b66">{e(sub)}</text></svg>')
 LB_SHOW_COUNT=20  # hide the "N tools rated" count until at least this many tools have ratings (owner-approved Oct 22 2026)
@@ -230,7 +230,7 @@ def pages(t):
         li+=(f'<li class="bdg" id="{e(s)}"><p><b>#{n} {e(x["name"])}</b></p><img src="../badges/rank/{e(s)}.svg" alt="Ranked #{n} on AgentScout badge for {e(x["name"])}" height="54" loading="lazy">'
              f'<label class="sr-only" for="bd-{e(s)}">Badge HTML for {e(x["name"])}</label><textarea id="bd-{e(s)}" readonly rows="3" onclick="this.select()">{e(snip)}</textarea>{cp}</li>')
     bt="Ranked on AgentScout badges for the most loved AI agent tools · AgentScout"; bd="Embeddable “Ranked #N on AgentScout” badges for the top tools on the AgentScout leaderboard. Copy the HTML for your site or README."
-    bcss="<style>.bdgl{list-style:none;padding:0;margin:16px 0;display:grid;gap:14px}.bdg{border:1px solid var(--line,rgba(127,127,127,.3));border-radius:12px;padding:14px;min-width:0}.bdg p{margin:0 0 8px}.bdg img{max-width:100%;height:auto;display:block;margin:0 0 8px}.bdg textarea{width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;margin:0 0 8px}.bdg .btn{min-height:44px}</style>"
+    bcss="<style>.bdgl{list-style:none;padding:0;margin:16px 0;display:grid;gap:14px}.bdg{border:1px solid var(--box-line);border-radius:12px;padding:14px;min-width:0}.bdg p{margin:0 0 8px}.bdg img{max-width:100%;height:auto;display:block;margin:0 0 8px}.bdg textarea{width:100%;box-sizing:border-box;font:12px ui-monospace,monospace;margin:0 0 8px}.bdg .btn{min-height:44px}</style>"
     bb=(f'<p class="crumb"><a href="../">AgentScout</a> › <a href="./">Leaderboard</a> › Badges</p><h1>“Ranked on AgentScout” badges</h1>'
         f'<p>If your tool is in the top {TOPN} of the <a href="./">Most loved leaderboard</a>, add its badge to your site or README. The badge image updates with every daily build, so it always shows the current rank (and switches to “Listed on AgentScout” if the tool leaves the top {TOPN}). Rank comes from real visitor ratings and GitHub stars only.</p>'
         f'<ol class="bdgl">{li}</ol>{bcss}')

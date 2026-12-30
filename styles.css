@@ -1734,3 +1734,9 @@ html[data-theme=light] .save.on svg,html[data-theme=light] .save.on svg path{fil
 .ig > .guide-list li:first-child a{border-top:0}
 html[data-theme=light] .ig > .guide-list a{border-top-color:rgba(2,132,199,.18)}
 html[data-theme=light] .ig > .guide-list li:first-child a{border-top:0}
+
+/* Badge copy boxes and Light/Dark tabs. .embed{display:flex} otherwise overrides the hidden attribute. */
+[data-bdpanel][hidden]{display:none!important}
+.embed textarea,.bdg textarea{background:var(--bg);color:var(--text);border:1px solid var(--box-line)}
+.embed .btn,.bdg .btn{border-color:var(--accent);color:var(--accent);background:transparent;box-shadow:none}
+.embed .btn:hover,.bdg .btn:hover,.embed .btn:focus-visible,.bdg .btn:focus-visible{border-color:var(--accent);color:var(--accent)}
