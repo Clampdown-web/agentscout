@@ -897,9 +897,7 @@ def connect_page(t):
     os.makedirs(".well-known",exist_ok=True); open(".well-known/mcp.json","w").write(json.dumps(card,indent=2,ensure_ascii=False)+"\n")
     srv_reg={"$schema":"https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json","name":"com.agentscouthq/directory","title":"AgentScout",
              "description":f"Read-only search over {_c['tools']:,} AI agent tools and {M:,} MCP servers. Free, no sign-up needed.",
-             "version":"1.0.4","websiteUrl":canon,
-             "icons":[{"src":"https://agentscouthq.com/logo-square.png","mimeType":"image/png","sizes":["1024x1024"]}],
-             "remotes":[{"type":"streamable-http","url":MCP_URL}]}
+             "version":"1.0.2","websiteUrl":canon,"remotes":[{"type":"streamable-http","url":MCP_URL}]}
     open("server.json","w").write(json.dumps(srv_reg,indent=2,ensure_ascii=False)+"\n")
     if os.path.isdir("/workspace/mcp-registry"):
         try: open("/workspace/mcp-registry/server.json","w").write(json.dumps(srv_reg,indent=2,ensure_ascii=False)+"\n")
