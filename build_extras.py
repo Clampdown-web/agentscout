@@ -584,7 +584,8 @@ def _embed(depth, kind, th, url, alt, w=220, h=54, tab=True):
     html_snip=f'<a href="{url}" target="_blank" rel="noopener noreferrer"><img src="{img}" alt="{alt}" width="{w}" height="{h}"></a>'
     md=f"[![{alt}]({img})]({url})"
     role=(f' role="tabpanel" id="bd-panel-{e(th)}" aria-labelledby="bd-tab-{e(th)}"' if tab else "")
-    return (f'<div class="embed"{role} data-bdpanel="{e(th)}"><img src="{local}" alt="{e(alt)} ({th})" width="{w}" height="{h}">'
+    local_preview = local if "?" in local else f"{local}?v=20261230"
+    return (f'<div class="embed"{role} data-bdpanel="{e(th)}"><img src="{local_preview}" alt="{e(alt)} ({th})" width="{w}" height="{h}">'
             f'<label>HTML ({th})</label><textarea readonly rows="3" aria-label="HTML badge code ({th})" onclick="this.select()">{e(html_snip)}</textarea>'
             f'<button class="btn" type="button" onclick="navigator.clipboard.writeText(this.previousElementSibling.value);this.textContent=\'Copied\'">Copy HTML</button>'
             f'<label>Markdown ({th})</label><textarea readonly rows="2" aria-label="Markdown badge code ({th})" onclick="this.select()">{e(md)}</textarea>'
@@ -812,8 +813,8 @@ def build(t):
     ex=bs["langgraph"]
     body=f'''<div class="crumb"><a href="./">AgentScout</a> / Badges</div><section class="calm"><h1 style="text-align:left">Badges for makers</h1>
 <p class="lede" style="margin-left:0;text-align:left">If your tool is on AgentScout, you can show it. Badges are free and link to your tool's page, so readers can see how it compares.</p>
-<div class="embeds"><div class="embed"><img src="badges/listed-light.svg" alt="Listed on AgentScout (light)" width="220" height="54"><img src="badges/listed-dark.svg" alt="Listed on AgentScout (dark)" width="220" height="54"><p><b>Listed</b>: for any tool in the directory.</p></div>
-<div class="embed"><img src="badges/featured-light.svg" alt="Featured on AgentScout (light)" width="220" height="54"><img src="badges/featured-dark.svg" alt="Featured on AgentScout (dark)" width="220" height="54"><p><b>Featured</b>: for tools we've picked as featured.</p></div></div>
+<div class="embeds"><div class="embed"><img src="badges/listed-light.svg?v=20261230" alt="Listed on AgentScout (light)" width="220" height="54"><img src="badges/listed-dark.svg?v=20261230" alt="Listed on AgentScout (dark)" width="220" height="54"><p><b>Listed</b>: for any tool in the directory.</p></div>
+<div class="embed"><img src="badges/featured-light.svg?v=20261230" alt="Featured on AgentScout (light)" width="220" height="54"><img src="badges/featured-dark.svg?v=20261230" alt="Featured on AgentScout (dark)" width="220" height="54"><p><b>Featured</b>: for tools we've picked as featured.</p></div></div>
 {featured_generic(ex)}<h2 style="font-size:18px;margin:32px 0 8px">How to get your snippet</h2><ol><li>Find your tool in the <a href="./#directory">directory</a> and open its page.</li><li>Scroll to "Badge for makers" and copy the HTML or Markdown, in light or dark.</li><li>Paste it into your README, docs or site footer.</li></ol>
 <p>Not listed yet? <a href="https://github.com/Clampdown-web/agentscout/issues/new?labels=submission&amp;title=Tool%20submission%3A%20" target="_blank" rel="noopener noreferrer">Submit your tool</a>. Example from the {e(ex["name"])} page:</p>
 {badge_html(ex,"").replace('<a href="../badges.html">About badges</a>','')}
