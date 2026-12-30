@@ -57,7 +57,7 @@ a.bs-badge:hover{border-color:#a3e635;color:#ecfccb;text-decoration:none}
 .bs-card.neon-gold{border:2px solid #eab308;background:linear-gradient(160deg,rgba(234,179,8,.16),#141108 68%);box-shadow:0 0 24px rgba(234,179,8,.22),inset 0 0 16px rgba(234,179,8,.08)}
 .bs-card.neon-orange{border:2px solid #f97316;background:linear-gradient(160deg,rgba(249,115,22,.16),#150e08 68%);box-shadow:0 0 24px rgba(249,115,22,.22),inset 0 0 16px rgba(249,115,22,.08)}
 .bs-card.neon-red{border:2px solid #ef4444;background:linear-gradient(160deg,rgba(239,68,68,.16),#160b0b 68%);box-shadow:0 0 24px rgba(239,68,68,.22),inset 0 0 16px rgba(239,68,68,.08)}
-.bs-card.neon-custom{border:2px dashed rgba(168,85,247,.65);background:linear-gradient(160deg,rgba(168,85,247,.12),#110d18 68%)}
+.bs-card.neon-custom{border:1px solid var(--box-line);background:var(--card)}
 .bs-card-top{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;width:100%}
 .bs-price{font-size:26px;font-weight:800;color:#fff;letter-spacing:-.02em}
 .bs-price small{font-size:12px;font-weight:600;color:#d6d3d1;margin-left:4px}
@@ -93,7 +93,13 @@ a.bs-badge:hover{border-color:#a3e635;color:#ecfccb;text-decoration:none}
 .bs-hero,.bs-pick,.bs-all,.bs-card,.bs-bundle,.bs-faq,.bs-faq-item,.bs-notice,.bs-vid,.bs-badge{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
 .bs-hero h2,.bs-lead h1,.bs-pick h2,.bs-card h2,.bs-price,.bs-pick-price,.bs-bundle-copy h2,.bs-faq h2,.bs-faq-item h3,.bs-all>summary,.bs-manifest b{color:var(--text)}
 .bs-lead p,.bs-hero p,.bs-pick p,.bs-card p,.bs-bundle-copy p,.bs-faq-item p,.bs-list,.bs-manifest,.bs-pick-price small,.bs-price small,.bs-all-hint,.bs-builtby{color:var(--muted)}
-.bs-card.neon-lime,.bs-card.neon-gold,.bs-card.neon-orange,.bs-card.neon-red,.bs-card.neon-custom,.bs-pick-featured,.bs-bundle{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.bs-card.neon-lime,.bs-card.neon-gold,.bs-card.neon-orange,.bs-card.neon-red,.bs-pick-featured,.bs-bundle{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--line)}
+.bs-card.neon-custom{background:var(--card);box-shadow:var(--shadow);border:1px solid var(--box-line)}
+.bs-card.neon-custom .bs-price{color:#38bdf8}
+html[data-theme=light] .bs-card.neon-custom .bs-price{color:#0369a1}
+.bs-card.neon-custom .bs-tag{background:rgba(56,189,248,.16);border:1.5px solid #22d3ee;color:#22d3ee}
+html[data-theme=light] .bs-card.neon-custom .bs-tag{background:rgba(2,132,199,.10);border-color:#0284c7;color:#0369a1}
+.bs-card.neon-custom .bs-btn[href^="mailto:"]{background:linear-gradient(92deg,#818cf8,#38bdf8 55%,#22d3ee)!important;border-color:transparent!important;color:#0b1020!important}
 .bs-card.neon-lime,.bs-pick-featured{border-color:var(--accent)}
 .bs-compat-pill,.bs-tag,.bs-pick-kicker,.bs-notice{background:var(--accent-soft);color:var(--accent);border-color:transparent;box-shadow:none}
 .bs-btn,.bs-pick-buy,.bs-pick-featured .bs-pick-buy{background:var(--text)!important;color:var(--bg)!important;box-shadow:none!important;border:0}
@@ -287,11 +293,11 @@ def pages(t):
         f'</div></article>'
         # Expansion card: Request a Custom Bot / Next Bot Drop
         f'<article id="custom-bot-drop" class="bs-card neon-custom" data-bs-cat="all ops seo intel exec bundle" style="grid-column:1 / -1">'
-        f'<div class="bs-card-top"><span class="bs-price" style="color:#d8b4fe;font-size:20px">🚀 Next Bot Drop / Custom Bot Build</span><span class="bs-tag" style="background:rgba(168,85,247,.22);border:1.5px solid #22d3ee;color:#f3e8ff">New Bots Added Regularly</span></div>'
+        f'<div class="bs-card-top"><span class="bs-price" style="font-size:20px">🚀 Next Bot Drop / Custom Bot Build</span><span class="bs-tag">New Bots Added Regularly</span></div>'
         f'<h2>Need a Custom Pre-Trained AI Bot or Specialized Multi-Agent Team?</h2>'
         f'<p>We are expanding the AgentScout Bot Store with new domain-specific Grok Bots (GitHub PR Reviewer Bot, Founder Outbound CRM Bot, Beehiiv Newsletter Editor Bot, and Security Watchtower Bot). Want early access to the next drop or a custom-trained bot wired for your stack?</p>'
         f'<div class="bs-actions">'
-        f'<a class="bs-btn" href="mailto:support@agentscouthq.com?subject=Custom%20Bot%20Request%20%2F%20Next%20Bot%20Drop" style="background:rgba(168,85,247,.22);border:1.5px solid #22d3ee;color:#f3e8ff;flex:0 1 auto">Request a Custom Bot (support@agentscouthq.com) →</a>'
+        f'<a class="bs-btn" href="mailto:support@agentscouthq.com?subject=Custom%20Bot%20Request%20%2F%20Next%20Bot%20Drop" style="flex:0 1 auto">Request a Custom Bot (support@agentscouthq.com) →</a>'
         f'<a class="bs-btn" href="../bot-templates/#bt-featured" style="background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16);color:#e5e7eb;flex:0 1 auto">Browse {n_bt} Free Community Bot Templates →</a>'
         f'</div></article>'
         f'</div>'
