@@ -145,6 +145,32 @@ def paid_badge(slug):
     """Visible Sponsored badge for a tool with an active paid placement. Same label as the
     homepage/category card; tool-page badge styling (class "b", the existing badge span)."""
     return '<span class="b">Sponsored</span>' if slug in paid_featured_slugs() else ""
+def category_pin_slugs():
+    """Active $49/$99 placements. These may appear only as a labeled Sponsored slot."""
+    out=set()
+    try:
+        today=datetime.datetime.now(__import__("zoneinfo").ZoneInfo("America/Los_Angeles")).date().isoformat()
+        for f in json.load(open("featured.json")):
+            if not (isinstance(f,dict) and f.get("paid") and f.get("slug")): continue
+            if f.get("expires") and f["expires"]<today: continue
+            note=str(f.get("note") or "")
+            if "$49" in note or "$99" in note or "Category Pin" in note or "Sitewide Sponsor" in note:
+                out.add(f["slug"])
+    except Exception:
+        pass
+    return out
+def sponsored_slot_html(tools, depth="../", match=None):
+    """Separate Sponsored slot. Never inserted into an editorial ranked list."""
+    by={x["slug"]:x for x in tools}
+    rows=[]
+    for slug in sorted(category_pin_slugs()):
+        x=by.get(slug)
+        if not x: continue
+        if match and not match(x): continue
+        rows.append(f'<li><a href="{depth}tools/{e(slug)}.html">{e(x["name"])}</a> <span class="b">Sponsored</span></li>')
+    if not rows: return ""
+    return ('<aside class="sponsored-slot" aria-label="Sponsored"><p><b>Sponsored</b></p><ul>'
+            +"".join(rows)+'</ul><p class="disclose">Our rankings are never paid, and sponsored spots are always labeled.</p></aside>')
 # The keep list in data/index_keep_alternatives.json no longer decides indexability.
 # Alternatives pages stay in the sitemap (owner, Dec 2 2026, 1:26 PM PT).
 _KEPT_ALTS=None
@@ -796,7 +822,7 @@ def build(t):
 <div class="tablewrap"><table class="cmp"><thead><tr><th><span class="sr">Feature</span></th><th><a class="icol" href="../tools/{a}.html">{ico(A,"../","sm")}{e(A["name"])}</a>{sponsored_badge(a)}</th><th><a class="icol" href="../tools/{b}.html">{ico(Bt,"../","sm")}{e(Bt["name"])}</a>{sponsored_badge(b)}</th></tr></thead><tbody>{rows}
 <tr><th>Official site</th><td>{("The maker's site is no longer reachable" if str(A.get("link_status") or "").strip().lower()=="dead" else '<a href="'+e(A["url"])+'" target="_blank" rel="'+visit_rel(a)+'">Visit ↗</a>')}</td><td>{("The maker's site is no longer reachable" if str(Bt.get("link_status") or "").strip().lower()=="dead" else '<a href="'+e(Bt["url"])+'" target="_blank" rel="'+visit_rel(b)+'">Visit ↗</a>')}</td></tr></tbody></table></div>
 <p class="disclose">{"We don't run benchmarks. The recommendation below is based on the listing facts in this table, not on testing." if N else "We don't benchmark tools or rank one above the other here."} Check each official site for current pricing and features before you choose.</p>
-{faqh}{guide}{rel}<p style="margin-top:20px"><a href="./">← All comparisons</a></p></section>'''
+{faqh}{guide}{rel}{sponsored_slot_html(t, "../", lambda y, cats={A["category"],Bt["category"]}: y["category"] in cats)}<p class="disclose">Our rankings are never paid, and sponsored spots are always labeled.</p><p style="margin-top:20px"><a href="./">← All comparisons</a></p></section>'''
         ld={"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":title,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B},
             "about":[{"@type":"SoftwareApplication","name":x["name"],**({"url":x["url"]} if str(x.get("link_status") or "").strip().lower()!="dead" else {}),"applicationCategory":x["category"]} for x in (A,Bt)]},
             {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Compare","item":B+"compare/"},{"@type":"ListItem","position":3,"name":f"{A['name']} vs {Bt['name']}","item":canon}]}]}

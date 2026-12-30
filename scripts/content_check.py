@@ -313,6 +313,7 @@ def problems(root: Path | None = None) -> list[str]:
     connect = ROOT / "mcp" / "connect.html"
     if connect.is_file():
         text = _read(connect)
+        visible = TAG_RE.sub("", text)
         for needle in (
             "How to connect",
             "https://mcp.agentscouthq.com/mcp",
@@ -325,7 +326,8 @@ def problems(root: Path | None = None) -> list[str]:
             "Try this prompt",
             "id=\"how-to-connect\"",
         ):
-            if needle not in text:
+            hay = visible if needle in ("How to connect", "Try this prompt") else text
+            if needle not in hay:
                 bad.append(f"mcp/connect.html missing {needle}")
         if ("/mcp/" + "sse") in text:
             bad.append("mcp/connect.html still names the retired SSE path")
