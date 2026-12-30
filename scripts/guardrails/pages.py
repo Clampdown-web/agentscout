@@ -218,7 +218,7 @@ SOURCE_OUTPUTS = {
     "build_related.py": ("tools/",),
     "build_rich.py": ("tools/",),
     "build_reviews.py": ("tools/",),
-    "build_aeo.py": ("best/", "mcp/", "s/", "sitemap.xml"),
+    "build_aeo.py": ("best/", "mcp/", "s/", "sitemap.xml", "llms-full.txt", "llms.txt"),
     "build_lastmod.py": ("sitemap.xml",),
     "build_seo_follow.py": ("sitemap.xml", "tools/", "best/"),
     "build_aicite.py": ("mcp/", "sitemap.xml"),
@@ -340,6 +340,8 @@ def is_generated_output(path: str) -> bool:
         return True
     if rel.startswith("sitemap-") and rel.endswith(".xml") and "/" not in rel:
         return True  # section sitemaps (sitemap-tools.xml, ...) are generated output too
+    if rel in ("llms.txt", "llms-full.txt"):
+        return True  # build_aeo.py and build_extras.py write these published files
     return is_published_html(rel)
 
 

@@ -12,12 +12,13 @@ from agent_pack_catalog import AGENTS, PACK_TIERS, STRIPE, TIER_PILLS  # noqa: E
 
 OUT = ROOT / "data" / "outreach"
 FLAGSHIP = (
-    ("Operations / Monitoring Bot", 39, STRIPE["ops"]["url"], "Ops & Admin"),
-    ("SEO & AEO Growth Auditor Bot", 59, STRIPE["seo"]["url"], "Marketing"),
-    ("Market & Launch Intel Bot", 59, STRIPE["mkt"]["url"], "Sales"),
-    ("CEO Coordinator Bot", 69, STRIPE["ceo"]["url"], "Product"),
-    ("4-Bot Company-in-a-Box", 149, STRIPE["bundle"]["url"], "Bundle"),
+    ("Operations / Monitoring Bot", 39, STRIPE["ops"]["url"] + "?client_reference_id=ops-monitor", "Ops & Admin"),
+    ("SEO & AEO Growth Auditor Bot", 59, STRIPE["seo"]["url"] + "?client_reference_id=seo-aeo", "Marketing"),
+    ("Market & Launch Intel Bot", 59, STRIPE["mkt"]["url"] + "?client_reference_id=market-intel", "Sales"),
+    ("CEO Coordinator Bot", 69, STRIPE["ceo"]["url"] + "?client_reference_id=ceo-coordinator", "Product"),
+    ("4-Bot Company-in-a-Box", 149, STRIPE["bundle"]["url"] + "?client_reference_id=bundle-4", "Bundle"),
 )
+PICKER = "https://agentscouthq.com/bot-store/#ai-agent-packs"
 
 
 def _e(value: str) -> str:
@@ -26,7 +27,7 @@ def _e(value: str) -> str:
 
 def email_html() -> str:
     tiers = "".join(
-        f'<a href="{_e(row["url"])}" style="display:inline-block;margin:4px 6px 0 0;padding:6px 10px;border-radius:999px;background:#172033;color:#e0f2fe;border:1px solid #334155;font:700 12px/1.3 Arial,sans-serif;text-decoration:none">{_e(TIER_PILLS[row["count"]])} →</a>'
+        f'<a href="{_e(row["url"] + "?client_reference_id=all25" if row["count"] == 25 else PICKER)}" style="display:inline-block;margin:4px 6px 0 0;padding:6px 10px;border-radius:999px;background:#172033;color:#e0f2fe;border:1px solid #334155;font:700 12px/1.3 Arial,sans-serif;text-decoration:none">{_e(TIER_PILLS[row["count"]])} →</a>'
         for row in PACK_TIERS.values()
     )
     flagship = []
@@ -49,7 +50,7 @@ def email_html() -> str:
             f'<span style="color:#a1a1aa;font-weight:600">built by AgentScout</span></td>'
             f'<td style="padding:10px 8px;border-bottom:1px solid #243044;color:#93c5fd">{_e(agent["dept_short"])}</td>'
             f'<td style="padding:10px 8px;border-bottom:1px solid #243044;color:#d4d4d8">{_e(agent["promise"])}<br><span style="color:#e4e4e7">{_e(chips)}</span></td>'
-            f'<td style="padding:10px 8px;border-bottom:1px solid #243044;color:#fff"><a href="{_e(PACK_TIERS["tier_1"]["url"])}" style="color:#10b981;font-weight:700;text-decoration:none">$35 →</a></td>'
+            f'<td style="padding:10px 8px;border-bottom:1px solid #243044;color:#fff"><a href="{_e(PACK_TIERS["tier_1"]["url"] + "?client_reference_id=" + agent["slug"])}" style="color:#10b981;font-weight:700;text-decoration:none">$35 →</a></td>'
             "</tr>"
         )
     return f"""<section style="background:#0e1118;color:#e4e4e7;padding:20px;border-radius:18px;border:1px solid #334155;font-family:Arial,sans-serif">
