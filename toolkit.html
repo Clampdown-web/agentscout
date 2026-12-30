@@ -41,18 +41,8 @@ html[data-theme=dark] .tk-badge{background:rgba(56,189,248,.16);border-color:rgb
 .tk h2{font-size:clamp(22px,4vw,30px);margin:0 0 8px}
 .tk .tk-sub{display:block;color:var(--muted);margin:0 0 18px;line-height:1.55}
 .tk [hidden]{display:none!important}
-.tk-overlay[hidden]{display:none!important}
 .tk-video{background:var(--card);border:1px solid var(--box-line,rgba(56,189,248,.22));border-radius:20px;padding:16px}
 .tk-video video{display:block;width:100%;height:auto;border-radius:14px;background:#000;aspect-ratio:16/9}
-.tk-vrow{display:flex;flex-wrap:wrap;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
-.tk-expand{background:linear-gradient(92deg,#818cf8 0%,#38bdf8 55%,#22d3ee 100%);color:#0b1020;border:0;border-radius:14px;padding:15px 24px;font-size:16px;font-weight:800;cursor:pointer;min-height:52px}
-.tk-speed{font-weight:700;color:var(--text)}
-.tk-speed select{padding:10px;border-radius:10px;border:1px solid var(--box-line,rgba(56,189,248,.22));background:var(--card);color:var(--text)}
-.tk-overlay{position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,.94);display:none;align-items:center;justify-content:center;padding:12px;box-sizing:border-box}
-.tk-overlay.open{display:flex}
-.tk-overlay-inner{width:min(100%,1280px);max-height:100dvh}
-.tk-overlay video{width:100%;max-height:calc(100dvh - 76px);background:#000;border-radius:14px}
-.tk-close{display:block;margin:12px auto 0;background:#fff;color:#111;border:0;border-radius:12px;padding:13px 24px;font-weight:800;cursor:pointer;min-height:48px}
 .tk-tabs{display:flex;flex-wrap:wrap;gap:10px;margin-bottom:16px}
 .tk-tab{border:1px solid var(--box-line,rgba(56,189,248,.22));background:var(--card);color:var(--text);border-radius:999px;padding:12px 18px;font-weight:800;cursor:pointer;min-height:48px}
 .tk-tab[aria-selected=true]{background:linear-gradient(92deg,#818cf8 0%,#38bdf8 55%,#22d3ee 100%);color:#0b1020;border-color:transparent}
@@ -102,11 +92,6 @@ html[data-theme=light] .tk h2 .hl,html[data-theme=light] .tk-panel > .tk-fade > 
 <p class="tk-sub">See how the toolkit fits together, then expand it full screen on any device.</p>
 <div class="tk-video">
 <video id="tk-video" controls playsinline preload="metadata" src="assets/toolkit-explainer.mp4" poster="assets/toolkit-explainer-poster.jpg" aria-label="AgentScout Creator Toolkit explainer video"></video>
-<div class="tk-vrow">
-<button class="tk-expand" id="tk-expand" type="button">⛶ Expand Full Screen</button>
-<label class="tk-speed">Playback speed
-<select id="tk-speed"><option value="0.5">0.5×</option><option value="0.75">0.75×</option><option value="1" selected>1×</option><option value="1.25">1.25×</option><option value="1.5">1.5×</option><option value="2">2×</option></select></label>
-</div>
 </div>
 </section>
 
@@ -178,47 +163,9 @@ html[data-theme=light] .tk h2 .hl,html[data-theme=light] .tk-panel > .tk-fade > 
 </section>
 </div>
 
-<div class="tk-overlay" id="tk-overlay" role="dialog" aria-modal="true" aria-label="Toolkit explainer video, full screen" hidden>
-<div class="tk-overlay-inner">
-<video id="tk-video-big" controls playsinline preload="metadata" data-tk-video="assets/toolkit-explainer.mp4" poster="assets/toolkit-explainer-poster.jpg" aria-label="AgentScout Creator Toolkit explainer video, expanded"></video>
-<button class="tk-close" id="tk-close" type="button">Close full screen</button>
-</div>
-</div>
-
 <script>
 (function(){
 "use strict";
-var video=document.getElementById("tk-video"),big=document.getElementById("tk-video-big"),overlay=document.getElementById("tk-overlay");
-[video,big].forEach(function(v){if(v&&v.dataset.tkVideo)v.src=v.dataset.tkVideo;});
-var speed=document.getElementById("tk-speed");
-speed.addEventListener("change",function(){video.playbackRate=Number(speed.value);big.playbackRate=Number(speed.value);});
-function openBig(){
-  var wasTime=video.currentTime||0;
-  video.pause();
-  overlay.hidden=false;overlay.classList.add("open");
-  document.body.style.overflow="hidden";
-  big.currentTime=wasTime;big.playbackRate=Number(speed.value);
-  var p=big.play();if(p&&p.catch)p.catch(function(){});
-  var el=overlay;
-  if(el.requestFullscreen){var r=el.requestFullscreen();if(r&&r.catch)r.catch(function(){});}
-  else if(big.webkitEnterFullscreen){try{big.webkitEnterFullscreen();}catch(e){}}
-  document.getElementById("tk-close").focus();
-}
-function closeBig(){
-  if(!overlay.classList.contains("open"))return;
-  video.currentTime=big.currentTime||0;big.pause();
-  overlay.classList.remove("open");overlay.hidden=true;
-  document.body.style.overflow="";
-  if(document.fullscreenElement&&document.exitFullscreen){var ex=document.exitFullscreen();if(ex&&ex.catch)ex.catch(function(){});}
-  document.getElementById("tk-expand").focus();
-}
-document.addEventListener("fullscreenchange",function(){if(!document.fullscreenElement&&overlay.classList.contains("open"))closeBig();});
-big.addEventListener("webkitendfullscreen",function(){if(overlay.classList.contains("open"))closeBig();});
-document.getElementById("tk-expand").addEventListener("click",openBig);
-document.getElementById("tk-close").addEventListener("click",closeBig);
-overlay.addEventListener("click",function(e){if(e.target===overlay)closeBig();});
-document.addEventListener("keydown",function(e){if(e.key==="Escape"&&overlay.classList.contains("open"))closeBig();});
-
 var goals={
  x:{h:"Grow on X with a content engine",r:"Pair a content checker with 3D visuals and a ready bot pack, then post daily and measure what lands.",tools:[["AI Check","tools/ai-check.html","Check posts before they ship."],["MeshMyPic","tools/meshmypic.html","Eye-catching visuals from pictures."],["Tenured","tools/tenured.html","Agent help that sticks around."]],hub:["Browse the full directory →","./"]},
  apps:{h:"Ship apps faster with coding help",r:"Start with coding assistants, add a security pass, and keep the loop tight: spec, build, test, merge.",tools:[["Codeyy","tools/codeyy.html","Coding help for faster builds."],["Cilo","tools/cilo.html","Developer tooling for your stack."],["VamiThreat","tools/vamithreat.html","Security-minded checks before launch."]],hub:["Explore the Bot Store →","bot-store/"]},
