@@ -82,11 +82,13 @@ def split_words(inner):
 def choose_start(ws):
     """Index of the first word of the gradient phrase, or None for white only."""
     n = len(ws)
-    if n <= 1:
+    if n == 1:
+        return 0  # Dec 29 2026 (owner): one-word titles get the full gradient.
+    if n < 1:
         return None
     plain = " ".join(ws)
     # Dec 29 2026 (owner): short multi-word titles such as "Latest tools" and "Bot Store"
-    # get the gradient on the last word too. Only single-word titles stay white.
+    # get the gradient on the last word too. Single-word titles get the gradient on the whole word.
     start = None
     # Part after the last colon, when it is a short phrase (like "The AI Agent Directory").
     col = max(i for i, w in enumerate(ws) if w.endswith(":")) if any(w.endswith(":") for w in ws) else -1
@@ -118,7 +120,7 @@ def choose_start(ws):
                     k += 1
                 start = min(k + 1, n - 1)
     if start <= 0:
-        start = 1 if n > 1 else None
+        start = 0 if n == 1 else 1
     return start
 
 
@@ -199,8 +201,18 @@ def transform(rel, s):
     return head + rest
 
 
+ONE_WORD_CONVERTED = 0
+
+
+def _one_word_title(inner):
+    tokens, words = split_words(_strip_hl(FLAME.sub("", inner)))
+    return bool(words) and len(words) == 1
+
+
 def run(root="."):
+    global ONE_WORD_CONVERTED
     changed = 0
+    ONE_WORD_CONVERTED = 0
     for base, dirs, files in os.walk(root):
         dirs[:] = [d for d in dirs if d not in SKIP_DIRS and not d.startswith(".")]
         for name in files:
@@ -212,10 +224,16 @@ def run(root="."):
                 s = fh.read()
             t = transform(rel, s)
             if t != s:
+                body = s.find("<body")
+                rest = s[body:] if body >= 0 else s
+                m = H1.search(rest)
+                if m and _one_word_title(m.group(2)) and 'class="hl"' not in m.group(2):
+                    ONE_WORD_CONVERTED += 1
                 with open(full, "w", encoding="utf-8", newline="") as fh:
                     fh.write(t)
                 changed += 1
     print(f"page titles: homepage-style titles applied on {changed} pages")
+    print(f"page titles: one-word titles converted {ONE_WORD_CONVERTED}")
     return changed
 
 
