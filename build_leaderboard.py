@@ -99,7 +99,7 @@ def svg(n):
     w=max(200,int(len(txt)*7.4)+58)
     return (f'<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="54" viewBox="0 0 {w} 54" role="img" aria-label="{e(txt)}">'
             f'<rect x=".75" y=".75" width="{w-1.5}" height="52.5" rx="10" fill="#ffffff" stroke="url(#asborder)" stroke-width="1.5"/>'
-            f'<defs><linearGradient id="aslogo" gradientUnits="userSpaceOnUse" x1="14.5" y1="15.5" x2="34.5" y2="35.5"><stop offset="0" stop-color="#818cf8"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>'
+            f'<defs><linearGradient id="aslogo" gradientUnits="userSpaceOnUse" x1="14.5" y1="15.5" x2="34.5" y2="35.5"><stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>'
             f'<linearGradient id="asborder" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#818cf8"/><stop offset=".55" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient></defs>'
             f'<g transform="translate(10.5 11.5)"><circle cx="13.5" cy="13.5" r="7.5" fill="#2a4f86"/><circle cx="13.5" cy="13.5" r="9" fill="none" stroke="#111111" stroke-width="3"/><path d="M20.3 20.3L28 28" stroke="#111111" stroke-width="3.2" stroke-linecap="round"/><path d="M13.5 8.2Q14.2 12.8 18.8 13.5Q14.2 14.2 13.5 18.8Q12.8 14.2 8.2 13.5Q12.8 12.8 13.5 8.2Z" fill="url(#aslogo)"/></g>'
             f'<text x="50" y="22" font-family="Inter,Segoe UI,Arial,sans-serif" font-size="10.5" font-weight="600" letter-spacing=".08em" fill="#0369a1">{e(label)}</text>'

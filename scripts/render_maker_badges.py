@@ -16,8 +16,7 @@ BADGES = ROOT / "badges"
 LOGO = (
     '<defs>'
     '<linearGradient id="aslogo" gradientUnits="userSpaceOnUse" x1="14.5" y1="15.5" x2="34.5" y2="35.5">'
-    '<stop offset="0" stop-color="#818cf8"/><stop offset=".55" stop-color="#38bdf8"/>'
-    '<stop offset="1" stop-color="#22d3ee"/></linearGradient>'
+    '<stop offset="0" stop-color="#38bdf8"/><stop offset="1" stop-color="#22d3ee"/></linearGradient>'
     '<linearGradient id="asborder" x1="0" y1="0" x2="1" y2="0">'
     '<stop offset="0" stop-color="#818cf8"/><stop offset=".55" stop-color="#38bdf8"/>'
     '<stop offset="1" stop-color="#22d3ee"/></linearGradient>'
