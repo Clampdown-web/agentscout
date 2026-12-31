@@ -300,7 +300,10 @@ BAR_START, BAR_END = "<!--SPONSORBAR-START-->", "<!--SPONSORBAR-END-->"
 e = lambda x: html.escape(str(x or ""))
 
 def bar_html(sp, depth=""):
-    logo = f'<img src="{e(sp["logo"])}" alt="" width="20" height="20" style="border-radius:5px;flex:none">' if sp.get("logo") else ""
+    logo_src = str(sp.get("logo") or "")
+    if logo_src and not logo_src.startswith(("http://", "https://", "/", "data:")):
+        logo_src = depth + logo_src
+    logo = f'<img src="{e(logo_src)}" alt="" width="20" height="20" style="border-radius:5px;flex:none">' if logo_src else ""
     # Slim in-flow bar under the header, above the hero. Not fixed, so it stays clear of the
     # $39/mo top and bottom Sponsor Rails (sticky top tape + fixed bottom tape).
     return (f'{BAR_START}<div id="sponsorbar" role="complementary" aria-label="Sponsor" style="display:flex;align-items:center;gap:10px;'

@@ -208,6 +208,20 @@ class SponsorBarPlacementTest(unittest.TestCase):
         self.assertNotIn("bottom:12px", html)
         self.assertIn("border-bottom:1px solid var(--line)", html)
 
+    def test_nested_bar_logo_uses_page_depth(self):
+        html = build_sponsor.bar_html({
+            "name": "Example Sponsor",
+            "pitch": "Ships a useful agent",
+            "url": "https://example.com",
+            "logo": "assets/logos/pixeltable.png",
+        }, "../")
+        self.assertIn('src="../assets/logos/pixeltable.png"', html)
+        for page in ("videos/index.html", "bot-store/index.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            self.assertNotIn('src="assets/logos/pixeltable.png"', text)
+            if "pixeltable.png" in text:
+                self.assertIn('src="../assets/logos/pixeltable.png"', text)
+
     def test_apply_bar_inserts_after_nav(self):
         tmp = tempfile.TemporaryDirectory()
         self.addCleanup(tmp.cleanup)
