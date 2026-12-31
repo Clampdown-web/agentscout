@@ -104,7 +104,7 @@ PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
     # every tool page, and refuses (exit 1) unless the PR's diff to both
     # files is confined to that badge code. Anything else fails closed.
     "build_site.py": (
-        ["python3", "scripts/guardrails/proof_badges.py", "{base}", "{head}"],
+        ["python3", "scripts/guardrails/proof_site.py", "{base}", "{head}"],
         ["tools"],
     ),
     "build_extras.py": (
@@ -129,6 +129,13 @@ PROOF_COMMANDS: dict[str, tuple[list[str], list[str]]] = {
     "scripts/pack_pages.py": (
         ["python3", "scripts/guardrails/proof_pack_pages.py"],
         ["bot-store"],
+    ),
+    # A syntax-only build_videos.py fix must not rewrite videos/index.html.
+    # The committed page carries later sitewide copy, so a raw rebuild would
+    # change published text even when the guide cards are unchanged.
+    "build_videos.py": (
+        ["python3", "scripts/guardrails/proof_videos.py", "{base}", "{head}"],
+        ["videos", "sitemap.xml"],
     ),
 }
 PROOF_TIMEOUT_SECONDS = 300
