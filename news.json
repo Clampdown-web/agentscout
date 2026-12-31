@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-31T06:00:06Z",
+ "updated": "2026-12-31T12:19:22Z",
  "sources": [
   "TechCrunch",
   "The Verge",
@@ -9,29 +9,44 @@
  ],
  "items": [
   {
-   "title": "Cube Sandbox 1.0 Plans to Preserve AI Agent Workspaces Between Steps",
-   "source": "Unite.AI",
-   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSG5FSW4tbGV5VDNlVGxjZkZpRnpIMnZrektzSjVtQks1Y1V2RzQzeTNrYnNqSGtBYU5lazhvZFdHdm93dUw1bU4zTWduX3R4U3ByLWVQWW9adHZRSGFzTzI4UTVONWszZE9vR29saGRBWWRGRjJ3X3R2SmFNNVQzcEJjOXVJZFloZm9obzUzeV9sa3VW?oc=5",
-   "date": "2026-12-31T05:29:06Z",
+   "title": "Would You Use An AI Agent To Shop For A Car?",
+   "source": "GM Authority",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYjR1Vkp4bjBtN29xOTh0eFhoZmM0NEJMbm8wc1l1VmlPdlBjQ2JCaHY2dkpZU2E2bzZaYThISlVJOW1wNm5rWExzNGVINVBFQ1VGUnowLXVERE5EYUlZN2kyTDFhcFdxR0U5MmFhbFlxNVgxZ01rRldyd3dlVkoxS29sVFdDZjFX?oc=5",
+   "date": "2026-12-31T11:09:57Z",
    "tool": "agent",
-   "page": "news/2026/12/cube-sandbox-1-0-plans-to-preserve-ai-agent-workspaces-between-steps.html"
+   "page": "news/2026/12/would-you-use-an-ai-agent-to-shop-for-a-car.html"
   },
   {
-   "title": "Your AI agent just went rogue, and there’s probably no incident plan",
-   "source": "Help Net Security",
-   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE96VTNWYng5RVZJbDRmZ1J6NFBaVG1jUDh6MTFhempZUWRFS0ZMVm91R3hFbmJhNFlNeFVkV3k3ZXltbUVWLUM4czlNLUR1TzU4QWY5cmNyb0RFaGlneWhrTy0xUjB3elFjQkNsTGNiRkMyb2JEWTVHSw?oc=5",
-   "date": "2026-12-31T05:00:21Z",
-   "tool": "rogue",
-   "page": "news/2026/12/your-ai-agent-just-went-rogue-and-there-s-probably-no-incident-plan.html"
-  },
-  {
-   "title": "Mav opens an MCP server for insurance agencies",
-   "source": "Mav",
-   "url": "https://hiremav.com/blog/stop-using-ai-like-a-search-engine-manual-work-is-a-bug-episode-15",
-   "date": "2026-12-30T12:00:00Z",
+   "title": "OpenAI's Skydive lets an AI control a computer by voice in real time",
+   "source": "X",
+   "url": "https://x.com/i/trending/2137964227000455406",
+   "date": "2026-12-31T10:46:09Z",
    "tool": null,
-   "summary": "Mav released its official MCP server on December 30 so agency owners can ask questions across the data they already keep in Mav. The company describes it as a connector in Claude and a plugin in GPT and Gemini. The announcement says the internal tool had been used to check sales scripts, quoting time, and call transcripts. Setup instructions are published by Mav. The release is aimed at insurance agencies that want Mav beside the other systems they already use.",
-   "page": "news/2026/12/mav-opens-an-mcp-server-for-insurance-agencies.html"
+   "page": "news/2026/12/openais-skydive-lets-an-ai-control-a-computer-by-voice-in-real-time.html"
+  },
+  {
+   "title": "AI agents make 300 million daily tool calls and reshape software revenue",
+   "source": "X",
+   "url": "https://x.com/i/trending/2138407617856725282",
+   "date": "2026-12-30T22:57:13Z",
+   "tool": null,
+   "page": "news/2026/12/ai-agents-make-300-million-daily-tool-calls-and-reshape-software.html"
+  },
+  {
+   "title": "Hackers exploit a critical ByteDance UI-TARS AI agent flaw",
+   "source": "X",
+   "url": "https://x.com/i/trending/2137857229587906909",
+   "date": "2026-12-30T18:46:36Z",
+   "tool": null,
+   "page": "news/2026/12/hackers-exploit-a-critical-bytedance-ui-tars-ai-agent-flaw.html"
+  },
+  {
+   "title": "Google enables free app deployment for coding agents in AI Studio",
+   "source": "X",
+   "url": "https://x.com/i/trending/2137115271647134082",
+   "date": "2026-12-30T08:11:07Z",
+   "tool": null,
+   "page": "news/2026/12/google-enables-free-app-deployment-for-coding-agents-in-ai-studio.html"
   },
   {
    "title": "Google adds session forks and MCP apps to Antigravity",
@@ -41,15 +56,6 @@
    "tool": null,
    "summary": "Google announced four updates for Antigravity remote agents on December 29 for personal accounts. Remote agents run in Google-managed cloud and keep working after a browser closes. The updates include forking a running remote session into a new sandbox, interactive MCP apps in remote web chats, and two-way plugin sync between the desktop and web apps. An enhanced file viewer is also listed for the desktop app. Coverage notes that some of these pieces first appeared in a December 22 desktop changelog, and that December 29 is the announcement and availability date.",
    "page": "news/2026/12/google-adds-session-forks-and-mcp-apps-to-antigravity.html"
-  },
-  {
-   "title": "Callgeist launches a platform for portable MCP apps",
-   "source": "Get Ready for Agents",
-   "url": "https://www.getreadyforagents.com/news/callgeist-mcp-app-platform-launch/",
-   "date": "2026-12-29T18:00:00Z",
-   "tool": null,
-   "summary": "Callgeist released a platform that sits between MCP servers and several AI agents. Developers can build interactive applications that combine MCP tools and keep them available across Claude, ChatGPT, and other interfaces. The company says the platform encrypts server credentials and can hand a session from one agent to another. It also plans a marketplace for shareable MCP applications. The launch note is dated December 29, 2026.",
-   "page": "news/2026/12/callgeist-launches-a-platform-for-portable-mcp-apps.html"
   },
   {
    "title": "Tabi Connect brings freight pricing into Claude and ChatGPT",
@@ -68,15 +74,6 @@
    "tool": null,
    "summary": "OpenAI has released three customizable agents in its Agents API beta. One diagnoses a failed continuous integration run, one reviews a pull request, and one checks a code change for security regressions. Each agent uses a model, task instructions, and read-only GitHub tools, and returns a report grounded in logs and source files. The CI agent reads failed job logs, finds the first relevant error, and compares it with earlier runs. It can compare runs, but it cannot retry jobs or change code. The review agent compares a pull request with its merge base and looks for a caller and a test before treating a change as a bug. The security agent checks who can reach changed code and what extra access they could gain. Teams can override the model, instructions, and tools for a session without changing the published template.",
    "page": "news/2026/12/openai-releases-prebuilt-agents-for-ci-diagnosis-and-pull-request.html"
-  },
-  {
-   "title": "AWS previews Bedrock Managed Agents for OpenAI",
-   "source": "AWS",
-   "url": "https://aws.amazon.com/blogs/machine-learning/introducing-amazon-bedrock-managed-agents-for-openai-preview/",
-   "date": "2026-12-28T18:00:00Z",
-   "tool": null,
-   "summary": "Amazon Web Services has opened a preview of Bedrock Managed Agents for OpenAI. The service runs OpenAI's Codex agent loop on Amazon Bedrock, so a team does not have to host the loop, session storage, or context trimming itself. Inference and session state stay on Bedrock. Tools run on computing resources the customer controls, and existing AWS identity and permissions still apply. A session can last across many steps, and the example in the AWS post is an invoice checker that reviews a corrected invoice in the same session. Developers can give the agent instructions, skills, and tools exposed through MCP servers. The preview is aimed at long-running agent work where AWS runs the harness and the customer keeps control of tools and data.",
-   "page": "news/2026/12/aws-previews-bedrock-managed-agents-for-openai.html"
   }
  ]
 }

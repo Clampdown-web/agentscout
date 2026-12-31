@@ -199,6 +199,11 @@
   "name": "AcreScout",
   "pricing": "See site"
  },
+ "actas": {
+  "link": "OK",
+  "name": "ActAs",
+  "pricing": "Freemium"
+ },
  "actikidz": {
   "link": "OK",
   "name": "ActiKidz",
@@ -445,7 +450,7 @@
   "pricing": "See site"
  },
  "agent-services": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Agent Services",
   "pricing": "Usage-based"
  },
@@ -1475,7 +1480,7 @@
   "pricing": "Open source"
  },
  "arrakis": {
-  "link": "OK",
+  "link": "Error",
   "name": "Arrakis",
   "pricing": "See site"
  },
@@ -1973,6 +1978,11 @@
   "link": "OK",
   "name": "Bagel",
   "pricing": "Open source"
+ },
+ "baizhi-cloud-agent-toolkit": {
+  "link": "OK",
+  "name": "Baizhi Cloud Agent Toolkit",
+  "pricing": "Usage-based"
  },
  "bananacrystal-fx-rates-swaps-and-payments-in-140-currencies": {
   "link": "OK",
@@ -4670,7 +4680,7 @@
   "pricing": "See site"
  },
  "decispher": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Decispher",
   "pricing": "Freemium"
  },
@@ -4690,7 +4700,7 @@
   "pricing": "Freemium"
  },
  "deedarc-mcp-server": {
-  "link": "not checked",
+  "link": "OK",
   "name": "DeedArc MCP Server",
   "pricing": "Free"
  },
@@ -5355,7 +5365,7 @@
   "pricing": "See site"
  },
  "elek-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Elek MCP",
   "pricing": "Free"
  },
@@ -8314,6 +8324,11 @@
   "name": "InvestIQ",
   "pricing": "See site"
  },
+ "investorcontactdb": {
+  "link": "OK",
+  "name": "InvestorContactDB",
+  "pricing": "Freemium"
+ },
  "invisible-playwright-mcp": {
   "link": "OK",
   "name": "Invisible_Playwright_Mcp",
@@ -8373,6 +8388,11 @@
   "link": "OK",
   "name": "IPLocate",
   "pricing": "See site"
+ },
+ "ipwho-org-ip-geolocation-api-mcp-server": {
+  "link": "OK",
+  "name": "IPWho.org IP Geolocation API MCP Server",
+  "pricing": "Freemium"
  },
  "iqfluence": {
   "link": "OK",
@@ -12255,7 +12275,7 @@
   "pricing": "See site"
  },
  "onlinestoredata": {
-  "link": "not checked",
+  "link": "OK",
   "name": "OnlineStoreData",
   "pricing": "Freemium"
  },
@@ -12909,6 +12929,11 @@
   "name": "PartForge",
   "pricing": "See site"
  },
+ "passport-architect-mcp": {
+  "link": "OK",
+  "name": "Passport Architect MCP",
+  "pricing": "Free"
+ },
  "passport-sorted-passport-visa-photo-rules": {
   "link": "OK",
   "name": "Passport Sorted: passport & visa photo rules",
@@ -13348,6 +13373,11 @@
   "link": "OK",
   "name": "Ploti",
   "pricing": "See site"
+ },
+ "plugmann": {
+  "link": "OK",
+  "name": "Plugmann",
+  "pricing": "Free"
  },
  "plumbdraft": {
   "link": "OK",
@@ -14830,7 +14860,7 @@
   "pricing": "See site"
  },
  "ripey": {
-  "link": "OK",
+  "link": "Error",
   "name": "Ripey",
   "pricing": "See site"
  },
@@ -15239,6 +15269,11 @@
   "name": "SEOmatic",
   "pricing": "Open source"
  },
+ "seonix": {
+  "link": "OK",
+  "name": "Seonix",
+  "pricing": "Freemium"
+ },
  "serena": {
   "link": "OK",
   "name": "Serena",
@@ -15305,7 +15340,7 @@
   "pricing": "Open source"
  },
  "shopblips-mcp": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Shopblips MCP",
   "pricing": "Freemium"
  },
@@ -15333,6 +15368,11 @@
   "link": "OK",
   "name": "Sickslip Verify",
   "pricing": "See site"
+ },
+ "siftingio-hosted-market-data-connector": {
+  "link": "OK",
+  "name": "SiftingIO hosted market data connector",
+  "pricing": "Freemium"
  },
  "signal-by-stackenhance": {
   "link": "OK",
@@ -15464,6 +15504,11 @@
   "name": "Snipzr",
   "pricing": "Open source"
  },
+ "snowball-analytics-mcp": {
+  "link": "OK",
+  "name": "Snowball Analytics MCP",
+  "pricing": "Freemium"
+ },
  "social-fetch": {
   "link": "OK",
   "name": "Social Fetch",
@@ -15565,7 +15610,7 @@
   "pricing": "Open source"
  },
  "spronta": {
-  "link": "not checked",
+  "link": "OK",
   "name": "Spronta",
   "pricing": "Freemium"
  },
@@ -16519,6 +16564,11 @@
   "name": "Workspace369",
   "pricing": "Open source"
  },
+ "worktrail": {
+  "link": "OK",
+  "name": "Worktrail",
+  "pricing": "Free"
+ },
  "wp-quick-tools-ai-connector": {
   "link": "OK",
   "name": "WP Quick Tools AI Connector",
@@ -16555,7 +16605,7 @@
   "pricing": "Open source"
  },
  "x711io-universal-gas-station-market-and-intelligence": {
-  "link": "Error",
+  "link": "OK",
   "name": "X711Io Universal Gas Station Market And Intelligence",
   "pricing": "See site"
  },
