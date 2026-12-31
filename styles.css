@@ -582,7 +582,7 @@ nav .links .navpills .npill,nav .links .navpills a.navmcp .mcppill,nav .links .n
 nav .links .navpills .npico,nav .links .navpills a.navsp .npico,nav .links .navpills a.navmcp .mcpico{display:block}
 @media(max-width:1023px){nav .links .navpills{flex:1 0 100%;width:100%}nav .links>a.btn.primary{margin-left:auto;margin-right:auto}}
 .sp-eyebrow.npill,.hms-copy>.npill{display:inline-flex;align-items:center;gap:5px;padding:4px 12px;border-radius:999px;font-size:12.5px;font-weight:700;letter-spacing:.01em;margin-bottom:8px;max-width:100%;white-space:normal;line-height:1.35}
-.pkg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 14px;align-items:stretch}
+.pkg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin:18px 0 14px;align-items:start}
 @media(max-width:780px){.pkg-grid{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:640px){.pkg-grid{margin-right:calc(56px + env(safe-area-inset-right))}}
 .pkg-card{display:flex;flex-direction:column;justify-content:space-between;padding:20px 18px;border-radius:16px;border:1.5px solid var(--box-line);background:var(--card);position:relative;overflow:hidden;transition:transform .15s,box-shadow .15s;min-width:0}
@@ -1300,7 +1300,7 @@ nav.sitenav::before{content:"";position:absolute;inset:0;z-index:-1;pointer-even
 .layout .mainc .cats{grid-template-columns:repeat(auto-fill,minmax(180px,1fr))}
 @media(max-width:560px){.layout .mainc .cats{grid-template-columns:repeat(2,minmax(0,1fr))}}
 .rank .row p{display:-webkit-box;-webkit-line-clamp:3;line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
-@media(max-width:560px){table.cmp{min-width:0;table-layout:fixed;font-size:13.5px}table.cmp th,table.cmp td{padding:8px 6px;overflow-wrap:break-word}table.cmp thead th:first-child,table.cmp tbody th{width:26%}table.cmp a.icol{display:inline;max-width:100%;min-width:0;white-space:normal;overflow-wrap:anywhere}table.cmp a.icol .ico{display:inline-grid;vertical-align:middle;margin-right:8px}}
+@media(max-width:560px){table.cmp{min-width:0;table-layout:fixed;font-size:13.5px}table.cmp th,table.cmp td{padding:8px 6px;overflow-wrap:break-word;word-break:normal}table.cmp thead th:first-child,table.cmp tbody th{width:26%}table.cmp a.icol{display:inline;max-width:100%;min-width:0;white-space:normal;overflow-wrap:break-word;word-break:normal}table.cmp a.icol .ico{display:inline-grid;vertical-align:middle;margin-right:8px}table.cmp td:last-child{white-space:nowrap}}
 .badges .b{white-space:nowrap}
 .sheet .mcp-row>.b,.sheet .mcp-row>.muted{white-space:nowrap}
 .rstat span{overflow-wrap:normal}

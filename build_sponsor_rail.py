@@ -34,7 +34,7 @@ RAIL_CSS = """    #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#
     .rail-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
     .rail-slot-name{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text);min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
     .rail-slot-name img{width:20px;height:20px;border-radius:4px;flex-shrink:0}
-    .rail-slot-state{margin:auto 0 0}
+    .rail-slot-state{margin:4px 0 0}
     .rail-steps{color:var(--muted);margin:0 0 18px;padding-left:20px}
     .rail-steps li{margin:0 0 6px}
     .rail-signup h3,.rail-policy h3{font-size:clamp(19px,3vw,24px);margin:26px 0 8px;color:var(--text)}

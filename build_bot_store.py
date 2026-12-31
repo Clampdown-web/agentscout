@@ -90,7 +90,10 @@ a.bs-badge:hover{border-color:#a3e635;color:#ecfccb;text-decoration:none}
   .bs-grid,.bs-faq-grid{grid-template-columns:1fr}
   .bs-hero,.bs-bundle,.bs-faq{padding:16px}
   .bs-btn{width:100%}
+  .bs-pick p,.bs-card p,.bs-manifest,.bs-price small,.bs-pick-price small,.bs-lead p{font-size:14px;line-height:1.45}
+  .bs-pick,.bs-card{padding:16px 14px}
 }
+@media(min-width:781px){.crumb{margin-top:12px}.bs-lead{margin-top:8px}}
 /* Phase 3 calm: same products, no neon glow */
 .bs-hero,.bs-pick,.bs-all,.bs-card,.bs-bundle,.bs-faq,.bs-faq-item,.bs-notice,.bs-vid,.bs-badge{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
 .bs-hero h2,.bs-lead h1,.bs-pick h2,.bs-card h2,.bs-price,.bs-pick-price,.bs-bundle-copy h2,.bs-faq h2,.bs-faq-item h3,.bs-all>summary,.bs-manifest b{color:var(--text)}
