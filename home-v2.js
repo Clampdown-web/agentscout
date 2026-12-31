@@ -200,6 +200,11 @@
     ranked.sort(function(a,b){return b[1]-a[1]||newest(a[0],b[0])});
     return ranked.map(function(x){return x[0]});
   }
+  function markAskOverflow(){
+    var ans=document.getElementById("ask-ans");
+    if(!ans) return;
+    ans.classList.toggle("is-overflow", ans.scrollHeight>ans.clientHeight+1);
+  }
   function renderAsk(q, matches, answer, ai){
     var ans=document.getElementById("ask-ans");
     if(!ans) return;
@@ -213,12 +218,14 @@
     var label=ai?"AI answer · picks come from our directory":"Top matches";
     var text=answer?'<p>'+esc(answer)+'</p>':"";
     ans.innerHTML='<p class="ans-k">'+label+'</p>'+text+empty+'<div class="ans-cards">'+cards+'</div><a class="browse-all" href="#directory">Or browse all tools →</a>';
+    markAskOverflow();
   }
   function renderAskLoading(){
     var ans=document.getElementById("ask-ans");
     if(!ans) return;
     ans.hidden=false;
     ans.innerHTML='<p class="ans-k">Ask AgentScout</p><p class="ask-load">Looking through the directory…</p>';
+    markAskOverflow();
   }
   function runAsk(q){
     q=String(q||"").trim().slice(0,300);

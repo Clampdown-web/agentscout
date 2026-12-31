@@ -449,24 +449,24 @@ def feed_html(tools, featured, reviews, home, metrics, bar):
 
 
 def ensure_assets(page):
-    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612311930', page)
-    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612311930', page)
+    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612311945', page)
+    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612311945', page)
     if 'href="home-v2.css' not in page:
         needle = '<link rel="stylesheet" href="home-mobile.css?v='
         if needle in page:
             page = page.replace(
                 needle,
-                '<link rel="stylesheet" href="home-v2.css?v=202612311930">' + needle,
+                '<link rel="stylesheet" href="home-v2.css?v=202612311945">' + needle,
                 1,
             )
         else:
             page = page.replace(
                 "</head>",
-                '<link rel="stylesheet" href="home-v2.css?v=202612311930"></head>',
+                '<link rel="stylesheet" href="home-v2.css?v=202612311945"></head>',
                 1,
             )
     if "home-v2.js" not in page:
-        page = page.replace("</body>", '<script src="home-v2.js?v=202612311930" defer></script></body>', 1)
+        page = page.replace("</body>", '<script src="home-v2.js?v=202612311945" defer></script></body>', 1)
     if '<body class="home">' in page:
         page = page.replace('<body class="home">', '<body class="home home-v2">', 1)
     elif 'class="home home-v2"' not in page and 'class="home"' in page:
