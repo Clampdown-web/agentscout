@@ -49,7 +49,7 @@ a.bs-badge:hover{border-color:#a3e635;color:#ecfccb;text-decoration:none}
 .bs-vid video{display:block;width:100%;height:auto;max-width:100%}
 .bs-filters{display:flex;flex-wrap:wrap;gap:8px;margin:0 0 20px;align-items:center}
 .bs-fbtn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:8px 14px;border-radius:10px;font-size:13px;font-weight:700;border:1.5px solid rgba(255,255,255,.16);background:#121318;color:#e5e7eb;cursor:pointer;transition:all .15s}
-.bs-fbtn:hover,.bs-fbtn[aria-pressed="true"]{background:rgba(132,204,22,.2);border-color:#a3e635;color:#ecfccb;box-shadow:0 0 14px rgba(132,204,22,.3)}
+.bs-fbtn:hover{border-color:#38bdf8}.bs-fbtn[aria-pressed="true"]{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12);box-shadow:none}html[data-theme=dark] .bs-fbtn[aria-pressed="true"]{color:#f8fafc;background:#102033}
 .bs-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px;margin-bottom:18px}
 .bs-card{padding:22px 20px;border-radius:15px;background:#14110b;border:1.5px solid rgba(245,158,11,.32);display:flex;flex-direction:column;justify-content:space-between;align-items:center;text-align:center;gap:12px;position:relative;overflow:hidden;box-sizing:border-box;min-width:0}
 .bs-card>div{width:100%;display:flex;flex-direction:column;align-items:center;text-align:center}
@@ -112,7 +112,7 @@ html[data-theme=light] .bs-card.neon-custom .bs-tag{background:rgba(2,132,199,.1
 html[data-theme=dark] .bs-hero img.aswm,html[data-theme=dark] .bs-card img.aswm,html[data-theme=dark] .bs-bundle img.aswm{filter:invert(1) hue-rotate(180deg)}
 .bs-all>summary::after{color:var(--bg);background:var(--text)}
 .bs-fbtn{background:var(--card);color:var(--text);border-color:var(--line);box-shadow:none}
-.bs-fbtn:hover,.bs-fbtn[aria-pressed="true"]{background:var(--text);color:var(--bg);border-color:var(--text);box-shadow:none}
+.bs-fbtn:hover{border-color:#38bdf8}.bs-fbtn[aria-pressed="true"]{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12);box-shadow:none}html[data-theme=dark] .bs-fbtn[aria-pressed="true"]{color:#f8fafc;background:#102033}
 .bs-faq-item a,.bs-notice a,a.bs-badge:hover{color:var(--accent);border-color:var(--accent)}
 .bs-vid{background:var(--soft)}
 .bs-compat-line{background:var(--soft);color:var(--muted);border-color:var(--line)}

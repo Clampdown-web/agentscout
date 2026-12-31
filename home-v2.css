@@ -20,7 +20,8 @@ html[data-theme=light] .ask-box input,html[data-theme=light] .ask-box input::pla
 .ask-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .ask-chips button{border:1px solid var(--line,#2A2F3A);background:var(--card,#171A22);border-radius:999px;padding:3px 7px;font:inherit;font-size:11px;color:var(--muted,#c9d4e3);line-height:1.15;cursor:pointer;white-space:nowrap}
 .feed-chips button{border:1px solid var(--line,#2A2F3A);background:var(--card,#171A22);border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;color:var(--muted,#c9d4e3);line-height:1.2;cursor:pointer}
-.ask-chips button.on,.feed-chips button.on{border-color:transparent;color:#041018;background:linear-gradient(92deg,#818cf8,#38bdf8 55%,#22d3ee)}
+.ask-chips button.on,.feed-chips button.on{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12)}
+html[data-theme=dark] .ask-chips button.on,html[data-theme=dark] .feed-chips button.on{color:#f8fafc;background:#102033}
 html[data-theme=light] body.home.home-v2 header.hero,
 html[data-theme=light] body.home.home-v2 #new-today{background:var(--bg,#fff);background-image:none}
 html[data-theme=light] body.home.home-v2 header.hero .eyebrow{
@@ -169,10 +170,20 @@ html body.home.home-v2 .hero-scout .hs-glow{inset:0}
     max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
     gap:24px;align-items:stretch;padding-bottom:18px;
   }
-  html body.home.home-v2 #ask-agentscout{align-self:stretch;display:flex;flex-direction:column;height:100%;box-sizing:border-box}
+  html body.home.home-v2 #ask-agentscout{align-self:stretch;display:flex;flex-direction:column;height:0;min-height:100%;box-sizing:border-box;overflow:hidden;padding:6px 10px}
+  html body.home.home-v2 #ask-agentscout .ask-label{margin-bottom:4px}
+  html body.home.home-v2 #ask-agentscout .ask-box{padding:4px 6px 4px 10px}
+  html body.home.home-v2 #ask-agentscout .ask-go{width:32px;height:32px}
+  html body.home.home-v2 #ask-agentscout .ask-chips{margin-top:4px;gap:4px}
+  html body.home.home-v2 #ask-agentscout .ask-chips button{min-height:26px;height:26px;padding:2px 8px}
   html body.home.home-v2 #ask-agentscout .ans{
-    flex:0 0 auto;height:210px;max-height:210px;overflow-y:auto;box-sizing:border-box;
+    flex:1 1 auto;min-height:0;height:auto;max-height:none;overflow-y:auto;box-sizing:border-box;
+    margin-top:4px;padding-top:4px;
   }
+  html body.home.home-v2 #ask-agentscout .ans-k{margin-bottom:4px}
+  html body.home.home-v2 #ask-agentscout .ans p{margin-bottom:4px}
+  html body.home.home-v2 #ask-agentscout .ac{padding:4px 7px}
+  html body.home.home-v2 #ask-agentscout .browse-all{margin-top:4px}
   html body.home.home-v2 #ask-agentscout .ans.is-overflow{
     -webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 28px),transparent 100%);
     mask-image:linear-gradient(#000 0,#000 calc(100% - 28px),transparent 100%);
@@ -186,7 +197,7 @@ html body.home.home-v2 .hero-scout .hs-glow{inset:0}
     background:var(--bg,#fff);
     border-top:1px solid var(--line,#E6E8EC);
   }
-  html body.home.home-v2 .hero-top{display:flex;flex-direction:column;align-items:stretch;gap:14px}
+  html body.home.home-v2 .hero-top{display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:22px}
   html body.home.home-v2 .hero h1{font-size:42px;line-height:1.08;margin:8px 0}
   html body.home.home-v2 .hero .lede{margin:0;font-size:16px}
   html body.home.home-v2 .hero-top>.hero-stats{flex:none;width:100%;box-sizing:border-box}

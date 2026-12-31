@@ -114,6 +114,8 @@ body.home #nlblock,body.home #services,body.home #featlist,body.home #about-dire
 .card.tile .ico{flex-basis:44px;width:44px;height:44px;border-radius:12px}
 .card.tile:hover,.card.tile:focus-within{transform:translateY(-1px);box-shadow:0 8px 20px rgba(56,189,248,.10);border-color:var(--accent)}
 .chip{height:32px;padding:0 12px}
+.chip.on{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12)}
+html[data-theme=dark] .chip.on{color:#f8fafc;background:#102033}
 .btn{border-radius:10px;font-weight:600}
 .btn.primary{background:#0284c7;color:#fff;border-color:#0284c7}
 .btn.primary:hover{opacity:.92;background:#0284c7;color:#fff;border-color:#0284c7}

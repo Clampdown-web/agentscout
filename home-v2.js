@@ -332,6 +332,8 @@
   }
   state.prev=lastVisitPrev();
   bindAsk();
+  markAskOverflow();
+  addEventListener("resize", markAskOverflow);
   Promise.all([
     fetch("tools.json").then(function(r){return r.ok?r.json():[]}),
     fetch("data/link_health.json").then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
