@@ -486,7 +486,14 @@ def template_count_problems(root: Path) -> list[str]:
         state = json.loads(state_path.read_text(encoding="utf-8"))
     except json.JSONDecodeError as exc:
         return [f"anim_state.json is not valid JSON ({exc})"]
-    rows = len(re.findall(r'<li class="bt-row"', page))
+    # Count the hub and any follow-on pages. Do not import the site builder:
+    # this audit also runs with only scripts/ on sys.path.
+    hub_dir = root / "bot-templates"
+    pages = [hub_dir / "index.html", *sorted(hub_dir.glob("page-*.html"))]
+    rows = 0
+    for path in pages:
+        if path.is_file():
+            rows += len(re.findall(r'<li class="bt-row"', path.read_text(encoding="utf-8", errors="replace")))
     expected = state.get("bot_templates")
     if expected != rows:
         return [f"bot-templates rows {rows} != anim_state bot_templates {expected}"]

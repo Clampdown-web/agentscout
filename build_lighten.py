@@ -101,7 +101,70 @@ def leaderboard(names):
     s,nl=_linklist(s,removed,names,"More ranked tools (shown when you filter by category)")
     import build_leaderboard
     s=build_leaderboard.place_directory_badges(s)
+    s=_defer_leaderboard_rows(s)
     open(f,"w").write(_common(s)); print(f"lighten: leaderboard: {len(removed)} filter-only rows deferred to leaderboard/extra.json, {nl} text links kept")
+
+
+LB_INITIAL = 12  # first paint: one pager page of rows; the rest load on demand
+
+
+def _defer_leaderboard_rows(s):
+    """Keep the first screen of each ranking in HTML. Later rows load on demand.
+
+    Every deferred tool stays linked in a plain list so the ranking is still
+    crawlable before the extra rows are inserted.
+    """
+    more = {}
+    links = []
+
+    def panel(m):
+        pid = m.group(1)
+        body = m.group(2)
+        rows = list(re.finditer(r'<li class="lbr[^"]*"[^>]*>.*?</li>', body, re.S))
+        if len(rows) <= LB_INITIAL:
+            return m.group(0)
+        keep = rows[:LB_INITIAL]
+        rest = rows[LB_INITIAL:]
+        more[pid] = [r.group(0) for r in rest]
+        for r in rest:
+            sm = re.search(r'href="\.\./tools/([a-z0-9-]+)\.html"', r.group(0))
+            nm = re.search(r"<b>(.*?)</b>", r.group(0))
+            if sm:
+                links.append((pid, sm.group(1), nm.group(1) if nm else sm.group(1)))
+        # Drop deferred rows from the list, leaving the first screen in place.
+        cut = keep[-1].end()
+        new_body = body[:cut] + re.sub(r'<li class="lbr[^"]*"[^>]*>.*?</li>', "", body[cut:], flags=re.S)
+        if 'id="lb-more"' not in new_body:
+            new_body += '<p class="lb-morewrap"><button type="button" class="btn" id="lb-more-%s">Show more rankings</button></p>' % pid
+        return m.group(0).replace(body, new_body)
+
+    s = re.sub(r'<section role="tabpanel" id="(lb-[a-z]+)"[^>]*>(.*?)</section>', panel, s, flags=re.S)
+    if not more:
+        return s
+    json.dump(more, open("leaderboard/more.json", "w"), ensure_ascii=False, separators=(",", ":"))
+    if links and "<!--lt:lbmore-->" not in s:
+        items = "".join(
+            f'<li><a href="../tools/{slug}.html">{name}</a></li>' for _pid, slug, name in links
+        )
+        block = (
+            '<!--lt:lbmore--><section class="lb-all" style="margin:20px 0 0"><h2 style="font-size:16px;margin:0 0 8px">All ranked tools</h2>'
+            f'<ul class="linkpile">{items}</ul></section><!--/lt:lbmore-->'
+        )
+        s = s.replace("</main>", block + "</main>", 1)
+    js = (
+        '<script>(function(){var loaded=0;function load(done){if(loaded){done&&done();return}loaded=1;'
+        'fetch("more.json",{cache:"no-cache"}).then(function(r){return r.json()}).then(function(J){'
+        'Object.keys(J).forEach(function(k){var o=document.querySelector("#"+k+" ol.lbl");if(!o)return;'
+        'o.insertAdjacentHTML("beforeend",J[k].join(""));var b=document.getElementById("lb-more-"+k);if(b)b.remove()});'
+        'done&&done()}).catch(function(){loaded=0})}'
+        'document.querySelectorAll("[id^=lb-more-]").forEach(function(b){b.addEventListener("click",function(){load()})});'
+        'var c=document.getElementById("lbctl");if(c)c.addEventListener("change",function(){load(function(){var s=document.getElementById("lbcat");if(s)s.dispatchEvent(new Event("change"))})},true);'
+        '})();</script>'
+    )
+    if "<!--lt:lbmorejs-->" not in s:
+        s = s.replace("</body>", "<!--lt:lbmorejs-->" + js + "</body>", 1)
+    print(f"lighten: leaderboard kept {LB_INITIAL} rows per list, deferred {sum(len(v) for v in more.values())} rows")
+    return s
 def shrink_heavy(f, names):
     """Pages already past the byte budget: drop the logo list, trim JSON-LD, paginate the rest."""
     if not os.path.exists(f) or os.path.getsize(f)<=HEAVY: return

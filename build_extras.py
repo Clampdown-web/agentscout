@@ -820,7 +820,7 @@ def build(t):
 <section class="calm"><h1 style="text-align:left">{e(h1)}</h1>
 <p class="lede" style="margin-left:0;text-align:left">{f"Two closely related {e(A['category'])} tools" if A["category"]==Bt["category"] else f"A {e(A['category'])} tool and a {e(Bt['category'])} tool that overlap"}, side by side. Everything here comes from our directory listing; pricing is as each maker states it. {e(sh)}</p>
 <div class="tablewrap"><table class="cmp"><thead><tr><th><span class="sr">Feature</span></th><th><a class="icol" href="../tools/{a}.html">{ico(A,"../","sm")}{e(A["name"])}</a>{sponsored_badge(a)}</th><th><a class="icol" href="../tools/{b}.html">{ico(Bt,"../","sm")}{e(Bt["name"])}</a>{sponsored_badge(b)}</th></tr></thead><tbody>{rows}
-<tr><th>Official site</th><td>{("The maker's site is no longer reachable" if str(A.get("link_status") or "").strip().lower()=="dead" else '<a href="'+e(A["url"])+'" target="_blank" rel="'+visit_rel(a)+'">Visit ↗</a>')}</td><td>{("The maker's site is no longer reachable" if str(Bt.get("link_status") or "").strip().lower()=="dead" else '<a href="'+e(Bt["url"])+'" target="_blank" rel="'+visit_rel(b)+'">Visit ↗</a>')}</td></tr></tbody></table></div>
+<tr><th>Official site</th><td>{_compare_visit(A, a)}</td><td>{_compare_visit(Bt, b)}</td></tr></tbody></table></div>
 <p class="disclose">{"We don't run benchmarks. The recommendation below is based on the listing facts in this table, not on testing." if N else "We don't benchmark tools or rank one above the other here."} Check each official site for current pricing and features before you choose.</p>
 {faqh}{guide}{rel}{sponsored_slot_html(t, "../", lambda y, cats={A["category"],Bt["category"]}: y["category"] in cats)}<p class="disclose">Our rankings are never paid, and sponsored spots are always labeled.</p><p style="margin-top:20px"><a href="./">← All comparisons</a></p></section>'''
         ld={"@context":"https://schema.org","@graph":[{"@type":"WebPage","name":title,"description":desc,"url":canon,"isPartOf":{"@type":"WebSite","name":"AgentScout","url":B},
@@ -1015,6 +1015,18 @@ def _mrr():
     if p not in sys.path: sys.path.insert(0,p)
     import mcp_response_rate as mrr
     return mrr
+def _compare_visit(tool, slug):
+    """Hide the compare Visit link when the listing is dead or repeatedly unreachable."""
+    dead = str(tool.get("link_status") or "").strip().lower() == "dead"
+    try:
+        unavail = _link_health().is_unavailable_slug(slug)
+    except Exception:
+        unavail = False
+    if dead or unavail:
+        return "Site currently unreachable."
+    return '<a href="' + e(tool["url"]) + '" target="_blank" rel="' + visit_rel(slug) + '">Visit ↗</a>'
+
+
 def _link_health():
     import sys
     from pathlib import Path

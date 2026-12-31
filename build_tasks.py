@@ -1343,7 +1343,7 @@ def sitewide(t):
                 s=s.replace("<!--MAKERS-END-->","<!--MAKERS-END-->"+open("data/bt-strip.inc").read(),1)
                 # live template count from the built list page (Oct 21 2026: was hardcoded "See all 32")
                 if os.path.exists("bot-templates/index.html"):
-                    _n=len(re.findall(r'<li class="bt-row" ',open("bot-templates/index.html").read()))
+                    _n=__import__("build_bot_templates").live_bot_template_count()
                     if _n: s=re.sub(r'(<a href="bot-templates/">See all )\d+( →</a>)',lambda mm:mm.group(1)+str(_n)+mm.group(2),s,count=1)
         # Free-tools hub in the main nav, once, directly after Image Gen.
         # The whole <nav> is the guard. .*?</div> on .links stops inside .navscroll-text and
