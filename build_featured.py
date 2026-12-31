@@ -64,9 +64,13 @@ def _default_scope(x,f):
     if f.get("paid") and _amount(f)<49: return ["new",cat]
     if f.get("paid") and _amount(f)>=49: return ["homepage","new",cat]
     return ["homepage",cat]
-def _home_ok(f):
-    """Homepage Featured Makers is reserved for $49 and $99 paid placements."""
-    return bool(f.get("paid")) and _amount(f)>=49
+def _home_ok(f, scope=None):
+    """Homepage Featured is reserved for $49 and $99, unless a paid entry
+    explicitly asks for homepage scope. Earlier $15 Fast-Track placements,
+    including TestMu Embody in PR #410, used that explicit homepage scope."""
+    if bool(f.get("paid")) and _amount(f)>=49:
+        return True
+    return bool(f.get("paid")) and bool(scope) and "homepage" in scope
 def _new_ok(f,scope):
     """Latest tools pin: explicit "new" scope, a paid Fast-Track under $49,
     or a $49 / $99 paid placement (those tiers include Fast-Track)."""
@@ -278,7 +282,7 @@ def home_stack(home,d="",sp=None):
     amount, highest first, and the $49 pin renders a slightly larger compact card than a smaller
     paid card. Homepage Featured is reserved for $49 and $99. Nothing renders
     when there is no paid placement and no sponsor."""
-    ordered=_ord([a for a in home if _home_ok(a[1])])
+    ordered=_ord([a for a in home if _home_ok(a[1], a[2])])
     if not ordered and not sp: return ""
     row,more=_row(ordered,d)
     spon=spon_card(sp,d) if sp else ""
@@ -338,7 +342,7 @@ def pin_new(A):
     if s!=s0: open(path,"w").write(s)
 def run():
     A=load()
-    home=[a for a in A if "homepage" in a[2] and _home_ok(a[1])]
+    home=[a for a in A if "homepage" in a[2] and _home_ok(a[1], a[2])]
     sp=load_sponsor()
     paid_home=[a for a in home if a[1].get("paid")]
     # Directly under the hero, above Services: a buyer sees their paid placement within a
