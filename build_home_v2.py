@@ -356,7 +356,7 @@ def ask_html():
     )
     return (
         f"{ASK_START}<div class=\"ask r3\" id=\"ask-agentscout\">"
-        '<p class="ask-label"><i></i>Ask AgentScout</p>'
+        '<p class="ask-label" aria-hidden="true"><span class="ask-wordmark"><span class="aw-ask">Ask</span> <span class="aw-agent">Agent</span><span class="aw-scout">Scout</span></span></p>'
         '<form class="ask-box" id="ask-form" role="search" aria-label="Ask AgentScout" action="./" method="get">'
         '<label class="srl" for="ask-q">Ask AgentScout</label>'
         '<input id="ask-q" name="q" type="search" maxlength="300" placeholder="Which browser agents can test a website for me?" autocomplete="off" enterkeyhint="search">'
@@ -453,24 +453,24 @@ def feed_html(tools, featured, reviews, home, metrics, bar):
 
 
 def ensure_assets(page):
-    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612312030', page)
-    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612312030', page)
+    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612312050', page)
+    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612312050', page)
     if 'href="home-v2.css' not in page:
         needle = '<link rel="stylesheet" href="home-mobile.css?v='
         if needle in page:
             page = page.replace(
                 needle,
-                '<link rel="stylesheet" href="home-v2.css?v=202612312030">' + needle,
+                '<link rel="stylesheet" href="home-v2.css?v=202612312050">' + needle,
                 1,
             )
         else:
             page = page.replace(
                 "</head>",
-                '<link rel="stylesheet" href="home-v2.css?v=202612312030"></head>',
+                '<link rel="stylesheet" href="home-v2.css?v=202612312050"></head>',
                 1,
             )
     if "home-v2.js" not in page:
-        page = page.replace("</body>", '<script src="home-v2.js?v=202612312030" defer></script></body>', 1)
+        page = page.replace("</body>", '<script src="home-v2.js?v=202612312050" defer></script></body>', 1)
     if '<body class="home">' in page:
         page = page.replace('<body class="home">', '<body class="home home-v2">', 1)
     elif 'class="home home-v2"' not in page and 'class="home"' in page:
