@@ -79,7 +79,12 @@ assert '<option value="S2">S2</option>' in opts
 home = open("index.html", encoding="utf-8").read()
 assert "Advertise here · $59/mo" not in home
 assert 'class="sidecard' not in home
-# Unsold Side Spot cards stay off the homepage. The comparison table may link to the pricing card.
+# Unsold Side Spot cards stay off the homepage. The comparison table, visible FAQ,
+# and FAQ JSON-LD still name the $59 package.
+assert home.count("$59/month Homepage Side Spot + Fast-Track (2 spots)") >= 3
+assert home.count('href="submit.html#tier-sidespot"') >= 2
+assert "Compare all 6 packages ($0 / $15 / $39/mo / $49 / $59/mo / $99)" in home
+assert "Optional paid boosts" in home
 assert home.count("submit.html#tier-sidespot") == home.count('href="submit.html#tier-sidespot"')
 assert "Advertise here" not in home
 assert 'id="feedside"' in home

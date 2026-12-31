@@ -82,7 +82,54 @@ def charset_first():
     print("charset moved:",n)
 
 # Answer-first blocks + FAQPage JSON-LD (visibility report Oct 21 2026): homepage and /bot-templates/. Facts only from tools.json and the page itself.
+COST_FAQ_Q = "How much does it cost to list or feature an AI agent on AgentScout?"
+COST_FAQ_ANSWER = 'Community listing is <a href="submit.html#free-form">$0 free forever</a> (30-day review). Makers who want same-day priority review or featured placement can choose from optional <a href="submit.html">launch packages</a>: <a href="https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e" target="_blank" rel="noopener noreferrer">$15 Fast-Track + 7-Day Launch Boost</a>, <a href="submit.html#rail-slots">$39/month Sponsor Rail + Fast-Track</a>, <a href="https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00" target="_blank" rel="noopener noreferrer">$49 30-Day Category Pin + labeled Sponsored /best/ &amp; /compare/ spot</a>, <a href="submit.html#tier-sidespot">$59/month Homepage Side Spot + Fast-Track (2 spots)</a>, or <a href="https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01" target="_blank" rel="noopener noreferrer">$99 1-Week Sitewide Sponsor + Newsletter Top Slot</a>.'
 def _ld(o): return '<script type="application/ld+json">'+json.dumps(o,ensure_ascii=False).replace("</","<\\/")+"</script>"
+
+def restamp_home_packages(path="index.html"):
+    """Put the approved homepage package copy back after a merge takes main's index.html.
+
+    build_home_v2.apply() is the last homepage write. A rebuild that starts from
+    main can otherwise keep main's $15/$49/$99 FAQ, the merged glance paragraphs,
+    and the 960px about column.
+    """
+    if not os.path.exists(path):
+        return False
+    s = open(path, encoding="utf-8").read()
+    s = s.replace(
+        '<section class="band" id="about-directory"><div class="wrap" style="max-width:960px">',
+        '<section class="band" id="about-directory"><div class="wrap">',
+        1,
+    )
+    s = re.sub(
+        r'(<p class="quick-answer" style="margin:0 0 10px">)(AgentScout is a directory of AI agent tools and MCP servers, with links checked every day\. It is for builders and teams who want to find coding agents, frameworks, browser agents, and MCP servers in one place\.) (Browsing the directory is free\. Written reports are separate: MCP Server Test Report \$19, AI Visibility Check \$29, or both for \$39\.)(</p>)',
+        r'\1\2</p><p style="margin:0 0 10px">\3</p>',
+        s,
+        count=1,
+    )
+    s = re.sub(
+        r'(<p style="margin:0 0 10px">AgentScout tracks .*?full review pages\.) (We check every link daily,.*?)</p>',
+        r'\1</p><p style="margin:0 0 10px">\2</p>',
+        s,
+        count=1,
+        flags=re.S,
+    )
+    plain = re.sub(r"<[^>]+>", "", COST_FAQ_ANSWER)
+    s = re.sub(
+        r'(<summary style="cursor:pointer;font-weight:600">' + re.escape(COST_FAQ_Q) + r'</summary><p style="margin:8px 0 0">).*?(</p>)',
+        lambda m: m.group(1) + COST_FAQ_ANSWER + m.group(2),
+        s,
+        count=1,
+        flags=re.S,
+    )
+    s = re.sub(
+        r'("name": "' + re.escape(COST_FAQ_Q) + r'", "acceptedAnswer": \{"@type": "Answer", "text": ")(.*?)("\})',
+        lambda m: m.group(1) + plain + m.group(3),
+        s,
+        count=1,
+    )
+    open(path, "w", encoding="utf-8").write(s)
+    return True
 def _faq_html(faq): return "".join(f'<details style="margin:0 0 10px"><summary style="cursor:pointer;font-weight:600">{html.escape(q)}</summary><p style="margin:8px 0 0">{a}</p></details>' for q,a in faq)
 def _faq_ld(faq): return _ld({"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":q,"acceptedAnswer":{"@type":"Answer","text":re.sub(r"<[^>]+>","",a)}} for q,a in faq]})
 def answer_blocks(t):
@@ -100,7 +147,7 @@ def answer_blocks(t):
              ("How does AgentScout vet tools?","Each listing is reviewed before it goes live: the link must work, the tool must be a real AI agent tool, and the description must match what the official site or README says. Links are re-checked daily, and GitHub stars come from the repository."),
              ("How often is the directory updated?",f"New tools are added every day and links are re-checked daily. Last checked {d}."),
              ("Are there free tools on AgentScout?",'Yes. Besides free and open-source listings, AgentScout has free browser tools such as the <a href="free-tools/mcp-config-builder.html">free MCP config generator for Claude Desktop, Cursor and VS Code</a> and the <a href="free-tools/agent-run-cost-estimator.html">AI agent cost calculator</a>. No sign-up needed.'),
-             ("How much does it cost to list or feature an AI agent on AgentScout?",'Community listing is <a href="submit.html#free-form">$0 free forever</a> (30-day review). Makers who want same-day priority review or featured placement can choose from optional <a href="submit.html">launch packages</a>: <a href="https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e" target="_blank" rel="noopener noreferrer">$15 Fast-Track + 7-Day Launch Boost</a>, <a href="submit.html#rail-slots">$39/month Sponsor Rail + Fast-Track</a>, <a href="https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00" target="_blank" rel="noopener noreferrer">$49 30-Day Category Pin + labeled Sponsored /best/ &amp; /compare/ spot</a>, <a href="submit.html#tier-sidespot">$59/month Homepage Side Spot + Fast-Track (2 spots)</a>, or <a href="https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01" target="_blank" rel="noopener noreferrer">$99 1-Week Sitewide Sponsor + Newsletter Top Slot</a>.'),
+             ("How much does it cost to list or feature an AI agent on AgentScout?", COST_FAQ_ANSWER),
              ("What is AgentScout?","AgentScout is a curated directory of AI agent tools and MCP servers. Each listing has its own page, and links are checked daily."),
              ("Who is AgentScout for?","It is for people choosing an AI agent, a coding agent, or an MCP server, and for makers who want a listing."),
              ("Is AgentScout free to browse?","Yes. Reading the directory is free. Optional listing packages and written reports are paid."),

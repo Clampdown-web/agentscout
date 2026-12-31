@@ -564,6 +564,12 @@ def apply(page_path="index.html"):
     open(page_path, "w", encoding="utf-8").write(page)
     import build_featured
     build_featured.place_home_sponsor(page_path)
+    # Last homepage write. A main merge can leave main's package FAQ and
+    # comparison table in place if the earlier stampers did not run again.
+    import build_seo_new
+    build_seo_new.restamp_home_packages(page_path)
+    import build_ci
+    build_ci.refresh_free_listing()
     return True
 
 

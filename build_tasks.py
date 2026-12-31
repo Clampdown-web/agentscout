@@ -754,9 +754,21 @@ def tune_submit_paint(s):
         s=s.replace(boot, wrapped, 1)
     # Critical rules cover the first screen. styles.css stays a blocking link:
     # loading it after first paint moved the banner, the logo, and the short-viewport gutters.
-    if 'id="submit-critical"' not in s:
-        css=open("submit-critical.css",encoding="utf-8").read().replace("</","<\\/")
+    css=open("submit-critical.css",encoding="utf-8").read().replace("</","<\\/")
+    start=s.find('<style id="submit-critical">')
+    if start<0:
         s=s.replace("</head>", f'<style id="submit-critical">{css}</style></head>', 1)
+    else:
+        end=s.find("</style>", start)
+        inner=s[start+len('<style id="submit-critical">'):end]
+        # Rail and Side Spot rules are appended inside this same style tag.
+        extra=""
+        for marker in ("#tier-free,#tier-fast-track", "#tier-sidespot{", "@media(max-width:640px){.pkg-grid{margin-right:0}}"):
+            at=inner.find(marker)
+            if at>=0:
+                extra=inner[at:]
+                break
+        s=s[:start]+f'<style id="submit-critical">{css}{extra}</style>'+s[end+len("</style>"):]
     s=re.sub(
         r'<noscript><link rel="stylesheet" href="(styles\.css\?v=\d+)"></noscript><script id="submit-css">.*?</script>',
         r'<link rel="stylesheet" href="\1">',

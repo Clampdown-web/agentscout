@@ -299,6 +299,24 @@ def tool_index_problems(root: Path, tools: list, sitemap: str) -> list[str]:
     return bad
 
 
+def home_package_problems(root: Path) -> list[str]:
+    """Homepage package copy must survive a rebuild that starts from main."""
+    path = root / "index.html"
+    if not path.is_file():
+        return ["index.html missing"]
+    html = path.read_text(encoding="utf-8")
+    bad = []
+    if html.count("$59/month Homepage Side Spot + Fast-Track (2 spots)") < 3:
+        bad.append("index.html is missing the $59 Homepage Side Spot package copy")
+    if html.count('href="submit.html#tier-sidespot"') < 2:
+        bad.append("index.html is missing the submit.html#tier-sidespot package links")
+    if "Compare all 6 packages ($0 / $15 / $39/mo / $49 / $59/mo / $99)" not in html:
+        bad.append("index.html is missing the 6-package comparison link")
+    if "Optional paid boosts" not in html:
+        bad.append("index.html comparison cell is missing the approved paid-boost split")
+    return bad
+
+
 def problems(root: Path | None = None) -> list[str]:
     global ROOT
     if root is not None:
@@ -306,6 +324,8 @@ def problems(root: Path | None = None) -> list[str]:
     bad: list[str] = []
     by_kind: dict[str, list[str]] = defaultdict(list)
     bad.extend(title_brand_problems(ROOT))
+    if root is None or ROOT == Path(__file__).resolve().parents[1]:
+        bad.extend(home_package_problems(ROOT))
     # The shortener lives in this repo, not in a caller's fixture tree.
     if root is None or ROOT == Path(__file__).resolve().parents[1]:
         bad.extend(shorten_brand_problems())
