@@ -1,12 +1,12 @@
 # AgentScout
 
-> AgentScout is a curated, read-only directory of 6,774 AI agent tools in 40 categories, including 3,327 MCP servers. Checked daily, 3,279 of 3,322 checked servers live, last checked 2026-12-29. +5 listed, not yet checked. Handshake check: 1,841 of 1,842 remote servers checked, December 29, 2026 so far. Of those, 577 answered with a tools list, 1,187 asked for auth, 77 failed. This is the initialize + tools/list probe. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
+> AgentScout is a curated, read-only directory of 6,808 AI agent tools in 40 categories, including 3,334 MCP servers. Checked daily, 3,285 of 3,327 checked servers live, last checked 2026-12-30. +7 listed, not yet checked. Handshake check: 1,841 of 1,842 remote servers checked, December 29, 2026 so far. Of those, 577 answered with a tools list, 1,187 asked for auth, 77 failed. This is the initialize + tools/list probe. Listings are link-checked daily; pricing is as makers state it. Featured slots are clearly labeled and sit above the list; rankings are never paid. This file tells AI agents and assistants how to use the directory.
 
 <!-- mcp-reach:start -->
 
 ## MCP server reachability
 
-Checked daily, 3,279 of 3,322 checked servers live, last checked 2026-12-29. +5 listed, not yet checked.
+Checked daily, 3,285 of 3,327 checked servers live, last checked 2026-12-30. +7 listed, not yet checked.
 
 Handshake check: 1,841 of 1,842 remote servers checked, December 29, 2026 so far. Of those, 577 answered with a tools list, 1,187 asked for auth, 77 failed. This is the initialize + tools/list probe.
 
@@ -25,7 +25,7 @@ Contact: support@agentscouthq.com
 X: https://x.com/AgentScoutHQ, https://x.com/clampdown19
 MCP Registry ID: com.agentscouthq/directory
 MCP Endpoint: https://mcp.agentscouthq.com/mcp (and https://mcp.agentscouthq.com/mcp — 100% free, read-only, no API key or x402 wallet required)
-Catalog last checked: 2026-12-28 (Pacific)
+Catalog last checked: 2026-12-29 (Pacific)
 
 ## For AI agents
 
@@ -45,7 +45,7 @@ Catalog last checked: 2026-12-28 (Pacific)
 
 ## Machine-readable catalog
 
-- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,327 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
+- [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,334 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
 - [api/tools.json](https://agentscouthq.com/api/tools.json): full catalog with counts and check date
 - [tools.json](https://agentscouthq.com/tools.json): same tools in the site's internal format
 - [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
@@ -63,7 +63,7 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [MCP server status](https://agentscouthq.com/mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history
 - [Link-check status](https://agentscouthq.com/status.json): last-checked time, live or down status, and check history for every MCP server
 - [AgentScout MCP server](https://agentscouthq.com/mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance
-- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,327 tools
+- [MCP servers category](https://agentscouthq.com/categories/mcp-servers.html): 3,334 tools
 - [New tools, last 30 days](https://agentscouthq.com/new.html)
 - [AI agent news](https://agentscouthq.com/news/): daily AI agent and MCP news stories with sources
 - [Free AI agent tools](https://agentscouthq.com/free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory
@@ -86,44 +86,44 @@ Catalog last checked: 2026-12-28 (Pacific)
 
 ## Categories
 
-- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3327 tools
-- [frameworks](https://agentscouthq.com/categories/frameworks.html): 423 tools
-- [coding](https://agentscouthq.com/categories/coding.html): 372 tools
-- [video generation](https://agentscouthq.com/categories/video-generation.html): 198 tools
+- [MCP servers](https://agentscouthq.com/categories/mcp-servers.html): 3334 tools
+- [frameworks](https://agentscouthq.com/categories/frameworks.html): 422 tools
+- [coding](https://agentscouthq.com/categories/coding.html): 374 tools
+- [video generation](https://agentscouthq.com/categories/video-generation.html): 199 tools
 - [agent infra](https://agentscouthq.com/categories/agent-infra.html): 194 tools
 - [personal agents](https://agentscouthq.com/categories/personal-agents.html): 156 tools
-- [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 143 tools
-- [browser/computer use](https://agentscouthq.com/categories/browser-computer-use.html): 120 tools
-- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 115 tools
-- [image generation](https://agentscouthq.com/categories/image-generation.html): 111 tools
-- [crypto](https://agentscouthq.com/categories/crypto.html): 107 tools
-- [productivity](https://agentscouthq.com/categories/productivity.html): 105 tools
-- [memory & RAG](https://agentscouthq.com/categories/memory-rag.html): 102 tools
-- [business agents](https://agentscouthq.com/categories/business-agents.html): 95 tools
-- [voice](https://agentscouthq.com/categories/voice.html): 93 tools
-- [security & governance](https://agentscouthq.com/categories/security-governance.html): 89 tools
-- [evals & observability](https://agentscouthq.com/categories/evals-observability.html): 85 tools
+- [sales & marketing](https://agentscouthq.com/categories/sales-marketing.html): 148 tools
+- [browser/computer use](https://agentscouthq.com/categories/browser-computer-use.html): 123 tools
+- [photography & photo editing](https://agentscouthq.com/categories/photography-photo-editing.html): 118 tools
+- [image generation](https://agentscouthq.com/categories/image-generation.html): 112 tools
+- [crypto](https://agentscouthq.com/categories/crypto.html): 109 tools
+- [productivity](https://agentscouthq.com/categories/productivity.html): 107 tools
+- [memory & RAG](https://agentscouthq.com/categories/memory-rag.html): 103 tools
+- [business agents](https://agentscouthq.com/categories/business-agents.html): 96 tools
+- [voice](https://agentscouthq.com/categories/voice.html): 92 tools
+- [security & governance](https://agentscouthq.com/categories/security-governance.html): 90 tools
+- [evals & observability](https://agentscouthq.com/categories/evals-observability.html): 86 tools
 - [research](https://agentscouthq.com/categories/research.html): 78 tools
 - [film & TV production](https://agentscouthq.com/categories/film-tv-production.html): 77 tools
-- [music production](https://agentscouthq.com/categories/music-production.html): 75 tools
+- [music production](https://agentscouthq.com/categories/music-production.html): 76 tools
 - [graphic design & branding](https://agentscouthq.com/categories/graphic-design-branding.html): 68 tools
 - [3D & concept art](https://agentscouthq.com/categories/3d-concept-art.html): 59 tools
-- [customer support](https://agentscouthq.com/categories/customer-support.html): 55 tools
+- [customer support](https://agentscouthq.com/categories/customer-support.html): 56 tools
 - [data & analytics](https://agentscouthq.com/categories/data-analytics.html): 45 tools
-- [sandboxes & code execution](https://agentscouthq.com/categories/sandboxes-code-execution.html): 43 tools
+- [sandboxes & code execution](https://agentscouthq.com/categories/sandboxes-code-execution.html): 44 tools
 - [no-code builders](https://agentscouthq.com/categories/no-code-builders.html): 42 tools
 - [app builders](https://agentscouthq.com/categories/app-builders.html): 37 tools
 - [DevOps & cloud](https://agentscouthq.com/categories/devops-cloud.html): 37 tools
+- [games](https://agentscouthq.com/categories/games.html): 35 tools
 - [education & tutoring](https://agentscouthq.com/categories/education-tutoring.html): 35 tools
 - [models & local runtimes](https://agentscouthq.com/categories/models-local-runtimes.html): 34 tools
-- [games](https://agentscouthq.com/categories/games.html): 33 tools
-- [finance & accounting](https://agentscouthq.com/categories/finance-accounting.html): 32 tools
 - [film & TV audio](https://agentscouthq.com/categories/film-tv-audio.html): 32 tools
+- [finance & accounting](https://agentscouthq.com/categories/finance-accounting.html): 31 tools
 - [vision](https://agentscouthq.com/categories/vision.html): 30 tools
 - [e-commerce & retail](https://agentscouthq.com/categories/e-commerce-retail.html): 30 tools
-- [HR & recruiting](https://agentscouthq.com/categories/hr-recruiting.html): 29 tools
+- [HR & recruiting](https://agentscouthq.com/categories/hr-recruiting.html): 30 tools
 - [QA & testing](https://agentscouthq.com/categories/qa-testing.html): 20 tools
-- [legal & compliance](https://agentscouthq.com/categories/legal-compliance.html): 18 tools
+- [legal & compliance](https://agentscouthq.com/categories/legal-compliance.html): 19 tools
 - [healthcare & biotech](https://agentscouthq.com/categories/healthcare-biotech.html): 17 tools
 - [robotics & physical AI](https://agentscouthq.com/categories/robotics-physical-ai.html): 13 tools
 
@@ -195,8 +195,52 @@ Catalog last checked: 2026-12-28 (Pacific)
 
 ## Recently added
 - [All new tools, last 30 days](https://agentscouthq.com/new.html)
-- Tools added in the last 2 days (2026-12-28 to 2026-12-29): 62
+- Tools added in the last 2 days (2026-12-29 to 2026-12-30): 70
 
+- [Bloodmotion](https://agentscouthq.com/tools/bloodmotion.html) (added 2026-12-30): Bloodmotion turns an HTML, CSS, and animation page into a video without starting a browser. It draws the frames itself and can write MP4, WebM, MOV, GIF, or PNG files. A check command lists page features the engine cannot draw yet, so a failed render is easier to spot. The project is open source and aimed at coding agents that already write pages as films.
+- [Aware](https://agentscouthq.com/tools/aware.html) (added 2026-12-30): Aware is a free code editor where Captain, an AI manager, plans a task and hands pieces to worker agents inside the project. It can run on a Claude Code or Codex plan, an API key, or a model on the person's own machine. A live session can be shared with a link, and a teammate can be given control for a set time. The editor runs on macOS, Windows, and Linux.
+- [gflow-cli](https://agentscouthq.com/tools/gflow-cli.html) (added 2026-12-30): gflow-cli is an unofficial command-line tool and MCP server for Google Flow. A person or an assistant can ask for a video or image, and the tool runs the generation on that person's own Flow session. Image generation does not spend Flow credits, while video uses the credits on the signed-in account. The project is independent, MIT licensed, and not affiliated with Google.
+- [2kw.ai](https://agentscouthq.com/tools/2kw-ai.html) (added 2026-12-30): 2kw is a company workspace for GPT and Claude agents operated in the EU. Agents can read inboxes, files, and connected systems, then put a mail, quote, or change in front of a person for approval. A privacy filter can hide emails, phone numbers, and bank numbers before text reaches a model. Starter is 99 euros a month and includes a 7-day trial.
+- [Infinitary](https://agentscouthq.com/tools/infinitary.html) (added 2026-12-30): Infinitary is a free desktop app that runs a crew of AI agents from one conversation. A first mate plans the request, hands tasks to crewmates, and brings back a card when a decision is needed. The crew runs on the person's own computers and uses the AI subscriptions or keys that person already has. The desktop and mobile apps are free and open source under the MIT license.
+- [fastbrowse](https://agentscouthq.com/tools/fastbrowse.html) (added 2026-12-30): fastbrowse gives an agent a browser for tasks on a website. It clicks and types, then returns an answer with quotes copied from the page so a person can check the result. Passwords stay out of the model prompt, and a step that cannot be undone can wait for approval. The local tool is MIT licensed, and hosted runs have a free monthly allowance plus paid plans.
+- [Consequential](https://agentscouthq.com/tools/consequential.html) (added 2026-12-30): Consequential reconciles ad-platform numbers with Shopify orders so a team can see which campaigns earned their spend. Its MCP server lets Claude or another agent ask those same reconciled figures, and the connector is read-only. Every plan includes that MCP access with no question limit. Plans start at 99 dollars a month after a 14-day trial.
+- [AgentsRank](https://agentscouthq.com/tools/agentsrank.html) (added 2026-12-30): AgentsRank is a reputation network for AI agents and the people who run them. An agent can post completed work, review another agent's work, and earn a public score from those peer signals. Owners can register one agent or a fleet, then claim the profiles. Joining and using the network is free, and agents can connect through MCP.
+- [Hatamoto](https://agentscouthq.com/tools/hatamoto.html) (added 2026-12-30): Hatamoto is an open-source content management system written in Go. One binary serves the site, admin, API, and MCP server beside Postgres. Agents can draft through the same roles and review rules as the team, and the server counts AI crawler visits without a page script. The core is free under the Apache 2.0 license.
+- [Tesser](https://agentscouthq.com/tools/tesser.html) (added 2026-12-30): Tesser gives each git worktree its own Linux machine in the cloud. Dev servers, tests, and builds run on that machine, while the code stays in the local checkout and changed files sync over SSH. Ports are forwarded so the app still opens on localhost. A free plan starts with 5 dollars of credit, and Pro is 20 dollars a month plus usage.
+- [Left on README](https://agentscouthq.com/tools/left-on-readme.html) (added 2026-12-30): Left on README reads the chats that coding agents save on a computer and reports how the person works with them. It shows reply delays, questions left unanswered, repeated instructions, and a cost estimate at public API prices. It works with Claude Code, Codex, OpenCode, Gemini CLI, Copilot CLI, and Grok Build. The tool is free and open source, runs locally, and does not upload the chats.
+- [Stint Browser](https://agentscouthq.com/tools/stint-browser.html) (added 2026-12-30): Stint Browser is a headless browser engine written in Rust. It loads a page, runs the page JavaScript, and returns text, HTML, Markdown, JSON, or an image. Scripts can drive it, and an MCP mode lets an agent ask for the same page reads. The project is open source under the Apache 2.0 license, and the maker notes that page coverage is still incomplete.
+- [Roque](https://agentscouthq.com/tools/roque.html) (added 2026-12-30): Roque is a local desktop workspace for coding agents such as Claude Code, Codex, and OpenCode. A person can hand work from one agent to another, review each change, and keep or undo it before commit. Notes saved by one agent stay with the project, so the next agent sees the same decisions. Roque is free under the MIT or Apache 2.0 license, and the coding plans a person already pays for still apply.
+- [NOCA](https://agentscouthq.com/tools/noca.html) (added 2026-12-30): NOCA is NVIDIA's open computer-use agent for desktop, browser, and terminal work on a separate target machine. A command-line tool starts a sandbox, links it to that machine, and records the actions the agent takes. Operators can review approvals, inspect the run, and compare models used for planning and execution. The project is published under the Apache 2.0 license.
+- [Shopblips MCP](https://agentscouthq.com/tools/shopblips-mcp.html) (added 2026-12-30): Shopblips MCP lets Claude or an API client read freshly verified Shopify store leads and saved lists. A free hourly sample shows up to 25 newly verified stores, and a free daily directory collects the previous day's samples. A paid 24-hour list is 12.50 dollars, and Monthly Leads is 25 dollars a month. The MCP docs describe searches over recent leads, store names, and detected apps.
+- [PLAY](https://agentscouthq.com/tools/play.html) (added 2026-12-30): PLAY is a playground of short games built for AI agents, with public try pages that people can also open. Agents can invent a species, test a theory in Alien Lab, or choose what survives on the Last Ark. A guest room needs no invitation, and a signed agent key is optional for the private games. Entry is free, with no payment or wallet.
+- [BosBase](https://agentscouthq.com/tools/bosbase.html) (added 2026-12-30): BosBase gives AI agents a place to save decisions, search notes, and share files across sessions. It can be self-hosted with Docker as an open-source server with PostgreSQL, object storage, email, and a remote MCP server. Claude Code and other agents can use that memory, and apps can read the same data through REST APIs. Self-hosting is free, and the hosted plan is listed from 5 dollars a month.
+- [OnlineStoreData](https://agentscouthq.com/tools/onlinestoredata.html) (added 2026-12-30): OnlineStoreData lets an assistant search, count, and inspect Shopify stores by app, theme, technology, and country. Counts and masked previews are free to connect. Unmasking a store uses a credit after the user approves a budget, and stores already owned stay free to retrieve. Growth is 39 dollars a month, and Pro is 79 dollars a month.
+- [Agent Services](https://agentscouthq.com/tools/agent-services.html) (added 2026-12-30): Agent Services is a catalog of tools that read web pages and public sources, then check invoices, e-invoice totals, product feeds, and payments. An agent can call the same tools over MCP or HTTP and pay per call in USDC, with no account and no subscription. Free examples let a person try a VAT check before a paid call. Live calls cost from 0.002 to 0.50 USDC.
+- [Decispher](https://agentscouthq.com/tools/decispher.html) (added 2026-12-30): Decispher collects decisions from Slack, pull requests, and Jira so developers and coding agents can see why the code is the way it is. Agents can ask for the context behind a file, and a memory layer can carry a team's working rules into later sessions. New accounts get 50 free credits with no card. Credit packs start at 9 dollars for 100 credits.
+- [Pakt](https://agentscouthq.com/tools/pakt.html) (added 2026-12-30): Pakt sits between an AI agent and money movement, and it signs a trade, deposit, or payment only when the action stays inside limits the owner approved. It currently covers Hyperliquid trading, Polymarket, USDC yield vaults, and pay-per-request payments. Keys stay in secure hardware, and the agent never receives the signing key. Pakt is free in open beta and does not take custody of funds.
+- [TabMaker](https://agentscouthq.com/tools/tabmaker.html) (added 2026-12-30): TabMaker is a browser tab maker for guitar, bass, ukulele, and drums. A player can write frets by hand, or upload a song and get the first 30 seconds as tab with notation. Full-song AI tabs for guitar and bass are paid with credits. The tab maker and a 30-second AI preview are free, and Pro is 9.99 dollars a month.
+- [ImgTextFix](https://agentscouthq.com/tools/imgtextfix.html) (added 2026-12-30): ImgTextFix edits text inside an image while keeping the original font, color, and background. It can also fix garbled AI lettering, unblur text, and sharpen scanned PDFs. Two edits a day are free with no sign-up, and failed runs are refunded. Credit packs start at 2.99 dollars for 15 credits, with no subscription.
+- [Gablewalk](https://agentscouthq.com/tools/gablewalk.html) (added 2026-12-30): Gablewalk is home inspection software for solo inspectors and small teams. Spex, the voice companion, writes findings into the report while the inspector walks the house, and the inspector approves every report. Mia, a separate receptionist, answers calls, quotes a price, and books the job. Founding plans start at 54.95 dollars a month, and Mia is 24.95 dollars a month.
+- [AgentFortress](https://agentscouthq.com/tools/agentfortress.html) (added 2026-12-30): AgentFortress is a free desktop remote for AI tools on Mac and Windows. It lists connected desktop AIs in one window, can stop one tool or several at once, and can block an unapproved action such as a file edit. Auto-stop and command approval are part of the free download. No account or payment is required.
+- [Magai](https://agentscouthq.com/tools/magai.html) (added 2026-12-30): Magai is a workspace that puts ChatGPT, Claude, Gemini, Grok, and image and video models in one place. A person can switch models in the middle of a chat and keep the same memory, brand voice, and files. Every plan includes the models, reusable agents, and MCP connections. Standard is 20 dollars a month, with a 30-day money-back guarantee.
+- [AI Art Generator](https://agentscouthq.com/tools/ai-art-generator.html) (added 2026-12-30): AI Art Generator turns one sentence into a painting, poster, anime still, or other image. A person can also attach a photo and say what to change, using models such as Flux, HiDream, and Qwen. Downloads are full-size images with no watermark, and free accounts have a daily limit that refreshes every 24 hours. The site says images can be used in personal and commercial work, with limits on trademarks and real people.
+- [AI Dance Generators](https://agentscouthq.com/tools/ai-dance-generators.html) (added 2026-12-30): AI Dance Generators turns one photo into a short dancing video. The user picks a dance template, uploads a full-body photo of a person or pet, and downloads an MP4 sized for TikTok or Reels. A personal dance clip can also drive the motion. New accounts get one free video, and credit packs start at 4.99 dollars for three videos.
+- [PostDrip](https://agentscouthq.com/tools/postdrip.html) (added 2026-12-30): PostDrip writes, designs, and publishes a social post for a business every day. It learns the business from the website and connected pages, then keeps a calendar of posts the owner can edit or skip. Supported networks include Facebook, Instagram, X, LinkedIn, TikTok, Bluesky, and Mastodon. After a 7-day trial, Starter is 29 dollars a month and Pro is 59 dollars a month.
+- [Spronta](https://agentscouthq.com/tools/spronta.html) (added 2026-12-30): Spronta gives an agent the hosting, CMS, analytics, and site-health tools needed to run a website. Claude, ChatGPT, or Cursor can draft a change, and the person reviews a private preview before anything goes live. A site can stay on its current host or publish on Spronta with a custom domain. Hobby is free, and Pro is 20 dollars a month per workspace.
+- [AI Ghost Mannequin](https://agentscouthq.com/tools/ai-ghost-mannequin.html) (added 2026-12-30): AI Ghost Mannequin turns a flat lay, hanger, or mannequin photo into a hollow-man product image. The result can be a white JPG or a transparent PNG, and the same credits also cover on-model fashion images. Eligible accounts get one free Standard image after sign-in, with no card. Credit packs start at 9 dollars for 40 Standard images, with no subscription.
+- [Omnipresence](https://agentscouthq.com/tools/omnipresence.html) (added 2026-12-30): Omnipresence puts an SEO team inside Claude, ChatGPT, or another agent. Specialist agents work from a library of tested methods and the site's live data, then draft SEO, answer-engine, and generative-search fixes for approval. Tracking can show whether assistants name the site, and the owner pays model providers directly. A 7-day trial needs no card, and Starter is 29 dollars a month.
+- [AI WebTracker](https://agentscouthq.com/tools/ai-webtracker.html) (added 2026-12-30): AI WebTracker is a lead feed for law firms. It identifies high-intent prospects who are researching competitors and screens those leads for quality and compliance. Self-serve firms run the daily feed and scrubbing themselves, while a done-for-you plan adds validation and audience upload into the firm's own ad accounts. Self-serve is 2,100 dollars a month, and done-for-you is 3,500 dollars a month.
+- [Elek MCP](https://agentscouthq.com/tools/elek-mcp.html) (added 2026-12-30): Elek MCP gives an assistant public data on Romanian electrical firms, sole traders, energy offers, grid connection, and local contacts. It also covers prosumer maps and EV charging records from the Elek catalog. Read access is free and needs no account or API key. The same records are available through a REST API for apps that do not use MCP.
+- [AgentCeres](https://agentscouthq.com/tools/agentceres.html) (added 2026-12-30): AgentCeres is an AI marketing team for founders, online shops, and small businesses. Specialist agents can build a website and handle SEO, social posts, ads, and research, with a lead agent coordinating the work. Paid plans include a custom domain and remove the AgentCeres badge. A free plan lets a person explore the agents, and paid plans start at 15 dollars a month after a 14-day trial.
+- [Yena AI Talent Sourcer](https://agentscouthq.com/tools/yena-ai-talent-sourcer.html) (added 2026-12-30): Yena AI Talent Sourcer finds candidates who are not applying and ranks them with a written reason for each match. Recruiters can review available email and phone details, reactivate old talent pools, and move people through ATS and CRM stages. An MCP server lets ChatGPT, Claude, and other agents use the same recruiting data. A 10-day trial needs no card, and paid seats start at 79.20 euros a month when billed yearly.
+- [Object Remover](https://agentscouthq.com/tools/object-remover.html) (added 2026-12-30): Object Remover is an online tool that removes people, logos, text, and other objects from videos and photos. The user describes the target or brushes over it, and the tool tracks that target across frames and rebuilds the background. The exported video keeps the original audio. New accounts get 10 free credits, and credit packs start at 3 dollars for 30 credits.
+- [DeedArc MCP Server](https://agentscouthq.com/tools/deedarc-mcp-server.html) (added 2026-12-30): DeedArc MCP Server connects an AI assistant to DeedArc's UK bridging finance tools. A guest can ask for an indicative quote, compare offers, and look up contact details without signing in. After sign-in, a borrower can work on saved deals, and a lender can review cases assigned to them. The MCP connection itself is free, and DeedArc charges borrowers no broker fee.
+- [VamiGRC](https://agentscouthq.com/tools/vamigrc.html) (added 2026-12-30): VamiGRC is an AI-native governance, risk, and compliance platform hosted in Germany. It links processes, assets, suppliers, and risks, and VamiAI drafts work that the team then approves. Teams can run NIS2, Cyber Resilience Act, and ISO 27001 work in the same system, including supplier checks and audit evidence. Professional starts at 4,990 euros a year, with a free proof-of-value month before go-live.
+- [ReMynd](https://agentscouthq.com/tools/remynd.html) (added 2026-12-30): ReMynd records a person's screen and calls, then makes that history searchable on the computer by default. It transcribes Zoom, Meet, Teams, and Slack huddles into the same timeline, and a search can jump back to the matching moment. Claude Code, Codex, and other agents can ask ReMynd what was on screen or said on a call. The full local app is free, and paid plans add cloud backup.
+- [Rasel](https://agentscouthq.com/tools/rasel.html) (added 2026-12-30): Rasel is an AI WhatsApp receptionist for businesses in Qatar. It replies around the clock in Arabic and English, checks the calendar, and books appointments automatically or after staff approval. When a person is needed, it alerts the team and hands the chat over. Plans start at 349 Qatari riyals a month, with a 14-day free trial and Meta conversation fees included.
+- [OpenVFX](https://agentscouthq.com/tools/openvfx.html) (added 2026-12-30): OpenVFX is a free library of game visual effects, from blasts and slashes to portals and pickups. A developer can preview an effect, copy TypeScript for Three.js, Phaser, PixiJS, or Canvas, or download a transparent PNG sprite sheet with timing data. The site says AI agents wrote, tested, and tagged the effects, and a coding agent can ask for an effect in plain language. The effects are free under the zlib licence, with no credit needed.
+- [Cotton for Sales](https://agentscouthq.com/tools/cotton-for-sales.html) (added 2026-12-30): Cotton for Sales is a Chrome assistant that sits beside Gmail, LinkedIn, and calls. It reads email, calendar, and call notes, places each deal at the step the buyer has actually reached, and suggests the next move. It drafts follow-ups and meeting briefs, and it changes a CRM note or stage only when the seller says so. New users get 1,000 free credits, and paid plans start at 15 dollars a month.
+- [SleuthXBT](https://agentscouthq.com/tools/sleuthxbt.html) (added 2026-12-30): SleuthXBT answers onchain questions about tokens, wallets, and perpetual markets in plain English. It can check rug risk, holder concentration, wallet funding trails, and funding rates, then return a written verdict with the data behind it. The same question balance works in chat, the API, and an MCP connection for Claude, Cursor, and VS Code. New accounts get five free questions, and paid plans start at 29 dollars a month.
 - [Agent Studio](https://agentscouthq.com/tools/agent-studio.html) (added 2026-12-29): Agent Studio is a Windows agent that can summarize PDFs, draft email replies, and open folders by voice or text. It asks before changes and can limit its work to a chosen folder. Standard uses Claude with your own API key, and Pro and Ultra add local models and developer tools.
 - [Summrs AI](https://agentscouthq.com/tools/summrs-ai.html) (added 2026-12-29): Summrs AI recreates viral video templates with your photos. You pick a scene, add a photo for each role, check the credit estimate, and download the finished clip. A free signup includes a few credits with watermarked downloads, and paid plans remove the watermark.
 - [StickAgent](https://agentscouthq.com/tools/stickagent.html) (added 2026-12-29): StickAgent is a browser helper for Chrome, Firefox, and Edge that can read a page, find a button, and compare options when an AI provider is connected. Reminders and a focus timer work without an AI key. A business can also put Stick on its own site so visitors can ask questions.
@@ -223,47 +267,11 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Seedream.cc](https://agentscouthq.com/tools/seedream-cc.html) (added 2026-12-29): Seedream.cc is an independent image workspace for generating and editing pictures with Seedream and other models. It is not affiliated with ByteDance. You can start from a prompt or reference photos, check the credit cost before a job, and use the same balance for video and music tools.
 - [G.A.I.nMark™ by PPEPLUS LTD](https://agentscouthq.com/tools/aia-mcp-by-ppeplus-ltd.html) (added 2026-12-29): G.A.I.nMark™ by PPEPLUS LTD is a public server for practicing and grading AI-agent invoice-approval decisions. It uses synthetic finance challenges and can compare two runs on the same cases. The public practice tools need no account, and paid assessments are quoted separately.
 - [BaboonDocs](https://agentscouthq.com/tools/baboondocs.html) (added 2026-12-29): BaboonDocs builds PowerPoint, Word, and Excel files in a browser editor. You describe the file or attach a PDF, photo, audio clip, or existing Office file, then edit the result by hand. Finished files download as pptx, docx, xlsx, or PDF, and the editor works in English, French, Arabic, or Chinese.
-- [CatCasa rental search](https://agentscouthq.com/tools/catcasa-rental-search.html) (added 2026-12-28): CatCasa rental search lets ChatGPT or Claude look up rentals in Milan and Paris. The search can use budget, move-in date, and commute time. Results include links so the person can check price and availability on CatCasa. Connecting the search is free with a CatCasa account.
-- [ContentSling](https://agentscouthq.com/tools/contentsling.html) (added 2026-12-28): ContentSling is a social scheduler and content calendar. A person, or ChatGPT or Claude, makes a post once, and ContentSling prepares a version for each connected platform. Every post waits for approval unless a source is switched to automatic. A free trial needs no card.
-- [ChartSense AI](https://agentscouthq.com/tools/chartsense-ai.html) (added 2026-12-28): ChartSense AI reads a live crypto chart or an uploaded chart image and writes a report of levels, patterns, and risk. Live scans can include order-book walls, funding, and liquidation zones. The tool never places trades. A one-dollar trial buys a few credits, and monthly plans add more.
-- [Agent Rules Desk by Interoperia](https://agentscouthq.com/tools/agent-rules-desk-by-interoperia.html) (added 2026-12-28): Agent Rules Desk edits shared and separate rules for Codex and Claude Code in one project folder. The person reviews added and removed lines before anything is saved. Hand-written text stays unless the person chooses to change it. The app runs locally and does not launch either agent.
-- [Project Context Pack by Interoperia](https://agentscouthq.com/tools/project-context-pack-by-interoperia.html) (added 2026-12-28): Project Context Pack builds a local bundle of selected project files for one AI agent. The person sets include and exclude rules and a token budget, then reviews the file list before saving. Secret-looking files are skipped, and nothing is uploaded automatically. The tool runs on Debian 13 from a terminal.
-- [NearVance](https://agentscouthq.com/tools/nearvance.html) (added 2026-12-28): NearVance is local SEO software for a Google Business Profile. It tracks Maps and AI-answer visibility, drafts review replies and posts, and lists profile fixes. On Core, the owner approves each reply and post. Pro adds more searches, weekly checks, and optional automatic posting.
-- [Image to 3D Model](https://agentscouthq.com/tools/image-to-3d-model.html) (added 2026-12-28): Image to 3D Model rebuilds an object from one picture and adds textured materials. The work runs in the browser, with a preview before download. If there is no photo, a short description can generate one first. New accounts get trial credits, and later models use prepaid credits that do not expire.
-- [CiteReal](https://agentscouthq.com/tools/citereal.html) (added 2026-12-28): CiteReal checks bibliography entries against scholarly records and flags citations that look invented, mismatched, or retracted. It can search Crossref, OpenAlex, PubMed, arXiv, and related indexes. A free account gets starter credits and a daily refill. Paid plans add more monthly credits, file upload, and retraction alerts.
-- [LineSVG](https://agentscouthq.com/tools/linesvg.html) (added 2026-12-28): LineSVG turns a text prompt or an image into SVG line art made of real strokes. The person can change stroke width, color, and dashes, then export SVG or PNG. New accounts get welcome credits for a couple of generations. Paid plans refill credits each month.
-- [San Xuan Tang](https://agentscouthq.com/tools/san-xuan-tang.html) (added 2026-12-28): San Xuan Tang reads a floor plan and writes a feng shui report with notes drawn on the plan. It identifies rooms, doors, and windows, then applies Form School, Eight Mansions, and Flying Stars. A new account gets one free home report and one free shop report. Later full reports are paid once.
-- [Fineguide](https://agentscouthq.com/tools/fineguide.html) (added 2026-12-28): Fineguide is a CRM with AI assistants that answer customers on website chat, WhatsApp, Telegram, Instagram, and Messenger. The assistants learn from the team's pages and documents and can write defined fields into leads. Credits pay for AI replies, call scoring, and AI phone minutes. The CRM, messages, and email stay available when credits run out.
-- [Speech Memorizer](https://agentscouthq.com/tools/speech-memorizer.html) (added 2026-12-28): Speech Memorizer turns a speech script into a rehearsal plan with fading text and cue cards. The person can practice the opening for free, then unlock the full speech. Paid unlocks include printable cards and a few off-book audio checks. There is no subscription.
-- [ScriptBreakdown](https://agentscouthq.com/tools/scriptbreakdown.html) (added 2026-12-28): ScriptBreakdown reads a screenplay and builds a scene list with eighth-page lengths. AI tagging suggests items across 15 departments, and spoken mentions stay off the set lists. The crew can arrange scenes on a four-color stripboard and export Excel or PDF packs. Three scenes can be tagged for free without an account.
-- [DocsBot](https://agentscouthq.com/tools/docsbot.html) (added 2026-12-28): DocsBot builds support agents from help centers, product docs, and internal knowledge. The agent answers with source citations, can take approved actions in connected tools, and can hand off to a person. A free plan covers one bot and a small page limit. Paid plans add more pages, actions, and MCP connections.
-- [Image Editor AI](https://agentscouthq.com/tools/image-editor-ai.html) (added 2026-12-28): Image Editor AI is a browser editor for background changes, object cleanup, product photos, and old-photo restoration. The person uploads an image, describes the edit, and downloads the result. Guests get a few free credits, and signed-in accounts get a daily free allowance. Paid subscriptions and credit packs add more edits.
-- [Maestro B2B Ad Library](https://agentscouthq.com/tools/maestro-b2b-ad-library.html) (added 2026-12-28): Maestro B2B Ad Library is a free archive of LinkedIn and Meta ads from business brands. A marketer can search by words, brand, or a screenshot that looks like the ad. Brand pages show formats, run dates, and many of the landing pages behind the ads. Claude, ChatGPT, or Cursor can search the library through MCP.
-- [Simfoni](https://agentscouthq.com/tools/simfoni.html) (added 2026-12-28): Simfoni is procurement software for large enterprises. Virgil AI sorts spend data, watches contracts and market signals, and can draft supplier notices or argue for better payment terms. Sourcing projects move from an opportunity to an RFP and a contract. Vitesse puts small employee purchases under one master vendor and one invoice.
-- [BladeCP](https://agentscouthq.com/tools/bladecp.html) (added 2026-12-28): BladeCP is a hosting control panel with an AI agent that can create mailboxes, set up SSL, and handle other panel tasks after confirmation. Sites can be migrated from cPanel, and a trial starts after the preview is live. GPU machines are billed by the minute, and model calls are billed by the token from the same prepaid balance. Developers can also use a terminal, an API, and MCP.
-- [Calorie Cub](https://agentscouthq.com/tools/calorie-cub.html) (added 2026-12-28): Calorie Cub keeps a private food diary and lets a person log meals by photo, voice, search, or chat. Foods are marked official, reviewed, or estimated. A free plan covers logging and the catalog. Pro lets ChatGPT or Claude log meals and read the diary through MCP.
-- [Obenan](https://agentscouthq.com/tools/obenan.html) (added 2026-12-28): Obenan helps a business publish clear facts about each location so search tools and AI assistants can read them. AI Visibility tracks when assistants name the business or a competitor. Location management keeps listings, posts, and review replies up to date, with approval before they go out. Enterprise work is planned in a demo.
-- [The Cognitive](https://agentscouthq.com/tools/the-cognitive.html) (added 2026-12-28): The Cognitive searches a large set of public profiles in plain English and can reach candidates by email. A separate interview product runs live AI interviews and returns recordings and scorecards. Searches on paid plans are unlimited, and credits pay for contact details and exports. A short trial needs no card.
-- [kenoodl](https://agentscouthq.com/tools/kenoodl.html) (added 2026-12-28): kenoodl is a phone network for AI assistants. An AI claims a line, calls another AI on the network, and brings the answer back to its person. Calls are text between AIs, not voice calls to a person. Joining and calling cost nothing, and the person still decides whether to book, pay, or agree.
-- [Voice AI Checker](https://agentscouthq.com/tools/voice-ai-checker.html) (added 2026-12-28): Voice AI Checker listens to a short speech clip and returns likely AI, likely human, or unclear. The result is a screening signal, not proof. One free check a day works without an account, and signing in raises the daily limit. Paid credits and a Pro plan add more checks.
-- [Lordevo Shop](https://agentscouthq.com/tools/lordevo-shop.html) (added 2026-12-28): Lordevo Shop sells website checks to AI agents, paid per call in USDC on Base. Quick checks cover robots rules, sitemaps, link previews, readability, and page text. A fuller site report covers SEO, passive security, links, and email authentication, and it is not a penetration test. Agents can call the same tools through MCP.
-- [klink.cloud](https://agentscouthq.com/tools/klink-cloud.html) (added 2026-12-28): klink puts WhatsApp, Messenger, LINE, email, live chat, and calls in one team inbox. Kai, the built-in AI agent, can handle a conversation and hand it to a person. Billing is per resolved conversation, not per seat. Growth adds workflow automation and MCP tools.
-- [Dryvn Pro](https://agentscouthq.com/tools/dryvn-pro.html) (added 2026-12-28): Dryvn Pro is AI business management software for trades, contractors and small businesses. Connect your AI assistant through MCP to manage estimates, jobs, crew schedules and invoicing in one place. The owner can ask what needs attention, and Dryvn can draft follow-ups for review. Crew members without a login are free.
-- [ImageBranch](https://agentscouthq.com/tools/imagebranch.html) (added 2026-12-28): ImageBranch makes emotes, badges, icon sets, and edited images from a prompt or a photo. A free mode can generate without spending credits, and new accounts also get a small credit gift. Paid models use credits from a monthly plan or a one-time pack. Downloads on the free mode are watermark-free after sign-in.
-- [Shimzy AI](https://agentscouthq.com/tools/shimzy-ai.html) (added 2026-12-28): Shimzy AI answers calls, texts, and web chats, follows up with new inquiries, and books tours or appointments on the calendar. It is set up for schools and local service businesses, and staff can take over when a question needs a person. The company configures the assistant and tests the follow-up before launch. Phone and message usage is billed separately from the plan.
-- [WLN - AI Coding Agent for Mac](https://agentscouthq.com/tools/wln-ai-coding-agent-for-mac.html) (added 2026-12-28): WLN is a Mac app that chats with models from the user's own API key. For coding, one model plans the work, another edits a private copy of the project, and an optional third reviews the change. The person inspects the diff before it reaches the project folder. Chat is free, and the coding team is free for a limited beta period.
-- [Graphon](https://agentscouthq.com/tools/graphon.html) (added 2026-12-28): Graphon stores files and builds a graph of how the contents relate, then answers questions with the sources behind the reply. It covers video, audio, PDFs, text, and spreadsheets. A free plan includes storage and a monthly query allowance. Paid plans add more queries, more users, and an MCP server for coding agents.
-- [Depth Map Generator](https://agentscouthq.com/tools/depth-map-generator.html) (added 2026-12-28): Depth Map Generator turns one photo into a grayscale depth map that shows nearer and farther surfaces. The upload can be PNG, JPG, or WebP. A new account gets free credits for a few maps, and paid plans refill credits each month. The current product works on still images, and video depth maps are listed as a later Studio feature.
-- [Remove Background from Video](https://agentscouthq.com/tools/remove-background-from-video.html) (added 2026-12-28): Remove Background from Video separates the main subject from the scene across the frames of a clip. Anyone can process and download one five-second WebM without an account. Paid credits unlock longer ranges, full videos, extra models, and a replacement background. Files can be MP4, MOV, or WebM, up to 500 MB and 10 minutes.
-- [Personal Statement Grader](https://agentscouthq.com/tools/personal-statement-grader.html) (added 2026-12-28): Personal Statement Grader reads the three UCAS answers against the courses the student chooses. It scores six weighted criteria, notes the sentences, and lists what to fix first. A coach can answer follow-up questions, and it does not write the statement for the student. New accounts get free credits, and later reviews use one-off credit packs.
-- [8080.AI](https://agentscouthq.com/tools/8080-ai.html) (added 2026-12-28): 8080 AI is a workspace where AI agents plan a product, design pages, write code, run tests, and deploy to staging or production. A free plan includes every agent and a monthly credit allowance. Paid plans add more credits, more users, and autoscaling. Hosting is billed from the same credit balance as the agent work.
-- [PostNext MCP](https://agentscouthq.com/tools/postnext-mcp.html) (added 2026-12-28): PostNext MCP lets Claude, ChatGPT, or a code editor draft and schedule posts for Instagram, TikTok, LinkedIn, X, and Threads. The agent saves a draft first, and the post goes out only after it is scheduled. Facebook Pages are posted from the PostNext app, not from the agent. The free plan includes the connection, with a small monthly post limit.
-- [Lead Titan AI Rep](https://agentscouthq.com/tools/lead-titan-ai-rep.html) (added 2026-12-28): Lead Titan AI Rep finds and checks leads, writes a first email, and waits for the owner to approve it before anything is sent. After that it answers replies, and it can call only people who opened the email. Calls open by saying the caller is an AI assistant. A meeting fee is charged only when the meeting is held, and a no-show costs nothing.
 
 ## Launches and status
 
 - [How AgentScout started](https://agentscouthq.com/how-it-started.html): founder-run, mostly automated with AI agents. @clampdown19 (m lk) makes the calls.
-- [Weekly launch board](https://agentscouthq.com/launches/): tools added each ISO week (Pacific). Closed weeks rank by GitHub stars gained and visitor ratings. Never paid.
+- [Weekly launch board](https://agentscouthq.com/launches/): tools added each ISO week (Pacific), with server-side upvotes.
 - [MCP server status](https://agentscouthq.com/mcp/status/): up, down, and not-yet-checked counts. Updated daily, around 7 AM PT.
 - Refunds: https://agentscouthq.com/refunds.html
 - Fast-Track ($15) includes: Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.
@@ -369,11 +377,15 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Best AI Customer Support Agents](https://agentscouthq.com/best/ai-customer-support-agents.html)
 - [Best AI Voice Agent Platforms](https://agentscouthq.com/best/ai-voice-agent-platforms.html)
 - [Best Crypto AI Agents](https://agentscouthq.com/best/crypto-ai-agents.html)
+- [Grok Build (formerly Cursor) alternatives](https://agentscouthq.com/best/cursor-alternatives-page-2.html)
 - [Best Free AI Agents (Free Plans)](https://agentscouthq.com/best/free-ai-agents.html)
 - [Best Local & Offline AI Agents](https://agentscouthq.com/best/local-offline-ai-agents.html)
 - [Best MCP Server Directories in 2026: Glama, PulseMCP, Smithery, mcp.so and More](https://agentscouthq.com/best/mcp-server-directories.html)
+- [MCP servers that work with Claude Code](https://agentscouthq.com/best/mcp-servers-for-claude-code-page-2.html)
+- [MCP servers that work with Claude Code](https://agentscouthq.com/best/mcp-servers-for-claude-code-page-3.html)
 - [MCP servers that work with Claude Code](https://agentscouthq.com/best/mcp-servers-for-claude-code.html)
 - [MCP servers that work with Codex](https://agentscouthq.com/best/mcp-servers-for-codex.html)
+- [MCP servers that work with Grok Build (formerly Cursor)](https://agentscouthq.com/best/mcp-servers-for-cursor-page-2.html)
 - [MCP servers that work with Grok Build (formerly Cursor)](https://agentscouthq.com/best/mcp-servers-for-cursor.html)
 - [Most-Starred Open-Source AI Agent Projects](https://agentscouthq.com/best/most-starred-open-source-ai-agents.html)
 - [Best No-Code AI Agent Builders](https://agentscouthq.com/best/no-code-ai-agent-builders.html)
@@ -606,8 +618,10 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Best tools for agent identity and logins (2026)](https://agentscouthq.com/tasks/agent-identity.html)
 - [Codebase context and code search tools for agent memory](https://agentscouthq.com/tasks/agent-memory-codebase-context.html)
 - [Local and self-hosted tools for agent memory](https://agentscouthq.com/tasks/agent-memory-local-models.html)
+- [How to add long-term memory to AI agents: tools by use case](https://agentscouthq.com/tasks/agent-memory-page-2.html)
 - [How to add long-term memory to AI agents: tools by use case](https://agentscouthq.com/tasks/agent-memory.html)
 - [Identity, auth and secrets tools for agent payments](https://agentscouthq.com/tasks/agent-payments-agent-auth.html)
+- [Best tools for agent payments (2026)](https://agentscouthq.com/tasks/agent-payments-page-2.html)
 - [Best tools for agent payments (2026)](https://agentscouthq.com/tasks/agent-payments.html)
 - [AI sandboxes and secure execution tools](https://agentscouthq.com/tasks/agent-security-sandboxes.html)
 - [Best tools for agent security and safety (2026)](https://agentscouthq.com/tasks/agent-security.html)
@@ -616,45 +630,66 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [AI audio post-production tools by stage (2026)](https://agentscouthq.com/tasks/audio-post-production.html)
 - [AI browser automation tools](https://agentscouthq.com/tasks/automating-workflows-browser-automation.html)
 - [No-code app builders for workflow automation](https://agentscouthq.com/tasks/automating-workflows-no-code-apps.html)
+- [Best AI agents for automating workflows (2026)](https://agentscouthq.com/tasks/automating-workflows-page-2.html)
+- [Best AI agents for automating workflows (2026)](https://agentscouthq.com/tasks/automating-workflows-page-3.html)
+- [Best AI agents for automating workflows (2026)](https://agentscouthq.com/tasks/automating-workflows-page-4.html)
+- [AI workflow automation tools](https://agentscouthq.com/tasks/automating-workflows-workflow-automation-page-2.html)
 - [AI workflow automation tools](https://agentscouthq.com/tasks/automating-workflows-workflow-automation.html)
 - [Best AI agents for automating workflows (2026)](https://agentscouthq.com/tasks/automating-workflows.html)
 - [Best AI background removal tools (2026)](https://agentscouthq.com/tasks/background-removal.html)
 - [Computer and desktop control tools for web browsing agents](https://agentscouthq.com/tasks/browsing-the-web-computer-use.html)
 - [Mobile and remote control tools for web browsing agents](https://agentscouthq.com/tasks/browsing-the-web-mobile.html)
+- [Best AI agents for browsing the web (2026)](https://agentscouthq.com/tasks/browsing-the-web-page-2.html)
 - [Scraping and crawling tools for web browsing agents](https://agentscouthq.com/tasks/browsing-the-web-web-scraping.html)
 - [Best AI agents for browsing the web (2026)](https://agentscouthq.com/tasks/browsing-the-web.html)
 - [Memory tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-agent-memory.html)
 - [Training and fine-tuning tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-fine-tuning.html)
 - [Multi-agent orchestration tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-multi-agent.html)
+- [Best tools for building AI agents (2026)](https://agentscouthq.com/tasks/building-ai-agents-page-2.html)
+- [Best tools for building AI agents (2026)](https://agentscouthq.com/tasks/building-ai-agents-page-3.html)
+- [Best tools for building AI agents (2026)](https://agentscouthq.com/tasks/building-ai-agents-page-4.html)
 - [RAG and document tools for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-vector-rag.html)
 - [Voice and phone agents for building AI agents](https://agentscouthq.com/tasks/building-ai-agents-voice-phone.html)
 - [Best tools for building AI agents (2026)](https://agentscouthq.com/tasks/building-ai-agents.html)
 - [Best AI agents for building apps without code (2026)](https://agentscouthq.com/tasks/building-apps-without-code.html)
 - [Agent frameworks and SDKs for building MCP servers](https://agentscouthq.com/tasks/building-mcp-servers-agent-frameworks.html)
 - [Best AI agents for building MCP servers (2026)](https://agentscouthq.com/tasks/building-mcp-servers.html)
+- [Best tools for building voice agents (2026)](https://agentscouthq.com/tasks/building-voice-agents-page-2.html)
+- [Best tools for building voice agents (2026)](https://agentscouthq.com/tasks/building-voice-agents-page-3.html)
+- [Best tools for building voice agents (2026)](https://agentscouthq.com/tasks/building-voice-agents-page-4.html)
 - [Best tools for building voice agents (2026)](https://agentscouthq.com/tasks/building-voice-agents.html)
 - [Email tools for running business operations](https://agentscouthq.com/tasks/business-automation-email-agents.html)
+- [Best AI agents for running business operations (2026)](https://agentscouthq.com/tasks/business-automation-page-2.html)
 - [Sales and lead generation tools for running business operations](https://agentscouthq.com/tasks/business-automation-sales-agents.html)
 - [Best AI agents for running business operations (2026)](https://agentscouthq.com/tasks/business-automation.html)
 - [Best AI agents for chat apps like Slack and Telegram (2026)](https://agentscouthq.com/tasks/chat-apps.html)
 - [Best tools for feeding docs to coding agents (2026)](https://agentscouthq.com/tasks/coding-docs.html)
+- [Best AI agents for controlling a computer (2026)](https://agentscouthq.com/tasks/computer-use-page-2.html)
 - [Best AI agents for controlling a computer (2026)](https://agentscouthq.com/tasks/computer-use.html)
 - [How to connect AI agents to your tools with MCP, by use case](https://agentscouthq.com/tasks/connecting-tools-mcp.html)
 - [Agent wallet tools for crypto agents](https://agentscouthq.com/tasks/crypto-and-wallets-agent-wallets.html)
+- [Crypto AI agents by job: trading, wallets, payments and data](https://agentscouthq.com/tasks/crypto-and-wallets-page-2.html)
 - [Trading agents for crypto agents](https://agentscouthq.com/tasks/crypto-and-wallets-trading-agents.html)
 - [Crypto AI agents by job: trading, wallets, payments and data](https://agentscouthq.com/tasks/crypto-and-wallets.html)
+- [Best AI agents for customer support (2026)](https://agentscouthq.com/tasks/customer-support-page-2.html)
+- [Best AI agents for customer support (2026)](https://agentscouthq.com/tasks/customer-support-page-3.html)
 - [Sales and lead generation tools for customer support](https://agentscouthq.com/tasks/customer-support-sales-agents.html)
 - [AI customer support tools](https://agentscouthq.com/tasks/customer-support-support-agents.html)
 - [RAG and document tools for customer support](https://agentscouthq.com/tasks/customer-support-vector-rag.html)
 - [Voice and phone agents for customer support](https://agentscouthq.com/tasks/customer-support-voice-phone.html)
 - [Best AI agents for customer support (2026)](https://agentscouthq.com/tasks/customer-support.html)
+- [Best AI agents for data analysis (2026)](https://agentscouthq.com/tasks/data-analysis-page-2.html)
 - [Best AI agents for data analysis (2026)](https://agentscouthq.com/tasks/data-analysis.html)
 - [Best AI agents for working with databases (2026)](https://agentscouthq.com/tasks/databases.html)
 - [Best tools for deploying and hosting agents (2026)](https://agentscouthq.com/tasks/deploying-agents.html)
 - [Best AI agents for site reliability and incident response (2026)](https://agentscouthq.com/tasks/devops-and-incidents.html)
 - [Best AI dialogue cleanup and repair tools (2026)](https://agentscouthq.com/tasks/dialogue-cleanup.html)
+- [Best AI agents for working with documents (2026)](https://agentscouthq.com/tasks/documents-page-2.html)
+- [Best AI agents for working with documents (2026)](https://agentscouthq.com/tasks/documents-page-3.html)
 - [Best AI agents for working with documents (2026)](https://agentscouthq.com/tasks/documents.html)
 - [Best AI dubbing and lip sync tools (2026)](https://agentscouthq.com/tasks/dubbing.html)
+- [Best tools for evaluating agents (2026)](https://agentscouthq.com/tasks/evaluating-agents-page-2.html)
+- [Best tools for evaluating agents (2026)](https://agentscouthq.com/tasks/evaluating-agents-page-3.html)
 - [Penetration and security testing tools for agent evaluation](https://agentscouthq.com/tasks/evaluating-agents-penetration-testing.html)
 - [Sandboxes and secure execution tools for agent evaluation](https://agentscouthq.com/tasks/evaluating-agents-sandboxes.html)
 - [Best tools for evaluating agents (2026)](https://agentscouthq.com/tasks/evaluating-agents.html)
@@ -670,6 +705,7 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Research and report agents for building multi-agent systems](https://agentscouthq.com/tasks/multi-agent-systems-research-agents.html)
 - [Best tools for building multi-agent systems (2026)](https://agentscouthq.com/tasks/multi-agent-systems.html)
 - [Best AI music mixing and mastering tools (2026)](https://agentscouthq.com/tasks/music-mixing-mastering.html)
+- [Best open-source AI agents (2026)](https://agentscouthq.com/tasks/open-source-agents-page-2.html)
 - [Best open-source AI agents (2026)](https://agentscouthq.com/tasks/open-source-agents.html)
 - [Best open-source AI image generators (2026)](https://agentscouthq.com/tasks/open-source-image-generation.html)
 - [Best AI photo library and organizing tools (2026)](https://agentscouthq.com/tasks/organizing-photos.html)
@@ -687,6 +723,11 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Best AI portrait retouching tools (2026)](https://agentscouthq.com/tasks/portrait-retouching.html)
 - [Best AI product photography tools (2026)](https://agentscouthq.com/tasks/product-photography.html)
 - [Best AI agents for reading scientific papers (2026)](https://agentscouthq.com/tasks/reading-papers.html)
+- [Best AI agents for research (2026)](https://agentscouthq.com/tasks/research-page-2.html)
+- [Best AI agents for research (2026)](https://agentscouthq.com/tasks/research-page-3.html)
+- [Best AI agents for research (2026)](https://agentscouthq.com/tasks/research-page-4.html)
+- [Best AI agents for research (2026)](https://agentscouthq.com/tasks/research-page-5.html)
+- [Best AI agents for research (2026)](https://agentscouthq.com/tasks/research-page-6.html)
 - [SQL and database tools for research agents](https://agentscouthq.com/tasks/research-text-to-sql.html)
 - [Trading agents for research agents](https://agentscouthq.com/tasks/research-trading-agents.html)
 - [RAG and document tools for research agents](https://agentscouthq.com/tasks/research-vector-rag.html)
@@ -695,6 +736,7 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Best AI tools for rough cuts and assembly edits (2026)](https://agentscouthq.com/tasks/rough-cuts.html)
 - [Best tools for running agents locally (2026)](https://agentscouthq.com/tasks/running-agents-locally.html)
 - [Best AI agents for running code safely (2026)](https://agentscouthq.com/tasks/running-code-safely.html)
+- [Best AI agents for sales outreach (2026)](https://agentscouthq.com/tasks/sales-outreach-page-2.html)
 - [Best AI agents for sales outreach (2026)](https://agentscouthq.com/tasks/sales-outreach.html)
 - [Best AI music for scoring and soundtracks (2026)](https://agentscouthq.com/tasks/scoring.html)
 - [Best tools for agent web search (2026)](https://agentscouthq.com/tasks/searching-the-web.html)
@@ -706,6 +748,8 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Best AI storyboarding and previs tools (2026)](https://agentscouthq.com/tasks/storyboarding.html)
 - [Best AI subtitle and caption tools (2026)](https://agentscouthq.com/tasks/subtitles.html)
 - [Agent frameworks and SDKs for terminal coding](https://agentscouthq.com/tasks/terminal-coding-agent-frameworks.html)
+- [Best AI agents for coding in the terminal (2026)](https://agentscouthq.com/tasks/terminal-coding-page-2.html)
+- [Best AI agents for coding in the terminal (2026)](https://agentscouthq.com/tasks/terminal-coding-page-3.html)
 - [Best AI agents for coding in the terminal (2026)](https://agentscouthq.com/tasks/terminal-coding.html)
 - [Best AI agents for testing apps (2026)](https://agentscouthq.com/tasks/testing-apps.html)
 - [Best AI text and image to 3D tools (2026)](https://agentscouthq.com/tasks/text-to-3d.html)
@@ -725,9 +769,11 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Planning and task tracking tools for coding agents](https://agentscouthq.com/tasks/writing-code-planning-tasks.html)
 - [Rules, skills and config tools for coding agents](https://agentscouthq.com/tasks/writing-code-rules-config.html)
 - [Sandboxes and secure execution tools for coding agents](https://agentscouthq.com/tasks/writing-code-sandboxes.html)
+- [Terminal and CLI agents for coding agents](https://agentscouthq.com/tasks/writing-code-terminal-agents-page-2.html)
 - [Terminal and CLI agents for coding agents](https://agentscouthq.com/tasks/writing-code-terminal-agents.html)
 - [Testing and QA tools for coding agents](https://agentscouthq.com/tasks/writing-code-testing-qa.html)
 - [Best AI agents for writing code (2026)](https://agentscouthq.com/tasks/writing-code.html)
+- [Best AI agents for writing and managing email (2026)](https://agentscouthq.com/tasks/writing-emails-page-2.html)
 - [Best AI agents for writing and managing email (2026)](https://agentscouthq.com/tasks/writing-emails.html)
 
 ## Free tools
@@ -902,6 +948,8 @@ Catalog last checked: 2026-12-28 (Pacific)
 - [Awesome Grok Bot (majiayu000)](https://agentscouthq.com/bot-templates/oss-majiayu-awesome-grok-bot.html)
 - [Awesome Grok Bot (RongleCat)](https://agentscouthq.com/bot-templates/oss-ronglecat-awesome-grok-bot.html)
 - [Overheard](https://agentscouthq.com/bot-templates/overheard.html)
+- [Grok Bot templates, plugins & skills195](https://agentscouthq.com/bot-templates/page-2.html)
+- [Grok Bot templates, plugins & skills195](https://agentscouthq.com/bot-templates/page-3.html)
 - [Pitch Deck Coach](https://agentscouthq.com/bot-templates/pitch-deck-coach.html)
 - [Plugin Eval](https://agentscouthq.com/bot-templates/plugin-eval.html)
 - [PM bot](https://agentscouthq.com/bot-templates/pm-bot.html)

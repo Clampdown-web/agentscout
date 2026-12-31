@@ -341,7 +341,11 @@ def pages(t):
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"AI agents by task","description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Tasks","item":canon}]},{"@type":"VideoObject","name":"3-Stage Autonomous AI Agent & MCP Production Pipeline","description":"Animated architecture breakdown showing how engineering teams chain MCP context servers, coding agents, and browser verification across tasks.","thumbnailUrl":B+"assets/animations/agentscout-workflow-infographic-poster.webp","contentUrl":B+"assets/animations/agentscout-workflow-infographic.mp4","uploadDate":"2026-10-26T17:00:00-07:00","duration":"PT20S"}]}
     open("tasks/index.html","w").write(shell("../",title,desc,canon,body,ld)); urls.insert(0,canon)
     urls+=_subpages_write(m)
-    urls.append(submit_page(t)); urls.append(about_page(t)); urls.append(privacy_page(t)); urls.append(refunds_page()); urls.append(ad_policy_page()); return urls
+    urls.append(submit_page(t)); urls.append(about_page(t)); urls.append(privacy_page(t)); urls.append(refunds_page()); urls.append(ad_policy_page())
+    # terms.html is a published legal page. Keep it in the sitemap on every rebuild.
+    if os.path.exists("terms.html"):
+        urls.append(B+"terms.html")
+    return urls
 def write_selected(t, slugs, sub_slugs=None):
     """Rewrite only the named task pages (and optional subtask pages). Does not dump subtasks.json or touch other tasks."""
     os.makedirs("tasks",exist_ok=True)
@@ -712,7 +716,7 @@ NL=('<section id="nlblock" class="nlwrap"><div class="wrap"><div class="nlbox"><
     '<a class="btn" href="https://x.com/intent/user?screen_name=AgentScoutHQ" target="_blank" rel="noopener noreferrer">Follow @AgentScoutHQ ↗</a>'
     '</div>'
     '</div></div></section>')  # compact lead-magnet + X funnel card (Oct 26 2026)
-ASSET_V = "202612310230"  # bump when app.js/styles.css/home-mobile.css/consent.js/pagination.js/home-critical.css change
+ASSET_V = "202612310530"  # bump when app.js/styles.css/home-mobile.css/consent.js/pagination.js/home-critical.css change
 _ASSET_FILES = r"app\.js|styles\.css|home-mobile\.css|track\.js|compare-picker\.js|consent\.js|share\.js|reviews\.js|submit-turnstile\.js|home-critical\.css|pagination\.js"
 def stamp(s):
     """Put the current styles.css/app.js/home-mobile.css cache-bust on a page a generator just wrote.
@@ -1147,7 +1151,7 @@ def _defer_script(prefix, filename):
     return f'<script defer src="{prefix}{filename}?v={ASSET_V}"></script>'
 CONSENT_BANNER = (
     '<div class="as-bar" role="region" aria-labelledby="as-bt"><p><b id="as-bt">Privacy choices:</b> '
-    "we'd like to measure visits anonymously (our own cookie-free counter plus Google Analytics, which sets its own cookies; no ads) "
+    "we'd like to measure visits anonymously (our own cookie-free counter plus Google Analytics, which sets its own cookies) "
     "and load Beehiiv's newsletter sign-up, which may set its own cookies. Nothing optional runs until you choose. "
     '<a href="{priv}">Privacy policy</a></p><div class="as-row">'
     '<button type="button" class="btn" data-a="all">Accept all</button>'
@@ -1211,9 +1215,9 @@ def ensure_shared_scripts(f, s, d):
         track=_src_script(s, "track.js")
         if track:
             s=s[:track.end()]+f'<script src="{d}share.js?v={ASSET_V}"></script>'+s[track.end():]
-    # ad-policy.html is rebuilt by ad_policy_page() and is outside build_share's page list.
+    # ad-policy.html and terms.html sit outside build_share's page list.
     # Load share.js the same way the other content pages do: deferred, after track.js.
-    if f=="ad-policy.html" and "share.js?v=" not in s:
+    if f in ("ad-policy.html", "terms.html") and "share.js?v=" not in s:
         track=_src_script(s, "track.js")
         tag=f'<script src="{d}share.js?v={ASSET_V}" defer></script>'
         if track:

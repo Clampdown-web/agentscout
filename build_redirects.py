@@ -93,8 +93,16 @@ def _target(src, live):
         j = len(w & uw) / len(w | uw)
         if j > sc:
             best, sc = u, j
-    if best and sc >= 0.34:
+    if best and sc >= 0.34 and (not d or best.startswith(d + "/")):
         return best
+    # A vanished follow-on page stays in its own section. page-2.html exists in
+    # more than one directory, so a basename match must not send launches to MCP.
+    if "-page-" in stem or stem.startswith("page-"):
+        parent = f"{d}/{stem.rsplit('-page-', 1)[0]}.html" if "-page-" in stem and d else ""
+        if parent and parent in live:
+            return parent
+        if d and (d + "/") in live:
+            return d + "/"
     for idx in (d + "/", "leaderboard/" if d == "tools" else None):
         if idx and idx in live:
             return idx

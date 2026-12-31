@@ -131,20 +131,78 @@ def detail(e,shell,rel):
       f'<p class="bt-disc">AgentScout links to the original public listings and doesn\'t host copies. We aren\'t affiliated with xAI, Anthropic, OpenAI, OpenClaw, Cursor, n8n or the creators listed. Names and logos belong to their owners. Grok Bot cards show the creator\'s photo from the x.ai marketplace. Listing checked {e["checked_h"]}.</p>\n'
       f'<span id="pfm" hidden><span data-pagefind-filter="type:Guides & best-of"></span><span data-pagefind-meta="logo:/{D}/icons/creator-{s}.jpg"></span><span data-pagefind-sort="date:{e["checked"]}"></span><span data-pagefind-meta="type:Guides & best-of"></span></span></main>')
     return h[:h.find('<main')]+main+h[h.find('</main>')+7:]
+def _generated_template_ids(extra, official, oss, community):
+    ids={f'grok-{e["slug"]}' for e in extra}
+    for group in (official, oss, community):
+        ids.update(e["id"] for e in group if isinstance(e, dict) and e.get("id"))
+    return ids
+
+def _hub_rows():
+    """Every catalog row, including rows that pagination moved onto follow-on pages."""
+    found={}
+    order=[]
+    for path in _hub_pages():
+        page=open(path, encoding="utf-8").read()
+        for m in re.finditer(r'<li class="bt-row" id="([^"]+)".*?</li>', page, flags=re.S):
+            if m.group(1) in found: continue
+            found[m.group(1)]=m.group(0)
+            order.append(m.group(1))
+    return found, order
+
+def _row_section(rid, row_html):
+    plat=re.search(r'data-plat="([^"]+)"', row_html)
+    if plat: return plat.group(1)
+    for prefix in ("claude","codex","openclaw","cursor","n8n","grok"):
+        if rid.startswith(prefix+"-"): return prefix
+    return "grok"
+
+def _restore_paginated_base_rows(index_html, base_rows):
+    """Put built-in rows back on the hub before the extras are rewritten.
+    Pagination moves later rows onto page-2 and page-3. Counting only the hub
+    would drop those built-in templates and shrink the catalog.
+    """
+    present=set(re.findall(r'<li class="bt-row" id="([^"]+)"', index_html))
+    missing={}
+    for rid, row_html in base_rows:
+        if rid in present: continue
+        missing.setdefault(_row_section(rid, row_html), []).append(row_html)
+    for sec, rows in missing.items():
+        pat=rf'(<section class="bt-sec" data-sec="{sec}">.*?<ul class="bt-grid">)(.*?)(</ul>)'
+        index_html, n=re.subn(pat, lambda m, rows=rows: m.group(1)+m.group(2)+"".join(rows)+m.group(3), index_html, count=1, flags=re.S)
+        if n==1:
+            continue
+        # A split hub can leave a platform section with its heading and no list.
+        empty=rf'(<section class="bt-sec" data-sec="{sec}">(?:(?!</section>).)*)(</section>)'
+        index_html, n=re.subn(empty, lambda m, rows=rows: m.group(1)+'<ul class="bt-grid">'+"".join(rows)+'</ul>'+m.group(2), index_html, count=1, flags=re.S)
+        if n!=1:
+            raise SystemExit(f"bot templates: could not restore paginated rows into the {sec} section")
+    return index_html
+
 def run():
     if not os.path.exists("data/bot-templates-extra.json"): return
     X=json.load(open("data/bot-templates-extra.json"))
     import datetime
     for e in X: e["checked_h"]=datetime.date.fromisoformat(e["checked"]).strftime("%b %-d, %Y")
-    ip=f"{D}/index.html"; s=open(ip).read()
-    s=re.sub(r'<!--btx-->.*?<!--/btx-->','',s,flags=re.S)
-    base=[m for m in re.findall(r'<li class="bt-row" id="([^"]+)"',s)]
-    X=[e for e in X if f'grok-{e["slug"]}' not in base and not os.path.exists(f"{D}/{e['slug']}.html") or (os.path.exists(f"{D}/{e['slug']}.html") and MARK in open(f"{D}/{e['slug']}.html").read())]
-    anchor='</ul></section><section class="bt-sec" data-sec="claude">'
-    assert anchor in s
     OSS=json.load(open("data/bot-templates-oss.json")) if os.path.exists("data/bot-templates-oss.json") else []
     CB=json.load(open("data/bot-templates-community.json")) if os.path.exists("data/bot-templates-community.json") else []
     UC=json.load(open("data/bot-templates-official.json")) if os.path.exists("data/bot-templates-official.json") else []
+    found, order=_hub_rows()
+    generated=_generated_template_ids(X, UC, OSS, CB)
+    base_rows=[(rid, found[rid]) for rid in order if rid not in generated]
+    ip=f"{D}/index.html"; s=open(ip).read()
+    s=re.sub(r'<!--btx-->.*?<!--/btx-->','',s,flags=re.S)
+    # Pagination can leave generated rows on the hub without the extras marker.
+    # Drop those rows here so the rewrite below inserts each catalog entry once.
+    s=re.sub(r'<li class="bt-row" id="([^"]+)".*?</li>', lambda m: '' if m.group(1) in generated else m.group(0), s, flags=re.S)
+    s=_restore_paginated_base_rows(s, base_rows)
+    # Follow-on pages are rebuilt later by the list splitter. Drop the old slices
+    # so the hub count and the next split both start from the full catalog.
+    for path in glob.glob(f"{D}/page-*.html"):
+        os.remove(path)
+    base=[rid for rid, _ in base_rows]
+    X=[e for e in X if f'grok-{e["slug"]}' not in base]
+    anchor='</ul></section><section class="bt-sec" data-sec="claude">'
+    assert anchor in s
     s=s.replace(anchor,'<!--btx-->'+"".join(row(e) for e in X)+"".join(uc_row(e) for e in UC)+"".join(oss_row(e) for e in OSS)+"".join(cb_row(e) for e in CB)+'<!--/btx-->'+anchor,1)
     total=len(base)+len(X)+len(UC)+len(OSS)+len(CB)
     s=re.sub(r'\b\d+ ready-made',f'{total} ready-made',s)
