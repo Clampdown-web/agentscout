@@ -213,6 +213,132 @@ NEWSLETTER = (
 )
 
 
+ASK_STOP = {"a", "an", "the", "for", "to", "of", "and", "or", "in", "on", "with", "that", "can", "me", "my", "i", "which", "what", "best", "give", "how", "do", "does", "is", "are"}
+ASK_EXAMPLE_Q = "Browser agents that test a site"
+
+
+def _norm(value):
+    return re.sub(r"[\s._\-]+", "", str(value or "").lower())
+
+
+def _ask_score(tool, question):
+    if not question:
+        return 1
+    nq = _norm(question)
+    words = [w for w in re.split(r"[^a-z0-9]+", question.lower()) if w and w not in ASK_STOP and len(w) > 1]
+    name = _norm(tool.get("name"))
+    slug = _norm(tool.get("slug"))
+    if name == nq or slug == nq:
+        return 1000
+    if nq and name.startswith(nq):
+        return 800 - len(name)
+    if nq and (nq in name or nq in slug):
+        return 600 - len(name)
+    tags = _norm(" ".join([str(tool.get("category") or "")] + list(tool.get("use_cases") or [])))
+    desc = _norm(" ".join(str(tool.get(k) or "") for k in ("description", "pricing", "pricing_detail", "audience")))
+    if nq and nq in tags:
+        return 300
+    if nq and nq in desc:
+        return 200
+    text = " ".join(
+        str(tool.get(k) or "")
+        for k in ("name", "slug", "description", "category", "pricing", "pricing_detail", "audience")
+    )
+    text = (text + " " + " ".join(tool.get("use_cases") or [])).lower()
+    if not words:
+        return 0
+    hits = sum(1 for word in words if re.search(r"(?:^|[^a-z0-9])" + re.escape(word) + r"(?:$|[^a-z0-9])", text))
+    if not hits:
+        return 0
+    coverage = hits / len(words)
+    if coverage < 0.5 and hits < 2:
+        return 0
+    return round(40 + coverage * 160 + hits * 8)
+
+
+def ask_example_tools(question=ASK_EXAMPLE_Q, limit=4):
+    """Top real listings for the default Ask chip. Same ranking the homepage uses."""
+    tools = load("tools.json", [])
+    if isinstance(tools, dict):
+        tools = tools.get("tools") or []
+    hidden = hidden_slugs()
+    pool = [t for t in tools if isinstance(t, dict) and t.get("slug") and t["slug"] not in hidden]
+    words = [w for w in re.split(r"[^a-z0-9]+", question.lower()) if w and w not in ASK_STOP and len(w) > 1]
+    df = {}
+    for word in words:
+        df[word] = sum(
+            1
+            for tool in pool
+            if re.search(
+                r"(?:^|[^a-z0-9])" + re.escape(word) + r"(?:$|[^a-z0-9])",
+                " ".join(
+                    str(tool.get(k) or "")
+                    for k in ("name", "slug", "description", "category", "pricing", "pricing_detail", "audience")
+                ).lower()
+                + " "
+                + " ".join(tool.get("use_cases") or []).lower(),
+            )
+        )
+    present = sorted((w for w in words if df.get(w)), key=lambda w: (df[w], -len(w)))
+    generic = {"agent", "agents", "tool", "tools", "open", "source", "server", "servers"}
+    distinctive = [w for w in present if w not in generic]
+    required = (distinctive or present or [""])[0]
+    ranked = []
+    for tool in pool:
+        score = _ask_score(tool, question)
+        if score <= 0:
+            continue
+        text = " ".join(
+            str(tool.get(k) or "")
+            for k in ("name", "slug", "description", "category", "pricing", "pricing_detail", "audience")
+        ).lower() + " " + " ".join(tool.get("use_cases") or []).lower()
+        if required and not re.search(r"(?:^|[^a-z0-9])" + re.escape(required) + r"(?:$|[^a-z0-9])", text):
+            continue
+        for word in words:
+            if df.get(word) and re.search(r"(?:^|[^a-z0-9])" + re.escape(word) + r"(?:$|[^a-z0-9])", text):
+                score += round(40 * __import__("math").log((len(pool) + 1) / df[word]))
+        category = str(tool.get("category") or "").lower()
+        if any(word in category for word in distinctive):
+            score += 120
+        ranked.append((score, tool.get("added") or "", tool))
+    ranked.sort(key=lambda row: (row[0], row[1]), reverse=True)
+    return [row[2] for row in ranked[:limit]]
+
+
+def ask_card_html(tool):
+    href = f'tools/{e(tool.get("slug"))}.html'
+    logo = logo_src(tool)
+    img = (
+        f'<span class="ico sm"><img src="{e(logo)}" alt="" width="28" height="28" loading="lazy"></span>'
+        if logo
+        else "<span></span>"
+    )
+    return (
+        f'<a class="ac" href="{href}">{img}<div><b>{e(tool.get("name"))}</b></div>'
+        f'<span class="tag">{e(tool.get("pricing") or "")}</span></a>'
+    )
+
+
+def ask_example_html():
+    tools = ask_example_tools()
+    if len(tools) < 4:
+        return '<div class="ans" id="ask-ans" hidden></div>'
+    cites = "".join(
+        f'<b>{e(tool.get("name"))}</b><span class="cite">{i}</span>'
+        + (", " if i < 3 else ", and " if i == 3 else ".")
+        for i, tool in enumerate(tools, 1)
+    )
+    cards = "".join(ask_card_html(tool) for tool in tools)
+    return (
+        '<div class="ans" id="ask-ans">'
+        '<p class="ans-k">Example answer</p>'
+        f"<p>For this example, the directory matches are {cites}</p>"
+        f'<div class="ans-cards">{cards}</div>'
+        '<a class="browse-all" href="#directory">Or browse all tools →</a>'
+        "</div>"
+    )
+
+
 def ask_html():
     chips = [
         ("Browser agents that test a site", True),
@@ -232,7 +358,7 @@ def ask_html():
         '<input id="ask-q" name="q" type="search" maxlength="300" placeholder="Which browser agents can test a website for me?" autocomplete="off" enterkeyhint="search">'
         '<button class="ask-go" type="submit" aria-label="Ask">↑</button></form>'
         f'<div class="ask-chips">{chip_html}</div>'
-        '<div class="ans" id="ask-ans" hidden></div>'
+        f"{ask_example_html()}"
         '<noscript><p class="ask-load"><a href="./#directory">Search the directory</a></p></noscript>'
         f"</div>{ASK_END}"
     )
@@ -323,24 +449,24 @@ def feed_html(tools, featured, reviews, home, metrics, bar):
 
 
 def ensure_assets(page):
-    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612311845', page)
-    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612311845', page)
+    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612311910', page)
+    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612311910', page)
     if 'href="home-v2.css' not in page:
         needle = '<link rel="stylesheet" href="home-mobile.css?v='
         if needle in page:
             page = page.replace(
                 needle,
-                '<link rel="stylesheet" href="home-v2.css?v=202612311845">' + needle,
+                '<link rel="stylesheet" href="home-v2.css?v=202612311910">' + needle,
                 1,
             )
         else:
             page = page.replace(
                 "</head>",
-                '<link rel="stylesheet" href="home-v2.css?v=202612311845"></head>',
+                '<link rel="stylesheet" href="home-v2.css?v=202612311910"></head>',
                 1,
             )
     if "home-v2.js" not in page:
-        page = page.replace("</body>", '<script src="home-v2.js?v=202612311845" defer></script></body>', 1)
+        page = page.replace("</body>", '<script src="home-v2.js?v=202612311910" defer></script></body>', 1)
     if '<body class="home">' in page:
         page = page.replace('<body class="home">', '<body class="home home-v2">', 1)
     elif 'class="home home-v2"' not in page and 'class="home"' in page:
