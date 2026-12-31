@@ -71,8 +71,10 @@ def problems():
             svc = text.find('id="services"')
             directory = text.find('id="directory"')
             nl = text.find('id="nlblock"')
-            if svc < 0 or directory < 0 or not (svc < directory):
-                bad.append("index.html Services block is not above the directory")
+            feed = text.find('id="new-today"')
+            search = text.find('id="spanel"')
+            if feed < 0 or search < 0 or directory < 0 or not (feed < search < directory < svc):
+                bad.append("index.html search and directory are not directly after the New today feed")
             if nl < 0 or svc > nl:
                 bad.append("index.html moved the weekly signup")
             if text.count('id="services"') != 1:

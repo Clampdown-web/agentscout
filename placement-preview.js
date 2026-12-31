@@ -1,10 +1,20 @@
 /* Placement preview lightbox for paid packages on submit.html. */
 (function () {
+  var VER = "20261231b";
   var MAPS = {
     home: {
       src: "assets/placement-previews/placement-overview-homepage.webp",
       fallback: "assets/placement-previews/placement-overview-homepage.png",
-      alt: "Homepage placement map with red outlines marking paid placements"
+      light: "assets/placement-previews/placement-overview-homepage-light.webp",
+      lightFallback: "assets/placement-previews/placement-overview-homepage-light.png",
+      alt: "Homepage placement map: Ask box, $99 card between the hero and New today, $49 Featured block below the feed, and Side Spots under the top 10"
+    },
+    homePhone: {
+      src: "assets/placement-previews/placement-overview-homepage-phone.webp",
+      fallback: "assets/placement-previews/placement-overview-homepage-phone.png",
+      light: "assets/placement-previews/placement-overview-homepage-phone-light.webp",
+      lightFallback: "assets/placement-previews/placement-overview-homepage-phone-light.png",
+      alt: "Phone homepage placement map with Side Spots as full-width cards in the feed"
     },
     latest: {
       src: "assets/placement-previews/placement-new-and-category.webp",
@@ -19,15 +29,23 @@
     },
     rail_39: {
       title: "Where your $39/mo Sponsor Rail appears",
-      maps: ["home", "latest"]
+      maps: ["home", "latest"],
+      note: "The $39 rail is the scrolling strip under the header and at the bottom of every page, including this new homepage."
     },
     featured_49: {
       title: "Where your $49 Category Pin appears",
-      maps: ["home", "latest"]
+      maps: ["home", "latest"],
+      note: "The $49 pin shows in the Featured block below the New today feed, plus Latest tools and the category page."
     },
     sponsor_99: {
       title: "Where your $99/wk Sitewide Sponsor appears",
-      maps: ["home", "latest"]
+      maps: ["home", "latest"],
+      note: "The $99 spot is one Sponsored card between the hero and New today on the homepage, and the bar under the header on other pages."
+    },
+    sidespot_59: {
+      title: "Where your $59/mo Side Spot appears",
+      maps: ["home", "homePhone"],
+      note: "A Side Spot sits under the top 10 on desktop and as a full-width card in the phone feed. Homepage only."
     }
   };
 
@@ -54,15 +72,21 @@
   function setMap(key) {
     var map = MAPS[key] || MAPS.latest;
     currentMap = key;
-    img.src = map.src;
+    var light = document.documentElement.getAttribute("data-theme") === "light";
+    var src = light && map.light ? map.light : map.src;
+    var fallback = light && map.lightFallback ? map.lightFallback : map.fallback;
+    img.src = src + "?v=" + VER;
     img.alt = map.alt;
     img.onerror = function () {
       img.onerror = null;
-      img.src = map.fallback;
+      img.src = fallback + "?v=" + VER;
     };
     var tabBtns = tabs.querySelectorAll("[data-map]");
     for (var i = 0; i < tabBtns.length; i++) {
-      var on = tabBtns[i].getAttribute("data-map") === key;
+      var mapKey = tabBtns[i].getAttribute("data-map");
+      var shown = currentMaps.indexOf(mapKey) !== -1;
+      tabBtns[i].hidden = !shown;
+      var on = shown && mapKey === key;
       tabBtns[i].setAttribute("aria-selected", on ? "true" : "false");
       tabBtns[i].tabIndex = on ? 0 : -1;
     }
@@ -73,7 +97,11 @@
     if (!spec) return;
     lastFocus = opener || document.activeElement;
     currentMaps = spec.maps.slice();
-    titleEl.textContent = spec.title;
+    var words = String(spec.title || "").split(" ");
+    var last = words.pop();
+    titleEl.innerHTML = words.join(" ") + ' <span class="hl">' + last + "</span>";
+    var note = root.querySelector(".plb-note");
+    if (note) note.textContent = spec.note || "Each red outline marks a paid placement. Close the preview to return to the same package.";
     var multi = currentMaps.length > 1;
     tabs.hidden = !multi;
     setMap(currentMaps[0]);

@@ -190,3 +190,5 @@ html[data-theme=light] .pager input:focus{outline-color:#0369a1}
 .pager .pg-arrow,.pager .btn.pg-arrow{padding-top:0}
 .pager .pg-arrow svg{transform:translateY(-0.5px)}
 .pager .pg-jump input{box-sizing:border-box;line-height:1;padding-top:0}
+.chip.on{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12)}
+html[data-theme=dark] .chip.on{color:#f8fafc;background:#102033}

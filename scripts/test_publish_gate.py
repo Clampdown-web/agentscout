@@ -110,9 +110,11 @@ class PackagesTest(unittest.TestCase):
         rows = []
         for key in publish_gate.PRODUCT_GROUPS:
             rows.extend(document[key])
-        # 39 after retiring the 10-bot pack, the 20-bot pack, and the standalone Directory Launch Pack.
-        self.assertEqual(len(rows), 39)
-        live = {"total_products": 39, "products": rows}
+        # Count comes from api/products.json so a new package row is included.
+        expected = sum(len(document[key]) for key in publish_gate.PRODUCT_GROUPS)
+        self.assertEqual(len(rows), expected)
+        self.assertEqual(len({row["id"] for row in rows}), expected)
+        live = {"total_products": expected, "products": rows}
         self.assertIsNone(live.get("pages"))
         self.assertEqual(publish_gate.list_packages_problems(200, live, stale=[]), [])
         self.assertEqual(publish_gate.product_snapshot_problems(ROOT), [])

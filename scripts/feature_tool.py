@@ -42,8 +42,8 @@ def main(a):
         else:
             cat=_catslug(T[slug].get("category"))
             amt=int(e["amount"]) if e.get("amount") else (15 if e["paid"] else 0)
-            if e["paid"] and amt<49: e["scope"]=["new",cat]
-            elif e["paid"] and amt>=49: e["scope"]=["homepage","new",cat]
+            if e["paid"] and amt in (49, 99): e["scope"]=["homepage","new",cat]
+            elif e["paid"]: e["scope"]=["new",cat]
             else: e["scope"]=["homepage",cat]
         if kw.get("note"): e["note"]=kw["note"]
         F.append(e)

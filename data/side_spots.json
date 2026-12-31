@@ -1,0 +1,23 @@
+{
+  "_note": "Homepage Side Spots: 2 fixed slots, S1 and S2. A taken slot needs name, url, and logo, plus an optional description. Each slot has its own live $59/month Stripe Payment Link in checkout_url. build_side_spots.py renders the submit.html #tier-sidespot section and the form slot select from this file. The homepage reads the same file for the S1 and S2 cards.",
+  "billing": "month",
+  "price_usd": 59,
+  "slots": [
+    {
+      "id": "S1",
+      "name": "",
+      "url": "",
+      "logo": "",
+      "description": "",
+      "checkout_url": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E"
+    },
+    {
+      "id": "S2",
+      "name": "",
+      "url": "",
+      "logo": "",
+      "description": "",
+      "checkout_url": "https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F"
+    }
+  ]
+}

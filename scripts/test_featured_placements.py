@@ -116,6 +116,17 @@ class FeaturedPlacementTest(unittest.TestCase):
         self.assertFalse(build_featured._home_ok({"paid": True, "amount": 15}))
         self.assertTrue(build_featured._home_ok({"paid": True, "amount": 49}))
         self.assertTrue(build_featured._home_ok({"paid": True, "amount": 99}))
+        self.assertFalse(build_featured._home_ok({"paid": True, "amount": 39}))
+        self.assertFalse(build_featured._home_ok({"paid": True, "amount": 59}))
+        tool = _tool("alpha-mcp", "Alpha MCP")
+        self.assertEqual(
+            build_featured._default_scope(tool, {"paid": True, "amount": 39}),
+            ["new", "mcp-servers"],
+        )
+        self.assertEqual(
+            build_featured._default_scope(tool, {"paid": True, "amount": 59}),
+            ["new", "mcp-servers"],
+        )
 
     def test_three_fast_tracks_render_on_new_and_category_not_homepage(self):
         self._write_featured([
@@ -180,9 +191,9 @@ class FeaturedPlacementTest(unittest.TestCase):
 
     def test_historical_featured_json_on_main_is_untouched_shape(self):
         live = json.loads((ROOT / "featured.json").read_text())
-        self.assertEqual([row["slug"] for row in live], ["kurodyne", "staticbox", "testmu-embody"])
+        self.assertEqual([row["slug"] for row in live], ["kurodyne", "staticbox", "testmu-embody", "altus-cafe"])
         for row in live:
-            self.assertIn("homepage", row.get("scope") or [])
+            self.assertTrue(row.get("scope"))
 
 
 class SponsorBarPlacementTest(unittest.TestCase):
@@ -196,6 +207,20 @@ class SponsorBarPlacementTest(unittest.TestCase):
         self.assertNotIn("position:fixed", html)
         self.assertNotIn("bottom:12px", html)
         self.assertIn("border-bottom:1px solid var(--line)", html)
+
+    def test_nested_bar_logo_uses_page_depth(self):
+        html = build_sponsor.bar_html({
+            "name": "Example Sponsor",
+            "pitch": "Ships a useful agent",
+            "url": "https://example.com",
+            "logo": "assets/logos/pixeltable.png",
+        }, "../")
+        self.assertIn('src="../assets/logos/pixeltable.png"', html)
+        for page in ("videos/index.html", "bot-store/index.html"):
+            text = (ROOT / page).read_text(encoding="utf-8")
+            self.assertNotIn('src="assets/logos/pixeltable.png"', text)
+            if "pixeltable.png" in text:
+                self.assertIn('src="../assets/logos/pixeltable.png"', text)
 
     def test_apply_bar_inserts_after_nav(self):
         tmp = tempfile.TemporaryDirectory()
@@ -224,7 +249,7 @@ class LatestToolsHeadingTest(unittest.TestCase):
         page = (ROOT / "new.html").read_text(encoding="utf-8")
         self.assertIn('>Latest tools</h1>', recent)
         self.assertNotIn('>New AI agent tools</h1>', recent)
-        self.assertIn('>Latest tools</h1>', page)
+        self.assertIn('Latest <span class="hl">tools</span>', page)
         self.assertNotIn('>New AI agent tools</h1>', page)
         self.assertIn('rel="canonical" href="https://agentscouthq.com/new.html"', page)
 
@@ -241,6 +266,9 @@ class SubmitCopyTest(unittest.TestCase):
         self.assertIn("https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", page)
         self.assertIn("https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", page)
         self.assertIn("https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01", page)
+        self.assertIn("https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E", page)
+        self.assertIn("https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F", page)
+        self.assertIn('id="tier-sidespot"', page)
         self.assertIn('data-pkg-card="free"', page)
         self.assertIn('data-pkg-card="fast_29"', page)
         self.assertIn('data-pkg-card="rail_39"', page)

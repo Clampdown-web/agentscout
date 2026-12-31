@@ -156,8 +156,8 @@ def pages(t):
             "cat_label": "Directory Listings",
             "badge": "For AI Tool Makers & Founders",
             "color": "#ec4899",
-            "title": "For Tool Makers: How to List Your AI Tool or MCP Server in the Directory ($0 / $15 / $49 / $99)",
-            "summary": "Walkthrough of AgentScout's 4 Directory Listing packages for tool makers: from the $0 Free Forever Community Listing to same-day $15 Fast-Track, $49 30-Day Category Pin + Sponsored SEO/AEO Placement, and $99 1-Week Sitewide Sponsor.",
+            "title": "For Tool Makers: How to List Your AI Tool or MCP Server in the Directory ($0 / $15 / $39/mo / $49 / $59/mo / $99)",
+            "summary": "Walkthrough of AgentScout's 6 Directory Listing packages for tool makers: from the $0 Free Forever Community Listing to same-day $15 Fast-Track, $39/month Sponsor Rail, $49 30-Day Category Pin + Sponsored SEO/AEO Placement, $59/month Homepage Side Spot + Fast-Track (2 spots), and $99 1-Week Sitewide Sponsor.",
             "video": "../assets/animations/agentscout-sponsor-placements.mp4",
             "poster": "../assets/animations/agentscout-sponsor-placements-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-sponsor-placements.mp4",
@@ -168,12 +168,12 @@ def pages(t):
             "steps": [
                 "Submit your tool free at /submit.html#free-form ($0 forever, 30-day review, permanent /tools/<slug>.html page + MCP indexing).",
                 "Need same-day review + 7-day /new.html pin? Choose the $15 Fast-Track Launch Boost via Stripe or X Money (@clampdown19).",
-                "Want a 30-day category top pin plus a labeled Sponsored spot on related /best/ and /compare/ pages? Pick the $49 Most Popular tier or $99 1-Week Sitewide Sponsor. Our rankings are never paid, and sponsored spots are always labeled."
+                "Want a 30-day category top pin plus a labeled Sponsored spot on related /best/ and /compare/ pages? Pick the $49 Most Popular tier, the $59/month Side Spot, or the $99 1-Week Sitewide Sponsor. Our rankings are never paid, and sponsored spots are always labeled."
             ],
             "snippet": "curl -s https://agentscouthq.com/api/products.json | jq '.packages[] | {name, price_usd, checkout_url}'",
             "links": [
                 ("../submit.html#free-form", "Submit Your Tool Free ($0) →"),
-                ("../submit.html", "Compare Directory Listing Tiers ($0 / $15 / $39/mo / $49 / $99) →"),
+                ("../submit.html", "Compare Directory Listing Tiers ($0 / $15 / $39/mo / $49 / $59/mo / $99) →"),
                 ("../badges.html", "Get Your Free Verified README Badge →"),
             ],
         },
@@ -239,13 +239,13 @@ def pages(t):
         ("🤖 Buy Pre-Trained Pro Bots ($39–$149) & 25 AI Agent Packs ($35–$349)", "Buy our 4 Flagship Pro Bots ($39 / $59 / $59 / $69 or $149 4-Bot Bundle) or 25 role-specific AI Agent Packs ($35 single, $119 for 5, or $349 for all 25) — compatible with Grok Bot, Claude Code, Cursor, Codex & Lovable.", "../bot-store/", "Open Bot Store →"),
         ("📄 Ground LLMs with llms-full.txt", "Pass https://agentscouthq.com/llms-full.txt into Cursor @Docs, NotebookLM, or Claude Projects for full category tables and verified MCP endpoints.", "../llms-full.txt", "Open llms-full.txt →"),
         ("🔒 Filter for Local-First & MIT/Apache", "Need zero data egress? Filter by Open Source + Local execution on /best/local-offline-ai-agents.html or query runs_locally='offline' via MCP.", "../best/local-offline-ai-agents.html", "Local AI Agents →"),
-        ("🚀 List Your AI Tool in the Directory", "Building an AI agent or MCP server? Community directory listings are $0 forever, or choose a Maker Directory Boost ($15 Fast-Track, $49 30-Day Pin, or $99 1-Week Sponsor).", "../submit.html", "Directory Listing Tiers →"),
+        ("🚀 List Your AI Tool in the Directory", "Building an AI agent or MCP server? Community directory listings are $0 forever, or choose a Maker Directory Boost ($15 Fast-Track, $49 30-Day Pin, $59/month Side Spot, or $99 1-Week Sponsor).", "../submit.html", "Directory Listing Tiers →"),
     ]
 
     faq = [
         ("Are all video guides and walkthroughs on this page free?", "Yes. Every walkthrough video, copy-paste MCP snippet, and browser calculator on AgentScout is 100% free with no sign-up required."),
         ("How do I connect AgentScout to Claude Code, Cursor, or VS Code?", "Run claude mcp add --transport http agentscout https://mcp.agentscouthq.com/mcp in your terminal, or add https://mcp.agentscouthq.com/mcp to your mcp.json file. No API key is needed."),
-        ("What is the difference between Pre-Trained Pro Bots ($39–$149) / 25 AI Agent Packs ($35–$349) and Directory Listing Packages ($0 / $15 / $49 / $99)?", "Pre-Trained Pro Bots and 25 AI Agent Packs (on /bot-store/ and /bot-templates/) are downloadable agent configurations (with README-QUICKSTART.md, setup_workspace.py, SYSTEM.md, cron routines, Python CLI scripts, and native files for Grok Bot, Claude Code, Cursor, OpenAI Codex & Lovable) that you buy to run your own business: 4 Flagship Pro Bots ($39 / $59 / $59 / $69 or $149 4-Bot Bundle) and 25 role-specific AI Agent Packs ($35 single, $119 for 5, or $349 for all 25). Directory Listing Packages (on /submit.html) are for AI tool makers who want to list and promote their own software product inside the AgentScout directory ($0 Free, $15 Fast-Track, $49 30-Day Category Pin, or $99 1-Week Sitewide Sponsor)."),
+        ("What is the difference between Pre-Trained Pro Bots ($39–$149) / 25 AI Agent Packs ($35–$349) and Directory Listing Packages ($0 / $15 / $39/mo / $49 / $59/mo / $99)?", "Pre-Trained Pro Bots and 25 AI Agent Packs (on /bot-store/ and /bot-templates/) are downloadable agent configurations (with README-QUICKSTART.md, setup_workspace.py, SYSTEM.md, cron routines, Python CLI scripts, and native files for Grok Bot, Claude Code, Cursor, OpenAI Codex & Lovable) that you buy to run your own business: 4 Flagship Pro Bots ($39 / $59 / $59 / $69 or $149 4-Bot Bundle) and 25 role-specific AI Agent Packs ($35 single, $119 for 5, or $349 for all 25). Directory Listing Packages (on /submit.html) are for AI tool makers who want to list and promote their own software product inside the AgentScout directory ($0 Free, $15 Fast-Track, $49 30-Day Category Pin, $59/month Side Spot, or $99 1-Week Sitewide Sponsor)."),
         ("How often are the tools and metrics in these guides updated?", f"Every day at 7:00 AM PT. All {n_tools:,} tools and {n_mcp:,} MCP servers are link-checked and synced with live GitHub star counts daily."),
     ]
 
@@ -258,7 +258,7 @@ def pages(t):
 .vh-pills{display:flex;flex-wrap:wrap;gap:8px;margin:14px 0 6px}
 .vh-pill{appearance:none;border:1px solid var(--line);background:var(--card);color:var(--text);padding:8px 14px;border-radius:999px;font:inherit;font-size:13px;font-weight:600;cursor:pointer;min-height:40px;display:inline-flex;align-items:center;gap:6px;transition:all .15s ease}
 .vh-pill:hover{border-color:#0ea5e9}
-.vh-pill.on{background:linear-gradient(135deg,#0ea5e9,#0ea5e9);color:#fff;border-color:transparent;box-shadow:0 4px 14px rgba(14,165,233,.3)}
+.vh-pill.on{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12);box-shadow:none}
 .vh-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:18px 0 28px}
 .vh-card{display:flex;flex-direction:column;border-radius:14px;border:1px solid var(--line);background:var(--card);overflow:hidden;min-width:0;box-shadow:0 4px 16px rgba(0,0,0,.06)}
 .vh-vidwrap{position:relative;width:100%;background:#060810;border-bottom:1px solid var(--line);overflow:hidden;line-height:0}
@@ -292,7 +292,7 @@ html[data-theme=light] .vh-badge-dir{color:#0369a1}
 .vh-hero h1,.vh-title{color:var(--text)}
 .vh-hero p{color:var(--muted)}
 .vh-eyebrow{background:var(--accent-soft);color:var(--accent);border-color:transparent;text-transform:none;letter-spacing:0;box-shadow:none}
-.vh-pill.on{background:var(--text);color:var(--bg);border-color:var(--text);box-shadow:none}
+.vh-pill.on{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12);box-shadow:none}html[data-theme=dark] .vh-pill.on{color:#f8fafc;background:#102033}
 .vh-pill:hover,.vh-links a:hover,.vh-tip a{color:var(--accent);border-color:var(--accent)}
 .vh-code{background:var(--soft);border:1px solid var(--line)}
 .vh-code code{color:var(--text)}

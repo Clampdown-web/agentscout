@@ -70,7 +70,7 @@ for needle in ['id="rail-slots"', "Sponsor Rail Slots — $39/month",
 assert "30-day review" in page
 assert "10-day review" not in page
 assert "4-Tier" not in page
-assert "5-Tier Launch & Placement Visibility Map" in page
+assert "6-Tier Launch & Placement Visibility Map" in page
 assert page.count("Take this slot") == 6
 assert "rail-slot taken" not in page and ">Taken<" not in page
 # Live $39/month per-slot Stripe Payment Links (Dec 27, 2026, TASK-79).
@@ -123,7 +123,7 @@ for needle in [
     'value="sponsor_99"',
 ]:
     assert needle in page, needle
-assert page.count('<input type="radio" name="pkg"') == 5
+assert page.count('<input type="radio" name="pkg"') == 6
 for sid in ("T1", "T2", "T3", "B1", "B2", "B3"):
     assert f'<option value="{sid}">' in page, sid
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20" not in page
@@ -175,6 +175,8 @@ assert ".rail-slot{background:#171A22" not in page and "color:#E8EAF0" not in ra
 assert "Draft for" not in page and "Owner Review Notes" not in page
 refunds = open("refunds.html").read()
 assert refunds.count("$39/month recurring Sponsor Rail Slots") == 2
+assert refunds.count("Homepage Side Spots") >= 2
+assert refunds.count("The Sponsor Rail Ad Policy also applies to Side Spots.") == 2
 assert "After it starts, the refund is prorated for the time left" in refunds
 assert refunds.count('href="ad-policy.html"') == 2
 assert "submit.html#sponsor-ad-policy" not in refunds
@@ -186,7 +188,8 @@ for needle in ['<title>Sponsor Rail Ad Policy · AgentScout</title>',
                "AgentScout Sponsor Rail Ad Policy",
                "1. What Sponsors Can &amp; Can't Say",
                "2. Prohibited Content",
-               "3. Billing, Cancellation &amp; Refund Terms ($39/Month Recurring Slots)",
+               "3. Billing, Cancellation &amp; Refund Terms ($39/Month Sponsor Rail Slots and $59/Month Homepage Side Spots)",
+               "The same billing, cancellation, and refund rules apply to Homepage Side Spots at $59/month.",
                "No partial-month or prorated refunds",
                "$39/month",
                'href="refunds.html"',
@@ -209,7 +212,7 @@ for f, txt in (("app.js", js), ("submit.html", page), ("data/sponsor_rail.json",
 fb = js[js.index("var FALLBACK="):js.index("];", js.index("var FALLBACK="))]
 assert fb.count('name:""') == 6, fb
 # Existing submit elements preserved, including the active checkout URLs.
-for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01", 'id="free-form"', 'id="sf"']:
+for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01", "buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E", "buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F", 'id="free-form"', 'id="sf"', 'id="tier-sidespot"']:
     assert needle in page, needle
 
 # TASK-79: $39/month + Fast-Track everywhere, no stale $150/Emerald copy.
@@ -260,11 +263,14 @@ for rel in ("index.html", "submit.html", "privacy.html", "refunds.html", "about.
 index = open("index.html").read()
 assert "$39/month Sponsor Rail + Fast-Track" in index
 assert 'href="submit.html#rail-slots"' in index
-assert "Compare all 5 packages ($0 / $15 / $39/mo / $49 / $99)" in index
+assert "Compare all 6 packages ($0 / $15 / $39/mo / $49 / $59/mo / $99)" in index
+assert "Compare all 5 packages" not in index
 assert "Compare all 4 packages" not in index
+assert "$59/month Homepage Side Spot + Fast-Track (2 spots)" in index
 assert "$39/month Sponsor Rail + Fast-Track" in page
 assert 'href="submit.html#rail-slots"' in page
-assert "Choosing a paid boost ($15 Fast-Track, $39/mo Sponsor Rail, $49 Category Pin, or $99 1-Week Sponsor)" in page
+assert "Choosing a paid boost ($15 Fast-Track, $39/mo Sponsor Rail, $49 Category Pin, $59/month Side Spot, or $99 1-Week Sponsor)" in page
+assert "$59/month Homepage Side Spot + Fast-Track (2 spots)" in page
 assert "Need a custom sponsorship or multi-month placement? Email" in page
 assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in index
 assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in page

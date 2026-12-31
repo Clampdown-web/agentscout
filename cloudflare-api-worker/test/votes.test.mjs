@@ -260,7 +260,7 @@ test("public vote routes keep status, JSON shape, and CORS", async () => {
     headers: { origin },
   }), { VOTES: kv });
   assert.equal(missing.status, 404);
-  assert.deepEqual(await missing.json(), { error: "Not found", endpoints: ["/roast", "/vote", "/votes"] });
+  assert.deepEqual(await missing.json(), { error: "Not found", endpoints: ["/roast", "/vote", "/votes", "/api/ask"] });
   assertVoteCors(missing, origin);
 
   const wrongVote = await worker.fetch(new Request("https://votes.agentscouthq.com/vote", {

@@ -21,11 +21,17 @@ class PlacementPreviewTest(unittest.TestCase):
         self.assertEqual(self.submit.count('data-placement-preview="featured_49"'), 1)
         self.assertEqual(self.submit.count('data-placement-preview="sponsor_99"'), 1)
         self.assertEqual(self.submit.count('data-placement-preview="rail_39"'), 1)
+        self.assertEqual(self.submit.count('data-placement-preview="sidespot_59"'), 1)
+        self.assertIn('id="tier-sidespot"', self.submit)
+        self.assertIn("https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E", self.submit)
+        self.assertIn("https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F", self.submit)
         self.assertNotIn('data-placement-preview="free"', self.submit)
         self.assertIn("See where it shows", self.submit)
         self.assertIn('id="placement-lightbox"', self.submit)
         self.assertIn("placement-preview.js", self.submit)
         self.assertIn("Latest tools &amp; category page", self.submit)
+        self.assertIn("background:var(--card);color:var(--text);border:1px solid var(--line)", self.submit)
+        self.assertNotIn(".plb-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(960px,100%);max-height:min(92vh,100%);background:#0B0D14", self.submit)
 
     def test_maps_are_local_and_csp_stays_same_origin(self):
         for name in (

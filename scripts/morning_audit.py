@@ -43,6 +43,8 @@ DIRECTORY_STRIPE = {
     "$15 Fast-Track": "https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e",
     "$49 30-Day Category Pin": "https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00",
     "$99 1-Week Sitewide Sponsor": "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
+    "$59 Side Spot S1": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
+    "$59 Side Spot S2": "https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F",
 }
 BOT_STRIPE = {
     "$39 Operations Bot": "https://buy.stripe.com/cNidRa0uDdNRgNvaDFe7m03",

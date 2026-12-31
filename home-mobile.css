@@ -33,8 +33,9 @@ body.home .spanel{margin:0 0 10px;padding:0;border:0;background:transparent;box-
 body.home .sprow{margin:0}
 body.home .sprow input,body.home .sprow .btn{min-height:48px}
 @media(max-width:640px){
-  body.home .sprow{flex-wrap:wrap}
-  body.home .sprow input{flex:1 1 100%;width:100%}
+  body.home .sprow{flex-wrap:nowrap;align-items:stretch}
+  body.home .sprow input{flex:1 1 auto;width:auto;min-width:0}
+  body.home .sprow .btn{flex:0 0 auto;width:auto;height:48px;min-height:48px}
 }
 body.home .filter-more{margin-top:2px}
 body.home .filter-more>summary{min-height:36px;display:flex;align-items:center;color:var(--accent);font-weight:650;cursor:pointer}
@@ -114,6 +115,8 @@ body.home #nlblock,body.home #services,body.home #featlist,body.home #about-dire
 .card.tile .ico{flex-basis:44px;width:44px;height:44px;border-radius:12px}
 .card.tile:hover,.card.tile:focus-within{transform:translateY(-1px);box-shadow:0 8px 20px rgba(56,189,248,.10);border-color:var(--accent)}
 .chip{height:32px;padding:0 12px}
+.chip.on{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12)}
+html[data-theme=dark] .chip.on{color:#f8fafc;background:#102033}
 .btn{border-radius:10px;font-weight:600}
 .btn.primary{background:#0284c7;color:#fff;border-color:#0284c7}
 .btn.primary:hover{opacity:.92;background:#0284c7;color:#fff;border-color:#0284c7}
@@ -704,3 +707,116 @@ html[data-theme=light] .pager input:focus{outline-color:#0369a1}
 .pager .pg-arrow,.pager .btn.pg-arrow{padding-top:0}
 .pager .pg-arrow svg{transform:translateY(-0.5px)}
 .pager .pg-jump input{box-sizing:border-box;line-height:1;padding-top:0}
+
+/* Floating scroll buttons sit on top of cards at every checked width, so the
+   homepage leaves them off. The page still scrolls normally. */
+body.home .scrollbtns{display:none}
+
+/* Tablet portrait: one container width and gutter, matching the feed and search. */
+@media (min-width:641px) and (max-width:1099px){
+  html body.home.home-v2 .layout,
+  html body.home.home-v2 main section > .wrap,
+  html body.home.home-v2 .wrap:has(.homegen),
+  html body.home.home-v2 .dirsearch,
+  html body.home.home-v2 #dir-stats,
+  html body.home.home-v2 .home-later,
+  html body.home.home-v2 #new-today > .wrap3{
+    max-width:1120px;
+    margin-left:auto;
+    margin-right:auto;
+    padding-left:16px;
+    padding-right:16px;
+    box-sizing:border-box;
+    width:100%;
+  }
+  html body.home.home-v2 .layout{max-width:1120px}
+  html body.home.home-v2 .layout .mainc .wrap,
+  html body.home.home-v2 .layout .side{padding-left:0;padding-right:0;max-width:none;width:100%}
+  body.home #makers-strip .mkrow,
+  body.home .btrow,
+  body.home #feed .grid,
+  body.home #xfree .grid,
+  body.home #list.grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body.home #xcats .scrow,
+  body.home #xroles .scrow,
+  body.home #newslist{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    overflow:visible;
+    gap:10px;
+  }
+  body.home #xcats .scard,
+  body.home #xroles .scard,
+  body.home #newslist li{
+    flex:none;
+    max-width:none;
+    width:auto;
+  }
+  body.home .homegen{margin:16px 0}
+  body.home #epick .card,
+  body.home #epick .epick{width:100%;max-width:none;margin-left:0;margin-right:0}
+}
+@media (max-width:1099px){
+  html body.home.home-v2 section,
+  html body.home.home-v2 .band,
+  html body.home.home-v2 #feed,
+  html body.home.home-v2 #browse,
+  html body.home.home-v2 #xcats,
+  html body.home.home-v2 #xroles,
+  html body.home.home-v2 #guides-band,
+  html body.home.home-v2 #nlblock{
+    padding-top:16px;
+    padding-bottom:16px;
+  }
+  html body.home.home-v2 #guides-band .panel{padding-bottom:16px}
+}
+@media (max-height:520px){
+  html{scroll-padding-top:112px;scroll-padding-bottom:72px}
+  body.home.home-v2{padding-bottom:72px}
+  html body.home.home-v2 #ask-agentscout{scroll-margin-bottom:72px;padding-bottom:8px}
+}
+
+/* Homepage sections share one gutter, including the footer and newsletter. */
+@media (min-width:641px) and (max-width:1099px){
+  html body.home.home-v2 header.hero>.wrap.hero-v2wrap,
+  html body.home.home-v2 footer.footcols .wrap{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  html body.home.home-v2 #nlblock .nlbox{max-width:none;width:100%}
+}
+@media (min-width:641px) and (max-height:520px){
+  html body.home.home-v2 main#main{padding-left:0!important;padding-right:0!important}
+  html body.home.home-v2 footer.footcols .wrap,
+  html body.home.home-v2 #new-today>.wrap3,
+  html body.home.home-v2 .dirsearch,
+  html body.home.home-v2 main section>.wrap,
+  html body.home.home-v2 .layout{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  html body.home.home-v2 #nlblock .nlbox{max-width:none;width:100%}
+}
+@media (min-width:1100px){
+  html body.home.home-v2 header.hero>.wrap.hero-v2wrap,
+  html body.home.home-v2 #new-today>.wrap3,
+  html body.home.home-v2 header.hero>.wrap.dirsearch,
+  html body.home.home-v2 .dirsearch,
+  html body.home.home-v2 #about-directory>.wrap,
+  html body.home.home-v2 main section>.wrap,
+  html body.home.home-v2 .wrap:has(.homegen),
+  html body.home.home-v2 .home-later,
+  html body.home.home-v2 .layout,
+  html body.home.home-v2 footer.footcols .wrap{
+    max-width:1280px;
+    width:100%;
+    margin-left:auto;
+    margin-right:auto;
+    padding-left:24px!important;
+    padding-right:24px!important;
+    box-sizing:border-box;
+  }
+  html body.home.home-v2 #nlblock .nlbox{max-width:none;width:100%}
+}

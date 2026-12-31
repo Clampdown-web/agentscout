@@ -61,12 +61,12 @@ def _default_scope(x,f):
     $49 / $99 paid placements also include Latest tools, because both tiers
     include everything in Fast-Track. Unpaid editorial keeps homepage + category."""
     cat=build_extras.catslug(x["category"])
-    if f.get("paid") and _amount(f)<49: return ["new",cat]
-    if f.get("paid") and _amount(f)>=49: return ["homepage","new",cat]
+    if f.get("paid") and _amount(f) in (49, 99): return ["homepage","new",cat]
+    if f.get("paid"): return ["new",cat]
     return ["homepage",cat]
 def _home_ok(f):
     """Homepage Featured Makers is reserved for $49 and $99 paid placements."""
-    return bool(f.get("paid")) and _amount(f)>=49
+    return bool(f.get("paid")) and _amount(f) in (49, 99)
 def _new_ok(f,scope):
     """Latest tools pin: explicit "new" scope, a paid Fast-Track under $49,
     or a $49 / $99 paid placement (those tiers include Fast-Track)."""
@@ -155,8 +155,8 @@ STYLE=('''<style>
 .fmini-lg .fmini-a{padding:12px 14px;min-height:48px}.fmini-lg .fmini-name{font-size:15px}
 .spon-lg{padding:18px 20px}.spon-lg img{width:56px;height:56px}.spon-lg .spon-name{font-size:17px}
 .spon-xl{padding:20px 22px}.spon-xl img{width:64px;height:64px}.spon-xl .spon-name{font-size:18px}
-html[data-theme=dark] body.home #featlist.hsec{background:#0d1222;border-color:rgba(56,189,248,.5)}
-html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:#070a14;border-color:rgba(56,189,248,.4)}
+html[data-theme=dark] body.home #featlist.hsec{background:var(--card);border-color:var(--line)}
+html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:var(--card);border-color:var(--line)}
 /* Big Fast-Track card: 56px logo, full 2-line pitch, fact chips, two buttons. */
 .frow{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frow-1{grid-template-columns:minmax(0,1fr)}
@@ -281,6 +281,10 @@ def home_stack(home,d="",sp=None):
     ordered=_ord([a for a in home if _home_ok(a[1])])
     if not ordered and not sp: return ""
     row,more=_row(ordered,d)
+    # Homepage v2 moves the booked $99 card under the Ask box. Keep it out of
+    # this Featured block so the homepage never shows two $99 placements.
+    if d == "" and os.path.exists("index.html") and "<!--HOME-SPONSOR-START-->" in open("index.html", encoding="utf-8").read():
+        sp = None
     spon=spon_card(sp,d) if sp else ""
     # Price order across both kinds: the banner goes above the row when the sponsor paid at least
     # as much as the top featured entry, below it when it paid less.
@@ -336,6 +340,45 @@ def pin_new(A):
         else:
             s=s[:i]+html_+s[i:]
     if s!=s0: open(path,"w").write(s)
+HOME_SPON_START = "<!--HOME-SPONSOR-START-->"
+HOME_SPON_END = "<!--HOME-SPONSOR-END-->"
+
+
+def place_home_sponsor(path="index.html"):
+    """Move the existing homepage $99 sponsor card under the Ask box.
+
+    Markup, data source, Sponsored label, and link behavior stay the spon_card()
+    output. The invented unsold bar is removed. When no sponsor is booked the
+    slot stays empty, which is the existing unsold behavior.
+    """
+    if not os.path.exists(path):
+        return
+    page = open(path, encoding="utf-8").read()
+    page = re.sub(r'<div class="sitewide r3" id="sitewide-sponsor">.*?</div>', "", page, count=1, flags=re.S)
+    # The old Featured block held this card above Services. Remove that copy
+    # before writing the moved slot, so the homepage keeps exactly one.
+    page = re.sub(
+        r'<a class="spon[^"]*" href="[^"]*" target="_blank" rel="sponsored nofollow noopener noreferrer"[^>]*>.*?</a>',
+        "",
+        page,
+        flags=re.S,
+    )
+    sp = load_sponsor()
+    card = ('<div class="home-sponsor-slot">' + STYLE + spon_card(sp) + "</div>") if sp else ""
+    slot = HOME_SPON_START + card + HOME_SPON_END
+    if HOME_SPON_START in page and HOME_SPON_END in page:
+        page = re.sub(re.escape(HOME_SPON_START) + r".*?" + re.escape(HOME_SPON_END), slot, page, count=1, flags=re.S)
+    elif '<section id="new-today"' in page:
+        page = page.replace('<section id="new-today"', slot + '<section id="new-today"', 1)
+    open(path, "w", encoding="utf-8").write(page)
+    if sp:
+        strip_bar(path)
+        page = open(path, encoding="utf-8").read()
+        if HOME_SPON_START in page and card not in page:
+            page = re.sub(re.escape(HOME_SPON_START) + r".*?" + re.escape(HOME_SPON_END), slot, page, count=1, flags=re.S)
+            open(path, "w", encoding="utf-8").write(page)
+
+
 def run():
     A=load()
     home=[a for a in A if "homepage" in a[2] and _home_ok(a[1])]
@@ -343,9 +386,13 @@ def run():
     paid_home=[a for a in home if a[1].get("paid")]
     # Directly under the hero, above Services: a buyer sees their paid placement within a
     # second or two of scrolling, never buried under Services or the tool list.
-    put("index.html",home_stack(home,"",sp) if (paid_home or sp) else "",'<section id="services"',before=True)
+    # $49/$99 featured cards stay above Services. The booked $99 homepage card
+    # itself is moved under the Ask box by place_home_sponsor().
+    put("index.html",home_stack(home,"",None) if paid_home else "",'<section id="services"',before=True)
+    place_home_sponsor()
     _drop_stale_comment("index.html")
-    # Sitewide $99 bar sits under the header (build_sponsor.apply_bar). Keep it on the homepage too.
+    # Sitewide $99 bar sits under the header on other pages. The homepage keeps
+    # exactly one $99 placement: the moved card under Ask.
     for p in glob.glob("categories/*.html"):
         slug=os.path.basename(p)[:-5]
         if slug=="index": continue

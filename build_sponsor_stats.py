@@ -616,7 +616,7 @@ def refresh_home(page="index.html", state_path=STATE):
         if s2.count(_HERO_OPEN) != 1 or '<div class="hero-top">' in s2:
             return False
         h = s2.index(_HERO_OPEN) + len(_HERO_OPEN)
-        m = re.compile(r'\s*<form class="spanel"').search(s2, h)
+        m = re.compile(r'\s*<form class="spanel"|<!--ASK-V2-START-->|<!--HOME-V2-START-->').search(s2, h)
         if not m:
             return False
         left = s2[h:m.start()]
