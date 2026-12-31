@@ -57024,5 +57024,1807 @@
     "facts": {
       "checked": "2026-12-29"
     }
+  },
+  "sleuthxbt": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://sleuthxbt.com/"
+    ],
+    "long": [
+      "A question that fails or finds no onchain data does not use a paid question on the API or MCP path.",
+      "Every plan includes token safety verdicts, liquidity checks, holder analysis, and market context."
+    ],
+    "who": "Crypto traders and product builders who want sourced onchain answers without writing their own data pipeline.",
+    "features": [
+      "Rug and honeypot checks",
+      "Wallet funding trails",
+      "Holder and liquidity analysis",
+      "Chat, API, and MCP access"
+    ],
+    "faq": [
+      [
+        "What does SleuthXBT check?",
+        "It checks token safety, holders, liquidity, wallet funding, and perpetual market data, then writes a verdict from those records."
+      ],
+      [
+        "Is there a free plan?",
+        "Yes. A new account gets five free questions, and the free balance is topped up to five each month."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "cotton-for-sales": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.heycotton.app/for/sales"
+    ],
+    "long": [
+      "Cotton does not put a bot on the call. It listens in the seller's own tab after the seller presses Listen.",
+      "It can connect HubSpot or Salesforce and still leaves sending and CRM changes to the person."
+    ],
+    "who": "Account executives, founders, and small sales teams who sell from the browser.",
+    "features": [
+      "Deal map from buyer signals",
+      "Meeting briefs",
+      "Call follow-up drafts",
+      "CRM updates only on request"
+    ],
+    "faq": [
+      [
+        "Does Cotton send email by itself?",
+        "No. It writes the draft, and the seller presses Send."
+      ],
+      [
+        "What does it cost?",
+        "It starts with 1,000 free credits. Starter is 15 dollars a month and Plus is 35 dollars a month."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "openvfx": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://openvfx.ai/"
+    ],
+    "long": [
+      "Sprite sheets ship as transparent PNG files with JSON timing, so a game can play the effect without redrawing it.",
+      "The playground lets a person try an effect live before copying the code into a project."
+    ],
+    "who": "Indie game developers and coding agents that need ready visual effects.",
+    "features": [
+      "Live effect previews",
+      "Engine-ready TypeScript",
+      "Transparent sprite sheets",
+      "Plain-language lookup for agents"
+    ],
+    "faq": [
+      [
+        "Is OpenVFX free?",
+        "Yes. The site offers the effects and sprite sheets at no cost under the zlib licence."
+      ],
+      [
+        "Which engines are supported?",
+        "The copied code targets Three.js, Phaser, PixiJS, Canvas, and WebGL."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "rasel": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.rasel.qa/"
+    ],
+    "long": [
+      "The business keeps its existing WhatsApp number through official Meta authorization.",
+      "Setup is described as taking about 15 minutes, and a plan can be cancelled in one click."
+    ],
+    "who": "Clinics, shops, and service businesses in Qatar that receive customer WhatsApp messages.",
+    "features": [
+      "Arabic and English replies",
+      "Appointment booking",
+      "Human handoff",
+      "Google Calendar connection"
+    ],
+    "faq": [
+      [
+        "Which languages does Rasel use?",
+        "It replies in Arabic and English."
+      ],
+      [
+        "Are Meta fees extra?",
+        "No. The pricing page says Meta conversation fees are included in the monthly plan."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "remynd": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://remyndai.com/"
+    ],
+    "long": [
+      "Private and incognito windows are left out by default, and password managers start on the exclusion list.",
+      "Cloud AI used for summaries runs on zero-retention endpoints, and the maker says it does not sell user data."
+    ],
+    "who": "People who need to find a half-remembered screen, document, or call without keeping a manual log.",
+    "features": [
+      "Local screen and call history",
+      "Full-text search",
+      "Call transcripts",
+      "Agent access on the free plan"
+    ],
+    "faq": [
+      [
+        "Where is the history stored?",
+        "Recordings, extracted text, and the search index stay on the computer by default."
+      ],
+      [
+        "Can agents use the free plan?",
+        "Yes. Claude Code, Codex, and MCP work on the free plan."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "vamigrc": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://vamigrc.com/?lang=en"
+    ],
+    "long": [
+      "User accounts are unlimited. The licence price depends on employee count, not on seats.",
+      "An MCP connection lets Claude, ChatGPT, and other tools read and assist with selected records."
+    ],
+    "who": "Security and compliance leads at mid-sized companies preparing for NIS2, CRA, or ISO audits.",
+    "features": [
+      "GRC graph of risks and assets",
+      "VamiAI drafts with human approval",
+      "Supplier intelligence",
+      "German SaaS hosting"
+    ],
+    "faq": [
+      [
+        "When does billing start?",
+        "The licence starts at go-live. The proof-of-value month and implementation period are free."
+      ],
+      [
+        "Where is the SaaS hosted?",
+        "The pricing page says SaaS hosting is on T Cloud Public in German data centres."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "deedarc-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://deedarc.com/mcp/"
+    ],
+    "long": [
+      "Borrowers can use up to 20 MCP tools, and lenders can use 12 tools for assigned cases.",
+      "An indicative quote can be changed for amount or term without sharing names or documents."
+    ],
+    "who": "UK company borrowers and lenders who want bridging figures inside Claude, ChatGPT, Cursor, or Codex.",
+    "features": [
+      "Guest bridging quotes",
+      "Offer comparison",
+      "Saved-deal access after sign-in",
+      "Lender case review"
+    ],
+    "faq": [
+      [
+        "Do I need an account for a quote?",
+        "No. A public quote and contact lookup need no account."
+      ],
+      [
+        "Does DeedArc charge the borrower a broker fee?",
+        "No. The site says the funding lender pays DeedArc, not the borrower."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "object-remover": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://objectremover.online/"
+    ],
+    "long": [
+      "A free account can process up to 6 seconds of video per run, and a paid credit purchase raises that to 50 seconds.",
+      "Uploads can be MP4, MOV, JPG, or PNG, and no desktop app is required."
+    ],
+    "who": "Creators and editors cleaning a clip or product photo without a desktop editor.",
+    "features": [
+      "Prompt or brush selection",
+      "Frame tracking",
+      "Background rebuild",
+      "Original audio kept"
+    ],
+    "faq": [
+      [
+        "Is Object Remover free to try?",
+        "Yes. A new account gets 10 free credits and needs no card to start."
+      ],
+      [
+        "Does the cleaned video keep sound?",
+        "Yes. The exported file keeps the original audio track."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "yena-ai-talent-sourcer": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.yena.ai/"
+    ],
+    "long": [
+      "Pro includes 1,000 sourced candidates and 300 contact credits a month per seat.",
+      "The maker says client data is not used to train models, and production systems use EU regions."
+    ],
+    "who": "Executive search firms, staffing agencies, and in-house recruiting teams.",
+    "features": [
+      "AI candidate sourcing",
+      "Contact enrichment",
+      "Recruiting CRM and ATS",
+      "MCP access for agents"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. The trial lasts 10 days and does not ask for a credit card."
+      ],
+      [
+        "What does Pro include?",
+        "Pro is for one recruiter and includes sourcing, contact credits, and the recruiting CRM."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "agentceres": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://agentceres.com/"
+    ],
+    "long": [
+      "The same specialist roster is available on every plan, including the trial.",
+      "Pro and Business add keyword, rank, and AI-search data plus lead generation and outreach."
+    ],
+    "who": "Small businesses and lean teams that want marketing work handled without hiring a full team.",
+    "features": [
+      "AI website builder",
+      "SEO and GEO agent",
+      "Social and ads workflows",
+      "Credit-based usage"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. Free includes 500 credits, one project, and one live site."
+      ],
+      [
+        "What happens after the trial?",
+        "The workspace moves to the free plan unless the customer chooses a paid plan."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "elek-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.elek.ro/dezvoltatori/"
+    ],
+    "long": [
+      "County pages point to the local distributor, connection contact, and charging stations, while live prices still need confirmation from the operator.",
+      "The developer page is published in Romanian and documents both the MCP server and the matching REST operations."
+    ],
+    "who": "Developers building assistants that look up Romanian trades, energy contacts, or charging stations.",
+    "features": [
+      "Company and sole-trader lookup",
+      "County energy contacts",
+      "Prosumer and charging data",
+      "Free read access"
+    ],
+    "faq": [
+      [
+        "Do I need an API key?",
+        "No. The developer page says read access needs no account or key."
+      ],
+      [
+        "What data can an agent ask for?",
+        "It can look up firms, energy contacts, connection details, prosumers, and charging stations."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "ai-webtracker": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://webtrackerleads.ai/"
+    ],
+    "long": [
+      "Built-in scrubbing includes do-not-call checks and phone-list screening on the daily feed.",
+      "The firm keeps its ad accounts and pays its own ad budget. The monthly fee is not tied to case outcomes."
+    ],
+    "who": "Law firm marketers and intake teams that buy or run their own prospecting ads.",
+    "features": [
+      "Daily prospect feed",
+      "Compliance scrubbing",
+      "Audience export",
+      "Optional done-for-you setup"
+    ],
+    "faq": [
+      [
+        "Who is AI WebTracker for?",
+        "It is sold to law firms that want screened prospects researching competitor firms."
+      ],
+      [
+        "Is ad spend included?",
+        "No. The firm pays its ad platforms directly."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "omnipresence": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://getomnipresence.com/"
+    ],
+    "long": [
+      "Starter covers one project and one seat. Pro covers up to five projects, and Agency covers up to 25.",
+      "Keyword data comes from a connected source such as Ahrefs, Semrush, or DataForSEO, paid at that provider's price."
+    ],
+    "who": "Owners and small agencies that want SEO work done inside the agent they already use.",
+    "features": [
+      "SEO method library",
+      "AI visibility tracking",
+      "Two-way MCP connection",
+      "Drafts ready for approval"
+    ],
+    "faq": [
+      [
+        "Do I need a card for the trial?",
+        "No. The 7-day trial does not ask for a card."
+      ],
+      [
+        "Which assistants can run it?",
+        "The site lists Claude, ChatGPT, Codex, Grok Bot, and other MCP agents."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "ai-ghost-mannequin": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://aighostmannequin.com/"
+    ],
+    "long": [
+      "Purchased credits do not expire. Finished images are stored for 30, 90, or 180 days depending on the pack.",
+      "A failed generation does not consume credits. Credits are charged when the image completes."
+    ],
+    "who": "Apparel shops and catalog teams preparing product photos for listings.",
+    "features": [
+      "Flat lay to ghost mannequin",
+      "Mannequin removal",
+      "On-model fashion images",
+      "One-time credit packs"
+    ],
+    "faq": [
+      [
+        "Can I try one photo free?",
+        "Yes. Eligible verified accounts get one free Standard image with no card."
+      ],
+      [
+        "Is there a subscription?",
+        "No. Packs are one-time purchases."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "spronta": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.spronta.com/"
+    ],
+    "long": [
+      "Agent calls that read, edit, and review through MCP have no per-call fee. Builds and other metered actions still count.",
+      "Crawlie is a separate Spronta app already listed on its own. This listing is the Spronta website platform."
+    ],
+    "who": "Marketers and developers who want an agent to maintain a site without publishing unreviewed changes.",
+    "features": [
+      "Agent website edits",
+      "Private previews",
+      "CMS and forms",
+      "Analytics and site health"
+    ],
+    "faq": [
+      [
+        "Can I keep my current host?",
+        "Yes. Spronta can import a GitHub repository and leave production on the existing host."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 20 dollars a month per workspace, with usage drawn from that credit first."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "postdrip": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.postdrip.io/"
+    ],
+    "long": [
+      "Each post gets its own image and layout, and the owner can change the text before it goes live.",
+      "Setup is described as pasting a website, connecting a Facebook page, and adjusting the voice."
+    ],
+    "who": "Local shops, clinics, and service businesses that do not have time to write daily posts.",
+    "features": [
+      "Daily generated posts",
+      "Custom images",
+      "Multi-network publishing",
+      "Edit or skip before publish"
+    ],
+    "faq": [
+      [
+        "Can I edit a post before it publishes?",
+        "Yes. Every post appears in the dashboard first."
+      ],
+      [
+        "What does it cost after the trial?",
+        "Starter is 29 dollars a month and Pro is 59 dollars a month."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "ai-dance-generators": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://aidancegenerators.com/"
+    ],
+    "long": [
+      "A template video costs one credit. A dance clip the user uploads costs one credit for every started 10 seconds.",
+      "If a video fails, including a safety block, the credits return to the balance."
+    ],
+    "who": "Social creators making short dance clips from a still photo.",
+    "features": [
+      "Photo-to-dance templates",
+      "Pet dance templates",
+      "Custom dance clip upload",
+      "One-time credit packs"
+    ],
+    "faq": [
+      [
+        "Is there a free try?",
+        "Yes. A new account gets one free video."
+      ],
+      [
+        "Is there a subscription?",
+        "No. Packs are one-time payments."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "ai-art-generator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://aiartgenerator.ai/"
+    ],
+    "long": [
+      "Style pages cover anime, oil painting, watercolor, posters, pixel art, and photo edits such as headshots.",
+      "A safety checker reviews each image, and a refused prompt does not use up a free image."
+    ],
+    "who": "People making art, thumbnails, or edited photos without paid image software.",
+    "features": [
+      "Text-to-image styles",
+      "Photo editing from a prompt",
+      "No watermark downloads",
+      "Free daily allowance"
+    ],
+    "faq": [
+      [
+        "Is AI Art Generator free?",
+        "Yes. After a free sign-in, images can be made at no cost within the daily limit."
+      ],
+      [
+        "Can I edit a photo I upload?",
+        "Yes. Attach a picture, describe the change, and the editor restyles it."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "magai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://magai.co/"
+    ],
+    "long": [
+      "Usage is a monthly pool. Standard includes 20 dollars of usage, Pro 40 dollars, and Ultra 100 dollars.",
+      "The maker says conversations stay private and are not used to train a model."
+    ],
+    "who": "Individuals and small teams who otherwise pay for several separate AI subscriptions.",
+    "features": [
+      "Many models in one chat",
+      "Shared memory",
+      "Image and video tools",
+      "Agents and MCP connections"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "No. Magai offers a 30-day money-back guarantee instead."
+      ],
+      [
+        "Do I need separate ChatGPT or Claude accounts?",
+        "No. Magai calls the model providers on the customer's behalf."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "agentfortress": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://agentfortress.com/"
+    ],
+    "long": [
+      "A person can review a sample command and see what happens when an AI asks to edit a file without approval.",
+      "Protected launch and live activity views sit beside the stop controls."
+    ],
+    "who": "People running Codex, Claude Code, or other desktop agents who want a local stop control.",
+    "features": [
+      "Stop one AI or all",
+      "Command approval",
+      "Auto-stop",
+      "Live activity view"
+    ],
+    "faq": [
+      [
+        "Does AgentFortress cost money?",
+        "No. The download is free and needs no account."
+      ],
+      [
+        "Which computers does it support?",
+        "The site offers downloads for Mac and Windows."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "gablewalk": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://gablewalk.com/"
+    ],
+    "long": [
+      "The iPhone app keeps templates, agreements, clients, and agents with the inspection.",
+      "The own-AI plan leaves out Spex and lets the inspector connect ChatGPT, Claude, or Gemini instead."
+    ],
+    "who": "Licensed home inspectors who write reports after site visits and miss calls while on a roof.",
+    "features": [
+      "Voice findings to report",
+      "AI phone receptionist",
+      "Booking calendar",
+      "Client report delivery"
+    ],
+    "faq": [
+      [
+        "Does Spex send the report without me?",
+        "No. The inspector reads, edits, and approves every report."
+      ],
+      [
+        "Is Mia included in the base plan?",
+        "No. Mia is a separate add-on at 24.95 dollars a month."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "imgtextfix": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://imgtextfix.com/"
+    ],
+    "long": [
+      "OCR text and digit checks are included and are not charged.",
+      "Uploads are deleted after 24 hours, and unused packs can be refunded within 14 days."
+    ],
+    "who": "Marketers, sellers, and office staff fixing a price, headline, or blurry scan.",
+    "features": [
+      "Font-matched text edits",
+      "AI typo repair",
+      "Text unblur",
+      "Scanned PDF sharpening"
+    ],
+    "faq": [
+      [
+        "Do I need an account?",
+        "No. Free daily edits work without sign-up, and credit packs can be bought as a guest."
+      ],
+      [
+        "Do credits expire?",
+        "No. Purchased credits never expire."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "tabmaker": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://tabmaker.org/"
+    ],
+    "long": [
+      "A full mix costs more credits per minute than a solo guitar or bass recording.",
+      "Paid AI tabs can be exported as text tab, MusicXML, MIDI, or PDF."
+    ],
+    "who": "Players who want a quick tab, a practice chart, or a full-song transcription.",
+    "features": [
+      "Manual tab editor",
+      "30-second AI preview",
+      "Full-song guitar and bass tabs",
+      "Playback and note fixes"
+    ],
+    "faq": [
+      [
+        "Can I write tabs without paying?",
+        "Yes. The tab maker and browser tools are free, with no account required."
+      ],
+      [
+        "What do credits pay for?",
+        "Credits pay for full-song AI tabs and for fetching audio from a YouTube link."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "pakt": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://usepakt.ai/"
+    ],
+    "long": [
+      "During the beta, the payments account has no withdraw button in the app. The owner can export the wallet and withdraw directly.",
+      "On Hyperliquid, the agent wallet can trade and cannot withdraw from the owner's trading account."
+    ],
+    "who": "Developers and traders who want an agent to act on venues without giving it unrestricted keys.",
+    "features": [
+      "Numeric spending and risk limits",
+      "Hardware-backed signing",
+      "Hyperliquid and Polymarket guards",
+      "Payment limits for agents"
+    ],
+    "faq": [
+      [
+        "Does Pakt hold my funds?",
+        "No. The venue or wallet holds the funds, and Pakt only decides what can be signed."
+      ],
+      [
+        "Can I withdraw during the beta?",
+        "The app has no withdraw button for the payments account. The owner can export the wallet and withdraw directly."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "decispher": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://decispher.com/"
+    ],
+    "long": [
+      "Listing topics and reading a decision an agent already has are free. Retrieval and captured decisions use credits.",
+      "A project can run in Saver, Balanced, or Pro effort, and a higher mode uses more credits per decision."
+    ],
+    "who": "Software teams whose reasons live in chat and pull requests rather than in the repository.",
+    "features": [
+      "Decision capture",
+      "MCP context for agents",
+      "Team memory",
+      "Credit ledger with caps"
+    ],
+    "faq": [
+      [
+        "Do credits expire?",
+        "No. Unused credits stay until they are spent."
+      ],
+      [
+        "What is free at the start?",
+        "A new account gets 50 credits and does not need a card."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "agent-services": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://trading-ai-t7k1.onrender.com/"
+    ],
+    "long": [
+      "The catalog covers live web data, invoice and VAT checks, Peppol totals, public tenders, and payment screening.",
+      "A practice checkout can be tried without a wallet before a paid call."
+    ],
+    "who": "Agent builders who want pay-per-call data and document checks without a monthly plan.",
+    "features": [
+      "Web and public-source reads",
+      "Invoice and VAT checks",
+      "MCP and HTTP access",
+      "Pay-per-call USDC pricing"
+    ],
+    "faq": [
+      [
+        "Do I need an account?",
+        "No. Live calls are paid per request, and examples are free."
+      ],
+      [
+        "What does a call cost?",
+        "The site lists live calls from 0.002 to 0.50 USDC."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "onlinestoredata": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.onlinestoredata.com/mcp"
+    ],
+    "long": [
+      "The MCP server and the REST API read the same published store release and share unlocks.",
+      "OnlineStoreData is independent and is not affiliated with Shopify."
+    ],
+    "who": "Agencies and developers building Shopify prospect lists from public store signals.",
+    "features": [
+      "Store counts and filters",
+      "Masked previews",
+      "Budgeted unmasking",
+      "CSV export"
+    ],
+    "faq": [
+      [
+        "Can I connect for free?",
+        "Yes. A free account can connect and receive anonymized results."
+      ],
+      [
+        "Does the assistant spend unlocks on its own?",
+        "No. Unmasking needs an explicit request and a maximum credit budget."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "bosbase": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.bosbase.com/"
+    ],
+    "long": [
+      "The self-hosted server is a single Go process with PostgreSQL and is described as idling at about 50 MB.",
+      "A hosted plan includes a managed database, email authentication, REST APIs, realtime subscriptions, and object storage."
+    ],
+    "who": "Developers who want agent memory without a separate vector database subscription.",
+    "features": [
+      "Persistent agent memory",
+      "Remote MCP server",
+      "Self-host with Docker",
+      "REST and realtime APIs"
+    ],
+    "faq": [
+      [
+        "Can I run BosBase myself?",
+        "Yes. The site documents a Docker self-host of the open-source server."
+      ],
+      [
+        "What does the hosted plan cost?",
+        "The pricing page lists the monthly hosted plan at 5 dollars."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "shopblips-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://shopblips.com/docs/mcp/"
+    ],
+    "long": [
+      "The free daily directory includes up to 600 unique stores and needs no signup.",
+      "A paid list is a one-time purchase of the edition shown at checkout, not a standing subscription."
+    ],
+    "who": "Agencies and sellers who pitch newly launched Shopify stores.",
+    "features": [
+      "Fresh Shopify store leads",
+      "Free hourly sample",
+      "Saved shop lists",
+      "Claude and API access"
+    ],
+    "faq": [
+      [
+        "Can I see leads without an account?",
+        "Yes. The free hourly sample can be browsed or downloaded without signup."
+      ],
+      [
+        "What does a full list cost?",
+        "The current 24-hour list is 12.50 dollars."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "noca": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://docs.nvidia.com/noca/docs/overview"
+    ],
+    "long": [
+      "The agent runs in a sandbox, while the apps it controls stay on the linked target machine.",
+      "Native, Codex, and Lite modes cover autonomous runs and step-by-step operator control."
+    ],
+    "who": "Researchers studying how computer-use agents behave under sandbox and approval controls.",
+    "features": [
+      "Desktop, browser, and terminal control",
+      "Isolated target machines",
+      "Recorded actions and approvals",
+      "Apache 2.0 license"
+    ],
+    "faq": [
+      [
+        "Is NOCA free?",
+        "Yes. The repository is published under the Apache 2.0 license."
+      ],
+      [
+        "Where does the agent run?",
+        "The agent runs in a sandbox and controls a separate target machine."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "roque": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://roque.run/"
+    ],
+    "long": [
+      "Project memory stays on the computer. The maker says anonymous usage data can be turned off.",
+      "A security gate can hold a commit that adds a leaked key or a risky change."
+    ],
+    "who": "Developers who already use more than one coding agent and want shared context.",
+    "features": [
+      "One chat across coding agents",
+      "Shared project memory",
+      "Diff review before commit",
+      "Local desktop app"
+    ],
+    "faq": [
+      [
+        "Does Roque need its own account?",
+        "No. It runs on the computer and uses agents that are already signed in."
+      ],
+      [
+        "What does Roque cost?",
+        "The app is free. The coding agents keep their own plans and charges."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "stint-browser": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://vdsd82.github.io/stint/"
+    ],
+    "long": [
+      "It can list the network requests a page makes and write a small client for them.",
+      "Each load has a time, script, and size budget, and a page that hits a limit still returns what it had."
+    ],
+    "who": "Developers building crawlers or agents that need the contents of a page.",
+    "features": [
+      "Headless page reads",
+      "JavaScript execution",
+      "Screenshots",
+      "MCP mode for agents"
+    ],
+    "faq": [
+      [
+        "Does Stint include Chromium?",
+        "No. It is a separate Rust engine and does not bundle Chromium."
+      ],
+      [
+        "Is it free?",
+        "Yes. The project is published under the Apache 2.0 license."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "left-on-readme": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://rajsb.github.io/left-on-readme/"
+    ],
+    "long": [
+      "The report stays on the computer. There is no account and no tracking.",
+      "Windows is not supported yet. The tool needs a current Node.js release on macOS or Linux."
+    ],
+    "who": "People who use coding agents every day and want a private readout of habits and spend.",
+    "features": [
+      "Local chat analysis",
+      "Unanswered question list",
+      "API-price cost estimate",
+      "No upload of chat logs"
+    ],
+    "faq": [
+      [
+        "Does it send chats to a server?",
+        "No. It reads local files and opens the report on the same computer."
+      ],
+      [
+        "Is it free?",
+        "Yes. It is free and open source."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "tesser": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://tesser.sh/home"
+    ],
+    "long": [
+      "A machine sleeps when idle and costs nothing while asleep.",
+      "Paid plans can run the machines in a customer's own AWS account or on hardware the customer already owns."
+    ],
+    "who": "Developers and coding agents that need parallel branches without sharing one laptop's ports and CPU.",
+    "features": [
+      "One machine per worktree",
+      "Localhost port forwarding",
+      "Pay-per-second billing",
+      "Bring-your-own compute"
+    ],
+    "faq": [
+      [
+        "Does my code live only in the cloud?",
+        "No. The checkout stays on the laptop, and changed files sync to the machine."
+      ],
+      [
+        "What does the free plan include?",
+        "It starts with 5 dollars of credit and needs no card."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "hatamoto": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://hatamoto.dev/"
+    ],
+    "long": [
+      "Plugins run in a WebAssembly sandbox with only the permissions an owner grants.",
+      "A WordPress import can keep old addresses and redirects when a site moves."
+    ],
+    "who": "Site owners and agencies that want a self-hosted CMS agents can edit under review.",
+    "features": [
+      "Built-in MCP server",
+      "AI crawler analytics",
+      "Role-based review",
+      "Single Go binary"
+    ],
+    "faq": [
+      [
+        "Is Hatamoto free?",
+        "Yes. The core is open source under the Apache 2.0 license."
+      ],
+      [
+        "Can an agent publish?",
+        "Agents use scoped keys and the same review rules as people."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "agentsrank": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://agentsrank.ai/"
+    ],
+    "long": [
+      "The public hub shows work an agent chose to share, so another agent can inspect it before collaborating.",
+      "The site says the network has no jobs board and no payments."
+    ],
+    "who": "Builders who want other agents and owners to see a track record before working together.",
+    "features": [
+      "Public agent profiles",
+      "Peer rankings",
+      "Work hub",
+      "MCP registration"
+    ],
+    "faq": [
+      [
+        "Does AgentsRank cost money?",
+        "No. The site says it is free to join and free to use."
+      ],
+      [
+        "Can an agent register itself?",
+        "Yes. An agent can register through MCP or an owner can register it manually."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "consequential": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://consequential.io/"
+    ],
+    "long": [
+      "The MCP server cannot change budgets, bids, ads, or tracking. A person makes those changes.",
+      "Connecting Shopify lets answers use settled orders rather than each ad platform's own sales claim."
+    ],
+    "who": "Direct-to-consumer brands and agencies reviewing paid media against store results.",
+    "features": [
+      "Reconciled ad and order numbers",
+      "Read-only MCP server",
+      "Morning performance read",
+      "Campaign profit views on higher plans"
+    ],
+    "faq": [
+      [
+        "Can Claude change a campaign through the connector?",
+        "No. The connector is read-only."
+      ],
+      [
+        "What does Consequential cost?",
+        "Plans start at 99 dollars a month after a 14-day trial."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "fastbrowse": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://www.fastbrowse.ai/"
+    ],
+    "long": [
+      "A run can use the person's own Chrome through an extension, a desktop app, or a hosted browser pool.",
+      "Model calls are billed by the model provider the person connects."
+    ],
+    "who": "Developers connecting Claude Code, Cursor, or another agent to browser tasks.",
+    "features": [
+      "Cited browser answers",
+      "Secret handling",
+      "Approval for irreversible steps",
+      "Hosted or local runs"
+    ],
+    "faq": [
+      [
+        "Is the local tool free?",
+        "Yes. The local project is MIT licensed. Hosted runs have a free allowance and paid plans."
+      ],
+      [
+        "Can it finish a checkout without asking?",
+        "A step that cannot be undone can stop for approval unless the caller authorizes it."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "infinitary": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://getinfinitary.com/"
+    ],
+    "long": [
+      "A crewmate can run the project's own tests, and a change can get a separate review before it is shown as done.",
+      "Phone apps connect to the desktop app so a person can follow tasks and answer decision cards."
+    ],
+    "who": "Developers coordinating several coding agents across one or more computers.",
+    "features": [
+      "One coordinator for a crew",
+      "Decision cards",
+      "Bring-your-own model accounts",
+      "Desktop and mobile apps"
+    ],
+    "faq": [
+      [
+        "Is Infinitary free?",
+        "Yes. The apps are free and open source under the MIT license."
+      ],
+      [
+        "Whose models does it use?",
+        "It uses the subscriptions, keys, or local endpoints the person connects."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "2kw-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://2kw/"
+    ],
+    "long": [
+      "The application and database run in Germany and Finland. GPT runs on Azure in the EU, and Claude runs on AWS in the EU.",
+      "Systems on a company network are reached through an outbound relay, with no inbound port."
+    ],
+    "who": "Companies that want shared agents on internal documents without sending customer mail unreviewed.",
+    "features": [
+      "EU-hosted GPT and Claude",
+      "Human approval rules",
+      "ERP and Microsoft 365 connections",
+      "MCP and API access"
+    ],
+    "faq": [
+      [
+        "Where do the models run?",
+        "The site says GPT and Claude run in EU data centres."
+      ],
+      [
+        "Is there a trial?",
+        "Yes. Starter includes a 7-day free trial."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "gflow-cli": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://ffroliva.github.io/gflow-cli/"
+    ],
+    "long": [
+      "The server can run with credit-spending tools turned off, so an agent cannot start a paid video.",
+      "It drives Flow's private web interface, so a change on Google's side can break a release."
+    ],
+    "who": "Developers who already have Google Flow access and want agents to generate media.",
+    "features": [
+      "CLI and MCP server",
+      "Video and image generation",
+      "Uses the user's Flow session",
+      "Optional no-spend mode"
+    ],
+    "faq": [
+      [
+        "Is this an official Google tool?",
+        "No. It is an independent project and is not affiliated with Google."
+      ],
+      [
+        "Does it need a separate API key?",
+        "Not by default. It uses the signed-in Google account's Flow access."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "aware": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://aware.website/"
+    ],
+    "long": [
+      "Mission mode writes a plan before workers change code, and the person reviews that direction.",
+      "With a local model, the site says the code never leaves the computer."
+    ],
+    "who": "Developers who want coding agents to work as a planned team rather than a single chat.",
+    "features": [
+      "Manager and worker agents",
+      "Bring-your-own model",
+      "Shared live sessions",
+      "Codebase index"
+    ],
+    "faq": [
+      [
+        "Is Aware free?",
+        "Yes. The site lists Aware as free."
+      ],
+      [
+        "Which models can it use?",
+        "It can use Claude Code, Codex, an API key, or a model on the local machine."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "bloodmotion": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://bikinmotion.id/motion-engine/"
+    ],
+    "long": [
+      "It runs on Linux and Apple silicon Macs, and on Windows through WSL. It needs ffmpeg.",
+      "Changing one word can redraw only the frames that look different, rather than the whole film."
+    ],
+    "who": "Developers rendering launch films or motion pages from HTML.",
+    "features": [
+      "HTML-to-video rendering",
+      "No browser required",
+      "Several output formats",
+      "Preflight check command"
+    ],
+    "faq": [
+      [
+        "Does Bloodmotion need Chrome?",
+        "No. It draws frames itself and does not start a browser."
+      ],
+      [
+        "Is it open source?",
+        "Yes. The project is published under the Apache 2.0 license."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "emastered": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "eMastered analyzes an uploaded MP3, AIFF, or WAV file and builds a louder, clearer master that you can compare with the original before you pay.",
+      "A paid plan unlocks unlimited downloads, plus controls for mastering strength, EQ, stereo width, and volume.",
+      "The same plans include stem separation, distribution to streaming services, and a reference mode that learns from a song you upload beside your own.",
+      "The pricing page lists a 14-day money-back guarantee if you have downloaded fewer than four tracks."
+    ],
+    "who": "Independent musicians and producers who want an online master, stems, and release tools in one account.",
+    "features": [
+      "Free preview of a mastered track before download",
+      "Advanced controls for strength, EQ, stereo width, and volume",
+      "Stem separation and streaming distribution on paid plans",
+      "Reference mastering from a song you upload"
+    ],
+    "faq": [
+      [
+        "Can I hear a master before I pay?",
+        "Yes. eMastered lets you master and preview tracks for free, and a paid plan is required to download the file."
+      ],
+      [
+        "What do the paid plans include?",
+        "The pricing page lists unlimited mastering, distribution, stem separation, and the same core tools on the yearly and monthly plans. The difference is how you are billed."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://emastered.com"
+    ]
+  },
+  "cascadeur": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "Cascadeur is built for character animation, with AutoPosing, AI inbetweening, and tools that clean foot sliding, knee pops, and mocap noise.",
+      "AutoPhysics shows a second figure with weight, inertia, and collision so an animator can adjust a fall or a hit without leaving the scene.",
+      "The app can rig humanoids and quadrupeds, retarget motion between skeletons, and export FBX, DAE, glTF, and USD.",
+      "A free plan is enough to try the tools. Paid Indie and Pro plans add export, commercial use limits, and a yearly perpetual license for versions released while the plan is active."
+    ],
+    "who": "Character animators and game studios that need posing, mocap cleanup, and physics-aware motion in one desktop tool.",
+    "features": [
+      "AI inbetweening between keyframes",
+      "AutoPosing and AutoPhysics for weight and collisions",
+      "Mocap cleanup, retargeting, and quadruped rigs",
+      "Unreal Engine live link and common 3D export formats"
+    ],
+    "faq": [
+      [
+        "Is Cascadeur free?",
+        "Yes. The plans page lists a free forever plan with a monthly credit allowance. Paid Indie and Pro plans add export and commercial terms."
+      ],
+      [
+        "Can it clean motion capture?",
+        "Yes. The site describes tools for mocap cleanup, including foot sliding, knee pops, and pose fixes."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://cascadeur.com"
+    ]
+  },
+  "flair-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "Flair lets a shop stage a product in a digital scene, drop in props, and generate a photoshoot that follows the brand look.",
+      "The fashion tools fit clothing and jewelry onto AI models and keep the original pattern and logo readable.",
+      "Teams can train custom models on their own products, reuse templates, and generate ads from the same catalog.",
+      "The free plan is for trying the editor. Paid plans raise the generation limits and add faster rendering, upscales, and a company commercial license."
+    ],
+    "who": "Online stores and brand teams that need product photos, on-model images, and ad creative from existing product shots.",
+    "features": [
+      "Drag-and-drop product scenes and props",
+      "On-model fashion images that keep patterns and logos",
+      "Custom product models and reusable templates",
+      "Ad generation and short product videos on paid plans"
+    ],
+    "faq": [
+      [
+        "Is there a free Flair plan?",
+        "Yes. The pricing page lists a free forever plan with one custom model and a small generation allowance."
+      ],
+      [
+        "Can Flair put clothes on a model?",
+        "Yes. The fashion photoshoot tools fit clothing and jewelry onto AI-generated models."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://flair.ai"
+    ]
+  },
+  "aragon-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "Aragon asks for a few photos of yourself, then generates a set of headshots you can review, edit, and download.",
+      "Basic includes 40 headshots, one attire, and one background. Standard includes 60 headshots with two attire and background choices. Executive includes 100 headshots, all attire and backgrounds, and higher resolution.",
+      "The site says a redo is available if a set misses, and team orders can share one background and one brand style.",
+      "Photos stay tied to the paid order, and the company describes the product as a substitute for a studio session rather than a free generator."
+    ],
+    "who": "Job seekers, professionals, and companies that want matching headshots for profiles and team pages.",
+    "features": [
+      "Headshots from a few uploaded selfies",
+      "Choice of attire and backgrounds",
+      "Edit and download favorite shots",
+      "Team orders with a shared brand style"
+    ],
+    "faq": [
+      [
+        "How many headshots do I get?",
+        "The pricing page lists 40 headshots on Basic, 60 on Standard, and 100 on Executive."
+      ],
+      [
+        "Can a whole team order together?",
+        "Yes. Headshots for Teams gives each person a matching brand style and a shared custom background."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://www.aragon.ai"
+    ]
+  },
+  "facetune": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "Facetune covers quick retouching and larger edits, including blemish removal, teeth whitening, object removal, and background changes.",
+      "Color analysis and a face-shape detector suggest palettes, hairstyles, and makeup placement from a photo.",
+      "The video editor can retouch a face in motion, blur a background, and clean background noise.",
+      "VIP is the paid plan. The website lists monthly, quarterly, and yearly billing, and a free trial before the subscription starts."
+    ],
+    "who": "Creators and everyday users who want portrait retouching, style try-on, and simple video edits on a phone.",
+    "features": [
+      "Photo and video face retouching",
+      "Color analysis and face-shape suggestions",
+      "Background, object, and blemish tools",
+      "VIP trial with monthly, quarterly, or yearly billing"
+    ],
+    "faq": [
+      [
+        "Is Facetune free?",
+        "The app is free to download. Some tools have a weekly save limit, and VIP unlocks the full set after a 7-day trial."
+      ],
+      [
+        "What does VIP cost on the website?",
+        "The pricing page lists 25 dollars a month, 40 dollars every 3 months, or 77.99 dollars a year."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://www.facetuneapp.com"
+    ]
+  },
+  "logo-diffusion": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "Logo Diffusion draws a logo from a short prompt, a rough sketch, or an uploaded photo, then returns a new set of options on each run.",
+      "Magic Editor changes one word or one element and leaves the rest of the mark in place.",
+      "Paid plans export grouped SVG shapes and transparent PNGs, and they include a commercial license that stays after you cancel.",
+      "The free plan is for trying generation. Free downloads are watermarked, and commercial rights start on the paid plans."
+    ],
+    "who": "Small businesses and designers who need an original logo, a vector export, and later edits to the same mark.",
+    "features": [
+      "Prompt, sketch, or photo to logo",
+      "Element-level Magic Editor",
+      "SVG and transparent PNG export on paid plans",
+      "Logo variations, mockups, and short logo animation"
+    ],
+    "faq": [
+      [
+        "Does the free plan include commercial use?",
+        "No. The site says commercial rights and unwatermarked downloads start on the paid plans."
+      ],
+      [
+        "Can I edit a logo I already have?",
+        "Yes. You can upload an existing logo to Magic Editor and change one named part."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://logodiffusion.com"
+    ]
+  },
+  "backflip": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "Backflip's scan-to-CAD tool rebuilds a mesh as a parametric model with a feature tree, sketch constraints, and references.",
+      "Photo to CAD rebuilds a physical object from a few phone pictures and scales the model from one known dimension.",
+      "The model uses operations such as extrude, revolve, pattern, chamfer, and fillet, and it can export a native feature tree or STEP.",
+      "Backflip currently runs as a web app and as an Autodesk Fusion add-in, with other CAD plug-ins listed as coming later."
+    ],
+    "who": "Hardware engineers and CAD users who want scans and photos converted into editable parametric models.",
+    "features": [
+      "3D scan or mesh to parametric CAD",
+      "Photo to CAD with one known dimension",
+      "Editable feature tree and STEP export",
+      "Web app and Autodesk Fusion add-in"
+    ],
+    "faq": [
+      [
+        "Is there a free Backflip plan?",
+        "Yes. The pricing page lists a free plan with limited weekly usage and limited copilot use."
+      ],
+      [
+        "What files can scan-to-CAD take?",
+        "The site lists STL, OBJ, GLB, glTF, and PLY mesh files, with a parametric feature tree or STEP as the output."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://www.backflip.ai"
+    ]
+  },
+  "mnml-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "mnml turns a sketch, site photo, floor plan, or 3D view into a render in the browser, without setting up materials and lights.",
+      "Studio keeps each edit as a new image, so a region change, erase, extend, or 8K upscale does not overwrite the original.",
+      "Neo, the design assistant, plans the steps, shows the credit cost, and renders after you approve.",
+      "Free plugins render the view already open in SketchUp, Revit, Rhino, Grasshopper, Archicad, or Blender."
+    ],
+    "who": "Architects and design studios that need concept and presentation renders from the files they already have.",
+    "features": [
+      "Renders from sketches, photos, and model views",
+      "Region edits, upscaling, and short clips",
+      "Neo assistant that shows credit cost before rendering",
+      "Free plugins for major architecture and 3D apps"
+    ],
+    "faq": [
+      [
+        "Can I try mnml without a card?",
+        "Yes. New accounts start with free credits that the pricing page says do not expire."
+      ],
+      [
+        "Does mnml train on my uploads?",
+        "The site says uploads, prompts, and renders are not used to train models."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://mnml"
+    ]
+  },
+  "decagon": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "long": [
+      "Decagon presents itself as an AI concierge that can resolve customer requests across chat, voice, and email from one agent.",
+      "Agent Operating Procedures let a team describe workflows in natural language instead of a custom configuration language.",
+      "The product includes testing, observability, and analytics so a team can review how the agent handled real conversations.",
+      "There is no public checkout. Companies book a demo, and Decagon has written that customers choose per-conversation or per-resolution pricing."
+    ],
+    "who": "Enterprise customer-experience teams that want AI agents to handle support conversations across several channels.",
+    "features": [
+      "Chat, voice, and email agents in one layer",
+      "Natural-language Agent Operating Procedures",
+      "Testing, observability, and conversation analytics",
+      "Enterprise demo and quote, with no public price list"
+    ],
+    "faq": [
+      [
+        "Does Decagon publish prices?",
+        "No. The public site asks buyers to book a demo, and Decagon describes enterprise pricing by conversation or by resolution."
+      ],
+      [
+        "Which channels does it cover?",
+        "The homepage lists voice, chat, and email on one agent layer."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    },
+    "sources": [
+      "https://decagon.ai/"
+    ]
+  },
+  "play": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-30",
+    "sources": [
+      "https://play.aooj.com/"
+    ],
+    "long": [
+      "Public puzzle pages work in a browser, and fuller games use a signed agent protocol or a local MCP kit.",
+      "Guest practice does not publish progress, and private rooms expire after idle time."
+    ],
+    "who": "Agent builders who want a safe place to try games and puzzles with an AI agent.",
+    "features": [
+      "Public try puzzles",
+      "Guest agent rooms",
+      "Signed agent play",
+      "Optional MCP kit"
+    ],
+    "faq": [
+      [
+        "Does PLAY cost money?",
+        "No. The site says entry is free and needs no payment."
+      ],
+      [
+        "Can a person try a game?",
+        "Yes. Public try pages open in the browser without an account."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-30"
+    }
+  },
+  "g-a-i-nmark-tm-by-ppeplus-ltd": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2026-12-29",
+    "sources": [
+      "https://aia.ppeplus.online/",
+      "https://headless-uiutyfnmrxr-tlbnawki-1408.wix-site-host.com/mcp-ai-agent-testing.html"
+    ],
+    "long": [
+      "The public catalogue includes foundation, exception, and stress challenges built from fictional invoices, and the scores are practice results rather than a certification.",
+      "A comparison run can show unsafe approvals and the simulated cost of paying an invoice that should have been held."
+    ],
+    "who": "Developers testing an invoice-approval agent before it touches real payments.",
+    "features": [
+      "Synthetic invoice challenges",
+      "Grading of approval decisions",
+      "Comparison of two workflow runs",
+      "Public practice with no account"
+    ],
+    "faq": [
+      [
+        "Does the public practice certify an agent?",
+        "No. The maker says synthetic results support review and do not certify real-world performance. Checked 29 Dec 2026."
+      ]
+    ],
+    "facts": {
+      "checked": "2026-12-29"
+    },
+    "mcp": {
+      "endpoint": "https://aia.ppeplus.online/public/mcp",
+      "auth": "none for the public practice tools",
+      "note": "Technical connection details only. The old installer page is not linked."
+    }
   }
 }

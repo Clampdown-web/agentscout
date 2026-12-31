@@ -574,9 +574,19 @@ def run() -> None:
         if len(html.encode("utf-8")) <= BUDGET:
             stale = [p.replace("\\", "/") for p in _followon_glob(rel)]
             for old in stale:
-                if _is_followon(old):
-                    os.remove(old)
-                    dropped.append(old)
+                if not _is_followon(old):
+                    continue
+                # Keep a real follow-on page that is already published. A hub that
+                # later fits the budget must not delete those indexed URLs.
+                try:
+                    existing = Path(old).read_text(encoding="utf-8")
+                except OSError:
+                    existing = ""
+                if existing and 'http-equiv="refresh"' not in existing[:3000] and "This page has moved" not in existing:
+                    written.append(old)
+                    continue
+                os.remove(old)
+                dropped.append(old)
             continue
         pages = split_html(html, rel)
         keep = []

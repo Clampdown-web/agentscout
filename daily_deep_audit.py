@@ -23,6 +23,12 @@ ROOT = Path(__file__).resolve().parent
 LOVABLE = ROOT / "tools" / "lovable.html"
 STORE = ROOT / "bot-store" / "index.html"
 SECTION_ID = "lovable-agent-packs"
+# $35 and $119 packs open the Bot Store delivery section. The all-25 pack
+# still uses its Stripe Payment Link. The Bot Store page keeps every Payment Link.
+PACK_LINKS = (
+    "../bot-store/#ai-agent-packs",
+    "https://buy.stripe.com/28E9AUdhpfVZ0OxbHJe7m0d",
+)
 STRIPE = (
     "https://buy.stripe.com/00w6oI0uDaBF8gZ5jle7m09",
     "https://buy.stripe.com/9B600kfpx4dhbtb8vxe7m0a",
@@ -129,9 +135,10 @@ def _chrome_checks() -> list[tuple[bool, str]]:
     checks.append((bool(block), "tools/lovable.html has the marked 25 AI Agent Packs section"))
     for price in PRICES:
         checks.append((bool(block) and price in block, f"25 AI Agent Packs section includes {price}"))
-    for url in STRIPE:
+    for url in PACK_LINKS:
         count = block.count(url) if block else 0
-        checks.append((count == 1, f"25 AI Agent Packs section includes {url} once"))
+        ok = count >= 1 if url.startswith("../bot-store/") else count == 1
+        checks.append((ok, f"25 AI Agent Packs section includes {url} once"))
     checks.append(("application/ld+json" in page, "tools/lovable.html has JSON-LD"))
     checks.append(("SoftwareApplication" in page, "tools/lovable.html has SoftwareApplication JSON-LD"))
     nav = re.search(r"<nav\b[^>]*>.*?</nav>", page, re.S)

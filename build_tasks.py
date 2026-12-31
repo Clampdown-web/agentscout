@@ -341,7 +341,11 @@ def pages(t):
     ld={"@context":"https://schema.org","@graph":[{"@type":"CollectionPage","name":"AI agents by task","description":desc,"url":canon},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Tasks","item":canon}]},{"@type":"VideoObject","name":"3-Stage Autonomous AI Agent & MCP Production Pipeline","description":"Animated architecture breakdown showing how engineering teams chain MCP context servers, coding agents, and browser verification across tasks.","thumbnailUrl":B+"assets/animations/agentscout-workflow-infographic-poster.webp","contentUrl":B+"assets/animations/agentscout-workflow-infographic.mp4","uploadDate":"2026-10-26T17:00:00-07:00","duration":"PT20S"}]}
     open("tasks/index.html","w").write(shell("../",title,desc,canon,body,ld)); urls.insert(0,canon)
     urls+=_subpages_write(m)
-    urls.append(submit_page(t)); urls.append(about_page(t)); urls.append(privacy_page(t)); urls.append(refunds_page()); urls.append(ad_policy_page()); return urls
+    urls.append(submit_page(t)); urls.append(about_page(t)); urls.append(privacy_page(t)); urls.append(refunds_page()); urls.append(ad_policy_page())
+    # terms.html is a published legal page. Keep it in the sitemap on every rebuild.
+    if os.path.exists("terms.html"):
+        urls.append(B+"terms.html")
+    return urls
 def write_selected(t, slugs, sub_slugs=None):
     """Rewrite only the named task pages (and optional subtask pages). Does not dump subtasks.json or touch other tasks."""
     os.makedirs("tasks",exist_ok=True)
@@ -1211,9 +1215,9 @@ def ensure_shared_scripts(f, s, d):
         track=_src_script(s, "track.js")
         if track:
             s=s[:track.end()]+f'<script src="{d}share.js?v={ASSET_V}"></script>'+s[track.end():]
-    # ad-policy.html is rebuilt by ad_policy_page() and is outside build_share's page list.
+    # ad-policy.html and terms.html sit outside build_share's page list.
     # Load share.js the same way the other content pages do: deferred, after track.js.
-    if f=="ad-policy.html" and "share.js?v=" not in s:
+    if f in ("ad-policy.html", "terms.html") and "share.js?v=" not in s:
         track=_src_script(s, "track.js")
         tag=f'<script src="{d}share.js?v={ASSET_V}" defer></script>'
         if track:

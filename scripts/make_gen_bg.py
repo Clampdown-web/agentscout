@@ -32,8 +32,9 @@ import urllib.request
 from pathlib import Path
 
 PROMPT = (
-    "16:9 abstract cosmic neural background in AgentScout purple, indigo, and pink tones, "
-    "glowing filaments and distant stars, atmospheric, no text, no people, no faces, no letters, no watermark"
+    "16:9 abstract cosmic neural background in AgentScout indigo, sky blue, and cyan tones, "
+    "colors #818cf8 #38bdf8 #22d3ee on a dark navy field, glowing filaments and distant stars, "
+    "atmospheric, no purple, no pink, no neon, no text, no people, no faces, no letters, no watermark"
 )
 POLLINATIONS_ATTEMPTS = 2
 POLLINATIONS_TIMEOUT = 120
