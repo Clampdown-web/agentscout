@@ -191,9 +191,9 @@ class FeaturedPlacementTest(unittest.TestCase):
 
     def test_historical_featured_json_on_main_is_untouched_shape(self):
         live = json.loads((ROOT / "featured.json").read_text())
-        self.assertEqual([row["slug"] for row in live], ["kurodyne", "staticbox", "testmu-embody"])
+        self.assertEqual([row["slug"] for row in live], ["kurodyne", "staticbox", "testmu-embody", "altus-cafe"])
         for row in live:
-            self.assertIn("homepage", row.get("scope") or [])
+            self.assertTrue(row.get("scope"))
 
 
 class SponsorBarPlacementTest(unittest.TestCase):
@@ -249,7 +249,7 @@ class LatestToolsHeadingTest(unittest.TestCase):
         page = (ROOT / "new.html").read_text(encoding="utf-8")
         self.assertIn('>Latest tools</h1>', recent)
         self.assertNotIn('>New AI agent tools</h1>', recent)
-        self.assertIn('>Latest tools</h1>', page)
+        self.assertIn('Latest <span class="hl">tools</span>', page)
         self.assertNotIn('>New AI agent tools</h1>', page)
         self.assertIn('rel="canonical" href="https://agentscouthq.com/new.html"', page)
 

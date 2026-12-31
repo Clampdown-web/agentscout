@@ -373,6 +373,25 @@ components:
                 type: "array"
                 items:
                   type: "string"
+              checkout_urls:
+                type: "object"
+                properties:
+                  T1:
+                    type: "string"
+                  T2:
+                    type: "string"
+                  T3:
+                    type: "string"
+                  B1:
+                    type: "string"
+                  B2:
+                    type: "string"
+                  B3:
+                    type: "string"
+                  S1:
+                    type: "string"
+                  S2:
+                    type: "string"
             required:
               - "id"
               - "sku"

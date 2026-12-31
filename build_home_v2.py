@@ -545,20 +545,22 @@ def apply(page_path="index.html"):
     # hero shortcuts. Search and Directory results are moved under the feed
     # after that block exists. Tests require </header> immediately before Services.
     if START not in page:
-        split = ASK_END + '<div class="hero-chips"'
-        if split not in page:
-            split = ASK_END + '</div><div class="wrap"><div class="hero-chips"'
-        if ASK_END + '<div class="hero-chips"' in page:
-            page = page.replace(
-                ASK_END + '<div class="hero-chips"',
-                ASK_END + "</div>" + START + END + '<div class="wrap"><div class="hero-chips"',
-                1,
-            )
-        elif START not in page:
-            raise SystemExit("homepage ask / hero-chips split missing")
+        if ASK_END not in page:
+            raise SystemExit("homepage ask marker missing")
+        # Today's homepage keeps the search form between the hero stats and the
+        # browse shortcuts. Close the hero after Ask either way; the search
+        # form is moved under the New today feed later.
+        if ASK_END + "</div>" in page:
+            page = page.replace(ASK_END + "</div>", ASK_END + "</div>" + START + END, 1)
+        else:
+            page = page.replace(ASK_END, ASK_END + "</div>" + START + END, 1)
     block = START + feed_html(tools, featured, reviews, home, metrics, bar) + END
     page = re.sub(re.escape(START) + r".*?" + re.escape(END), block, page, count=1, flags=re.S)
     page = place_directory_search(page)
+    # New today replaces Recently added. A rebuild that starts from main's
+    # homepage can still contain that section, so drop it on the last write.
+    page = re.sub(r"<!--RECENT-START-->.*?<!--RECENT-END-->", "", page, flags=re.S)
+    page = re.sub(r'<section id="recent"[^>]*>.*?</section>\s*(?:<script>.*?</script>)?', "", page, count=1, flags=re.S)
     open(page_path, "w", encoding="utf-8").write(page)
     import build_featured
     build_featured.place_home_sponsor(page_path)
