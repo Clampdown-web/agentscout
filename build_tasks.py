@@ -712,7 +712,7 @@ NL=('<section id="nlblock" class="nlwrap"><div class="wrap"><div class="nlbox"><
     '<a class="btn" href="https://x.com/intent/user?screen_name=AgentScoutHQ" target="_blank" rel="noopener noreferrer">Follow @AgentScoutHQ ↗</a>'
     '</div>'
     '</div></div></section>')  # compact lead-magnet + X funnel card (Oct 26 2026)
-ASSET_V = "202612310230"  # bump when app.js/styles.css/home-mobile.css/consent.js/pagination.js/home-critical.css change
+ASSET_V = "202612310400"  # bump when app.js/styles.css/home-mobile.css/consent.js/pagination.js/home-critical.css change
 _ASSET_FILES = r"app\.js|styles\.css|home-mobile\.css|track\.js|compare-picker\.js|consent\.js|share\.js|reviews\.js|submit-turnstile\.js|home-critical\.css|pagination\.js"
 def stamp(s):
     """Put the current styles.css/app.js/home-mobile.css cache-bust on a page a generator just wrote.
@@ -1147,7 +1147,7 @@ def _defer_script(prefix, filename):
     return f'<script defer src="{prefix}{filename}?v={ASSET_V}"></script>'
 CONSENT_BANNER = (
     '<div class="as-bar" role="region" aria-labelledby="as-bt"><p><b id="as-bt">Privacy choices:</b> '
-    "we'd like to measure visits anonymously (our own cookie-free counter plus Google Analytics, which sets its own cookies; no ads) "
+    "we'd like to measure visits anonymously (our own cookie-free counter plus Google Analytics, which sets its own cookies) "
     "and load Beehiiv's newsletter sign-up, which may set its own cookies. Nothing optional runs until you choose. "
     '<a href="{priv}">Privacy policy</a></p><div class="as-row">'
     '<button type="button" class="btn" data-a="all">Accept all</button>'

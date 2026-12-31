@@ -62,7 +62,7 @@
     var ex=document.querySelector(".as-bar:not(.as-note)");
     if(ex){wireBanner(ex);return}
     closeBar();
-    wireBanner(el('<div class="as-bar" role="region" aria-labelledby="as-bt"><p><b id="as-bt">Privacy choices:</b> we\'d like to measure visits anonymously (our own cookie-free counter plus Google Analytics, which sets its own cookies; no ads) and load Beehiiv\'s newsletter sign-up, which may set its own cookies. Nothing optional runs until you choose. <a href="'+PRIV+'">Privacy policy</a></p><div class="as-row"><button type="button" class="btn" data-a="all">Accept all</button><button type="button" class="btn" data-a="none">Reject all</button><button type="button" class="btn" data-a="custom">Customize</button></div></div>'));
+    wireBanner(el('<div class="as-bar" role="region" aria-labelledby="as-bt"><p><b id="as-bt">Privacy choices:</b> we\'d like to measure visits anonymously (our own cookie-free counter plus Google Analytics, which sets its own cookies) and load Beehiiv\'s newsletter sign-up, which may set its own cookies. Nothing optional runs until you choose. <a href="'+PRIV+'">Privacy policy</a></p><div class="as-row"><button type="button" class="btn" data-a="all">Accept all</button><button type="button" class="btn" data-a="none">Reject all</button><button type="button" class="btn" data-a="custom">Customize</button></div></div>'));
   }
   function showNotice(){
     // While the consent banner is on screen, do not cover its buttons with the stats notice.
