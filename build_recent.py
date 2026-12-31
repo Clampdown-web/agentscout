@@ -124,7 +124,10 @@ def _publish_new(body,ld):
     if os.path.exists("new.html"):
         s=open("new.html",encoding="utf-8").read()
         share=re.search(r'<div class="shareacts">.*?</div>',s,re.S)
-        n,k=re.subn(r'<div class="crumb">.*?</section>',lambda m:body,s,count=1,flags=re.S)
+        # The makers block and date groups sit inside section.calm. A non-greedy
+        # stop at the first </section> left the previous cards in place and the
+        # next build appended another copy. Replace through the calm section end.
+        n,k=re.subn(r'<div class="crumb">.*?<section class="calm">.*?</section>',lambda m:body,s,count=1,flags=re.S)
         if k and "<main" in n:
             if 'data-pagefind-weight' in s and 'data-pagefind-weight' not in n:
                 n=n.replace('<h1 style="text-align:left">','<h1 style="text-align:left" data-pagefind-weight="10">',1)

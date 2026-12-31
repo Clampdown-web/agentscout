@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": "stripe-agentic-commerce",
-  "updated": "2026-12-30",
+  "updated": "2026-12-31",
   "currency": "USD",
   "merchant": {
     "name": "AgentScout",
@@ -49,7 +49,7 @@
       "billing_model": "one_time",
       "availability": "in_stock",
       "badge": "Fast-Track",
-      "turnaround": "Same-day priority review",
+      "turnaround": "Same-day priority review (live in next daily build)",
       "checkout_url": "https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e",
       "page_url": "https://agentscouthq.com/submit.html",
       "description": "Same-day priority review and verification, 7-day featured pin on /new.html and your category's New & Featured row, full FAQPage + pros/cons AEO enrichment, a dedicated launch post on @AgentScoutHQ and @clampdown19. Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow.",
@@ -70,19 +70,17 @@
       "price_usd": 49,
       "billing_model": "one_time",
       "availability": "in_stock",
-      "badge": "Best value",
+      "badge": "Most Popular",
       "turnaround": "Same-day priority review + 30-day top category pin",
       "checkout_url": "https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00",
       "page_url": "https://agentscouthq.com/submit.html",
-      "description": "Everything in the $15 Fast-Track package, with the pin upgraded to a full 30-day top category pin and a spot in the Featured block below the New today feed, a labeled Sponsored spot on related /best/ and /compare/ pages kept separate from our rankings, a labeled sponsored entry in our AI feeds and MCP search (com.agentscouthq/directory), a launch spotlight across both @clampdown19 and @AgentScoutHQ, and a Wednesday highlight in AgentScout Weekly.",
+      "description": "Everything in the $15 Fast-Track package upgraded to a full 30-day top category pin (4x+ longer for $34 more), a labeled Sponsored spot on related /best/ and /compare/ pages kept separate from our rankings, and a labeled sponsored entry in our AI feeds and MCP search (com.agentscouthq/directory), and a launch spotlight across both @clampdown19 and @AgentScoutHQ.",
       "deliverables": [
         "Everything in Fast-Track ($15) included",
         "30-day pinned placement at the top of your primary category page",
-        "Featured block below the New today feed on the homepage",
         "A labeled Sponsored spot on related /best/ and /compare/ pages, kept separate from our rankings",
         "A labeled sponsored entry in our AI feeds and MCP search",
-        "Dual X spotlight across @clampdown19 and @AgentScoutHQ",
-        "Wednesday highlight in AgentScout Weekly"
+        "Dual X spotlight across @clampdown19 and @AgentScoutHQ"
       ]
     },
     {
@@ -94,68 +92,16 @@
       "billing_model": "one_time",
       "availability": "in_stock",
       "badge": "1 Exclusive Slot / Week",
-      "turnaround": "Immediate activation across all 7,807 pages + Wednesday newsletter",
+      "turnaround": "Immediate activation across all 7,839 pages + Wednesday newsletter",
       "checkout_url": "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
       "page_url": "https://agentscouthq.com/submit.html",
-      "description": "Everything in the $49 package plus 7 days in the exclusive sitewide top sponsor banner across all 7,807 pages on agentscouthq.com, one Sponsored card between the homepage hero and New today, and the #1 Sponsored by slot at the top of Wednesday's AgentScout Weekly newsletter on Beehiiv.",
+      "description": "Everything in the $49 package plus 7 days in the exclusive sitewide top sponsor banner across all 7,839 pages on agentscouthq.com, homepage #makers showcase card, and the #1 Sponsored by slot at the top of Wednesday's AgentScout Weekly newsletter on Beehiiv.",
       "deliverables": [
         "Everything in 30-Day Category Pin ($49) included",
-        "7 days in the exclusive sitewide top sponsor bar across all 7,807 pages",
-        "One Sponsored card between the homepage hero and New today, and the bar under the header on other pages",
+        "7 days in the exclusive sitewide top sponsor bar across all 7,839 pages",
+        "Featured card in the homepage Makers showcase (#makers)",
         "Top 'Sponsored by' slot in Wednesday's AgentScout Weekly newsletter",
-        "Launch-day and weekend X spotlight threads on @clampdown19 and @AgentScoutHQ"
-      ]
-    },
-    {
-      "id": "sponsor-rail-fast-track",
-      "sku": "AS-RAIL-39MO",
-      "name": "Sponsor Rail + Fast-Track",
-      "category": "sitewide_sponsorship",
-      "price_usd": 39,
-      "billing_model": "month",
-      "availability": "in_stock",
-      "badge": "6 slots",
-      "turnaround": "Fast-Track included, then $39/month for the rail slot",
-      "checkout_url": "https://buy.stripe.com/3cI28sdhp7ptcxfcLNe7m0v",
-      "checkout_urls": {
-        "T1": "https://buy.stripe.com/3cI28sdhp7ptcxfcLNe7m0v",
-        "T2": "https://buy.stripe.com/7sY28s1yHbFJdBjbHJe7m0w",
-        "T3": "https://buy.stripe.com/8x200k2CLdNR7cVeTVe7m0x",
-        "B1": "https://buy.stripe.com/5kQ6oI9194dh0OxeTVe7m0y",
-        "B2": "https://buy.stripe.com/5kQ14oelt4dh1SB5jle7m0z",
-        "B3": "https://buy.stripe.com/6oU7sMcdl5hl9l3eTVe7m0A"
-      },
-      "page_url": "https://agentscouthq.com/submit.html#rail-slots",
-      "description": "One of six sitewide Sponsor Rail slots, T1–T3 on the top rail and B1–B3 on the bottom rail. The slot shows your logo, name, and a short category label, labeled sponsored, and links to your site. Fast-Track is included. $39/month recurring.",
-      "deliverables": [
-        "One of six sitewide Sponsor Rail slots",
-        "Labeled sponsored pill on the top or bottom rail of every page",
-        "Fast-Track included",
-        "$39/month recurring"
-      ]
-    },
-    {
-      "id": "side-spot-fast-track",
-      "sku": "AS-SIDESPOT-59MO",
-      "name": "Side Spot + Fast-Track",
-      "category": "homepage_sponsorship",
-      "price_usd": 59,
-      "billing_model": "month",
-      "availability": "in_stock",
-      "badge": "2 spots",
-      "turnaround": "Fast-Track included once at signup, then $59/month for the Side Spot",
-      "checkout_url": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
-      "checkout_urls": {
-        "S1": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
-        "S2": "https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F"
-      },
-      "page_url": "https://agentscouthq.com/submit.html#tier-sidespot",
-      "description": "A labeled Sponsored card pinned in the homepage right column on desktop and shown full width in the phone feed. Two spots only, S1 and S2. Fast-Track is included once at signup. $59/month recurring.",
-      "deliverables": [
-        "One of two homepage Side Spots, S1 or S2",
-        "Labeled Sponsored card in the desktop right column and the phone feed",
-        "Fast-Track included once at signup",
-        "$59/month recurring"
+        "Custom HUD video card spotlight on X"
       ]
     }
   ],
@@ -1013,7 +959,7 @@
         "@type": "Product",
         "sku": "AS-PIN-49",
         "name": "30-Day Category Pin + Sponsored SEO/AEO Placement",
-        "description": "Everything in the $15 Fast-Track package, with the pin upgraded to a full 30-day top category pin and a spot in the Featured block below the New today feed, a labeled Sponsored spot on related /best/ and /compare/ pages kept separate from our rankings, a labeled sponsored entry in our AI feeds and MCP search (com.agentscouthq/directory), a launch spotlight across both @clampdown19 and @AgentScoutHQ, and a Wednesday highlight in AgentScout Weekly.",
+        "description": "Everything in the $15 Fast-Track package upgraded to a full 30-day top category pin (4x+ longer for $34 more), a labeled Sponsored spot on related /best/ and /compare/ pages kept separate from our rankings, and a labeled sponsored entry in our AI feeds and MCP search (com.agentscouthq/directory), and a launch spotlight across both @clampdown19 and @AgentScoutHQ.",
         "category": "directory_boost",
         "brand": {
           "@type": "Brand",
@@ -1031,7 +977,7 @@
         "@type": "Product",
         "sku": "AS-SPONSOR-99WK",
         "name": "1-Week Sitewide Sponsor + Newsletter Top Slot",
-        "description": "Everything in the $49 package plus 7 days in the exclusive sitewide top sponsor banner across all 7,807 pages on agentscouthq.com, one Sponsored card between the homepage hero and New today, and the #1 Sponsored by slot at the top of Wednesday's AgentScout Weekly newsletter on Beehiiv.",
+        "description": "Everything in the $49 package plus 7 days in the exclusive sitewide top sponsor banner across all 7,839 pages on agentscouthq.com, homepage #makers showcase card, and the #1 Sponsored by slot at the top of Wednesday's AgentScout Weekly newsletter on Beehiiv.",
         "category": "sitewide_sponsorship",
         "brand": {
           "@type": "Brand",
@@ -1042,42 +988,6 @@
           "price": "99",
           "priceCurrency": "USD",
           "url": "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@type": "Product",
-        "sku": "AS-RAIL-39MO",
-        "name": "Sponsor Rail + Fast-Track",
-        "description": "One of six sitewide Sponsor Rail slots, T1–T3 on the top rail and B1–B3 on the bottom rail. The slot shows your logo, name, and a short category label, labeled sponsored, and links to your site. Fast-Track is included. $39/month recurring.",
-        "category": "sitewide_sponsorship",
-        "brand": {
-          "@type": "Brand",
-          "name": "AgentScout"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "39",
-          "priceCurrency": "USD",
-          "url": "https://buy.stripe.com/3cI28sdhp7ptcxfcLNe7m0v",
-          "availability": "https://schema.org/InStock"
-        }
-      },
-      {
-        "@type": "Product",
-        "sku": "AS-SIDESPOT-59MO",
-        "name": "Side Spot + Fast-Track",
-        "description": "A labeled Sponsored card pinned in the homepage right column on desktop and shown full width in the phone feed. Two spots only, S1 and S2. Fast-Track is included once at signup. $59/month recurring.",
-        "category": "homepage_sponsorship",
-        "brand": {
-          "@type": "Brand",
-          "name": "AgentScout"
-        },
-        "offers": {
-          "@type": "Offer",
-          "price": "59",
-          "priceCurrency": "USD",
-          "url": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
           "availability": "https://schema.org/InStock"
         }
       },

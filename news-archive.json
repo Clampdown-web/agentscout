@@ -1,7 +1,23 @@
 {
- "updated": "2026-12-31T06:00:06Z",
+ "updated": "2026-12-31T12:19:22Z",
  "days": 30,
  "items": [
+  {
+   "title": "Would You Use An AI Agent To Shop For A Car?",
+   "source": "GM Authority",
+   "url": "https://news.google.com/rss/articles/CBMiiAFBVV95cUxQYjR1Vkp4bjBtN29xOTh0eFhoZmM0NEJMbm8wc1l1VmlPdlBjQ2JCaHY2dkpZU2E2bzZaYThISlVJOW1wNm5rWExzNGVINVBFQ1VGUnowLXVERE5EYUlZN2kyTDFhcFdxR0U5MmFhbFlxNVgxZ01rRldyd3dlVkoxS29sVFdDZjFX?oc=5",
+   "date": "2026-12-31T11:09:57Z",
+   "tool": "agent",
+   "page": "news/2026/12/would-you-use-an-ai-agent-to-shop-for-a-car.html"
+  },
+  {
+   "title": "OpenAI's Skydive lets an AI control a computer by voice in real time",
+   "source": "X",
+   "url": "https://x.com/i/trending/2137964227000455406",
+   "date": "2026-12-31T10:46:09Z",
+   "tool": null,
+   "page": "news/2026/12/openais-skydive-lets-an-ai-control-a-computer-by-voice-in-real-time.html"
+  },
   {
    "title": "Cube Sandbox 1.0 Plans to Preserve AI Agent Workspaces Between Steps",
    "source": "Unite.AI",
@@ -19,6 +35,22 @@
    "page": "news/2026/12/your-ai-agent-just-went-rogue-and-there-s-probably-no-incident-plan.html"
   },
   {
+   "title": "AI agents make 300 million daily tool calls and reshape software revenue",
+   "source": "X",
+   "url": "https://x.com/i/trending/2138407617856725282",
+   "date": "2026-12-30T22:57:13Z",
+   "tool": null,
+   "page": "news/2026/12/ai-agents-make-300-million-daily-tool-calls-and-reshape-software.html"
+  },
+  {
+   "title": "Hackers exploit a critical ByteDance UI-TARS AI agent flaw",
+   "source": "X",
+   "url": "https://x.com/i/trending/2137857229587906909",
+   "date": "2026-12-30T18:46:36Z",
+   "tool": null,
+   "page": "news/2026/12/hackers-exploit-a-critical-bytedance-ui-tars-ai-agent-flaw.html"
+  },
+  {
    "title": "Mav opens an MCP server for insurance agencies",
    "source": "Mav",
    "url": "https://hiremav.com/blog/stop-using-ai-like-a-search-engine-manual-work-is-a-bug-episode-15",
@@ -26,6 +58,14 @@
    "tool": null,
    "summary": "Mav released its official MCP server on December 30 so agency owners can ask questions across the data they already keep in Mav. The company describes it as a connector in Claude and a plugin in GPT and Gemini. The announcement says the internal tool had been used to check sales scripts, quoting time, and call transcripts. Setup instructions are published by Mav. The release is aimed at insurance agencies that want Mav beside the other systems they already use.",
    "page": "news/2026/12/mav-opens-an-mcp-server-for-insurance-agencies.html"
+  },
+  {
+   "title": "Google enables free app deployment for coding agents in AI Studio",
+   "source": "X",
+   "url": "https://x.com/i/trending/2137115271647134082",
+   "date": "2026-12-30T08:11:07Z",
+   "tool": null,
+   "page": "news/2026/12/google-enables-free-app-deployment-for-coding-agents-in-ai-studio.html"
   },
   {
    "title": "Google adds session forks and MCP apps to Antigravity",
@@ -1179,24 +1219,6 @@
    "tool": null,
    "summary": "AWS says Claude Managed Agents is now in preview on Amazon Bedrock. Anthropic built the service and AWS runs it, so a company can keep agent inputs and outputs in the AWS account it already uses. The agents can plan, write and run code, call tools, and work through long tasks, with access handled by the company's existing AWS identities. Tools and code run in that account, and the data is encrypted at rest. AWS says there is no separate charge for the service. A company pays for the Claude models and the AWS resources the agents use. The preview is in 14 regions.",
    "page": "news/2026/12/claude-agents-can-run-as-a-managed-service-on-amazon-bedrock.html"
-  },
-  {
-   "title": "AWS Context gives agents one shared map of a company's rules",
-   "source": "AWS",
-   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/aws-context-is-now-generally-available/",
-   "date": "2026-12-01T08:00:00Z",
-   "tool": null,
-   "summary": "AWS says Context is now generally available. It connects to data and documents a company already keeps, builds a map of what terms mean and how numbers are calculated, and lets agents search that map through MCP tools. An agent can see only what its user is allowed to see, and each answer is supposed to show which documents it came from. People can add definitions and examples, and a review step decides which of those changes agents may use. AWS says creating and storing these maps costs nothing extra for eligible AWS data services. It is available in Northern Virginia, Oregon, and Ireland.",
-   "page": "news/2026/12/aws-context-gives-agents-one-shared-map-of-a-companys-rules.html"
-  },
-  {
-   "title": "Allen Institute releases an open agent trained for deep research",
-   "source": "Allen Institute for AI",
-   "url": "https://allenai.org/blog/dr-tulu2",
-   "date": "2026-12-01T08:00:00Z",
-   "tool": null,
-   "summary": "The Allen Institute for AI says it has released an open agent for deep research, along with the training setup used to build it. The institute says a small model, with no distillation from a larger system, set a new mark for open research agents on nine of ten benchmarks it published. Training builds a private search environment from a document collection, so the agent can practice without paying for live web search. The institute says that practice carried over to the live web in its tests. Weights, the method, and the training setup are being released so others can reproduce the work. The scores are the institute's own.",
-   "page": "news/2026/12/allen-institute-releases-an-open-agent-trained-for-deep-research.html"
   }
  ]
 }

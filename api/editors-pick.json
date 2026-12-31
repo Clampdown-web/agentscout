@@ -1,17 +1,13 @@
 {
- "date": "2026-12-30",
- "slug": "pixeltable",
- "name": "Pixeltable",
- "why": "A standout memory & RAG tool for builders: multimodal data layer that combines storage, transforms, indexing and retrieval in one Python library for building agents over images, video and documents.",
- "category": "memory & RAG",
- "description": "Multimodal data layer that combines storage, transforms, indexing and retrieval in one Python library for building agents over images, video and documents.",
- "logo": "https://agentscouthq.com/assets/logos/pixeltable.png",
- "page": "https://agentscouthq.com/tools/pixeltable.html",
+ "date": "2026-12-31",
+ "slug": "midas-civil-nx-tools-midas-it-europe",
+ "name": "MIDAS CIVIL NX tools (MIDAS IT Europe)",
+ "why": "A standout MCP servers tool for builders: build, check and report on MIDAS CIVIL NX bridge models through the MIDAS IT Europe plugins.",
+ "category": "MCP servers",
+ "description": "Build, check and report on MIDAS CIVIL NX bridge models through the MIDAS IT Europe plugins.",
+ "logo": "https://agentscouthq.com/assets/logos/midas-civil-nx-tools-midas-it-europe.png",
+ "page": "https://agentscouthq.com/tools/midas-civil-nx-tools-midas-it-europe.html",
  "history": [
-  {
-   "date": "2026-10-31",
-   "slug": "butterbase"
-  },
   {
    "date": "2026-11-01",
    "slug": "forkd"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-30",
    "slug": "pixeltable"
+  },
+  {
+   "date": "2026-12-31",
+   "slug": "midas-civil-nx-tools-midas-it-europe"
   }
  ]
 }
