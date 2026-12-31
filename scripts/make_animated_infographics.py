@@ -816,7 +816,7 @@ def build_sponsor_placements_infographic():
                 zy_mid = zy0 + 41
                 d.line([(390, ty_mid), (424, zy_mid)], fill=(*zcol, 255), width=3)
 
-        d.text((26, H - 34), "⚡ Submit Free ($0) or Boost ($15 / $49 / $99): agentscouthq.com/submit.html", font=f_foot, fill=(56, 189, 248, 255))
+        d.text((26, H - 34), "⚡ Submit Free ($0) or Boost ($15 / $49 / $59/mo / $99): agentscouthq.com/submit.html", font=f_foot, fill=(56, 189, 248, 255))
         d.text((W - 350, H - 34), "Stripe & X Money (@clampdown19)", font=f_foot, fill=(220, 222, 242, 255))
 
         im.convert("RGB").save(f"{tmp_dir}/frame_{fi:03d}.png")

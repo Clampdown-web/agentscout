@@ -78,8 +78,10 @@ assert '<option value="S2">S2</option>' in opts
 
 home = open("index.html", encoding="utf-8").read()
 assert "Advertise here · $59/mo" not in home
-assert "submit.html#tier-sidespot" not in home
 assert 'class="sidecard' not in home
+# Unsold Side Spot cards stay off the homepage. The comparison table may link to the pricing card.
+assert home.count("submit.html#tier-sidespot") == home.count('href="submit.html#tier-sidespot"')
+assert "Advertise here" not in home
 assert 'id="feedside"' in home
 assert "Most loved" in home or "Most <span class=\"hl\">loved</span>" in home
 js = open("home-v2.js", encoding="utf-8").read()

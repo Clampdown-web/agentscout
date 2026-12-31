@@ -70,7 +70,7 @@ for needle in ['id="rail-slots"', "Sponsor Rail Slots — $39/month",
 assert "30-day review" in page
 assert "10-day review" not in page
 assert "4-Tier" not in page
-assert "5-Tier Launch & Placement Visibility Map" in page
+assert "6-Tier Launch & Placement Visibility Map" in page
 assert page.count("Take this slot") == 6
 assert "rail-slot taken" not in page and ">Taken<" not in page
 # Live $39/month per-slot Stripe Payment Links (Dec 27, 2026, TASK-79).
@@ -260,11 +260,14 @@ for rel in ("index.html", "submit.html", "privacy.html", "refunds.html", "about.
 index = open("index.html").read()
 assert "$39/month Sponsor Rail + Fast-Track" in index
 assert 'href="submit.html#rail-slots"' in index
-assert "Compare all 5 packages ($0 / $15 / $39/mo / $49 / $99)" in index
+assert "Compare all 6 packages ($0 / $15 / $39/mo / $49 / $59/mo / $99)" in index
+assert "Compare all 5 packages" not in index
 assert "Compare all 4 packages" not in index
+assert "$59/month Homepage Side Spot + Fast-Track (2 spots)" in index
 assert "$39/month Sponsor Rail + Fast-Track" in page
 assert 'href="submit.html#rail-slots"' in page
-assert "Choosing a paid boost ($15 Fast-Track, $39/mo Sponsor Rail, $49 Category Pin, or $99 1-Week Sponsor)" in page
+assert "Choosing a paid boost ($15 Fast-Track, $39/mo Sponsor Rail, $49 Category Pin, $59/month Side Spot, or $99 1-Week Sponsor)" in page
+assert "$59/month Homepage Side Spot + Fast-Track (2 spots)" in page
 assert "Need a custom sponsorship or multi-month placement? Email" in page
 assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in index
 assert 'class="mcta-acts"><a class="btn primary" href="submit.html">Pricing</a></div>' in page
