@@ -708,6 +708,11 @@ var refUrl=asExtRef();postSub(JSON.stringify(PR?{name:n,website:"",github:"",cat
         build_og.stamp_share_tags()
     except Exception as exc:
         print("submit share image skipped:", exc)
+    # submit_page rewrites the file, so restore the privacy banner and the
+    # consent.js / track.js tags that sitewide() normally adds.
+    page = open("submit.html", encoding="utf-8").read()
+    page = ensure_shared_scripts("submit.html", page, "")
+    open("submit.html", "w", encoding="utf-8").write(page)
     return canon
 
 

@@ -41,6 +41,17 @@ class ConsentPagesTest(unittest.TestCase):
         self.assertIn('<script defer src="../consent.js?v=', out)
         self.assertIn('href="../privacy.html"', out)
 
+    def test_submit_page_keeps_the_banner_and_consent_scripts(self):
+        text = open(os.path.join(ROOT, "submit.html"), encoding="utf-8").read()
+        self.assertIn('class="as-bar"', text)
+        self.assertIn("Accept all", text)
+        self.assertIn("Reject all", text)
+        self.assertIn("Customize", text)
+        self.assertIn('href="privacy.html"', text)
+        self.assertIn('<script defer src="consent.js?v=', text)
+        self.assertIn('<script defer src="track.js?v=', text)
+        self.assertLess(text.find("consent.js"), text.find("track.js"))
+
     def test_every_production_page_includes_consent_and_the_banner(self):
         missing = []
         for rel in _pages():

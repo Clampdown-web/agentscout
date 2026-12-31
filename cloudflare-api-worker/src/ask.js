@@ -42,14 +42,16 @@ export function resetAskCatalog() {
 }
 
 export function stripHtml(value) {
+  // Decode entities once. &amp; is last so &amp;lt; stays the text "&lt;"
+  // instead of being decoded a second time into "<".
   return String(value || "")
     .replace(/<[^>]*>/g, " ")
     .replace(/&nbsp;/gi, " ")
-    .replace(/&amp;/gi, "&")
     .replace(/&lt;/gi, "<")
     .replace(/&gt;/gi, ">")
     .replace(/&quot;/gi, '"')
     .replace(/&#39;/gi, "'")
+    .replace(/&amp;/gi, "&")
     .replace(/\s+/g, " ")
     .trim();
 }

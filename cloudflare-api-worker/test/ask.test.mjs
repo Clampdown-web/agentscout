@@ -74,6 +74,8 @@ test("wrangler binds Workers AI and keeps ask limits on the existing votes KV", 
 
 test("html is stripped and questions stay within 300 characters", () => {
   assert.equal(stripHtml("<b>browser</b> agents"), "browser agents");
+  assert.equal(stripHtml("&amp;lt;script&amp;gt;"), "&lt;script&gt;");
+  assert.equal(stripHtml("tools &amp; agents"), "tools & agents");
   assert.equal(cleanQuestion("<script>alert(1)</script>voice agents").includes("<"), false);
   assert.equal(cleanQuestion("a".repeat(400)).length, 300);
 });

@@ -196,7 +196,7 @@
     ans.hidden=false;
     var cards=(matches||[]).slice(0,4).map(function(t){
       var href=page(t);
-      var img=logo(t)?'<img src="'+esc(logo(t))+'" alt="" width="28" height="28" loading="lazy">':"<span></span>";
+      var img=logo(t)?'<span class="ico sm"><img src="'+esc(logo(t))+'" alt="" width="28" height="28" loading="lazy"></span>':"<span></span>";
       return '<a class="ac" href="'+(href||"#")+'">'+img+'<div><b>'+esc(t.name)+'</b><small>'+esc(short(t.description,110))+'</small></div><span class="tag">'+esc(t.pricing||"")+'</span></a>';
     }).join("");
     var empty=(matches&&matches.length)?"":'<p>No tools match that search. Try a different phrase, or browse all tools.</p>';
