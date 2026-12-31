@@ -137,7 +137,7 @@ def section_html(cfg):
     price = cfg["price_usd"]
     return f"""{START}
     <div id="tier-sidespot">
-    <h2 id="side-slots">Side Spot + Fast-Track — ${price}/month</h2>
+    <h2 id="side-slots">Side Spot + Fast-Track <span class="hl">— ${price}/month</span></h2>
     <p class="note">Only 2 Side Spots exist, S1 and S2, and both are homepage placements. This is not the $39 Sponsor Rail: the rail is a sitewide strip on every page, while a Side Spot is one labeled card on the homepage. The card shows your logo, name, one-line pitch, and a Visit link to your site. On desktop it sits in the right column directly under the top 10 leaderboard and stays pinned in view while visitors scroll the feed. On a phone it is a full-width card in the homepage feed. Fast-Track is included once at signup: same-day review plus a 7-day Launch Boost. After that the spot renews at ${price} a month and stays yours while the subscription is active. Cancel anytime.</p>
     <p class="note">{audience_sentence()}</p>
     <p class="side-slot-note">Our rankings are never paid, and sponsored spots are always labeled.</p>

@@ -205,6 +205,41 @@
     if(!ans) return;
     ans.classList.toggle("is-overflow", ans.scrollHeight>ans.clientHeight+1);
   }
+  function directoryScore(t, q){
+    if(!q) return 1;
+    var nq=N(q), words=String(q).toLowerCase().split(/[\s._\-]+/).filter(Boolean);
+    var n=N(t.name), sl=N(t.slug);
+    if(n===nq||sl===nq) return 1000;
+    if(n.indexOf(nq)===0) return 800-n.length;
+    if(n.indexOf(nq)>=0||sl.indexOf(nq)>=0) return 600-n.length;
+    var tg=N([t.category].concat(t.use_cases||[]).join(" "));
+    var d=N([t.description,t.pricing,t.pricing_detail,t.audience].join(" "));
+    if(tg.indexOf(nq)>=0) return 300;
+    if(d.indexOf(nq)>=0) return 200;
+    var all=N([t.name,t.description,t.category,t.pricing,t.pricing_detail,t.audience].concat(t.use_cases||[]).join(" "));
+    return words.length>1&&words.every(function(w){return all.indexOf(N(w))>=0})?100:0;
+  }
+  function directoryMatchCount(q){
+    var tools=listed(state.tools, state.hidden);
+    var n=0;
+    for(var i=0;i<tools.length;i++) if(directoryScore(tools[i], q)>0) n++;
+    return n;
+  }
+  function applyDirectoryQuery(q){
+    q=String(q||"").trim();
+    var input=document.getElementById("q");
+    if(input){
+      input.value=q;
+      input.dispatchEvent(new Event("input",{bubbles:true}));
+    }
+    var form=document.getElementById("spanel");
+    if(form){
+      if(typeof form.requestSubmit==="function") form.requestSubmit();
+      else form.dispatchEvent(new Event("submit",{bubbles:true,cancelable:true}));
+    }
+    var directory=document.getElementById("directory");
+    if(directory) directory.scrollIntoView({behavior:matchMedia("(prefers-reduced-motion: reduce)").matches?"auto":"smooth", block:"start"});
+  }
   function renderAsk(q, matches, answer, ai){
     var ans=document.getElementById("ask-ans");
     if(!ans) return;
@@ -214,10 +249,14 @@
       var img=logo(t)?'<span class="ico sm"><img src="'+esc(logo(t))+'" alt="" width="28" height="28" loading="lazy"></span>':"<span></span>";
       return '<a class="ac" href="'+(href||"#")+'">'+img+'<div><b>'+esc(t.name)+'</b></div><span class="tag">'+esc(t.pricing||"")+'</span></a>';
     }).join("");
-    var empty=(matches&&matches.length)?"":'<p>No tools match that search. Try a different phrase, or browse all tools.</p>';
+    var total=directoryMatchCount(q);
+    var empty=total?"":'<p>No tools match that search. Try a different phrase, or browse all tools.</p>';
     var label=ai?"AI answer · picks come from our directory":"Top matches";
     var text=answer?'<p>'+esc(answer)+'</p>':"";
-    ans.innerHTML='<p class="ans-k">'+label+'</p>'+text+empty+'<div class="ans-cards">'+cards+'</div><a class="browse-all" href="#directory">Or browse all tools →</a>';
+    var more=total
+      ? '<a class="browse-all" href="#directory" data-see-all="'+esc(q)+'">See all '+fmt(total)+' matches →</a>'
+      : '<a class="browse-all" href="#directory">Or browse all tools →</a>';
+    ans.innerHTML='<p class="ans-k">'+label+'</p>'+text+empty+'<div class="ans-cards">'+cards+'</div>'+more;
     markAskOverflow();
   }
   function renderAskLoading(){
@@ -261,6 +300,13 @@
   function bindAsk(){
     var form=document.getElementById("ask-form");
     if(form) form.addEventListener("submit", function(e){e.preventDefault(); runAsk((document.getElementById("ask-q")||{}).value)});
+    var ans=document.getElementById("ask-ans");
+    if(ans) ans.addEventListener("click", function(e){
+      var link=e.target.closest("[data-see-all]");
+      if(!link) return;
+      e.preventDefault();
+      applyDirectoryQuery(link.getAttribute("data-see-all")||"");
+    });
     document.querySelectorAll("#ask-agentscout .ask-chips button").forEach(function(btn){
       btn.addEventListener("click", function(){
         document.querySelectorAll("#ask-agentscout .ask-chips button").forEach(function(b){b.classList.toggle("on", b===btn)});

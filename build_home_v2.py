@@ -19,6 +19,10 @@ START = "<!--HOME-V2-START-->"
 END = "<!--HOME-V2-END-->"
 ASK_START = "<!--ASK-V2-START-->"
 ASK_END = "<!--ASK-V2-END-->"
+DIR_OLD = "Results for the search and filters at the top of the page."
+DIR_NEW = "Results for the search and filters above."
+SEARCH_WRAP_OPEN = '<div class="wrap dirsearch">'
+SEARCH_WRAP_CLOSE = "</div>"
 FEED_N = 24
 e = html.escape
 
@@ -449,28 +453,47 @@ def feed_html(tools, featured, reviews, home, metrics, bar):
 
 
 def ensure_assets(page):
-    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612311945', page)
-    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612311945', page)
+    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612312030', page)
+    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612312030', page)
     if 'href="home-v2.css' not in page:
         needle = '<link rel="stylesheet" href="home-mobile.css?v='
         if needle in page:
             page = page.replace(
                 needle,
-                '<link rel="stylesheet" href="home-v2.css?v=202612311945">' + needle,
+                '<link rel="stylesheet" href="home-v2.css?v=202612312030">' + needle,
                 1,
             )
         else:
             page = page.replace(
                 "</head>",
-                '<link rel="stylesheet" href="home-v2.css?v=202612311945"></head>',
+                '<link rel="stylesheet" href="home-v2.css?v=202612312030"></head>',
                 1,
             )
     if "home-v2.js" not in page:
-        page = page.replace("</body>", '<script src="home-v2.js?v=202612311945" defer></script></body>', 1)
+        page = page.replace("</body>", '<script src="home-v2.js?v=202612312030" defer></script></body>', 1)
     if '<body class="home">' in page:
         page = page.replace('<body class="home">', '<body class="home home-v2">', 1)
     elif 'class="home home-v2"' not in page and 'class="home"' in page:
         page = page.replace('class="home"', 'class="home home-v2"', 1)
+    return page
+
+
+def place_directory_search(page):
+    """Keep the existing search form visible, directly above the Directory results."""
+    match = re.search(r'<form class="spanel" id="spanel".*?</form>', page, flags=re.S)
+    if not match:
+        raise SystemExit("homepage search form missing")
+    form = match.group(0)
+    page = page[: match.start()] + page[match.end() :]
+    page = re.sub(r'<div class="wrap dirsearch">\s*</div>', "", page)
+    marker = "<!--dir:top-->"
+    if marker not in page:
+        marker = '<section id="directory"'
+    if marker not in page:
+        raise SystemExit("homepage directory marker missing")
+    block = SEARCH_WRAP_OPEN + form + SEARCH_WRAP_CLOSE
+    page = page.replace(marker, block + marker, 1)
+    page = page.replace(DIR_OLD, DIR_NEW)
     return page
 
 
@@ -495,17 +518,22 @@ def apply(page_path="index.html"):
         if marker not in page:
             raise SystemExit("homepage hero-stats marker missing")
         page = page.replace(marker, marker + ask, 1)
-    # Keep the search form in the first wrap, then close it and place the new sections
-    # before the remaining hero shortcuts. Tests require </header> immediately before Services.
+    # Search sits above the Directory results. Close the hero wrap after Ask, then
+    # place the feed before the remaining hero shortcuts. Tests require
+    # </header> immediately before Services.
+    page = place_directory_search(page)
     if START not in page:
-        split = '</form><div class="hero-chips"'
+        split = ASK_END + '<div class="hero-chips"'
         if split not in page:
-            raise SystemExit("homepage search form / hero-chips split missing")
-        page = page.replace(
-            split,
-            "</form></div>" + START + END + '<div class="wrap"><div class="hero-chips"',
-            1,
-        )
+            split = ASK_END + '</div><div class="wrap"><div class="hero-chips"'
+        if ASK_END + '<div class="hero-chips"' in page:
+            page = page.replace(
+                ASK_END + '<div class="hero-chips"',
+                ASK_END + "</div>" + START + END + '<div class="wrap"><div class="hero-chips"',
+                1,
+            )
+        elif START not in page:
+            raise SystemExit("homepage ask / hero-chips split missing")
     block = START + feed_html(tools, featured, reviews, home, metrics, bar) + END
     page = re.sub(re.escape(START) + r".*?" + re.escape(END), block, page, count=1, flags=re.S)
     open(page_path, "w", encoding="utf-8").write(page)

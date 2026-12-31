@@ -25,13 +25,13 @@ assert len(set(LIVE.values())) == 2
 page = open("submit.html", encoding="utf-8").read()
 for needle in [
     'id="tier-sidespot"',
-    "Side Spot + Fast-Track — $59/month",
     "Only 2 Side Spots exist",
     "same-day review plus a 7-day Launch Boost",
     "Cancel anytime",
     "Our rankings are never paid, and sponsored spots are always labeled.",
     "Your logo, name, one-line pitch, and a Visit link to your site",
     "pinned while the feed scrolls",
+    'Side Spot + Fast-Track <span class="hl">— $59/month</span>',
     'id="side_slot"',
     'name="side_slot"',
     'value="sidespot_59"',

@@ -1,10 +1,10 @@
 /* Homepage v2: Ask AgentScout, sitewide sponsor, New today feed. */
-body.home.home-v2 #spanel{
-  position:absolute!important;width:1px!important;height:1px!important;
-  overflow:hidden!important;clip:rect(0 0 0 0)!important;white-space:nowrap!important;
-  margin:0!important;padding:0!important;border:0!important;
-}
 body.home.home-v2 header.hero>.wrap.hero-v2wrap{position:relative}
+body.home.home-v2 .dirsearch{padding-top:18px;padding-bottom:4px}
+html[data-theme=dark] body.home.home-v2 #spanel .sprow input{
+  background:rgba(15,17,28,.9);border:1px solid rgba(56,189,248,.30);color:#F1F5F9;
+}
+html[data-theme=dark] body.home.home-v2 #spanel .sprow input::placeholder{color:#8A93A8}
 
 .ask{margin:14px 0 4px;border:1px solid var(--line,#2A3A52);border-radius:16px;background:linear-gradient(180deg,var(--card,#121826),var(--bg,#0E1015));padding:12px;box-shadow:0 0 0 1px rgba(56,189,248,.08),0 12px 40px rgba(8,20,40,.18)}
 .ask-label{display:flex;align-items:center;gap:8px;font-size:12px;font-weight:700;letter-spacing:.04em;color:#0284c7;margin:0 0 8px}
@@ -18,8 +18,12 @@ html[data-theme=light] .ask-box input,html[data-theme=light] .ask-box input::pla
 .ask-chips{display:flex;flex-wrap:wrap;gap:4px;margin-top:6px}
 .ask-chips button{border:1px solid var(--line,#2A2F3A);background:var(--card,#171A22);border-radius:999px;padding:3px 7px;font:inherit;font-size:11px;color:var(--muted,#c9d4e3);line-height:1.15;cursor:pointer;white-space:nowrap}
 .feed-chips button{border:1px solid var(--line,#2A2F3A);background:var(--card,#171A22);border-radius:999px;padding:5px 10px;font:inherit;font-size:12px;color:var(--muted,#c9d4e3);line-height:1.2;cursor:pointer}
-.ask-chips button.on,.feed-chips button.on{border-color:#38bdf8;color:#0369a1;background:rgba(56,189,248,.12)}
-html[data-theme=dark] .ask-chips button.on,html[data-theme=dark] .feed-chips button.on{color:#e0f2fe;background:#102033}
+.ask-chips button.on,.feed-chips button.on{border-color:transparent;color:#041018;background:linear-gradient(92deg,#818cf8,#38bdf8 55%,#22d3ee)}
+html[data-theme=light] body.home.home-v2 header.hero,
+html[data-theme=light] body.home.home-v2 #new-today{background:var(--bg,#fff);background-image:none}
+html[data-theme=light] body.home.home-v2 header.hero .eyebrow{
+  background-image:none!important;color:#0284c7!important;-webkit-text-fill-color:#0284c7!important;
+}
 .ans{margin-top:10px;border-top:1px solid var(--line,#243044);padding-top:10px}
 .ans[hidden]{display:none!important}
 .cite{display:inline-flex;align-items:center;justify-content:center;min-width:16px;height:16px;border-radius:5px;background:#123047;color:#7dd3fc;font-size:10px;font-weight:700;margin:0 1px;vertical-align:1px}
@@ -142,7 +146,6 @@ html body.home.home-v2 .hero-scout .hs-glow{inset:0}
   html body.home.home-v2 .hero-top{display:contents}
   html body.home.home-v2 .hero-left{order:1}
   html body.home.home-v2 #ask-agentscout{order:2}
-  html body.home.home-v2 #spanel{order:3}
   html body.home.home-v2 #new-today{order:4}
   html body.home.home-v2 .hero-stats{order:5}
   html body.home.home-v2 header.hero>.wrap:not(.hero-v2wrap){order:6}
@@ -153,13 +156,13 @@ html body.home.home-v2 .hero-scout .hs-glow{inset:0}
 }
 
 @media (min-width:980px){
-  html body.home.home-v2 header.hero,
+  html body.home.home-v2 header.hero{padding-top:12px;padding-bottom:0;border-bottom:0}
   html[data-theme=dark] body.home.home-v2 header.hero{
-    padding-top:12px;padding-bottom:0;border-bottom:0;
     background:
       radial-gradient(900px 420px at 18% -10%,rgba(56,189,248,.28) 0%,rgba(56,189,248,0) 62%),
       linear-gradient(180deg,#141a2c 0%,#12182a 100%);
   }
+  html[data-theme=light] body.home.home-v2 header.hero{background:var(--bg,#fff);background-image:none}
   html body.home.home-v2 header.hero>.wrap.hero-v2wrap{
     max-width:1280px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.25fr);
     gap:24px;align-items:stretch;padding-bottom:18px;
@@ -172,9 +175,14 @@ html body.home.home-v2 .hero-scout .hs-glow{inset:0}
     -webkit-mask-image:linear-gradient(#000 0,#000 calc(100% - 28px),transparent 100%);
     mask-image:linear-gradient(#000 0,#000 calc(100% - 28px),transparent 100%);
   }
-  html body.home.home-v2 #new-today{
-    background:#0b0d14;padding-top:16px;
+  html body.home.home-v2 #new-today{padding-top:16px}
+  html[data-theme=dark] body.home.home-v2 #new-today{
+    background:#0b0d14;
     border-top:1px solid rgba(125,211,252,.28);
+  }
+  html[data-theme=light] body.home.home-v2 #new-today{
+    background:var(--bg,#fff);
+    border-top:1px solid var(--line,#E6E8EC);
   }
   html body.home.home-v2 .hero-top{display:flex;flex-direction:column;align-items:stretch;gap:14px}
   html body.home.home-v2 .hero h1{font-size:42px;line-height:1.08;margin:8px 0}
