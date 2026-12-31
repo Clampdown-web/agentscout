@@ -371,7 +371,7 @@ for x in t:
     _hide=_lh.is_hidden_row(_hrow)
     _unavail=_lh.is_unavailable_row(_hrow)
     _dead=_manual_dead or _health_dead
-    _link="" if _dead or _hide or not str(prim).startswith("http") else prim
+    _link="" if _dead or _hide or _unavail or not str(prim).startswith("http") else prim
     host=re.sub(r"^https?://(www\.)?","",prim).split("/")[0]
     gh=build_extras.su(x.get("github","")) if x.get("github") else ""
     ghb=f' <a class="btn" href="{e(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' if gh and gh!=prim else ""
@@ -397,11 +397,16 @@ for x in t:
     _note=e(x["status_note"]) if _raw_note else ""
     if _hide:
         _note=""
-    elif _dead:
-        _raw=str(x.get("checked") or "")[:10]
-        try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
-        except Exception: _when="Dec 2, 2026"
-        _note=e(f"The maker's site is no longer reachable (last checked {_when}).")
+    elif _dead or _unavail:
+        # Keep a specific discontinued or dead note already on the listing.
+        # The generic unreachable sentence is only for pages that have no note.
+        if _raw_note:
+            _note=e(_raw_note)
+        else:
+            _raw=str(x.get("checked") or (_hrow or {}).get("last_checked") or "")[:10]
+            try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
+            except Exception: _when="Dec 2, 2026"
+            _note=e("Site currently unreachable." if _unavail and not _dead else f"The maker's site is no longer reachable (last checked {_when}).")
     elif re.fullmatch(r"The maker's site is no longer reachable \(last checked [^)]+\)\.", _raw_note):
         _note=""
     if _note:
@@ -692,12 +697,21 @@ def _quality_finish():
     _bapi_after.build_commerce_files(json.load(open("api/tools.json", encoding="utf-8")))
     build_tasks.sitewide(t)
     publish_indexable_tools(t)
+    # Heavy lists are final only after the status dashboard and tool publish.
+    # Split them before the sitemap is sealed so every follow-on page is listed.
+    import build_page_split
+    build_page_split.run()
     # Sitemap split (list job 3, Dec 10 2026): sitemap.xml becomes an index over
     # per-section files (no overlap files, TASK-78). Runs last among the sitemap
     # writers -- after build_lastmod fixed the dates and the final tool publish
     # -- so the sections carry the final URL set and the honest lastmod dates.
     # scripts/build_sitemaps.py runs this same function standalone.
     build_extras.split_sitemap_sections()
+    # Follow-on pages change the sitemap total, so rewrite quoted page counts.
+    import build_counts as _bcounts_split
+    _bcounts_split.refresh_pages()
+    import build_openapi as _bapi_split
+    _bapi_split.build_commerce_files(json.load(open("api/tools.json", encoding="utf-8")))
     build_sponsor.page(t)
     build_tasks.submit_page(t)
     import build_quality

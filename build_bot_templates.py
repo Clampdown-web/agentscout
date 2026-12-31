@@ -1,7 +1,7 @@
 """Extra Bot templates (Oct 21 2026 PT, owner request): data/bot-templates-extra.json -> rows on /bot-templates/ and
 one detail page each (bot-templates/<slug>.html). Idempotent; runs from build_site.py before build_tasks (nav/footer pass).
 The original templates (32 at launch) are static pages from the Oct 19 launch; this only adds/refreshes the extra ones."""
-import json,re,os,html,sys
+import glob,json,re,os,html,sys
 from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent / "scripts"))
 from pack_builder_html import pack_section_html
@@ -12,19 +12,32 @@ def ld_script(obj):
     """JSON-LD that cannot close the surrounding script tag."""
     body=json.dumps(obj, ensure_ascii=False).replace("</", "<\\/")
     return '<script type="application/ld+json">'+body+"</script>"
+def _hub_pages(html_path=None):
+    """The hub and any follow-on pages created when the list is split."""
+    if html_path:
+        return [html_path] if os.path.exists(html_path) else []
+    paths=[]
+    index=f"{D}/index.html"
+    if os.path.exists(index):
+        paths.append(index)
+    paths.extend(sorted(glob.glob(f"{D}/page-*.html")))
+    return paths
+
+
+def _hub_html(html_path=None):
+    return "\n".join(open(path, encoding="utf-8").read() for path in _hub_pages(html_path))
+
+
 def live_bot_template_count(html_path=None):
-    """Rows on /bot-templates/. The built page is the count; do not keep a stale literal."""
-    path=html_path or f"{D}/index.html"
-    if os.path.exists(path):
-        n=len(re.findall(r'<li class="bt-row"', open(path, encoding="utf-8").read()))
-        if n: return n
-    return 0
+    """Rows on /bot-templates/, including follow-on pages. Do not keep a stale literal."""
+    page=_hub_html(html_path)
+    n=len(re.findall(r'<li class="bt-row"', page))
+    return n if n else 0
 
 
 def template_count_agreement(html_path=None):
     """Built-in rows plus the community catalog. The page and the audit share this sum."""
-    path=html_path or f"{D}/index.html"
-    page=open(path, encoding="utf-8").read() if os.path.exists(path) else ""
+    page=_hub_html(html_path)
     page_ids=re.findall(r'<li class="bt-row" id="([^"]+)"', page)
     community=[]
     cp="data/bot-templates-community.json"

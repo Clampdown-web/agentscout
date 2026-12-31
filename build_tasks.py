@@ -712,7 +712,7 @@ NL=('<section id="nlblock" class="nlwrap"><div class="wrap"><div class="nlbox"><
     '<a class="btn" href="https://x.com/intent/user?screen_name=AgentScoutHQ" target="_blank" rel="noopener noreferrer">Follow @AgentScoutHQ ↗</a>'
     '</div>'
     '</div></div></section>')  # compact lead-magnet + X funnel card (Oct 26 2026)
-ASSET_V = "202612301415"  # bump when app.js/styles.css/home-mobile.css/consent.js/pagination.js/home-critical.css change
+ASSET_V = "202612310230"  # bump when app.js/styles.css/home-mobile.css/consent.js/pagination.js/home-critical.css change
 _ASSET_FILES = r"app\.js|styles\.css|home-mobile\.css|track\.js|compare-picker\.js|consent\.js|share\.js|reviews\.js|submit-turnstile\.js|home-critical\.css|pagination\.js"
 def stamp(s):
     """Put the current styles.css/app.js/home-mobile.css cache-bust on a page a generator just wrote.
@@ -1343,7 +1343,7 @@ def sitewide(t):
                 s=s.replace("<!--MAKERS-END-->","<!--MAKERS-END-->"+open("data/bt-strip.inc").read(),1)
                 # live template count from the built list page (Oct 21 2026: was hardcoded "See all 32")
                 if os.path.exists("bot-templates/index.html"):
-                    _n=len(re.findall(r'<li class="bt-row" ',open("bot-templates/index.html").read()))
+                    _n=__import__("build_bot_templates").live_bot_template_count()
                     if _n: s=re.sub(r'(<a href="bot-templates/">See all )\d+( →</a>)',lambda mm:mm.group(1)+str(_n)+mm.group(2),s,count=1)
         # Free-tools hub in the main nav, once, directly after Image Gen.
         # The whole <nav> is the guard. .*?</div> on .links stops inside .navscroll-text and
