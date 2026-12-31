@@ -202,7 +202,7 @@ def mini(x,f,d,tag="li"):
     facts=f.get("featured_facts") or []
     chips=('<ul class="fchips">'+ "".join(f"<li>{e(str(t))}</li>" for t in facts if str(t).strip()) +"</ul>") if facts else ""
     url=x.get("website") or x.get("url") or ""
-    rel="sponsored noopener" if f.get("paid") else "noopener"
+    rel="sponsored noopener noreferrer" if f.get("paid") else "noopener noreferrer"
     visit=(f'<a class="fbtn" href="{e(url)}" target="_blank" rel="{rel}">Visit site'
            f'<span class="sr-only"> for {e(x["name"])} (opens in new tab)</span> \u2197</a>') if url else ""
     return (f'<{tag} class="{cls}"><span class="fmini-top">{build_extras.ico(x,d,"lg")}'
