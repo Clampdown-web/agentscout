@@ -33,6 +33,12 @@ id = "ec20d8092d644a9fa24a6f05a8df0515"
 # limit() is keyed by CF-Connecting-IP. Counters are per location and
 # eventually consistent, so a burst can overshoot the limit slightly.
 # The worker returns 429 when limit() does not report success. Do not deploy from CI.
+# Workers AI binding for POST /api/ask. Free plan only: the worker caps
+# answers so daily Neurons stay under the 10,000 free allocation.
+# Rate limits and the 24h answer cache reuse the existing VOTES KV namespace.
+[ai]
+binding = "AI"
+
 [[ratelimits]]
 name = "ROAST_RL"
 namespace_id = "481308"

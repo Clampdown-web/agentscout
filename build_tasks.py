@@ -437,10 +437,16 @@ def submit_page(t):
         '<input type="radio" name="pkg" value="rail_39">'
         '<span class="spkg-body"><span class="spkg-row"><span class="spkg-name">$39/month Sponsor Rail + Fast-Track '+_chip("MONTHLY + FAST-TRACK")+'</span><span class="spkg-price">$39 <small>recurring · cancel anytime</small></span></span>'
         '<span class="spkg-desc">$39/month Sponsor Rail + Fast-Track (recurring · cancel anytime). Sitewide rail slot on T1–T3 or B1–B3, plus the full Fast-Track launch package. The tool details below feed both the listing and the rail pill.</span></span></label>'
+        '<label class="spkg-opt" data-pkg-card="sidespot_59">'
+        '<input type="radio" name="pkg" value="sidespot_59">'
+        '<span class="spkg-body"><span class="spkg-row"><span class="spkg-name">Side Spot + Fast-Track</span><span class="spkg-price">$59 <small>recurring · cancel anytime</small></span></span>'
+        '<span class="spkg-desc">$59/month Side Spot + Fast-Track. Choose S1 or S2. Fast-Track is included once at signup.</span></span></label>'
         '</div></fieldset>'
     )
     import build_sponsor_rail
     rail_cfg = build_sponsor_rail.load()
+    import build_side_spots
+    side_cfg = build_side_spots.load()
     rail_fields = (
         '<div id="rail-details" hidden>'
         '<h3 style="margin:0 0 8px;font-size:15px">Sponsor Rail details</h3>'
@@ -449,6 +455,14 @@ def submit_page(t):
         f'<select id="rail_slot" name="rail_slot" disabled {inp}>{build_sponsor_rail.slot_options_html(rail_cfg)}</select>'
         + f("rail_logo_url", "Logo URL", "url", False, 'placeholder="https://... (optional — defaults to your site\'s favicon)" maxlength="300" disabled')
         + f("rail_label", "Short rail label", "text", False, 'maxlength="32" placeholder="Optional 2–3 word label (defaults to your category)" disabled')
+        + '</div>'
+    )
+    side_fields = (
+        '<div id="side-details" hidden>'
+        '<h3 style="margin:0 0 8px;font-size:15px">Side Spot details</h3>'
+        '<p class="muted" style="margin:0 0 8px;font-size:13.5px">These fields apply only to the $59/month Side Spot + Fast-Track package. Choose an open slot.</p>'
+        f'<label style="display:block;margin:14px 0 6px;font-weight:600;font-size:14px" for="side_slot">Side Spot slot</label>'
+        f'<select id="side_slot" name="side_slot" disabled {inp}>{build_side_spots.slot_options_html(side_cfg)}</select>'
         + '</div>'
     )
     nl_opt=(
@@ -465,7 +479,7 @@ def submit_page(t):
         +f("prworks","Works with (e.g. Claude, Cursor, Copilot)","text",False,'maxlength="120"')
         +'</div>'
     )
-    form=(f'<form id="sf" action="javascript:void(0)" method="post" style="max-width:620px;text-align:left" novalidate>'+pkg_sel+rail_fields+pr_fields
+    form=(f'<form id="sf" action="javascript:void(0)" method="post" style="max-width:620px;text-align:left" novalidate>'+pkg_sel+rail_fields+side_fields+pr_fields
           +f("name","Tool name",extra='maxlength="80"')+f("website","Website","url",extra='placeholder="https://" maxlength="300"')+f("github","GitHub repo","url",False,'placeholder="https://github.com/…" maxlength="300"')
           +f'<label style="display:block;margin:14px 0 6px;font-weight:600;font-size:14px" for="category">Category</label><select id="category" name="category" {inp}>{opts}</select>'
           +f'<label style="display:block;margin:14px 0 6px;font-weight:600;font-size:14px" for="pricing">Pricing</label><select id="pricing" name="pricing" {inp}><option>Open source</option><option>Free</option><option>Freemium</option><option>Paid</option><option>Open source + cloud</option><option>Enterprise / contact sales</option></select>'
@@ -488,7 +502,8 @@ var PKG_CFG={
   fast_29:{btn:"Submit Tool & Checkout ($15 via Stripe) →",note:"Submitting saves your tool to our same-day priority queue and opens Stripe Checkout ($15). Prefer X Money? Send $15 to @clampdown19 on X after submitting. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. Refunds: https://agentscouthq.com/refunds.html",label:"Fast-Track + 7-Day Launch Boost ($15)",url:"https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e"},
   featured_49:{btn:"Submit Tool & Checkout ($49 via Stripe) →",note:"Submitting saves your tool to our same-day priority queue and opens Stripe Checkout ($49). Prefer X Money? Send $49 to @clampdown19 on X after submitting. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. Refunds: https://agentscouthq.com/refunds.html",label:"30-Day Category Pin + Sponsored SEO/AEO ($49)",url:"https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00"},
   sponsor_99:{btn:"Submit Tool & Checkout ($99 via Stripe) →",note:"Submitting saves your tool to our immediate priority queue and opens Stripe Checkout ($99 one-time). Prefer X Money? Send $99 to @clampdown19 on X after submitting. EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. Refunds: https://agentscouthq.com/refunds.html",label:"1-Week Sitewide Sponsor ($99)",url:"https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01"},
-  rail_39:{btn:"Submit Tool & Checkout ($39/mo via Stripe) →",note:"Submitting saves your tool to our same-day priority queue and opens Stripe Checkout ($39/month). EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. Refunds: https://agentscouthq.com/refunds.html",label:"$39/month Sponsor Rail + Fast-Track",url:""}
+  rail_39:{btn:"Submit Tool & Checkout ($39/mo via Stripe) →",note:"Submitting saves your tool to our same-day priority queue and opens Stripe Checkout ($39/month). EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. Refunds: https://agentscouthq.com/refunds.html",label:"$39/month Sponsor Rail + Fast-Track",url:""},
+  sidespot_59:{btn:"Submit Tool & Checkout ($59/mo via Stripe) →",note:"Submitting saves your tool to our same-day priority queue and opens Stripe Checkout ($59/month). EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right. Refunds: https://agentscouthq.com/refunds.html",label:"Side Spot + Fast-Track ($59/month)",url:""}
 };
 function curPkg(){var r=document.querySelector('input[name="pkg"]:checked');return(r&&PKG_CFG[r.value])?r.value:"free"}
 function railSlotCard(slot){
@@ -510,6 +525,44 @@ function railCheckoutUrl(){
   var base=card.getAttribute("data-checkout-url")||"";
   if(!base)return"";
   return base+(base.indexOf("?")>=0?"&":"?")+"client_reference_id=rail-"+slot.toLowerCase();
+}
+function sideSlotCard(slot){
+  if(!slot)return null;
+  var cards=document.querySelectorAll(".side-slot.open");
+  for(var i=0;i<cards.length;i++){
+    var idEl=cards[i].querySelector(".side-slot-id");
+    var id=idEl?String(idEl.textContent||"").split("·")[0].trim():"";
+    if(id===slot)return cards[i];
+  }
+  return null;
+}
+function sideCheckoutUrl(){
+  var sel=document.getElementById("side_slot"),slot=sel?String(sel.value||"").trim():"";
+  var card=sideSlotCard(slot);if(!card)return"";
+  var btn=card.querySelector("[data-checkout-href]");
+  var href=btn?btn.getAttribute("data-checkout-href"):"";
+  if(href)return href;
+  var base=card.getAttribute("data-checkout-url")||"";
+  if(!base)return"";
+  return base+(base.indexOf("?")>=0?"&":"?")+"client_reference_id=side-"+slot.toLowerCase();
+}
+function syncSideDetails(val){
+  var box=document.getElementById("side-details");
+  var on=val==="sidespot_59";
+  if(box)box.hidden=!on;
+  var el=document.getElementById("side_slot");
+  if(el){el.disabled=!on;el.required=on;el.setAttribute("aria-required",on?"true":"false")}
+}
+function pickSideSlot(slot){
+  syncPkg("sidespot_59");
+  var sel=document.getElementById("side_slot");
+  if(sel&&slot){
+    var opt=[].filter.call(sel.options,function(o){return o.value===slot&&!o.disabled})[0];
+    if(opt)sel.value=slot;
+  }
+  var details=document.getElementById("side-details");
+  var fm=details||document.getElementById("free-form")||document.getElementById("sf");
+  if(fm)fm.scrollIntoView({behavior:"smooth",block:"start"});
 }
 function syncRailDetails(val){
   var box=document.getElementById("rail-details");
@@ -544,6 +597,7 @@ function syncPkg(val){
   if(b&&!UPD)b.textContent=c.btn;
   if(nt){nt.textContent=c.note;nt.hidden=!c.note}
   syncRailDetails(val);
+  syncSideDetails(val);
 }
 (function(){
   var rs=document.querySelectorAll('input[name="pkg"]');
@@ -560,9 +614,16 @@ function syncPkg(val){
     e.preventDefault();
     pickRailSlot(slot);
   })}
+  var sides=document.querySelectorAll("[data-side-slot]");
+  for(var s=0;s<sides.length;s++){sides[s].addEventListener("click",function(e){
+    var slot=this.getAttribute("data-side-slot");
+    if(!slot)return;
+    e.preventDefault();
+    pickSideSlot(slot);
+  })}
   var qs=new URLSearchParams(location.search),qp=qs.get("pkg");
   if(qp&&PKG_CFG[qp])syncPkg(qp);
-  else syncRailDetails(curPkg());
+  else {syncRailDetails(curPkg());syncSideDetails(curPkg());}
   if(qs.get("type")!=="update"){
     ["name","website","github","category","pricing","desc","email","x","found","foundother"].forEach(function(k){
       var val=qs.get(k),el=document.getElementById(k);
@@ -592,15 +653,16 @@ document.getElementById("desclab").textContent="What should change? (no links he
 function okUrl(u,gh){try{var x=new URL(u);return(x.protocol==="https:"||x.protocol==="http:")&&(!gh||/(^|\.)github\.com$/.test(x.hostname))}catch(e){return false}}
 f.addEventListener("submit",function(e){e.preventDefault();var PR=PRMODE;var n=PR?v("prtitle"):v("name"),w=PR?"":v("website"),g=PR?"":v("github"),d=PR?v("prprompt"):v("desc"),m=v("email"),x=v("x").replace(/^@/,""),pk=PR?"free":curPkg(),pc=PKG_CFG[pk]||PKG_CFG.free,nlChk=document.getElementById("sf-newsletter"),nlOpt=(nlChk&&nlChk.checked)?"yes":"no";
 var railSlot=(!PR&&pk==="rail_39")?v("rail_slot"):"",railLogo=(!PR&&pk==="rail_39")?v("rail_logo_url"):"",railLabel=(!PR&&pk==="rail_39")?v("rail_label"):"";
-var bad=PR?(!v("prtitle")?"Please add a title for your prompt.":!v("prprompt")?"Please paste your prompt.":!m?"Please add your maker email.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?"Please add a valid email.":""):!n?"Please add the tool name.":!okUrl(w)?"Please add a full website link starting with https://":(g&&!okUrl(g,1))?"The GitHub link should be a github.com URL.":!d?"Please add a short description.":!m?"Please add your maker email.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?"Please add a valid email.":(x&&!/^[A-Za-z0-9_]{1,15}$/.test(x))?"X handles use letters, numbers and _ only.":(pk==="rail_39"&&!railSlot)?"Please choose an open Sponsor Rail slot.":(pk==="rail_39"&&!railCheckoutUrl())?"That Sponsor Rail slot is not available.":(pk==="rail_39"&&railLogo&&!okUrl(railLogo))?"Please add a full logo link starting with https://":"";
+var sideSlot=(!PR&&pk==="sidespot_59")?v("side_slot"):"";
+var bad=PR?(!v("prtitle")?"Please add a title for your prompt.":!v("prprompt")?"Please paste your prompt.":!m?"Please add your maker email.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?"Please add a valid email.":""):!n?"Please add the tool name.":!okUrl(w)?"Please add a full website link starting with https://":(g&&!okUrl(g,1))?"The GitHub link should be a github.com URL.":!d?"Please add a short description.":!m?"Please add your maker email.":!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(m)?"Please add a valid email.":(x&&!/^[A-Za-z0-9_]{1,15}$/.test(x))?"X handles use letters, numbers and _ only.":(pk==="rail_39"&&!railSlot)?"Please choose an open Sponsor Rail slot.":(pk==="rail_39"&&!railCheckoutUrl())?"That Sponsor Rail slot is not available.":(pk==="rail_39"&&railLogo&&!okUrl(railLogo))?"Please add a full logo link starting with https://":(pk==="sidespot_59"&&!sideSlot)?"Please choose an open Side Spot.":(pk==="sidespot_59"&&!sideCheckoutUrl())?"That Side Spot is not available.":"";
 if(!bad){var F=fnd();if(!F.a){bad="Please tell us how you found us.";fs.focus()}else if(F.a==="Other"&&!F.o){bad="Please say where you found us.";document.getElementById("foundother").focus()}}er.textContent=bad;if(bad)return;var ts=sfTs();if(TS_SITEKEY&&!ts){er.textContent=window.AgentScoutTurnstile?AgentScoutTurnstile.missingTokenText():"Please complete the quick check above, then press Submit.";try{window.AgentScoutTurnstile&&AgentScoutTurnstile.reveal()}catch(_ts){}return;}
 var pkTag=(pk!=="free"?"[PACKAGE: "+pc.label+"] ":"")+(nlOpt==="yes"?"[NL_OPTIN: yes] ":"");
-var body=PR?"Prompt title: "+n+"\nCategory: "+v("prcat")+"\nWorks with: "+(v("prworks")||"-")+"\nPrompt:\n"+d+"\nMaker email: "+(m||"-")+"\nX: "+(x?"@"+x:"-")+"\n"+(fnd().a?"How I found you: "+fnd().a+(fnd().o?" ("+fnd().o+")":"")+"\n":""):"Package: "+pc.label+"\nNewsletter Opt-In: "+nlOpt+"\nTool name: "+n+"\nWebsite: "+w+"\nGitHub: "+(g||"-")+"\nCategory: "+v("category")+"\nPricing: "+v("pricing")+"\nDescription: "+d+"\nMaker email: "+(m||"-")+"\nX: "+(x?"@"+x:"-")+"\n"+(pk==="rail_39"?"Rail slot: "+railSlot+"\nLogo URL: "+(railLogo||"-")+"\nRail label: "+(railLabel||"-")+"\n":"")+(fnd().a?"How I found you: "+fnd().a+(fnd().o?" ("+fnd().o+")":"")+"\n":"");
+var body=PR?"Prompt title: "+n+"\nCategory: "+v("prcat")+"\nWorks with: "+(v("prworks")||"-")+"\nPrompt:\n"+d+"\nMaker email: "+(m||"-")+"\nX: "+(x?"@"+x:"-")+"\n"+(fnd().a?"How I found you: "+fnd().a+(fnd().o?" ("+fnd().o+")":"")+"\n":""):"Package: "+pc.label+"\nNewsletter Opt-In: "+nlOpt+"\nTool name: "+n+"\nWebsite: "+w+"\nGitHub: "+(g||"-")+"\nCategory: "+v("category")+"\nPricing: "+v("pricing")+"\nDescription: "+d+"\nMaker email: "+(m||"-")+"\nX: "+(x?"@"+x:"-")+"\n"+(pk==="rail_39"?"Rail slot: "+railSlot+"\nLogo URL: "+(railLogo||"-")+"\nRail label: "+(railLabel||"-")+"\n":"")+(pk==="sidespot_59"?"Side Spot: "+sideSlot+"\n":"")+(fnd().a?"How I found you: "+fnd().a+(fnd().o?" ("+fnd().o+")":"")+"\n":"");
 var mail=PR?"mailto:support@agentscouthq.com?subject="+encodeURIComponent("Prompt submission: "+n)+"&body="+encodeURIComponent(body):"mailto:support@agentscouthq.com?subject="+encodeURIComponent((pk!=="free"?"["+pc.label+"] ":"")+"Tool submission: "+n)+"&body="+encodeURIComponent(body);document.getElementById("smail").href=mail;
 var btn=f.querySelector("button[type=submit]");btn.disabled=true;btn.textContent="Sending…";
 var bhUrl="https://agentscout.beehiiv.com/subscribe?utm_source=agentscout&utm_medium=submit_form_optin&utm_campaign=newsletter"+(m?"&email="+encodeURIComponent(m):"");
 if(nlOpt==="yes"){try{fetch(bhUrl,{mode:"no-cors",credentials:"omit"}).catch(function(){})}catch(_e){}}
-var refUrl=asExtRef();postSub(JSON.stringify(PR?{name:n,website:"",github:"",category:v("prcat"),pricing:"Free",desc:(pkTag+d).slice(0,500),prompt:d.slice(0,2000),works_with:v("prworks"),email:m,x:x,newsletter_optin:nlOpt,company:v("company"),type:"prompt",tool:"",how_found:(pkTag+fnd().hf).slice(0,120),found:fnd().wf,found_other:(pkTag+fnd().wo).slice(0,100),referrer:refUrl,turnstileToken:ts}:{name:n,website:w,github:g,category:({"MCP servers":"MCP & infra","agent infra":"MCP & infra"})[v("category")]||v("category"),pricing:v("pricing"),desc:(pkTag+d).slice(0,500),email:m,x:x,newsletter_optin:nlOpt,company:v("company"),type:UPD?"update":"new",tool:UPD||"",how_found:(pkTag+fnd().hf).slice(0,120),found:fnd().wf,found_other:(pkTag+fnd().wo).slice(0,100),referrer:refUrl,turnstileToken:ts,rail_slot:railSlot,rail_logo_url:railLogo,rail_label:railLabel})).then(function(j){if(true){try{asGaSubmit(refUrl,fnd().a)}catch(_ga){}f.hidden=true;var sd=document.getElementById("sdone");sd.hidden=false;if(PR){var sm2=document.getElementById("sdone-msg");if(sm2)sm2.textContent="Thanks - your prompt is in our review queue. We check every prompt by hand before it goes live.";}if(nlOpt==="yes"){var snl=document.getElementById("sdone-nl"),snb=document.getElementById("sdone-nl-btn");if(snl)snl.hidden=false;if(snb)snb.href=bhUrl;if(!pc.url&&pk!=="rail_39"){try{window.open(bhUrl,"_blank","noopener")}catch(_e2){}}}var payUrl=pk==="rail_39"?railCheckoutUrl():pc.url;if(payUrl){var sp=document.getElementById("sdone-pay"),sb=document.getElementById("sdone-pay-btn"),sm=document.getElementById("sdone-msg");if(pk==="fast_29"){var subKey=j&&(j.key||j.submission_key||j.submissionKey||j.id);if(subKey)payUrl=pc.url+(pc.url.indexOf("?")>=0?"&":"?")+"client_reference_id="+encodeURIComponent(String(subKey));}if(sp)sp.hidden=false;if(sb){sb.href=payUrl;sb.textContent="Continue to Stripe Checkout ("+pc.label+") →"}if(sm)sm.textContent="Your tool is in our priority same-day launch queue! Complete your "+pc.label+" checkout below:";window.open(payUrl,"_blank","noopener")}}}).catch(function(e){try{window.AgentScoutTurnstile&&AgentScoutTurnstile.invalidate()}catch(_r){}var msg=window.AgentScoutTurnstile?AgentScoutTurnstile.submitFailureText(e&&e.message):(e&&e.message&&e.message!=="Failed to fetch"?e.message:"We could not send it right now.");er.innerHTML="";er.appendChild(document.createTextNode(msg+" "));var a=document.createElement("a");a.href=mail;a.textContent="Send it by email instead";er.appendChild(a);}).finally(function(){btn.disabled=false;btn.textContent=PR?"Submit prompt for review":(UPD?"Send suggested edit":pc.btn);});})})()</script>"""+build_sponsor.live_metrics_script("", catalog=False)
+var refUrl=asExtRef();postSub(JSON.stringify(PR?{name:n,website:"",github:"",category:v("prcat"),pricing:"Free",desc:(pkTag+d).slice(0,500),prompt:d.slice(0,2000),works_with:v("prworks"),email:m,x:x,newsletter_optin:nlOpt,company:v("company"),type:"prompt",tool:"",how_found:(pkTag+fnd().hf).slice(0,120),found:fnd().wf,found_other:(pkTag+fnd().wo).slice(0,100),referrer:refUrl,turnstileToken:ts}:{name:n,website:w,github:g,category:({"MCP servers":"MCP & infra","agent infra":"MCP & infra"})[v("category")]||v("category"),pricing:v("pricing"),desc:(pkTag+d).slice(0,500),email:m,x:x,newsletter_optin:nlOpt,company:v("company"),type:UPD?"update":"new",tool:UPD||"",how_found:(pkTag+fnd().hf).slice(0,120),found:fnd().wf,found_other:(pkTag+fnd().wo).slice(0,100),referrer:refUrl,turnstileToken:ts,rail_slot:railSlot,rail_logo_url:railLogo,rail_label:railLabel,side_slot:sideSlot})).then(function(j){if(true){try{asGaSubmit(refUrl,fnd().a)}catch(_ga){}f.hidden=true;var sd=document.getElementById("sdone");sd.hidden=false;if(PR){var sm2=document.getElementById("sdone-msg");if(sm2)sm2.textContent="Thanks - your prompt is in our review queue. We check every prompt by hand before it goes live.";}if(nlOpt==="yes"){var snl=document.getElementById("sdone-nl"),snb=document.getElementById("sdone-nl-btn");if(snl)snl.hidden=false;if(snb)snb.href=bhUrl;if(!pc.url&&pk!=="rail_39"&&pk!=="sidespot_59"){try{window.open(bhUrl,"_blank","noopener")}catch(_e2){}}}var payUrl=pk==="rail_39"?railCheckoutUrl():(pk==="sidespot_59"?sideCheckoutUrl():pc.url);if(payUrl){var sp=document.getElementById("sdone-pay"),sb=document.getElementById("sdone-pay-btn"),sm=document.getElementById("sdone-msg");if(pk==="fast_29"){var subKey=j&&(j.key||j.submission_key||j.submissionKey||j.id);if(subKey)payUrl=pc.url+(pc.url.indexOf("?")>=0?"&":"?")+"client_reference_id="+encodeURIComponent(String(subKey));}if(sp)sp.hidden=false;if(sb){sb.href=payUrl;sb.textContent="Continue to Stripe Checkout ("+pc.label+") →"}if(sm)sm.textContent="Your tool is in our priority same-day launch queue! Complete your "+pc.label+" checkout below:";window.open(payUrl,"_blank","noopener")}}}).catch(function(e){try{window.AgentScoutTurnstile&&AgentScoutTurnstile.invalidate()}catch(_r){}var msg=window.AgentScoutTurnstile?AgentScoutTurnstile.submitFailureText(e&&e.message):(e&&e.message&&e.message!=="Failed to fetch"?e.message:"We could not send it right now.");er.innerHTML="";er.appendChild(document.createTextNode(msg+" "));var a=document.createElement("a");a.href=mail;a.textContent="Send it by email instead";er.appendChild(a);}).finally(function(){btn.disabled=false;btn.textContent=PR?"Submit prompt for review":(UPD?"Send suggested edit":pc.btn);});})})()</script>"""+build_sponsor.live_metrics_script("", catalog=False)
     tiers=build_sponsor.packages_grid(t,m=m,on_submit=True)
     body=(f'<div class="crumb"><a href="./">AgentScout</a> / Submit a tool</div><section class="calm"><h1 style="text-align:left">Submit your AI agent tool</h1>'
           f'<p class="lede" style="margin-left:0;text-align:left"><strong>List your AI agent tool or MCP server on AgentScout.</strong> Free listings stay free forever. We review every submission, check the links, and write a plain-English description. <span data-live-tools>{tools_exact}</span> tools listed so far.</p>'
@@ -610,6 +672,7 @@ var refUrl=asExtRef();postSub(JSON.stringify(PR?{name:n,website:"",github:"",cat
           f'<li><a href="#tier-category-pin"><strong>Category Pin</strong></a>: $49, 30 days plus a labeled Sponsored spot on best-of and compare pages</li>'
           f'<li><a href="#rail-slots"><strong>Sponsor Rail</strong></a>: $39 a month</li>'
           f'<li><a href="#tier-sponsor"><strong>Sitewide sponsor</strong></a>: $99 for 1 week</li>'
+          f'<li><a href="#tier-sidespot"><strong>Side Spot</strong></a>: $59 a month, 2 spots, Fast-Track included once</li>'
           f'</ul>'
           f'{INLINE_NL}'
           f'<div id="spkg-block"><h2 id="packages" style="font-size:19px;margin:22px 0 8px">Listing &amp; launch packages</h2>{tiers}'
@@ -630,6 +693,11 @@ var refUrl=asExtRef();postSub(JSON.stringify(PR?{name:n,website:"",github:"",cat
         build_sponsor_rail.refresh()
     except Exception as exc:
         print("submit rail refresh skipped:", exc)
+    try:
+        import build_side_spots
+        build_side_spots.refresh()
+    except Exception as exc:
+        print("submit side spots refresh skipped:", exc)
     try:
         import build_sponsor_stats
         build_sponsor_stats.refresh_submit()
@@ -1522,7 +1590,7 @@ def privacy_page(t):
       f'<h2 {H2}>The submit form</h2><p>When you submit a tool, we store what you enter: tool name, website, GitHub link, category, pricing, description, your email address (required, so we can contact you about the submission) and, if you give it, your X handle. We use these to review the submission and to contact you about it. We don\'t store your IP address or browser details with a submission. Submissions are kept for 90 days in Cloudflare\'s storage and then deleted automatically. To limit submissions to 5 per hour, the server keeps a count under a one-way scrambled code made from your IP address, the hour and a secret; it expires after about an hour. If you choose "send it by email instead", the message goes through your own email app to our inbox.</p>'
       f'<h2 {H2}>The image generator</h2><p>Your prompt is sent to our server and on to Cloudflare Workers AI, which creates the image. We don\'t save prompts or images. To keep the free generator fair, a counter tied to your IP address limits use to 5 images per hour and expires after about 2 hours. Your browser or app also remembers when you last generated an image, so it can show a short cooldown.</p>'
       f'<h2 id="reviews" {H2}>Ratings and reviews</h2><p>Each tool page lets you leave a 1 to 5 star rating and, if you like, a short review and a name. We store the stars, the review text, the name you give (optional), the time, and a random visitor ID that your browser creates when you first rate (kept in local storage, used only so each visitor rates a tool once). To stop abuse we also store a salted one-way hash of your IP address, not the address itself; it can\'t be turned back into your IP. Star ratings count right away. Written reviews are read by us first and appear only if approved; rejected reviews are deleted together with their rating. Approved reviews and names are public on the tool page and in our API, so please don\'t include personal details. Reviews come from site visitors and aren\'t verified. To have a rating or review removed, email <a href="mailto:support@agentscouthq.com?subject=Review%20removal">support@agentscouthq.com</a> with the tool name.</p>'
-      f'<h2 {H2}>Saved tools and settings</h2><p>Favorites, upvotes and your theme are kept in your browser\'s local storage. They aren\'t sent to us. Clearing your browser data removes them.</p>'
+      f'<h2 {H2}>Saved tools and settings</h2><p>Favorites, upvotes and your theme are kept in your browser\'s local storage. They aren\'t sent to us. Clearing your browser data removes them. The homepage remembers your last visit time in your browser\'s local storage (no cookie) to mark new tools. Questions typed in the Ask AgentScout box are sent to our server to generate an answer. They aren\'t linked to an account, and they aren\'t sold.</p>'
       f'<h2 {H2}>Newsletter</h2><p>The newsletter is run by Beehiiv. When you subscribe, your email address goes to Beehiiv, not to our server, and Beehiiv\'s privacy policy applies. Beehiiv may set its own cookies. The sign-up form only appears if embedded content is allowed. You can unsubscribe from any issue.</p>'
       f'<h2 {H2}>The AgentScout app</h2><p>The app follows the same rules. It asks for your choice on first launch (a full choice screen in the regions listed above, a small notice elsewhere), and you can change it under Privacy choices on the About screen. It keeps these on your device only:</p>'+li('A random install code, created only if analytics are allowed. It\'s used only to tell whether this is the app\'s first open, and it\'s never sent to us. Turning analytics off deletes it.','Your privacy choice, saved tools, theme, a cached copy of the tool list and the image generator cooldown.')+
       '<p>With analytics allowed, it sends the same anonymous events as the website. The submit form and image generator work exactly as described above. The newsletter sign-up loads Beehiiv\'s page inside the app, and only if embedded content is allowed.</p>'

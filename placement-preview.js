@@ -28,6 +28,10 @@
     sponsor_99: {
       title: "Where your $99/wk Sitewide Sponsor appears",
       maps: ["home", "latest"]
+    },
+    sidespot_59: {
+      title: "Where your $59/mo Side Spot appears",
+      maps: ["home"]
     }
   };
 

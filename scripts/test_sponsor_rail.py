@@ -123,7 +123,7 @@ for needle in [
     'value="sponsor_99"',
 ]:
     assert needle in page, needle
-assert page.count('<input type="radio" name="pkg"') == 5
+assert page.count('<input type="radio" name="pkg"') == 6
 for sid in ("T1", "T2", "T3", "B1", "B2", "B3"):
     assert f'<option value="{sid}">' in page, sid
 assert "mailto:support@agentscouthq.com?subject=Sponsor%20Rail%20Slot%20" not in page
@@ -209,7 +209,7 @@ for f, txt in (("app.js", js), ("submit.html", page), ("data/sponsor_rail.json",
 fb = js[js.index("var FALLBACK="):js.index("];", js.index("var FALLBACK="))]
 assert fb.count('name:""') == 6, fb
 # Existing submit elements preserved, including the active checkout URLs.
-for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01", 'id="free-form"', 'id="sf"']:
+for needle in ["buy.stripe.com/3cIaEY6T15hlfJr135e7m0e", "buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00", "buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01", "buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E", "buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F", 'id="free-form"', 'id="sf"', 'id="tier-sidespot"']:
     assert needle in page, needle
 
 # TASK-79: $39/month + Fast-Track everywhere, no stale $150/Emerald copy.

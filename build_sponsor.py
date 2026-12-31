@@ -9,6 +9,8 @@ STRIPE_FAST_URL = "https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e"
 STRIPE_FAST = STRIPE_FAST_URL
 STRIPE_49 = "https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00"
 STRIPE_99 = "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01"
+STRIPE_SIDESPOT = "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E"
+STRIPE_SIDESPOT_S2 = "https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F"
 FAST_TRACK_INDEX_LINE = "Submitted to Google via sitemap the same day, and pinged to Bing and IndexNow."
 X_CLAMPDOWN = "https://x.com/clampdown19"
 X_AGENTSCOUT = "https://x.com/AgentScoutHQ"
@@ -36,6 +38,10 @@ PLACEMENT_PREVIEWS = {
     "rail_39": {
         "thumb": "thumb-homepage",
         "label": "See where the $39/mo Sponsor Rail shows",
+    },
+    "sidespot_59": {
+        "thumb": "thumb-homepage",
+        "label": "See where the $59/mo Side Spot shows",
     },
 }
 

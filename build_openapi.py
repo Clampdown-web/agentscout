@@ -433,6 +433,30 @@ def build_commerce_files(tools_data):
                     "Custom HUD video card spotlight on X",
                 ],
             },
+            {
+                "id": "side-spot-fast-track",
+                "sku": "AS-SIDESPOT-59MO",
+                "name": "Side Spot + Fast-Track",
+                "category": "homepage_sponsorship",
+                "price_usd": 59,
+                "billing_model": "month",
+                "availability": "in_stock",
+                "badge": "2 spots",
+                "turnaround": "Fast-Track included once at signup, then $59/month for the Side Spot",
+                "checkout_url": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
+                "checkout_urls": {
+                    "S1": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
+                    "S2": "https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F",
+                },
+                "page_url": B + "/submit.html#tier-sidespot",
+                "description": "A labeled Sponsored card pinned in the homepage right column on desktop and shown full width in the phone feed. Two spots only, S1 and S2. Fast-Track is included once at signup. $59/month recurring.",
+                "deliverables": [
+                    "One of two homepage Side Spots, S1 or S2",
+                    "Labeled Sponsored card in the desktop right column and the phone feed",
+                    "Fast-Track included once at signup",
+                    "$59/month recurring",
+                ],
+            },
         ],
         "bot_templates": [
             {

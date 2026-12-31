@@ -1,7 +1,7 @@
 {
   "schema_version": "1.0",
   "protocol": "stripe-agentic-commerce",
-  "updated": "2026-10-27",
+  "updated": "2026-12-30",
   "currency": "USD",
   "merchant": {
     "name": "AgentScout",
@@ -103,6 +103,30 @@
         "Top 'Sponsored by' slot in Wednesday's AgentScout Weekly newsletter",
         "Custom HUD video card spotlight on X"
       ]
+    },
+    {
+      "id": "side-spot-fast-track",
+      "sku": "AS-SIDESPOT-59MO",
+      "name": "Side Spot + Fast-Track",
+      "category": "homepage_sponsorship",
+      "price_usd": 59,
+      "billing_model": "month",
+      "availability": "in_stock",
+      "badge": "2 spots",
+      "turnaround": "Fast-Track included once at signup, then $59/month for the Side Spot",
+      "checkout_url": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
+      "page_url": "https://agentscouthq.com/submit.html#tier-sidespot",
+      "description": "A labeled Sponsored card pinned in the homepage right column on desktop and shown full width in the phone feed. Two spots only, S1 and S2. Fast-Track is included once at signup. $59/month recurring.",
+      "deliverables": [
+        "One of two homepage Side Spots, S1 or S2",
+        "Labeled Sponsored card in the desktop right column and the phone feed",
+        "Fast-Track included once at signup",
+        "$59/month recurring"
+      ],
+      "checkout_urls": {
+        "S1": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
+        "S2": "https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F"
+      }
     }
   ],
   "bot_templates": [
@@ -988,6 +1012,24 @@
           "price": "99",
           "priceCurrency": "USD",
           "url": "https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01",
+          "availability": "https://schema.org/InStock"
+        }
+      },
+      {
+        "@type": "Product",
+        "sku": "AS-SIDESPOT-59MO",
+        "name": "Side Spot + Fast-Track",
+        "description": "A labeled Sponsored card pinned in the homepage right column on desktop and shown full width in the phone feed. Two spots only, S1 and S2. Fast-Track is included once at signup. $59/month recurring.",
+        "category": "homepage_sponsorship",
+        "brand": {
+          "@type": "Brand",
+          "name": "AgentScout"
+        },
+        "offers": {
+          "@type": "Offer",
+          "price": "59",
+          "priceCurrency": "USD",
+          "url": "https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E",
           "availability": "https://schema.org/InStock"
         }
       },

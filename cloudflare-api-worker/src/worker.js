@@ -9,6 +9,7 @@
  */
 import { isBlockedIp, isIpLiteral, validateUrlShape, resolveAndCheck } from "./ssrf.js";
 import { scoreListing } from "./score.js";
+import { handleAsk, resetAskCatalog } from "./ask.js";
 
 const ALLOWED_ORIGINS = new Set([
   "https://agentscouthq.com",
@@ -578,7 +579,10 @@ export default {
       if (path === "/roast" && (request.method === "GET" || request.method === "POST")) return await roast(request, env);
       if (path === "/vote" && request.method === "POST") return await vote(request, env);
       if (path === "/votes" && request.method === "GET") return await votes(request, env);
-      return json(request, { error: "Not found", endpoints: ["/roast", "/vote", "/votes"] }, 404);
+      if (path === "/api/ask" && request.method === "POST") {
+        return await handleAsk(request, env, { readCapped, parseObject, clientIp, json });
+      }
+      return json(request, { error: "Not found", endpoints: ["/roast", "/vote", "/votes", "/api/ask"] }, 404);
     } catch {
       console.error(JSON.stringify({
         message: "vote request failed",
@@ -590,4 +594,4 @@ export default {
   },
 };
 
-export { isBlockedIp, ptDay, isoWeek, MAX_CATALOG_BYTES };
+export { isBlockedIp, ptDay, isoWeek, MAX_CATALOG_BYTES, resetAskCatalog };

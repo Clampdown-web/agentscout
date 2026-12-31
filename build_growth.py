@@ -952,6 +952,10 @@ def main():
         raise SystemExit("retired checkout is still in products.json")
     if BS.STRIPE_99 not in products_json:
         raise SystemExit("$99 sponsor checkout missing from products.json")
+    if BS.STRIPE_SIDESPOT not in products_json:
+        raise SystemExit("$59 Side Spot S1 checkout missing from products.json")
+    if BS.STRIPE_SIDESPOT_S2 not in products_json:
+        raise SystemExit("$59 Side Spot S2 checkout missing from products.json")
     print("growth build done", len(extra), "urls")
 
 
