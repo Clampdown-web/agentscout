@@ -319,8 +319,8 @@ html[data-theme=dark] .vh-hero img.aswm{filter:invert(1) hue-rotate(180deg)}
             f'</video></div>'
             f'<div class="vh-body">'
             f'<div class="vh-meta">'
-            (f'<span class="vh-badge vh-badge-dir">{e(g["cat_label"])} · {e(g["badge"])}</span>' if g["id"]=="guide-sponsor-submit" else f'<span class="vh-badge" style="background:{g["color"]}22;border:1px solid {g["color"]}77;color:{g["color"]}">{e(g["cat_label"])} · {e(g["badge"])}</span>')
-            f'<span class="muted" style="font-size:12px">Guide #{idx} · 20s Step-by-Step Walkthrough</span>'
+            + (f'<span class="vh-badge vh-badge-dir">{e(g["cat_label"])} · {e(g["badge"])}</span>' if g["id"]=="guide-sponsor-submit" else f'<span class="vh-badge" style="background:{g["color"]}22;border:1px solid {g["color"]}77;color:{g["color"]}">{e(g["cat_label"])} · {e(g["badge"])}</span>')
+            + f'<span class="muted" style="font-size:12px">Guide #{idx} · 20s Step-by-Step Walkthrough</span>'
             f'</div>'
             f'<h2 class="vh-title">{e(g["title"])}</h2>'
             f'<p class="vh-sum">{e(g["summary"])}</p>'
