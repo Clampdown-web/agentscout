@@ -189,12 +189,9 @@ def side_html(slot, phone=False):
             f'<a class="visit" href="{url}" rel="sponsored nofollow noopener noreferrer">Visit</a></article>'
         )
         return body
-    return (
-        f'<article class="sidecard{phone_cls}"><div class="sidetop"><span class="splab">SPONSORED</span>'
-        f'<span class="sid">{e(slot)}</span></div><div class="sidebody"><span class="sidelogo">{e(slot)}</span>'
-        f'<div><b>Side Spot {e(slot)}</b><small>A labeled side spot for one tool, pinned beside the feed.</small></div></div>'
-        f'<a class="visit" href="submit.html#tier-sidespot">Advertise here · $59/mo</a></article>'
-    )
+    # An open Side Spot is omitted on the homepage. Buyers still see the
+    # slot on submit.html#tier-sidespot.
+    return ""
 
 
 NEWSLETTER = (
@@ -326,24 +323,24 @@ def feed_html(tools, featured, reviews, home, metrics, bar):
 
 
 def ensure_assets(page):
-    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612311830', page)
-    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612311830', page)
+    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612311845', page)
+    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612311845', page)
     if 'href="home-v2.css' not in page:
         needle = '<link rel="stylesheet" href="home-mobile.css?v='
         if needle in page:
             page = page.replace(
                 needle,
-                '<link rel="stylesheet" href="home-v2.css?v=202612311830">' + needle,
+                '<link rel="stylesheet" href="home-v2.css?v=202612311845">' + needle,
                 1,
             )
         else:
             page = page.replace(
                 "</head>",
-                '<link rel="stylesheet" href="home-v2.css?v=202612311830"></head>',
+                '<link rel="stylesheet" href="home-v2.css?v=202612311845"></head>',
                 1,
             )
     if "home-v2.js" not in page:
-        page = page.replace("</body>", '<script src="home-v2.js?v=202612311830" defer></script></body>', 1)
+        page = page.replace("</body>", '<script src="home-v2.js?v=202612311845" defer></script></body>', 1)
     if '<body class="home">' in page:
         page = page.replace('<body class="home">', '<body class="home home-v2">', 1)
     elif 'class="home home-v2"' not in page and 'class="home"' in page:

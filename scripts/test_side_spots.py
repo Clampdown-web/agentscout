@@ -26,6 +26,12 @@ page = open("submit.html", encoding="utf-8").read()
 for needle in [
     'id="tier-sidespot"',
     "Side Spot + Fast-Track — $59/month",
+    "Only 2 Side Spots exist",
+    "same-day review plus a 7-day Launch Boost",
+    "Cancel anytime",
+    "Our rankings are never paid, and sponsored spots are always labeled.",
+    "Your logo, name, one-line pitch, and a Visit link to your site",
+    "pinned while the feed scrolls",
     'id="side_slot"',
     'name="side_slot"',
     'value="sidespot_59"',
@@ -38,6 +44,11 @@ for needle in [
 assert "join waitlist" not in page
 assert "STRIPE_S2_LINK_PENDING" not in page
 assert "STRIPE_SIDESPOT_LINK_PENDING" not in page
+avg, visits_30, combined = build_side_spots.audience_figures()
+assert f"about {avg:,} visits a day" in page
+assert f"{visits_30:,} visits in the last 30 days" in page
+assert f"{combined:,} combined X followers" in page
+assert "Sitewide rail on" not in page.split('id="tier-sidespot"', 1)[1].split("<!--side-spots:end-->", 1)[0]
 
 buttons = {}
 for art in re.findall(r'<article class="side-slot open".*?</article>', page, flags=re.S):
@@ -66,11 +77,34 @@ assert '<option value="S1" disabled>S1 (taken)</option>' in opts
 assert '<option value="S2">S2</option>' in opts
 
 home = open("index.html", encoding="utf-8").read()
-assert home.count("submit.html#tier-sidespot") >= 2
-assert "Advertise here · $59/mo" in home
+assert "Advertise here · $59/mo" not in home
+assert "submit.html#tier-sidespot" not in home
+assert 'class="sidecard' not in home
+assert 'id="feedside"' in home
+assert "Most loved" in home or "Most <span class=\"hl\">loved</span>" in home
 js = open("home-v2.js", encoding="utf-8").read()
 assert "data/side_spots.json" in js
-assert "submit.html#tier-sidespot" in js
+assert "Advertise here" not in js
+assert 'return "";' in js
+
+import build_home_v2
+assert build_home_v2.side_html("S1") == ""
+assert build_home_v2.side_html("S2", phone=True) == ""
+_orig_slots = build_home_v2.side_slots
+build_home_v2.side_slots = lambda: {
+    "S1": {"name": "Example Spot", "url": "https://example.com", "logo": "", "description": "A booked side spot"},
+    "S2": {"name": "", "url": "", "logo": "", "description": ""},
+}
+taken_home = build_home_v2.side_html("S1")
+assert "Example Spot" in taken_home and 'class="sidecard"' in taken_home
+assert "Advertise here" not in taken_home
+assert build_home_v2.side_html("S2") == ""
+build_home_v2.side_slots = _orig_slots
+
+submit = open("submit.html", encoding="utf-8").read()
+assert 'id="tier-sidespot"' in submit
+assert ">Buy<" in submit
+assert 'data-placement-preview="sidespot_59"' in submit
 
 for path in ("data/side_spots.json", "submit.html", "build_side_spots.py", "api/products.json", ".well-known/acp.json"):
     text = open(path, encoding="utf-8").read()

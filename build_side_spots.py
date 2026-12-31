@@ -27,6 +27,7 @@ SIDE_CSS = """    #tier-sidespot{scroll-margin-top:120px;margin-top:28px}
     .side-slot-state{margin:4px 0 0}
     .side-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#0ea5e9;border:1px solid #0ea5e9;border-radius:999px;padding:2px 8px;margin:0 0 8px}
     .side-slot-points{margin:0;padding-left:16px;color:var(--muted);font-size:13px;line-height:1.5}
+    .side-slot-note{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
     #side-details{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
     #side-details[hidden]{display:none}
 """
@@ -60,6 +61,29 @@ def checkout_for(cfg, slot):
     return (slot.get("checkout_url") or "").strip()
 
 
+def audience_figures():
+    """Same saved Cloudflare figures the homepage Live Audience panel prints."""
+    import build_sponsor_stats as stats
+    state = stats._read(stats.STATE)
+    visits = state.get("visits") or {}
+    followers = state.get("followers") or {}
+    avg = stats._pos(visits.get("avg7"))
+    visits_30 = stats.visits_30d(state)
+    combined = stats._pos(followers.get("clampdown19")) + stats._pos(followers.get("agentscouthq"))
+    if not (avg and visits_30 and combined):
+        raise SystemExit("side spots: homepage audience figures are missing")
+    return avg, visits_30, combined
+
+
+def audience_sentence():
+    avg, visits_30, combined = audience_figures()
+    return (
+        f"Homepage audience, from the same Cloudflare figures as the Live Audience panel: "
+        f"about {avg:,} visits a day (7-day average), {visits_30:,} visits in the last 30 days, "
+        f"and {combined:,} combined X followers."
+    )
+
+
 def slot_card(cfg, slot):
     price = cfg["price_usd"]
     checkout = checkout_for(cfg, slot)
@@ -76,10 +100,12 @@ def slot_card(cfg, slot):
     points = "".join(
         f"<li>{item}</li>"
         for item in (
-            "Homepage right column on desktop",
-            "Full-width card in the phone feed",
-            "Fast-Track included once at signup",
-            "Always labeled Sponsored",
+            "Your logo, name, one-line pitch, and a Visit link to your site",
+            "Homepage only: right column on desktop, under the top 10, pinned while the feed scrolls",
+            "On a phone, the same card runs full width in the homepage feed",
+            "One of only 2 Side Spots on the site",
+            "Fast-Track included once: same-day review plus a 7-day Launch Boost",
+            f"${price} a month, recurring. The spot stays yours while the subscription is active. Cancel anytime",
         )
     )
     return (
@@ -108,10 +134,13 @@ def slot_options_html(cfg):
 def section_html(cfg):
     cards = "\n      ".join(slot_card(cfg, slot) for slot in cfg["slots"])
     preview = __import__("build_sponsor").placement_preview_btn("sidespot_59")
+    price = cfg["price_usd"]
     return f"""{START}
     <div id="tier-sidespot">
-    <h2 id="side-slots">Side Spot + Fast-Track — ${cfg["price_usd"]}/month</h2>
-    <p class="note">Two homepage Side Spots, S1 and S2. Each is a labeled Sponsored card in the homepage right column on desktop and a full-width card in the phone feed. Fast-Track is included once at signup, then the slot renews at $59/month. Sponsorship never changes rankings.</p>
+    <h2 id="side-slots">Side Spot + Fast-Track — ${price}/month</h2>
+    <p class="note">Only 2 Side Spots exist, S1 and S2, and both are homepage placements. This is not the $39 Sponsor Rail: the rail is a sitewide strip on every page, while a Side Spot is one labeled card on the homepage. The card shows your logo, name, one-line pitch, and a Visit link to your site. On desktop it sits in the right column directly under the top 10 leaderboard and stays pinned in view while visitors scroll the feed. On a phone it is a full-width card in the homepage feed. Fast-Track is included once at signup: same-day review plus a 7-day Launch Boost. After that the spot renews at ${price} a month and stays yours while the subscription is active. Cancel anytime.</p>
+    <p class="note">{audience_sentence()}</p>
+    <p class="side-slot-note">Our rankings are never paid, and sponsored spots are always labeled.</p>
     {preview}
     <div class="side-slots">
       {cards}

@@ -104,7 +104,16 @@
       var mark=logo(row)?'<img src="'+esc(logo(row))+'" alt="" width="28" height="28">':'<span class="sidelogo">'+esc(id)+'</span>';
       return '<article class="sidecard'+(phone?" phoneonly":"")+'"><div class="sidetop"><span class="splab">SPONSORED</span><span class="sid">'+esc(id)+'</span></div><div class="sidebody">'+mark+'<div><b>'+esc(row.name)+'</b><small>'+esc(row.pitch||row.description||"")+'</small></div></div><a class="visit" href="'+esc(row.url)+'" rel="sponsored nofollow noopener noreferrer">Visit</a></article>';
     }
-    return '<article class="sidecard'+(phone?" phoneonly":"")+'"><div class="sidetop"><span class="splab">SPONSORED</span><span class="sid">'+id+'</span></div><div class="sidebody"><span class="sidelogo">'+id+'</span><div><b>Side Spot '+id+'</b><small>A labeled side spot for one tool, pinned beside the feed.</small></div></div><a class="visit" href="submit.html#tier-sidespot">Advertise here · $59/mo</a></article>';
+    return "";
+  }
+  function renderSides(){
+    var side=document.getElementById("feedside");
+    if(!side) return;
+    side.querySelectorAll(".sidecard").forEach(function(card){ card.remove(); });
+    var note=side.querySelector(".ranknote");
+    var html=sideHtml("S1", false)+sideHtml("S2", false);
+    if(note) note.insertAdjacentHTML("beforebegin", html);
+    else side.insertAdjacentHTML("beforeend", html);
   }
   var state={tools:[], hidden:{}, featured:[], reviews:{}, home:null, prev:null, chip:"latest", sides:{}};
   function chipMatch(t, chip){
@@ -156,6 +165,7 @@
     if(upd && state.home && state.home.stats && state.home.stats.last) upd.textContent="Updated "+fmtDay(state.home.stats.last);
     var side=document.getElementById("feedside-lb");
     if(side) side.innerHTML=lbHtml(loved, false);
+    renderSides();
   }
   var ASK_URL="https://votes.agentscouthq.com/api/ask";
   var askSeq=0;
