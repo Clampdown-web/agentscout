@@ -46,9 +46,10 @@
   function isShown(item) {
     if (item.hidden) return false;
     if (item._pgOff) return true;
-    try {
-      if (getComputedStyle(item).display === "none") return false;
-    } catch (e) { /* fall through */ }
+    /* Filters hide with the hidden attribute. Skip getComputedStyle unless
+       this item already carries an inline display, which avoids a style
+       read on every row of a long list. */
+    if (item.style && item.style.display === "none") return false;
     return true;
   }
 
@@ -220,6 +221,8 @@
   function init() {
     /* Bare data-pg only: pager number buttons carry data-pg="N" and must
        never be treated as boxes. */
+    /* A split list already has its own page links. Do not page those cards again. */
+    if (document.querySelector('nav.pager[aria-label="List pages"]')) return;
     document.querySelectorAll('[data-pg=""]').forEach(function (box) {
       if (box._pgInit) return;
       box._pgInit = true;

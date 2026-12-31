@@ -667,10 +667,14 @@ def wait_for_pr_guardrails(
     timeout: float = CHECK_TIMEOUT_SECONDS,
     poll: float = CHECK_POLL_SECONDS,
 ) -> list[str]:
-    """Wait until the pull request check rollup shows guardrails success.
+    """Wait until guardrails has succeeded on the pull request head.
 
-    workflow_dispatch runs can succeed on the head commit and still leave
-    `gh pr checks` showing only CodeQL. Auto-merge needs the PR check.
+    A bot pull request opened with GITHUB_TOKEN does not start pull_request
+    workflows, so `gh pr checks` can list only CodeQL even after the
+    dispatched guardrails run has succeeded on that head commit. The ruleset
+    requires the guardrails check itself. A successful guardrails check run
+    on the head commit satisfies that requirement. A missing or failed check
+    still blocks the merge.
     """
     run = run or run_cmd
     pause = sleep or time.sleep
@@ -687,6 +691,18 @@ def wait_for_pr_guardrails(
                     return []
                 if state in {"fail", "failure", "cancel", "cancelled"}:
                     return [f"guardrails pull request check {state}"]
+        head = run(["gh", "pr", "view", str(pr_number), "--repo", slug, "--json", "headRefOid", "--jq", ".headRefOid"])
+        sha = (head.stdout or "").strip()
+        if sha and all(ch in "0123456789abcdef" for ch in sha.lower()) and len(sha) >= 7:
+            checks = run([
+                "gh", "api", f"repos/{slug}/commits/{sha}/check-runs",
+                "--jq", '.check_runs[] | select(.name=="guardrails") | .conclusion',
+            ])
+            conclusions = [line.strip().lower() for line in (checks.stdout or "").splitlines() if line.strip()]
+            if "success" in conclusions:
+                return []
+            if any(item in {"failure", "cancelled", "timed_out"} for item in conclusions):
+                return ["guardrails pull request check failure"]
         if now() - started >= timeout:
             return ["guardrails pull request check missing"]
         print("waiting for the pull request guardrails check", flush=True)

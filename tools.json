@@ -30318,7 +30318,7 @@
       "control a computer"
     ],
     "website": "https://orke.bomtobe.com/en/",
-    "github": "https://github.com/bomtobe-hgkim/orke-mac",
+    "github": "",
     "id": 1128,
     "slug": "orke",
     "logo": "assets/logos/orke.png",
@@ -32175,7 +32175,7 @@
   },
   {
     "name": "Mochi",
-    "url": "https://github.com/genmoai/mochi",
+    "url": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
     "description": "Genmo's open video generation model.",
     "category": "video generation",
     "pricing": "Open source",
@@ -32191,8 +32191,8 @@
     "use_cases": [
       "generate video"
     ],
-    "website": "https://github.com/genmoai/mochi",
-    "github": "https://github.com/genmoai/mochi",
+    "website": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
+    "github": "",
     "id": 1203,
     "repo": "genmoai/mochi",
     "github_stars": 3772,
@@ -33285,7 +33285,7 @@
   },
   {
     "name": "ACE-Step",
-    "url": "https://github.com/ace-step/ACE-Step",
+    "url": "https://github.com/ACE-Music/ACE-Step",
     "description": "Open music generation foundation model for fast full-song generation and editing.",
     "category": "music production",
     "pricing": "Open source",
@@ -33302,8 +33302,8 @@
       "edit video",
       "make music"
     ],
-    "website": "https://ace-step.github.io/",
-    "github": "https://github.com/ace-step/ACE-Step",
+    "website": "https://github.com/ACE-Music/ACE-Step",
+    "github": "https://github.com/ACE-Music/ACE-Step",
     "id": 1247,
     "repo": "ace-step/ACE-Step",
     "github_stars": 5311,
@@ -49298,7 +49298,7 @@
       "connect tools via MCP"
     ],
     "website": "https://midplane.ai/",
-    "github": "https://github.com/midplaneai/midplane",
+    "github": "",
     "repo": "midplaneai/midplane",
     "github_stars": 7,
     "id": 1826,
@@ -62989,7 +62989,7 @@
       "give agents memory"
     ],
     "website": "https://flowelement.ai/",
-    "github": "https://github.com/FlowElement-xinliuyuansu/m_flow",
+    "github": "",
     "repo": "FlowElement-xinliuyuansu/m_flow",
     "github_stars": 4509,
     "id": 2343,
@@ -70980,7 +70980,7 @@
       "security & governance"
     ],
     "website": "https://siclaw.ai/",
-    "github": "https://github.com/scitix/siclaw",
+    "github": "",
     "catalog_only": true,
     "repo": "scitix/siclaw",
     "github_stars": 240,
@@ -72322,7 +72322,7 @@
       "connect tools via MCP"
     ],
     "website": "https://oyabrowser.com/",
-    "github": "https://github.com/OyadotAI/oya-browser",
+    "github": "https://github.com/oya-browser/oya-browser",
     "catalog_only": true,
     "repo": "OyadotAI/oya-browser",
     "github_stars": 430,
@@ -80915,7 +80915,7 @@
       "build an agent"
     ],
     "website": "https://omicshorizon.ai/en/",
-    "github": "https://github.com/jaechang-hits/SciAgent-Skills",
+    "github": "",
     "catalog_only": true,
     "repo": "jaechang-hits/SciAgent-Skills",
     "github_stars": 387,
@@ -89213,7 +89213,7 @@
   },
   {
     "name": "XActions",
-    "url": "https://xactions.app/features",
+    "url": "https://xactions.app/",
     "description": "XActions is an MCP server that gives agents a way to handle x/Twitter automation MCP: scrape, post, schedule, analyze, engage.",
     "category": "MCP servers",
     "pricing": "Open source",
@@ -89230,7 +89230,7 @@
       "automate workflows",
       "connect tools via MCP"
     ],
-    "website": "https://xactions.app/features",
+    "website": "https://xactions.app/",
     "github": "https://github.com/nirholas/XActions",
     "catalog_only": true,
     "repo": "nirholas/XActions",
@@ -90475,7 +90475,7 @@
       "connect tools via MCP"
     ],
     "website": "https://notebooklm.roomi-fields.com/",
-    "github": "https://github.com/roomi-fields/notebooklm-mcp",
+    "github": "",
     "catalog_only": true,
     "repo": "roomi-fields/notebooklm-mcp",
     "github_stars": 254,
@@ -100675,7 +100675,7 @@
       "connect tools via MCP"
     ],
     "website": "https://animeapi.ai/docs/mcp",
-    "github": "https://github.com/animeapi-ai/animeapi-mcp",
+    "github": "",
     "catalog_only": true,
     "repo": "animeapi-ai/animeapi-mcp",
     "github_stars": 0,
@@ -121968,6 +121968,7 @@
     "website": "https://handsomelocal.com/",
     "github": "",
     "catalog_only": true,
+    "status_note": "Site currently unreachable.",
     "slug": "handsome-local",
     "id": 4511,
     "logo": "assets/logos/handsome-local.png"
@@ -123700,27 +123701,31 @@
   {
     "name": "Idun Blue",
     "url": "https://idunblue.com/en/",
-    "description": "Build courses, pages, offers and email in an Idun Blue creator workspace.",
+    "description": "Idun Blue is a creator workspace for courses, pages, offers, email, bookings, and community. It is for creators and small businesses. A remote MCP server lets ChatGPT, Claude, Codex, or Claude Code work in the workspace. Sign-in is OAuth with the Idun Blue account, and no API key is required. The regular price is €199 a month excluding VAT. The first 100 customers pay €99 a month excluding VAT for as long as they stay. You can build free for 30 days before going live.",
     "category": "MCP servers",
-    "pricing": "See site",
+    "pricing": "Paid",
     "maturity": "Active",
-    "audience": "builders",
+    "audience": "users",
     "featured": false,
     "new": false,
     "verified": "2026-12-01",
     "added": "2026-11-11",
     "source": "MCP registry",
     "copy_source": "unknown",
-    "pricing_detail": "",
+    "pricing_detail": "€199/mo excl. VAT. €99/mo excl. VAT for the first 100 customers, for as long as they stay. Build free for 30 days. Checked 31 Dec 2026.",
     "use_cases": [
-      "connect tools via MCP"
+      "connect tools via MCP",
+      "sales & support"
     ],
     "website": "https://idunblue.com/en/",
     "github": "",
     "catalog_only": true,
     "slug": "idun-blue",
     "id": 4578,
-    "logo": "assets/logos/idun-blue.png"
+    "logo": "assets/logos/idun-blue.png",
+    "audience_detail": "For creators and small businesses.",
+    "docs_url": "https://api.idun.blue/mcp",
+    "docs_label": "MCP server"
   },
   {
     "name": "Ilu Rennik",
@@ -149263,7 +149268,7 @@
       "build an agent"
     ],
     "website": "https://aipass.ai/",
-    "github": "https://github.com/AIOSAI/AIPass",
+    "github": "",
     "catalog_only": true,
     "repo": "AIOSAI/AIPass",
     "github_stars": 323,
@@ -162765,7 +162770,7 @@
       "sales & support"
     ],
     "website": "https://openany.si/",
-    "github": "https://github.com/openanysi/openany-mcp",
+    "github": "",
     "maker_submitted": true,
     "submitted": "2026-11-23",
     "slug": "openany",
@@ -163865,7 +163870,7 @@
       "give agents memory"
     ],
     "website": "https://openagentapi.pages.dev/en/",
-    "github": "https://github.com/jiangxingfan1-coder/Open-Agent-API",
+    "github": "https://github.com/starfans0125/Open-Agent-API",
     "catalog_only": true,
     "slug": "open-agent-api",
     "logo": "assets/logos/open-agent-api.png",
@@ -173086,7 +173091,7 @@
     "verified": "2026-12-11",
     "added": "2026-12-11",
     "source": "MCP registry",
-    "github": "https://github.com/decover-tech/kosha",
+    "github": "https://github.com/kosha-search/kosha",
     "repo": "decover-tech/kosha",
     "github_stars": 470,
     "stars_checked": "2026-12-11",
@@ -177772,7 +177777,7 @@
     "pricing": "Freemium",
     "audience": "builders",
     "audience_detail": "People whose AI agent needs a real Mac, a real phone, a simulator, or an emulator, and who want the machine released when the task ends.",
-    "description": "TestMu Embody gives AI agents real machines on demand, including Linux and macOS desktops, real iPhones and Android phones, and iOS simulators and Android emulators. Agents can run commands, see and control the screen, and pay per minute. Each task gets its own isolated machine, so the work stays off your laptop and your accounts. When the job ends, the agent releases the machine and billing for that session stops. It works with the agent you already run, including Claude Code, Cursor, Codex, and Claude Desktop.",
+    "description": "TestMu Embody gives AI agents real machines on demand, including Linux and macOS desktops, real iPhones and Android phones, and iOS simulators and Android emulators. Agents can run commands, see and control the screen, and pay per minute. Each task gets its own isolated machine, so the work stays off your laptop and your accounts. When the job ends, the agent releases the machine and billing for that session stops. It works with the agent you already run, including Claude Code, Cursor, Codex, and Claude Desktop. Every TestMu Embody plan, Free included, also has Runners: hosted Linux and macOS machines that run your GitHub Actions jobs. Linux x64 costs $0.002 a minute, Linux Arm64 $0.00125 and macOS on M4 $0.04, paid from the same plan credits. On the Free plan, Runners are Linux x64 only, one job at a time, up to 30 minutes each and 600 minutes in total.",
     "pricing_detail": "The Free plan gives 500 credits once with no card. Starter is $9 a month, Builder is $49, and Team is $149, or $7, $39, and $119 a month when billed annually. An agent can start a 60-minute trial with 500 credits after asking you. Checked 21 Dec 2026.",
     "use_cases": [
       "control a computer",
@@ -177798,7 +177803,11 @@
     ],
     "payment_id": "pi_3Up7PXKVzDFIUga81G3E7d5o",
     "github_stars": 127,
-    "stars_checked": "2026-12-23"
+    "stars_checked": "2026-12-23",
+    "tags": [
+      "GitHub Actions",
+      "CI/CD"
+    ]
   },
   {
     "name": "Google Search Console MCP",

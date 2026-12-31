@@ -486,7 +486,8 @@ def _reach_block(st, path, intent="", tail=""):
     method=e(methodology_plain()).replace("MCP status page", f'<a href="{_status_href(path)}">MCP status page</a>').replace("status.json", f'<a href="{_json_href(path)}">status.json</a>')
     hs=handshake_sentence()
     hs_html=e(hs) if hs else ""
-    handshake_qa=f'<p class="qa" id="mcp-handshake">{hs_html}</p>\n' if hs else ""
+    # The handshake sentence stays once, under "How many MCP servers actually answer?".
+    handshake_qa=""
     handshake_faq=f'<h2 id="mcp-answer">{e(_Q_ANSWER)}</h2>\n<p>{hs_html}</p>\n' if hs else ""
     intent_html=f'<p class="qa"><b>Quick answer:</b> {intent}</p>\n' if intent else ""
     return ("<!--mcp:reach-->\n"

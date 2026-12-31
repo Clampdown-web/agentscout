@@ -64,7 +64,7 @@ def home_facts(t):
         "see_site": _see(t),
         "os_n": sum(1 for x in t if x.get("pricing") in S.OPEN),
         "own": ft.browser_tool_count(),
-        "templates": parts["page"] or parts["total"],
+        "templates": parts["total"] or parts["page"],
     }
 
 def free_facts(t):

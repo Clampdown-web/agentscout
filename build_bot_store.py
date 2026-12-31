@@ -70,6 +70,8 @@ a.bs-badge:hover{border-color:#a3e635;color:#ecfccb;text-decoration:none}
 .bs-manifest{padding:12px 14px;border-radius:10px;background:rgba(0,0,0,.38);border:1px solid rgba(255,255,255,.1);font-size:12px;color:#d6d3d1;line-height:1.5;overflow-wrap:anywhere;text-align:center;width:100%;box-sizing:border-box}
 .bs-manifest b{color:#fff}
 .bs-actions{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px;width:100%;justify-content:center}
+.bs-card>.bs-actions{flex-direction:row;flex-wrap:wrap;align-items:stretch;justify-content:center}
+.bs-card>.bs-actions .paynote{flex:1 1 100%;width:100%;max-width:100%;min-width:0}
 .bs-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:44px;padding:10px 14px;border-radius:10px;font-size:13px;font-weight:800;text-decoration:none;transition:transform .12s,opacity .12s;flex:1 1 auto;text-align:center;box-sizing:border-box}
 .bs-btn:hover{transform:translateY(-1px);text-decoration:none}
 .bs-bundle{padding:24px 20px;border-radius:16px;background:linear-gradient(135deg,rgba(16,185,129,.22),rgba(132,204,22,.16),#0a1510);border:2.5px solid #10b981;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:16px;box-shadow:0 0 32px rgba(16,185,129,.3),inset 0 0 20px rgba(16,185,129,.1);margin-bottom:24px;box-sizing:border-box}
@@ -88,7 +90,10 @@ a.bs-badge:hover{border-color:#a3e635;color:#ecfccb;text-decoration:none}
   .bs-grid,.bs-faq-grid{grid-template-columns:1fr}
   .bs-hero,.bs-bundle,.bs-faq{padding:16px}
   .bs-btn{width:100%}
+  .bs-pick p,.bs-card p,.bs-manifest,.bs-price small,.bs-pick-price small,.bs-lead p{font-size:14px;line-height:1.45}
+  .bs-pick,.bs-card{padding:16px 14px}
 }
+@media(min-width:781px){.crumb{margin-top:12px}.bs-lead{margin-top:8px}}
 /* Phase 3 calm: same products, no neon glow */
 .bs-hero,.bs-pick,.bs-all,.bs-card,.bs-bundle,.bs-faq,.bs-faq-item,.bs-notice,.bs-vid,.bs-badge{background:var(--card);color:var(--text);border:1px solid var(--line);box-shadow:var(--shadow)}
 .bs-hero h2,.bs-lead h1,.bs-pick h2,.bs-card h2,.bs-price,.bs-pick-price,.bs-bundle-copy h2,.bs-faq h2,.bs-faq-item h3,.bs-all>summary,.bs-manifest b{color:var(--text)}

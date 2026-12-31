@@ -303,12 +303,14 @@ def stamp_visibility_links() -> int:
 def patch_mcp_page() -> None:
     path = ROOT / "mcp-test-report.html"
     text = path.read_text(encoding="utf-8")
-    if "ai-visibility-check.html" in text.split("<footer", 1)[0] and CROSS in text:
-        return
-    needle = '<div class="report-offers">'
-    insert = f"<p>{CROSS}</p>\n"
+    block = f"<p>{CROSS}</p>"
+    # Keep exactly one copy. A later republish must not stack a second paragraph.
+    while f"{block}\n{block}" in text or f"{block}{block}" in text:
+        text = text.replace(f"{block}\n{block}", block).replace(f"{block}{block}", block)
     if CROSS not in text:
-        text = text.replace(needle, insert + needle, 1)
+        needle = '<div class="report-offers">'
+        text = text.replace(needle, block + "\n" + needle, 1)
+    if text != path.read_text(encoding="utf-8"):
         path.write_text(text, encoding="utf-8")
 
 

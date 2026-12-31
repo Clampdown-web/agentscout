@@ -1,0 +1,138 @@
+{
+  "week": "2026-w51",
+  "start": "2026-12-14",
+  "end": "2026-12-20",
+  "frozen": "2026-12-30",
+  "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by stars gained, then rating count, then name.",
+  "weights": {},
+  "signals": {
+    "stars": {
+      "available": false,
+      "baseline": null,
+      "end": null,
+      "reason": "No GitHub star snapshots bracket this Pacific week, so stars gained that week are not counted."
+    },
+    "ratings": {
+      "available": true,
+      "baseline": "2026-12-12",
+      "end": "2026-12-20",
+      "reason": null
+    },
+    "page_views": {
+      "available": false,
+      "reason": "Cloudflare visit refresh stores sitewide totals, not views of each tool page."
+    }
+  },
+  "top": [
+    {
+      "rank": 1,
+      "slug": "365-elevator-ai",
+      "name": "365 Elevator AI",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 2,
+      "slug": "actvox",
+      "name": "ActVox",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 3,
+      "slug": "adjutant-for-echo",
+      "name": "Adjutant for Echo",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 4,
+      "slug": "agentapigate",
+      "name": "AgentAPIGate",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 5,
+      "slug": "agentcall",
+      "name": "AgentCall",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 6,
+      "slug": "agentjam",
+      "name": "AgentJam",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 7,
+      "slug": "ai-agent-hub",
+      "name": "AI Agent Hub",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 8,
+      "slug": "ai-health-export",
+      "name": "AI Health Export",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 9,
+      "slug": "aicoursify",
+      "name": "AiCoursify",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    },
+    {
+      "rank": 10,
+      "slug": "airmerce",
+      "name": "Airmerce",
+      "score": 0.0,
+      "stars_gained": 0,
+      "ratings_gained": 0,
+      "reviews_gained": 0,
+      "rating_count": 0,
+      "bay": 0.0
+    }
+  ]
+}

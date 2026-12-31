@@ -1,6 +1,6 @@
 """Per-page share images. Static 1200x630 PNGs for tool, news, category, best-of, /s/, /for/,
 free-tool, MCP, and the static pages that used to fall back to the white og.png.
-Every card is the dark neon style: #0b0d12 background, purple/cyan accents, AgentScout wordmark, white text.
+Every card is the dark brand style: #0E1015 background, #818cf8/#38bdf8/#22d3ee accents, AgentScout wordmark, white text.
 Sets og:image / twitter:image (+ width/height/alt) and a ?v= cache-buster so X refetches.
 Images only use stable facts (name, category, pricing, story date). Catalog counts on a card are the
 generic pitch from build_counts (5,000+ / 3,000+) or the live tools.json figures on MCP cards.
@@ -10,9 +10,9 @@ Run at the end of build_site.py. stamp_share_tags() runs again after later passe
 import glob,re,os,json,html,io,hashlib,build_og_neon
 from PIL import Image,ImageDraw,ImageFont,ImageFilter
 B="https://agentscouthq.com/"; W,H=1200,630; OUT="og"
-FONT="data/fonts/Inter-Variable.ttf"; CACHE="data/og_cache.json"; TPL="v4"  # bump TPL when the design changes
+FONT="data/fonts/Inter-Variable.ttf"; CACHE="data/og_cache.json"; TPL="v5"  # bump TPL when the design changes
 TPL_FILE="data/detail.tpl"
-BG=(11,13,18); INK=(244,246,252); MUTED=(186,194,208); PUR=(147,147,255); CYAN=(45,226,230)
+BG=(14,16,21); INK=(244,246,252); MUTED=(186,194,208); BLUE=(129,140,248); CYAN=(56,189,248); TEAL=(34,211,238)
 CHIP=(23,26,34); LINE=(70,84,120)
 _fc={}
 def F(size,wght):
@@ -38,14 +38,14 @@ def _wordmark(d,x,y,s):
     cx,cy,a,b=x+13.5*s,y+13.5*s,5.3*s,1.2*s
     d.polygon([(cx,cy-a),(cx+b,cy-b),(cx+a,cy),(cx+b,cy+b),(cx,cy+a),(cx-b,cy+b),(cx-a,cy),(cx-b,cy-b)],fill=CYAN)
     f=F(33,600); d.text((x+40*s,y+23.5*s),"Agent",font=f,fill=INK,anchor="ls")
-    d.text((x+40*s+d.textlength("Agent",font=f),y+23.5*s),"Scout",font=f,fill=PUR,anchor="ls")
+    d.text((x+40*s+d.textlength("Agent",font=f),y+23.5*s),"Scout",font=f,fill=CYAN,anchor="ls")
 _base=None
 def base():
     global _base
     if _base is None:
         im=Image.new("RGB",(W,H),BG); g=Image.new("RGB",(W,H),(0,0,0)); d=ImageDraw.Draw(g)
-        d.ellipse([W-560,-280,W+180,420],fill=(78,48,190))
-        d.ellipse([-220,H-340,560,H+220],fill=(8,120,150))
+        d.ellipse([W-560,-280,W+180,420],fill=(56,189,248))
+        d.ellipse([-220,H-340,560,H+220],fill=(34,211,238))
         g=g.filter(ImageFilter.GaussianBlur(110)); im=Image.blend(im,g,0.42)
         d=ImageDraw.Draw(im); _wordmark(d,72,56,1.55)
         d.text((72,H-58),"agentscouthq.com",font=F(26,600),fill=CYAN,anchor="ls")
@@ -93,7 +93,14 @@ def render(kind,title,sub,stat,logo=None):
         d.rounded_rectangle([72,sy,72+sw,sy+50],radius=25,fill=(14,36,44),outline=CYAN,width=2)
         d.text((72+sw/2,sy+25),stat,font=stf,fill=INK,anchor="mm")
     im=im.quantize(colors=128,method=Image.Quantize.MEDIANCUT,dither=Image.Dither.NONE).convert("RGB")
-    d=ImageDraw.Draw(im); d.rectangle([0,0,W//2,5],fill=PUR); d.rectangle([W//2,0,W,5],fill=CYAN)
+    d=ImageDraw.Draw(im)
+    for x in range(W):
+        t=x/max(1,W-1)
+        if t<0.55:
+            u=t/0.55; col=tuple(int(BLUE[k]+(CYAN[k]-BLUE[k])*u) for k in range(3))
+        else:
+            u=(t-0.55)/0.45; col=tuple(int(CYAN[k]+(TEAL[k]-CYAN[k])*u) for k in range(3))
+        d.line([(x,0),(x,4)],fill=col)
     b=io.BytesIO(); im.save(b,"PNG",optimize=True); return b.getvalue()
 def _h1(s):
     m=re.search(r"<h1[^>]*>(.*?)</h1>",s,re.S)
@@ -260,6 +267,16 @@ def run(t):
             if m: stat=f"{m.group(1)} tools"
         title=re.sub(r"\s*\(2026\)$","",title)
         out=fixed or f"{OUT}/{f[:-5]}.png"; keep.add(out); c["pages"]+=1
+        if out=="og.png":
+            # Brand share image is the checked-in file. Do not redraw it.
+            key=hashlib.sha1(open(out,"rb").read()).hexdigest()[:16]
+            alt=html.escape("The AI agent tools actually worth trying, on AgentScout",quote=True)
+            cache[out]={"k":key,"alt":alt}
+            url=f"{B}og.png?v={key[:10]}"
+            s2=apply_meta(s,url,alt)
+            if s2!=s: open(f,"w").write(s2)
+            c["same"]+=1
+            continue
         if c["pages"]%500==0: print("og progress",c,flush=True)
         import build_counts
         sig=build_counts.signature()

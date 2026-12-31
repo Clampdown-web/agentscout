@@ -879,19 +879,36 @@ class OpenHealthPrTests(unittest.TestCase):
         self.assertFalse(any(call[-1].endswith("/actions/runs/12/approve") for call in calls if call and str(call[-1]).endswith("/approve")))
 
     def test_pr_guardrails_waits_until_the_pull_request_check_passes(self):
-        seen = {"n": 0}
+        seen = {"checks": 0}
 
         def run(argv, **_kwargs):
-            seen["n"] += 1
-            if seen["n"] == 1:
-                return self._result(stdout="CodeQL\tpass\t3s\thttps://example.test\n")
-            return self._result(stdout="guardrails\tpass\t6m\thttps://example.test\n")
+            if argv[:3] == ["gh", "pr", "checks"]:
+                seen["checks"] += 1
+                if seen["checks"] == 1:
+                    return self._result(stdout="CodeQL\tpass\t3s\thttps://example.test\n")
+                return self._result(stdout="guardrails\tpass\t6m\thttps://example.test\n")
+            return self._result(stdout="")
 
         missing = publish.wait_for_pr_guardrails(
             "owner/repo", 454, run=run, sleep=lambda _s: None, clock=lambda: 0, timeout=30, poll=1,
         )
         self.assertEqual(missing, [])
-        self.assertGreaterEqual(seen["n"], 2)
+        self.assertGreaterEqual(seen["checks"], 2)
+
+    def test_pr_guardrails_accepts_a_successful_head_check_when_pr_checks_omit_it(self):
+        def run(argv, **_kwargs):
+            if argv[:3] == ["gh", "pr", "checks"]:
+                return self._result(stdout="CodeQL\tpass\t3s\thttps://example.test\n")
+            if argv[:3] == ["gh", "pr", "view"]:
+                return self._result(stdout="b6fea060abe9eef3fa5f351baadc1d41643e6f2a\n")
+            if argv[:2] == ["gh", "api"]:
+                return self._result(stdout="success\n")
+            return self._result(stdout="")
+
+        missing = publish.wait_for_pr_guardrails(
+            "owner/repo", 534, run=run, sleep=lambda _s: None, clock=lambda: 0, timeout=30, poll=1,
+        )
+        self.assertEqual(missing, [])
 
     def test_one_gh_json_helper(self):
         import inspect

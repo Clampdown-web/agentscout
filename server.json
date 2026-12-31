@@ -2,9 +2,18 @@
   "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
   "name": "com.agentscouthq/directory",
   "title": "AgentScout",
-  "description": "Read-only search over 6,808 AI agent tools and 3,334 MCP servers. Free, no sign-up needed.",
-  "version": "1.0.2",
+  "description": "Read-only search over 6,774 AI agent tools and 3,327 MCP servers. Free, no sign-up needed.",
+  "version": "1.0.4",
   "websiteUrl": "https://agentscouthq.com/mcp/connect.html",
+  "icons": [
+    {
+      "src": "https://agentscouthq.com/logo-square.png",
+      "mimeType": "image/png",
+      "sizes": [
+        "1024x1024"
+      ]
+    }
+  ],
   "remotes": [
     {
       "type": "streamable-http",

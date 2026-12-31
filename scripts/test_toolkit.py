@@ -30,7 +30,7 @@ def main() -> int:
         "tools/ai-check.html",
         'Explore the Rest <span class="hl">of AgentScout</span>',
         'rel="canonical" href="https://agentscouthq.com/toolkit.html"',
-        "app.js?v=202612300910",
+        "app.js?v=202612301415",
     ):
         assert needle in page, f"toolkit.html missing {needle}"
     for gone in ("Expand Full Screen", "Playback speed", "tk-overlay", "tk-expand", "tk-speed"):

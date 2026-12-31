@@ -294,7 +294,7 @@ from zoneinfo import ZoneInfo as _Z
 _c=(_dt.datetime.now(_Z("America/Los_Angeles")).date()-_dt.timedelta(days=13)).isoformat()
 # Slugs that must not follow the display name (Nov 8 2026): MagenticLite keeps its indexed magentic-ui URL (PR #70 renamed the tool);
 # names with accents keep a readable ASCII slug.
-SLUG_PIN={"Grok Build (formerly Cursor)":"cursor","MagenticLite":"magentic-ui","Está no Ir for Bots":"esta-no-ir-for-bots","Sandstorm (formerly forkd)":"forkd","MachGTM":"mach","MausBot (OpenMausBot)":"openmausbot","1Lookup MCP":"1lookup","NWO Robotics MCP Server":"srv-d7aoqmh5pdvs7391dcqg","Super Agent":"super-agent-team"}  # Nov 15 2026: keep /tools/openmausbot.html after the MausBot rename. Nov 19 2026: 1Lookup MCP keeps /tools/1lookup.html. Nov 30 2026: Grok Build (formerly Cursor) keeps /tools/cursor.html. Dec 2 2026: NWO Robotics keeps its indexed slug and logo (PR #279). Dec 8 2026: Super Agent keeps super-agent-team so it does not collide with Superagent.
+SLUG_PIN={"Grok Build (formerly Cursor)":"cursor","MagenticLite":"magentic-ui","Está no Ir for Bots":"esta-no-ir-for-bots","Sandstorm (formerly forkd)":"forkd","MachGTM":"mach","MausBot (OpenMausBot)":"openmausbot","1Lookup MCP":"1lookup","NWO Robotics MCP Server":"srv-d7aoqmh5pdvs7391dcqg","Super Agent":"super-agent-team","G.A.I.nMark™ by PPEPLUS LTD":"aia-mcp-by-ppeplus-ltd"}  # Nov 15 2026: keep /tools/openmausbot.html after the MausBot rename. Nov 19 2026: 1Lookup MCP keeps /tools/1lookup.html. Nov 30 2026: Grok Build (formerly Cursor) keeps /tools/cursor.html. Dec 2 2026: NWO Robotics keeps its indexed slug and logo (PR #279). Dec 8 2026: Super Agent keeps super-agent-team so it does not collide with Superagent. Dec 30 2026: G.A.I.nMark keeps /tools/aia-mcp-by-ppeplus-ltd.html.
 GH=json.load(open("data/github.json")) if os.path.exists("data/github.json") else {}
 for x in t:
     x["new"]=(not x.get("seed")) and x.get("added","")>=_c and "discontinued" not in x.get("maturity","").lower()  # seed = starting catalog (launch Oct 14 + bulk import Oct 16), never "new"
@@ -371,7 +371,7 @@ for x in t:
     _hide=_lh.is_hidden_row(_hrow)
     _unavail=_lh.is_unavailable_row(_hrow)
     _dead=_manual_dead or _health_dead
-    _link="" if _dead or _hide or not str(prim).startswith("http") else prim
+    _link="" if _dead or _hide or _unavail or not str(prim).startswith("http") else prim
     host=re.sub(r"^https?://(www\.)?","",prim).split("/")[0]
     gh=build_extras.su(x.get("github","")) if x.get("github") else ""
     ghb=f' <a class="btn" href="{e(gh)}" target="_blank" rel="noopener noreferrer">GitHub ↗</a>' if gh and gh!=prim else ""
@@ -397,11 +397,16 @@ for x in t:
     _note=e(x["status_note"]) if _raw_note else ""
     if _hide:
         _note=""
-    elif _dead:
-        _raw=str(x.get("checked") or "")[:10]
-        try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
-        except Exception: _when="Dec 2, 2026"
-        _note=e(f"The maker's site is no longer reachable (last checked {_when}).")
+    elif _dead or _unavail:
+        # Keep a specific discontinued or dead note already on the listing.
+        # The generic unreachable sentence is only for pages that have no note.
+        if _raw_note:
+            _note=e(_raw_note)
+        else:
+            _raw=str(x.get("checked") or (_hrow or {}).get("last_checked") or "")[:10]
+            try: _when=_dt.date.fromisoformat(_raw).strftime("%b %-d, %Y")
+            except Exception: _when="Dec 2, 2026"
+            _note=e("Site currently unreachable." if _unavail and not _dead else f"The maker's site is no longer reachable (last checked {_when}).")
     elif re.fullmatch(r"The maker's site is no longer reachable \(last checked [^)]+\)\.", _raw_note):
         _note=""
     if _note:
@@ -692,12 +697,21 @@ def _quality_finish():
     _bapi_after.build_commerce_files(json.load(open("api/tools.json", encoding="utf-8")))
     build_tasks.sitewide(t)
     publish_indexable_tools(t)
+    # Heavy lists are final only after the status dashboard and tool publish.
+    # Split them before the sitemap is sealed so every follow-on page is listed.
+    import build_page_split
+    build_page_split.run()
     # Sitemap split (list job 3, Dec 10 2026): sitemap.xml becomes an index over
     # per-section files (no overlap files, TASK-78). Runs last among the sitemap
     # writers -- after build_lastmod fixed the dates and the final tool publish
     # -- so the sections carry the final URL set and the honest lastmod dates.
     # scripts/build_sitemaps.py runs this same function standalone.
     build_extras.split_sitemap_sections()
+    # Follow-on pages change the sitemap total, so rewrite quoted page counts.
+    import build_counts as _bcounts_split
+    _bcounts_split.refresh_pages()
+    import build_openapi as _bapi_split
+    _bapi_split.build_commerce_files(json.load(open("api/tools.json", encoding="utf-8")))
     build_sponsor.page(t)
     build_tasks.submit_page(t)
     import build_quality
