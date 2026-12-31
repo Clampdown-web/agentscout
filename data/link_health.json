@@ -39660,15 +39660,15 @@
    "resolved_on": null
   },
   "handsome-local": {
-   "last_checked": "2026-12-23",
+   "last_checked": "2026-12-31",
    "last_ok": "2026-12-23",
-   "fail_streak": 0,
-   "first_failed": null,
-   "last_status": "ok",
-   "last_code": 200,
-   "last_note": null,
-   "classification": "ok",
-   "unavailable_since": null,
+   "fail_streak": 1,
+   "first_failed": "2026-12-31",
+   "last_status": "HTTP 410",
+   "last_code": 410,
+   "last_note": "HTTP 410",
+   "classification": "dead",
+   "unavailable_since": "2026-12-31",
    "email_queued_on": null,
    "hidden_since": null,
    "resolved_on": null

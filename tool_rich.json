@@ -21520,8 +21520,7 @@
       "https://orke.bomtobe.com/en/",
       "https://orke.bomtobe.com/en/docs/",
       "https://orke.bomtobe.com/llms.txt",
-      "https://apps.microsoft.com/detail/9N7G0NK63QGR",
-      "https://github.com/bomtobe-hgkim/orke-mac/releases"
+      "https://apps.microsoft.com/detail/9N7G0NK63QGR"
     ],
     "updated": "2026-10-18",
     "pricing_v": {
@@ -25438,11 +25437,10 @@
       ]
     ],
     "sources": [
-      "https://github.com/ace-step/ACE-Step",
-      "https://ace-step.github.io/"
+      "https://github.com/ACE-Music/ACE-Step"
     ],
     "facts": {
-      "repo": "https://github.com/ace-step/ACE-Step",
+      "repo": "https://github.com/ACE-Music/ACE-Step",
       "stars": 4974,
       "forks": 643,
       "checked": "2026-10-23",
@@ -27911,11 +27909,11 @@
       ]
     ],
     "sources": [
-      "https://github.com/genmoai/mochi",
+      "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
       "https://huggingface.co/genmo/mochi-1-preview"
     ],
     "facts": {
-      "repo": "https://github.com/genmoai/mochi",
+      "repo": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
       "stars": 3752,
       "forks": 494,
       "checked": "2026-10-25",
@@ -42512,7 +42510,7 @@
   },
   "kosha-search": {
     "sources": [
-      "https://github.com/decover-tech/kosha",
+      "https://github.com/kosha-search/kosha",
       "https://getkosha.dev"
     ],
     "long": [

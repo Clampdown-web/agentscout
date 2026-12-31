@@ -30315,7 +30315,7 @@
       "control a computer"
     ],
     "website": "https://orke.bomtobe.com/en/",
-    "github": "https://github.com/bomtobe-hgkim/orke-mac",
+    "github": "",
     "id": 1128,
     "slug": "orke",
     "logo": "assets/logos/orke.png",
@@ -32172,7 +32172,7 @@
   },
   {
     "name": "Mochi",
-    "url": "https://github.com/genmoai/mochi",
+    "url": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
     "description": "Genmo's open video generation model.",
     "category": "video generation",
     "pricing": "Open source",
@@ -32188,8 +32188,8 @@
     "use_cases": [
       "generate video"
     ],
-    "website": "https://github.com/genmoai/mochi",
-    "github": "https://github.com/genmoai/mochi",
+    "website": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
+    "github": "",
     "id": 1203,
     "repo": "genmoai/mochi",
     "github_stars": 3772,
@@ -33282,7 +33282,7 @@
   },
   {
     "name": "ACE-Step",
-    "url": "https://github.com/ace-step/ACE-Step",
+    "url": "https://github.com/ACE-Music/ACE-Step",
     "description": "Open music generation foundation model for fast full-song generation and editing.",
     "category": "music production",
     "pricing": "Open source",
@@ -33299,8 +33299,8 @@
       "edit video",
       "make music"
     ],
-    "website": "https://ace-step.github.io/",
-    "github": "https://github.com/ace-step/ACE-Step",
+    "website": "https://github.com/ACE-Music/ACE-Step",
+    "github": "https://github.com/ACE-Music/ACE-Step",
     "id": 1247,
     "repo": "ace-step/ACE-Step",
     "github_stars": 5311,
@@ -49285,7 +49285,7 @@
       "connect tools via MCP"
     ],
     "website": "https://midplane.ai/",
-    "github": "https://github.com/midplaneai/midplane",
+    "github": "",
     "repo": "midplaneai/midplane",
     "github_stars": 7,
     "id": 1826,
@@ -62976,7 +62976,7 @@
       "give agents memory"
     ],
     "website": "https://flowelement.ai/",
-    "github": "https://github.com/FlowElement-xinliuyuansu/m_flow",
+    "github": "",
     "repo": "FlowElement-xinliuyuansu/m_flow",
     "github_stars": 4509,
     "id": 2343,
@@ -70967,7 +70967,7 @@
       "security & governance"
     ],
     "website": "https://siclaw.ai/",
-    "github": "https://github.com/scitix/siclaw",
+    "github": "",
     "catalog_only": true,
     "repo": "scitix/siclaw",
     "github_stars": 240,
@@ -72309,7 +72309,7 @@
       "connect tools via MCP"
     ],
     "website": "https://oyabrowser.com/",
-    "github": "https://github.com/OyadotAI/oya-browser",
+    "github": "https://github.com/oya-browser/oya-browser",
     "catalog_only": true,
     "repo": "OyadotAI/oya-browser",
     "github_stars": 430,
@@ -80902,7 +80902,7 @@
       "build an agent"
     ],
     "website": "https://omicshorizon.ai/en/",
-    "github": "https://github.com/jaechang-hits/SciAgent-Skills",
+    "github": "",
     "catalog_only": true,
     "repo": "jaechang-hits/SciAgent-Skills",
     "github_stars": 387,
@@ -89200,7 +89200,7 @@
   },
   {
     "name": "XActions",
-    "url": "https://xactions.app/features",
+    "url": "https://xactions.app/",
     "description": "XActions is an MCP server that gives agents a way to handle x/Twitter automation MCP: scrape, post, schedule, analyze, engage.",
     "category": "MCP servers",
     "pricing": "Open source",
@@ -89217,7 +89217,7 @@
       "automate workflows",
       "connect tools via MCP"
     ],
-    "website": "https://xactions.app/features",
+    "website": "https://xactions.app/",
     "github": "https://github.com/nirholas/XActions",
     "catalog_only": true,
     "repo": "nirholas/XActions",
@@ -90462,7 +90462,7 @@
       "connect tools via MCP"
     ],
     "website": "https://notebooklm.roomi-fields.com/",
-    "github": "https://github.com/roomi-fields/notebooklm-mcp",
+    "github": "",
     "catalog_only": true,
     "repo": "roomi-fields/notebooklm-mcp",
     "github_stars": 254,
@@ -100662,7 +100662,7 @@
       "connect tools via MCP"
     ],
     "website": "https://animeapi.ai/docs/mcp",
-    "github": "https://github.com/animeapi-ai/animeapi-mcp",
+    "github": "",
     "catalog_only": true,
     "repo": "animeapi-ai/animeapi-mcp",
     "github_stars": 0,
@@ -121955,6 +121955,7 @@
     "website": "https://handsomelocal.com/",
     "github": "",
     "catalog_only": true,
+    "status_note": "Site currently unreachable.",
     "slug": "handsome-local",
     "id": 4511,
     "logo": "assets/logos/handsome-local.png"
@@ -149254,7 +149255,7 @@
       "build an agent"
     ],
     "website": "https://aipass.ai/",
-    "github": "https://github.com/AIOSAI/AIPass",
+    "github": "",
     "catalog_only": true,
     "repo": "AIOSAI/AIPass",
     "github_stars": 323,
@@ -162756,7 +162757,7 @@
       "sales & support"
     ],
     "website": "https://openany.si/",
-    "github": "https://github.com/openanysi/openany-mcp",
+    "github": "",
     "maker_submitted": true,
     "submitted": "2026-11-23",
     "slug": "openany",
@@ -163856,7 +163857,7 @@
       "give agents memory"
     ],
     "website": "https://openagentapi.pages.dev/en/",
-    "github": "https://github.com/jiangxingfan1-coder/Open-Agent-API",
+    "github": "https://github.com/starfans0125/Open-Agent-API",
     "catalog_only": true,
     "slug": "open-agent-api",
     "logo": "assets/logos/open-agent-api.png",
@@ -173077,7 +173078,7 @@
     "verified": "2026-12-11",
     "added": "2026-12-11",
     "source": "MCP registry",
-    "github": "https://github.com/decover-tech/kosha",
+    "github": "https://github.com/kosha-search/kosha",
     "repo": "decover-tech/kosha",
     "github_stars": 470,
     "stars_checked": "2026-12-11",
