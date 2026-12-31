@@ -17,8 +17,16 @@ ANCHOR = "<!--rail-slots:end-->"
 
 SIDE_CSS = """    #tier-sidespot{scroll-margin-top:120px;margin-top:28px}
     .side-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-    @media(max-width:700px){.side-slots{grid-template-columns:1fr}}
+    @media(max-width:900px){.side-slots{grid-template-columns:1fr}}
     .side-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
+    .side-slot.open{grid-template-areas:"main badge" "main points"}
+    .side-slot.open .side-slot-main{grid-area:main}
+    .side-slot.open .side-slot-badge{grid-area:badge}
+    .side-slot.open .side-slot-points{grid-area:points}
+    @media(max-width:600px){
+      .side-slot.open{display:flex;flex-direction:column;gap:10px}
+      .side-slot-points{width:100%}
+    }
     .side-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
     .side-slot-price{margin:0;font-size:22px;font-weight:800;color:var(--text)}
     .side-slot-terms{margin:0;color:var(--muted);font-size:13px}
@@ -111,14 +119,14 @@ def slot_card(cfg, slot):
     )
     return (
         f'<article class="side-slot open"{data}>'
-        f'<div><p class="side-slot-id">{html.escape(slot["id"])} · SIDE SPOT</p>'
+        f'<p class="side-slot-badge">MONTHLY + FAST-TRACK</p>'
+        f'<div class="side-slot-main"><p class="side-slot-id">{html.escape(slot["id"])} · SIDE SPOT</p>'
         f'<p class="side-slot-price">${price}/month</p>'
         f'<p class="side-slot-terms">Recurring · cancel anytime</p>'
         f'<p class="side-slot-state"><a class="btn primary" href="#free-form" '
         f'data-side-slot="{html.escape(slot["id"], quote=True)}" '
         f'data-checkout-href="{html.escape(checkout_href, quote=True)}">Buy</a></p></div>'
-        f'<div><p class="side-slot-badge">MONTHLY + FAST-TRACK</p>'
-        f'<ul class="side-slot-points">{points}</ul></div></article>'
+        f'<ul class="side-slot-points">{points}</ul></article>'
     )
 
 
@@ -139,7 +147,7 @@ def section_html(cfg):
     return f"""{START}
     <div id="tier-sidespot">
     <h2 id="side-slots">Side Spot + Fast-Track <span class="hl">— ${price}/month</span></h2>
-    <p class="note">Only 2 Side Spots exist, S1 and S2, and both are homepage placements. This is not the $39 Sponsor Rail: the rail is a sitewide strip on every page, while a Side Spot is one labeled card on the homepage. The card shows your logo, name, one-line pitch, and a Visit link to your site. On desktop it sits in the right column directly under the top 10 leaderboard and stays pinned in view while visitors scroll the feed. On a phone it is a full-width card in the homepage feed. Fast-Track is included once at signup: same-day review plus a 7-day Launch Boost. After that the spot renews at ${price} a month and stays yours while the subscription is active. Cancel anytime.</p>
+    <p class="note">Two homepage spots, S1 and S2. Your labeled card (logo, name, one-line pitch, Visit link) sits under the top 10 leaderboard on desktop and stays in view as visitors scroll; on a phone it runs full width in the feed. Not the same as the $39 Sponsor Rail, which is a strip on every page.</p>
     <p class="note">{audience_sentence()}</p>
     <p class="side-slot-note">Our rankings are never paid, and sponsored spots are always labeled.</p>
     {preview}

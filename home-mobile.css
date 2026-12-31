@@ -33,8 +33,9 @@ body.home .spanel{margin:0 0 10px;padding:0;border:0;background:transparent;box-
 body.home .sprow{margin:0}
 body.home .sprow input,body.home .sprow .btn{min-height:48px}
 @media(max-width:640px){
-  body.home .sprow{flex-wrap:wrap}
-  body.home .sprow input{flex:1 1 100%;width:100%}
+  body.home .sprow{flex-wrap:nowrap;align-items:stretch}
+  body.home .sprow input{flex:1 1 auto;width:auto;min-width:0}
+  body.home .sprow .btn{flex:0 0 auto;width:auto;height:48px;min-height:48px}
 }
 body.home .filter-more{margin-top:2px}
 body.home .filter-more>summary{min-height:36px;display:flex;align-items:center;color:var(--accent);font-weight:650;cursor:pointer}
@@ -752,4 +753,23 @@ html[data-theme=light] .pager input:focus{outline-color:#0369a1}
   body.home .homegen{margin:16px 0}
   body.home #epick .card,
   body.home #epick .epick{width:100%;max-width:none;margin-left:0;margin-right:0}
+}
+@media (max-width:1099px){
+  html body.home.home-v2 section,
+  html body.home.home-v2 .band,
+  html body.home.home-v2 #feed,
+  html body.home.home-v2 #browse,
+  html body.home.home-v2 #xcats,
+  html body.home.home-v2 #xroles,
+  html body.home.home-v2 #guides-band,
+  html body.home.home-v2 #nlblock{
+    padding-top:16px;
+    padding-bottom:16px;
+  }
+  html body.home.home-v2 #guides-band .panel{padding-bottom:16px}
+}
+@media (max-height:520px){
+  html{scroll-padding-top:112px;scroll-padding-bottom:72px}
+  body.home.home-v2{padding-bottom:72px}
+  html body.home.home-v2 #ask-agentscout{scroll-margin-bottom:72px;padding-bottom:8px}
 }

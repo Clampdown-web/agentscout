@@ -25,7 +25,7 @@ assert len(set(LIVE.values())) == 2
 page = open("submit.html", encoding="utf-8").read()
 for needle in [
     'id="tier-sidespot"',
-    "Only 2 Side Spots exist",
+    "Two homepage spots, S1 and S2",
     "same-day review plus a 7-day Launch Boost",
     "Cancel anytime",
     "Our rankings are never paid, and sponsored spots are always labeled.",

@@ -113,8 +113,16 @@ html[data-theme=light] .submit-pkgs a:hover,html[data-theme=light] .submit-pkgs 
     .note a[href="ad-policy.html"],.note a[href$="ad-policy.html"]{color:var(--accent);text-decoration:underline;text-underline-offset:2px;font-weight:600}
     #tier-sidespot{scroll-margin-top:120px;margin-top:28px}
     .side-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-    @media(max-width:700px){.side-slots{grid-template-columns:1fr}}
+    @media(max-width:900px){.side-slots{grid-template-columns:1fr}}
     .side-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
+    .side-slot.open{grid-template-areas:"main badge" "main points"}
+    .side-slot.open .side-slot-main{grid-area:main}
+    .side-slot.open .side-slot-badge{grid-area:badge}
+    .side-slot.open .side-slot-points{grid-area:points}
+    @media(max-width:600px){
+      .side-slot.open{display:flex;flex-direction:column;gap:10px}
+      .side-slot-points{width:100%}
+    }
     .side-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
     .side-slot-price{margin:0;font-size:22px;font-weight:800;color:var(--text)}
     .side-slot-terms{margin:0;color:var(--muted);font-size:13px}
@@ -130,8 +138,15 @@ html[data-theme=light] .submit-pkgs a:hover,html[data-theme=light] .submit-pkgs 
     #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#sponsor-rail,#rail-slots{scroll-margin-top:120px}
     #rail-slots{scroll-margin-top:62px;margin-top:36px}
     .rail-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-    @media(max-width:700px){.rail-slots{grid-template-columns:1fr}}
+    @media(max-width:900px){.rail-slots{grid-template-columns:1fr}}
     .rail-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
+    @media(max-width:600px){
+      .rail-slot{display:flex;flex-direction:column;gap:10px}
+      .rail-slot-right{display:contents}
+      .rail-slot-badge{order:1}
+      .rail-slot-left{order:2}
+      .rail-slot-points{order:3;width:100%}
+    }
     .rail-slot-left{display:flex;flex-direction:column;gap:8px;min-width:0}
     .rail-slot-right{min-width:0}
     .rail-slot-price{margin:0;font-size:22px;font-weight:800;color:var(--text)}
@@ -269,13 +284,13 @@ html[data-theme=light] .submit-pkgs a:hover,html[data-theme=light] .submit-pkgs 
 <!--side-spots:start-->
     <div id="tier-sidespot">
     <h2 id="side-slots">Side Spot + Fast-Track <span class="hl">— $59/month</span></h2>
-    <p class="note">Only 2 Side Spots exist, S1 and S2, and both are homepage placements. This is not the $39 Sponsor Rail: the rail is a sitewide strip on every page, while a Side Spot is one labeled card on the homepage. The card shows your logo, name, one-line pitch, and a Visit link to your site. On desktop it sits in the right column directly under the top 10 leaderboard and stays pinned in view while visitors scroll the feed. On a phone it is a full-width card in the homepage feed. Fast-Track is included once at signup: same-day review plus a 7-day Launch Boost. After that the spot renews at $59 a month and stays yours while the subscription is active. Cancel anytime.</p>
+    <p class="note">Two homepage spots, S1 and S2. Your labeled card (logo, name, one-line pitch, Visit link) sits under the top 10 leaderboard on desktop and stays in view as visitors scroll; on a phone it runs full width in the feed. Not the same as the $39 Sponsor Rail, which is a strip on every page.</p>
     <p class="note">Site-wide traffic, from the same Cloudflare figures as the Live Audience panel: about 573 visits a day (7-day average), 11,950 visits in the last 30 days, and 2,215 combined X followers.</p>
     <p class="side-slot-note">Our rankings are never paid, and sponsored spots are always labeled.</p>
     <button type="button" class="pkg-preview" data-placement-preview="sidespot_59" aria-haspopup="dialog" aria-controls="placement-lightbox" aria-label="See where the $59/mo Side Spot shows"><picture><source srcset="assets/placement-previews/thumb-homepage.webp" type="image/webp"><img src="assets/placement-previews/thumb-homepage.png" alt="" width="72" height="45" decoding="async"></picture><span class="pkg-preview-copy"><span class="pkg-preview-title">See where it shows</span><span class="pkg-preview-sub">View placement map</span></span><span class="pkg-preview-go" aria-hidden="true">↗</span></button>
     <div class="side-slots">
-      <article class="side-slot open" data-checkout-url="https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E"><div><p class="side-slot-id">S1 · SIDE SPOT</p><p class="side-slot-price">$59/month</p><p class="side-slot-terms">Recurring · cancel anytime</p><p class="side-slot-state"><a class="btn primary" href="#free-form" data-side-slot="S1" data-checkout-href="https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E?client_reference_id=side-s1">Buy</a></p></div><div><p class="side-slot-badge">MONTHLY + FAST-TRACK</p><ul class="side-slot-points"><li>Your logo, name, one-line pitch, and a Visit link to your site</li><li>Homepage only: right column on desktop, under the top 10, pinned while the feed scrolls</li><li>On a phone, the same card runs full width in the homepage feed</li><li>One of only 2 Side Spots on the site</li><li>Fast-Track included once: same-day review plus a 7-day Launch Boost</li><li>$59 a month, recurring. The spot stays yours while the subscription is active. Cancel anytime</li></ul></div></article>
-      <article class="side-slot open" data-checkout-url="https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F"><div><p class="side-slot-id">S2 · SIDE SPOT</p><p class="side-slot-price">$59/month</p><p class="side-slot-terms">Recurring · cancel anytime</p><p class="side-slot-state"><a class="btn primary" href="#free-form" data-side-slot="S2" data-checkout-href="https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F?client_reference_id=side-s2">Buy</a></p></div><div><p class="side-slot-badge">MONTHLY + FAST-TRACK</p><ul class="side-slot-points"><li>Your logo, name, one-line pitch, and a Visit link to your site</li><li>Homepage only: right column on desktop, under the top 10, pinned while the feed scrolls</li><li>On a phone, the same card runs full width in the homepage feed</li><li>One of only 2 Side Spots on the site</li><li>Fast-Track included once: same-day review plus a 7-day Launch Boost</li><li>$59 a month, recurring. The spot stays yours while the subscription is active. Cancel anytime</li></ul></div></article>
+      <article class="side-slot open" data-checkout-url="https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E"><p class="side-slot-badge">MONTHLY + FAST-TRACK</p><div class="side-slot-main"><p class="side-slot-id">S1 · SIDE SPOT</p><p class="side-slot-price">$59/month</p><p class="side-slot-terms">Recurring · cancel anytime</p><p class="side-slot-state"><a class="btn primary" href="#free-form" data-side-slot="S1" data-checkout-href="https://buy.stripe.com/5kQ4gAa5d5hlcxf9zBe7m0E?client_reference_id=side-s1">Buy</a></p></div><ul class="side-slot-points"><li>Your logo, name, one-line pitch, and a Visit link to your site</li><li>Homepage only: right column on desktop, under the top 10, pinned while the feed scrolls</li><li>On a phone, the same card runs full width in the homepage feed</li><li>One of only 2 Side Spots on the site</li><li>Fast-Track included once: same-day review plus a 7-day Launch Boost</li><li>$59 a month, recurring. The spot stays yours while the subscription is active. Cancel anytime</li></ul></article>
+      <article class="side-slot open" data-checkout-url="https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F"><p class="side-slot-badge">MONTHLY + FAST-TRACK</p><div class="side-slot-main"><p class="side-slot-id">S2 · SIDE SPOT</p><p class="side-slot-price">$59/month</p><p class="side-slot-terms">Recurring · cancel anytime</p><p class="side-slot-state"><a class="btn primary" href="#free-form" data-side-slot="S2" data-checkout-href="https://buy.stripe.com/bJe9AUgtBh03gNvdPRe7m0F?client_reference_id=side-s2">Buy</a></p></div><ul class="side-slot-points"><li>Your logo, name, one-line pitch, and a Visit link to your site</li><li>Homepage only: right column on desktop, under the top 10, pinned while the feed scrolls</li><li>On a phone, the same card runs full width in the homepage feed</li><li>One of only 2 Side Spots on the site</li><li>Fast-Track included once: same-day review plus a 7-day Launch Boost</li><li>$59 a month, recurring. The spot stays yours while the subscription is active. Cancel anytime</li></ul></article>
     </div>
     </div>
 <!--side-spots:end-->

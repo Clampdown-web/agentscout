@@ -22,8 +22,15 @@ ANCHOR = '<h2 id="free-form"'
 RAIL_CSS = """    #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#sponsor-rail,#rail-slots{scroll-margin-top:120px}
     #rail-slots{scroll-margin-top:62px;margin-top:36px}
     .rail-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
-    @media(max-width:700px){.rail-slots{grid-template-columns:1fr}}
+    @media(max-width:900px){.rail-slots{grid-template-columns:1fr}}
     .rail-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
+    @media(max-width:600px){
+      .rail-slot{display:flex;flex-direction:column;gap:10px}
+      .rail-slot-right{display:contents}
+      .rail-slot-badge{order:1}
+      .rail-slot-left{order:2}
+      .rail-slot-points{order:3;width:100%}
+    }
     .rail-slot-left{display:flex;flex-direction:column;gap:8px;min-width:0}
     .rail-slot-right{min-width:0}
     .rail-slot-price{margin:0;font-size:22px;font-weight:800;color:var(--text)}
