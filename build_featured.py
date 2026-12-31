@@ -187,6 +187,7 @@ html[data-theme=dark] .fchips li{background:rgba(56,189,248,.14)}
 @media(max-width:800px){
 #featlist.feat-pin .frow,#featlist.feat-pin .frow-1,#featlist.feat-pin .frow-2,#featlist.feat-pin .frow-3{display:flex;flex-wrap:nowrap;overflow-x:auto;overflow-y:hidden;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;gap:12px;max-width:100%;padding:0 0 8px;scroll-padding-inline:0}
 #featlist.feat-pin .fmini{flex:0 0 min(86%,320px);scroll-snap-align:start;max-width:320px}
+#featlist.feat-pin .frow-1 .fmini{flex:1 1 100%;max-width:100%}
 }
 </style>''')
 def mini(x,f,d,tag="li"):
@@ -336,6 +337,7 @@ def pin_new(A):
         else:
             s=s[:i]+html_+s[i:]
     if s!=s0: open(path,"w").write(s)
+RANKED_ANCHOR='<h2 style="font-size:17px;margin:14px 0 8px">Ranked comparison'
 def run():
     A=load()
     home=[a for a in A if "homepage" in a[2] and _home_ok(a[1])]
@@ -350,8 +352,13 @@ def run():
         slug=os.path.basename(p)[:-5]
         if slug=="index": continue
         it=[a for a in A if slug in a[2]]
-        # above the main category list (#cgrid), not a later related-tools grid
-        put(p,block(it,"../").replace('<div class="wrap">','<div>',1) if it else "",'<div class="grid" data-pg id="cgrid')
+        # Top of the page: right under the title and intro, above the ranked comparison, so a
+        # buyer's paid category pin is the first thing visitors see. Falls back to just above
+        # the main category list (#cgrid) on pages without a ranked comparison.
+        cur=open(p).read()
+        cur=re.sub(re.escape(S)+".*?"+re.escape(E),"",cur,flags=re.S)
+        anchor=RANKED_ANCHOR if RANKED_ANCHOR in cur else '<div class="grid" data-pg id="cgrid'
+        put(p,block(it,"../").replace('<div class="wrap">','<div>',1) if it else "",anchor)
     pin_new(A)
     print("featured active:",len(A),"paid homepage:",len(paid_home),"sponsor:",bool(sp))
 if __name__=="__main__": run()
