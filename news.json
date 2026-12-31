@@ -1,5 +1,5 @@
 {
- "updated": "2026-12-30T12:41:01Z",
+ "updated": "2026-12-31T06:00:06Z",
  "sources": [
   "TechCrunch",
   "The Verge",
@@ -8,6 +8,22 @@
   "X"
  ],
  "items": [
+  {
+   "title": "Cube Sandbox 1.0 Plans to Preserve AI Agent Workspaces Between Steps",
+   "source": "Unite.AI",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxPSG5FSW4tbGV5VDNlVGxjZkZpRnpIMnZrektzSjVtQks1Y1V2RzQzeTNrYnNqSGtBYU5lazhvZFdHdm93dUw1bU4zTWduX3R4U3ByLWVQWW9adHZRSGFzTzI4UTVONWszZE9vR29saGRBWWRGRjJ3X3R2SmFNNVQzcEJjOXVJZFloZm9obzUzeV9sa3VW?oc=5",
+   "date": "2026-12-31T05:29:06Z",
+   "tool": "agent",
+   "page": "news/2026/12/cube-sandbox-1-0-plans-to-preserve-ai-agent-workspaces-between-steps.html"
+  },
+  {
+   "title": "Your AI agent just went rogue, and there’s probably no incident plan",
+   "source": "Help Net Security",
+   "url": "https://news.google.com/rss/articles/CBMieEFVX3lxTE96VTNWYng5RVZJbDRmZ1J6NFBaVG1jUDh6MTFhempZUWRFS0ZMVm91R3hFbmJhNFlNeFVkV3k3ZXltbUVWLUM4czlNLUR1TzU4QWY5cmNyb0RFaGlneWhrTy0xUjB3elFjQkNsTGNiRkMyb2JEWTVHSw?oc=5",
+   "date": "2026-12-31T05:00:21Z",
+   "tool": "rogue",
+   "page": "news/2026/12/your-ai-agent-just-went-rogue-and-there-s-probably-no-incident-plan.html"
+  },
   {
    "title": "Mav opens an MCP server for insurance agencies",
    "source": "Mav",
@@ -45,15 +61,6 @@
    "page": "news/2026/12/tabi-connect-brings-freight-pricing-into-claude-and-chatgpt.html"
   },
   {
-   "title": "PostPeer ships agent skills and a hosted social MCP server",
-   "source": "ACCESS Newswire",
-   "url": "https://www.accessnewswire.com/newsroom/en/business-and-professional-services/postpeer-announces-agent-skills-1.2.0-to-help-ai-agents-publish-1565690",
-   "date": "2026-12-29T07:30:00Z",
-   "tool": null,
-   "summary": "PostPeer announced Agent Skills 1.2.0 on December 29 so AI agents can publish, schedule, and manage social posts across connected accounts. The company also offers a hosted MCP server, installable skills, and an API. Supported networks named in the release include X, Instagram, YouTube, TikTok, Facebook, LinkedIn, Threads, Pinterest, Bluesky, and Google Business. Skills can be installed in coding environments such as Claude Code, Cursor, Codex, and Windsurf. A person adds the hosted server to a compatible client and signs in with a PostPeer access key.",
-   "page": "news/2026/12/postpeer-ships-agent-skills-and-a-hosted-social-mcp-server.html"
-  },
-  {
    "title": "OpenAI releases prebuilt agents for CI diagnosis and pull request review",
    "source": "tao.media",
    "url": "https://www.tao.media/openai-releases-three-prebuilt-agents-for-ci-diagnosis-and-pull-request-reviews/",
@@ -61,15 +68,6 @@
    "tool": null,
    "summary": "OpenAI has released three customizable agents in its Agents API beta. One diagnoses a failed continuous integration run, one reviews a pull request, and one checks a code change for security regressions. Each agent uses a model, task instructions, and read-only GitHub tools, and returns a report grounded in logs and source files. The CI agent reads failed job logs, finds the first relevant error, and compares it with earlier runs. It can compare runs, but it cannot retry jobs or change code. The review agent compares a pull request with its merge base and looks for a caller and a test before treating a change as a bug. The security agent checks who can reach changed code and what extra access they could gain. Teams can override the model, instructions, and tools for a session without changing the published template.",
    "page": "news/2026/12/openai-releases-prebuilt-agents-for-ci-diagnosis-and-pull-request.html"
-  },
-  {
-   "title": "Codex Cloud adds live iPhone and iPad app previews",
-   "source": "9to5Mac",
-   "url": "https://9to5mac.com/2026/12/28/codex-cloud-iphone-ipad-app-previews/",
-   "date": "2026-12-28T18:52:00Z",
-   "tool": null,
-   "summary": "OpenAI has added live iPhone and iPad app previews to Codex Cloud. A person can describe an app in ChatGPT on a phone or a computer, try the preview beside the chat, and ask for changes. OpenAI says no Xcode setup is required for the preview. The feature is available to ChatGPT Plus, Pro, and Business users with Codex Cloud access. The preview runs in a browser and supports a subset of SwiftUI. Opening the private preview link does not install the app on the phone. Building, signing, and installing the native app still requires a Mac with Xcode.",
-   "page": "news/2026/12/codex-cloud-adds-live-iphone-and-ipad-app-previews.html"
   },
   {
    "title": "AWS previews Bedrock Managed Agents for OpenAI",

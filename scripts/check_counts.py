@@ -342,7 +342,14 @@ def check_live(origin="https://agentscouthq.com"):
     if not expected["bot_templates"]:
         try:
             hub = _get(origin + "/bot-templates/")
-            expected["bot_templates"] = len(re.findall(r'<li class="bt-row"', hub))
+            rows = len(re.findall(r'<li class="bt-row"', hub))
+            # The hub is split across follow-on pages. Count those rows too.
+            for n in range(2, 12):
+                try:
+                    rows += len(re.findall(r'<li class="bt-row"', _get(origin + f"/bot-templates/page-{n}.html")))
+                except Exception:
+                    break
+            expected["bot_templates"] = rows
         except Exception as exc:
             bad.append(f"counts_sync: could not count live bot templates ({exc})")
     # Free-category total is whatever the free-tools page states next to the free-tool total.

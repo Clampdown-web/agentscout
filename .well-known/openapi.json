@@ -1243,15 +1243,18 @@
          "type": "string"
         },
         "tool": {
-         "type": "null"
-        },
-        "summary": {
-         "type": "string"
+         "type": [
+          "null",
+          "string"
+         ]
         },
         "page": {
          "type": "string"
         },
         "page_url": {
+         "type": "string"
+        },
+        "summary": {
          "type": "string"
         }
        },
@@ -1261,7 +1264,6 @@
         "url",
         "date",
         "tool",
-        "summary",
         "page",
         "page_url"
        ]
