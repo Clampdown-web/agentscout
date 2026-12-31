@@ -708,6 +708,10 @@ html[data-theme=light] .pager input:focus{outline-color:#0369a1}
 .pager .pg-arrow svg{transform:translateY(-0.5px)}
 .pager .pg-jump input{box-sizing:border-box;line-height:1;padding-top:0}
 
+/* Floating scroll buttons sit on top of cards at every checked width, so the
+   homepage leaves them off. The page still scrolls normally. */
+body.home .scrollbtns{display:none}
+
 /* Tablet portrait: one container width and gutter, matching the feed and search. */
 @media (min-width:641px) and (max-width:1099px){
   html body.home.home-v2 .layout,
@@ -772,4 +776,47 @@ html[data-theme=light] .pager input:focus{outline-color:#0369a1}
   html{scroll-padding-top:112px;scroll-padding-bottom:72px}
   body.home.home-v2{padding-bottom:72px}
   html body.home.home-v2 #ask-agentscout{scroll-margin-bottom:72px;padding-bottom:8px}
+}
+
+/* Homepage sections share one gutter, including the footer and newsletter. */
+@media (min-width:641px) and (max-width:1099px){
+  html body.home.home-v2 header.hero>.wrap.hero-v2wrap,
+  html body.home.home-v2 footer.footcols .wrap{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  html body.home.home-v2 #nlblock .nlbox{max-width:none;width:100%}
+}
+@media (min-width:641px) and (max-height:520px){
+  html body.home.home-v2 main#main{padding-left:0!important;padding-right:0!important}
+  html body.home.home-v2 footer.footcols .wrap,
+  html body.home.home-v2 #new-today>.wrap3,
+  html body.home.home-v2 .dirsearch,
+  html body.home.home-v2 main section>.wrap,
+  html body.home.home-v2 .layout{
+    padding-left:16px!important;
+    padding-right:16px!important;
+  }
+  html body.home.home-v2 #nlblock .nlbox{max-width:none;width:100%}
+}
+@media (min-width:1100px){
+  html body.home.home-v2 header.hero>.wrap.hero-v2wrap,
+  html body.home.home-v2 #new-today>.wrap3,
+  html body.home.home-v2 header.hero>.wrap.dirsearch,
+  html body.home.home-v2 .dirsearch,
+  html body.home.home-v2 #about-directory>.wrap,
+  html body.home.home-v2 main section>.wrap,
+  html body.home.home-v2 .wrap:has(.homegen),
+  html body.home.home-v2 .home-later,
+  html body.home.home-v2 .layout,
+  html body.home.home-v2 footer.footcols .wrap{
+    max-width:1280px;
+    width:100%;
+    margin-left:auto;
+    margin-right:auto;
+    padding-left:24px!important;
+    padding-right:24px!important;
+    box-sizing:border-box;
+  }
+  html body.home.home-v2 #nlblock .nlbox{max-width:none;width:100%}
 }

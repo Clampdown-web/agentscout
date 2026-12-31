@@ -24,7 +24,7 @@ RAIL_CSS = """    #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#
     .rail-slots{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin:16px 0}
     @media(max-width:900px){.rail-slots{grid-template-columns:1fr}}
     .rail-slot{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:8px 16px;min-width:0}
-    @media(max-width:600px){
+    @media(max-width:1099px){
       .rail-slot{display:flex;flex-direction:column;gap:10px}
       .rail-slot-right{display:contents}
       .rail-slot-badge{order:1}

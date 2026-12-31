@@ -23,7 +23,7 @@ SIDE_CSS = """    #tier-sidespot{scroll-margin-top:120px;margin-top:28px}
     .side-slot.open .side-slot-main{grid-area:main}
     .side-slot.open .side-slot-badge{grid-area:badge}
     .side-slot.open .side-slot-points{grid-area:points}
-    @media(max-width:600px){
+    @media(max-width:1099px){
       .side-slot.open{display:flex;flex-direction:column;gap:10px}
       .side-slot-points{width:100%}
     }
@@ -39,6 +39,18 @@ SIDE_CSS = """    #tier-sidespot{scroll-margin-top:120px;margin-top:28px}
     .side-slot-note{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
     #side-details{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
     #side-details[hidden]{display:none}
+"""
+
+SUBMIT_LAYOUT_CSS = """    @media(max-width:640px){.pkg-grid{margin-right:0}}
+    @media(min-width:641px) and (max-width:1440px){
+      html body:not(:has(.lb-board)) main.wrap,html body:not(:has(.lb-board)) footer.footcols .wrap{padding-left:24px!important;padding-right:24px!important}
+    }
+    @media(min-width:641px) and (max-height:520px){
+      html body:not(:has(.lb-board)) main.wrap,html body:not(:has(.lb-board)) footer.footcols .wrap{padding-left:24px!important;padding-right:24px!important}
+    }
+    .scrollbtns{display:none}
+    .pkg-grid{align-items:stretch}
+    .pkg-card{height:100%}
 """
 
 
@@ -163,7 +175,15 @@ def refresh():
     cfg = load()
     page = open(PAGE, encoding="utf-8").read()
     if SIDE_CSS.strip() not in page and "</style>" in page:
+        start = page.find("    #tier-sidespot{scroll-margin-top:120px;margin-top:28px}")
+        end = page.find("    #side-details[hidden]{display:none}", start if start >= 0 else 0)
+        if start >= 0 and end > start:
+            end = page.find("\n", end)
+            end = len(page) if end < 0 else end + 1
+            page = page[:start] + page[end:]
         page = page.replace("</style>", SIDE_CSS + "</style>", 1)
+    if SUBMIT_LAYOUT_CSS.strip() not in page and "</style>" in page:
+        page = page.replace("</style>", SUBMIT_LAYOUT_CSS + "</style>", 1)
     block = section_html(cfg)
     if START in page and END in page:
         page = re.sub(re.escape(START) + r".*?" + re.escape(END) + r"\n?", block, page, flags=re.S)

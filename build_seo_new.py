@@ -120,7 +120,7 @@ def answer_blocks(t):
         )
         # Decorative muted loop, not a watch page. Do not emit VideoObject JSON-LD:
         # Search Console reports "Video isn't on a watch page" for the homepage.
-        blk=('<!--sn:home--><section class="band" id="about-directory"><div class="wrap" style="max-width:960px">'
+        blk=('<!--sn:home--><section class="band" id="about-directory"><div class="wrap">'
              + home_vid_html
              + f'<h2 style="font-size:20px;margin:0 0 10px">The AI agent directory, at a glance</h2>'
              f'<p class="quick-answer" style="margin:0 0 10px">AgentScout is a directory of AI agent tools and MCP servers, with links checked every day. It is for builders and teams who want to find coding agents, frameworks, browser agents, and MCP servers in one place.</p>'
