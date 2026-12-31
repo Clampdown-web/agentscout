@@ -57821,7 +57821,7 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-30",
+    "updated": "2026-12-31",
     "sources": [
       "https://decispher.com/"
     ],
@@ -57839,15 +57839,19 @@
     "faq": [
       [
         "Do credits expire?",
-        "No. Unused credits stay until they are spent."
+        "Pack credits never expire. Unused plan credits carry into the next month, up to one month of the plan."
       ],
       [
         "What is free at the start?",
-        "A new account gets 50 credits and does not need a card."
+        "A new workspace gets 400 credits and does not need a card."
+      ],
+      [
+        "What do the monthly plans cost?",
+        "Starter is 19 dollars a month, Team is 59 dollars a month for the first 6 months and then 69 dollars a month, and Scale is 229 dollars a month. Every plan includes unlimited people."
       ]
     ],
     "facts": {
-      "checked": "2026-12-30"
+      "checked": "2026-12-31"
     }
   },
   "agent-services": {

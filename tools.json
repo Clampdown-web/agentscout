@@ -184638,8 +184638,8 @@
     "pricing": "Freemium",
     "audience": "builders",
     "audience_detail": "Engineering teams that want coding agents to know why a decision was made.",
-    "description": "Decispher collects decisions from Slack, pull requests, and Jira so developers and coding agents can see why the code is the way it is. Agents can ask for the context behind a file, and a memory layer can carry a team's working rules into later sessions. New accounts get 50 free credits with no card. Credit packs start at 9 dollars for 100 credits.",
-    "pricing_detail": "New accounts get 50 free credits. Starter is 9 dollars for 100 credits, Growth is 39 dollars for 500, Scale is 129 dollars for 2,000, and Enterprise is 499 dollars for 10,000. Credits never expire. Checked 30 Dec 2026.",
+    "description": "Decispher collects decisions from Slack, pull requests, and Jira so developers and coding agents can see why the code is the way it is. Agents can ask for the context behind a file, and a memory layer can carry a team's working rules into later sessions. A new workspace starts with 400 free credits and does not need a card. Monthly plans start at 19 dollars, and every plan includes unlimited people.",
+    "pricing_detail": "A new workspace gets 400 free credits and does not need a card. Starter is 19 dollars a month for 300 credits. Team is 59 dollars a month for the first 6 months, then 69 dollars a month, for 1,200 credits. Scale is 229 dollars a month for 4,800 credits. Every plan includes unlimited people. Yearly billing is 15 percent off. Top-up packs are 19 dollars for 250 credits, 69 dollars for 1,000 credits, and 229 dollars for 4,000 credits. Pack credits never expire, and unused plan credits carry over for one month. Checked 31 Dec 2026.",
     "use_cases": [
       "write code",
       "connect tools via MCP",
