@@ -47055,7 +47055,7 @@
    "slug": "orke",
    "url": "https://orke.bomtobe.com/en/",
    "website": "https://orke.bomtobe.com/en/",
-   "github": "https://github.com/bomtobe-hgkim/orke-mac",
+   "github": "",
    "category": "coding",
    "description": "BOMTOBE's free desktop workspace for Claude Code, Codex and other coding agents: terminal sessions, an in-app browser the agent can use, a Git review window and scheduled AI employees.",
    "key_features": [
@@ -50132,9 +50132,9 @@
   {
    "name": "Mochi",
    "slug": "mochi",
-   "url": "https://github.com/genmoai/mochi",
-   "website": "https://github.com/genmoai/mochi",
-   "github": "https://github.com/genmoai/mochi",
+   "url": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
+   "website": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
+   "github": "https://www.genmo.ai/blog/mochi-1-a-new-sota-in-open-text-to-video",
    "category": "video generation",
    "description": "Genmo's open video generation model.",
    "key_features": [
@@ -51962,9 +51962,9 @@
   {
    "name": "ACE-Step",
    "slug": "ace-step",
-   "url": "https://github.com/ace-step/ACE-Step",
-   "website": "https://ace-step.github.io/",
-   "github": "https://github.com/ace-step/ACE-Step",
+   "url": "https://github.com/ACE-Music/ACE-Step",
+   "website": "https://github.com/ACE-Music/ACE-Step",
+   "github": "https://github.com/ACE-Music/ACE-Step",
    "category": "music production",
    "description": "Open music generation foundation model for fast full-song generation and editing.",
    "key_features": [
@@ -76643,7 +76643,7 @@
    "slug": "midplane",
    "url": "https://midplane.ai/",
    "website": "https://midplane.ai/",
-   "github": "https://github.com/midplaneai/midplane",
+   "github": "",
    "category": "security & governance",
    "description": "YC-backed MCP gateway between AI assistants and Postgres that checks every SQL statement against your policy, blocks unfiltered writes, masks sensitive fields, asks for human approval and logs everything inside your network.",
    "key_features": [
@@ -98440,7 +98440,7 @@
    "slug": "flowelement",
    "url": "https://flowelement.ai/",
    "website": "https://flowelement.ai/",
-   "github": "https://github.com/FlowElement-xinliuyuansu/m_flow",
+   "github": "",
    "category": "memory & RAG",
    "description": "FlowElement is a bio-inspired cognitive memory engine that gives agents episodic memory, knowledge graphs and reasoning over lasting context.",
    "key_features": [
@@ -110746,7 +110746,7 @@
    "slug": "siclaw",
    "url": "https://siclaw.ai/",
    "website": "https://siclaw.ai/",
-   "github": "https://github.com/scitix/siclaw",
+   "github": "",
    "category": "security & governance",
    "description": "Siclaw is an open-source agent project that helps builders handle SRE platform — read-only infrastructure diagnostics with deep investigation, security governance.",
    "key_features": [
@@ -112753,7 +112753,7 @@
    "slug": "oya-browser",
    "url": "https://oyabrowser.com/",
    "website": "https://oyabrowser.com/",
-   "github": "https://github.com/OyadotAI/oya-browser",
+   "github": "https://github.com/oya-browser/oya-browser",
    "category": "MCP servers",
    "description": "Oya Browser is an MCP server that gives agents a way to handle real Chrome for agents.",
    "key_features": [
@@ -125705,7 +125705,7 @@
    "slug": "sciagent-skills",
    "url": "https://omicshorizon.ai/en/",
    "website": "https://omicshorizon.ai/en/",
-   "github": "https://github.com/jaechang-hits/SciAgent-Skills",
+   "github": "",
    "category": "frameworks",
    "description": "SciAgent Skills is an open-source agent project that helps builders handle 197 bioinformatics & life science skills for Claude Code and AI agents.",
    "key_features": [
@@ -138102,8 +138102,8 @@
   {
    "name": "XActions",
    "slug": "xactions",
-   "url": "https://xactions.app/features",
-   "website": "https://xactions.app/features",
+   "url": "https://xactions.app/",
+   "website": "https://xactions.app/",
    "github": "https://github.com/nirholas/XActions",
    "category": "MCP servers",
    "description": "XActions is an MCP server that gives agents a way to handle x/Twitter automation MCP: scrape, post, schedule, analyze, engage.",
@@ -139992,7 +139992,7 @@
    "slug": "notebooklm-mcp",
    "url": "https://notebooklm.roomi-fields.com/",
    "website": "https://notebooklm.roomi-fields.com/",
-   "github": "https://github.com/roomi-fields/notebooklm-mcp",
+   "github": "",
    "category": "MCP servers",
    "description": "NotebookLM MCP is an MCP server that gives agents a way to handle google Gemini Notebook (ex NotebookLM) over MCP + a local REST API.",
    "key_features": [
@@ -155827,7 +155827,7 @@
    "slug": "animeapi",
    "url": "https://animeapi.ai/docs/mcp",
    "website": "https://animeapi.ai/docs/mcp",
-   "github": "https://github.com/animeapi-ai/animeapi-mcp",
+   "github": "",
    "category": "MCP servers",
    "description": "Anime image and video generation from $0.003 per image. Pay as you go, no subscription.",
    "key_features": [
@@ -232975,7 +232975,7 @@
    "slug": "aipass",
    "url": "https://aipass.ai/",
    "website": "https://aipass.ai/",
-   "github": "https://github.com/AIOSAI/AIPass",
+   "github": "",
    "category": "frameworks",
    "description": "Persistent Agent Workspace — AI agents that remember, collaborate, and never start from zero.",
    "key_features": [
@@ -253879,7 +253879,7 @@
    "slug": "openany",
    "url": "https://openany.si/",
    "website": "https://openany.si/",
-   "github": "https://github.com/openanysi/openany-mcp",
+   "github": "",
    "category": "MCP servers",
    "description": "OpenAny is a pay-as-you-go marketplace where an agent can call models, APIs, skills and data, including through one MCP connection. Browsing, documentation, registration and creating an API key are free. Calls are billed from prepaid credits at the rate published on each listing, and a free account does not include free calls. New email accounts receive $0.10 in credits after verification, once per account, while that offer lasts. You can add credits by card, USDC or x402. No monthly subscription is required.",
    "key_features": [
@@ -255604,7 +255604,7 @@
    "slug": "open-agent-api",
    "url": "https://openagentapi.pages.dev/en/",
    "website": "https://openagentapi.pages.dev/en/",
-   "github": "https://github.com/jiangxingfan1-coder/Open-Agent-API",
+   "github": "https://github.com/starfans0125/Open-Agent-API",
    "category": "agent infra",
    "description": "Open Agent API is a self-hosted, Apache-2.0 server that runs an agent with tools, project memory, and permission limits, then returns one task per request. Official OpenAI, Claude, and Gemini clients can point at it with a base address and a key. The English page does not list a hosted price.",
    "key_features": [
@@ -269930,7 +269930,7 @@
    "slug": "kosha-search",
    "url": "https://getkosha.dev",
    "website": "https://getkosha.dev",
-   "github": "https://github.com/decover-tech/kosha",
+   "github": "https://github.com/kosha-search/kosha",
    "category": "memory & RAG",
    "description": "Kosha is an open-source search engine written in Rust that keeps its data in S3-compatible object storage. It offers keyword, vector and hybrid search behind an API shaped like Elasticsearch, and DecoverAI built it to replace Elasticsearch. Durable index segments live in object storage, local disks act as a cache, and query nodes can be replaced by warming another cache. Idle data costs only storage space rather than a running server. Coding agents such as Claude Code and Codex can connect to the managed Kosha Cloud with one command.",
    "key_features": [
