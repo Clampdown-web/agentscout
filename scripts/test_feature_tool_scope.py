@@ -62,6 +62,22 @@ class FeatureToolScopeTest(unittest.TestCase):
         self.assertEqual(rows[0]["scope"], ["homepage", "new", "mcp-servers"])
         self.assertEqual(rows[0]["amount"], 99)
 
+    def test_bundled_39_and_59_stay_on_fast_track_scope(self):
+        repo = os.getcwd()
+        self.addCleanup(lambda: os.chdir(repo))
+        for amount, slug in ((39, "rail-boost"), (59, "side-boost")):
+            tmp = tempfile.TemporaryDirectory()
+            self.addCleanup(tmp.cleanup)
+            os.chdir(tmp.name)
+            json.dump([{"slug": slug, "category": "MCP servers"}], open("tools.json", "w"))
+            json.dump([], open("featured.json", "w"))
+            with mock.patch("subprocess.run"):
+                feature_tool.main(["add", slug, "--reason=paid", f"--amount={amount}"])
+            rows = json.load(open("featured.json"))
+            self.assertEqual(rows[0]["scope"], ["new", "mcp-servers"])
+            self.assertEqual(rows[0]["amount"], amount)
+            os.chdir(repo)
+
 
 if __name__ == "__main__":
     unittest.main()

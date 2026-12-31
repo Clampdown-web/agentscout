@@ -48,7 +48,7 @@ Catalog last checked: 2026-12-29 (Pacific)
 - [llms-full.txt](https://agentscouthq.com/llms-full.txt): single-file Markdown context with category comparison tables and all 3,334 link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)
 - [api/tools.json](https://agentscouthq.com/api/tools.json): full catalog with counts and check date
 - [tools.json](https://agentscouthq.com/tools.json): same tools in the site's internal format
-- [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $59/mo, $99) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
+- [api/products.json](https://agentscouthq.com/api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $39/mo, $49, $59/mo, $99) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json](https://agentscouthq.com/.well-known/acp.json))
 - [.well-known/ai-plugin.json](https://agentscouthq.com/.well-known/ai-plugin.json): AI plugin manifest with prompt-engineered model instructions
 - [openapi.json](https://agentscouthq.com/openapi.json) & [openapi.yaml](https://agentscouthq.com/openapi.yaml): OpenAPI 3.1 JSON & YAML descriptions of the feeds under /api/ (also at [.well-known/openapi.json](https://agentscouthq.com/.well-known/openapi.json) and [.well-known/openapi.yaml](https://agentscouthq.com/.well-known/openapi.yaml))
 - [manifest.json](https://agentscouthq.com/manifest.json): Web app brand manifest with icons and theme colors

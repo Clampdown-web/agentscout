@@ -80,6 +80,8 @@ def placement_lightbox_html():
         '<div class="plb-tabs" role="tablist" aria-label="Placement maps" hidden>'
         '<button type="button" class="plb-tab" role="tab" id="plb-tab-home" data-map="home" '
         'aria-controls="plb-panel" aria-selected="true">Homepage</button>'
+        '<button type="button" class="plb-tab" role="tab" id="plb-tab-phone" data-map="homePhone" '
+        'aria-controls="plb-panel" aria-selected="false" tabindex="-1" hidden>Phone homepage</button>'
         '<button type="button" class="plb-tab" role="tab" id="plb-tab-latest" data-map="latest" '
         'aria-controls="plb-panel" aria-selected="false" tabindex="-1">Latest tools &amp; category page</button>'
         '</div>'
@@ -88,7 +90,7 @@ def placement_lightbox_html():
         '</div>'
         '<p class="plb-note">Each red outline marks a paid placement. Close the preview to return to the same package.</p>'
         '</div></div>'
-        '<script defer src="placement-preview.js"></script>'
+        '<script defer src="placement-preview.js?v=20261231b"></script>'
     )
 
 
@@ -194,7 +196,7 @@ def packages_grid(t, m=None, on_submit=False):
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Same-day priority review:</b> Skip the 30-day queue and go live in our very next batch today</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>7-day featured launch pin:</b> Latest tools (<a href="new.html">/new.html</a>) + category Featured pin for 7 full days</span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Full profile enrichment:</b> Custom FAQ Page schema + pros/cons &amp; pricing breakdown written from your docs</span></li>
-          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Launch post on X:</b> Dedicated launch post on <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> and <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> with a branded launch visual or product artwork alongside your launch threads</span></li>
+          <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>Launch post on X:</b> Dedicated launch post on <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> and <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> with a branded launch visual or product artwork </span></li>
           <li><span class="pkg-chk pkg-chk-fast">⚡</span><span><b>{FAST_TRACK_INDEX_LINE}</b></span></li>
         </ul>
       </div>
@@ -209,16 +211,16 @@ def packages_grid(t, m=None, on_submit=False):
     <div class="pkg-card pkg-featured" id="tier-category-pin" data-pkg-card="featured_49">
       <div>
         <div class="pkg-top">
-          <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg>★ MOST POPULAR · BEST VALUE · $49 ONE-TIME</span>
+          <span class="pkg-chip"><svg class="npico" aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="14" height="14"><path fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" d="M12 2l2.4 7.2H22l-6 4.6 2.3 7.2L12 16.5 5.7 21l2.3-7.2-6-4.6h7.6z"/></svg>★ BEST VALUE · $49 ONE-TIME</span>
         </div>
         <h3>30-Day Category Pin + Sponsored SEO/AEO Placement</h3>
         <div class="pkg-price"><span class="pkg-amt">$49</span><span class="pkg-per">one-time · 30-day pin + labeled Sponsored spot</span></div>
         <p class="pkg-sub">4x+ longer category pin for $34 more — while other directories charge $49 for 5-day boosts.</p>
         <ul class="pkg-list">
-          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Everything in $15 Fast-Track, upgraded to 30 days:</b> Full <b>30-day</b> top category pin + homepage Featured Makers strip</span></li>
+          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Everything in $15 Fast-Track, with the pin upgraded to 30 days:</b> Full <b>30-day</b> top category pin + Featured block below the New today feed</span></li>
           <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Labeled Sponsored spot:</b> a labeled Sponsored spot on related <a href="best/">/best/</a> and <a href="compare/">/compare/</a> pages, kept separate from our rankings</span></li>
           <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Labeled sponsored entry:</b> a labeled sponsored entry in our AI feeds and MCP search (<code style="font-size:12.5px">com.agentscouthq/directory</code>). Our rankings are never paid, and sponsored spots are always labeled.</span></li>
-          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Dual X spotlight + Newsletter:</b> Dedicated spotlight across <b>both</b> <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> &amp; <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> (<span data-live-x-followers>{fmt(m["x_combined_followers"])}</span> combined followers) + Wednesday newsletter highlight</span></li>
+          <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Dual X spotlight + Newsletter:</b> Dedicated spotlight across <b>both</b> <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> &amp; <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> (<span data-live-x-followers>{fmt(m["x_combined_followers"])}</span> combined followers) + Wednesday highlight in <a href="newsletter.html">AgentScout Weekly</a></span></li>
         </ul>
       </div>
       <div class="pkg-foot">
@@ -239,7 +241,7 @@ def packages_grid(t, m=None, on_submit=False):
         <p class="pkg-sub">Own the exclusive sitewide top sponsor banner across every page on AgentScout plus the #1 newsletter slot.</p>
         <ul class="pkg-list">
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Everything in $49 Category Pin included:</b> Full 30-day category pin + a labeled Sponsored spot on related <code style="font-size:12.5px">/best/</code> &amp; <code style="font-size:12.5px">/compare/</code> pages</span></li>
-          <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>7-day Sitewide Top Sponsor Bar:</b> Exclusive banner across all <b data-live-pages>{fmt(__import__("build_counts").exact_pages(m["indexed_pages_count"]))}</b> pages + homepage <code style="font-size:12.5px">#makers</code> showcase</span></li>
+          <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>7-day Sitewide Top Sponsor Bar:</b> Exclusive banner across all <b data-live-pages>{fmt(__import__("build_counts").exact_pages(m["indexed_pages_count"]))}</b> pages + one Sponsored card between the hero and New today on the homepage</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>Newsletter #1 Top Slot:</b> Primary “Sponsored by” banner (logo, pitch &amp; CTA) at the top of Wednesday&#x27;s <a href="newsletter.html">AgentScout Weekly</a> (first-come, first-served — if booked, you still get everything else plus the next available top-10 Coming in Hot spot, like #2 or #3)</span></li>
           <li><span class="pkg-chk pkg-chk-vip">🔥</span><span><b>2x X Spotlight Threads:</b> Launch-day + weekend spotlight across <a href="{X_CLAMPDOWN}" target="_blank" rel="noopener noreferrer"><b>@clampdown19</b></a> &amp; <a href="{X_AGENTSCOUT}" target="_blank" rel="noopener noreferrer"><b>@AgentScoutHQ</b></a> (<span data-live-x-followers>{fmt(m["x_combined_followers"])}</span> combined reach)</span></li>
         </ul>

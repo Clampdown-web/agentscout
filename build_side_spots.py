@@ -25,7 +25,8 @@ SIDE_CSS = """    #tier-sidespot{scroll-margin-top:120px;margin-top:28px}
     .side-slot-name{margin:0;display:flex;align-items:center;gap:8px;font-weight:700;color:var(--text)}
     .side-slot-name img{width:20px;height:20px;border-radius:4px}
     .side-slot-state{margin:4px 0 0}
-    .side-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#0ea5e9;border:1px solid #0ea5e9;border-radius:999px;padding:2px 8px;margin:0 0 8px}
+    .side-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#0369a1;border:1px solid #0ea5e9;border-radius:999px;padding:2px 8px;margin:0 0 8px}
+    html[data-theme=dark] .side-slot-badge{color:#7dd3fc}
     .side-slot-points{margin:0;padding-left:16px;color:var(--muted);font-size:13px;line-height:1.5}
     .side-slot-note{margin:12px 0 0;color:var(--muted);font-size:13.5px;line-height:1.45}
     #side-details{margin:0 0 16px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--card)}
@@ -78,7 +79,7 @@ def audience_figures():
 def audience_sentence():
     avg, visits_30, combined = audience_figures()
     return (
-        f"Homepage audience, from the same Cloudflare figures as the Live Audience panel: "
+        f"Site-wide traffic, from the same Cloudflare figures as the Live Audience panel: "
         f"about {avg:,} visits a day (7-day average), {visits_30:,} visits in the last 30 days, "
         f"and {combined:,} combined X followers."
     )

@@ -28,7 +28,8 @@ RAIL_CSS = """    #tier-free,#tier-fast-track,#tier-category-pin,#tier-sponsor,#
     .rail-slot-right{min-width:0}
     .rail-slot-price{margin:0;font-size:22px;font-weight:800;color:var(--text)}
     .rail-slot-terms{margin:0;color:var(--muted);font-size:13px}
-    .rail-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#0ea5e9;border:1px solid #0ea5e9;border-radius:999px;padding:2px 8px;margin:0 0 8px}
+    .rail-slot-badge{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.05em;color:#0369a1;border:1px solid #0ea5e9;border-radius:999px;padding:2px 8px;margin:0 0 8px}
+    html[data-theme=dark] .rail-slot-badge{color:#7dd3fc}
     .rail-slot-points{margin:0;padding-left:16px;color:var(--muted);font-size:13px;line-height:1.5}
     .rail-callout{background:rgba(56,189,248,.12);border:1px solid rgba(56,189,248,.45);border-radius:12px;padding:12px 14px;margin:14px 0;color:var(--text)}
     .rail-slot-id{margin:0;font-size:12px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;color:var(--muted)}
@@ -166,7 +167,7 @@ def disclosure_html():
     """Sponsored-slot disclosure shown on the dedicated ad-policy page."""
     return (
         '      <p class="note"><em>Slots are clearly labeled as sponsored and never affect organic directory rankings or review scores. '
-        'By checking out, you agree to the Sponsor Rail Ad Policy on this page. '
+        'By checking out for a Sponsor Rail slot or a Homepage Side Spot, you agree to the Sponsor Rail Ad Policy on this page. '
         'EU and UK buyers: paying starts delivery right away, which ends the 14-day cancellation right.</em></p>'
     )
 
@@ -175,7 +176,7 @@ def policy_html():
     """Owner-approved AgentScout Sponsor Rail Ad Policy (Dec 24, 2026)."""
     return f"""    <div class="rail-policy" id="sponsor-ad-policy">
       <h3>AgentScout Sponsor Rail Ad Policy</h3>
-      <p>This policy applies to AgentScout's 6 fixed sitewide Sponsor Rail Slots (<code>T1</code>–<code>T3</code> Top Rail and <code>B1</code>–<code>B3</code> Bottom Rail). It is written in plain language so you know exactly what we approve, what we reject, and how billing works.</p>
+      <p>This policy applies to AgentScout's Sponsor Rail slots ($39/month, six slots: <code>T1</code>–<code>T3</code> Top Rail and <code>B1</code>–<code>B3</code> Bottom Rail) and Homepage Side Spots ($59/month, two spots, S1 and S2). It is written in plain language so you know exactly what we approve, what we reject, and how billing works.</p>
       <h4>1. What Sponsors Can &amp; Can't Say (Rail Labels &amp; Linked Pages)</h4>
       <p><b>Rail Labels &amp; Icons</b></p>
       <ul>
@@ -193,11 +194,11 @@ def policy_html():
       </ul>
       <p><b>Disclosure &amp; Editorial Independence</b></p>
       <ul>
-        <li>Every Sponsor Rail slot is clearly labeled as sponsored and uses <code>rel="sponsored noopener"</code> on the outbound link.</li>
+        <li>Every Sponsor Rail slot and Homepage Side Spot is clearly labeled as sponsored and uses <code>rel="sponsored noopener"</code> on the outbound link.</li>
         <li>Paid placements never influence organic directory rankings, <code>/best/</code> or <code>/compare/</code> editorial inclusion, or review scores.</li>
       </ul>
       <h4>2. Prohibited Content</h4>
-      <p>AgentScout is an independent directory for AI builders, developers, and teams. We do not accept Sponsor Rail placements promoting:</p>
+      <p>AgentScout is an independent directory for AI builders, developers, and teams. We do not accept Sponsor Rail placements or Homepage Side Spot placements promoting:</p>
       <ul>
         <li><b>Illegal, regulated, or harmful goods and services:</b> Anything unlawful under applicable law, including weapons, illicit drugs, counterfeit goods, or services designed to facilitate harm or fraud.</li>
         <li><b>Adult or NSFW content:</b> Pornography, explicit AI companion/NSFW generators, or adult-only services.</li>
@@ -208,9 +209,10 @@ def policy_html():
         <li><b>Non-AI spam and link farms:</b> Parked domains, SEO link farms, thin affiliate wrappers, or unrelated sites with no genuine relevance to AI tools, MCP servers, or software builders.</li>
       </ul>
       <p><b>Enforcement:</b> The AgentScout Team reserves the right to reject any submission before launch—or remove an active slot at any time—if it violates this policy, changes its landing page to prohibited content after approval, or otherwise degrades reader trust.</p>
-      <h4>3. Billing, Cancellation &amp; Refund Terms ($39/Month Recurring Slots)</h4>
+      <h4>3. Billing, Cancellation &amp; Refund Terms ($39/Month Sponsor Rail Slots and $59/Month Homepage Side Spots)</h4>
+      <p>The same billing, cancellation, and refund rules apply to Homepage Side Spots at $59/month.</p>
       <ul>
-        <li><b>Recurring billing:</b> Each Sponsor Rail slot is a <b>$39/month</b> recurring subscription billed automatically via Stripe Checkout on your monthly renewal date.</li>
+        <li><b>Recurring billing:</b> Each Sponsor Rail slot is a <b>$39/month</b> recurring subscription billed automatically via Stripe Checkout on your monthly renewal date. Each Homepage Side Spot is a <b>$59/month</b> recurring subscription, billed the same way.</li>
         <li><b>Cancel anytime:</b> You can cancel before your next renewal date through the <b>Stripe Customer Portal</b> (linked in your receipt email) or by emailing {MAIL}. When you cancel, your slot stays live through the end of your current paid billing period and will not renew.</li>
         <li><b>No partial-month or prorated refunds:</b> Once a billing cycle starts and your slot goes live, we do not issue partial-month or prorated refunds.</li>
         <li><b>When we issue a full refund:</b> You receive a <b>100% full refund</b> only if:

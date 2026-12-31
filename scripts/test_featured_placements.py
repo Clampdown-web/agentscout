@@ -116,6 +116,17 @@ class FeaturedPlacementTest(unittest.TestCase):
         self.assertFalse(build_featured._home_ok({"paid": True, "amount": 15}))
         self.assertTrue(build_featured._home_ok({"paid": True, "amount": 49}))
         self.assertTrue(build_featured._home_ok({"paid": True, "amount": 99}))
+        self.assertFalse(build_featured._home_ok({"paid": True, "amount": 39}))
+        self.assertFalse(build_featured._home_ok({"paid": True, "amount": 59}))
+        tool = _tool("alpha-mcp", "Alpha MCP")
+        self.assertEqual(
+            build_featured._default_scope(tool, {"paid": True, "amount": 39}),
+            ["new", "mcp-servers"],
+        )
+        self.assertEqual(
+            build_featured._default_scope(tool, {"paid": True, "amount": 59}),
+            ["new", "mcp-servers"],
+        )
 
     def test_three_fast_tracks_render_on_new_and_category_not_homepage(self):
         self._write_featured([

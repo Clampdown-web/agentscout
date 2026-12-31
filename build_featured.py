@@ -61,12 +61,12 @@ def _default_scope(x,f):
     $49 / $99 paid placements also include Latest tools, because both tiers
     include everything in Fast-Track. Unpaid editorial keeps homepage + category."""
     cat=build_extras.catslug(x["category"])
-    if f.get("paid") and _amount(f)<49: return ["new",cat]
-    if f.get("paid") and _amount(f)>=49: return ["homepage","new",cat]
+    if f.get("paid") and _amount(f) in (49, 99): return ["homepage","new",cat]
+    if f.get("paid"): return ["new",cat]
     return ["homepage",cat]
 def _home_ok(f):
     """Homepage Featured Makers is reserved for $49 and $99 paid placements."""
-    return bool(f.get("paid")) and _amount(f)>=49
+    return bool(f.get("paid")) and _amount(f) in (49, 99)
 def _new_ok(f,scope):
     """Latest tools pin: explicit "new" scope, a paid Fast-Track under $49,
     or a $49 / $99 paid placement (those tiers include Fast-Track)."""
@@ -155,8 +155,8 @@ STYLE=('''<style>
 .fmini-lg .fmini-a{padding:12px 14px;min-height:48px}.fmini-lg .fmini-name{font-size:15px}
 .spon-lg{padding:18px 20px}.spon-lg img{width:56px;height:56px}.spon-lg .spon-name{font-size:17px}
 .spon-xl{padding:20px 22px}.spon-xl img{width:64px;height:64px}.spon-xl .spon-name{font-size:18px}
-html[data-theme=dark] body.home #featlist.hsec{background:#0d1222;border-color:rgba(56,189,248,.5)}
-html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:#070a14;border-color:rgba(56,189,248,.4)}
+html[data-theme=dark] body.home #featlist.hsec{background:var(--card);border-color:var(--line)}
+html[data-theme=dark] .fmini,html[data-theme=dark] .fall-list a,html[data-theme=dark] .spon{background:var(--card);border-color:var(--line)}
 /* Big Fast-Track card: 56px logo, full 2-line pitch, fact chips, two buttons. */
 .frow{grid-template-columns:repeat(2,minmax(0,1fr))}
 .frow-1{grid-template-columns:minmax(0,1fr)}

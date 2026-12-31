@@ -175,6 +175,8 @@ assert ".rail-slot{background:#171A22" not in page and "color:#E8EAF0" not in ra
 assert "Draft for" not in page and "Owner Review Notes" not in page
 refunds = open("refunds.html").read()
 assert refunds.count("$39/month recurring Sponsor Rail Slots") == 2
+assert refunds.count("Homepage Side Spots") >= 2
+assert refunds.count("The Sponsor Rail Ad Policy also applies to Side Spots.") == 2
 assert "After it starts, the refund is prorated for the time left" in refunds
 assert refunds.count('href="ad-policy.html"') == 2
 assert "submit.html#sponsor-ad-policy" not in refunds
@@ -186,7 +188,8 @@ for needle in ['<title>Sponsor Rail Ad Policy · AgentScout</title>',
                "AgentScout Sponsor Rail Ad Policy",
                "1. What Sponsors Can &amp; Can't Say",
                "2. Prohibited Content",
-               "3. Billing, Cancellation &amp; Refund Terms ($39/Month Recurring Slots)",
+               "3. Billing, Cancellation &amp; Refund Terms ($39/Month Sponsor Rail Slots and $59/Month Homepage Side Spots)",
+               "The same billing, cancellation, and refund rules apply to Homepage Side Spots at $59/month.",
                "No partial-month or prorated refunds",
                "$39/month",
                'href="refunds.html"',

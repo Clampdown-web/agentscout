@@ -156,8 +156,8 @@ def pages(t):
             "cat_label": "Directory Listings",
             "badge": "For AI Tool Makers & Founders",
             "color": "#ec4899",
-            "title": "For Tool Makers: How to List Your AI Tool or MCP Server in the Directory ($0 / $15 / $49 / $59/mo / $99)",
-            "summary": "Walkthrough of AgentScout's 5 Directory Listing packages for tool makers: from the $0 Free Forever Community Listing to same-day $15 Fast-Track, $49 30-Day Category Pin + Sponsored SEO/AEO Placement, $59/month Homepage Side Spot + Fast-Track (2 spots), and $99 1-Week Sitewide Sponsor.",
+            "title": "For Tool Makers: How to List Your AI Tool or MCP Server in the Directory ($0 / $15 / $39/mo / $49 / $59/mo / $99)",
+            "summary": "Walkthrough of AgentScout's 6 Directory Listing packages for tool makers: from the $0 Free Forever Community Listing to same-day $15 Fast-Track, $39/month Sponsor Rail, $49 30-Day Category Pin + Sponsored SEO/AEO Placement, $59/month Homepage Side Spot + Fast-Track (2 spots), and $99 1-Week Sitewide Sponsor.",
             "video": "../assets/animations/agentscout-sponsor-placements.mp4",
             "poster": "../assets/animations/agentscout-sponsor-placements-poster.webp",
             "video_url": f"{B}assets/animations/agentscout-sponsor-placements.mp4",
@@ -245,7 +245,7 @@ def pages(t):
     faq = [
         ("Are all video guides and walkthroughs on this page free?", "Yes. Every walkthrough video, copy-paste MCP snippet, and browser calculator on AgentScout is 100% free with no sign-up required."),
         ("How do I connect AgentScout to Claude Code, Cursor, or VS Code?", "Run claude mcp add --transport http agentscout https://mcp.agentscouthq.com/mcp in your terminal, or add https://mcp.agentscouthq.com/mcp to your mcp.json file. No API key is needed."),
-        ("What is the difference between Pre-Trained Pro Bots ($39–$149) / 25 AI Agent Packs ($35–$349) and Directory Listing Packages ($0 / $15 / $49 / $59/mo / $99)?", "Pre-Trained Pro Bots and 25 AI Agent Packs (on /bot-store/ and /bot-templates/) are downloadable agent configurations (with README-QUICKSTART.md, setup_workspace.py, SYSTEM.md, cron routines, Python CLI scripts, and native files for Grok Bot, Claude Code, Cursor, OpenAI Codex & Lovable) that you buy to run your own business: 4 Flagship Pro Bots ($39 / $59 / $59 / $69 or $149 4-Bot Bundle) and 25 role-specific AI Agent Packs ($35 single, $119 for 5, or $349 for all 25). Directory Listing Packages (on /submit.html) are for AI tool makers who want to list and promote their own software product inside the AgentScout directory ($0 Free, $15 Fast-Track, $49 30-Day Category Pin, $59/month Side Spot, or $99 1-Week Sitewide Sponsor)."),
+        ("What is the difference between Pre-Trained Pro Bots ($39–$149) / 25 AI Agent Packs ($35–$349) and Directory Listing Packages ($0 / $15 / $39/mo / $49 / $59/mo / $99)?", "Pre-Trained Pro Bots and 25 AI Agent Packs (on /bot-store/ and /bot-templates/) are downloadable agent configurations (with README-QUICKSTART.md, setup_workspace.py, SYSTEM.md, cron routines, Python CLI scripts, and native files for Grok Bot, Claude Code, Cursor, OpenAI Codex & Lovable) that you buy to run your own business: 4 Flagship Pro Bots ($39 / $59 / $59 / $69 or $149 4-Bot Bundle) and 25 role-specific AI Agent Packs ($35 single, $119 for 5, or $349 for all 25). Directory Listing Packages (on /submit.html) are for AI tool makers who want to list and promote their own software product inside the AgentScout directory ($0 Free, $15 Fast-Track, $49 30-Day Category Pin, $59/month Side Spot, or $99 1-Week Sitewide Sponsor)."),
         ("How often are the tools and metrics in these guides updated?", f"Every day at 7:00 AM PT. All {n_tools:,} tools and {n_mcp:,} MCP servers are link-checked and synced with live GitHub star counts daily."),
     ]
 
