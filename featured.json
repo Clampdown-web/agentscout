@@ -1,50 +1,69 @@
 [
-  {
-    "slug": "kurodyne",
-    "reason": "paid",
-    "since": "2026-11-27",
-    "paid": true,
-    "expires": "2026-12-04",
-    "scope": [
-      "homepage",
-      "mcp-servers"
-    ],
-    "note": "$15 Fast-Track + 7-Day Launch Boost, Stripe pi_3UgR9dKVzDFIUga81hPHhL2v (Nov 27, 2026). Shows Nov 27 through Dec 4 PT."
-  },
-  {
-    "slug": "staticbox",
-    "reason": "paid",
-    "since": "2026-12-15",
-    "paid": true,
-    "expires": "2026-12-22",
-    "scope": [
-      "homepage",
-      "mcp-servers"
-    ],
-    "note": "$15 Fast-Track + 7-Day Launch Boost (Dec 15, 2026). Shows Dec 15 through Dec 22 PT.",
-    "featured_pitch": "Keeps Chrome running on a real US home connection. Tabs survive client restarts.",
-    "featured_facts": [
-      "7 days free, no card",
-      "then $5/mo",
-      "Browser for AI agents"
-    ]
-  },
-  {
-    "slug": "testmu-embody",
-    "reason": "paid",
-    "since": "2026-12-21",
-    "paid": true,
-    "expires": "2026-12-27",
-    "scope": [
-      "homepage",
-      "mcp-servers"
-    ],
-    "note": "$15 Fast-Track + 7-Day Launch Boost, Stripe pi_3Up7PXKVzDFIUga81G3E7d5o (Dec 21, 2026). Showed Dec 21 through Dec 28 PT. Expired Dec 28, 2026 at 10:55 AM PT.",
-    "featured_pitch": "Gives agents real Macs, phones, simulators, and emulators on demand.",
-    "featured_facts": [
-      "Free plan, no card",
-      "from $9/mo",
-      "Pay per minute"
-    ]
-  }
+ {
+  "slug": "kurodyne",
+  "reason": "paid",
+  "since": "2026-11-27",
+  "paid": true,
+  "expires": "2026-12-04",
+  "scope": [
+   "homepage",
+   "mcp-servers"
+  ],
+  "note": "$15 Fast-Track + 7-Day Launch Boost, Stripe pi_3UgR9dKVzDFIUga81hPHhL2v (Nov 27, 2026). Shows Nov 27 through Dec 4 PT."
+ },
+ {
+  "slug": "staticbox",
+  "reason": "paid",
+  "since": "2026-12-15",
+  "paid": true,
+  "expires": "2026-12-22",
+  "scope": [
+   "homepage",
+   "mcp-servers"
+  ],
+  "note": "$15 Fast-Track + 7-Day Launch Boost (Dec 15, 2026). Shows Dec 15 through Dec 22 PT.",
+  "featured_pitch": "Keeps Chrome running on a real US home connection. Tabs survive client restarts.",
+  "featured_facts": [
+   "7 days free, no card",
+   "then $5/mo",
+   "Browser for AI agents"
+  ]
+ },
+ {
+  "slug": "testmu-embody",
+  "reason": "paid",
+  "since": "2026-12-21",
+  "paid": true,
+  "expires": "2026-12-27",
+  "scope": [
+   "homepage",
+   "mcp-servers"
+  ],
+  "note": "$15 Fast-Track + 7-Day Launch Boost, Stripe pi_3Up7PXKVzDFIUga81G3E7d5o (Dec 21, 2026). Showed Dec 21 through Dec 28 PT. Expired Dec 28, 2026 at 10:55 AM PT.",
+  "featured_pitch": "Gives agents real Macs, phones, simulators, and emulators on demand.",
+  "featured_facts": [
+   "Free plan, no card",
+   "from $9/mo",
+   "Pay per minute"
+  ]
+ },
+ {
+  "slug": "altus-cafe",
+  "reason": "paid",
+  "since": "2026-12-31",
+  "paid": true,
+  "expires": "2027-01-07",
+  "amount": 15,
+  "scope": [
+   "new",
+   "evals-observability"
+  ],
+  "note": "$15 Fast-Track + 7-Day Launch Boost (Dec 31, 2026). Shows Dec 31, 2026 through Jan 7, 2027 PT.",
+  "featured_pitch": "Free agent-reliability test, plus downloadable workflow kits and a local scoring tool.",
+  "featured_facts": [
+   "Free online test",
+   "Kits from $4.99",
+   "Compare two agent runs"
+  ]
+ }
 ]

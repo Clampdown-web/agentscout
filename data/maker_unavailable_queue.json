@@ -806,5 +806,117 @@
   "reason": "parked or for-sale domain",
   "first_failed": "2026-12-30",
   "queued_on": "2026-12-30"
+ },
+ {
+  "slug": "concierge",
+  "name": "Concierge",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "schelling-add-forward",
+  "name": "Schelling Add Forward",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "gta6-times",
+  "name": "GTA6 Times",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "raltan",
+  "name": "Raltan",
+  "email": null,
+  "reason": "no response",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "ui-tars-desktop",
+  "name": "UI-TARS-desktop",
+  "email": null,
+  "reason": "GitHub repo archived and the site is not reachable",
+  "first_failed": "2026-12-31",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "airtop",
+  "name": "Airtop",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "caspian",
+  "name": "Caspian",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "wolfia",
+  "name": "Wolfia",
+  "email": null,
+  "reason": "HTTP 404",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "kaia",
+  "name": "KAIA",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "with-you-again",
+  "name": "With You Again",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "genjutsu-ai",
+  "name": "Genjutsu AI",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "openroom",
+  "name": "OpenRoom",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "67js",
+  "name": "67js",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "agenticcart",
+  "name": "AgenticCart",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-29",
+  "queued_on": "2026-12-31"
  }
 ]
