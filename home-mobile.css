@@ -706,3 +706,50 @@ html[data-theme=light] .pager input:focus{outline-color:#0369a1}
 .pager .pg-arrow,.pager .btn.pg-arrow{padding-top:0}
 .pager .pg-arrow svg{transform:translateY(-0.5px)}
 .pager .pg-jump input{box-sizing:border-box;line-height:1;padding-top:0}
+
+/* Tablet portrait: one container width and gutter, matching the feed and search. */
+@media (min-width:641px) and (max-width:1099px){
+  html body.home.home-v2 .layout,
+  html body.home.home-v2 main section > .wrap,
+  html body.home.home-v2 .wrap:has(.homegen),
+  html body.home.home-v2 .dirsearch,
+  html body.home.home-v2 #dir-stats,
+  html body.home.home-v2 .home-later,
+  html body.home.home-v2 #new-today > .wrap3{
+    max-width:1120px;
+    margin-left:auto;
+    margin-right:auto;
+    padding-left:16px;
+    padding-right:16px;
+    box-sizing:border-box;
+    width:100%;
+  }
+  html body.home.home-v2 .layout{max-width:1120px}
+  html body.home.home-v2 .layout .mainc .wrap,
+  html body.home.home-v2 .layout .side{padding-left:0;padding-right:0;max-width:none;width:100%}
+  body.home #makers-strip .mkrow,
+  body.home .btrow,
+  body.home #feed .grid,
+  body.home #xfree .grid,
+  body.home #list.grid{
+    grid-template-columns:repeat(2,minmax(0,1fr));
+  }
+  body.home #xcats .scrow,
+  body.home #xroles .scrow,
+  body.home #newslist{
+    display:grid;
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    overflow:visible;
+    gap:10px;
+  }
+  body.home #xcats .scard,
+  body.home #xroles .scard,
+  body.home #newslist li{
+    flex:none;
+    max-width:none;
+    width:auto;
+  }
+  body.home .homegen{margin:16px 0}
+  body.home #epick .card,
+  body.home #epick .epick{width:100%;max-width:none;margin-left:0;margin-right:0}
+}

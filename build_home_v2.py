@@ -422,8 +422,6 @@ def feed_html(tools, featured, reviews, home, metrics, bar):
             feed.append(lb_html(loved, phone=True))
             feed.append(side_html("S1", phone=True))
             feed.append(side_html("S2", phone=True))
-        if i == 9:
-            feed.append(NEWSLETTER)
     side = (
         '<aside class="feedside" id="feedside">'
         f'<div id="feedside-lb">{lb_html(loved)}</div>'
@@ -447,30 +445,29 @@ def feed_html(tools, featured, reviews, home, metrics, bar):
         + "</div>"
         + '<p class="ranknote phoneonly">Our rankings are never paid, and sponsored spots are always labeled.</p>'
         + '<div class="seeall"><a href="new.html">See all new tools →</a></div>'
-        + f'<template id="feed-nl-tpl">{NEWSLETTER}</template>'
         + "</div></section>"
     )
 
 
 def ensure_assets(page):
-    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612312230', page)
-    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612312230', page)
+    page = re.sub(r'home-v2\.css\?v=\d+', 'home-v2.css?v=202612312330', page)
+    page = re.sub(r'home-v2\.js\?v=\d+', 'home-v2.js?v=202612312330', page)
     if 'href="home-v2.css' not in page:
         needle = '<link rel="stylesheet" href="home-mobile.css?v='
         if needle in page:
             page = page.replace(
                 needle,
-                '<link rel="stylesheet" href="home-v2.css?v=202612312230">' + needle,
+                '<link rel="stylesheet" href="home-v2.css?v=202612312330">' + needle,
                 1,
             )
         else:
             page = page.replace(
                 "</head>",
-                '<link rel="stylesheet" href="home-v2.css?v=202612312230"></head>',
+                '<link rel="stylesheet" href="home-v2.css?v=202612312330"></head>',
                 1,
             )
     if "home-v2.js" not in page:
-        page = page.replace("</body>", '<script src="home-v2.js?v=202612312230" defer></script></body>', 1)
+        page = page.replace("</body>", '<script src="home-v2.js?v=202612312330" defer></script></body>', 1)
     if '<body class="home">' in page:
         page = page.replace('<body class="home">', '<body class="home home-v2">', 1)
     elif 'class="home home-v2"' not in page and 'class="home"' in page:
@@ -479,20 +476,46 @@ def ensure_assets(page):
 
 
 def place_directory_search(page):
-    """Keep the existing search form visible, directly above the Directory results."""
-    match = re.search(r'<form class="spanel" id="spanel".*?</form>', page, flags=re.S)
-    if not match:
-        raise SystemExit("homepage search form missing")
-    form = match.group(0)
-    page = page[: match.start()] + page[match.end() :]
-    page = re.sub(r'<div class="wrap dirsearch">\s*</div>', "", page)
-    marker = "<!--dir:top-->"
+    """Put search, filters, and Directory results directly after the New today feed."""
+    start = page.find(SEARCH_WRAP_OPEN)
+    if start < 0:
+        match = re.search(r'<form class="spanel" id="spanel".*?</form>', page, flags=re.S)
+        if not match:
+            raise SystemExit("homepage search form missing")
+        form = match.group(0)
+        page = page[: match.start()] + page[match.end() :]
+        page = re.sub(r'<div class="wrap dirsearch">\s*</div>', "", page)
+        start = -1
+        search = SEARCH_WRAP_OPEN + form + SEARCH_WRAP_CLOSE
+    else:
+        form_end = page.find("</form>", start)
+        if form_end < 0:
+            raise SystemExit("homepage search form missing")
+        end = page.find(SEARCH_WRAP_CLOSE, form_end)
+        if end < 0:
+            raise SystemExit("homepage search wrapper missing")
+        end += len(SEARCH_WRAP_CLOSE)
+        search = page[start:end]
+        page = page[:start] + page[end:]
+    dir_start = page.find('<section id="directory"')
+    about = page.find('<section class="band" id="about-directory"')
+    if dir_start < 0 or about < 0:
+        raise SystemExit("homepage directory block missing")
+    about_end = page.find("</section>", about)
+    if about_end < 0:
+        raise SystemExit("homepage about-directory block missing")
+    about_end += len("</section>")
+    faq = page.find('<script type="application/ld+json">', about_end)
+    if faq == about_end or (faq > about_end and page[about_end:faq].strip() == ""):
+        faq_end = page.find("</script>", faq)
+        if faq_end > 0:
+            about_end = faq_end + len("</script>")
+    directory = page[dir_start:about_end]
+    page = page[:dir_start] + page[about_end:]
+    marker = "<!--HOME-V2-END-->"
     if marker not in page:
-        marker = '<section id="directory"'
-    if marker not in page:
-        raise SystemExit("homepage directory marker missing")
-    block = SEARCH_WRAP_OPEN + form + SEARCH_WRAP_CLOSE
-    page = page.replace(marker, block + marker, 1)
+        raise SystemExit("homepage feed marker missing")
+    page = page.replace(marker, marker + search + directory, 1)
     page = page.replace(DIR_OLD, DIR_NEW)
     return page
 
@@ -518,10 +541,9 @@ def apply(page_path="index.html"):
         if marker not in page:
             raise SystemExit("homepage hero-stats marker missing")
         page = page.replace(marker, marker + ask, 1)
-    # Search sits above the Directory results. Close the hero wrap after Ask, then
-    # place the feed before the remaining hero shortcuts. Tests require
-    # </header> immediately before Services.
-    page = place_directory_search(page)
+    # Close the hero wrap after Ask, then place the feed before the remaining
+    # hero shortcuts. Search and Directory results are moved under the feed
+    # after that block exists. Tests require </header> immediately before Services.
     if START not in page:
         split = ASK_END + '<div class="hero-chips"'
         if split not in page:
@@ -536,6 +558,7 @@ def apply(page_path="index.html"):
             raise SystemExit("homepage ask / hero-chips split missing")
     block = START + feed_html(tools, featured, reviews, home, metrics, bar) + END
     page = re.sub(re.escape(START) + r".*?" + re.escape(END), block, page, count=1, flags=re.S)
+    page = place_directory_search(page)
     open(page_path, "w", encoding="utf-8").write(page)
     import build_featured
     build_featured.place_home_sponsor(page_path)

@@ -151,10 +151,19 @@ html body.home.home-v2 .hero-scout .hs-glow{inset:0}
   html body.home.home-v2 #ask-agentscout{order:2}
   html body.home.home-v2 .home-sponsor-slot{order:3}
   html body.home.home-v2 #new-today{order:4}
-  html body.home.home-v2 .hero-stats{order:5}
-  html body.home.home-v2 header.hero>.wrap:not(.hero-v2wrap){order:6}
+  html body.home.home-v2 .dirsearch,
+  html body.home.home-v2 #directory,
+  html body.home.home-v2 #dir-stats,
+  html body.home.home-v2 #about-directory{order:5}
+  html body.home.home-v2 .hero-stats{order:6}
+  html body.home.home-v2 header.hero>.wrap:not(.hero-v2wrap){order:7}
+  html body.home.home-v2 header.hero>.wrap.dirsearch{order:5}
   html body.home.home-v2 #new-today .wrap3{padding-right:64px;box-sizing:border-box}
-  html body.home.home-v2 .hero-stats{margin:12px 16px 8px;width:auto}
+  html body.home.home-v2 .hero-stats,
+  html body.home.home-v2 .hero-top>.hero-stats{
+    flex:0 0 auto;align-self:stretch;width:auto;max-width:none;height:auto;min-height:0;
+    margin:12px 16px 8px;box-sizing:border-box;
+  }
   html body.home.home-v2 #ask-agentscout .ans-cards{grid-template-columns:1fr}
   html body.home.home-v2 #ask-agentscout .ac b{white-space:normal;overflow-wrap:anywhere}
 }
@@ -218,7 +227,7 @@ html body.home.home-v2 .hero-scout .hs-glow{inset:0}
   #new-today>.wrap3>.feedlay{margin-top:10px;align-self:stretch}
   .feedlay{grid-template-columns:180px minmax(0,1fr) 380px;align-items:start}
   .feedcats{display:block;position:sticky;top:112px;align-self:start}
-  .feedside{display:grid;gap:6px;position:sticky;top:112px;align-self:start;z-index:5}
+  .feedside{display:grid;gap:6px;position:sticky;top:112px;align-self:start;z-index:5;transform:none;transition:none}
   .feedside.feedside-static{position:static}
   .phoneonly{display:none!important}
   .feedside .lbprev{padding:5px 10px;margin:0}

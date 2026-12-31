@@ -121,7 +121,20 @@
     setTimeout(fit, 400);
     if(!fitSideColumn.bound){
       fitSideColumn.bound=true;
-      window.addEventListener("resize", fit);
+      fitSideColumn.width=window.innerWidth;
+      var timer=0;
+      var onResize=function(){
+        var w=window.innerWidth;
+        if(w===fitSideColumn.width) return;
+        fitSideColumn.width=w;
+        clearTimeout(timer);
+        timer=setTimeout(fit, 160);
+      };
+      window.addEventListener("resize", onResize);
+      window.addEventListener("orientationchange", function(){
+        fitSideColumn.width=0;
+        onResize();
+      });
     }
   }
   function renderSides(){
@@ -165,10 +178,6 @@
         html+=lbHtml(loved, true);
         html+=sideHtml("S1", true);
         html+=sideHtml("S2", true);
-      }
-      if(i===9){
-        var tpl=document.getElementById("feed-nl-tpl");
-        html+=tpl?tpl.innerHTML:'';
       }
     });
     box.innerHTML=html;
@@ -351,7 +360,12 @@
   state.prev=lastVisitPrev();
   bindAsk();
   markAskOverflow();
-  addEventListener("resize", markAskOverflow);
+  var askWidth=window.innerWidth;
+  addEventListener("resize", function(){
+    if(window.innerWidth===askWidth) return;
+    askWidth=window.innerWidth;
+    markAskOverflow();
+  });
   Promise.all([
     fetch("tools.json").then(function(r){return r.ok?r.json():[]}),
     fetch("data/link_health.json").then(function(r){return r.ok?r.json():{}}).catch(function(){return {}}),
