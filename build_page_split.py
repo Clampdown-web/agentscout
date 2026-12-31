@@ -362,7 +362,7 @@ def _set_page_meta(html: str, series: str, page: int, total: int) -> str:
     html = re.sub(r'<nav class="list-pager".*?</nav>\s*(?:<nav class="list-pager-all".*?</nav>)?', "", html, flags=re.S)
     html = re.sub(r'<nav class="pager" aria-label="List pages">.*?</nav>', "", html, flags=re.S)
     # Client pagination would rebuild this list in place and hide the follow-on pages.
-    html = re.sub(r'\sdata-pg(?=[\s>])', '', html)
+    # pagination.js leaves a split list alone when the static list pager is present.
     pager = _pager(series, page, total)
     if pager:
         if "</main>" in html:

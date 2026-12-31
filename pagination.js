@@ -221,6 +221,8 @@
   function init() {
     /* Bare data-pg only: pager number buttons carry data-pg="N" and must
        never be treated as boxes. */
+    /* A split list already has its own page links. Do not page those cards again. */
+    if (document.querySelector('nav.pager[aria-label="List pages"]')) return;
     document.querySelectorAll('[data-pg=""]').forEach(function (box) {
       if (box._pgInit) return;
       box._pgInit = true;
