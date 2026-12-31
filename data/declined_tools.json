@@ -2161,5 +2161,14 @@
     ],
     "declined_on": "2026-12-30",
     "reason": "MCP wrapper for the DOMINION invite-code board (declined Dec 30); not an AI agent, MCP server or AI tool in its own right"
+  },
+  {
+    "slug": "academic-check-report-guide",
+    "name": "Academic Check Report Guide",
+    "domains": [
+      "stackwiseapp.com"
+    ],
+    "declined_on": "2026-12-31",
+    "reason": "guide and ordering page, not an AI tool (its own docs say it does not scan documents or run tests)"
   }
 ]
