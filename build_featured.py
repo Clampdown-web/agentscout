@@ -338,6 +338,43 @@ def pin_new(A):
             s=s[:i]+html_+s[i:]
     if s!=s0: open(path,"w").write(s)
 RANKED_ANCHOR='<h2 style="font-size:17px;margin:14px 0 8px">Ranked comparison'
+AEO_END="<!--/ci:aeo-->"
+REPOS_H='<h2 id="repos"'
+# Dec 31 2026: category page order is title/intro, Featured, the category's tool
+# cards, Ranked comparison, Top repos on GitHub. Featured goes right under the
+# intro, above the "Tasks in this category" chips and the filters + card grid.
+TOP_ANCHORS=('Tasks in <span class="hl">this category</span>','<div class="filters cfilters" id="cfilters"','<div class="grid" data-pg id="cgrid')
+def order_category(path):
+    """Move the Ranked comparison (heading + table, from build_aeo) to just above
+    the Top repos on GitHub heading, below the category's tool cards. Idempotent:
+    a page already in that order is left byte-identical. The ci:aeo markers stay
+    where they are, so build_aeo keeps replacing its block in place; when it has
+    written a fresh table at the top again, that fresh copy wins."""
+    s=open(path).read(); s0=s
+    repos=s.find(REPOS_H)
+    if repos<0 or RANKED_ANCHOR not in s: return
+    aeo_end=s.find(AEO_END)
+    top=s.find(RANKED_ANCHOR)
+    if 0<=aeo_end and top<aeo_end:
+        # Fresh copy written by build_aeo at the top, ending at <!--/ci:aeo-->.
+        fresh=s[top:aeo_end]
+        s=s[:top]+s[aeo_end:]
+        repos=s.find(REPOS_H)
+        prev=s.rfind(RANKED_ANCHOR,0,repos)
+        if prev>=0 and s.find(AEO_END,prev,repos)<0:
+            s=s[:prev]+fresh+s[repos:]  # replace an older moved copy
+        else:
+            s=s[:repos]+fresh+s[repos:]
+    if s!=s0: open(path,"w").write(s)
+def top_anchor(cur):
+    for a in TOP_ANCHORS:
+        i=cur.find(a)
+        if i<0: continue
+        if a.startswith("Tasks in"):
+            j=cur.rfind("<h2",0,i)
+            return cur[j:i] if j>=0 else a
+        return a
+    return '<div class="grid" data-pg id="cgrid'
 def run():
     A=load()
     home=[a for a in A if "homepage" in a[2] and _home_ok(a[1])]
@@ -352,13 +389,14 @@ def run():
         slug=os.path.basename(p)[:-5]
         if slug=="index": continue
         it=[a for a in A if slug in a[2]]
-        # Top of the page: right under the title and intro, above the ranked comparison, so a
-        # buyer's paid category pin is the first thing visitors see. Falls back to just above
-        # the main category list (#cgrid) on pages without a ranked comparison.
+        # Top of the page: right under the title and intro, above the "Tasks in this category"
+        # chips and the category's tool cards, so a buyer's paid category pin is the first thing
+        # visitors see. Falls back to the filters or the main category list (#cgrid).
         cur=open(p).read()
         cur=re.sub(re.escape(S)+".*?"+re.escape(E),"",cur,flags=re.S)
-        anchor=RANKED_ANCHOR if RANKED_ANCHOR in cur else '<div class="grid" data-pg id="cgrid'
+        anchor=top_anchor(cur)
         put(p,block(it,"../").replace('<div class="wrap">','<div>',1) if it else "",anchor)
+        order_category(p)
     pin_new(A)
     print("featured active:",len(A),"paid homepage:",len(paid_home),"sponsor:",bool(sp))
 if __name__=="__main__": run()
