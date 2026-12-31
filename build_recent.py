@@ -68,17 +68,15 @@ def build(t):
     import build_extras
     t=build_extras.listed_tools(t)
     _maker_check(t)
-    top=(newest(fresh(listed(t)))+[x for x in newest(listed(t)) if x.get("seed")])[:12]
-    nw=sum(1 for x in t if is_week(x))
-    sec=('<!--RECENT-START--><section id="recent" aria-labelledby="recent-h"><div class="wrap"><div class="rhead"><h2 id="recent-h">Recently added</h2>'
-         f'<a href="new.html">See all new tools →</a></div><div class="rstats" id="rstats" aria-live="polite"></div><p class="muted rsub"><span id="rsum">{len(t):,} tools · {nw:,} new this week · every link checked</span><br><span id="rchecked"></span></p><div class="grid rgrid">'+"".join(card(x,"") for x in top)+'</div></div></section>'+STATS_JS+'<!--RECENT-END-->')
     s=open("index.html").read()
-    if "<!--RECENT-START-->" in s: s=re.sub(r"<!--RECENT-START-->.*?<!--RECENT-END-->",lambda m:sec,s,flags=re.S)
-    else: s=s.replace('<section id="feed">',sec+'\n<section id="feed">',1)
-    # makers strip sits near the top: right after the Free AI tools band, above the editor's pick and Recently added (Oct 19, 2026 PT)
+    # The homepage New today feed replaces Recently added. Keep new.html and api/home.json.
+    s=re.sub(r"<!--RECENT-START-->.*?<!--RECENT-END-->","",s,flags=re.S)
+    s=re.sub(r'<section id="recent"[^>]*>.*?</section>\s*(?:<script>.*?</script>)?',"",s,count=1,flags=re.S)
+    # makers strip sits near the top: right after the Free AI tools band, above the editor's pick (Oct 19, 2026 PT)
     s=re.sub(r"<!--MAKERS-START-->.*?<!--MAKERS-END-->","",s,flags=re.S)
     mk="<!--MAKERS-START-->"+makers_strip(t)+"<!--MAKERS-END-->"
-    s=s.replace("<!--PICK-START-->",mk+"<!--PICK-START-->",1) if "<!--PICK-START-->" in s else s.replace("<!--RECENT-START-->",mk+"<!--RECENT-START-->",1)
+    if "<!--PICK-START-->" in s: s=s.replace("<!--PICK-START-->",mk+"<!--PICK-START-->",1)
+    elif '<section id="feed">' in s: s=s.replace('<section id="feed">',mk+'\n<section id="feed">',1)
     open("index.html","w").write(s)
     body,ld=_new_body(t)
     _publish_new(body,ld)

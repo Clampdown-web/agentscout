@@ -16,6 +16,9 @@ assert "Results for the search and filters above." in home
 assert "at the top of the page" not in home
 assert 'id="editsearch"' in home and 'href="#spanel"' in home
 assert 'id="ask-agentscout"' in home
+assert 'id="recent"' not in home
+assert "RECENT-START" not in home
+assert 'id="new-today"' in home
 assert "Or browse all tools →" in home
 js = (ROOT / "home-v2.js").read_text(encoding="utf-8")
 assert "See all " in js and "matches →" in js
