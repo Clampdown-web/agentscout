@@ -63,10 +63,17 @@ class AskScoutTest(unittest.TestCase):
         self.assertNotIn("Clear answers", js)
         self.assertNotIn("Ask another", js)
         self.assertNotIn("Clear all.", js)
-        again = js[js.find("function onAgain()"):js.find("function ask()")]
+        again = js[js.find("function onAgain()"):js.find("function restoreSavedAnswer()")]
         self.assertIn('input.value = "";', again)
         self.assertIn("input.focus();", again)
         self.assertNotIn("input.select();", again)
+        self.assertIn("dropSavedAnswer();", again)
+        self.assertIn("sessionStorage.removeItem(SAVE_KEY)", js)
+        self.assertIn('window.addEventListener("pageshow"', js)
+        self.assertIn("restoreSavedAnswer();", js)
+        ask = js[js.find("function ask()"):js.find('form.addEventListener("submit"')]
+        self.assertLess(ask.find("dropSavedAnswer();"), ask.find("loadHomepageTools()"))
+        self.assertIn("writeSavedAnswer(question, picks);", js)
         css = open(os.path.join(ROOT, "ask-scout.css"), encoding="utf-8").read()
         self.assertIn("ask-scout-foot-break { display: none; }", css)
         self.assertIn("ask-scout-foot-break { display: block; }", css)
@@ -211,6 +218,73 @@ process.stdout.write(JSON.stringify(rank.rankAskScout("zzzz qqqq xyzzy", tools, 
             text=True,
         )
         self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
+    def test_saved_answer_parser_keeps_valid_picks_and_ignores_bad_data(self):
+        script = r"""
+const rank = require("./ask-scout.js");
+const picks = [
+  {name: "Browser Use", slug: "browser-use", reason: "Python browser agent", url: "tools/browser-use.html"},
+  {name: "Stagehand", slug: "stagehand", reason: "Playwright browser agent", url: "tools/stagehand.html"},
+  {name: "OpenCLI", slug: "opencli", reason: "Turns sites into commands", url: "tools/opencli.html"},
+  {name: "Camofox Browser", slug: "camofox-browser", reason: "Stealth headless browser", url: "tools/camofox-browser.html"}
+];
+const good = JSON.stringify({v: 1, question: "voice agent", picks: picks});
+const xss = JSON.stringify({v: 1, question: "<img src=x onerror=alert(1)>", picks: picks.map(function (pick, i) {
+  return i ? pick : {name: "<b>Bad</b>", slug: "browser-use", reason: "<script>alert(1)</script>", url: "tools/browser-use.html"};
+})});
+process.stdout.write(JSON.stringify({
+  good: rank.parseSavedAnswer(good),
+  xssQuestion: rank.parseSavedAnswer(xss).question,
+  xssName: rank.parseSavedAnswer(xss).picks[0].name,
+  escaped: rank.escapeHtml(rank.parseSavedAnswer(xss).picks[0].name),
+  broken: rank.parseSavedAnswer("{nope"),
+  old: rank.parseSavedAnswer(JSON.stringify({v: 0, question: "voice agent", picks: picks})),
+  short: rank.parseSavedAnswer(JSON.stringify({v: 1, question: "voice agent", picks: picks.slice(0, 3)})),
+  badUrl: rank.parseSavedAnswer(JSON.stringify({v: 1, question: "voice agent", picks: picks.map(function (pick, i) {
+    return i ? pick : Object.assign({}, pick, {url: "javascript:alert(1)"});
+  })}))
+}));
+"""
+        proc = subprocess.run(
+            ["node", "-e", script],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["good"]["question"], "voice agent")
+        self.assertEqual(len(data["good"]["picks"]), 4)
+        self.assertEqual(data["good"]["picks"][0]["slug"], "browser-use")
+        self.assertEqual(data["xssQuestion"], "<img src=x onerror=alert(1)>")
+        self.assertEqual(data["xssName"], "<b>Bad</b>")
+        self.assertEqual(data["escaped"], "&lt;b&gt;Bad&lt;/b&gt;")
+        self.assertIsNone(data["broken"])
+        self.assertIsNone(data["old"])
+        self.assertIsNone(data["short"])
+        self.assertIsNone(data["badUrl"])
+
+    def test_clear_all_is_the_only_manual_wipe_of_the_saved_answer(self):
+        js = open(os.path.join(ROOT, "ask-scout.js"), encoding="utf-8").read()
+        again = js[js.find("function onAgain()"):js.find("function restoreSavedAnswer()")]
+        ask = js[js.find("function ask()"):js.find('form.addEventListener("submit"')]
+        self.assertIn("dropSavedAnswer();", again)
+        self.assertIn("dropSavedAnswer();", ask)
+        self.assertEqual(js.count("dropSavedAnswer();"), 2)
+        self.assertNotIn("dropSavedAnswer();", js[js.find("function clearAnswer()"):js.find("function readSavedAnswer()")])
+
+    def test_new_question_drops_the_previous_saved_answer_before_lookup(self):
+        js = open(os.path.join(ROOT, "ask-scout.js"), encoding="utf-8").read()
+        ask = js[js.find("function ask()"):js.find('form.addEventListener("submit"')]
+        drop_at = ask.find("dropSavedAnswer();")
+        lookup_at = ask.find("loadHomepageTools()")
+        error_at = ask.find("Couldn't find a match")
+        fallback_at = ask.find("renderPicks(question, fallback)")
+        self.assertGreater(drop_at, 0)
+        self.assertLess(drop_at, lookup_at)
+        self.assertLess(drop_at, error_at)
+        self.assertLess(drop_at, fallback_at)
+        self.assertIn("writeSavedAnswer(question, picks);", js[js.find("function renderPicks"):js.find("function onAgain()")])
 
     def test_generator_is_idempotent(self):
         import build_ask_scout

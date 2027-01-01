@@ -223,13 +223,46 @@
       .replace(/'/g, "&#39;");
   }
 
+  var SAVE_KEY = "ask-scout-answer";
+
+  function parseSavedAnswer(raw) {
+    var data, picks, i, pick, question;
+    if (typeof raw !== "string" || !raw) return null;
+    try {
+      data = JSON.parse(raw);
+    } catch (err) {
+      return null;
+    }
+    if (!data || typeof data !== "object" || data.v !== 1) return null;
+    question = typeof data.question === "string" ? data.question.trim().slice(0, 200) : "";
+    if (!question || !Array.isArray(data.picks) || data.picks.length !== 4) return null;
+    picks = [];
+    for (i = 0; i < 4; i++) {
+      pick = data.picks[i];
+      if (!pick || typeof pick !== "object") return null;
+      if (typeof pick.name !== "string" || !pick.name.trim()) return null;
+      if (typeof pick.slug !== "string" || !/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(pick.slug)) return null;
+      if (typeof pick.reason !== "string" || !pick.reason.trim()) return null;
+      if (pick.url !== "tools/" + pick.slug + ".html") return null;
+      picks.push({
+        name: pick.name.slice(0, 120),
+        slug: pick.slug,
+        reason: pick.reason.slice(0, 90),
+        url: pick.url
+      });
+    }
+    return { question: question, picks: picks };
+  }
+
   root.AskScoutRank = {
     wordsOf: wordsOf,
     rankAskScout: rankAskScout,
     listingReason: listingReason,
     sentenceCase: sentenceCase,
     sanitizeReason: sanitizeReason,
-    escapeHtml: escapeHtml
+    escapeHtml: escapeHtml,
+    parseSavedAnswer: parseSavedAnswer,
+    saveKey: SAVE_KEY
   };
 
   if (typeof module !== "undefined" && module.exports) {
@@ -265,6 +298,41 @@
         result.innerHTML = "";
         setStatus("", "");
         box.classList.remove("is-answered", "is-loading", "is-error");
+      }
+
+      function readSavedAnswer() {
+        var raw = "";
+        try {
+          raw = sessionStorage.getItem(SAVE_KEY) || "";
+        } catch (err) {
+          return null;
+        }
+        var saved = parseSavedAnswer(raw);
+        if (!saved && raw) {
+          try { sessionStorage.removeItem(SAVE_KEY); } catch (dropErr) {}
+        }
+        return saved;
+      }
+
+      function writeSavedAnswer(question, picks) {
+        try {
+          sessionStorage.setItem(SAVE_KEY, JSON.stringify({
+            v: 1,
+            question: question,
+            picks: picks.map(function (pick) {
+              return {
+                name: pick.name,
+                slug: pick.slug,
+                reason: pick.reason,
+                url: pick.url
+              };
+            })
+          }));
+        } catch (err) {}
+      }
+
+      function dropSavedAnswer() {
+        try { sessionStorage.removeItem(SAVE_KEY); } catch (err) {}
       }
 
       function loadHomepageTools() {
@@ -392,12 +460,35 @@
         box.classList.add("is-answered");
         again = document.getElementById("ask-scout-again");
         if (again) again.addEventListener("click", onAgain);
+        writeSavedAnswer(question, picks);
       }
 
       function onAgain() {
+        dropSavedAnswer();
         clearAnswer();
         input.value = "";
         input.focus();
+      }
+
+      function restoreSavedAnswer() {
+        var saved = readSavedAnswer();
+        if (!saved || busy) return;
+        input.value = saved.question;
+        loadHomepageTools().then(function () {
+          var latest = readSavedAnswer();
+          if (!latest || busy) return;
+          input.value = latest.question;
+          setStatus("", "");
+          box.classList.remove("is-loading", "is-error");
+          renderPicks(latest.question, latest.picks);
+        }).catch(function () {
+          var latest = readSavedAnswer();
+          if (!latest || busy) return;
+          input.value = latest.question;
+          setStatus("", "");
+          box.classList.remove("is-loading", "is-error");
+          renderPicks(latest.question, latest.picks);
+        });
       }
 
       function ask() {
@@ -409,6 +500,7 @@
           return;
         }
         if (busy) return;
+        dropSavedAnswer();
         busy = true;
         box.classList.add("is-loading");
         box.classList.remove("is-answered", "is-error");
@@ -454,6 +546,10 @@
         }
       });
       if (again) again.addEventListener("click", onAgain);
+      restoreSavedAnswer();
+      window.addEventListener("pageshow", function () {
+        restoreSavedAnswer();
+      });
     } catch (err) {
       /* The homepage must keep working if Ask AgentScout fails to start. */
     }
