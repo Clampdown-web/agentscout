@@ -49,6 +49,8 @@ class AskScoutTest(unittest.TestCase):
         self.assertIn('Ask</span> <span class="ask-scout-agent">Agent</span><span class="ask-scout-scout">Scout</span>', html)
         self.assertIn("Ask which AI agent tool fits your job", html)
         self.assertIn("e.g. best browser agent for scraping", html)
+        self.assertIn('<button type="submit" class="btn primary">Ask</button>', html)
+        self.assertNotIn("ask-scout-form\"><button", html)
         hero = html.find("<!--/hero-stats-->")
         box = html.find('id="ask-scout"')
         search = html.find('<form class="spanel"')
@@ -90,6 +92,10 @@ process.stdout.write(JSON.stringify(out));
                 self.assertTrue(pick["reason"])
                 self.assertNotIn(pick["slug"], self.health["hidden"])
                 self.assertNotIn(pick["slug"], self.health["unavailable"])
+                self.assertNotRegex(pick["reason"], r"MIT|Apache|BSD-|GPL|open-source|open source")
+        vscode = [pick["name"] for pick in data["coding agent for VS Code"]]
+        self.assertNotIn("Erd Editor", vscode)
+        self.assertNotIn("Pixel Agents", vscode)
 
     def test_nonsense_question_returns_no_picks(self):
         script = r"""

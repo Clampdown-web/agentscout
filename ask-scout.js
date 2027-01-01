@@ -77,7 +77,95 @@
       if (hasTerm(desc, term)) descHits += 1;
     }
     if (score > 0 && tool.verified) score += 1;
-    return { score: score, nameHits: nameHits, descHits: descHits };
+    var matched = 0;
+    var weakOnly = 0;
+    for (i = 0; i < terms.length; i++) {
+      term = terms[i];
+      var inName = hasTerm(name, term);
+      var inCat = hasTerm(cat, term);
+      var inUc = hasTerm(uc, term);
+      var inDesc = hasTerm(desc, term);
+      if (inName || inCat || inUc || inDesc) matched += 1;
+      if (inDesc && !inName && !inCat && !inUc) weakOnly += 1;
+    }
+    if (terms.length > 1 && matched === terms.length) score += 24;
+    if (matched === 1 && weakOnly === 1) score -= 4;
+    return { score: score, nameHits: nameHits, descHits: descHits, matched: matched };
+  }
+
+  function phraseBonus(question, tool) {
+    var raw = String(question || "").toLowerCase();
+    var hay = normalizeHay([
+      tool.name || "",
+      tool.category || "",
+      tool.description || "",
+      (tool.use_cases || []).join(" ")
+    ].join(" "));
+    var phrases = [];
+    if (/vs\.?\s*code|visual studio code|vscode/.test(raw)) phrases.push("vscode");
+    if (/browser agent/.test(raw)) phrases.push("browser agent");
+    if (/mcp server/.test(raw)) phrases.push("mcp server");
+    if (/voice agent/.test(raw)) phrases.push("voice agent");
+    var bonus = 0;
+    var lead = normalizeHay(String(tool.description || "").slice(0, 180));
+    phrases.forEach(function (phrase) {
+      if (hay.indexOf(phrase) !== -1) bonus += 12;
+      if (lead.indexOf(phrase) !== -1) bonus += 10;
+    });
+    if (phrases.indexOf("vscode") !== -1 && lead.indexOf("coding agent") !== -1 && lead.indexOf("vscode") !== -1) {
+      bonus += 16;
+    }
+    if (/\bcoding\b/.test(raw) && phrases.indexOf("vscode") !== -1) {
+      var about = normalizeHay(String(tool.description || "").slice(0, 220));
+      var itself = /\bcoding agent that\b|\bcoding agent for\b|\bis an? .{0,48}\bcoding agent\b|\bcoding assistant\b|\bcode assistant\b/.test(about);
+      var mentionsOthers = /\b(?:let|for|each|helps a|gives a) (?:ai )?coding agents?\b/.test(about);
+      if (!itself || mentionsOthers) bonus -= 28;
+    }
+    return bonus;
+  }
+
+  function clipReason(text) {
+    var value = String(text || "").replace(/\s+/g, " ").trim();
+    if (value.length <= 60) return value;
+    var cut = value.slice(0, 60);
+    var space = cut.lastIndexOf(" ");
+    if (space >= 24) cut = cut.slice(0, space);
+    cut = cut.replace(/[.,;:]+$/, "");
+    var drop = { a: 1, an: 1, the: 1, and: 1, or: 1, from: 1, to: 1, of: 1, for: 1, with: 1, that: 1 };
+    var parts = cut.split(" ");
+    while (parts.length > 3 && drop[parts[parts.length - 1].toLowerCase()]) parts.pop();
+    return parts.join(" ");
+  }
+
+  function sentenceCase(text) {
+    var value = String(text || "").replace(/\s+/g, " ").trim();
+    if (!value) return "";
+    return value.charAt(0).toUpperCase() + value.slice(1);
+  }
+
+  function listingReason(tool) {
+    var name = String((tool && tool.name) || "").trim();
+    var desc = String((tool && tool.description) || "").replace(/\s+/g, " ").trim();
+    var escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (escaped) {
+      desc = desc.replace(new RegExp("^" + escaped + "\\s+(?:is|builds|helps|lets|gives|offers)\\s+(?:an?\\s+)?", "i"), "");
+      desc = desc.replace(new RegExp("^" + escaped + "\\s*[–—:-]\\s*", "i"), "");
+    }
+    desc = desc.replace(/^[A-Z][\w.+-]*(?:\s+[A-Z][\w.+-]*){0,4}\s+(?:is|builds)\s+(?:an?\s+)?/, "");
+    desc = desc
+      .replace(/\b(?:MIT|Apache-2\.0|Apache 2\.0|BSD-3(?:-Clause)?|BSD-2|GPL-3\.0|AGPL-3\.0)(?:-licensed)?\b/gi, "")
+      .replace(/\bopen[- ]source(?:\s+library|\s+framework)?\b/gi, "")
+      .replace(/\blicensed\b/gi, "")
+      .replace(/\bis\s+an?\s*,/gi, "is ")
+      .replace(/\s+,/g, ",")
+      .replace(/\s+/g, " ")
+      .replace(/^[\s,;:-]+/, "")
+      .trim();
+    var clause = desc.split(/[.;]/)[0].trim();
+    var use = tool && tool.use_cases && tool.use_cases[0] ? String(tool.use_cases[0]).trim() : "";
+    var chosen = clause || use;
+    if (name && chosen.toLowerCase().indexOf(name.toLowerCase()) === 0 && use) chosen = use;
+    return clipReason(sentenceCase(chosen || desc || use));
   }
 
   function rankAskScout(question, tools, limit, health) {
@@ -90,6 +178,7 @@
       tool = tools[i];
       if (!tool || isSkipped(tool, health)) continue;
       score = scoreTool(tool, terms);
+      if (score.score > 0) score.score += phraseBonus(question, tool);
       if (score.score > 0) {
         scored.push([score.score, score.nameHits, score.descHits, String(tool.name || "").toLowerCase(), tool]);
       }
@@ -103,7 +192,8 @@
         name: picked.name,
         slug: picked.slug,
         category: picked.category,
-        reason: picked.description || "",
+        reason: listingReason(picked),
+        description: picked.description || "",
         url: "tools/" + picked.slug + ".html",
         score: item[0]
       };
@@ -122,6 +212,7 @@
   root.AskScoutRank = {
     wordsOf: wordsOf,
     rankAskScout: rankAskScout,
+    listingReason: listingReason,
     escapeHtml: escapeHtml
   };
 
@@ -211,7 +302,7 @@
             slug: pick.slug,
             name: pick.name,
             category: pick.category || tool.category || "",
-            description: shortDesc(pick.reason || tool.description || ""),
+            description: shortDesc(pick.description || tool.description || ""),
             use_cases: tool.use_cases || []
           };
         });
