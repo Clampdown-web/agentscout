@@ -49423,26 +49423,26 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-23",
+    "updated": "2027-01-01",
     "sources": [
       "https://writenode.app/",
       "https://writenode.app/pricing"
     ],
     "long": [
-      "Give your browser a memory. writenode remembers what you read, save, write, and think about across the web, so you can pick up where you left off.",
-      "Notes, highlights, webpages, research, and AI context are connected across sessions. You can capture a page or a thought without leaving the tab you are on, then come back later and continue from that same thread."
+      "writenode is a cognitive cockpit for your browser. It captures notes, highlights, research, and AI replies in the tab you are on, and keeps a memory of that thread so you can pick up where you left off.",
+      "Saved pages, writing, and AI context stay connected across sessions. The Free plan runs locally on your computer. Plus and Pro add cloud sync, memory, and AI, and each starts with a 7-day free trial."
     ],
     "who": "People who keep research, notes, and AI chats scattered across tabs and want to pick up where they left off.",
     "features": [
       "Saves notes, highlights, pages, and ideas while you browse",
       "Connects saved material and AI context across sessions",
       "Search and ask questions against what you already saved",
-      "Free plan plus paid Pro and Local-First options"
+      "Free local plan plus Plus, Pro, and Local-First licenses"
     ],
     "faq": [
       [
         "What does writenode cost?",
-        "The Free plan is 0 dollars. Pro is 16 dollars a month or 150 dollars a year after a 7-day trial. Local-First is 129 dollars once if you bring your own keys. Checked 23 Dec 2026."
+        "The Free plan runs locally. Plus is 19 dollars a month and Pro is 39 dollars a month, each with a 7-day free trial. Local-First is 129 dollars once for local use, or 149 dollars once for hosted nodes. Checked 1 Jan 2027."
       ],
       [
         "What does writenode remember?",
@@ -49450,7 +49450,7 @@
       ]
     ],
     "facts": {
-      "checked": "2026-12-23",
+      "checked": "2027-01-01",
       "site": "https://writenode.app/"
     }
   },
@@ -57029,33 +57029,39 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-30",
+    "updated": "2027-01-01",
     "sources": [
-      "https://sleuthxbt.com/"
+      "https://sleuthxbt.com/",
+      "https://github.com/mfti-star/sleuthxbt-mcp"
     ],
     "long": [
-      "A question that fails or finds no onchain data does not use a paid question on the API or MCP path.",
-      "Every plan includes token safety verdicts, liquidity checks, holder analysis, and market context."
+      "SleuthXBT answers plain-English questions about crypto wallets and where their money goes, including who funded a wallet first, who it trades with, related wallets, its history in USD, and who is behind it.",
+      "It also tracks smart money, whale flows, and open Hyperliquid positions. Live data is available in chat, by API, or through MCP. A question that fails or finds no onchain data does not use a paid question."
     ],
-    "who": "Crypto traders and product builders who want sourced onchain answers without writing their own data pipeline.",
+    "who": "Traders and builders who want wallet funding trails, money flows, and Hyperliquid positions in plain English, without writing their own data pipeline.",
     "features": [
-      "Rug and honeypot checks",
-      "Wallet funding trails",
-      "Holder and liquidity analysis",
+      "Wallet funding, counterparties, and related wallets",
+      "Smart money, whale flows, and Hyperliquid positions",
+      "Token safety, holders, and liquidity checks",
       "Chat, API, and MCP access"
     ],
     "faq": [
       [
         "What does SleuthXBT check?",
-        "It checks token safety, holders, liquidity, wallet funding, and perpetual market data, then writes a verdict from those records."
+        "It answers wallet questions such as who funded an address, who it trades with, related wallets, USD history, and who is behind it. It also covers smart money, whale flows, Hyperliquid positions, and token safety."
       ],
       [
         "Is there a free plan?",
         "Yes. A new account gets five free questions, and the free balance is topped up to five each month."
+      ],
+      [
+        "Is the public GitHub repository MIT-licensed?",
+        "Yes. The public MCP listing repository is MIT-licensed. That licence covers the files in the repository. The hosted SleuthXBT service is a separate product."
       ]
     ],
     "facts": {
-      "checked": "2026-12-30"
+      "checked": "2027-01-01",
+      "repo": "https://github.com/mfti-star/sleuthxbt-mcp"
     }
   },
   "cotton-for-sales": {
@@ -59429,7 +59435,7 @@
     "kind": "lite",
     "src_kind": "site",
     "cite": true,
-    "updated": "2026-12-31",
+    "updated": "2027-01-01",
     "sources": [
       "https://actas.dev/docs"
     ],
@@ -59451,11 +59457,11 @@
       ],
       [
         "What does hosted Pro cost?",
-        "After a 7-day trial, Pro is 12 dollars a month or 120 dollars a year."
+        "After a 7-day trial that requires a card, Pro is 12 dollars a month or 120 dollars a year. New customers have no free plan."
       ]
     ],
     "facts": {
-      "checked": "2026-12-31"
+      "checked": "2027-01-01"
     }
   },
   "ringready": {
