@@ -555,3 +555,21 @@
     }
   });
 })(typeof window !== "undefined" ? window : globalThis);
+
+// Keep /#ask-scout landing on the Ask box even if content above it shifts after load (e.g. live metrics).
+(function () {
+  if (typeof window === "undefined" || !window.document) return;
+  function reanchor() {
+    if (stop || location.hash !== "#ask-scout") return;
+    var el = document.getElementById("ask-scout");
+    if (!el) return;
+    var top = el.getBoundingClientRect().top;
+    var want = parseFloat(getComputedStyle(el).scrollMarginTop) || 0;
+    if (Math.abs(top - want) > 8) el.scrollIntoView({ block: "start" });
+  }
+  var stop = false;
+  ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true }); });
+  var tries = [150, 600, 1200, 2500];
+  function run() { tries.forEach(function (t) { setTimeout(reanchor, t); }); }
+  if (document.readyState === "complete") run(); else window.addEventListener("load", run);
+})();
