@@ -144,8 +144,17 @@ table.cmp-pricing{width:100%;border-collapse:collapse;font-size:14px}table.cmp-p
 @media(min-width:1100px){.layout{display:grid;grid-template-columns:minmax(0,1fr) 340px;gap:28px;padding:0 24px;align-items:start}
 .layout .mainc .wrap{max-width:none;padding-left:0;padding-right:0}
 .layout .mainc .grid{grid-template-columns:repeat(3,minmax(0,1fr))}
-.side{padding-top:40px}.news.sticky{position:sticky;top:76px;max-height:calc(100vh - 92px);overflow:auto}
+.side{padding-top:40px}
+/* The sidebar is shorter than the main column. Stick the sidebar itself so news stays beside Recently added and the sections below. */
+.layout>.side{position:sticky;top:119px;align-self:start;max-height:calc(100dvh - 177px);overflow:auto}
+.news.sticky{position:static;max-height:none;overflow:visible}
 .side .news ol{grid-template-columns:minmax(0,1fr)}}
+/* A short landscape window cannot fit the sticky sidebar under the header and above the bottom tape. */
+@media(min-width:1100px) and (max-height:579px){
+.layout{display:block}
+.layout>.side{position:static;max-height:none;overflow:visible;padding:0 24px 32px;max-width:1100px;margin:0 auto}
+.layout .mainc .wrap{max-width:1120px;padding-left:24px;padding-right:24px}
+}
 @media(max-width:1099px){.side{padding:0 24px 32px;max-width:1100px;margin:0 auto}.news.sticky{position:static}}
 @media(max-width:640px){.side{padding:0 16px 24px}}
 html[data-theme=dark]{color-scheme:dark;--bg:#0E1015;--soft:#151821;--card:#171A22;--line:#2A2F3A;--text:#E8EAF0;--muted:#A9B0BE;--faint:#8E97A8;--accent:#38bdf8;--accent-soft:#0c2a3a;--navbg:rgba(14,16,21,.85);--hero2:#1B1C3A;--hover-line:#3A4150;--shadow:0 1px 2px rgba(0,0,0,.4)}
