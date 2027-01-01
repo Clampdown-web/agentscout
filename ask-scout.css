@@ -14,6 +14,7 @@ html[data-theme=dark] body.home header.hero .ask-scout {
   background: rgba(17, 20, 34, 0.78);
   border-color: rgba(56, 189, 248, 0.22);
   box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.04);
+  backdrop-filter: blur(6px);
 }
 body.home .ask-scout-head {
   display: flex;
@@ -201,11 +202,19 @@ body.home .ask-scout-again {
   background: none;
   padding: 0;
   min-height: 44px;
-  color: var(--accent);
+  width: fit-content;
+  color: transparent;
+  background-image: linear-gradient(92deg, #0369a1 0%, #0284c7 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
   font: inherit;
   font-size: 14px;
   font-weight: 600;
   cursor: pointer;
+}
+html[data-theme=dark] body.home .ask-scout-again {
+  background-image: linear-gradient(92deg, #38bdf8 0%, #22d3ee 100%);
 }
 body.home .ask-scout-again:focus-visible,
 body.home .ask-scout-pill:focus-visible {
