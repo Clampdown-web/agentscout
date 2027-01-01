@@ -575,6 +575,37 @@ def launch_page(tools, start, end, wid, current):
     return urls
 
 
+def _week_archive_slugs(wid):
+    """Slugs already published for a week, including older paginated extra pages."""
+    slugs = set()
+    folder = "launches"
+    if not os.path.isdir(folder):
+        return slugs
+    for fn in os.listdir(folder):
+        if fn == f"{wid}.html" or re.fullmatch(rf"{re.escape(wid)}-page-\d+\.html", fn):
+            text = open(os.path.join(folder, fn), encoding="utf-8").read()
+            slugs.update(re.findall(r'data-slug="([^"]+)"', text))
+    return slugs
+
+
+def _week_needs_rebuild(tools, start, end, wid, current_wid):
+    """Rebuild the open week every run. Rebuild a closed week only when tools are missing
+    or the page is still marked provisional after that Pacific Sunday."""
+    if wid == current_wid:
+        return True
+    path = f"launches/{wid}.html"
+    if not os.path.exists(path):
+        return True
+    expected = {x["slug"] for x in week_tools_unranked(tools, start, end)}
+    if expected - _week_archive_slugs(wid):
+        return True
+    if end < pt_today():
+        text = open(path, encoding="utf-8").read()
+        if "Provisional order for the open week" in text:
+            return True
+    return False
+
+
 def launches(tools):
     assign_ranks(tools)
     if os.path.isdir("launches"):
@@ -593,10 +624,19 @@ def launches(tools):
     current_rows = week_tools(tools, start, end, current=True)
     with_logo = sum(1 for x in current_rows if _logo_file(x.get("logo") or ""))
     print(f"launch logos this week: {with_logo}/{len(current_rows)} stored logo files")
+    rebuilt = []
     for w, (a, b) in sorted(seen.items()):
+        if not _week_needs_rebuild(tools, a, b, w, wid):
+            archive = f"launches/{w}.html"
+            if os.path.exists(archive):
+                urls.append(B + f"launches/{w}.html")
+            continue
+        rebuilt.append(w)
         urls += launch_page(tools, a, b, w, current=False)
         if w == wid:
             urls += launch_page(tools, a, b, w, current=True)
+    if rebuilt:
+        print("launch weeks rebuilt:", ", ".join(rebuilt))
     import build_redirects; build_redirects.scrub_redirected_listings(tools)
     # shell() copies data/detail.tpl, whose Submit button is the old GitHub issue form.
     # Stamp the shared index.html nav and footer before these pages are considered done.

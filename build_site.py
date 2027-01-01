@@ -766,6 +766,12 @@ _axq.register(_quality_finish)
 # Index tool pages in the main process as well as the atexit hook. An atexit hook that
 # calls sys.exit (pagefind) must not be the only pass that lists them.
 publish_indexable_tools(t)
+# Weekly launch boards are generated from tools.json. The morning build used to
+# restyle launches/*.html without rewriting the tool list, so a week froze at
+# the tools present when apply_growth last ran. Rebuild the boards here so every
+# tool added in the Pacific week is on the page before the pill and title passes.
+import build_growth
+build_growth.launches(t)
 # Last HTML pass: plain link-navigation lists become the standard chip pills.
 import build_link_pills
 build_link_pills.run()
