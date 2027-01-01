@@ -13,8 +13,8 @@ import re
 PAGE = "index.html"
 START = "<!--ask-scout-->"
 END = "<!--/ask-scout-->"
-CSS_TAG = '<link rel="stylesheet" href="ask-scout.css?v=202701011200">'
-JS_TAG = '<script src="ask-scout.js?v=202701011351" defer></script>'
+CSS_TAG = '<link rel="stylesheet" href="ask-scout.css?v=202701011354">'
+JS_TAG = '<script src="ask-scout.js?v=202701011354" defer></script>'
 SHARE = "window.ASTools=tools;window.ASHealth=LH;"
 LOAD_OLD = "applyHealth(pair[1]);applyDirectory(pair[0],fromURL);return pair[0]"
 LOAD_NEW = "applyHealth(pair[1]);applyDirectory(pair[0],fromURL);" + SHARE + "return pair[0]"
