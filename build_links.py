@@ -75,6 +75,11 @@ def guide_rows(items):
 def guide_html(anchors):
     """anchors are already-built <a> tags."""
     return '<ul class="guide-list">'+"".join(f'<li>{a}</li>' for a in anchors)+'</ul>'
+FT_PILL_STYLE='<style id="ft-link-pills">.ft-pill-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 0;padding:0;width:100%;min-width:0;box-sizing:border-box}.ft-ranked-pills{margin-bottom:20px}.ft-pill-list>li{margin:0;padding:0;min-width:0;display:flex}main .ft-pill-list>li>a.chip{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;height:100%;margin:0;padding:7px 8px;font-size:13px;font-weight:400;line-height:1.2;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:break-word;text-wrap:balance;box-sizing:border-box}main .ft-ranked-pills>li:first-child{grid-column:1/-1}main .ft-ranked-pills>li:first-child>a.chip{min-height:60px;padding:12px 16px;font-size:16px;font-weight:550}@media(min-width:600px){.ft-pill-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ft-pill-list.ft-ranked-pills{grid-template-columns:repeat(2,minmax(0,1fr))}main .ft-pill-list>li>a.chip{font-size:14px;padding:8px 16px}main .ft-ranked-pills>li:first-child>a.chip{min-height:64px;font-size:16px;padding:12px 20px}}@media(min-width:1000px){.ft-pill-list.ft-ranked-pills{grid-template-columns:repeat(4,minmax(0,1fr))}main .ft-ranked-pills>li:not(:first-child)>a.chip{padding-left:6px;padding-right:6px;font-size:13px}}</style>'
+def ft_pill_html(anchors, ranked=False):
+    """Free-tools hub only: reuse the site's unselected rounded link pills."""
+    cls="ft-pill-list ft-ranked-pills" if ranked else "ft-pill-list"
+    return (FT_PILL_STYLE if ranked else "")+'<ul class="'+cls+'">'+"".join('<li>'+a.replace('<a ','<a class="chip" ',1)+'</li>' for a in anchors)+'</ul>'
 # Homepage sidebar. Paths are checked on disk; the full set stays on /best/ and /categories/.
 HOME_GUIDES=[
     ("s/best-mcp-servers.html","Best MCP servers"),
@@ -242,9 +247,9 @@ def run(t):
     for k,v in FB.items():
         html='<p>Best-of lists</p>'+guide_html([blink(b) for b in v if b in BEST]+['<a href="../best/">All best lists</a>'])
         edit(f"free-tools/{k}.html",lambda s,html=html:put(s,"ftbest",html,'<p class="ftmore">'))
-    edit("free-tools.html",lambda s:put(s,"fthubbest",'<p style="font-size:14px;margin:6px 0 0">Ranked picks</p>'+guide_html([('<a href="best/free-ai-agents.html">Best free AI agents</a>'),('<a href="best/self-hosted-ai-agents.html">Best self-hosted AI agents</a>'),('<a href="best/most-starred-open-source-ai-agents.html">Most-starred open-source projects</a>'),('<a href="best/">All best lists</a>')]),'<h2 style="font-size:18px;margin:24px 0 4px">Featured: free from AgentScout</h2>'))
+    edit("free-tools.html",lambda s:put(s,"fthubbest",'<p style="font-size:14px;margin:6px 0 0">Ranked picks</p>'+ft_pill_html([('<a href="best/free-ai-agents.html">Best free AI agents</a>'),('<a href="best/self-hosted-ai-agents.html">Best self-hosted AI agents</a>'),('<a href="best/most-starred-open-source-ai-agents.html">Most-starred open-source projects</a>'),('<a href="best/open-source-mcp-servers.html">Best open-source MCP servers</a>'),('<a href="best/">All best lists</a>')],ranked=True),'<h2 style="font-size:18px;margin:24px 0 4px">Featured: free from AgentScout</h2>'))
     # (8) free-tools.html
-    edit("free-tools.html",lambda s:put(s,"ftroles",'<p style="font-size:14px;margin:6px 0 0">Free tools by role</p>'+guide_html([f'<a href="for/{r[0]}.html">{e(CAP(r[1]))}</a>' for r in RO]),'<h2 style="font-size:18px;margin:24px 0 4px">Featured: free from AgentScout</h2>'))
+    edit("free-tools.html",lambda s:put(s,"ftroles",'<p style="font-size:14px;margin:6px 0 0">Free tools by role</p>'+ft_pill_html([f'<a href="for/{r[0]}.html">{e(CAP(r[1]))}</a>' for r in RO]),'<h2 style="font-size:18px;margin:24px 0 4px">Featured: free from AgentScout</h2>'))
     # (9) static pages
     edit("submit.html",lambda s:put(s,"submit",'<p style="margin:0 0 16px;font-size:14.5px"><b>Prepare your listing:</b> describe what your agent does in a sentence or two. Our free <a href="free-tools/agent-setup-generator.html">agent setup generator</a> can draft a clear system prompt and starter config to share with users.</p>','<form id="sf"'))
     ft=[f'<a href="free-tools/{s}.html">{e(n)}</a>' for s,n,_,_ in F.TOOLS]
