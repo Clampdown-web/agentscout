@@ -1,7 +1,7 @@
 #!/usr/bin/env python3
 """Comparison-table price-check line uses competitor_listing_prices.json checked_on.
 
-The footnote must read like "Prices checked November 5, 2026, may change."
+The footnote must read like "Prices checked January 1, 2027, may change."
 with a full month name and no leading zero on the day. The daily build date
 must not replace the stored competitor check date.
 """
@@ -37,7 +37,7 @@ class PriceCheckDateTest(unittest.TestCase):
 
         with patch.object(build_ci.pacific, "today", return_value=datetime.date(2026, 12, 28)):
             html = build_ci.cmp_table()
-        self.assertIn("Prices checked November 5, 2026, may change.", html)
+        self.assertIn("Prices checked January 1, 2027, may change.", html)
         self.assertNotIn("Prices checked December 28, 2026, may change.", html)
         self.assertNotIn("Nov 2026", html)
         self.assertNotIn("November 2026", html)
@@ -47,7 +47,7 @@ class PriceCheckDateTest(unittest.TestCase):
         sys.path.insert(0, str(ROOT))
         import build_ci
 
-        self.assertEqual(build_ci.price_check_day(), "November 5, 2026")
+        self.assertEqual(build_ci.price_check_day(), "January 1, 2027")
 
 
 if __name__ == "__main__":
