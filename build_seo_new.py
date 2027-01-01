@@ -105,7 +105,9 @@ def answer_blocks(t):
              ("Who is AgentScout for?","It is for people choosing an AI agent, a coding agent, or an MCP server, and for makers who want a listing."),
              ("Is AgentScout free to browse?","Yes. Reading the directory is free. Optional listing packages and written reports are paid."),
              ("What does the MCP Server Test Report cost?","The MCP Server Test Report is $19. The AI Visibility Check is $29. Both reports together are $39."),
-             ("How do I list a tool?","Open the submit page. A free community listing is $0. Paid listing packages are listed on that same page. Free listings go live after a 30-day review wait.")]
+             ("How do I list a tool?","Open the submit page. A free community listing is $0. Paid listing packages are listed on that same page. Free listings go live after a 30-day review wait."),
+             ("Can AgentScout suggest a tool for my job?","Yes. Type what you need into Ask AgentScout on the homepage and it suggests four verified listings from the directory. It is free, and its picks are never paid and never change our rankings."),
+             ("Does Ask AgentScout save my question?","No. Questions are not stored; we only count how many are asked each day.")]
         home_vid_html = (
             '<div class="home-terminal" style="margin:0 0 18px;border:1px solid var(--line);border-radius:14px;overflow:hidden;background:#080a12">'
             '<video loop muted playsinline preload="none" loading="lazy" data-poster="assets/animations/agentscout-home-terminal-poster.webp" width="1200" height="640" style="display:block;width:100%;height:auto">'

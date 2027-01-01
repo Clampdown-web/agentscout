@@ -67,8 +67,29 @@ def _share_catalog(html):
     return html
 
 
+ASK_WEBAPP_LD = (
+    '<script type="application/ld+json">'
+    '{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ask AgentScout", '
+    '"url": "https://agentscouthq.com/#ask-scout", "applicationCategory": "BusinessApplication", '
+    '"operatingSystem": "Any (web browser)", "isAccessibleForFree": true, '
+    '"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, '
+    '"description": "Type what you need into Ask AgentScout and it suggests verified AI agent tools and MCP servers from the AgentScout directory.", '
+    '"publisher": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com/"}}'
+    "</script>"
+)
+
+
+def _ensure_webapp(html):
+    if '"name": "Ask AgentScout"' in html and '"@type": "WebApplication"' in html:
+        return html
+    if ASK_WEBAPP_LD in html:
+        return html
+    return html.replace("</head>", ASK_WEBAPP_LD + "</head>", 1)
+
+
 def inject(html):
     html = _ensure_assets(html)
+    html = _ensure_webapp(html)
     html = _share_catalog(html)
     # The traffic card ends inside .hero-top. The box must sit after that row
     # closes and immediately before the search form, or it becomes a third column.
