@@ -99,6 +99,44 @@ def pay_note(prefix=""):
 
 def fmt(n): return f"{int(n):,}"
 
+def other_directory_boost(path="data/competitor_listing_prices.json"):
+    """Price and duration for the generic boost comparison. Names stay off HTML."""
+    data = json.load(open(path, encoding="utf-8"))
+    matches = [
+        ent for ent in (data.get("entries") or [])
+        if ent.get("id") == "aiagentsdirectory-boost"
+        or (
+            ent.get("name") == "AI Agents Directory"
+            and "boost" in str(ent.get("offer") or "").lower()
+        )
+    ]
+    if len(matches) != 1:
+        raise SystemExit(
+            "build_sponsor: expected one AI Agents Directory boost entry in competitor_listing_prices.json"
+        )
+    ent = matches[0]
+    price = ent.get("price_usd")
+    days = ent.get("duration_days")
+    if isinstance(price, bool) or not isinstance(price, int) or price < 0:
+        raise SystemExit("build_sponsor: boost entry needs an integer price_usd")
+    if isinstance(days, bool) or not isinstance(days, int) or days < 1:
+        raise SystemExit("build_sponsor: boost entry needs an integer duration_days")
+    return price, days, ent
+
+def other_directory_boost_subline(path="data/competitor_listing_prices.json"):
+    price, days, ent = other_directory_boost(path)
+    line = (
+        f"4x+ longer category pin for $34 more — while other directories charge ${price} for {days}-day boosts."
+    )
+    blob = line.lower()
+    name = str(ent.get("name") or "").strip()
+    url = str(ent.get("url") or "").strip()
+    if name and name.lower() in blob:
+        raise SystemExit(f"build_sponsor: boost line named a competitor: {name}")
+    if url and url.lower() in blob:
+        raise SystemExit("build_sponsor: boost line included a competitor URL")
+    return line
+
 def launch_pack_html():
     """No standalone directory-submission checkout."""
     return ""
@@ -155,6 +193,7 @@ def packages_grid(t, m=None, on_submit=False):
         m = load_metrics(t)
     free_href = "#free-form" if on_submit else "submit.html#free-form"
     free_label = "Jump to Free Submit Form ↓" if on_submit else "Submit Free ($0) →"
+    boost_sub = other_directory_boost_subline()
     return f'''<div class="pkg-grid" id="packages">
     <div class="pkg-card" id="tier-free" data-pkg-card="free">
       <div>
@@ -207,7 +246,7 @@ def packages_grid(t, m=None, on_submit=False):
         </div>
         <h3>30-Day Category Pin + Sponsored SEO/AEO Placement</h3>
         <div class="pkg-price"><span class="pkg-amt">$49</span><span class="pkg-per">one-time · 30-day pin + labeled Sponsored spot</span></div>
-        <p class="pkg-sub">4x+ longer category pin for $34 more — while other directories charge $49 for 5-day boosts.</p>
+        <p class="pkg-sub">{boost_sub}</p>
         <ul class="pkg-list">
           <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Everything in $15 Fast-Track, upgraded to 30 days:</b> Full <b>30-day</b> top category pin + homepage Featured Makers strip</span></li>
           <li><span class="pkg-chk pkg-chk-pop">★</span><span><b>Labeled Sponsored spot:</b> a labeled Sponsored spot on related <a href="best/">/best/</a> and <a href="compare/">/compare/</a> pages, kept separate from our rankings</span></li>

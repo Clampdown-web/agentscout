@@ -1,6 +1,6 @@
 {
-  "checked_month": "Nov 2026",
-  "checked_on": "2026-11-05",
+  "checked_month": "Jan 2027",
+  "checked_on": "2027-01-01",
   "timezone": "America/Los_Angeles",
   "currency": "USD",
   "public_wording": "The comparison table says Other directories / elsewhere. Do not print entry names in HTML.",
@@ -10,11 +10,11 @@
       "name": "There's An AI For That",
       "offer": "Low traffic launch (basic listing)",
       "url": "https://theresanaiforthat.com/launch/",
-      "price_usd": 49,
+      "price_usd": 99,
       "billing": "one-time",
       "include_in_range": true,
-      "checked_on": "2026-11-05",
-      "evidence": "Live launch page: Low traffic, basic listing, $49 one-time review fee, permanent listing."
+      "checked_on": "2027-01-01",
+      "evidence": "Live launch page on 2027-01-01: Low traffic, basic listing, $99 one-time review fee, permanent listing. Changed from $49."
     },
     {
       "id": "taaft-launch-high",
@@ -22,11 +22,11 @@
       "offer": "Everything you need launch, and get-featured submission",
       "url": "https://theresanaiforthat.com/launch/",
       "also_urls": ["https://theresanaiforthat.com/get-featured/"],
-      "price_usd": 437,
+      "price_usd": 347,
       "billing": "one-time",
       "include_in_range": true,
-      "checked_on": "2026-11-05",
-      "evidence": "Live launch page: Everything you need, maximum exposure, $437 one-time fee. Get-featured page: Price $437 to submit a new tool. FAQ: The $437 submission fee is one-off."
+      "checked_on": "2027-01-01",
+      "evidence": "Live launch page on 2027-01-01: Everything you need, maximum exposure, $347 one-time fee. Changed from $437. Get-featured page: Submit a new AI tool, Price $347. FAQ: The $347 submission fee is one-off."
     },
     {
       "id": "dang-basic",
@@ -36,8 +36,8 @@
       "price_usd": 49,
       "billing": "one-time",
       "include_in_range": true,
-      "checked_on": "2026-11-05",
-      "evidence": "Live pricing page: Basic is $49. Button text is Get listed for $49 (skip the backlink, review in about 4 days, Featured badge). The same page also shows a $0 plan and Pro at $30 setup then $19/mo. Noted in the Oct 15 2026 research log as a $49 faster review."
+      "checked_on": "2027-01-01",
+      "evidence": "Live pricing page on 2027-01-01: Basic is $49. Button text is Get listed for $49. The same page also shows a $0 free plan and Pro at $30 setup then $19/mo or $149/year."
     },
     {
       "id": "toolify-submit",
@@ -46,9 +46,9 @@
       "url": "https://www.toolify.ai/submit",
       "price_usd": 99,
       "billing": "one-time",
-      "include_in_range": false,
-      "checked_on": "2026-11-05",
-      "evidence": "The submit page still offers a paid permanent listing (in the list and Just Launched within 48 hours, no queue, border highlight, dofollow links). A raw fetch on 2026-11-05 was blocked by Cloudflare (403), and the fetched FAQ left the price answer collapsed, so this dollar amount is not marked in the range. The last quote of their own FAQ (checked 2026-10-18) is: It costs $99 to list a tool. This is a one-time payment. $99 sits inside $49–$437. Oct 15 2026 research log also recorded $99."
+      "include_in_range": true,
+      "checked_on": "2027-01-01",
+      "evidence": "Direct fetch of the submit page on 2027-01-01 was blocked by Cloudflare (403) twice. A readable fetch of the same submit page showed Total: $ 99 with paid permanent listing copy (Listing and Just Launched within 48 hours, no queue, dofollow). This is a verified paid listing fee, so it is included in the range. $99 sits inside $49–$347."
     },
     {
       "id": "futurepedia-verified",
@@ -60,20 +60,54 @@
       "last_noted_price_usd": 497,
       "billing": "one-time",
       "include_in_range": false,
-      "checked_on": "2026-11-05",
-      "evidence": "Live check 2026-11-05: /enhanced, /submit-tool, and /verified returned HTTP 404, so there is no public listing price to include. The Oct 15 2026 research log recorded Verified at $497 on /enhanced."
+      "checked_on": "2027-01-01",
+      "evidence": "Live check 2027-01-01: /submit-tool, /enhanced, and /verified returned HTTP 404, so there is no public listing price to include. The old $497 figure is not used in the range."
     },
     {
-      "id": "aixploria-submit",
+      "id": "aixploria-fast",
       "name": "AIxploria",
-      "offer": "Submit a tool",
+      "offer": "Fast Listing",
       "url": "https://www.aixploria.com/en/submit-ai-tool-or-feature-company/",
-      "price_usd": null,
-      "last_noted_price_usd": 79,
+      "price_usd": 79,
+      "billing": "one-time",
+      "include_in_range": true,
+      "checked_on": "2027-01-01",
+      "evidence": "Live submit page on 2027-01-01: Fast Listing $79 one time fee. This is a cost to get listed."
+    },
+    {
+      "id": "aixploria-verified",
+      "name": "AIxploria",
+      "offer": "Verified Listing",
+      "url": "https://www.aixploria.com/en/submit-ai-tool-or-feature-company/",
+      "price_usd": 279,
+      "billing": "one-time",
+      "include_in_range": true,
+      "checked_on": "2027-01-01",
+      "evidence": "Live submit page on 2027-01-01: Verified Listing $279 one time fee. This is a cost to get listed."
+    },
+    {
+      "id": "aixploria-featured-ad",
+      "name": "AIxploria",
+      "offer": "Featured Ads (3-day featured ad)",
+      "url": "https://www.aixploria.com/en/submit-ai-tool-or-feature-company/",
+      "price_usd": 399,
+      "duration_days": 3,
       "billing": "one-time",
       "include_in_range": false,
-      "checked_on": "2026-11-05",
-      "evidence": "Live submit page on 2026-11-05 contained no dollar amount. The Oct 15 2026 research log recorded listings from $79 and featured ads up to $399. Those figures are not used for this month's range."
+      "checked_on": "2027-01-01",
+      "evidence": "Live submit page on 2027-01-01: Featured Ads $399 is a 3-day featured ad, not the cost to get listed, so it is excluded from the listing range."
+    },
+    {
+      "id": "aiagentsdirectory-boost",
+      "name": "AI Agents Directory",
+      "offer": "5-day boost",
+      "url": "https://aiagentsdirectory.com/submit-agent",
+      "price_usd": 49,
+      "duration_days": 5,
+      "billing": "one-time",
+      "include_in_range": false,
+      "checked_on": "2027-01-01",
+      "evidence": "Live submit-agent page JS bundle on 2027-01-01: Starter, submissionType seo-boost, price $49, priceNote 5 Days Visibility Boost, benefit 5-day Website Featuring. Also Fast Track $19, Growth $149, Ecosystem Partner $499. This boost is not a listing fee, so it stays out of the get-listed range."
     }
   ]
 }
