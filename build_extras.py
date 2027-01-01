@@ -1289,7 +1289,7 @@ def seo(t,urls):
     "- GitHub stars: snapshot daily.",
     f"- [sitemap.xml]({B}sitemap.xml) carries a per-page lastmod.","",
     "## Machine-readable catalog","",f"- [llms-full.txt]({B}llms-full.txt): single-file Markdown context with category comparison tables and all {_nm:,} link-checked MCP servers (pricing, link status, runs_locally, license, stars, endpoints)",f"- [api/tools.json]({B}api/tools.json): full catalog with counts and check date",f"- [tools.json]({B}tools.json): same tools in the site's internal format",f"- [api/products.json]({B}api/products.json): Stripe Agentic Commerce product feed for maker listing packages ($0, $15, $49, $99) and Made by AgentScout pre-trained bots (also at [.well-known/acp.json]({B}.well-known/acp.json))",f"- [.well-known/ai-plugin.json]({B}.well-known/ai-plugin.json): AI plugin manifest with prompt-engineered model instructions",f"- [openapi.json]({B}openapi.json) & [openapi.yaml]({B}openapi.yaml): OpenAPI 3.1 JSON & YAML descriptions of the feeds under /api/ (also at [.well-known/openapi.json]({B}.well-known/openapi.json) and [.well-known/openapi.yaml]({B}.well-known/openapi.yaml))",f"- [manifest.json]({B}manifest.json): Web app brand manifest with icons and theme colors",f"- [.well-known/mcp.json]({B}.well-known/mcp.json): MCP server card pointing to https://mcp.agentscouthq.com/mcp",f"- [.well-known/agent-card.json]({B}.well-known/agent-card.json): agent card describing this directory (also at /.well-known/agent.json)",f"- [sitemap.xml]({B}sitemap.xml): all public pages",f"- [feed.xml]({B}feed.xml): RSS 2.0 of the latest tools and agent news","",
-    "## Key pages","",f"- [MCP server pricing table]({B}mcp/pricing.html): every MCP server's stated pricing, dated, with change history",f"- [MCP server status]({B}mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history",f"- [Link-check status]({B}status.json): last-checked time, live or down status, and check history for every MCP server",f"- [AgentScout MCP server]({B}mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance",f"- [MCP servers category]({B}categories/mcp-servers.html): {_nm:,} tools",f"- [New tools, last 30 days]({B}new.html)",f"- [AI agent news]({B}news/): daily AI agent and MCP news stories with sources",f"- [Free AI agent tools]({B}free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory",f"- [Free AI image generator]({B}generate.html): no sign-up image generator","",
+    "## Key pages","",f"- [MCP server pricing table]({B}mcp/pricing.html): every MCP server's stated pricing, dated, with change history",f"- [MCP server status]({B}mcp/status/): up, down, and not-yet-checked counts from the latest automated link check, with change history",f"- [Link-check status]({B}status.json): last-checked time, live or down status, and check history for every MCP server",f"- [AgentScout MCP server]({B}mcp/connect.html): free, read-only MCP endpoint https://mcp.agentscouthq.com/mcp (Streamable HTTP, no key; also at https://mcp.agentscouthq.com/mcp) with search_tools, get_tool, list_categories, best_for_task and list_packages. Optional runs_locally filter: offline, self_hosted_or_offline or any; locality is inferred from listings, so verify with the vendor before relying on it for compliance",f"- [MCP servers category]({B}categories/mcp-servers.html): {_nm:,} tools",f"- [New tools, last 30 days]({B}new.html)",f"- [AI agent news]({B}news/): daily AI agent and MCP news stories with sources",f"- [Free AI agent tools]({B}free-tools.html): AgentScout's free calculators and builders plus free and open-source tools from the directory",f"- [Ask AgentScout]({B}#ask-scout): free; suggests verified listings. Picks are never paid and never affect rankings.",f"- [Free AI image generator]({B}generate.html): no sign-up image generator","",
     "## Browse","",f"- [Directory]({B}#directory)",f"- [Compare]({B}compare/)",f"- [Leaderboard]({B}leaderboard/): tools ranked by visitor ratings, reviews and GitHub stars",f"- [Badges]({B}badges.html)",*_llms_report_lines(),f"- [Submit a tool]({B}submit.html)",f"- [Pricing & submissions]({B}submit.html): Free Community Listing ($0 forever, 30-day review at {B}submit.html#free-form), Fast-Track + 7-Day Launch Boost ($15 one-time at https://buy.stripe.com/3cIaEY6T15hlfJr135e7m0e), Sponsor Rail + Fast-Track ($39/month at {B}submit.html#rail-slots), 30-Day Category Pin + Sponsored SEO/AEO Placement ($49 one-time at https://buy.stripe.com/bJefZi4KT6lp9l3dPRe7m00), and 1-Week Sitewide Sponsor + Newsletter Top Slot ($99 (1 week) at https://buy.stripe.com/6oU4gA2CL9xB2WFcLNe7m01) via Stripe or X Money (@clampdown19)",f"- [About AgentScout]({B}about.html): what AgentScout is, how tools are picked and checked",f"- [Privacy policy]({B}privacy.html)",f"- [Refund policy]({B}refunds.html): $15 fast-track, sponsorships, and Bot Store downloads. Email support@agentscouthq.com.","","## Categories",""]
     L+=[f"- [{c}]({B}categories/{catslug(c)}.html): {n} tool{'s' if n!=1 else ''}" for c,n in cats.most_common()]
     import glob as _gpk
@@ -1440,6 +1440,37 @@ var cf=document.getElementById("cfilters");if(cf){cf.addEventListener("change",l
 def slim_payload(kind, api, depth, sections, shown, total, noun="tools", meta=None):
     blob=json.dumps({"kind":kind,"api":api,"depth":depth,"sections":sections,"shown":shown,"total":total,"noun":noun,"meta":meta or {}},ensure_ascii=False,separators=(",",":"))
     return f'<script type="application/json" id="slim-list">{blob}</script>'+SLIM_JS
+ASK_SCOUT_META_CLAUSE = " Includes Ask AgentScout."
+ASK_SCOUT_WEBAPP_LD = (
+    '<script type="application/ld+json">'
+    '{"@context": "https://schema.org", "@type": "WebApplication", "name": "Ask AgentScout", '
+    '"url": "https://agentscouthq.com/#ask-scout", "applicationCategory": "BusinessApplication", '
+    '"operatingSystem": "Any (web browser)", "isAccessibleForFree": true, '
+    '"offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}, '
+    '"description": "Type what you need into Ask AgentScout and it suggests verified AI agent tools and MCP servers from the AgentScout directory.", '
+    '"publisher": {"@type": "Organization", "name": "AgentScout", "url": "https://agentscouthq.com/"}}'
+    "</script>"
+)
+
+
+def _ask_scout_free_tools_head(page):
+    """Keep Ask AgentScout in free-tools meta tags and JSON-LD after shell() clips descriptions to 160."""
+    def _append(m):
+        content = m.group(2)
+        if "Ask AgentScout" in content:
+            return m.group(0)
+        return m.group(1) + content + ASK_SCOUT_META_CLAUSE + m.group(3)
+    for pat in (
+        r'(<meta name="description" content=")([^"]*)(">)',
+        r'(<meta property="og:description" content=")([^"]*)(">)',
+        r'(<meta name="twitter:description" content=")([^"]*)(">)',
+    ):
+        page = re.sub(pat, _append, page, count=1)
+    if ASK_SCOUT_WEBAPP_LD not in page:
+        page = page.replace("</head>", ASK_SCOUT_WEBAPP_LD + "</head>", 1)
+    return page
+
+
 def free_tools(t, patch_vision=True):
     """Free-tools hub: AgentScout's own free tools first, then every directory listing whose maker-stated pricing
     (pricing_detail, else pricing; the same value as "pricing" in api/tools.json) says open source, open weights/standard,
@@ -1495,7 +1526,7 @@ def free_tools(t, patch_vision=True):
         "hasPart":[{"@type":"WebApplication","name":"AgentScout AI Image Generator","url":B+"generate.html","isAccessibleForFree":True,"applicationCategory":"MultimediaApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}},{"@type":"WebApplication","name":"AgentScout MCP server","url":B+"mcp/connect.html","isAccessibleForFree":True,"applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}}]+[{"@type":"WebApplication","name":"AgentScout "+n,"url":f"{B}free-tools/{sl}.html","isAccessibleForFree":True,"applicationCategory":"DeveloperApplication","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"}} for sl,n,_,_ in __import__("build_free_tools").TOOLS]},
         {"@type":"ItemList","numberOfItems":len(items)+2,"itemListElement":item_els[:SLIM_ITEMLIST]},
         {"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"AgentScout","item":B},{"@type":"ListItem","position":2,"name":"Free tools","item":canon}]},{"@type":"VideoObject","name":"AgentScout One-Stop AI Agent, Bot Template & Free Calculator Constellation","description":f"Animated orbital node constellation showcasing AgentScout's {_c['bot_templates']} ready-made bot templates, {__import__("build_free_tools").browser_tool_count()} zero-signup browser calculators, {_c['mcp_servers']} MCP servers, and open-source AI agents.","thumbnailUrl":B+"assets/animations/agentscout-bot-constellation-poster.webp","contentUrl":B+"assets/animations/agentscout-bot-constellation.mp4","uploadDate":"2026-10-26T18:00:00-07:00","duration":"PT20S"}]}
-    open("free-tools.html","w").write(shell("",title,desc,canon,body,ld))
+    open("free-tools.html","w").write(_ask_scout_free_tools_head(shell("",title,desc,canon,body,ld)))
     if patch_vision:
         p="categories/vision.html"; v=open(p).read()
         if "gencall" not in v: v=v.replace('</p><div class="grid">','</p><a class="gencall" href="../generate.html">✨ Try AgentScout\'s free AI image generator →</a><div class="grid">',1); open(p,"w").write(v)

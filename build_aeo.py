@@ -406,7 +406,7 @@ def sync_robots():
         "ClaudeBot", "Claude-Web", "Claude-SearchBot", "anthropic-ai",
         "Google-Extended", "Googlebot", "Bingbot", "DuckDuckBot",
     ]
-    lines = ["User-agent: *", "Allow: /", ""]
+    lines = ["User-agent: *", "Allow: /", "Disallow: /api/ask-scout", ""]
     for b in bots:
         lines.extend([f"User-agent: {b}", "Allow: /", ""])
     lines.extend([
@@ -488,6 +488,7 @@ def write_llms_full(t):
         "## Official Identity, Endpoints & Registry Links",
         "",
         f"- **Canonical Website**: {B}",
+        f"- **Ask AgentScout**: free homepage tool that suggests verified listings. Picks are never paid and never affect rankings. {B}#ask-scout",
         "- **Alternate Names**: Agent Scout, AgentScoutHQ, agentscouthq.com",
         "- **Official MCP Registry Identifier**: `com.agentscouthq/directory`",
         "- **Remote MCP Server Endpoint (Streamable HTTP & SSE, 100% free, read-only, no API key or x402 wallet required)**: `https://mcp.agentscouthq.com/mcp`",
