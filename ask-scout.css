@@ -231,8 +231,12 @@ body.home .ask-scout-pill:focus-visible {
 @media (max-width: 640px) and (orientation: portrait) {
   body.home .ask-scout { padding: 14px; margin-top: 0; margin-bottom: 16px; }
   body.home .ask-scout-foot { flex-wrap: nowrap; gap: 8px; align-items: center; }
-  body.home .ask-scout-foot span { min-width: 0; font-size: 12px; }
+  body.home .ask-scout-foot span { min-width: 0; font-size: 12px; white-space: nowrap; }
   body.home .ask-scout-foot-break { display: block; }
+}
+@media (max-width: 370px) and (orientation: portrait) {
+  body.home .ask-scout { padding-left: 12px; padding-right: 12px; }
+  body.home .ask-scout-foot { gap: 4px; }
 }
 @media (max-height: 430px) and (orientation: landscape) {
   body.home .ask-scout { margin: 8px 0; padding: 8px 12px; }
