@@ -94008,15 +94008,15 @@
    "website": "https://writenode.app/",
    "github": "",
    "category": "productivity",
-   "description": "Give your browser a memory. writenode remembers what you read, save, write, and think about across the web, so you can pick up where you left off. Notes, highlights, webpages, research, and AI context are connected across sessions.",
+   "description": "writenode is a cognitive cockpit for your browser. It captures notes, highlights, research, and AI replies in the tab you are on, and keeps a memory of that thread so you can pick up where you left off. Saved pages, writing, and AI context stay connected across sessions.",
    "key_features": [
-    "The Free plan is 0 dollars and includes capture, notes, search, voice, and MCP. Pro is 16 dollars a month or 150 dollars a year after a 7-day trial. Local-First is 129 dollars once if you bring your own keys. Checked 23 Dec 2026.",
+    "The Free plan runs locally at 0 dollars. Plus is 19 dollars a month for cloud sync, memory, and AI. Pro is 39 dollars a month for higher limits and an agent that works in your tabs. Plus and Pro each start with a 7-day free trial. The Local-First one-time license is 129 dollars for local use, or 149 dollars if writenode hosts your nodes. Checked 1 Jan 2027.",
     "Active",
     "Automate the browser",
     "Research the web",
     "Give agents memory"
    ],
-   "pricing": "The Free plan is 0 dollars and includes capture, notes, search, voice, and MCP. Pro is 16 dollars a month or 150 dollars a year after a 7-day trial. Local-First is 129 dollars once if you bring your own keys. Checked 23 Dec 2026.",
+   "pricing": "The Free plan runs locally at 0 dollars. Plus is 19 dollars a month for cloud sync, memory, and AI. Pro is 39 dollars a month for higher limits and an agent that works in your tabs. Plus and Pro each start with a 7-day free trial. The Local-First one-time license is 129 dollars for local use, or 149 dollars if writenode hosts your nodes. Checked 1 Jan 2027.",
    "price_tag": "freemium",
    "platforms": [
     "Web"
@@ -285064,9 +285064,9 @@
    "slug": "sleuthxbt",
    "url": "https://sleuthxbt.com/",
    "website": "https://sleuthxbt.com/",
-   "github": "",
+   "github": "https://github.com/mfti-star/sleuthxbt-mcp",
    "category": "crypto",
-   "description": "SleuthXBT answers onchain questions about tokens, wallets, and perpetual markets in plain English. It can check rug risk, holder concentration, wallet funding trails, and funding rates, then return a written verdict with the data behind it. The same question balance works in chat, the API, and an MCP connection for Claude, Cursor, and VS Code. New accounts get five free questions, and paid plans start at 29 dollars a month.",
+   "description": "SleuthXBT answers plain-English questions about crypto wallets and where their money goes: who funded a wallet first, who it trades with, related wallets, its history in USD, and who is behind it. It also tracks smart money, whale flows, and open Hyperliquid positions. Live data is available in chat, by API, or through MCP for Claude, Cursor, and VS Code. New accounts get 5 free questions.",
    "key_features": [
     "Free accounts get 5 questions at signup, then a monthly top-up to 5. Builder is 29 dollars a month for 250 questions, Pro is 99 dollars for 1,000, and Scale is 399 dollars for 5,000. Checked 30 Dec 2026.",
     "Active",
@@ -285090,7 +285090,7 @@
    "new": true,
    "seed": false,
    "new_this_week": true,
-   "repo": null,
+   "repo": "https://github.com/mfti-star/sleuthxbt-mcp",
    "github_stars": null,
    "open_source": false,
    "license": "",
@@ -287898,13 +287898,13 @@
    "category": "MCP servers",
    "description": "ActAs gives each AI agent a separate receive-only inbox without setting up DNS. A second agent can be limited to sign-in codes, so it never sees the rest of the mail. Hosted Pro adds unlimited agents, a vault, and two-factor codes, with a monthly mail cap and no overage. A self-hosted licence is also sold for teams that want to run the service themselves.",
    "key_features": [
-    "Hosted Pro has a 7-day trial that asks for a card, then 12 dollars a month or 120 dollars a year. The self-hosted licence is 199 dollars once and includes one year of updates. Checked 31 Dec 2026.",
+    "Paid, with a 7-day Pro trial that requires a card. New customers have no free plan. After the trial, hosted Pro is 12 dollars a month or 120 dollars a year. The self-hosted licence is 199 dollars once and includes one year of updates. Checked 1 Jan 2027.",
     "Active",
     "Write code",
     "Connect tools via mcp"
    ],
-   "pricing": "Hosted Pro has a 7-day trial that asks for a card, then 12 dollars a month or 120 dollars a year. The self-hosted licence is 199 dollars once and includes one year of updates. Checked 31 Dec 2026.",
-   "price_tag": "freemium",
+   "pricing": "Paid, with a 7-day Pro trial that requires a card. New customers have no free plan. After the trial, hosted Pro is 12 dollars a month or 120 dollars a year. The self-hosted licence is 199 dollars once and includes one year of updates. Checked 1 Jan 2027.",
+   "price_tag": "paid",
    "platforms": [
     "Developer (API/SDK)"
    ],
