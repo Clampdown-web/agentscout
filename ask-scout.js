@@ -308,7 +308,7 @@
           };
         });
         var ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 4000);
+        var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 8000);
         return fetch("/api/ask-scout", {
           method: "POST",
           headers: { "content-type": "application/json" },

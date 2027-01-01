@@ -36,8 +36,9 @@ test("sitewide daily cap defaults to 800 and the paid cap stays 500", () => {
   assert.equal(readConfig({ ASK_PAID_CAP: "500" }).paidCap, 500);
   assert.equal(config.fallbackModel, "@cf/openai/gpt-oss-20b");
   assert.equal(config.simpleTimeoutMs, 3600);
-  assert.equal(config.totalTimeoutMs, 4000);
-  assert.equal(config.simpleTimeoutMs < config.totalTimeoutMs, true);
+  assert.equal(config.totalTimeoutMs, 7000);
+  assert.equal(config.fallbackTimeoutMs, 1200);
+  assert.equal(config.simpleTimeoutMs + config.fallbackTimeoutMs <= config.totalTimeoutMs, true);
 });
 
 test("short strong questions route to Granite and hard questions route to DeepSeek", () => {

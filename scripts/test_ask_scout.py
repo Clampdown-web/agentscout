@@ -134,6 +134,10 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(data["empty"], "")
         js = open(os.path.join(ROOT, "ask-scout.js"), encoding="utf-8").read()
         self.assertIn("escapeHtml(sentenceCase(pick.reason))", js)
+        self.assertIn("}, 8000);", js)
+        self.assertNotIn("}, 4000);", js)
+        self.assertIn('setStatus("Finding tools…", "loading")', js)
+        self.assertIn("renderPicks(question, fallback)", js)
 
     def test_nonsense_question_returns_no_picks(self):
         script = r"""

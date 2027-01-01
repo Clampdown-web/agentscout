@@ -11,7 +11,7 @@ export const DEFAULTS = {
   simpleMaxWords: 6,
   simpleMaxChars: 50,
   strongScore: 8,
-  totalTimeoutMs: 4000,
+  totalTimeoutMs: 7000,
   hardTimeoutMs: 1600,
   fallbackTimeoutMs: 1200,
   simpleTimeoutMs: 3600,

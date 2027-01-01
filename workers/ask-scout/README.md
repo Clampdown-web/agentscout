@@ -11,12 +11,12 @@ The Worker reads the question and the client candidates, then picks a model. The
 | Question | Model | Timeout | When |
 | --- | --- | --- | --- |
 | Simple | `@cf/ibm-granite/granite-4.0-h-micro` | 3.6s | At most 6 words and 50 characters, not a multi-part question, and a strong keyword match |
-| Simple Granite failed or timed out | `@cf/openai/gpt-oss-20b` | 1.2s | Backup only if time remains in the 4s budget, `reasoning_effort` `low` |
+| Simple Granite failed or timed out | `@cf/openai/gpt-oss-20b` | 1.2s | Backup only if time remains in the 7s budget, `reasoning_effort` `low` |
 | Harder | `@cf/deepseek-ai/deepseek-v4.1-flash-1214` | 1.6s | Longer than 6 words or 50 characters, multiple requirements (`and`, `or`, comma), or a weak keyword match |
 | DeepSeek failed or timed out | `@cf/openai/gpt-oss-20b` | 1.2s | Fallback only, `reasoning_effort` `low` |
 | GPT OSS failed or timed out | Granite | 3.6s, clamped to remaining time | Last model before the keyword fallback |
 
-The simple chain is Granite, then GPT OSS 20B if time remains, then a keyword answer. The hard chain is DeepSeek V4.1 Flash, then GPT OSS 20B, then Granite, then a keyword answer. Each call stops when less than 200ms remains in the 4s budget. If a model returns fewer than 4 valid picks, the Worker tops up from keyword ranking of the verified candidate listings. If every model fails, times out, or returns invalid output, the Worker still returns HTTP 200 with 4 keyword picks. Visitors never get a 502 for a model problem.
+The simple chain is Granite, then GPT OSS 20B if time remains, then a keyword answer. The hard chain is DeepSeek V4.1 Flash, then GPT OSS 20B, then Granite, then a keyword answer. Each call stops when less than 200ms remains in the 7s budget. The homepage waits up to 8s for that answer, then uses the local keyword fallback. If a model returns fewer than 4 valid picks, the Worker tops up from keyword ranking of the verified candidate listings. If every model fails, times out, or returns invalid output, the Worker still returns HTTP 200 with 4 keyword picks. Visitors never get a 502 for a model problem.
 
 `@cf/deepseek-ai/deepseek-v4.1-flash-1214` uses `reasoning_effort` `none`. `@cf/openai/gpt-oss-20b` uses `reasoning_effort` `low`.
 
