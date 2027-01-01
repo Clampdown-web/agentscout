@@ -1461,7 +1461,7 @@ def free_tools(t, patch_vision=True):
           '<div class="badges"><span class="b new">Free</span></div></div></div><p class="hook">Let Claude, Cursor and ChatGPT pull live AgentScout results. Free, no sign-up or API key, focused on AI agents.</p>'
           '<a class="btn primary" href="mcp/connect.html">Connect the MCP server</a></div>'
           '<div class="card tile" style="margin:8px 0 8px;max-width:640px"><div class="ct"><span class="ico"><svg aria-hidden="true" focusable="false" viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="var(--accent)" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/></svg></span><div class="tn"><h3>Ask AgentScout</h3>'
-          '<div class="badges"><span class="b new">Free</span></div></div></div><p class="hook">Tell it what you\'re building, and it suggests<br>the 4 best-fit tools from our verified listings.</p>'
+          '<div class="badges"><span class="b new">Free</span></div></div></div><style>@media(min-width:600px){br.nb-wide{display:none}}</style><p class="hook">Ask what you should use to build, <br class="nb-wide">and we\'ll suggest the 4 best-fit tools.</p>'
           '<a class="btn primary" href="/#ask-scout">Open Ask AgentScout</a></div>')
     jump=" · ".join(f'<a href="#{catslug(c)}">{e(c)} ({n})</a>' for c,n in cats.most_common())
     sec=""
