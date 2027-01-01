@@ -157,8 +157,8 @@ def week_tools(tools, start, end, current=False):
 
 
 RANK_NOTE = (
-    "Weekly ranks use GitHub stars gained and visitor ratings that week. "
-    "Page views are left out: the visit feed is sitewide, not per tool page. Never paid."
+    "Weekly ranks use real signals including listing page views, GitHub stars gained, and visitor ratings. "
+    "Never paid."
 )
 
 
@@ -205,6 +205,38 @@ def _reviews_by(slug, end):
     return out
 
 
+def launch_views_path(wid):
+    return f"data/launch-views/{wid}.json"
+
+
+def load_launch_views(wid):
+    """Listing page views for one ISO week. A missing or unreadable file is zero views."""
+    path = launch_views_path(wid)
+    if not os.path.exists(path):
+        return {}
+    try:
+        payload = json.load(open(path, encoding="utf-8"))
+    except (OSError, ValueError, TypeError):
+        return {}
+    views = payload.get("views") if isinstance(payload, dict) else None
+    return views if isinstance(views, dict) else {}
+
+
+def _view_counts(views, slug):
+    row = views.get(slug) if isinstance(views, dict) else None
+    if not isinstance(row, dict):
+        return 0, 0
+    try:
+        page_views = max(0, int(row.get("views") or 0))
+    except (TypeError, ValueError):
+        page_views = 0
+    try:
+        visits = max(0, int(row.get("visits") or 0))
+    except (TypeError, ValueError):
+        visits = 0
+    return page_views, visits
+
+
 def week_signals(start, end):
     """Snapshot dates that can measure this Pacific week. Missing brackets stay unused."""
     day_before = start - datetime.timedelta(days=1)
@@ -216,6 +248,9 @@ def week_signals(start, end):
     rate_base = _snap_on_or_before("data/ratings", day_before)
     rate_end = _snap_on_or_before("data/ratings", end)
     ratings_ok = bool(rate_base and rate_end and rate_end >= start.isoformat())
+    wid = week_span(start)[2]
+    views_path = launch_views_path(wid)
+    views_ok = os.path.exists(views_path)
     return {
         "stars": {
             "available": stars_ok,
@@ -230,8 +265,9 @@ def week_signals(start, end):
             "reason": None if ratings_ok else "No visitor-rating snapshots cover this Pacific week.",
         },
         "page_views": {
-            "available": False,
-            "reason": "Cloudflare visit refresh stores sitewide totals, not views of each tool page.",
+            "available": views_ok,
+            "path": views_path if views_ok else None,
+            "reason": None if views_ok else "No listing page-view file for this week, so page views count as zero.",
         },
     }
 
@@ -242,6 +278,7 @@ def score_week(rows, start, end):
     stars1 = _load_snap("data/stars", signals["stars"]["end"]) if signals["stars"]["available"] else {}
     rate0 = _load_snap("data/ratings", signals["ratings"]["baseline"]) if signals["ratings"]["available"] else {}
     rate1 = _load_snap("data/ratings", signals["ratings"]["end"]) if signals["ratings"]["available"] else {}
+    views = load_launch_views(week_span(start)[2])
     week_start_ms = datetime.datetime.combine(start, datetime.time(), PT).timestamp() * 1000
     raw = []
     for x in rows:
@@ -265,6 +302,7 @@ def score_week(rows, start, end):
                 bay_week = bay({"avg": avg, "count": max(rating_count, len(reviews))})
             elif rating_count:
                 bay_week = bay({"avg": 0, "count": rating_count})
+        page_views, visits = _view_counts(views, slug)
         raw.append({
             "slug": slug,
             "name": x.get("name") or slug,
@@ -273,21 +311,27 @@ def score_week(rows, start, end):
             "reviews_gained": reviews_gained,
             "rating_count": rating_count,
             "bay": round(bay_week, 4),
+            "page_views": page_views,
+            "visits": visits,
             "tool": x,
         })
     max_stars = max((r["stars_gained"] for r in raw), default=0)
     max_bay = max((r["bay"] for r in raw), default=0)
+    max_views = max((r["page_views"] for r in raw), default=0)
     use_stars = signals["stars"]["available"] and max_stars > 0
     use_bay = max_bay > 0
+    use_views = signals["page_views"]["available"] and max_views > 0
     for r in raw:
         parts = []
         if use_stars:
             parts.append(r["stars_gained"] / max_stars)
         if use_bay:
             parts.append(r["bay"] / max_bay)
+        if use_views:
+            parts.append(r["page_views"] / max_views)
         r["score"] = round(sum(parts) / len(parts), 6) if parts else 0.0
-    raw.sort(key=lambda r: (-r["score"], -r["stars_gained"], -r["rating_count"], (r["name"] or "").lower()))
-    return raw, signals, use_stars, use_bay
+    raw.sort(key=lambda r: (-r["score"], -r["page_views"], -r["visits"], -r["stars_gained"], (r["name"] or "").lower()))
+    return raw, signals, use_stars, use_bay, use_views
 
 
 def rank_path(wid):
@@ -298,20 +342,21 @@ def freeze_week(rows, start, end, wid):
     path = rank_path(wid)
     if os.path.exists(path):
         return json.load(open(path, encoding="utf-8"))
-    scored, signals, use_stars, use_bay = score_week(rows, start, end)
-    weights = {}
-    if use_stars and use_bay:
-        weights = {"stars_gained": 0.5, "bay": 0.5}
-    elif use_stars:
-        weights = {"stars_gained": 1.0}
-    elif use_bay:
-        weights = {"bay": 1.0}
+    scored, signals, use_stars, use_bay, use_views = score_week(rows, start, end)
+    used = []
+    if use_stars:
+        used.append("stars_gained")
+    if use_bay:
+        used.append("bay")
+    if use_views:
+        used.append("page_views")
+    weights = {name: round(1.0 / len(used), 6) for name in used} if used else {}
     payload = {
         "week": wid,
         "start": start.isoformat(),
         "end": end.isoformat(),
         "frozen": pt_today().isoformat(),
-        "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by stars gained, then rating count, then name.",
+        "formula": "Each available signal is divided by that week's maximum, then the available signals are averaged. Ties break by listing page views, then visits, then stars gained, then name.",
         "weights": weights,
         "signals": signals,
         "top": [
@@ -325,6 +370,8 @@ def freeze_week(rows, start, end, wid):
                 "reviews_gained": r["reviews_gained"],
                 "rating_count": r["rating_count"],
                 "bay": r["bay"],
+                "page_views": r["page_views"],
+                "visits": r["visits"],
             }
             for i, r in enumerate(scored[:10], 1)
         ],
@@ -341,15 +388,22 @@ def rank_rows(rows, start, end, wid, freeze=False):
     if freeze and end >= RANK_NOT_BEFORE:
         frozen = freeze_week(rows, start, end, wid)
         order = {item["slug"]: item["rank"] for item in frozen.get("top") or []}
-        scored, _, _, _ = score_week(rows, start, end)
+        scored, _, _, _, _ = score_week(rows, start, end)
         by_slug = {r["slug"]: r for r in scored}
         def key(x):
             if x["slug"] in order:
-                return (0, order[x["slug"]], "")
+                return (0, order[x["slug"]], 0, 0, 0, "")
             r = by_slug.get(x["slug"]) or {}
-            return (1, -float(r.get("score") or 0), (x.get("name") or "").lower())
+            return (
+                1,
+                -float(r.get("score") or 0),
+                -int(r.get("page_views") or 0),
+                -int(r.get("visits") or 0),
+                -int(r.get("stars_gained") or 0),
+                (x.get("name") or "").lower(),
+            )
         return sorted(rows, key=key)
-    scored, _, _, _ = score_week(rows, start, end)
+    scored, _, _, _, _ = score_week(rows, start, end)
     order = {r["slug"]: i for i, r in enumerate(scored)}
     return sorted(rows, key=lambda x: order.get(x["slug"], 10**6))
 
@@ -505,7 +559,7 @@ def launch_page(tools, start, end, wid, current):
         when = "this week" if open_week else label
         top = chunk[:3]
         qa = (f"The newest additions on this page are {e(', '.join(x['name'] for x in top))}." if top else "No tools were added in this week.")
-        qa += f" This page covers tools launched {e(when)}. {e(RANK_NOTE)} Ties break by stars gained, then rating count, then name."
+        qa += f" This page covers tools launched {e(when)}. {e(RANK_NOTE)} Ties break by listing page views, then visits, then stars gained, then name."
         items = []
         list_items = []
         offset = (n - 1) * PAGE_SIZE
