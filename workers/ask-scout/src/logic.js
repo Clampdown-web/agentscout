@@ -111,8 +111,6 @@ export function stripModelNoise(text) {
 
 export function cleanReason(reason) {
   return stripModelNoise(reason)
-    .replace(/\b(?:MIT|Apache-2\.0|Apache 2\.0|BSD-3(?:-Clause)?|BSD-2|GPL-3\.0|AGPL-3\.0)(?:-licensed)?\b/gi, "")
-    .replace(/\bopen[- ]source(?:\s+library|\s+framework)?\b/gi, "")
     .replace(/\s+/g, " ")
     .replace(/^[\s,;:.-]+|[\s,;:.-]+$/g, "")
     .trim();

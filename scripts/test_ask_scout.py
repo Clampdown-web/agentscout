@@ -108,7 +108,7 @@ process.stdout.write(JSON.stringify(out));
                 self.assertTrue(pick["reason"])
                 self.assertNotIn(pick["slug"], self.health["hidden"])
                 self.assertNotIn(pick["slug"], self.health["unavailable"])
-                self.assertNotRegex(pick["reason"], r"MIT|Apache|BSD-|GPL|open-source|open source")
+                self.assertTrue(pick["reason"][0].isupper())
         vscode = [pick["name"] for pick in data["coding agent for VS Code"]]
         self.assertNotIn("Erd Editor", vscode)
         self.assertNotIn("Pixel Agents", vscode)
@@ -160,6 +160,22 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(data["glitch"], "Local-first app for AI meeting notes, offered as an alternative to Granola")
         self.assertEqual(data["article"], "Local notes app.")
         self.assertEqual(data["plain"], "Python browser agent that navigates sites")
+
+    def test_anarlog_listing_keeps_open_source_in_the_reason(self):
+        script = r"""
+const rank = require("./ask-scout.js");
+const description = "Anarlog is an open-source, local-first app for AI meeting notes, offered as an alternative to Granola. It takes notes without sending a bot into the call: it listens to your device audio, can transcribe on your machine, and keeps the notes in a local database. It runs on macOS, with Linux and Windows builds in beta. Its MCP server lets AI agents search your notes, summaries and transcripts, and a local API, command line and webhooks are included. The free plan covers local notes, and a paid Pro plan adds hosted transcription and collaboration.";
+process.stdout.write(rank.listingReason({ name: "Anarlog", description: description, use_cases: [] }));
+"""
+        proc = subprocess.run(
+            ["node", "-e", script],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertIn("open-source", proc.stdout.lower())
+        self.assertNotIn("an ,", proc.stdout)
 
     def test_nonsense_question_returns_no_picks(self):
         script = r"""

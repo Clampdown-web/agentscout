@@ -170,9 +170,6 @@
     }
     desc = desc.replace(/^[A-Z][\w.+-]*(?:\s+[A-Z][\w.+-]*){0,4}\s+(?:is|builds)\s+(?:an?\s+)?/, "");
     desc = desc
-      .replace(/\b(?:MIT|Apache-2\.0|Apache 2\.0|BSD-3(?:-Clause)?|BSD-2|GPL-3\.0|AGPL-3\.0)(?:-licensed)?\b/gi, "")
-      .replace(/\bopen[- ]source(?:\s+library|\s+framework)?\b/gi, "")
-      .replace(/\blicensed\b/gi, "")
       .replace(/\bis\s+an?\s*,/gi, "is ")
       .replace(/\s+,/g, ",")
       .replace(/\s+/g, " ")

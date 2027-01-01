@@ -54,14 +54,13 @@ test("validatePicks capitalizes a lowercase reason", () => {
   assert.equal(picks[0].reason, "Coding agent that runs as a VS Code extension");
 });
 
-test("sanitizeReason repairs the Anarlog open-source strip and drops the tool name", () => {
-  const stripped = cleanReason("Anarlog is an open-source, local-first app for AI meeting notes, offered as an alternative to Granola");
-  assert.equal(stripped, "Anarlog is an , local-first app for AI meeting notes, offered as an alternative to Granola");
-  assert.equal(
-    sanitizeReason(stripped, "Anarlog"),
-    "Local-first app for AI meeting notes, offered as an alternative to Granola",
-  );
-  assert.equal(sanitizeReason("a , local notes app .", "Anarlog"), "Local notes app");
+test("Anarlog listing words such as open-source stay in the reason", () => {
+  const description = "Anarlog is an open-source, local-first app for AI meeting notes, offered as an alternative to Granola. It takes notes without sending a bot into the call: it listens to your device audio, can transcribe on your machine, and keeps the notes in a local database. It runs on macOS, with Linux and Windows builds in beta. Its MCP server lets AI agents search your notes, summaries and transcripts, and a local API, command line and webhooks are included. The free plan covers local notes, and a paid Pro plan adds hosted transcription and collaboration.";
+  assert.match(cleanReason(description), /open-source/);
+  const reason = sanitizeReason(description.split(".")[0], "Anarlog");
+  assert.match(reason, /open-source/);
+  assert.equal(reason.startsWith("Anarlog"), false);
+  assert.equal(sanitizeReason("Anarlog is an , local-first app for AI meeting notes", "Anarlog"), "Local-first app for AI meeting notes");
 });
 
 test("validatePicks drops hype that is not in the listing", () => {

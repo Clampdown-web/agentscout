@@ -115,7 +115,7 @@ test("fallback chain uses GPT OSS after DeepSeek fails, then Granite", async () 
   assert.equal(answered.picks.length, 4);
 });
 
-test("reasoning tags and license boilerplate are stripped before picks are trusted", () => {
+test("reasoning tags are stripped and listing words such as MIT stay in the reason", () => {
   const raw = `<think>internal plan</think>${JSON.stringify({
     picks: [
       { slug: "cline", reason: "MIT-licensed coding agent that runs as a VS Code extension." },
@@ -127,7 +127,7 @@ test("reasoning tags and license boilerplate are stripped before picks are trust
   })}`;
   const picks = validatePicks(raw, candidates);
   assert.equal(picks.length, 4);
-  assert.equal(picks[0].reason.includes("MIT"), false);
+  assert.equal(picks[0].reason.includes("MIT"), true);
   assert.equal(cleanReason("<think>nope</think> Coding agent").includes("think"), false);
   assert.match(modelText({ choices: [{ message: { content: picksJson } }] }), /cline/);
 });
