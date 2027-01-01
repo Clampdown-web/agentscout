@@ -27,11 +27,11 @@ BOX = """<!--ask-scout-->
     <span class="ask-scout-icon" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="5" y="8" width="14" height="11" rx="3"/><path d="M12 8V5"/><circle cx="12" cy="4" r="1"/><circle cx="9" cy="13" r="1"/><circle cx="15" cy="13" r="1"/><path d="M9 17h6"/></svg></span>
     <div class="ask-scout-copy">
       <h2 id="ask-scout-h"><span class="ask-scout-askword">Ask</span> <span class="ask-scout-agent">Agent</span><span class="ask-scout-scout">Scout</span></h2>
-      <p class="ask-scout-sub">Ask what you should use to build, and we'll suggest a tool.</p>
+      <p class="ask-scout-sub">Ask what you should use to build, and we'll suggest the 4 best-fit tools.</p>
     </div>
   </div>
   <form class="sprow ask-scout-row" id="ask-scout-form" role="search" aria-label="Ask AgentScout">
-    <label class="srl" for="ask-scout-q">Ask what you should use to build, and we'll suggest a tool.</label>
+    <label class="srl" for="ask-scout-q">Ask what you should use to build, and we'll suggest the 4 best-fit tools.</label>
     <input id="ask-scout-q" name="ask" type="search" maxlength="200" placeholder="e.g. build a voice agent" autocomplete="off" enterkeyhint="search">
     <button type="submit" class="btn primary">Ask</button>
   </form>

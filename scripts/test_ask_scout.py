@@ -47,7 +47,8 @@ class AskScoutTest(unittest.TestCase):
         html = self.home
         self.assertEqual(html.count('id="ask-scout"'), 1)
         self.assertIn('Ask</span> <span class="ask-scout-agent">Agent</span><span class="ask-scout-scout">Scout</span>', html)
-        self.assertIn("Ask what you should use to build, and we'll suggest a tool.", html)
+        self.assertIn("Ask what you should use to build, and we'll suggest the 4 best-fit tools.", html)
+        self.assertNotIn("Ask what you should use to build, and we'll suggest a tool.", html)
         self.assertNotIn("Ask which AI agent tool fits your job", html)
         self.assertIn("e.g. build a voice agent", html)
         self.assertNotIn("e.g. best voice agent", html)
