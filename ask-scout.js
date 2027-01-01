@@ -359,7 +359,7 @@
           return (
             '<article class="ask-scout-card">' +
               '<div class="ask-scout-title">' + logoMarkup(pick) + "<h3>" + escapeHtml(pick.name) + "</h3></div>" +
-              "<p>" + escapeHtml(pick.reason) + "</p>" +
+              "<p><span>" + escapeHtml(pick.reason) + "</span></p>" +
               '<a class="ask-scout-pill" href="' + escapeHtml(pick.url) + '">View listing</a>' +
             "</article>"
           );

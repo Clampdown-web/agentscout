@@ -153,14 +153,22 @@ body.home .ask-scout-card p {
   color: var(--muted);
   font-size: 14px;
   line-height: 1.45;
-  display: -webkit-box;
-  -webkit-line-clamp: 2;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
   flex: 1 1 auto;
+  min-height: calc(1.45em * 2);
+}
+body.home .ask-scout-card p span {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-clamp: 2;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  max-height: calc(1.45em * 2);
+  line-height: 1.45;
 }
 body.home .ask-scout-pill {
   align-self: flex-start;
+  margin-top: auto;
   display: inline-flex;
   align-items: center;
   justify-content: center;
