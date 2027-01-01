@@ -751,7 +751,8 @@
    "github": 200
   },
   "ai-kissing-video-generator": {
-   "url": 200
+   "url": 200,
+   "note": "parked"
   },
   "ai-lyrics-changer": {
    "url": 200
@@ -1735,7 +1736,8 @@
    "url": 200
   },
   "bettertutor": {
-   "url": 200
+   "url": 403,
+   "note": "tls"
   },
   "bex": {
    "url": 200,
@@ -1918,8 +1920,7 @@
    "github": 200
   },
   "bothire": {
-   "url": 403,
-   "note": "tls"
+   "url": 200
   },
   "botika": {
    "url": 200
@@ -2621,9 +2622,8 @@
    "url": 200
   },
   "cod3x": {
-   "url": 403,
-   "github": 200,
-   "note": "tls"
+   "url": 0,
+   "github": 200
   },
   "codai": {
    "url": 200,
@@ -4704,9 +4704,8 @@
    "github": 200
   },
   "guardrails-ai": {
-   "url": 403,
-   "github": 200,
-   "note": "tls"
+   "url": 404,
+   "github": 200
   },
   "gufo": {
    "url": 200,
@@ -6738,8 +6737,7 @@
    "url": 403
   },
   "midplane": {
-   "url": 200,
-   "note": "github_404"
+   "url": 200
   },
   "midscene-js": {
    "url": 200,
@@ -7662,7 +7660,7 @@
    "github": 200
   },
   "oneclick": {
-   "url": 200,
+   "url": 522,
    "github": 200
   },
   "oneshot-gtm": {
@@ -8210,8 +8208,7 @@
    "github": 200
   },
   "orke": {
-   "url": 200,
-   "note": "github_404"
+   "url": 200
   },
   "orkes": {
    "url": 200,
@@ -8432,6 +8429,9 @@
   "percho": {
    "url": 200,
    "github": 200
+  },
+  "permitscout-com": {
+   "url": 200
   },
   "perplexity-space": {
    "url": 200,
@@ -9766,7 +9766,7 @@
    "github": 200
   },
   "seenby-analytics": {
-   "url": 200
+   "url": 500
   },
   "self-agent-vault": {
    "url": 200
@@ -12100,10 +12100,7 @@
   },
   "zynaptiq": {
    "url": 200
-  },
-  "permitscout-com": {
-   "url": 200
   }
  },
- "last_run": "2026-12-31 04:39"
+ "last_run": "2027-01-01 04:20"
 }

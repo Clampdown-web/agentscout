@@ -918,5 +918,45 @@
   "reason": "HTTP 503",
   "first_failed": "2026-12-29",
   "queued_on": "2026-12-31"
+ },
+ {
+  "slug": "ahel",
+  "name": "Ahel",
+  "email": null,
+  "reason": "HTTP 530",
+  "first_failed": "2026-12-30",
+  "queued_on": "2027-01-01"
+ },
+ {
+  "slug": "factograph",
+  "name": "FactoGraph",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-30",
+  "queued_on": "2027-01-01"
+ },
+ {
+  "slug": "kosmodrom",
+  "name": "Kosmodrom",
+  "email": null,
+  "reason": "TLS error",
+  "first_failed": "2026-12-30",
+  "queued_on": "2027-01-01"
+ },
+ {
+  "slug": "ai-kissing-video-generator",
+  "name": "AI Kissing Video Generator",
+  "email": null,
+  "reason": "parked or for-sale domain",
+  "first_failed": "2027-01-01",
+  "queued_on": "2027-01-01"
+ },
+ {
+  "slug": "photo-to-sticker",
+  "name": "Photo to Sticker",
+  "email": null,
+  "reason": "HTTP 503",
+  "first_failed": "2026-12-30",
+  "queued_on": "2027-01-01"
  }
 ]
