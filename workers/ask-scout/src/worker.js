@@ -5,7 +5,7 @@ import {
   parseBody,
   utcDay,
 } from "./logic.js";
-import { planModels, readConfig, resolveOverride, runModelChain } from "./route.js";
+import { planModels, rankKeywordPicks, readConfig, resolveOverride, runModelChain } from "./route.js";
 
 export { AskScoutCap };
 
@@ -89,6 +89,13 @@ export default {
     const override = resolveOverride(request, env, config);
     const plan = planModels(parsed.question, parsed.candidates, config, { paidCapped, override });
 
+    const keywordAnswer = async () => {
+      const picks = rankKeywordPicks(parsed.question, parsed.candidates, 4);
+      if (env.ASK_CAP) await capCall(env, { action: "refund", day, ip });
+      if (picks.length === 4) return json({ picks, source: "keyword", model: "" });
+      return json({ error: "no-candidates" }, 400);
+    };
+
     try {
       const answered = await runModelChain({
         ai: env.AI,
@@ -103,9 +110,8 @@ export default {
             }
           : null,
       });
-      if (!answered.picks) {
-        if (env.ASK_CAP) await capCall(env, { action: "refund", day, ip });
-        return json({ error: "invalid-ai" }, 502);
+      if (!answered.picks || answered.source === "keyword") {
+        return keywordAnswer();
       }
       const payload = { picks: answered.picks, source: "ai", model: answered.model };
       const response = json(payload);
@@ -114,8 +120,7 @@ export default {
       ctx.waitUntil(cache.put(key, cachedResponse.clone()));
       return cachedResponse;
     } catch (err) {
-      if (env.ASK_CAP) await capCall(env, { action: "refund", day, ip });
-      return json({ error: "ai-failed" }, 502);
+      return keywordAnswer();
     }
   },
 };

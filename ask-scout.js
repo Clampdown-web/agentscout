@@ -369,7 +369,7 @@
           '<p class="ask-scout-intro">Here are ' + picks.length + " picks for " + escapeHtml(question) + "</p>" +
           '<div class="ask-scout-grid">' + cards + "</div>" +
           '<div class="ask-scout-foot">' +
-            "<span>Answers come from AgentScout's verified listings.</span>" +
+            "<span>Answers come from AgentScout's AI and verified listings.</span>" +
             '<button type="button" class="ask-scout-again" id="ask-scout-again">Ask another</button>' +
           "</div>";
         result.hidden = false;

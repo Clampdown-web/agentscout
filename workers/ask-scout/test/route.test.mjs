@@ -35,13 +35,15 @@ test("sitewide daily cap defaults to 800 and the paid cap stays 500", () => {
   assert.equal(readConfig({ ASK_DAILY_CAP: "800", ASK_PAID_CAP: "500" }).dailyCap, 800);
   assert.equal(readConfig({ ASK_PAID_CAP: "500" }).paidCap, 500);
   assert.equal(config.fallbackModel, "@cf/openai/gpt-oss-20b");
-  assert.equal(config.hardTimeoutMs + config.fallbackTimeoutMs + config.simpleTimeoutMs <= config.totalTimeoutMs, true);
+  assert.equal(config.simpleTimeoutMs, 3600);
+  assert.equal(config.totalTimeoutMs, 4000);
+  assert.equal(config.simpleTimeoutMs < config.totalTimeoutMs, true);
 });
 
 test("short strong questions route to Granite and hard questions route to DeepSeek", () => {
   const config = readConfig({});
   assert.equal(isSimpleQuestion("coding agent for VS Code", candidates, config), true);
-  assert.deepEqual(planModels("coding agent for VS Code", candidates, config).chain, [DEFAULTS.simpleModel]);
+  assert.deepEqual(planModels("coding agent for VS Code", candidates, config).chain, [DEFAULTS.simpleModel, DEFAULTS.fallbackModel]);
   const hard = planModels("coding agent for VS Code that can also review pull requests", candidates, config);
   assert.equal(hard.kind, "hard");
   assert.deepEqual(hard.chain, [DEFAULTS.hardModel, DEFAULTS.fallbackModel, DEFAULTS.simpleModel]);
@@ -163,4 +165,81 @@ test("worker returns four picks and a debug model field", async () => {
   assert.equal(data.picks.length, 4);
   assert.equal(data.source, "ai");
   assert.equal(data.model, DEFAULTS.simpleModel);
+});
+
+const threePicksJson = JSON.stringify({
+  picks: [
+    { slug: "cline", reason: "Coding agent that runs as a VS Code extension." },
+    { slug: "kilo-code", reason: "Coding agent for VS Code and the command line." },
+    { slug: "roo-code", reason: "Coding agent for VS Code that plans and edits." },
+  ],
+});
+
+function mockEnv(run) {
+  const store = new Map();
+  globalThis.caches = {
+    default: {
+      async match(key) { return store.get(String(key)) || null; },
+      async put(key, value) { store.set(String(key), value); },
+    },
+  };
+  return {
+    AI: { run },
+    ASK_TIMEOUT_MS: "400",
+    ASK_TIMEOUT_HARD_MS: "50",
+    ASK_TIMEOUT_FALLBACK_MS: "50",
+    ASK_TIMEOUT_SIMPLE_MS: "50",
+    ASK_CAP: {
+      idFromName() { return "id"; },
+      get() {
+        return {
+          async fetch(_url, init) {
+            const body = JSON.parse(init.body);
+            if (body.action === "paid-status") return Response.json({ ok: true, paid: 0, capped: false });
+            return Response.json({ ok: true });
+          },
+        };
+      },
+    },
+  };
+}
+
+function askRequest(question = "coding agent for VS Code") {
+  return new Request("https://agentscouthq.com/api/ask-scout", {
+    method: "POST",
+    headers: { Origin: "https://agentscouthq.com", "content-type": "application/json" },
+    body: JSON.stringify({ question, candidates }),
+  });
+}
+
+test("three valid model picks are topped up from keyword ranking", async () => {
+  const env = mockEnv(async () => ({ response: threePicksJson }));
+  const response = await worker.fetch(askRequest(), env, { waitUntil() {} });
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.picks.length, 4);
+  assert.equal(data.source, "ai");
+  assert.deepEqual(data.picks.slice(0, 3).map((row) => row.slug), ["cline", "kilo-code", "roo-code"]);
+  assert.equal(data.picks[3].slug, "continue");
+  assert.ok(candidates.some((row) => row.slug === data.picks[3].slug));
+});
+
+test("a model timeout falls through to a 200 keyword answer", async () => {
+  const env = mockEnv(() => new Promise((resolve) => setTimeout(() => resolve({ response: picksJson }), 250)));
+  const response = await worker.fetch(askRequest(), env, { waitUntil() {} });
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.picks.length, 4);
+  assert.equal(data.source, "keyword");
+  assert.ok(data.picks.every((row) => candidates.some((candidate) => candidate.slug === row.slug)));
+});
+
+test("invalid model JSON falls through to a 200 keyword answer", async () => {
+  const env = mockEnv(async () => ({ response: "not json at all" }));
+  const response = await worker.fetch(askRequest(), env, { waitUntil() {} });
+  const data = await response.json();
+  assert.equal(response.status, 200);
+  assert.equal(data.picks.length, 4);
+  assert.equal(data.source, "keyword");
+  assert.notEqual(data.error, "invalid-ai");
 });

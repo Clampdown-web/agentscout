@@ -14,7 +14,7 @@ PAGE = "index.html"
 START = "<!--ask-scout-->"
 END = "<!--/ask-scout-->"
 CSS_TAG = '<link rel="stylesheet" href="ask-scout.css?v=202701011200">'
-JS_TAG = '<script src="ask-scout.js?v=202701011200" defer></script>'
+JS_TAG = '<script src="ask-scout.js?v=202701011351" defer></script>'
 SHARE = "window.ASTools=tools;window.ASHealth=LH;"
 LOAD_OLD = "applyHealth(pair[1]);applyDirectory(pair[0],fromURL);return pair[0]"
 LOAD_NEW = "applyHealth(pair[1]);applyDirectory(pair[0],fromURL);" + SHARE + "return pair[0]"
@@ -32,7 +32,7 @@ BOX = """<!--ask-scout-->
   </div>
   <form class="sprow ask-scout-row" id="ask-scout-form" role="search" aria-label="Ask AgentScout">
     <label class="srl" for="ask-scout-q">Ask what you should use to build, and we'll suggest a tool.</label>
-    <input id="ask-scout-q" name="ask" type="search" maxlength="200" placeholder="e.g. best browser agent for scraping" autocomplete="off" enterkeyhint="search">
+    <input id="ask-scout-q" name="ask" type="search" maxlength="200" placeholder="e.g. best voice agent" autocomplete="off" enterkeyhint="search">
     <button type="submit" class="btn primary">Ask</button>
   </form>
   <p class="ask-scout-status" id="ask-scout-status" hidden aria-live="polite"></p>

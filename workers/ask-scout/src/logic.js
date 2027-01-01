@@ -140,7 +140,7 @@ function reasonOk(reason, candidate) {
   return text;
 }
 
-export function validatePicks(modelText, candidates) {
+export function collectPicks(modelText, candidates) {
   const parsed = extractJson(modelText);
   const rows = parsed && Array.isArray(parsed.picks) ? parsed.picks : [];
   const bySlug = new Map(candidates.map((row) => [row.slug, row]));
@@ -161,7 +161,28 @@ export function validatePicks(modelText, candidates) {
     });
     if (picks.length === 4) break;
   }
+  return picks;
+}
+
+export function validatePicks(modelText, candidates) {
+  const picks = collectPicks(modelText, candidates);
   return picks.length === 4 ? picks : null;
+}
+
+function clipKeywordReason(text) {
+  const value = cleanReason(text);
+  if (!value) return "";
+  if (value.length <= MAX_REASON) return value;
+  const cut = value.slice(0, MAX_REASON);
+  const space = cut.lastIndexOf(" ");
+  return (space >= 24 ? cut.slice(0, space) : cut).replace(/[.,;:]+$/, "").trim();
+}
+
+export function keywordReason(candidate) {
+  const desc = String((candidate && candidate.description) || "").replace(/\s+/g, " ").trim();
+  const use = candidate && candidate.use_cases && candidate.use_cases[0] ? String(candidate.use_cases[0]).trim() : "";
+  const clause = desc.split(/[.;]/)[0].trim();
+  return clipKeywordReason(clause || use || desc || (candidate && candidate.category) || (candidate && candidate.name) || "");
 }
 
 function messageText(message) {

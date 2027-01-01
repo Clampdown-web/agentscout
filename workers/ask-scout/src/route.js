@@ -1,6 +1,6 @@
 /* Ask Scout model routing. Pure helpers plus a bounded fallback chain. */
 
-import { buildPrompt, modelText, validatePicks } from "./logic.js";
+import { buildPrompt, collectPicks, keywordReason, modelText } from "./logic.js";
 
 export const DEFAULTS = {
   simpleModel: "@cf/ibm-granite/granite-4.0-h-micro",
@@ -14,7 +14,7 @@ export const DEFAULTS = {
   totalTimeoutMs: 4000,
   hardTimeoutMs: 1600,
   fallbackTimeoutMs: 1200,
-  simpleTimeoutMs: 1000,
+  simpleTimeoutMs: 3600,
 };
 
 const STOP = new Set([
@@ -144,10 +144,50 @@ export function planModels(question, candidates, config, options = {}) {
     if (override !== config.simpleModel) chain.push(config.simpleModel);
     return { kind: "override", chain: unique(chain) };
   }
-  if (paidCapped || isSimpleQuestion(question, candidates, config)) {
-    return { kind: paidCapped ? "paid-cap" : "simple", chain: [config.simpleModel] };
+  if (paidCapped) {
+    return { kind: "paid-cap", chain: [config.simpleModel] };
+  }
+  if (isSimpleQuestion(question, candidates, config)) {
+    return { kind: "simple", chain: [config.simpleModel, config.fallbackModel] };
   }
   return { kind: "hard", chain: [config.hardModel, config.fallbackModel, config.simpleModel] };
+}
+
+export function rankKeywordPicks(question, candidates, limit = 4) {
+  const ranked = (candidates || [])
+    .map((candidate, index) => ({
+      candidate,
+      index,
+      score: candidateScore(question, candidate).score,
+    }))
+    .sort((a, b) => b.score - a.score || a.index - b.index);
+  const picks = [];
+  for (const row of ranked) {
+    const candidate = row.candidate;
+    if (!candidate || !candidate.slug) continue;
+    const reason = keywordReason(candidate);
+    if (!reason) continue;
+    picks.push({
+      slug: candidate.slug,
+      name: candidate.name,
+      reason,
+      url: `/tools/${candidate.slug}.html`,
+    });
+    if (picks.length === limit) break;
+  }
+  return picks;
+}
+
+export function topUpPicks(existing, question, candidates) {
+  const picks = Array.isArray(existing) ? existing.slice(0, 4) : [];
+  const seen = new Set(picks.map((row) => row.slug));
+  for (const extra of rankKeywordPicks(question, candidates, (candidates || []).length)) {
+    if (seen.has(extra.slug)) continue;
+    picks.push(extra);
+    seen.add(extra.slug);
+    if (picks.length === 4) break;
+  }
+  return picks.length === 4 ? picks : null;
 }
 
 function unique(items) {
@@ -212,12 +252,18 @@ export async function runModelChain(options) {
         ai.run(model, modelRequest(model, question, candidates, config)),
         timeoutFor(model, config, remaining),
       );
-      const picks = validatePicks(modelText(result), candidates);
-      if (picks) return { picks, model, errors };
+      const found = collectPicks(modelText(result), candidates);
+      if (found.length === 4) return { picks: found, model, errors, source: "ai" };
+      if (found.length > 0) {
+        const topped = topUpPicks(found, question, candidates);
+        if (topped) return { picks: topped, model, errors, source: "ai" };
+      }
       errors.push({ model, error: "invalid-ai" });
     } catch (err) {
       errors.push({ model, error: String((err && err.message) || "ai-failed") });
     }
   }
-  return { picks: null, model: "", errors };
+  const fallback = topUpPicks([], question, candidates);
+  if (fallback) return { picks: fallback, model: "", errors, source: "keyword" };
+  return { picks: null, model: "", errors, source: "" };
 }
