@@ -133,11 +133,32 @@ process.stdout.write(JSON.stringify({
         self.assertEqual(data["upper"], "Python browser agent that navigates sites")
         self.assertEqual(data["empty"], "")
         js = open(os.path.join(ROOT, "ask-scout.js"), encoding="utf-8").read()
-        self.assertIn("escapeHtml(sentenceCase(pick.reason))", js)
+        self.assertIn("escapeHtml(sanitizeReason(pick.reason, pick.name))", js)
         self.assertIn("}, 8000);", js)
         self.assertNotIn("}, 4000);", js)
         self.assertIn('setStatus("Finding tools…", "loading")', js)
         self.assertIn("renderPicks(question, fallback)", js)
+
+    def test_reason_sanitizer_repairs_anarlog_glitch(self):
+        script = r"""
+const rank = require("./ask-scout.js");
+process.stdout.write(JSON.stringify({
+  glitch: rank.sanitizeReason("Anarlog is an , local-first app for AI meeting notes, offered as an alternative to Granola", "Anarlog"),
+  article: rank.sanitizeReason("a , local notes app .", "Anarlog"),
+  plain: rank.sanitizeReason("Python browser agent that navigates sites", "Browser Use")
+}));
+"""
+        proc = subprocess.run(
+            ["node", "-e", script],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["glitch"], "Local-first app for AI meeting notes, offered as an alternative to Granola")
+        self.assertEqual(data["article"], "Local notes app.")
+        self.assertEqual(data["plain"], "Python browser agent that navigates sites")
 
     def test_nonsense_question_returns_no_picks(self):
         script = r"""

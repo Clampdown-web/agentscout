@@ -2,8 +2,10 @@ import test from "node:test";
 import assert from "node:assert/strict";
 import {
   cacheKey,
+  cleanReason,
   originAllowed,
   parseBody,
+  sanitizeReason,
   validatePicks,
 } from "../src/logic.js";
 
@@ -50,6 +52,16 @@ test("validatePicks capitalizes a lowercase reason", () => {
   });
   const picks = validatePicks(text, candidates);
   assert.equal(picks[0].reason, "Coding agent that runs as a VS Code extension");
+});
+
+test("sanitizeReason repairs the Anarlog open-source strip and drops the tool name", () => {
+  const stripped = cleanReason("Anarlog is an open-source, local-first app for AI meeting notes, offered as an alternative to Granola");
+  assert.equal(stripped, "Anarlog is an , local-first app for AI meeting notes, offered as an alternative to Granola");
+  assert.equal(
+    sanitizeReason(stripped, "Anarlog"),
+    "Local-first app for AI meeting notes, offered as an alternative to Granola",
+  );
+  assert.equal(sanitizeReason("a , local notes app .", "Anarlog"), "Local notes app");
 });
 
 test("validatePicks drops hype that is not in the listing", () => {

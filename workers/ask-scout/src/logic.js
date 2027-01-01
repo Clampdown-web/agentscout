@@ -118,6 +118,23 @@ export function cleanReason(reason) {
     .trim();
 }
 
+export function sanitizeReason(reason, toolName) {
+  let text = cleanReason(reason);
+  const name = String(toolName || "").trim();
+  if (name) {
+    const escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    text = text.replace(new RegExp("^" + escaped + "\\s+is\\s+", "i"), "");
+  }
+  text = text
+    .replace(/\b(?:a|an)\s+,/gi, "")
+    .replace(/\s+([,.;:!?])/g, "$1")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s,;:.-]+/, "")
+    .trim();
+  if (!text) return "";
+  return text.charAt(0).toUpperCase() + text.slice(1);
+}
+
 export function extractJson(text) {
   const raw = stripModelNoise(text);
   const start = raw.indexOf("{");
@@ -137,7 +154,9 @@ function reasonOk(reason, candidate) {
   const words = text.toLowerCase().split(/[^a-z0-9+]+/).filter((word) => word.length > 3);
   const grounded = words.filter((word) => hay.includes(word)).length;
   if (words.length && grounded === 0) return "";
-  return text.charAt(0).toUpperCase() + text.slice(1);
+  const cleaned = sanitizeReason(text, candidate.name);
+  if (!cleaned || cleaned.length > MAX_REASON) return "";
+  return cleaned;
 }
 
 export function collectPicks(modelText, candidates) {
@@ -182,8 +201,11 @@ export function keywordReason(candidate) {
   const desc = String((candidate && candidate.description) || "").replace(/\s+/g, " ").trim();
   const use = candidate && candidate.use_cases && candidate.use_cases[0] ? String(candidate.use_cases[0]).trim() : "";
   const clause = desc.split(/[.;]/)[0].trim();
-  const reason = clipKeywordReason(clause || use || desc || (candidate && candidate.category) || (candidate && candidate.name) || "");
-  return reason ? reason.charAt(0).toUpperCase() + reason.slice(1) : "";
+  const reason = sanitizeReason(clause || use || desc || (candidate && candidate.category) || (candidate && candidate.name) || "", candidate && candidate.name);
+  if (!reason || reason.length <= MAX_REASON) return reason;
+  const cut = reason.slice(0, MAX_REASON);
+  const space = cut.lastIndexOf(" ");
+  return (space >= 24 ? cut.slice(0, space) : cut).replace(/[.,;:]+$/, "").trim();
 }
 
 function messageText(message) {

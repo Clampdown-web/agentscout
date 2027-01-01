@@ -143,6 +143,23 @@
     return value.charAt(0).toUpperCase() + value.slice(1);
   }
 
+  function sanitizeReason(reason, toolName) {
+    var text = String(reason || "").replace(/\s+/g, " ").trim();
+    var name = String(toolName || "").trim();
+    var escaped;
+    if (name) {
+      escaped = name.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+      text = text.replace(new RegExp("^" + escaped + "\\s+is\\s+", "i"), "");
+    }
+    text = text
+      .replace(/\b(?:a|an)\s+,/gi, "")
+      .replace(/\s+([,.;:!?])/g, "$1")
+      .replace(/\s+/g, " ")
+      .replace(/^[\s,;:.-]+/, "")
+      .trim();
+    return sentenceCase(text);
+  }
+
   function listingReason(tool) {
     var name = String((tool && tool.name) || "").trim();
     var desc = String((tool && tool.description) || "").replace(/\s+/g, " ").trim();
@@ -214,6 +231,7 @@
     rankAskScout: rankAskScout,
     listingReason: listingReason,
     sentenceCase: sentenceCase,
+    sanitizeReason: sanitizeReason,
     escapeHtml: escapeHtml
   };
 
@@ -290,7 +308,7 @@
           return {
             name: pick.name,
             slug: pick.slug,
-            reason: sentenceCase(pick.reason),
+            reason: sanitizeReason(pick.reason, pick.name),
             url: pick.url
           };
         });
@@ -329,7 +347,7 @@
             return {
               name: cand.name,
               slug: cand.slug,
-              reason: sentenceCase(String(pick.reason).slice(0, 90)),
+              reason: sanitizeReason(String(pick.reason).slice(0, 90), cand.name),
               url: "tools/" + cand.slug + ".html"
             };
           });
@@ -360,7 +378,7 @@
           return (
             '<article class="ask-scout-card">' +
               '<div class="ask-scout-title">' + logoMarkup(pick) + "<h3>" + escapeHtml(pick.name) + "</h3></div>" +
-              "<p><span>" + escapeHtml(sentenceCase(pick.reason)) + "</span></p>" +
+              "<p><span>" + escapeHtml(sanitizeReason(pick.reason, pick.name)) + "</span></p>" +
               '<a class="ask-scout-pill" href="' + escapeHtml(pick.url) + '">View listing</a>' +
             "</article>"
           );
