@@ -1,0 +1,51 @@
+# New, separate Ask Scout Worker. Do not deploy until the owner approves.
+# Intended production route: agentscouthq.com/api/ask-scout*
+# This file does not change agentscout-api, agentscout-mcp, or agentscout-image.
+name = "agentscout-ask-scout"
+main = "src/worker.js"
+compatibility_date = "2026-10-28"
+
+# Owner-approved route. It attaches on `wrangler deploy`.
+routes = [
+  { pattern = "agentscouthq.com/api/ask-scout*", zone_name = "agentscouthq.com" }
+]
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "ASK_CAP"
+class_name = "AskScoutCap"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AskScoutCap"]
+
+# Model routing. Change these values to switch models or thresholds without a code change.
+# ASK_OVERRIDE_TOKEN is a secret, not a var. Leave it unset to disable owner override.
+#   npx wrangler secret put ASK_OVERRIDE_TOKEN
+[vars]
+ASK_MODEL_SIMPLE = "@cf/ibm-granite/granite-4.0-h-micro"
+ASK_MODEL_HARD = "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+ASK_MODEL_FALLBACK = "@cf/openai/gpt-oss-20b"
+ASK_DAILY_CAP = "800"
+ASK_PAID_CAP = "500"
+ASK_SIMPLE_MAX_WORDS = "6"
+ASK_SIMPLE_MAX_CHARS = "50"
+ASK_STRONG_SCORE = "8"
+ASK_TIMEOUT_MS = "7000"
+ASK_TIMEOUT_HARD_MS = "1600"
+ASK_TIMEOUT_FALLBACK_MS = "1200"
+ASK_TIMEOUT_SIMPLE_MS = "3600"
+
+# Rate-limit namespace_id values must be unique in the account.
+# Taken already: 1001, 1002, 1003, 481015, 481060, 481201, 481202, 481308, 481330.
+# Period must be 10 or 60 seconds, so 5/min uses this binding.
+# 30/day per IP cannot use this binding and is counted in the Durable Object.
+[[ratelimits]]
+name = "ASK_RL_MIN"
+namespace_id = "481401"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
