@@ -69,7 +69,7 @@ def placement_lightbox_html():
         '<div class="plb-dialog" role="dialog" aria-modal="true" aria-labelledby="plb-title" tabindex="-1">'
         '<div class="plb-head">'
         '<p class="plb-kicker">Placement preview</p>'
-        '<h2 id="plb-title">Where this package appears</h2>'
+        '<h2 id="plb-title">Where this package <span class="hl">appears</span></h2>'
         '<button type="button" class="plb-close" aria-label="Close placement preview">×</button>'
         '</div>'
         '<div class="plb-tabs" role="tablist" aria-label="Placement maps" hidden>'

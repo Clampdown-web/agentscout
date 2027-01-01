@@ -61,7 +61,7 @@ for s in cfg["slots"]:
         assert s["url"] in js and s["logo"] in js, s["id"]
 
 page = open("submit.html").read()
-for needle in ['id="rail-slots"', "Sponsor Rail Slots — $39/month",
+for needle in ['id="rail-slots"', 'Sponsor Rail Slots — <span class="hl">$39/month</span>',
                "background:var(--card)", ".rail-slots{", "#rail-slots{scroll-margin-top:62px;margin-top:36px}",
                'id="tier-free"', 'id="tier-fast-track"', 'id="tier-category-pin"',
                'id="tier-sponsor"', 'id="sponsor-rail"',

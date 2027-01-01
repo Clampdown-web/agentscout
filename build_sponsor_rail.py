@@ -232,7 +232,7 @@ def section_html(cfg):
     cards = "\n      ".join(slot_card(cfg, s) for s in cfg["slots"])
     return f"""{START}
     <div id="sponsor-rail">
-    <h2 id="rail-slots">Sponsor Rail Slots — ${price}/month</h2>
+    <h2 id="rail-slots">Sponsor Rail Slots — <span class="hl">${price}/month</span></h2>
     <p class="note">Six fixed slots in the scrolling sponsor rails at the top and bottom of every page: three on the top rail (T1–T3), three on the bottom rail (B1–B3). Includes the full Fast-Track launch package, then renews at $39/month for your sitewide rail slot. Each slot shows your logo, name, and short category label, clearly marked as sponsored, and links to your site. Sponsorship never changes rankings or review scores.</p>
     <p class="rail-callout">Already listed on AgentScout? We apply the Fast-Track boost to your existing listing — profile refresh, 7-day pin, dual X posts, and 7-day report.</p>
     {__import__("build_sponsor").placement_preview_btn("rail_39")}

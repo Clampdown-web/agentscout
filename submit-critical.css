@@ -34,7 +34,7 @@ html.plb-open,body.plb-open{overflow:hidden}
 .plb-dialog{position:relative;z-index:1;display:flex;flex-direction:column;width:min(960px,100%);max-height:min(92vh,100%);background:#0B0D14;color:#E8EAF0;border:1px solid rgba(56,189,248,.35);border-radius:16px;box-shadow:0 18px 50px rgba(0,0,0,.45);overflow:hidden}
 .plb-head{display:flex;align-items:flex-start;gap:12px;padding:14px 16px 8px}
 .plb-kicker{margin:0 0 2px;font-size:11px;letter-spacing:.06em;text-transform:uppercase;color:#67e8f9}
-.plb-head h2{margin:0;flex:1;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:clamp(18px,3vw,24px);line-height:1.25;color:#F8FAFC}
+.plb-head h2{margin:0;flex:1;font-family:"Space Grotesk",Inter,system-ui,sans-serif;font-size:clamp(18px,3vw,24px);line-height:1.25;color:#F8FAFC;font-weight:700;letter-spacing:-.035em}
 .plb-close{flex:none;width:44px;height:44px;border:1px solid rgba(56,189,248,.35);border-radius:10px;background:transparent;color:#F8FAFC;font-size:22px;line-height:1;cursor:pointer}
 .plb-tabs{display:flex;flex-wrap:wrap;gap:8px;padding:0 16px 10px}
 .plb-tabs[hidden]{display:none!important}
@@ -88,4 +88,6 @@ html[data-theme=light] nav.sitenav a.mrow[href$="saved.html"] .mico svg{fill:#ff
 .submit-pkgs a:hover,.submit-pkgs a:focus-visible{color:#22d3ee}
 html[data-theme=light] .submit-pkgs li{border-left-color:rgba(2,132,199,.55)}
 html[data-theme=light] .submit-pkgs a:hover,html[data-theme=light] .submit-pkgs a:focus-visible{color:#0369a1}
+/* Submit section titles match the page H1 face. Existing H2 sizes stay smaller than the H1. */
+main h2,#placement-lightbox .plb-head h2{font-family:"Space Grotesk",Inter,"Inter Fallback",system-ui,-apple-system,Segoe UI,sans-serif;font-weight:700;letter-spacing:-.035em}
 
