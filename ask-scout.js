@@ -213,6 +213,7 @@
     wordsOf: wordsOf,
     rankAskScout: rankAskScout,
     listingReason: listingReason,
+    sentenceCase: sentenceCase,
     escapeHtml: escapeHtml
   };
 
@@ -289,7 +290,7 @@
           return {
             name: pick.name,
             slug: pick.slug,
-            reason: pick.reason,
+            reason: sentenceCase(pick.reason),
             url: pick.url
           };
         });
@@ -328,7 +329,7 @@
             return {
               name: cand.name,
               slug: cand.slug,
-              reason: String(pick.reason).slice(0, 90),
+              reason: sentenceCase(String(pick.reason).slice(0, 90)),
               url: "tools/" + cand.slug + ".html"
             };
           });
@@ -359,7 +360,7 @@
           return (
             '<article class="ask-scout-card">' +
               '<div class="ask-scout-title">' + logoMarkup(pick) + "<h3>" + escapeHtml(pick.name) + "</h3></div>" +
-              "<p><span>" + escapeHtml(pick.reason) + "</span></p>" +
+              "<p><span>" + escapeHtml(sentenceCase(pick.reason)) + "</span></p>" +
               '<a class="ask-scout-pill" href="' + escapeHtml(pick.url) + '">View listing</a>' +
             "</article>"
           );

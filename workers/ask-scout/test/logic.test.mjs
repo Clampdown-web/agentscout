@@ -39,6 +39,19 @@ test("validatePicks keeps only candidate slugs and grounded reasons", () => {
   assert.ok(picks.every((row) => row.url === `/tools/${row.slug}.html`));
 });
 
+test("validatePicks capitalizes a lowercase reason", () => {
+  const text = JSON.stringify({
+    picks: [
+      { slug: "cline", reason: "coding agent that runs as a VS Code extension." },
+      { slug: "kilo-code", reason: "Coding agent for VS Code and the command line." },
+      { slug: "roo-code", reason: "Coding agent for VS Code that plans and edits." },
+      { slug: "continue", reason: "Coding assistant for VS Code and JetBrains." },
+    ],
+  });
+  const picks = validatePicks(text, candidates);
+  assert.equal(picks[0].reason, "Coding agent that runs as a VS Code extension");
+});
+
 test("validatePicks drops hype that is not in the listing", () => {
   const text = JSON.stringify({
     picks: [

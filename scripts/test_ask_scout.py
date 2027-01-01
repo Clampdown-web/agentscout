@@ -112,6 +112,29 @@ process.stdout.write(JSON.stringify(out));
         self.assertNotIn("Erd Editor", vscode)
         self.assertNotIn("Pixel Agents", vscode)
 
+    def test_card_reason_starts_with_a_capital(self):
+        script = r"""
+const rank = require("./ask-scout.js");
+process.stdout.write(JSON.stringify({
+  lower: rank.sentenceCase("stealth headless browser for AI agents"),
+  upper: rank.sentenceCase("Python browser agent that navigates sites"),
+  empty: rank.sentenceCase("")
+}));
+"""
+        proc = subprocess.run(
+            ["node", "-e", script],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        data = json.loads(proc.stdout)
+        self.assertEqual(data["lower"], "Stealth headless browser for AI agents")
+        self.assertEqual(data["upper"], "Python browser agent that navigates sites")
+        self.assertEqual(data["empty"], "")
+        js = open(os.path.join(ROOT, "ask-scout.js"), encoding="utf-8").read()
+        self.assertIn("escapeHtml(sentenceCase(pick.reason))", js)
+
     def test_nonsense_question_returns_no_picks(self):
         script = r"""
 const fs = require("fs");

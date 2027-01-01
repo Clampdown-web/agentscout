@@ -137,7 +137,7 @@ function reasonOk(reason, candidate) {
   const words = text.toLowerCase().split(/[^a-z0-9+]+/).filter((word) => word.length > 3);
   const grounded = words.filter((word) => hay.includes(word)).length;
   if (words.length && grounded === 0) return "";
-  return text;
+  return text.charAt(0).toUpperCase() + text.slice(1);
 }
 
 export function collectPicks(modelText, candidates) {
@@ -182,7 +182,8 @@ export function keywordReason(candidate) {
   const desc = String((candidate && candidate.description) || "").replace(/\s+/g, " ").trim();
   const use = candidate && candidate.use_cases && candidate.use_cases[0] ? String(candidate.use_cases[0]).trim() : "";
   const clause = desc.split(/[.;]/)[0].trim();
-  return clipKeywordReason(clause || use || desc || (candidate && candidate.category) || (candidate && candidate.name) || "");
+  const reason = clipKeywordReason(clause || use || desc || (candidate && candidate.category) || (candidate && candidate.name) || "");
+  return reason ? reason.charAt(0).toUpperCase() + reason.slice(1) : "";
 }
 
 function messageText(message) {
