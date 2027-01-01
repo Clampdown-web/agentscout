@@ -766,3 +766,6 @@ _axq.register(_quality_finish)
 # Index tool pages in the main process as well as the atexit hook. An atexit hook that
 # calls sys.exit (pagefind) must not be the only pass that lists them.
 publish_indexable_tools(t)
+# Last HTML pass: plain link-navigation lists become the standard chip pills.
+import build_link_pills
+build_link_pills.run()

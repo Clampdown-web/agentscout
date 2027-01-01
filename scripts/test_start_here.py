@@ -102,7 +102,7 @@ class StartHereTests(unittest.TestCase):
         self.assertIn("data-responds-sort", mcp)
         self.assertNotIn("data-responds-sort", mcp_block)
         self.assertLess(best.find("<!--/qa:bestidx-->"), best.find("<!--start-here-->"))
-        self.assertLess(best.find("<!--/start-here-->"), best.find('class="guide-list"'))
+        self.assertLess(best.find("<!--/start-here-->"), best.find('class="link-pills"'))
         for rel, src in (
             ("build_status.py", "ensure_start_here"),
             ("build_mcp_tasks.py", 'start_here_html("mcp")'),
