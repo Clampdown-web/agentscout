@@ -1,0 +1,120 @@
+#!/usr/bin/env python3
+"""Ask AgentScout ranks the homepage tools.json catalog and keeps the box intact."""
+from __future__ import annotations
+
+import json
+import os
+import subprocess
+import sys
+import unittest
+
+ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
+sys.path.insert(0, ROOT)
+
+QUESTIONS = (
+    "browser agent for scraping",
+    "coding agent for VS Code",
+    "MCP server for Postgres",
+    "voice agent",
+    "evals and observability",
+)
+
+
+def _health():
+    hidden, unavailable = {}, {}
+    path = os.path.join(ROOT, "data", "link_health.json")
+    tools = json.load(open(path, encoding="utf-8")).get("tools") or {}
+    for slug, row in tools.items():
+        if row.get("resolved_on") or row.get("classification") == "ok":
+            continue
+        if row.get("hidden_since"):
+            hidden[slug] = 1
+        if row.get("unavailable_since"):
+            unavailable[slug] = 1
+    return {"hidden": hidden, "unavailable": unavailable}
+
+
+class AskScoutTest(unittest.TestCase):
+    @classmethod
+    def setUpClass(cls):
+        import build_ask_scout
+        build_ask_scout.run()
+        cls.home = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        cls.tools = json.load(open(os.path.join(ROOT, "tools.json"), encoding="utf-8"))
+        cls.health = _health()
+
+    def test_homepage_has_one_box_between_traffic_and_search(self):
+        html = self.home
+        self.assertEqual(html.count('id="ask-scout"'), 1)
+        self.assertIn('Ask</span> <span class="ask-scout-agent">Agent</span><span class="ask-scout-scout">Scout</span>', html)
+        self.assertIn("Ask which AI agent tool fits your job", html)
+        self.assertIn("e.g. best browser agent for scraping", html)
+        hero = html.find("<!--/hero-stats-->")
+        box = html.find('id="ask-scout"')
+        search = html.find('<form class="spanel"')
+        self.assertTrue(0 <= hero < box < search)
+        self.assertIn("ask-scout.css", html)
+        self.assertIn("ask-scout.js", html)
+        self.assertIn("window.ASTools=tools;window.ASHealth=LH;", html)
+        self.assertIn("window.loadCatalog=loadCatalog;", html)
+        self.assertNotIn("ask-scout-index.json", html)
+        self.assertNotIn("api/tools.json", html)
+        self.assertIn("AgentScout", html[html.find("<title>"):html.find("</title>")])
+
+    def test_questions_return_four_real_listings(self):
+        script = r"""
+const fs = require("fs");
+const rank = require("./ask-scout.js");
+const tools = JSON.parse(fs.readFileSync("tools.json", "utf8"));
+const health = JSON.parse(process.argv[1]);
+const questions = process.argv.slice(2);
+const out = {};
+for (const q of questions) out[q] = rank.rankAskScout(q, tools, 4, health);
+process.stdout.write(JSON.stringify(out));
+"""
+        proc = subprocess.run(
+            ["node", "-e", script, json.dumps(self.health), *QUESTIONS],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        data = json.loads(proc.stdout)
+        for question in QUESTIONS:
+            picks = data[question]
+            self.assertEqual(len(picks), 4, question)
+            for pick in picks:
+                path = os.path.join(ROOT, "tools", pick["slug"] + ".html")
+                self.assertTrue(os.path.exists(path), pick["slug"])
+                self.assertEqual(pick["url"], "tools/" + pick["slug"] + ".html")
+                self.assertTrue(pick["reason"])
+                self.assertNotIn(pick["slug"], self.health["hidden"])
+                self.assertNotIn(pick["slug"], self.health["unavailable"])
+
+    def test_nonsense_question_returns_no_picks(self):
+        script = r"""
+const fs = require("fs");
+const rank = require("./ask-scout.js");
+const tools = JSON.parse(fs.readFileSync("tools.json", "utf8"));
+process.stdout.write(JSON.stringify(rank.rankAskScout("zzzz qqqq xyzzy", tools, 4, {})));
+"""
+        proc = subprocess.run(
+            ["node", "-e", script],
+            cwd=ROOT,
+            check=True,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(json.loads(proc.stdout), [])
+
+    def test_generator_is_idempotent(self):
+        import build_ask_scout
+        before = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        build_ask_scout.run()
+        after = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
+        self.assertEqual(before, after)
+        self.assertEqual(after.count("<!--ask-scout-->"), 1)
+
+
+if __name__ == "__main__":
+    unittest.main()

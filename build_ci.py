@@ -119,6 +119,10 @@ def home(t):
     s=re.sub(r'(<a href="categories/mcp-servers.html">)(?:<span data-live-mcp>)?\d[\d,]*(?:</span>)? MCP servers(</a>)',lambda m:m.group(1)+f'<span data-live-mcp>{n:,}</span> MCP servers'+m.group(2),s)
     open("index.html","w").write(s)
     refresh_free_listing()
+    # Ask AgentScout sits between the traffic card and search. Reapply after
+    # homepage patches so the 4 AM build keeps the box.
+    import build_ask_scout
+    build_ask_scout.run()
     print(f"build_ci: homepage MCP line {n}")
 def pages(t):
     import build_extras as X

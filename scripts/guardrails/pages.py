@@ -208,6 +208,7 @@ SOURCE_OUTPUTS = {
     "build_featured.py": ("index.html",),
     "build_alt.py": ("tools/",),
     "build_ci.py": ("index.html", "submit.html"),
+    "build_ask_scout.py": ("index.html",),
     "build_fix1022.py": ("free-tools.html", "new.html", "categories/", "sitemap.xml"),
     "build_lighten.py": ("leaderboard/", "best/", "categories/", "sitemap.xml"),
     "build_og.py": ("tools/", "sitemap.xml"),

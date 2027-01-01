@@ -1,0 +1,35 @@
+# New, separate Ask Scout Worker. Do not deploy until the owner approves.
+# Intended production route: agentscouthq.com/api/ask-scout*
+# This file does not change agentscout-api, agentscout-mcp, or agentscout-image.
+name = "agentscout-ask-scout"
+main = "src/worker.js"
+compatibility_date = "2026-10-28"
+
+# Uncomment only at the owner-approved deploy. Leaving the route in place
+# does not attach it until `wrangler deploy` runs.
+# routes = [
+#   { pattern = "agentscouthq.com/api/ask-scout*", zone_name = "agentscouthq.com" }
+# ]
+
+[ai]
+binding = "AI"
+
+[[durable_objects.bindings]]
+name = "ASK_CAP"
+class_name = "AskScoutCap"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["AskScoutCap"]
+
+# Rate-limit namespace_id values must be unique in the account.
+# Taken already: 1001, 1002, 1003, 481015, 481060, 481201, 481202, 481308, 481330.
+# Period must be 10 or 60 seconds, so 5/min uses this binding.
+# 30/day per IP cannot use this binding and is counted in the Durable Object.
+[[ratelimits]]
+name = "ASK_RL_MIN"
+namespace_id = "481401"
+
+  [ratelimits.simple]
+  limit = 5
+  period = 60
