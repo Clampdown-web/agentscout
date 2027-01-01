@@ -1,13 +1,13 @@
 {
- "generated_at": "2026-12-31",
+ "generated_at": "2027-01-01",
  "source": "lab-lighthouse",
  "throttle": "none",
  "field_cwv": false,
  "scope": {
-  "artifact_date": "2026-12-31",
-  "artifact_tools": 6838
+  "artifact_date": "2027-01-01",
+  "artifact_tools": 6834
  },
- "note": "Unthrottled Lighthouse 13.9.1 (throttling-method=provided) on https://agentscouthq.com on 2026-12-31, headless Chrome. SEO and Best Practices only. Not field CWV. Not the candidate tree.",
+ "note": "Unthrottled Lighthouse 13.9.1 (throttling-method=provided) on https://agentscouthq.com on 2027-01-01, headless Chrome. SEO and Best Practices only. Not field CWV. Not the candidate tree.",
  "targets": [
   "https://agentscouthq.com/",
   "https://agentscouthq.com/bot-store/",

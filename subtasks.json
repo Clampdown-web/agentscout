@@ -25585,5 +25585,185 @@
 "browser-automation",
 "workflow-automation",
 "local-models"
+],
+"aichatvault": [
+"planning-tasks",
+"vector-rag",
+"chat-app-agents",
+"email-agents",
+"sales-agents",
+"fine-tuning"
+],
+"termore": [
+"code-review",
+"parallel-orchestration",
+"planning-tasks",
+"local-models",
+"terminal-agents"
+],
+"auryn": [
+"planning-tasks",
+"text-to-sql",
+"voice-phone",
+"local-models",
+"stem-separation"
+],
+"glypse": [
+"trading-agents",
+"research-agents"
+],
+"certo-studio-ai-voice-receptionist": [
+"voice-phone"
+],
+"organ": [
+"code-review",
+"planning-tasks",
+"stem-separation"
+],
+"referral-factory-mcp-server": [
+"planning-tasks",
+"sales-agents",
+"mcp-servers"
+],
+"livegen": [
+"trading-agents",
+"planning-tasks",
+"browser-automation",
+"local-models"
+],
+"voice-first-vee-by-vertiqa": [
+"voice-phone",
+"sales-agents",
+"ai-dubbing-voices",
+"stem-separation"
+],
+"aberteos": [
+"trading-agents",
+"local-models",
+"rules-config"
+],
+"ai-codeops": [
+"code-review",
+"planning-tasks",
+"token-costs",
+"browser-automation"
+],
+"jobicy-remote-jobs-mcp": [
+"local-models"
+],
+"upet": [
+"planning-tasks",
+"browser-automation",
+"games"
+],
+"pdf-translate": [
+"vector-rag"
+],
+"zivel-app": [
+"planning-tasks",
+"computer-use",
+"local-models",
+"ai-dubbing-voices",
+"personal-assistants"
+],
+"restorepix-ai": [
+"planning-tasks",
+"browser-automation",
+"color-upscaling",
+"dialogue-cleanup",
+"images-design"
+],
+"image-cleanup-ai": [
+"planning-tasks",
+"workflow-automation",
+"images-design"
+],
+"selvedge": [
+"agent-memory",
+"vector-rag",
+"local-models",
+"terminal-agents"
+],
+"jobs-api": [
+"planning-tasks",
+"voice-phone",
+"mcp-servers"
+],
+"vinano-ai": [
+"video-editing",
+"video",
+"images-design"
+],
+"jobbit": [
+"planning-tasks",
+"vector-rag"
+],
+"scenemixer": [
+"workflow-automation",
+"script-tools",
+"storyboards-previs"
+],
+"uvilno": [
+"planning-tasks",
+"text-to-sql"
+],
+"agentos-by-devcore": [
+"planning-tasks",
+"vector-rag",
+"voice-phone",
+"chat-app-agents",
+"email-agents"
+],
+"rap-video-generator": [
+"voice-phone",
+"video-editing",
+"video"
+],
+"mikrotik-mcp-bun": [],
+"agami": [
+"text-to-sql",
+"rules-config"
+],
+"ai-model-router": [
+"voice-phone",
+"mcp-servers",
+"video-editing",
+"video",
+"images-design"
+],
+"4lines": [
+"planning-tasks",
+"vector-rag",
+"browser-automation",
+"ide-agents",
+"video-editing"
+],
+"agentgates": [
+"vector-rag",
+"sandboxes",
+"multi-agent"
+],
+"a7s-analytics": [
+"planning-tasks",
+"stem-separation"
+],
+"3d-room-design": [
+"planning-tasks",
+"mcp-servers",
+"video",
+"images-design"
+],
+"agentpublish": [
+"email-agents",
+"research-agents",
+"local-models"
+],
+"watchfire": [
+"planning-tasks",
+"mcp-servers"
+],
+"adgence": [
+"planning-tasks",
+"marketing-agents"
 ]
 }

@@ -1,7 +1,106 @@
 {
- "updated": "2026-12-31T12:19:22Z",
+ "updated": "2027-01-01T12:29:53Z",
  "days": 30,
  "items": [
+  {
+   "title": "Amazon lets Instinct recommend products, while Walmart lets Muse check out",
+   "source": "Fortune",
+   "url": "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Y28wVTJFVzV0SlNVOHlyMFdhSDFXMDdUQnNsTGJ2cjlGN01saG52YVBUVjZ1SUwwNmtpdlA1dDhWWENuemlJYVR2Tm1DeDM1UTctTDhGZm5SLUxJTHptVlRUeXRJd29ZNktFUi1NQ3JRUDhVbVFKaTY5QQ?oc=5",
+   "date": "2027-01-01T12:01:00Z",
+   "tool": "instinct",
+   "summary": "Fortune reports that Amazon began letting the invite-only assistant Instinct recommend products from its store by text on December 21. Shoppers get a link and finish the purchase on Amazon, and they do not have to connect an Amazon account to see recommendations. Amazon blocked Meta's Muse in September. At Walmart, Muse can find items, build a basket, and check out after the shopper signs in. The story says Amazon has not published the terms of the Instinct deal or what data it keeps from those chats.",
+   "page": "news/2027/01/amazon-lets-instinct-recommend-products-while-walmart-lets-muse-check.html"
+  },
+  {
+   "title": "OpenClaw on Windows keeps memory local and lets users switch models",
+   "source": "Windows Forum",
+   "url": "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaVc4VXpOSUJIV2ZfYkxNcXVHZkNOMEdPNnlpNnlOSGdyOXIzNVQ2RTFVLXRCQURXd1cwNGEtelBIbjBuRE1XRHpleXJRYVJRUTBIU0F2OHliS0l3TmRQbm05cm5wZFg3Z2dOSXBRWHpyRG5Da2szZDNUYzlPRjJud1JYSjFqUXJ1cVpCWW1VbVpCREhEbDJCanRRWWNHTkhQOXNXaVVtbzhQMTR0QTJLemwwT1Y?oc=5",
+   "date": "2027-01-01T06:52:05Z",
+   "tool": "openclaw",
+   "summary": "Windows Forum describes OpenClaw as a Windows agent whose Gateway runs on the user's machine and stores memory in files the person can read, edit, or delete. The Gateway passes only the needed context to whichever model is active, and a user can switch models for one session, one agent, or the whole setup. The write-up notes that a mid-conversation switch can slow replies and raise cost because the provider cache is lost. It also warns that context still leaves the machine whenever a cloud model answers.",
+   "page": "news/2027/01/openclaw-on-windows-keeps-memory-local-and-lets-users-switch-models.html"
+  },
+  {
+   "title": "Buxinge releases local MCP engines for three Chinese chart systems",
+   "source": "remio",
+   "url": "https://news.google.com/rss/articles/CBMigwFBVV95cUxPeExGLXhqcTZ3a19UaHBEZWJGc1hpS3ZPTVczNXlueVp0UG04bVdfdFhOSndZOGtBQVp1RHRfY2lSQXFfSDVyRE5RanhtMW1VQ2huc1F0UjRtZGpNdHl0LTREejU5bDE2dUdYejdmU1dER0ItaVBFNWZDR1I4TDlKRE1UQQ?oc=5",
+   "date": "2027-01-01T05:56:47Z",
+   "tool": "remio",
+   "summary": "remio reports that Buxinge released three open-source charting engines on December 31 so an assistant can calculate a traditional Chinese chart instead of inventing one. The engines cover Liuyao Najia, Heluo Lishu, and Damo Yizhangjing, and they run locally for clients such as Claude Desktop and Cursor. The release is MIT licensed and does not need a hosted charting server or an API key. The article says the code can be inspected, but it does not present an independent study of chart accuracy.",
+   "page": "news/2027/01/buxinge-releases-local-mcp-engines-for-three-chinese-chart-systems.html"
+  },
+  {
+   "title": "A scan of 998 MCP servers finds tool lists that fill a context window",
+   "source": "Buttondown",
+   "url": "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYmRBTTRUTXV2TFFwS0FDaE51RExzYW91cUFQUExMbnF4dFNwajdDSGh6a2ZqTmtxODBGUlg0UkVDNWs4c2l2bTVTNlJZNm5aYVZZVXktVEZoRGIybVptQ3VVTG1ENndVNHZhbTJTX2lQNzB6czJoYzRlUVJsdGdzZ1Q4TlFJeVZCOHliQnZCSlRidzQ1?oc=5",
+   "date": "2027-01-01T05:05:26Z",
+   "tool": "probed",
+   "summary": "Agent Native Registry says it probed 998 remote MCP servers and found that Google BigQuery's nine public tools can consume about 160,000 tokens before a user asks anything. Of the endpoints, 720 required a sign-in and 125 did not answer, leaving 153 that returned a public tool list. The median public list was about 2,100 tokens. The write-up blames oversized result schemas and servers that expose hundreds of raw endpoints as separate tools, and it points to smaller servers that stay well under a few thousand tokens.",
+   "page": "news/2027/01/a-scan-of-998-mcp-servers-finds-tool-lists-that-fill-a-context-window.html"
+  },
+  {
+   "title": "HackerNoon explains how to test whether an agent skill helps",
+   "source": "HackerNoon",
+   "url": "https://news.google.com/rss/articles/CBMiV0FVX3lxTE80SFFHbFR0TjB3bFBUcmRqNkNCalVBM0ZaOUFvU2E1aHhCMm0yTllxTnhnOEJpcko5d2pMQm1yS1I2WlFyM3NCM1NDZndHaFBLVGRTeHlEOA?oc=5",
+   "date": "2027-01-01T04:45:45Z",
+   "tool": "agent-skills",
+   "summary": "HackerNoon's December 31 newsletter leads with a guide to checking whether an AI agent skill actually improves results. The method starts with a task contract, a small set of real failure cases, and a judge that scores the answer without knowing whether the skill was used. Runs with no skill, with the skill loaded, and with the agent choosing the skill are compared on pass rate, how often the skill turns on, and cost. The guide says a high score only covers the failures the test set includes.",
+   "page": "news/2027/01/hackernoon-explains-how-to-test-whether-an-agent-skill-helps.html"
+  },
+  {
+   "title": "BrainCrew raises about $1.88 million for its enterprise agent platform",
+   "source": "Dealroom",
+   "url": "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTG9LOW90UDJpU1U1dXRieHNiazFtTUdTdUpZdG1mb2QwX3NHMVlVTEdsVVlrVDFDYVRwR0ZUQjZwdndfM3B3cXA0RFRqUEZKLXB4bVRKcmVsalhPbUxvd1g4bVlNS0ZUb1VQc3QtRDRnX3lNdTFmZzNObGpUbUFUcGtzZzB1MGJ5Tjl3TUlkamhfVDVqMEZ5SjJaMjg1cVE?oc=5",
+   "date": "2027-01-01T03:58:03Z",
+   "tool": "agent",
+   "summary": "Dealroom reports that Seoul-based BrainCrew raised 2.5 billion won, about 1.88 million dollars, in a Series A from Insight Equity Partners. The company helps businesses build agents that find information and draft documents, and it will use the money for its platform and research hiring. Its Deep Platform prepares internal data, deploys agents, and adds per-employee access controls and activity logs. Clients named in the report include SK Telecom, SK Hynix, and Shinhan Bank.",
+   "page": "news/2027/01/braincrew-raises-about-1-88-million-for-its-enterprise-agent-platform.html"
+  },
+  {
+   "title": "HackerNoon ranks 308 posts on building AI agents",
+   "source": "HackerNoon",
+   "url": "https://news.google.com/rss/articles/CBMihAFBVV95cUxNcWxkdW1FMk5BNUNGZkdISmdJYWxfMHJrVUpKSkYxVmdVbmVPcExlY3l5THRaZHpCeG1mQnNQTF95YzcyeExILUhxMTMwc2R2d0hscTNPMGhqYWZjOU5TYmFJYmxzOTFXWlBiczVYeTdFb29Ub2gxckZsUF9LZ056Z1RMQTU?oc=5",
+   "date": "2027-01-01T03:45:45Z",
+   "tool": "agent",
+   "summary": "HackerNoon published a ranked list of 308 blog posts about AI agents, ordered by reader interest. The top of the list includes guides on running several local agents, connecting a Playwright MCP server, and building a first agent. Other highly ranked posts cover Google's agent-to-agent protocol, MetaGPT, and MCP as a shared way for AI systems to talk to tools. The list is meant as a reading path from beginner setup to production agent work.",
+   "page": "news/2027/01/hackernoon-ranks-308-posts-on-building-ai-agents.html"
+  },
+  {
+   "title": "Coding-Task Factory builds replayable tests for coding agents",
+   "source": "Howl.Link",
+   "url": "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4xRTlXb0NNcTR1NzdRbUMtdkZxLWVHbWJabEJyUFBTRFlYZVFYaTJTdmc1eXVFNW9QMzNF?oc=5",
+   "date": "2027-01-01T02:12:26Z",
+   "tool": "factory",
+   "summary": "Undercode Testing reports that Xpert Systems is promoting Coding-Task Factory, a set of generated coding tasks and training environments for AI agents. The tasks cover nine business areas, including security, finance, and healthcare, and they are meant to be replayed rather than memorized from a fixed benchmark. Grading runs outside the agent's write access so an agent cannot pass by deleting tests or faking a successful exit. The piece says a passing score should require both the fix and the older behavior to hold.",
+   "page": "news/2027/01/coding-task-factory-builds-replayable-tests-for-coding-agents.html"
+  },
+  {
+   "title": "vLLM Router starts scheduling whole agent sessions",
+   "source": "Hacker News",
+   "url": "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling",
+   "date": "2027-01-01T01:24:45Z",
+   "tool": "agent",
+   "summary": "The vLLM team says its router now schedules multi-turn agent sessions as well as single requests. In a replay of coding-agent traffic, prefix cache hits were already about 95 percent, yet requests still waited in a queue because later turns returned to the same replica. The experimental build cut average time to the first token by about 5.6 seconds, while overall throughput stayed about the same. The post says the gain comes from balancing load across the cluster without giving up cache reuse between turns.",
+   "page": "news/2027/01/vllm-router-starts-scheduling-whole-agent-sessions.html"
+  },
+  {
+   "title": "AI data centers are reshaping US power plans",
+   "source": "The Verge",
+   "url": "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids",
+   "date": "2026-12-31T22:50:12Z",
+   "tool": "play",
+   "summary": "The Verge reports that AI data centers have pushed tech companies into a larger role as power buyers and, in some cases, power producers. A Meta project in Louisiana grew from a plan for three new gas plants to ten, and developers are building on-site generation to skip long grid waits. The story says households often absorb part of the infrastructure cost, and that gas turbines used to start some AI clusters have drawn pollution complaints. It also notes rising carbon emissions at several large tech companies as they expand AI capacity.",
+   "page": "news/2026/12/ai-data-centers-are-reshaping-us-power-plans.html"
+  },
+  {
+   "title": "TechCrunch lists AI products that shut down in 2026",
+   "source": "TechCrunch",
+   "url": "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/",
+   "date": "2026-12-31T18:30:00Z",
+   "tool": "make",
+   "summary": "TechCrunch published a year-end list of AI products and startups that closed, pivoted, or missed their early promise. It includes Character.ai's bankruptcy filing, Mem's planned January shutdown, and the wind-down of Anything's app builder and its Skydive agent platform. The list also covers Google ending the Opal experiment, OpenAI retiring several standalone apps, and smaller tools such as Relay and Ollie that could not keep up with larger platforms. The piece treats the closures as a record of funding, demand, and competition problems rather than a simple scorecard.",
+   "page": "news/2026/12/techcrunch-lists-ai-products-that-shut-down-in-2026.html"
+  },
   {
    "title": "Would You Use An AI Agent To Shop For A Car?",
    "source": "GM Authority",
@@ -1147,78 +1246,6 @@
    "tool": "make",
    "summary": "TechCrunch reports that Ora has come out of stealth with 75 million dollars, a seed round led by Sequoia and Index Ventures and a later round led by Bessemer. After the investment the company is valued at 435 million dollars. Ora wants a business to serve agents without rebuilding its site. Founder Assaf Elovic says an agent that has to click through a site built for people can use 45 times as many tokens as one that gets a cleaner path, and he calls that gap an agent tax. A business can submit its address and get a score for how well agents can use the site. Ora says dozens of customers pay, including MongoDB and Vercel, and more than 160,000 businesses have run the score more than once. Elovic says the company is also talking with Google, Anthropic, and OpenAI about how agents should use online services.",
    "page": "news/2026/12/ora-raises-75-million-dollars-to-make-websites-ready-for-agents.html"
-  },
-  {
-   "title": "Sones raises about 1 million dollars for a personal agent that can book and call",
-   "source": "EU-Startups",
-   "url": "https://www.eu-startups.com/2026/12/exclusive-londons-sones-raises-e920-6k-and-launches-multiplayer-personal-ai-agent-that-acts-on-users-behalf/",
-   "date": "2026-12-02T09:30:36Z",
-   "tool": null,
-   "summary": "EU-Startups reports that London-based Sones raised a pre-seed round of 920,600 euros, about 1 million dollars, led by Future Present. The agent can be reached by text or a phone call, and it works across email, calendars, and chat. Sones says it can book, negotiate, cancel, and follow up, and that it phones its owner when a decision cannot wait. A shared mode lets one person's agent coordinate with another's, but only after a check of what each owner allowed to be shared. The company says the agent is free and that the new money will go to the product and the team.",
-   "page": "news/2026/12/sones-raises-about-1-million-dollars-for-a-personal-agent-that-can.html"
-  },
-  {
-   "title": "Allen Institute releases open agents that browse by looking at the page",
-   "source": "Allen Institute for AI",
-   "url": "https://allenai.org/blog/molmoweb2",
-   "date": "2026-12-02T08:56:54Z",
-   "tool": null,
-   "summary": "The Allen Institute for AI says it has released MolmoWeb 2, a set of open agents that use a web page the way a person does, by seeing it and choosing what to click. The release includes the weights, the training data, the training code, and a written report, in three sizes. On a test of tasks across live sites, the institute says practice with a judge scoring each attempt raised the largest model's success from 64.8 percent to 75.3 percent. A smaller set of examples taught it to refuse harmful requests, and that refusal rate held at 95.5 percent after the later training. The scores are the institute's own. This is separate from the research agent the institute released the day before.",
-   "page": "news/2026/12/allen-institute-releases-open-agents-that-browse-by-looking-at-the.html"
-  },
-  {
-   "title": "OpenAI and Salesforce bring customer workflows into ChatGPT",
-   "source": "OpenAI",
-   "url": "https://openai.com/index/expanding-our-salesforce-partnership",
-   "date": "2026-12-02T01:05:00Z",
-   "tool": null,
-   "summary": "OpenAI says it is expanding its work with Salesforce so sales, marketing, and revenue teams can use Salesforce workflows inside ChatGPT. The updated plugin is in beta. A person can talk through an account by voice, and a dot can keep a briefing current and flag a change in Slack. The new skills cover the sales pipeline, campaign prep, and quotes that still go through Salesforce's own approvals. Salesforce will also give its developers and knowledge workers ChatGPT's business plan and its coding assistant. Admins decide who may use the plugin and whether it may write, and Salesforce still applies the person's existing permissions. A separate data plugin for charts is available now, with more features planned.",
-   "page": "news/2026/12/openai-and-salesforce-bring-customer-workflows-into-chatgpt.html"
-  },
-  {
-   "title": "Octopus lets a coding assistant sign in without an API key",
-   "source": "Octopus",
-   "url": "https://octopus.com/blog/octopus-mcp-oauth",
-   "date": "2026-12-02T00:00:00Z",
-   "tool": null,
-   "summary": "Octopus says its remote connection for coding assistants now uses a normal sign-in instead of a pasted key. A person adds the connection, approves either read-only or full access in the browser, and the assistant then acts as that person and cannot do more than the account can. A connection that sits unused ends after seven days, and it ends after 20 days even if it is being used. Service accounts still cannot use this sign-in, so a job with nobody present still needs a key. Octopus says the sign-in is now the recommended way to connect an assistant.",
-   "page": "news/2026/12/octopus-lets-a-coding-assistant-sign-in-without-an-api-key.html"
-  },
-  {
-   "title": "Amazon releases Ergo, an open-weights model built for coding agents",
-   "source": "Amazon",
-   "url": "https://www.aboutamazon.com/amazon-ergo",
-   "date": "2026-12-01T17:45:05Z",
-   "tool": null,
-   "summary": "Amazon says it has released Ergo, an open-weights model aimed at software work and agents. On Amazon Bedrock it runs at more than 400 output tokens a second and costs 1 dollar per million input tokens and 3 dollars per million output tokens. Amazon says prompts and outputs there are not stored and are not used to train models, and that the weights can also run on a company's own hardware. The license is free and allows commercial products if the acceptable-use rules are followed. Amazon says that, on the coding benchmarks it reports, Ergo ranks first among U.S. open-weights models. Those rankings are Amazon's own.",
-   "page": "news/2026/12/amazon-releases-ergo-an-open-weights-model-built-for-coding-agents.html"
-  },
-  {
-   "title": "ServiceNow previews agent controls tied to Amazon Bedrock",
-   "source": "ServiceNow",
-   "url": "https://newsroom.servicenow.com/press-releases/details/2026/ServiceNow-brings-real-time-governance-and-management-to-AI-agents-built-on-AWS/",
-   "date": "2026-12-01T16:32:00Z",
-   "tool": null,
-   "summary": "ServiceNow says it is connecting its Super Intelligence Control Tower to Amazon Bedrock AgentCore, so a company can set agent rules in one place and apply them where the agents run. An agent would present its limits before it uses a tool, and that access could be turned off without a new deployment. The company says the preview uses AWS Greenlight to suggest a rule when a gap shows up, and that Bedrock can flag an action outside the rules. Selected customers are testing it. ServiceNow has not given a release date. The announcement was made at AWS re:Invent in Las Vegas.",
-   "page": "news/2026/12/servicenow-previews-agent-controls-tied-to-amazon-bedrock.html"
-  },
-  {
-   "title": "AWS Greenlight blocks agent actions that break rules the agent cannot see",
-   "source": "Amazon",
-   "url": "https://www.aboutamazon.com/news/aws/aws-greenlight-automated-reasoning-ai-agents",
-   "date": "2026-12-01T16:30:32Z",
-   "tool": null,
-   "summary": "Amazon says AWS Greenlight, now in preview, turns rules written in ordinary language into checks an agent has to follow. The checks sit outside the agent's own harness, so the agent cannot see or change them, and an action that breaks a rule is blocked. As the agent meets new cases, Greenlight can propose tighter rules for a person to approve. Amazon says the aim is high-stakes work where a company needs the same rule followed every time. Support for several agents at once, and a deeper tie to AWS Context, are described as later work, not part of this preview.",
-   "page": "news/2026/12/aws-greenlight-blocks-agent-actions-that-break-rules-the-agent-cannot.html"
-  },
-  {
-   "title": "Claude agents can run as a managed service on Amazon Bedrock",
-   "source": "AWS",
-   "url": "https://aws.amazon.com/about-aws/whats-new/2026/12/claude-managed-agents-amazon-bedrock-preview/",
-   "date": "2026-12-01T16:00:00Z",
-   "tool": null,
-   "summary": "AWS says Claude Managed Agents is now in preview on Amazon Bedrock. Anthropic built the service and AWS runs it, so a company can keep agent inputs and outputs in the AWS account it already uses. The agents can plan, write and run code, call tools, and work through long tasks, with access handled by the company's existing AWS identities. Tools and code run in that account, and the data is encrypted at rest. AWS says there is no separate charge for the service. A company pays for the Claude models and the AWS resources the agents use. The preview is in 14 regions.",
-   "page": "news/2026/12/claude-agents-can-run-as-a-managed-service-on-amazon-bedrock.html"
   }
  ]
 }

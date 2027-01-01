@@ -1,5 +1,5 @@
 {
- "generated_at": "2026-12-31",
+ "generated_at": "2027-01-01",
  "source": "lab-unthrottled-benchmark",
  "method": "cwv_seo_benchmark.measure_url",
  "throttle": "none",
@@ -10,12 +10,12 @@
   "ttfb_ms": 800
  },
  "scope": {
-  "artifact_date": "2026-12-31",
-  "artifact_tools": 6838
+  "artifact_date": "2027-01-01",
+  "artifact_tools": 6834
  },
  "not_measured": [],
  "subject": "candidate-local",
- "note": "This checkout served at http://127.0.0.1:8767 on 2026-12-31, headless Chrome, cache disabled, wait=load. Not production. Not Lighthouse. Not field CWV. Not a human Turnstile solve.",
+ "note": "This checkout served at http://127.0.0.1:8767 on 2027-01-01, headless Chrome, cache disabled, wait=load. Not production. Not Lighthouse. Not field CWV. Not a human Turnstile solve.",
  "targets": [
   "http://127.0.0.1:8767/",
   "http://127.0.0.1:8767/bot-store/",
@@ -28,9 +28,9 @@
  "pages": [
   {
    "url": "http://127.0.0.1:8767/",
-   "lcp_ms": 212.0,
-   "cls": 0.06985653291244258,
-   "ttfb_ms": 5.199999999254942,
+   "lcp_ms": 304.0,
+   "cls": 0.04514452503305805,
+   "ttfb_ms": 19.0,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -38,9 +38,9 @@
   },
   {
    "url": "http://127.0.0.1:8767/bot-store/",
-   "lcp_ms": 196.0,
+   "lcp_ms": 244.0,
    "cls": 0.00046853183998057425,
-   "ttfb_ms": 3.599999999627471,
+   "ttfb_ms": 11.099999999627471,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -48,9 +48,9 @@
   },
   {
    "url": "http://127.0.0.1:8767/videos/",
-   "lcp_ms": 176.0,
+   "lcp_ms": 164.0,
    "cls": 0.0,
-   "ttfb_ms": 4.099999999627471,
+   "ttfb_ms": 4.2000000001862645,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -58,9 +58,9 @@
   },
   {
    "url": "http://127.0.0.1:8767/bot-templates/",
-   "lcp_ms": 260.0,
+   "lcp_ms": 208.0,
    "cls": 5.0150685751035735e-05,
-   "ttfb_ms": 3.599999999627471,
+   "ttfb_ms": 13.100000000558794,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -68,9 +68,9 @@
   },
   {
    "url": "http://127.0.0.1:8767/mcp/",
-   "lcp_ms": 128.0,
+   "lcp_ms": 148.0,
    "cls": 0.001327171735567292,
-   "ttfb_ms": 11.5,
+   "ttfb_ms": 6.699999999254942,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -78,9 +78,9 @@
   },
   {
    "url": "http://127.0.0.1:8767/tools/noteboxd.html",
-   "lcp_ms": 152.0,
+   "lcp_ms": 172.0,
    "cls": 0.0007257276411808597,
-   "ttfb_ms": 2.7000000001862645,
+   "ttfb_ms": 6.400000000372529,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",
@@ -88,9 +88,9 @@
   },
   {
    "url": "http://127.0.0.1:8767/submit.html?notrack=1",
-   "lcp_ms": 188.0,
+   "lcp_ms": 180.0,
    "cls": 0.0045212206418290685,
-   "ttfb_ms": 3.0,
+   "ttfb_ms": 7.7999999998137355,
    "grade": "PASS",
    "wait": "load",
    "throttle": "none",

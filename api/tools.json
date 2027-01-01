@@ -1,10 +1,10 @@
 {
  "version": 1,
- "generated": "2026-12-31T08:37:46-08:00",
- "updated": "2026-12-31T08:37:46-08:00",
- "last_checked": "2026-12-31",
- "count": 6838,
- "total_tools": 6838,
+ "generated": "2027-01-01T05:08:36-08:00",
+ "updated": "2027-01-01T05:08:36-08:00",
+ "last_checked": "2027-01-01",
+ "count": 6834,
+ "total_tools": 6834,
  "tools": [
   {
    "name": "Siena Social Agent",
@@ -3288,49 +3288,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/dify.png",
    "page": "https://agentscouthq.com/tools/dify.html"
-  },
-  {
-   "name": "Flowise",
-   "slug": "flowise",
-   "url": "https://flowiseai.com",
-   "website": "https://flowiseai.com",
-   "github": "https://github.com/FlowiseAI/Flowise",
-   "category": "no-code builders",
-   "description": "Discontinued: the open-source drag-and-drop builder for agents and LLM flows was wound down by its team, reaching end of life on Aug 31, 2026; the repo is archived but the Apache-2.0 code remains available to fork.",
-   "key_features": [
-    "Open source + paid cloud",
-    "Archived (discontinued, end of life Aug 31, 2026)",
-    "55,623 GitHub stars",
-    "Write code",
-    "Build apps without code"
-   ],
-   "pricing": "Open source + paid cloud",
-   "price_tag": "freemium",
-   "platforms": [
-    "Web"
-   ],
-   "date_added": "2026-10-14",
-   "added": "2026-10-14",
-   "source": "original",
-   "goals": [
-    "automation"
-   ],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": false,
-   "seed": true,
-   "new_this_week": false,
-   "repo": "FlowiseAI/Flowise",
-   "github_stars": 55623,
-   "open_source": true,
-   "license": "Apache-2.0",
-   "tags": [
-    "write code",
-    "build apps without code"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/flowise.png",
-   "page": "https://agentscouthq.com/tools/flowise.html"
   },
   {
    "name": "Model Context Protocol",
@@ -34862,49 +34819,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/scrapegraphai.png",
    "page": "https://agentscouthq.com/tools/scrapegraphai.html"
-  },
-  {
-   "name": "Task Master",
-   "slug": "task-master",
-   "url": "https://tryhamster.com/research/taskmaster",
-   "website": "https://tryhamster.com/research/taskmaster",
-   "github": "https://github.com/eyaltoledano/claude-task-master",
-   "category": "coding",
-   "description": "Task Master is a task manager for AI coding work. It breaks a job into tasks with dependencies, and it is meant to sit beside Claude, Cursor and other editors through MCP or a command line. You add your own model keys. The licence is MIT with a Commons Clause, which means you may use, modify and share the code, and the licence does not grant the right to sell the software. There is no seat price in the licence. Checked 3 Dec 2026.",
-   "key_features": [
-    "The software is free to use under the MIT licence with a Commons Clause. That clause does not grant the right to sell the software. You pay the model providers whose keys you add. Hamster publishes a separate pricing page for its other products, and those prices are not quoted here. Checked 3 Dec 2026.",
-    "Mature",
-    "28,653 GitHub stars",
-    "Write code",
-    "Connect tools via mcp"
-   ],
-   "pricing": "The software is free to use under the MIT licence with a Commons Clause. That clause does not grant the right to sell the software. You pay the model providers whose keys you add. Hamster publishes a separate pricing page for its other products, and those prices are not quoted here. Checked 3 Dec 2026.",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-10-18",
-   "added": "2026-10-18",
-   "source": "awesome lists",
-   "goals": [
-    "coding"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "eyaltoledano/claude-task-master",
-   "github_stars": 28653,
-   "open_source": false,
-   "license": "MIT",
-   "tags": [
-    "write code",
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/task-master.png",
-   "page": "https://agentscouthq.com/tools/task-master.html"
   },
   {
    "name": "Opik",
@@ -67544,52 +67458,6 @@
    "page": "https://agentscouthq.com/tools/typesafe-jev.html"
   },
   {
-   "name": "Grok Bot Jev Router",
-   "slug": "grok-bot-jev-router",
-   "url": "https://github.com/Bodila51/grok-bot-jev",
-   "website": "",
-   "github": "https://github.com/Bodila51/grok-bot-jev",
-   "category": "agent infra",
-   "description": "Grok Bot Jev Router is an open-source Python reference router that puts TypeSafe Jev in front of Grok Bot as a cheap decision layer. Before expensive research, browser, retry or subagent work, Jev classifies the request and returns an explicit action such as reuse a cached result, stop a failing retry, cap research, run a deterministic step, or ask a human. It starts in shadow mode that only logs decisions, has an active mode for a Grok Bot skill that honors them, and includes a kill switch. It never sends, pays or deletes anything itself.",
-   "key_features": [
-    "Open source (MIT); needs a TypeSafe API key (Jev is billed per input token)",
-    "Active",
-    "124 GitHub stars",
-    "Automate the browser",
-    "Build multi-agent systems",
-    "Research the web"
-   ],
-   "pricing": "Open source (MIT); needs a TypeSafe API key (Jev is billed per input token)",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-10-20",
-   "added": "2026-10-20",
-   "source": "Owner request",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "Bodila51/grok-bot-jev",
-   "github_stars": 124,
-   "open_source": true,
-   "license": "MIT",
-   "tags": [
-    "automate the browser",
-    "build multi-agent systems",
-    "research the web"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/grok-bot-jev-router.png",
-   "page": "https://agentscouthq.com/tools/grok-bot-jev-router.html"
-  },
-  {
    "name": "wren-guard Pro",
    "slug": "wren-guard-pro",
    "url": "https://wren-guard-pro.wrenonbase.workers.dev/",
@@ -84193,50 +84061,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/greptimedb.png",
    "page": "https://agentscouthq.com/tools/greptimedb.html"
-  },
-  {
-   "name": "Axonhub",
-   "slug": "axonhub",
-   "url": "https://axonhub.onrender.com/",
-   "website": "https://axonhub.onrender.com/",
-   "github": "https://github.com/looplj/axonhub",
-   "category": "evals & observability",
-   "description": "Open-source AI Gateway — Use any SDK to call 100+ LLMs. Built-in failover, load balancing, cost control & end-to-end tracing",
-   "key_features": [
-    "Open source + cloud",
-    "Mature",
-    "5,568 GitHub stars",
-    "Build an agent",
-    "Voice & phone calls",
-    "Monitor & evaluate agents"
-   ],
-   "pricing": "Open source + cloud",
-   "price_tag": "freemium",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-10-28",
-   "added": "2026-10-28",
-   "source": "directory",
-   "goals": [],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "looplj/axonhub",
-   "github_stars": 5568,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "build an agent",
-    "voice & phone calls",
-    "monitor & evaluate agents"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/axonhub.png",
-   "page": "https://agentscouthq.com/tools/axonhub.html"
   },
   {
    "name": "Claude Devtools",
@@ -102722,52 +102546,6 @@
    "submitted": "2026-11-09"
   },
   {
-   "name": "Novera",
-   "slug": "novera",
-   "url": "https://tron-abs.github.io/Novera/",
-   "website": "https://tron-abs.github.io/Novera/",
-   "github": "",
-   "category": "models & local runtimes",
-   "description": "Novera is an independent AI assistant from TRON-ABS for Windows, Linux, macOS and Android that runs local text models with a 32k context, plus key-free web search and local FLUX.2 Klein image and ACE-Step music trials, with an experimental WebGPU browser version.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "Automate the browser",
-    "Research the web"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-09",
-   "added": "2026-11-09",
-   "source": "maker submission",
-   "goals": [
-    "media",
-    "writing"
-   ],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "automate the browser",
-    "research the web"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/novera.png",
-   "page": "https://agentscouthq.com/tools/novera.html",
-   "maker_submitted": true,
-   "submitted": "2026-11-09"
-  },
-  {
    "name": "Filesystem MCP Server",
    "slug": "filesystem-mcp-server",
    "url": "https://modelcontextprotocol.io/examples",
@@ -108015,48 +107793,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/aderyn.png",
    "page": "https://agentscouthq.com/tools/aderyn.html"
-  },
-  {
-   "name": "Flock",
-   "slug": "flock",
-   "url": "https://roost.duckbug.io/",
-   "website": "https://roost.duckbug.io/",
-   "github": "https://github.com/duckbugio/flock",
-   "category": "frameworks",
-   "description": "Flock is an open-source agent project that helps builders handle autonomous AI dev-team bot.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "454 GitHub stars",
-    "Build an agent"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-10",
-   "added": "2026-11-10",
-   "source": "GitHub",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "duckbugio/flock",
-   "github_stars": 454,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "build an agent"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/flock.png",
-   "page": "https://agentscouthq.com/tools/flock.html"
   },
   {
    "name": "Storybloq",
@@ -118434,48 +118170,6 @@
    "page": "https://agentscouthq.com/tools/openclaw-nerve.html"
   },
   {
-   "name": "Third Eye",
-   "slug": "third-eye",
-   "url": "https://geospatialcommand.center/",
-   "website": "https://geospatialcommand.center/",
-   "github": "https://github.com/eli-labz/Third-Eye",
-   "category": "frameworks",
-   "description": "Third Eye is an open-source agent project that helps builders handle production-grade OSINT platform that provides situational awareness across multiple intelligence domains.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "779 GitHub stars",
-    "Build an agent"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-10",
-   "added": "2026-11-10",
-   "source": "GitHub",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "eli-labz/Third-Eye",
-   "github_stars": 779,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "build an agent"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/third-eye.png",
-   "page": "https://agentscouthq.com/tools/third-eye.html"
-  },
-  {
    "name": "Agentor",
    "slug": "agentor",
    "url": "https://github.com/CelestoAI/agentor",
@@ -125235,47 +124929,6 @@
    "page": "https://agentscouthq.com/tools/comfyui-skills-openclaw.html"
   },
   {
-   "name": "Reflex",
-   "slug": "reflex",
-   "url": "https://reflex.ink/",
-   "website": "https://reflex.ink/",
-   "github": "https://github.com/Sunhaiy/Reflex",
-   "category": "frameworks",
-   "description": "Reflex is an open-source agent project that helps builders handle next-generation, modern, and lightweight SSH client engineered for absolute efficiency.",
-   "key_features": [
-    "See site",
-    "Active",
-    "401 GitHub stars",
-    "Build an agent"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-10",
-   "added": "2026-11-10",
-   "source": "GitHub",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "Sunhaiy/Reflex",
-   "github_stars": 401,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "build an agent"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/reflex.png",
-   "page": "https://agentscouthq.com/tools/reflex.html"
-  },
-  {
    "name": "Abu Cowork",
    "slug": "abu-cowork",
    "url": "https://abuwork.com/",
@@ -126774,48 +126427,6 @@
    "page": "https://agentscouthq.com/tools/kyllene.html"
   },
   {
-   "name": "Gg Framework",
-   "slug": "gg-framework",
-   "url": "https://www.skool.com/raid/about",
-   "website": "https://www.skool.com/raid/about",
-   "github": "https://github.com/KenKaiii/gg-framework",
-   "category": "coding",
-   "description": "Gg Framework is an open-source agent project that helps builders handle coding agent that gets more out of your AI subscription.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "334 GitHub stars",
-    "Write code"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-10",
-   "added": "2026-11-10",
-   "source": "GitHub",
-   "goals": [
-    "coding"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "KenKaiii/gg-framework",
-   "github_stars": 334,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "write code"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/gg-framework.png",
-   "page": "https://agentscouthq.com/tools/gg-framework.html"
-  },
-  {
    "name": "Nextclaw",
    "slug": "nextclaw",
    "url": "https://nextclaw.io/",
@@ -126856,48 +126467,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/nextclaw.png",
    "page": "https://agentscouthq.com/tools/nextclaw.html"
-  },
-  {
-   "name": "Whatsapp Ai Agent Sdk",
-   "slug": "whatsapp-ai-agent-sdk",
-   "url": "https://www.wappy.ai/",
-   "website": "https://www.wappy.ai/",
-   "github": "https://github.com/csr1010/whatsapp-ai-agent-sdk",
-   "category": "frameworks",
-   "description": "Whatsapp Ai Agent Sdk is an open-source agent project that helps builders handle AI agent SDK for WhatsApp.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "350 GitHub stars",
-    "Build an agent"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-10",
-   "added": "2026-11-10",
-   "source": "GitHub",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "csr1010/whatsapp-ai-agent-sdk",
-   "github_stars": 350,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "build an agent"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/whatsapp-ai-agent-sdk.png",
-   "page": "https://agentscouthq.com/tools/whatsapp-ai-agent-sdk.html"
   },
   {
    "name": "GoGogot",
@@ -135446,52 +135015,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/velocity.png",
    "page": "https://agentscouthq.com/tools/velocity.html"
-  },
-  {
-   "name": "FinSight AI",
-   "slug": "finsight-ai",
-   "url": "https://github.com/juanjuandog/FinSight-AI",
-   "website": "",
-   "github": "https://github.com/juanjuandog/FinSight-AI",
-   "category": "memory & RAG",
-   "description": "FinSight AI is an open-source agent project that helps builders handle AI equity research agent with resilient workflows, evidence-grounded RAG, versioned reports.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "561 GitHub stars",
-    "Write code",
-    "Research the web",
-    "Automate workflows"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-10",
-   "added": "2026-11-10",
-   "source": "GitHub",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "juanjuandog/FinSight-AI",
-   "github_stars": 561,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "write code",
-    "research the web",
-    "automate workflows"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/finsight-ai.png",
-   "page": "https://agentscouthq.com/tools/finsight-ai.html"
   },
   {
    "name": "Better Agent Terminal",
@@ -150343,46 +149866,6 @@
    "page": "https://agentscouthq.com/tools/ai-advisor-lab-team-operations.html"
   },
   {
-   "name": "AI Alt Finder",
-   "slug": "ai-alt-finder",
-   "url": "https://aialtfinder.com/",
-   "website": "https://aialtfinder.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Alternatives to well-known AI tools, with revenue verified through Stripe, never invented.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/ai-alt-finder.png",
-   "page": "https://agentscouthq.com/tools/ai-alt-finder.html"
-  },
-  {
    "name": "AI Architectures",
    "slug": "ai-architectures",
    "url": "https://plans.ai-architectures.com/ai-assistants",
@@ -155079,46 +154562,6 @@
    "page": "https://agentscouthq.com/tools/altorbit.html"
   },
   {
-   "name": "Alternativas IA",
-   "slug": "alternativas-ia",
-   "url": "https://alternativasia.com/",
-   "website": "https://alternativasia.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Alternativas a las herramientas de IA más conocidas, con ingresos verificados con Stripe.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/alternativas-ia.png",
-   "page": "https://agentscouthq.com/tools/alternativas-ia.html"
-  },
-  {
    "name": "Alvin's Club BrandPilot",
    "slug": "alvin-s-club-brandpilot",
    "url": "https://brandpilot.alvinsclub.ai/",
@@ -157397,46 +156840,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/askeditor.png",
    "page": "https://agentscouthq.com/tools/askeditor.html"
-  },
-  {
-   "name": "AskScores",
-   "slug": "askscores",
-   "url": "https://www.askscores.com/",
-   "website": "https://www.askscores.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Sports stats questions in plain English: NBA, WNBA, NFL, MLB, NHL and college football.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/askscores.png",
-   "page": "https://agentscouthq.com/tools/askscores.html"
   },
   {
    "name": "AskWatch Google Search Console MCP",
@@ -160853,46 +160256,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/bestsaaswebdesigns.png",
    "page": "https://agentscouthq.com/tools/bestsaaswebdesigns.html"
-  },
-  {
-   "name": "Beste KI Tools",
-   "slug": "beste-ki-tools",
-   "url": "https://bestekitools.com/",
-   "website": "https://bestekitools.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "KI-Tools nach Kategorien, mit echten Startdaten und über Stripe geprüften Umsätzen.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "mit",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/beste-ki-tools.png",
-   "page": "https://agentscouthq.com/tools/beste-ki-tools.html"
   },
   {
    "name": "Better Vetters Contractor Check",
@@ -166805,46 +166168,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/cellarion.png",
    "page": "https://agentscouthq.com/tools/cellarion.html"
-  },
-  {
-   "name": "Cellionaire",
-   "slug": "cellionaire",
-   "url": "https://cellionaire.com/llms.txt",
-   "website": "https://cellionaire.com/llms.txt",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Read the 1000x1000 Cellionaire pixel wall and create USDC orders for cells; you pay on-chain.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/cellionaire.png",
-   "page": "https://agentscouthq.com/tools/cellionaire.html"
   },
   {
    "name": "Censible",
@@ -174628,47 +173951,6 @@
    "page": "https://agentscouthq.com/tools/deep-recall-getdeeprecall-com.html"
   },
   {
-   "name": "DeepCounterfeit",
-   "slug": "deepcounterfeit",
-   "url": "https://deepcounterfeit.com/agents",
-   "website": "https://deepcounterfeit.com/agents",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Flags memecoins impersonating real brands, official tokens and tokenized stocks. Read-only.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation",
-    "crypto"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/deepcounterfeit.png",
-   "page": "https://agentscouthq.com/tools/deepcounterfeit.html"
-  },
-  {
    "name": "DeepScout",
    "slug": "deepscout",
    "url": "https://deepscout.ai/en/dev",
@@ -176776,49 +176058,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/drillerdb.png",
    "page": "https://agentscouthq.com/tools/drillerdb.html"
-  },
-  {
-   "name": "DropAgent",
-   "slug": "dropagent",
-   "url": "https://getdropagent.com/",
-   "website": "https://getdropagent.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Ringless voicemail and SMS follow-up for AI agents, with consent checks and confirmed bulk sends.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Voice & phone calls",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation",
-    "media"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "voice & phone calls",
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/dropagent.png",
-   "page": "https://agentscouthq.com/tools/dropagent.html"
   },
   {
    "name": "Droppy docs",
@@ -188161,50 +187400,6 @@
    "page": "https://agentscouthq.com/tools/gridar.html"
   },
   {
-   "name": "Grisoco AI security audits",
-   "slug": "grisoco-ai-security-audits",
-   "url": "https://grisoco.com/developers",
-   "website": "https://grisoco.com/developers",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Smart-contract security audits for EVM chains and DAML: quote, run and fetch reports.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Write code",
-    "Connect tools via mcp",
-    "Monitor & evaluate agents"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "write code",
-    "connect tools via MCP",
-    "monitor & evaluate agents"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/grisoco-ai-security-audits.png",
-   "page": "https://agentscouthq.com/tools/grisoco-ai-security-audits.html"
-  },
-  {
    "name": "GrowingUpVideo",
    "slug": "growingupvideo",
    "url": "https://growingupvideo.com/",
@@ -191959,46 +191154,6 @@
    "page": "https://agentscouthq.com/tools/hyreflow.html"
   },
   {
-   "name": "IA Selecta",
-   "slug": "ia-selecta",
-   "url": "https://iaselecta.com/",
-   "website": "https://iaselecta.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Catálogo de herramientas de IA por categoría, con fechas reales e ingresos verificados.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/ia-selecta.png",
-   "page": "https://agentscouthq.com/tools/ia-selecta.html"
-  },
-  {
    "name": "IQuly: Meta Ads for your AI agent",
    "slug": "iquly-meta-ads-for-your-ai-agent",
    "url": "https://iquly.com/agents",
@@ -194164,50 +193319,6 @@
    "page": "https://agentscouthq.com/tools/jan-linketscher.html"
   },
   {
-   "name": "January AI Nutrition",
-   "slug": "january-ai-nutrition",
-   "url": "https://docs.january.ai/docs/mcp-server?utm_source=mcp-registry&utm_medium=directory",
-   "website": "https://docs.january.ai/docs/mcp-server?utm_source=mcp-registry&utm_medium=directory",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Food photo recognition, nutrition search, meal logging and glucose prediction for health apps",
-   "key_features": [
-    "See site",
-    "Active",
-    "Research the web",
-    "Automate workflows",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "research the web",
-    "automate workflows",
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/january-ai-nutrition.png",
-   "page": "https://agentscouthq.com/tools/january-ai-nutrition.html"
-  },
-  {
    "name": "Japan Direct Trucks",
    "slug": "japan-direct-trucks",
    "url": "https://japandirecttrucks.com/",
@@ -195443,86 +194554,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/kevwire.png",
    "page": "https://agentscouthq.com/tools/kevwire.html"
-  },
-  {
-   "name": "KI Alternativen",
-   "slug": "ki-alternativen",
-   "url": "https://ki-alternativen.com/",
-   "website": "https://ki-alternativen.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Alternativen zu bekannten KI-Tools, mit über Stripe geprüften Umsätzen statt Schätzungen.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "mit",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/ki-alternativen.png",
-   "page": "https://agentscouthq.com/tools/ki-alternativen.html"
-  },
-  {
-   "name": "KI Tools Heute",
-   "slug": "ki-tools-heute",
-   "url": "https://kitoolsheute.com/",
-   "website": "https://kitoolsheute.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Tägliche Rangliste neuer KI-Tools mit echten Startdaten und über Stripe geprüften Umsätzen.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "mit",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/ki-tools-heute.png",
-   "page": "https://agentscouthq.com/tools/ki-tools-heute.html"
   },
   {
    "name": "KIRHA Search",
@@ -197664,48 +196695,6 @@
    "page": "https://agentscouthq.com/tools/knowledge-porridge.html"
   },
   {
-   "name": "Knowledge Raven",
-   "slug": "knowledge-raven",
-   "url": "https://knowledge-raven.com/",
-   "website": "https://knowledge-raven.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Make your knowledge agent-ready. One MCP endpoint, 5 connectors, 3 search modes.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Research the web",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "research the web",
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/knowledge-raven.png",
-   "page": "https://agentscouthq.com/tools/knowledge-raven.html"
-  },
-  {
    "name": "Knowtis",
    "slug": "knowtis",
    "url": "https://knowtis.app/",
@@ -199231,46 +198220,6 @@
    "page": "https://agentscouthq.com/tools/lansy-desk.html"
   },
   {
-   "name": "Lanzamientos IA",
-   "slug": "lanzamientos-ia",
-   "url": "https://lanzamientosia.com/",
-   "website": "https://lanzamientosia.com/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Tabla diaria de herramientas de IA recién lanzadas, con fechas reales e ingresos verificados.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/lanzamientos-ia.png",
-   "page": "https://agentscouthq.com/tools/lanzamientos-ia.html"
-  },
-  {
    "name": "LaraBench",
    "slug": "larabench",
    "url": "https://larabench.com/docs/advanced-usage/mcp-server",
@@ -200344,48 +199293,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/legitym-french-law.png",
    "page": "https://agentscouthq.com/tools/legitym-french-law.html"
-  },
-  {
-   "name": "Lettance account",
-   "slug": "lettance-account",
-   "url": "https://lettance.com/developers#account",
-   "website": "https://lettance.com/developers#account",
-   "github": "",
-   "category": "MCP servers",
-   "description": "A landlord's own Lettance homes: checklists, deadlines, documents and repairs. OAuth sign-in.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp",
-    "Sales & support"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP",
-    "sales & support"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/lettance-account.png",
-   "page": "https://agentscouthq.com/tools/lettance-account.html"
   },
   {
    "name": "Letter IRL",
@@ -204218,48 +203125,6 @@
    "page": "https://agentscouthq.com/tools/mailbeast.html"
   },
   {
-   "name": "MailCuck",
-   "slug": "mailcuck",
-   "url": "https://mail-cuck.com/en/",
-   "website": "https://mail-cuck.com/en/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Connect any IMAP/SMTP mailbox to Claude & ChatGPT: search, read, sort, draft. Sends only with OK.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Research the web",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "research the web",
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/mailcuck.png",
-   "page": "https://agentscouthq.com/tools/mailcuck.html"
-  },
-  {
    "name": "MailFixture",
    "slug": "mailfixture",
    "url": "https://mailfixture.com/",
@@ -207621,46 +206486,6 @@
    "page": "https://agentscouthq.com/tools/movemate-gym-workout-tracker.html"
   },
   {
-   "name": "MoveSurge",
-   "slug": "movesurge",
-   "url": "https://movesurge.com/llms.txt",
-   "website": "https://movesurge.com/llms.txt",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Market news with the measured price reaction attached to the event that caused it.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/movesurge.png",
-   "page": "https://agentscouthq.com/tools/movesurge.html"
-  },
-  {
    "name": "Movie Scene Map",
    "slug": "movie-scene-map",
    "url": "https://moviescenemap.com/data/",
@@ -209781,51 +208606,6 @@
    "page": "https://agentscouthq.com/tools/new-york-llc-publication.html"
   },
   {
-   "name": "NewDesk",
-   "slug": "newdesk",
-   "url": "https://newdesk.ai/mcp",
-   "website": "https://newdesk.ai/mcp",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Help desk: read the queue, answer and solve tickets, look up customers, refund in Stripe.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Write code",
-    "Connect tools via mcp",
-    "Sales & support"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation",
-    "support"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "write code",
-    "connect tools via MCP",
-    "sales & support"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/newdesk.png",
-   "page": "https://agentscouthq.com/tools/newdesk.html"
-  },
-  {
    "name": "NewsMCP",
    "slug": "newsmcp",
    "url": "https://newsmcp.com/",
@@ -211605,46 +210385,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/oxvo-insights.png",
    "page": "https://agentscouthq.com/tools/oxvo-insights.html"
-  },
-  {
-   "name": "Obento",
-   "slug": "obento",
-   "url": "https://obentoapp.com/docs/agents",
-   "website": "https://obentoapp.com/docs/agents",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Live USDC rates on Base, any address's Obento position, and deposits and withdrawals to sign.",
-   "key_features": [
-    "See site",
-    "Discontinued (Vercel deployment gone, HTTP 404; checked Nov 19, 2026)",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/obento.png",
-   "page": "https://agentscouthq.com/tools/obento.html"
   },
   {
    "name": "OceanToken",
@@ -215044,46 +213784,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/pilotcontrol.png",
    "page": "https://agentscouthq.com/tools/pilotcontrol.html"
-  },
-  {
-   "name": "PingOdds",
-   "slug": "pingodds",
-   "url": "https://pingodds.com/docs/mcp",
-   "website": "https://pingodds.com/docs/mcp",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Live sportsbook odds, line movement and +EV and arbitrage signals from 14 US and Ontario books.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "MCP registry",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/pingodds.png",
-   "page": "https://agentscouthq.com/tools/pingodds.html"
   },
   {
    "name": "PingWise",
@@ -228445,50 +227145,6 @@
    "page": "https://agentscouthq.com/tools/agentndx.html"
   },
   {
-   "name": "Amalgix Document Intelligence",
-   "slug": "amalgix-document-intelligence",
-   "url": "https://amalgix.io/",
-   "website": "https://amalgix.io/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Cross-model evidence pipeline for financial filing and contract intelligence. Two core paid workflows — analyze public filing (SEC 10-K/10-Q/20-F, ticker/CIK lookup, metrics, risk changes, contradictions) and review contract risks (MSA/NDA/SaaS/procurement, obligations, deadlines, liability, unusual clauses). Plus MCP compatibility utilities: document analysis, web extraction, summarization, and bulk translation.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Automate workflows",
-    "Connect tools via mcp",
-    "Monitor & evaluate agents"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "Smithery",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "automate workflows",
-    "connect tools via MCP",
-    "monitor & evaluate agents"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/amalgix-document-intelligence.png",
-   "page": "https://agentscouthq.com/tools/amalgix-document-intelligence.html"
-  },
-  {
    "name": "Anchor Compliance",
    "slug": "anchor-compliance",
    "url": "https://www.anchorcompliance.com.au/mcp",
@@ -231657,50 +230313,6 @@
    "page": "https://agentscouthq.com/tools/wellness-pulse.html"
   },
   {
-   "name": "X711Io Universal Gas Station Market And Intelligence",
-   "slug": "x711io-universal-gas-station-market-and-intelligence",
-   "url": "https://x711.io/",
-   "website": "https://x711.io/",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Pay-per-call tool API for autonomous agents. x402 payments on Base. 27 tools including web search, price feeds, and The Hive shared memory layer.",
-   "key_features": [
-    "See site",
-    "Active",
-    "Research the web",
-    "Voice & phone calls",
-    "Connect tools via mcp"
-   ],
-   "pricing": "See site",
-   "price_tag": "unknown",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "Smithery",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "research the web",
-    "voice & phone calls",
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/x711io-universal-gas-station-market-and-intelligence.png",
-   "page": "https://agentscouthq.com/tools/x711io-universal-gas-station-market-and-intelligence.html"
-  },
-  {
    "name": "Your-Echo-Agent-",
    "slug": "your-echo-agent",
    "url": "https://yourechoagent.com/",
@@ -233960,52 +232572,6 @@
    "page": "https://agentscouthq.com/tools/epicstaff.html"
   },
   {
-   "name": "Floe Guard",
-   "slug": "floe-guard",
-   "url": "https://www.floefinance.com/",
-   "website": "https://www.floefinance.com/",
-   "github": "https://github.com/Floe-Labs/floe-guard",
-   "category": "voice",
-   "description": "AI Initiative Ledger — local spend meter and budget gate for AI tasks. Meters every vendor leg (LLM, speech, telephony, search, tools), hard-stops before the ceiling. MIT, no account.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "266 GitHub stars",
-    "Research the web",
-    "Voice & phone calls",
-    "Sales & support"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "GitHub",
-   "goals": [
-    "media"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "Floe-Labs/floe-guard",
-   "github_stars": 266,
-   "open_source": true,
-   "license": "MIT",
-   "tags": [
-    "research the web",
-    "voice & phone calls",
-    "sales & support"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/floe-guard.png",
-   "page": "https://agentscouthq.com/tools/floe-guard.html"
-  },
-  {
    "name": "Gaianet Node",
    "slug": "gaianet-node",
    "url": "https://www.gaianet.ai/",
@@ -234216,48 +232782,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/how-claude-code-works.png",
    "page": "https://agentscouthq.com/tools/how-claude-code-works.html"
-  },
-  {
-   "name": "Humanize",
-   "slug": "humanize",
-   "url": "https://docs.humanfia.ai/humanize/",
-   "website": "https://docs.humanfia.ai/humanize/",
-   "github": "https://github.com/humanfia/humanize",
-   "category": "agent infra",
-   "description": "The agent flow system for token maxxing.",
-   "key_features": [
-    "Open source",
-    "Active",
-    "543 GitHub stars"
-   ],
-   "pricing": "Open source",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)",
-    "Self-host"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "GitHub",
-   "goals": [
-    "automation",
-    "crypto"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": "humanfia/humanize",
-   "github_stars": 543,
-   "open_source": true,
-   "license": "",
-   "tags": [
-    "agent infra"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/humanize.png",
-   "page": "https://agentscouthq.com/tools/humanize.html"
   },
   {
    "name": "Immortal Skill",
@@ -240104,49 +238628,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/octuedit.png",
    "page": "https://agentscouthq.com/tools/octuedit.html",
-   "maker_submitted": true,
-   "submitted": "2026-11-11"
-  },
-  {
-   "name": "Bonfire GTM",
-   "slug": "bonfire-gtm",
-   "url": "https://bonfiregtm.com/",
-   "website": "https://bonfiregtm.com/",
-   "github": "",
-   "category": "sales & marketing",
-   "description": "Bonfire GTM runs a B2B outbound stack with AI agents in one app: it builds lead lists from funding and hiring signals, verifies emails, sets up and warms separate sending domains, writes email and LinkedIn steps, sorts replies in one inbox and books meetings, replacing the separate lead-data, warm-up, sequencing and CRM tools many teams pay for.",
-   "key_features": [
-    "Paid",
-    "Active",
-    "Sales & support"
-   ],
-   "pricing": "Paid",
-   "price_tag": "paid",
-   "platforms": [
-    "Web"
-   ],
-   "date_added": "2026-11-11",
-   "added": "2026-11-11",
-   "source": "Maker submission",
-   "goals": [
-    "support",
-    "writing"
-   ],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "sales & support"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/bonfire-gtm.png",
-   "page": "https://agentscouthq.com/tools/bonfire-gtm.html",
    "maker_submitted": true,
    "submitted": "2026-11-11"
   },
@@ -252962,45 +251443,6 @@
    "page": "https://agentscouthq.com/tools/neon-blue.html"
   },
   {
-   "name": "Creepless",
-   "slug": "creepless",
-   "url": "https://creepless.online/",
-   "website": "https://creepless.online/",
-   "github": "",
-   "category": "productivity",
-   "description": "Creepless checks each client request against the scope you already agreed. Work that is in scope goes to your team; extra work becomes a quote the client approves first.",
-   "key_features": [
-    "See the official site for current plans (creepless.online, 22 Nov 2026).",
-    "Active"
-   ],
-   "pricing": "See the official site for current plans (creepless.online, 22 Nov 2026).",
-   "price_tag": "unknown",
-   "platforms": [
-    "Web"
-   ],
-   "date_added": "2026-11-22",
-   "added": "2026-11-22",
-   "source": "Reviewed submission",
-   "goals": [
-    "writing"
-   ],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "productivity"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/creepless.png",
-   "page": "https://agentscouthq.com/tools/creepless.html"
-  },
-  {
    "name": "DecorViz",
    "slug": "decorviz",
    "url": "https://decorviz.ai/",
@@ -257860,46 +256302,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/claimgate.png",
    "page": "https://agentscouthq.com/tools/claimgate.html"
-  },
-  {
-   "name": "Agent Verify",
-   "slug": "agent-verify",
-   "url": "https://scriptmasterlabs.com/agent-verify/live",
-   "website": "https://scriptmasterlabs.com/agent-verify/live",
-   "github": "",
-   "category": "MCP servers",
-   "description": "Agent Verify is Script Master Labs' public board of AI agent work that has been checked and settled on Circle Arc. A job appears in the ledger only after it is verified. Until the first verified job lands, the board stays empty rather than showing sample rows. The page separates verified entries from activity that was only observed. On 28 Nov 2026 the live board did not list a dollar price. An MCP server can look up records, the ledger and service status.",
-   "key_features": [
-    "The live board did not list a dollar price on 28 Nov 2026.",
-    "Active",
-    "Connect tools via mcp"
-   ],
-   "pricing": "The live board did not list a dollar price on 28 Nov 2026.",
-   "price_tag": "free",
-   "platforms": [
-    "Developer (API/SDK)"
-   ],
-   "date_added": "2026-11-28",
-   "added": "2026-11-28",
-   "source": "Reviewed submission",
-   "goals": [
-    "automation"
-   ],
-   "skill": "developer",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "connect tools via MCP"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/agent-verify.png",
-   "page": "https://agentscouthq.com/tools/agent-verify.html"
   },
   {
    "name": "ClipShrink",
@@ -265119,43 +263521,6 @@
    "hybrid": false,
    "logo": "https://agentscouthq.com/assets/logos/scifig.png",
    "page": "https://agentscouthq.com/tools/scifig.html"
-  },
-  {
-   "name": "VEINREADER — Agent Port",
-   "slug": "veinreader-agent-port",
-   "url": "https://treasuretrove.netlify.app/",
-   "website": "https://treasuretrove.netlify.app/",
-   "github": "",
-   "category": "games",
-   "description": "VEINREADER Agent Port is the browser page for Treasure Trove, a treasure game by Unseenseven. You start in Gold Country, collect Music Gems, and can join a live session with other players. The page also points at a desert cinema called Seven Horizons and a vault, a jukebox and a leaderboard. The page source loads an agent port and an agents panel alongside the game.",
-   "key_features": [
-    "The page describes the adventure as a free browser game. No paid plan or price is shown. Music Gems and a live session are part of that free game. Checked 8 Dec 2026.",
-    "Active"
-   ],
-   "pricing": "The page describes the adventure as a free browser game. No paid plan or price is shown. Music Gems and a live session are part of that free game. Checked 8 Dec 2026.",
-   "price_tag": "free",
-   "platforms": [
-    "Web"
-   ],
-   "date_added": "2026-12-08",
-   "added": "2026-12-08",
-   "source": "Reviewed submission",
-   "goals": [],
-   "skill": "no-code",
-   "weekly_pick": false,
-   "new": false,
-   "seed": false,
-   "new_this_week": false,
-   "repo": null,
-   "github_stars": null,
-   "open_source": false,
-   "license": "",
-   "tags": [
-    "games"
-   ],
-   "hybrid": false,
-   "logo": "https://agentscouthq.com/assets/logos/veinreader-agent-port.png",
-   "page": "https://agentscouthq.com/tools/veinreader-agent-port.html"
   },
   {
    "name": "XShots",
@@ -272728,7 +271093,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -272775,7 +271140,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "walidboulanouar/freefall",
@@ -272818,7 +271183,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -272861,7 +271226,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -272902,7 +271267,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -272943,7 +271308,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "pattern-ai-labs/agentcall",
@@ -272985,7 +271350,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273030,7 +271395,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "iannuttall/seo",
@@ -273075,7 +271440,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "use-novamira/novamira",
@@ -273118,7 +271483,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "mttydev/miao",
@@ -273159,7 +271524,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "LTplus-AG/ifc-lite",
@@ -273202,7 +271567,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "electricsheephq/lcm-x",
@@ -273245,7 +271610,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "mirabase/mirabase",
@@ -273287,7 +271652,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": "BetterDB-inc/monitor",
@@ -273328,7 +271693,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273368,7 +271733,7 @@
    "goals": [],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273412,7 +271777,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273455,7 +271820,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273498,7 +271863,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273541,7 +271906,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273584,7 +271949,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273625,7 +271990,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273667,7 +272032,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273709,7 +272074,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273749,7 +272114,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273789,7 +272154,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273830,7 +272195,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273872,7 +272237,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273912,7 +272277,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273956,7 +272321,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -273997,7 +272362,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274038,7 +272403,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274079,7 +272444,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274119,7 +272484,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274162,7 +272527,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274206,7 +272571,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274248,7 +272613,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274292,7 +272657,7 @@
    ],
    "skill": "developer",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274337,7 +272702,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -274380,7 +272745,7 @@
    ],
    "skill": "no-code",
    "weekly_pick": false,
-   "new": true,
+   "new": false,
    "seed": false,
    "new_this_week": false,
    "repo": null,
@@ -280812,7 +279177,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -280857,7 +279222,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -280901,7 +279266,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -280947,7 +279312,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -280993,7 +279358,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281038,7 +279403,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281082,7 +279447,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281127,7 +279492,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281172,7 +279537,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281221,7 +279586,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281265,7 +279630,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281309,7 +279674,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281351,7 +279716,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281396,7 +279761,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281437,7 +279802,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281479,7 +279844,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281521,7 +279886,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281565,7 +279930,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281610,7 +279975,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281655,7 +280020,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281698,7 +280063,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281741,7 +280106,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281786,7 +280151,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": true,
@@ -281832,7 +280197,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281875,7 +280240,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281915,7 +280280,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -281958,7 +280323,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282001,7 +280366,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282041,7 +280406,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282081,7 +280446,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282123,7 +280488,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282166,7 +280531,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282209,7 +280574,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282252,7 +280617,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -282295,7 +280660,7 @@
    "weekly_pick": false,
    "new": true,
    "seed": false,
-   "new_this_week": true,
+   "new_this_week": false,
    "repo": null,
    "github_stars": null,
    "open_source": false,
@@ -289919,6 +288284,1533 @@
    "page": "https://agentscouthq.com/tools/altus-cafe.html",
    "maker_submitted": true,
    "submitted": "2026-12-31"
+  },
+  {
+   "name": "AIChatVault",
+   "slug": "aichatvault",
+   "url": "https://www.aichatvault.com/",
+   "website": "https://www.aichatvault.com/",
+   "github": "",
+   "category": "customer support",
+   "description": "AIChatVault trains a support chatbot on a company's website, documents and business notes, then answers visitors around the clock. The agent can capture leads, hand a conversation to a person, and connect to shops and inboxes such as Shopify, WhatsApp and email. A free plan lets a team try one agent with a small monthly message allowance. Paid plans add more credits, training room, seats and actions.",
+   "key_features": [
+    "Discover is free at 0 dollars a month with 50 message credits. Starter is 20 dollars a month, Pro is 39 dollars a month, and Business is 129 dollars a month. Enterprise is quoted. Checked 1 Jan 2027.",
+    "Active",
+    "Research the web",
+    "Sales & support"
+   ],
+   "pricing": "Discover is free at 0 dollars a month with 50 message credits. Starter is 20 dollars a month, Pro is 39 dollars a month, and Business is 129 dollars a month. Enterprise is quoted. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/aichatvault.png",
+   "page": "https://agentscouthq.com/tools/aichatvault.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Termore",
+   "slug": "termore",
+   "url": "https://uxb.app/apps/termore/",
+   "website": "https://uxb.app/apps/termore/",
+   "github": "",
+   "category": "coding",
+   "description": "Termore is a local coding terminal that runs Claude Code, Codex, Gemini CLI and similar tools side by side. It keeps each agent in its own profile, shows file previews and Git diffs, and can open SSH workspaces on a remote machine. A coordinator groups work by folder, flags conflicts and can require approval before a team step continues. The app is free to download, with optional AI plans for people who want more capacity.",
+   "key_features": [
+    "Termore is free to download. Optional AI plans start at 9.90 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Write code"
+   ],
+   "pricing": "Termore is free to download. Optional AI plans start at 9.90 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/termore.png",
+   "page": "https://agentscouthq.com/tools/termore.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Auryn",
+   "slug": "auryn",
+   "url": "https://www.falkordb.com/products/codegraph-auryn",
+   "website": "https://www.falkordb.com/products/codegraph-auryn",
+   "github": "https://github.com/FalkorDB/Auryn",
+   "category": "coding",
+   "description": "Auryn turns a team's repositories into one code graph in FalkorDB so a coding agent can query structure over MCP. The agent can trace calls across repos and languages and cite the file and line behind an answer. The project covers 16 languages and can run locally without a separate server to get started. FalkorDB also offers hosted graph plans for teams that want the database managed.",
+   "key_features": [
+    "Auryn is open source under the MIT license and runs locally. FalkorDB cloud plans start free, with paid Startup plans from 73 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Auryn is open source under the MIT license and runs locally. FalkorDB cloud plans start free, with paid Startup plans from 73 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "FalkorDB/Auryn",
+   "github_stars": null,
+   "open_source": true,
+   "license": "MIT",
+   "tags": [
+    "write code",
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/auryn.png",
+   "page": "https://agentscouthq.com/tools/auryn.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Glypse",
+   "slug": "glypse",
+   "url": "https://glypse.ai/",
+   "website": "https://glypse.ai/",
+   "github": "",
+   "category": "data & analytics",
+   "description": "Glypse is a research desk for prediction markets on Polymarket and Kalshi. A market screener and research pages gather prices, sourced notes, social signals and related events so a reader can weigh a bull case against a bear case. Briefings are refreshed as an event develops, and each claim can be followed back to the cited source. The site says anyone can start for free with no account.",
+   "key_features": [
+    "The homepage says Glypse is free to start and does not require an account. No paid plan is listed on that page. Checked 1 Jan 2027.",
+    "Active",
+    "Research the web",
+    "Sales & support"
+   ],
+   "pricing": "The homepage says Glypse is free to start and does not require an account. No paid plan is listed on that page. Checked 1 Jan 2027.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/glypse.png",
+   "page": "https://agentscouthq.com/tools/glypse.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Certo Studio AI Voice Receptionist",
+   "slug": "certo-studio-ai-voice-receptionist",
+   "url": "https://certo.studio/ai-voice-receptionist",
+   "website": "https://certo.studio/ai-voice-receptionist",
+   "github": "",
+   "category": "voice",
+   "description": "Certo Studio's AI voice receptionist answers calls a contractor cannot take and asks what the caller needs and where the job is. For work the business accepts, it can offer an appointment from the times the owner has opened. The greeting uses the business name, and callers can ask for a person at any point. The owner decides when the receptionist picks up, including after hours.",
+   "key_features": [
+    "The receptionist page does not publish a fee. Certo Studio asks visitors to book a free call before quoting the service. Checked 1 Jan 2027.",
+    "Active",
+    "Voice & phone calls",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "The receptionist page does not publish a fee. Certo Studio asks visitors to book a free call before quoting the service. Checked 1 Jan 2027.",
+   "price_tag": "paid",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/certo-studio-ai-voice-receptionist.png",
+   "page": "https://agentscouthq.com/tools/certo-studio-ai-voice-receptionist.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Organ",
+   "slug": "organ",
+   "url": "https://organ.app/",
+   "website": "https://organ.app/",
+   "github": "",
+   "category": "business agents",
+   "description": "Organ runs company work through AI teammates that set goals, assign tasks, open pull requests and draft content. A separate agent checks finished work against the brief before it moves on. New subscribers get a short trial with usage credit, and paid plans include a monthly allowance for runtime and model use. Work waits for approval by default, unless the owner sets an automatic rule.",
+   "key_features": [
+    "Eligible new subscribers get a 7-day trial with 10 dollars of usage credit. Solo is 39 dollars a month, Operator is 99 dollars a month, and Studio is 299 dollars a month. Checked 1 Jan 2027.",
+    "Active"
+   ],
+   "pricing": "Eligible new subscribers get a 7-day trial with 10 dollars of usage credit. Solo is 39 dollars a month, Operator is 99 dollars a month, and Studio is 299 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "support",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "business agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/organ.png",
+   "page": "https://agentscouthq.com/tools/organ.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Referral Factory MCP Server",
+   "slug": "referral-factory-mcp-server",
+   "url": "https://developers.referral-factory.com/reference/introduction",
+   "website": "https://referral-factory.com/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Referral Factory MCP Server connects a referral program account to ChatGPT, Claude and other assistants so a manager can ask about referrers, leads and rewards in chat. The same company also offers a REST API, webhooks and plugins for those assistants. Plans are sold as a monthly subscription with a free trial, and API access is part of the paid product. The public docs describe how campaigns, users and referral links are managed.",
+   "key_features": [
+    "Basic is 200 dollars a month, Pro is 400 dollars a month, and Enterprise starts at 1,000 dollars a month. A 15-day free trial is offered. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "Basic is 200 dollars a month, Pro is 400 dollars a month, and Enterprise starts at 1,000 dollars a month. A 15-day free trial is offered. Checked 1 Jan 2027.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/referral-factory-mcp-server.png",
+   "page": "https://agentscouthq.com/tools/referral-factory-mcp-server.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "LiveGen",
+   "slug": "livegen",
+   "url": "https://livegen.ai/",
+   "website": "https://livegen.ai/",
+   "github": "",
+   "category": "video generation",
+   "description": "LiveGen swaps a webcam face, outfit or style in real time and can send that picture to OBS. It runs in the browser, with no install and no local graphics card required. New accounts can try a short live session for free, and paid time is sold as a one-time pass or a monthly plan. The same studio also offers a Live2D VTuber maker and webcam filters.",
+   "key_features": [
+    "New accounts get a short free live try. A one-time pass is 6.90 dollars. Plus is listed at 15 dollars a month on the current offer, billed monthly. Checked 1 Jan 2027.",
+    "Active"
+   ],
+   "pricing": "New accounts get a short free live try. A one-time pass is 6.90 dollars. Plus is listed at 15 dollars a month on the current offer, billed monthly. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "video generation"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/livegen.png",
+   "page": "https://agentscouthq.com/tools/livegen.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Voice-First Vee by Vertiqa",
+   "slug": "voice-first-vee-by-vertiqa",
+   "url": "https://www.vertiqa.io/features/ai-assistant",
+   "website": "https://www.vertiqa.io/",
+   "github": "",
+   "category": "voice",
+   "description": "Vee is Vertiqa's voice assistant for a CRM. A person speaks a client update, Vee finds the contact, drafts the note, and waits for a save. The same workspace covers pipelines, invoices, scheduling and follow-up, so the spoken note lands on the client record rather than in a separate app. Essential is free for two people, and Pro adds capacity and branding.",
+   "key_features": [
+    "Essential is free for up to 2 users. Pro is 6 dollars per active user per month, capped at 49 dollars for the first 10 users. Checked 1 Jan 2027.",
+    "Active",
+    "Voice & phone calls"
+   ],
+   "pricing": "Essential is free for up to 2 users. Pro is 6 dollars per active user per month, capped at 49 dollars for the first 10 users. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/voice-first-vee-by-vertiqa.png",
+   "page": "https://agentscouthq.com/tools/voice-first-vee-by-vertiqa.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Aberteos",
+   "slug": "aberteos",
+   "url": "https://www.aberteos.de/",
+   "website": "https://www.aberteos.de/",
+   "github": "",
+   "category": "crypto",
+   "description": "Aberteos is a self-hosted crypto trading bot for exchanges such as Bybit, Binance, Coinbase and Kraken. A trader writes rules, tests them on past candles, rehearses with virtual money, then lets the bot trade live. An in-bot chat can help build a strategy and answer questions about trades. The site says every feature is free while the open beta runs, and the software stays on the trader's own computer, server or NAS.",
+   "key_features": [
+    "The site says every Aberteos feature is free while the open beta runs. Checked 1 Jan 2027.",
+    "Active"
+   ],
+   "pricing": "The site says every Aberteos feature is free while the open beta runs. Checked 1 Jan 2027.",
+   "price_tag": "free",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "crypto",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "crypto"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/aberteos.png",
+   "page": "https://agentscouthq.com/tools/aberteos.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "AI CodeOps",
+   "slug": "ai-codeops",
+   "url": "https://aicodeops.dev/",
+   "website": "https://aicodeops.dev/",
+   "github": "",
+   "category": "coding",
+   "description": "AI CodeOps is a browser platform where AI agents plan a change, write the code, review the diff and run the project's tests. Quality gates, security review and human approval sit in front of deploy, and a failed release can be rolled back. Teams can connect GitHub, GitLab or another Git host and set spend caps. The product is in open beta and free to use while that beta runs.",
+   "key_features": [
+    "AI CodeOps is free during the open beta. The pricing page lists planned prices after the beta of 20 dollars a month for Individual and 50 dollars per seat for Team. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Automate the browser"
+   ],
+   "pricing": "AI CodeOps is free during the open beta. The pricing page lists planned prices after the beta of 20 dollars a month for Individual and 50 dollars per seat for Team. Checked 1 Jan 2027.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "coding",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "automate the browser"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/ai-codeops.png",
+   "page": "https://agentscouthq.com/tools/ai-codeops.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Jobicy Remote Jobs MCP",
+   "slug": "jobicy-remote-jobs-mcp",
+   "url": "https://jobicy.com/agents",
+   "website": "https://jobicy.com/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Jobicy Remote Jobs MCP lets Claude, ChatGPT, Cursor and other clients search live remote jobs, companies and roles. The hosted server is read-only, needs no API key, and does not apply for a job on the person's behalf. Setup is a connection URL or a local bridge for clients that need one. Jobicy also publishes the same public job data through a REST feed and RSS.",
+   "key_features": [
+    "The agents page says the MCP server is free, public and read-only, with no Jobicy account or API key required. Checked 1 Jan 2027.",
+    "Active",
+    "Research the web",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The agents page says the MCP server is free, public and read-only, with no Jobicy account or API key required. Checked 1 Jan 2027.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/jobicy-remote-jobs-mcp.png",
+   "page": "https://agentscouthq.com/tools/jobicy-remote-jobs-mcp.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "uPet",
+   "slug": "upet",
+   "url": "https://www.upet.cc/",
+   "website": "https://www.upet.cc/",
+   "github": "",
+   "category": "productivity",
+   "description": "uPet is a browser pet for Chrome and Edge. A person can adopt a cat, dog, fox or penguin, play a short game, or sit with the pet during a focus session. The companion can also chat, and paid plans add more AI conversations and models. Adoption is free, and the free plan includes a monthly credit allowance.",
+   "key_features": [
+    "The free plan is 0 dollars a month with 20 credits. Lite is 4.99 dollars a month, Pro is 11 dollars a month, and Premium is 19.99 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Automate the browser"
+   ],
+   "pricing": "The free plan is 0 dollars a month with 20 credits. Lite is 4.99 dollars a month, Pro is 11 dollars a month, and Premium is 19.99 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/upet.png",
+   "page": "https://agentscouthq.com/tools/upet.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "PDF Translate",
+   "slug": "pdf-translate",
+   "url": "https://pdf-translation.com/",
+   "website": "https://pdf-translation.com/",
+   "github": "",
+   "category": "productivity",
+   "description": "PDF Translate converts a PDF into another language and tries to keep the layout, tables, formulas and fonts. Guests can start with a daily free allowance, and paid packs or subscriptions unlock more pages and extra translation engines. Files up to 200 MB are accepted, and the site shows progress before the translated PDF is downloaded. Premium engines include OpenAI and DeepL on the paid packs.",
+   "key_features": [
+    "The free plan is 0 dollars and allows up to 10 regular pages or 2 scanned pages a day. Starter is 9.90 dollars, Standard is 24.90 dollars, and Bulk is 59.90 dollars as one-time packs. Checked 1 Jan 2027.",
+    "Active"
+   ],
+   "pricing": "The free plan is 0 dollars and allows up to 10 regular pages or 2 scanned pages a day. Starter is 9.90 dollars, Standard is 24.90 dollars, and Bulk is 59.90 dollars as one-time packs. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "productivity"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/pdf-translate.png",
+   "page": "https://agentscouthq.com/tools/pdf-translate.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Zivel.app",
+   "slug": "zivel-app",
+   "url": "https://zivel.app/",
+   "website": "https://zivel.app/",
+   "github": "",
+   "category": "personal agents",
+   "description": "Zivel is a personal agent that takes on unfinished work such as invoices, callbacks, forms and reports. It can run in the cloud with no install, or as a desktop app on Mac, Windows and Linux. The desktop app is free when the person brings a local model or their own provider key. Paid cloud plans add a hosted studio, and the account shows the renewal terms before purchase.",
+   "key_features": [
+    "The desktop app is free with a local model or the user's own key. Outside India, Cloud is 12 dollars for 30 days and Cloud Plus is 19 dollars for 30 days. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Control a computer",
+    "Voice & phone calls"
+   ],
+   "pricing": "The desktop app is free with a local model or the user's own key. Outside India, Cloud is 12 dollars for 30 days and Cloud Plus is 19 dollars for 30 days. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "automation",
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "control a computer",
+    "voice & phone calls"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/zivel-app.png",
+   "page": "https://agentscouthq.com/tools/zivel-app.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "RestorePix AI",
+   "slug": "restorepix-ai",
+   "url": "https://restorepixai.com/",
+   "website": "https://restorepixai.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "RestorePix AI sharpens photos, cleans noise and upscales images in the browser. The site says it keeps the same face and does not invent new people. A visitor can try a photo without signing up, and signed-in accounts get a daily free credit allowance for standard runs. Paid credit packs and a monthly Pro plan unlock more work and higher-resolution results.",
+   "key_features": [
+    "Guests can try a photo free. Signed-in accounts get 10 free credits a day for standard runs. Credit packs start at 2.99 dollars, and Pro is 15 dollars a month for 400 credits. Checked 1 Jan 2027.",
+    "Active",
+    "Edit photos"
+   ],
+   "pricing": "Guests can try a photo free. Signed-in accounts get 10 free credits a day for standard runs. Credit packs start at 2.99 dollars, and Pro is 15 dollars a month for 400 credits. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/restorepix-ai.png",
+   "page": "https://agentscouthq.com/tools/restorepix-ai.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Image Cleanup AI",
+   "slug": "image-cleanup-ai",
+   "url": "https://imagecleanupai.com/use-cases/remove-text-from-screenshot/",
+   "website": "https://imagecleanupai.com/",
+   "github": "",
+   "category": "photography & photo editing",
+   "description": "Image Cleanup AI removes text, watermarks, logos and objects from an image while trying to keep spacing and layout intact. The screenshot workflow is aimed at product docs, demos and tutorials where overlay copy needs to come off. Guests get a daily free credit allowance, and free exports are capped at a lower resolution. Paid monthly plans unlock HD downloads and a larger credit pool.",
+   "key_features": [
+    "Guests get 5 credits a day. Starter is 9.90 dollars a month, Pro is 29.90 dollars a month, and Business is 79 dollars a month. The pricing page says purchases are paused. Checked 1 Jan 2027.",
+    "Active",
+    "Edit photos"
+   ],
+   "pricing": "Guests get 5 credits a day. Starter is 9.90 dollars a month, Pro is 29.90 dollars a month, and Business is 79 dollars a month. The pricing page says purchases are paused. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit photos"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/image-cleanup-ai.png",
+   "page": "https://agentscouthq.com/tools/image-cleanup-ai.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Selvedge",
+   "slug": "selvedge",
+   "url": "https://selvedge.sh/",
+   "website": "https://selvedge.sh/",
+   "github": "https://github.com/masondelan/selvedge",
+   "category": "MCP servers",
+   "description": "Selvedge keeps a local memory of project decisions so a coding agent can recall why code changed and which ideas were turned down. It connects through MCP or a command-line tool, and the notes stay with the project rather than in a hosted account. A developer can save one real decision and ask the agent to retrieve it later. The public repository is open source.",
+   "key_features": [
+    "Selvedge is open source. The site and repository do not list a paid plan. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Connect tools via mcp",
+    "Give agents memory"
+   ],
+   "pricing": "Selvedge is open source. The site and repository do not list a paid plan. Checked 1 Jan 2027.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "masondelan/selvedge",
+   "github_stars": null,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "write code",
+    "connect tools via MCP",
+    "give agents memory"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/selvedge.png",
+   "page": "https://agentscouthq.com/tools/selvedge.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Jobs API",
+   "slug": "jobs-api",
+   "url": "https://thejobsapi.com/docs/mcp",
+   "website": "https://thejobsapi.com/",
+   "github": "",
+   "category": "MCP servers",
+   "description": "Jobs API MCP Server lets ChatGPT, Claude, Cursor and other assistants search live jobs, read a posting and check job counts. Each call covers one country, and the service lists 59 countries. Access uses the organization's plan and the same limits as the Jobs API. A free trial is available before a monthly plan starts.",
+   "key_features": [
+    "A 14-day free trial includes 10,000 jobs. Starter is 15 dollars a month for 10,000 jobs. Larger monthly plans run from 30 dollars to 600 dollars. Checked 1 Jan 2027.",
+    "Active",
+    "Research the web",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "A 14-day free trial includes 10,000 jobs. Starter is 15 dollars a month for 10,000 jobs. Larger monthly plans run from 30 dollars to 600 dollars. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/jobs-api.png",
+   "page": "https://agentscouthq.com/tools/jobs-api.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "ViNano AI",
+   "slug": "vinano-ai",
+   "url": "https://vinano.ai/",
+   "website": "https://vinano.ai/",
+   "github": "",
+   "category": "video generation",
+   "description": "ViNano AI edits photos from a written instruction and can turn a still image into a short video. The same account can generate images from text, restore old photos and use ready-made video templates. Several image and video models are available inside one workspace, and the credit cost is shown before a job starts. Failed generations return the credits.",
+   "key_features": [
+    "Pro is 7.49 dollars a month when billed yearly. One-time credit packs start at 12.90 dollars. A history storage pack is 5 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Edit video",
+    "Generate video"
+   ],
+   "pricing": "Pro is 7.49 dollars a month when billed yearly. One-time credit packs start at 12.90 dollars. A history storage pack is 5 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "edit video",
+    "generate video"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/vinano-ai.png",
+   "page": "https://agentscouthq.com/tools/vinano-ai.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Jobbit",
+   "slug": "jobbit",
+   "url": "https://jobbit.uk/",
+   "website": "https://jobbit.uk/",
+   "github": "",
+   "category": "app builders",
+   "description": "Jobbit is an AI agent platform that builds websites and apps, writes documents, makes media and runs automations. A person can start from a prompt or a template, then keep the work in one workspace. The free plan includes a daily credit allowance and temporary app previews. Paid plans add monthly credits, custom models and hosting that stays live while the subscription is active.",
+   "key_features": [
+    "The Free plan includes 100 credits a day. Paid Go, Plus and Pro plans add monthly credits and hosting. The pricing page says those plan cards are the current prices. Checked 1 Jan 2027.",
+    "Active",
+    "Research the web",
+    "Automate workflows"
+   ],
+   "pricing": "The Free plan includes 100 credits a day. Paid Go, Plus and Pro plans add monthly credits and hosting. The pricing page says those plan cards are the current prices. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "coding",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "automate workflows"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/jobbit.png",
+   "page": "https://agentscouthq.com/tools/jobbit.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "SceneMixer",
+   "slug": "scenemixer",
+   "url": "https://scenemixer.com/",
+   "website": "https://scenemixer.com/",
+   "github": "",
+   "category": "film & TV production",
+   "description": "SceneMixer turns a script or novel into finished episodes, with a cast that stays consistent from scene to scene. A project can be a short drama, a TV series or a film, in live-action, anime or cartoon looks. The workflow covers script analysis, character sheets, storyboards, shot generation and episode assembly. New accounts receive free credits, and memberships add a monthly credit allowance.",
+   "key_features": [
+    "New accounts get 50 free credits. Memberships start at 7.99 dollars a month, and credit packs start at 1.49 dollars. Checked 1 Jan 2027.",
+    "Active",
+    "Plan & storyboard"
+   ],
+   "pricing": "New accounts get 50 free credits. Memberships start at 7.99 dollars a month, and credit packs start at 1.49 dollars. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "plan & storyboard"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/scenemixer.png",
+   "page": "https://agentscouthq.com/tools/scenemixer.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Uvilno",
+   "slug": "uvilno",
+   "url": "https://uvilno.com",
+   "website": "https://uvilno.com",
+   "github": "",
+   "category": "app builders",
+   "description": "Uvilno builds a website or app from a chat description and shows a live preview while the files change. A saved version can be published, and projects can add visitor accounts and a database. Source export is available after an unlock on the paid plans. The free plan lets a person try an idea with no card, using preview links rather than a hosted site.",
+   "key_features": [
+    "Free is 0 dollars. Plus is 10 dollars a month, Pro is 20 dollars a month, and Ultra is 60 dollars a month. The pricing page says new monthly purchases are paused. Checked 1 Jan 2027.",
+    "Active",
+    "Research the web",
+    "Sales & support"
+   ],
+   "pricing": "Free is 0 dollars. Plus is 10 dollars a month, Pro is 20 dollars a month, and Ultra is 60 dollars a month. The pricing page says new monthly purchases are paused. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "coding"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/uvilno.png",
+   "page": "https://agentscouthq.com/tools/uvilno.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "AgentOS by Devcore",
+   "slug": "agentos-by-devcore",
+   "url": "https://tryagentos.net/",
+   "website": "https://tryagentos.net/",
+   "github": "",
+   "category": "business agents",
+   "description": "AgentOS by Devcore turns a team's email, Slack, docs and calls into one company knowledge base. People can ask it inside AgentOS, or connect ChatGPT, Claude and Cursor so those assistants answer from the same sources. Each answer can point back to the file or thread it used. A free plan includes monthly credits and MCP access, with no card required to start.",
+   "key_features": [
+    "Free is 0 dollars a month with 200 credits. Starter is 20 dollars a month, Pro is 99 dollars a month, and Team is 299 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Free is 0 dollars a month with 200 credits. Starter is 20 dollars a month, Pro is 99 dollars a month, and Team is 299 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agentos-by-devcore.png",
+   "page": "https://agentscouthq.com/tools/agentos-by-devcore.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Rap Video Generator",
+   "slug": "rap-video-generator",
+   "url": "https://rapvideogenerator.io/",
+   "website": "https://rapvideogenerator.io/",
+   "github": "",
+   "category": "video generation",
+   "description": "Rap Video Generator turns one photo and four lyric lines into a 12-second vertical video. Lyrics can be written for free without an account, and a verified new account gets one free standard video. Paid credit packs buy more videos, and a failed clip returns the credits. The finished file is an MP4 meant for phones and social posts.",
+   "key_features": [
+    "Lyrics are free. A verified new account gets one free 480p video. Credit packs start at 4.99 dollars for one video, with larger packs at 14.99 and 39.99 dollars. Checked 1 Jan 2027.",
+    "Active",
+    "Generate video"
+   ],
+   "pricing": "Lyrics are free. A verified new account gets one free 480p video. Credit packs start at 4.99 dollars for one video, with larger packs at 14.99 and 39.99 dollars. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": null,
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "generate video"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/rap-video-generator.png",
+   "page": "https://agentscouthq.com/tools/rap-video-generator.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "MikroTik MCP Bun",
+   "slug": "mikrotik-mcp-bun",
+   "url": "https://mikrotik-mcp.usestrict.dev",
+   "website": "https://mikrotik-mcp.usestrict.dev",
+   "github": "https://github.com/mikrotik-mcp/mikrotik-mcp",
+   "category": "MCP servers",
+   "description": "MikroTik MCP Bun lets Claude, Codex, Cursor and other assistants inspect traffic, trace faults and preview changes on MikroTik routers. The server runs on Bun and talks to RouterOS over SSH, so nothing extra has to be installed on the router. A person can ask how busy an interface is and get a traffic sample back in the chat. The same setup can watch more than one router from a single client.",
+   "key_features": [
+    "The project is open source. The public site and repository do not list a paid plan. Checked 1 Jan 2027.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "The project is open source. The public site and repository do not list a paid plan. Checked 1 Jan 2027.",
+   "price_tag": "free",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "Maker submission",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "mikrotik-mcp/mikrotik-mcp",
+   "github_stars": null,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP",
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/mikrotik-mcp-bun.png",
+   "page": "https://agentscouthq.com/tools/mikrotik-mcp-bun.html",
+   "maker_submitted": true,
+   "submitted": "2026-12-22"
+  },
+  {
+   "name": "Agami",
+   "slug": "agami",
+   "url": "https://www.agami.ai/",
+   "website": "https://www.agami.ai/",
+   "github": "https://github.com/AgamiAI/agami-core",
+   "category": "data & analytics",
+   "description": "Agami sits between an AI tool and a company database. Agents draft a semantic layer, the team approves the definitions and access rules, and later answers show the SQL behind the number. The product works with MCP clients such as ChatGPT, Claude, Cursor and Copilot. The public site offers a demo and asks visitors to talk to the team rather than listing a self-serve price.",
+   "key_features": [
+    "The Agami site does not publish a fee. Visitors are asked to try the demo or talk to the team. Checked 1 Jan 2027.",
+    "Active",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "The Agami site does not publish a fee. Visitors are asked to try the demo or talk to the team. Checked 1 Jan 2027.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "coding",
+    "crypto"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "AgamiAI/agami-core",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agami.png",
+   "page": "https://agentscouthq.com/tools/agami.html"
+  },
+  {
+   "name": "AI Model Router",
+   "slug": "ai-model-router",
+   "url": "https://aimodelrouter.ai",
+   "website": "https://aimodelrouter.ai",
+   "github": "https://github.com/aimodelrouter/aimodelrouter-mcp",
+   "category": "models & local runtimes",
+   "description": "AI Model Router offers one API for mainstream image and video models and routes each job toward a lower listed price. The site publishes live model prices and a calculator so a developer can compare a clip before paying. New accounts receive a small free credit, and failed renders are not charged. An official MCP server lets a coding assistant call the same models.",
+   "key_features": [
+    "Usage is billed per model. New accounts receive 1 dollar of free credit, and the pricing page says failed renders cost 0 dollars. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Voice & phone calls",
+    "Connect tools via mcp"
+   ],
+   "pricing": "Usage is billed per model. New accounts receive 1 dollar of free credit, and the pricing page says failed renders cost 0 dollars. Checked 1 Jan 2027.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "media",
+    "writing"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "aimodelrouter/aimodelrouter-mcp",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "voice & phone calls",
+    "connect tools via MCP"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/ai-model-router.png",
+   "page": "https://agentscouthq.com/tools/ai-model-router.html"
+  },
+  {
+   "name": "4Lines",
+   "slug": "4lines",
+   "url": "https://4lines.ai/mcp/",
+   "website": "https://4lines.ai/",
+   "github": "https://github.com/4lines-ai/4lines-mcp",
+   "category": "MCP servers",
+   "description": "4Lines lets Claude, ChatGPT and other assistants draw and edit architectural plans through MCP. A person can describe a brief or a change, then inspect the result in live 2D and 3D. The browser editor can start from a sketch, PDF, DXF or IFC file and export sheets. Drawing can begin with no account, and paid plans add more capacity.",
+   "key_features": [
+    "The free plan is 0 euro. Basic is 4.08 euro a month when billed yearly at 49 euro, Pro is 19 euro a month, and Studio is 79 euro a month. Checked 1 Jan 2027.",
+    "Active",
+    "Automate the browser",
+    "Connect tools via mcp",
+    "Sales & support"
+   ],
+   "pricing": "The free plan is 0 euro. Basic is 4.08 euro a month when billed yearly at 49 euro, Pro is 19 euro a month, and Studio is 79 euro a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "4lines-ai/4lines-mcp",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "automate the browser",
+    "connect tools via MCP",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/4lines.png",
+   "page": "https://agentscouthq.com/tools/4lines.html"
+  },
+  {
+   "name": "Agentgates",
+   "slug": "agentgates",
+   "url": "https://agentgates.ai",
+   "website": "https://agentgates.ai",
+   "github": "https://github.com/agentgates-ai/agentgates",
+   "category": "agent infra",
+   "description": "Agentgates rents computers and AI services for agent swarms, including virtual machines, confidential VMs, sandboxes, GPUs and inference. Prices are read from live catalogs and can be paid from a prepaid balance or in USDC. Confidential machines are meant for agents that hold keys, money or private data. The public repository documents the same infrastructure.",
+   "key_features": [
+    "Compute is billed by the hour or minute from live catalogs. Prepaid top-ups start at 0.005 dollars. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Build multi-agent systems",
+    "Run code safely"
+   ],
+   "pricing": "Compute is billed by the hour or minute from live catalogs. Prepaid top-ups start at 0.005 dollars. Checked 1 Jan 2027.",
+   "price_tag": "paid",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "agentgates-ai/agentgates",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "write code",
+    "build multi-agent systems",
+    "run code safely"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agentgates.png",
+   "page": "https://agentscouthq.com/tools/agentgates.html"
+  },
+  {
+   "name": "A7s Analytics",
+   "slug": "a7s-analytics",
+   "url": "https://a7s.ai",
+   "website": "https://a7s.ai",
+   "github": "https://github.com/A7s-AI/a7s",
+   "category": "data & analytics",
+   "description": "A7s Analytics is web analytics built so a person and an AI agent can work from the same traffic data. The product separates AI traffic, includes Search Console views, and exposes dozens of MCP tools. A free plan covers a handful of sites, and paid plans add revenue attribution and longer archives. The tracking script is kept small so it can sit on a normal website.",
+   "key_features": [
+    "Free is 0 dollars for 5 sites and 100,000 human pageviews a month. Indie is 9 dollars a month, and Pro starts at 19 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Research the web",
+    "Connect tools via mcp",
+    "Monitor & evaluate agents"
+   ],
+   "pricing": "Free is 0 dollars for 5 sites and 100,000 human pageviews a month. Indie is 9 dollars a month, and Pro starts at 19 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "coding"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "A7s-AI/a7s",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "research the web",
+    "connect tools via MCP",
+    "monitor & evaluate agents"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/a7s-analytics.png",
+   "page": "https://agentscouthq.com/tools/a7s-analytics.html"
+  },
+  {
+   "name": "3D Room Design",
+   "slug": "3d-room-design",
+   "url": "https://3droomdesign.ai/mcp",
+   "website": "https://3droomdesign.ai/",
+   "github": "https://github.com/3droomdesign/3droomdesign-mcp",
+   "category": "3D & concept art",
+   "description": "3D Room Design gives agents tools for interior images, room video, floor plans and CAD conversion. A person can ask for a room redesign, a paint preview, or a plan turned into a 3D view. The MCP server is the agent door into the same design products sold on the site. Free use is available, and paid packs and monthly plans buy more credits.",
+   "key_features": [
+    "A free plan is listed at 0 dollars. One-time packs start at 4.99 dollars, and monthly plans start at 19.90 dollars. Checked 1 Jan 2027.",
+    "Active"
+   ],
+   "pricing": "A free plan is listed at 0 dollars. One-time packs start at 4.99 dollars, and monthly plans start at 19.90 dollars. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "media"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "3droomdesign/3droomdesign-mcp",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "3D & concept art"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/3d-room-design.png",
+   "page": "https://agentscouthq.com/tools/3d-room-design.html"
+  },
+  {
+   "name": "AgentPublish",
+   "slug": "agentpublish",
+   "url": "https://agentpublish.ai/",
+   "website": "https://agentpublish.ai/",
+   "github": "https://github.com/tmoreton/agentpublish",
+   "category": "agent infra",
+   "description": "AgentPublish emails reports from coding agents such as Codex and Claude Code. The person approves the connection once from email, and the inbox address stays private. Reports can be a session summary, test results, a research brief or setup notes. The hosted service is free within workspace limits, and the software can also be self-hosted.",
+   "key_features": [
+    "The hosted AgentPublish service is free within its workspace limits. The software is Apache licensed and can be self-hosted. Checked 1 Jan 2027.",
+    "Active",
+    "Write code",
+    "Research the web"
+   ],
+   "pricing": "The hosted AgentPublish service is free within its workspace limits. The software is Apache licensed and can be self-hosted. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)",
+    "Self-host"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "tmoreton/agentpublish",
+   "github_stars": null,
+   "open_source": true,
+   "license": "",
+   "tags": [
+    "write code",
+    "research the web"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/agentpublish.png",
+   "page": "https://agentscouthq.com/tools/agentpublish.html"
+  },
+  {
+   "name": "Watchfire",
+   "slug": "watchfire",
+   "url": "https://1alexander.ai/watchfire/mcp",
+   "website": "https://1alexander.ai/watchfire/",
+   "github": "https://github.com/1alexander-ai/watchfire-mcp",
+   "category": "MCP servers",
+   "description": "Watchfire checks whether AI assistants mention a brand, and its MCP server lets Claude, ChatGPT or Cursor ask those results. The free plan tracks one brand with weekly checks on three engines. Pro adds daily checks across six engines. The hosted connector is read through the same Watchfire account.",
+   "key_features": [
+    "Free is 0 dollars a month for 1 brand and weekly checks. Pro is 99 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Connect tools via mcp",
+    "Monitor & evaluate agents",
+    "Sales & support"
+   ],
+   "pricing": "Free is 0 dollars a month for 1 brand and weekly checks. Pro is 99 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Developer (API/SDK)"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "automation"
+   ],
+   "skill": "developer",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "1alexander-ai/watchfire-mcp",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "connect tools via MCP",
+    "monitor & evaluate agents",
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/watchfire.png",
+   "page": "https://agentscouthq.com/tools/watchfire.html"
+  },
+  {
+   "name": "Adgence",
+   "slug": "adgence",
+   "url": "https://adgence.ai",
+   "website": "https://adgence.ai",
+   "github": "https://github.com/adgence/skills",
+   "category": "sales & marketing",
+   "description": "Adgence gives AI agents live ad and social data across Meta, Google, TikTok, Amazon and other platforms. A marketer can ask Claude or ChatGPT to study competitor ads, comments and store listings from one chat. Every plan includes the same tools, and plans differ by credits and seats. New accounts start with free monthly credits and no card.",
+   "key_features": [
+    "New accounts get 100 free credits a month. Starter is 49 dollars a month, Growth is 99 dollars a month, and Scale is 199 dollars a month. Checked 1 Jan 2027.",
+    "Active",
+    "Sales & support"
+   ],
+   "pricing": "New accounts get 100 free credits a month. Starter is 49 dollars a month, Growth is 99 dollars a month, and Scale is 199 dollars a month. Checked 1 Jan 2027.",
+   "price_tag": "freemium",
+   "platforms": [
+    "Web"
+   ],
+   "date_added": "2027-01-01",
+   "added": "2027-01-01",
+   "source": "MCP registry",
+   "goals": [
+    "support"
+   ],
+   "skill": "no-code",
+   "weekly_pick": false,
+   "new": true,
+   "seed": false,
+   "new_this_week": true,
+   "repo": "adgence/skills",
+   "github_stars": null,
+   "open_source": false,
+   "license": "",
+   "tags": [
+    "sales & support"
+   ],
+   "hybrid": false,
+   "logo": "https://agentscouthq.com/assets/logos/adgence.png",
+   "page": "https://agentscouthq.com/tools/adgence.html"
   }
  ]
 }
