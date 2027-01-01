@@ -26,6 +26,33 @@ def apply_wednesday_newsletter(root="."):
                 open(path,"w",encoding="utf-8").write(nxt)
                 n+=1
     return n
+FT_PILL_STYLE='<style id="ft-link-pills">.ft-pill-list{list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:10px 0 0;padding:0;width:100%;min-width:0;box-sizing:border-box}.ft-ranked-pills{margin-bottom:20px}.ft-pill-list>li{margin:0;padding:0;min-width:0;display:flex}main .ft-pill-list>li>a.chip{display:flex;align-items:center;justify-content:center;width:100%;min-width:0;min-height:44px;height:100%;margin:0;padding:7px 8px;font-size:13px;font-weight:400;line-height:1.2;text-align:center;text-decoration:none;white-space:normal;overflow-wrap:break-word;text-wrap:balance;box-sizing:border-box}main .ft-ranked-pills>li:first-child{grid-column:1/-1}main .ft-ranked-pills>li:first-child>a.chip{min-height:60px;padding:12px 16px;font-size:16px;font-weight:550}@media(min-width:600px){.ft-pill-list{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}.ft-pill-list.ft-ranked-pills{grid-template-columns:repeat(2,minmax(0,1fr))}main .ft-pill-list>li>a.chip{font-size:14px;padding:8px 16px}main .ft-ranked-pills>li:first-child>a.chip{min-height:64px;font-size:16px;padding:12px 20px}}@media(min-width:1000px){.ft-pill-list.ft-ranked-pills{grid-template-columns:repeat(4,minmax(0,1fr))}main .ft-ranked-pills>li:not(:first-child)>a.chip{padding-left:6px;padding-right:6px;font-size:13px}}</style>'
+def apply_free_tools_pills(s):
+    """Turn only the free-tools hub's Ranked picks and role lists into rounded pills."""
+    for marker in ("fthubbest","ftroles"):
+        ranked=marker=="fthubbest"
+        def convert(m):
+            block=m.group(1)
+            ul=re.search(r'<ul class="(?:guide-list|ft-pill-list(?: ft-ranked-pills)?)">(.*?)</ul>',block,re.S)
+            if not ul: return m.group(0)
+            items=[]
+            for item in re.findall(r'<li>(.*?)</li>',ul.group(1),re.S):
+                a=re.fullmatch(r'<a (?:class="chip" )?(href="[^"]+")>(.*?)</a>',item,re.S)
+                if not a: raise ValueError("Unexpected free-tools link: "+item)
+                items.append('<li><a class="chip" '+a.group(1)+'>'+a.group(2)+'</a></li>')
+            if ranked and not any('href="best/open-source-mcp-servers.html"' in x for x in items):
+                extra='<li><a class="chip" href="best/open-source-mcp-servers.html">Best open-source MCP servers</a></li>'
+                pos=next((i for i,x in enumerate(items) if 'href="best/"' in x),len(items))
+                items.insert(pos,extra)
+            block=re.sub(r'<style id="ft-link-pills">.*?</style>','',block,flags=re.S)
+            ul=re.search(r'<ul class="(?:guide-list|ft-pill-list(?: ft-ranked-pills)?)">.*?</ul>',block,re.S)
+            cls="ft-pill-list ft-ranked-pills" if ranked else "ft-pill-list"
+            replacement=(FT_PILL_STYLE if ranked else "")+'<ul class="'+cls+'">'+"".join(items)+'</ul>'
+            block=block[:ul.start()]+replacement+block[ul.end():]
+            return '<!--xl:'+marker+'-->'+block+'<!--/xl:'+marker+'-->'
+        s=re.sub(r'<!--xl:'+marker+r'-->(.*?)<!--/xl:'+marker+r'-->',convert,s,flags=re.S)
+    return s
+
 def run(t=None):
     if t is None:
         d=json.load(open("tools.json",encoding="utf-8")); t=d if isinstance(d,list) else d["tools"]
@@ -41,7 +68,7 @@ def run(t=None):
     apply_wednesday_newsletter()
     if __import__("os").path.exists("free-tools.html"):
         s=open("free-tools.html",encoding="utf-8").read()
-        n=hoist_head_tags(s)
+        n=apply_free_tools_pills(hoist_head_tags(s))
         if n!=s: open("free-tools.html","w",encoding="utf-8").write(n)
     return len(cats)
 def refresh_rest_counts():
