@@ -286,6 +286,15 @@ process.stdout.write(JSON.stringify({
         self.assertLess(drop_at, fallback_at)
         self.assertIn("writeSavedAnswer(question, picks);", js[js.find("function renderPicks"):js.find("function onAgain()")])
 
+    def test_hash_reanchor_skips_reload_and_back_forward(self):
+        js = open(os.path.join(ROOT, "ask-scout.js"), encoding="utf-8").read()
+        block = js[js.find("Keep /#ask-scout"):]
+        self.assertIn('performance.getEntriesByType("navigation")', block)
+        self.assertIn('navType === "reload"', block)
+        self.assertIn('navType === "back_forward"', block)
+        self.assertIn("[150, 600, 1200, 2500]", block)
+        self.assertIn('location.hash !== "#ask-scout"', block)
+
     def test_generator_is_idempotent(self):
         import build_ask_scout
         before = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()
