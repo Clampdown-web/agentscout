@@ -116,6 +116,47 @@ class LaunchBoardTest(unittest.TestCase):
         self.assertIsNotNone(altus_card)
         self.assertIn("Fast-Track", altus_card.group(0))
 
+    def test_w53_pages_keep_consent_scripts_and_pagefind(self):
+        for name in ("2026-w53.html", "index.html"):
+            page = (ROOT / "launches" / name).read_text(encoding="utf-8")
+            self.assertIn('class="as-bar"', page, name)
+            self.assertIn("Accept all", page, name)
+            self.assertIn("Reject all", page, name)
+            self.assertIn("Customize", page, name)
+            self.assertIn('consent.js?v=', page, name)
+            self.assertIn('track.js?v=', page, name)
+            self.assertIn('<span id="pfm" hidden>', page, name)
+            self.assertIn('data-pagefind-filter="type:Pages"', page, name)
+            self.assertIn('data-pagefind-sort="date:', page, name)
+            self.assertIn('data-pagefind-meta="type:Pages"', page, name)
+
+    def test_stamp_launch_chrome_restores_consent_and_pagefind(self):
+        import build_growth as G
+
+        paths = [ROOT / "launches" / "2026-w53.html", ROOT / "launches" / "index.html"]
+        originals = {path: path.read_text(encoding="utf-8") for path in paths}
+        try:
+            for path, original in originals.items():
+                stripped = original.replace(
+                    re.search(r'<div class="as-bar".*?</div></div>', original, flags=re.S).group(0),
+                    "",
+                    1,
+                )
+                stripped = re.sub(r'<script defer src="[^"]*consent\.js\?v=\d+"></script>', "", stripped)
+                stripped = re.sub(r'<script defer src="[^"]*track\.js\?v=\d+"></script>', "", stripped)
+                stripped = re.sub(r'<span id="pfm" hidden>.*?</span></span>', "", stripped, count=1)
+                path.write_text(stripped, encoding="utf-8")
+            G.stamp_launch_chrome(["2026-w53"])
+            for path in paths:
+                restored = path.read_text(encoding="utf-8")
+                self.assertIn('class="as-bar"', restored, path.name)
+                self.assertIn("consent.js?v=", restored, path.name)
+                self.assertIn("track.js?v=", restored, path.name)
+                self.assertIn('<span id="pfm" hidden>', restored, path.name)
+        finally:
+            for path, original in originals.items():
+                path.write_text(original, encoding="utf-8")
+
     def test_missing_launch_views_file_counts_as_zero(self):
         import build_growth as G
 

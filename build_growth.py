@@ -696,7 +696,77 @@ def launches(tools):
     # Stamp the shared index.html nav and footer before these pages are considered done.
     import build_seo_new
     build_seo_new.unify_all_nav_and_footer()
+    # launches() runs after the sitewide consent/track pass and the Pagefind
+    # annotation. Put those back on every rebuilt board, including the Monday freeze.
+    stamp_launch_chrome(rebuilt)
     return urls
+
+
+def _launch_page_paths(wid):
+    paths = [f"launches/{wid}.html"]
+    start, _end, current = week_span(pt_today())
+    if wid == current:
+        paths.append("launches/index.html")
+    return [path for path in paths if os.path.exists(path)]
+
+
+def _launch_lastmod(path):
+    import build_extras as _X
+    want = B + ("launches/" if path == "launches/index.html" else path)
+    for url, lastmod in _X.sitemap_read_union():
+        if url.rstrip("/") == want.rstrip("/") or url == want:
+            return lastmod or pt_today().isoformat()
+    return pt_today().isoformat()
+
+
+def stamp_launch_chrome(weeks=None):
+    """Keep privacy consent, shared scripts, and Pagefind metadata on launch boards.
+
+    build_site.py rebuilds these pages after sitewide() and search annotation, so a
+    fresh launch_page() write would otherwise drop the banner, consent.js, track.js,
+    and the hidden Pagefind spans.
+    """
+    import build_tasks
+    import build_search
+    if weeks is None:
+        weeks = []
+        if os.path.isdir("launches"):
+            weeks = sorted({
+                fn[:10] for fn in os.listdir("launches")
+                if re.fullmatch(r"\d{4}-w\d{2}\.html", fn)
+            })
+            if os.path.exists("launches/index.html"):
+                weeks.append(week_span(pt_today())[2])
+    seen = set()
+    for wid in weeks:
+        for path in _launch_page_paths(wid):
+            if path in seen:
+                continue
+            seen.add(path)
+            s = open(path, encoding="utf-8").read()
+            depth = "../" * path.count("/")
+            s = build_tasks.ensure_shared_scripts(path, s, depth)
+            lastmod = _launch_lastmod(path)
+            marks = [
+                'data-pagefind-filter="type:Pages"',
+                f'data-pagefind-sort="date:{lastmod}"',
+                'data-pagefind-meta="type:Pages"',
+            ]
+            marker = '<span id="pfm" hidden>' + "".join(f"<span {bit}></span>" for bit in marks) + "</span>"
+            s = build_search.MK_RE.sub("", s)
+            s = re.sub(r'<main(?![^>]*data-pagefind-body)([^>]*)>', r'<main\1 data-pagefind-body>', s, count=1)
+            if "</head>" in s:
+                head, body = s.split("</head>", 1)
+                body = re.sub(
+                    r'<h1(?![^>]*data-pagefind-weight)(\s[^>]{0,300})?>',
+                    lambda m: "<h1" + (m.group(1) or "") + ' data-pagefind-weight="10">',
+                    body,
+                    count=1,
+                )
+                s = head + "</head>" + body
+            if 'id="pfm"' not in s:
+                s = s.replace("</main>", marker + "</main>", 1)
+            open(path, "w", encoding="utf-8").write(s)
 
 
 def patch_tool_badges(tools):
