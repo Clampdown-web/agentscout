@@ -31,7 +31,6 @@ STYLE = (
 
 SKIP_PREFIXES = (
     "bot-templates/",
-    "categories/",
     "leaderboard/",
     "mcp/status/",
     "tools/",
@@ -56,9 +55,15 @@ P_TAG = re.compile(r"<p\b([^>]*)>(.*?)</p>", re.S)
 NAV_LABEL = re.compile(
     r"^(other weeks|popular searches|popular with|similar searches|by role|"
     r"related searches|related categories|related|best-of lists|more guides|"
-    r"latest agent news|all months)(\b[^.]{0,60})?:?$",
+    r"latest agent news|all months|see also|free tools for this|"
+    r"free tools from agentscout for .+)(\b[^.]{0,80})?:?$",
     re.I,
 )
+POPULAR_H2 = re.compile(
+    r'(<h2\b[^>]*>Popular searches for .*?</h2>)<p\b[^>]*>(.*?)</p>',
+    re.S,
+)
+CAT_FT = re.compile(r'<p\b[^>]*\bdata-ft="cat"[^>]*>(.*?)</p>', re.S)
 
 
 def _skip_file(rel):
@@ -124,10 +129,25 @@ def _label_and_anchors(inner):
     return rest, anchors
 
 
+def _pills(anchors):
+    items = "".join("<li>" + _chip(a) + "</li>" for a in anchors)
+    return '<ul class="' + PILL_CLASS + '">' + items + "</ul>"
+
+
+def _only_links(inner):
+    rest, anchors = _label_and_anchors(inner)
+    if not anchors or rest:
+        return None
+    if any(re.search(r'class="[^"]*\b(btn|lb-cta)\b', a) for a in anchors):
+        return None
+    return anchors
+
+
 def apply(rel, s):
     if _skip_file(rel):
         return s
     changed = False
+    category = rel.startswith("categories/")
 
     def ul(m):
         nonlocal changed
@@ -140,7 +160,7 @@ def apply(rel, s):
             if rebuilt != m.group(0):
                 changed = True
             return rebuilt
-        if _keep_list(rel, s, m.start(), kind):
+        if category or _keep_list(rel, s, m.start(), kind):
             return m.group(0)
         items = _convert_items(m.group(4))
         if items is None:
@@ -155,7 +175,7 @@ def apply(rel, s):
         if _inside(s, m.start(), "<footer", "</footer>") or _inside(s, m.start(), "<nav", "</nav>"):
             return m.group(0)
         inner = m.group(2)
-        if "link-pills" in inner or "guide-list" in inner or "linkpile" in inner:
+        if "<p" in inner or "link-pills" in inner or "guide-list" in inner or "linkpile" in inner:
             return m.group(0)
         rest, anchors = _label_and_anchors(inner)
         if not anchors:
@@ -166,16 +186,38 @@ def apply(rel, s):
         ) and ("Latest agent news" in inner or "All months" in inner or "News archive" in inner)
         labeled = bool(rest) and bool(NAV_LABEL.match(rest))
         other_weeks = rel.startswith("launches/") and rest.lower() == "other weeks"
+        if category and not (rest and rest.lower() == "free tools for this"):
+            return m.group(0)
         if not (labeled or news_nav or other_weeks):
             return m.group(0)
         if any(re.search(r'class="[^"]*\b(btn|lb-cta)\b', a) for a in anchors):
             return m.group(0)
         changed = True
         label = f'<p class="linkpile-label">{rest}</p>' if rest else ""
-        items = "".join("<li>" + _chip(a) + "</li>" for a in anchors)
-        return label + '<ul class="' + PILL_CLASS + '">' + items + "</ul>"
+        return label + _pills(anchors)
 
+    def cat_ft(m):
+        nonlocal changed
+        rest, anchors = _label_and_anchors(m.group(1))
+        if not anchors or (rest or "").lower() != "free tools for this":
+            return m.group(0)
+        changed = True
+        return '<p class="linkpile-label">Free tools for this</p>' + _pills(anchors)
+
+    if category:
+        s = CAT_FT.sub(cat_ft, s)
     s = P_TAG.sub(para, s)
+
+    def popular(m):
+        nonlocal changed
+        anchors = _only_links(m.group(2))
+        if not anchors:
+            return m.group(0)
+        changed = True
+        return m.group(1) + _pills(anchors)
+
+    if rel.startswith("for/"):
+        s = POPULAR_H2.sub(popular, s)
 
     if ('class="' + PILL_CLASS + '"') in s and STYLE_ID not in s and "</head>" in s:
         s = s.replace("</head>", STYLE + "</head>", 1)
