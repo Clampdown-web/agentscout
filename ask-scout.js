@@ -570,6 +570,11 @@
   var stop = false;
   ["touchstart", "wheel", "keydown"].forEach(function (ev) { window.addEventListener(ev, function () { stop = true; }, { once: true, passive: true }); });
   var tries = [150, 600, 1200, 2500];
-  function run() { tries.forEach(function (t) { setTimeout(reanchor, t); }); }
+  function run() {
+    var nav = performance.getEntriesByType && performance.getEntriesByType("navigation")[0];
+    var navType = nav && nav.type;
+    if (navType === "reload" || navType === "back_forward") return;
+    tries.forEach(function (t) { setTimeout(reanchor, t); });
+  }
   if (document.readyState === "complete") run(); else window.addEventListener("load", run);
 })();
