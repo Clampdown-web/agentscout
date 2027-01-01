@@ -386,7 +386,7 @@
           '<div class="ask-scout-grid">' + cards + "</div>" +
           '<div class="ask-scout-foot">' +
             "<span>Answers come from AgentScout's <br class=\"ask-scout-foot-break\">AI and verified listings.</span>" +
-            '<button type="button" class="ask-scout-again" id="ask-scout-again" aria-label="Clear answers">Clear answers</button>' +
+            '<button type="button" class="ask-scout-again" id="ask-scout-again" aria-label="Clear all">Clear all</button>' +
           "</div>";
         result.hidden = false;
         box.classList.add("is-answered");
@@ -396,8 +396,8 @@
 
       function onAgain() {
         clearAnswer();
+        input.value = "";
         input.focus();
-        input.select();
       }
 
       function ask() {
