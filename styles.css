@@ -38,7 +38,7 @@ h2{font-size:22px;letter-spacing:-.02em;margin:0;font-weight:600}.sh p{margin:4p
 .badges{display:flex;flex-wrap:wrap;gap:6px}
 .b{font-size:12px;font-weight:500;padding:2px 8px;border-radius:6px;border:1px solid var(--box-line);color:var(--muted);background:var(--soft)}
 .b.cat{color:var(--accent);background:var(--accent-soft);border-color:transparent}
-.b.new{color:var(--text);background:var(--card);border-color:var(--text)}
+.b.new{color:var(--accent);background:var(--accent-soft);border-color:var(--accent)}
 .meta{font-size:12px;color:var(--faint)}
 .featured{display:grid;grid-template-columns:1.4fr minmax(0,1fr);gap:28px;align-items:center;border:1px solid var(--box-line);border-radius:14px;padding:28px;background:linear-gradient(180deg,var(--card),var(--soft));box-shadow:var(--shadow);margin-bottom:28px}
 .featured .label{font-size:12px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;color:var(--accent)}
@@ -235,7 +235,8 @@ main.wrap{padding-bottom:96px}
 .rstat span{font-size:12px;color:var(--muted)}
 @media(max-width:560px){.rstats{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.rstat{padding:8px 10px}.rstat b{font-size:17px}}
 .save.on svg{fill:currentColor}
-.card.hashrt{padding-right:52px}
+.card.hashrt{padding-right:56px}
+a.card.rcard.hashrt p,a.card.rcard.hashrt h3{max-width:100%;min-width:0}
 .card>.save.heart{position:absolute;top:12px;right:12px;width:34px;padding:0;justify-content:center;z-index:2}
 .save{justify-content:center}
 .quizcta{margin:14px 0 0;font-size:15px}.quizcta a{color:var(--accent);font-weight:600;text-decoration:none}.quizcta a:hover{text-decoration:underline}
@@ -1070,6 +1071,10 @@ html[data-theme=dark] .lb-board .lb-ctas .lb-cta-new,html[data-theme=dark] .lb-b
     padding-left:var(--as-side);padding-right:var(--as-side)
   }
 }
+/* Tablet widths already pad .layout. Inner section wraps must not add that inset again. */
+@media (min-width:641px) and (max-width:1099px){
+  body.home .layout .mainc section>.wrap{max-width:none;padding-left:0;padding-right:0}
+}
 .home-later{box-sizing:border-box;max-width:1120px;margin:0 auto;padding:16px 24px 8px}
 .home-later .guide-list{max-width:40rem;margin:12px auto 0;padding:4px 12px;border:1px solid var(--box-line);border-radius:14px;background:var(--card)}
 .home-later .guide-list a{display:flex;width:100%;box-sizing:border-box}
@@ -1219,10 +1224,12 @@ body.home #list.home-cap:not(.showall)>.card:nth-child(n+13){display:none}
 body.home #recent .rgrid>.rcard:nth-child(n+6){display:none}
 body.home #recent .rgrid{display:flex;flex-direction:column;gap:8px}
 body.home #recent .rcard,body.home #mcp-rows .mtool{display:grid;grid-template-columns:44px minmax(0,1fr);gap:4px 12px;align-items:center;padding:12px;border-radius:16px;min-height:72px}
+body.home #recent .rcard.hashrt{grid-template-columns:44px minmax(0,1fr) 40px}
 body.home #recent .rcard .ct,body.home #mcp-rows .mtool .ct{display:contents}
-body.home #recent .rcard h3,body.home #mcp-rows .mtool strong{grid-column:2;margin:0;font-size:16px}
-body.home #recent .rcard p,body.home #mcp-rows .mtool p{grid-column:2;margin:0;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
-body.home #recent .rcard .rmeta{grid-column:2}
+body.home #recent .rcard h3,body.home #mcp-rows .mtool strong{grid-column:2;margin:0;font-size:16px;min-width:0}
+body.home #recent .rcard p,body.home #mcp-rows .mtool p{grid-column:2;margin:0;min-width:0;max-width:100%;display:-webkit-box;-webkit-line-clamp:1;-webkit-box-orient:vertical;overflow:hidden}
+body.home #recent .rcard .rmeta{grid-column:2;min-width:0}
+body.home #recent .rcard.hashrt>.save.heart{position:relative;top:auto;right:auto;grid-column:3;grid-row:1/-1;align-self:center;justify-self:center;width:34px;height:34px;margin:0}
 body.home #recent .rcard .b,body.home #mcp-rows .mtool .b,body.home .hsec .mtool .b{grid-column:2;justify-self:start;display:inline-flex;align-items:center;gap:0;width:max-content;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;height:auto;box-sizing:border-box}
 body.home #recent .rcard .b .cico,body.home #mcp-rows .mtool .b .cico,body.home .hsec .mtool .b .cico{flex:none}
 body.home #mcp-rows{display:flex;flex-direction:column;gap:8px}
