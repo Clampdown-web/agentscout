@@ -34,6 +34,8 @@ test("sitewide daily cap defaults to 800 and the paid cap stays 500", () => {
   assert.equal(config.paidCap, 500);
   assert.equal(readConfig({ ASK_DAILY_CAP: "800", ASK_PAID_CAP: "500" }).dailyCap, 800);
   assert.equal(readConfig({ ASK_PAID_CAP: "500" }).paidCap, 500);
+  assert.equal(config.fallbackModel, "@cf/openai/gpt-oss-20b");
+  assert.equal(config.hardTimeoutMs + config.fallbackTimeoutMs + config.simpleTimeoutMs <= config.totalTimeoutMs, true);
 });
 
 test("short strong questions route to Granite and hard questions route to DeepSeek", () => {
@@ -64,7 +66,7 @@ test("override is ignored unless the secret matches", () => {
   assert.equal(resolveOverride(request, { ASK_OVERRIDE_TOKEN: "secret-token" }, config), config.hardModel);
 });
 
-test("one hard answer reserves the paid cap once even if GLM is the fallback", async () => {
+test("one hard answer reserves the paid cap once even if GPT OSS is the fallback", async () => {
   const config = readConfig({});
   let reserves = 0;
   const ai = {
@@ -88,7 +90,7 @@ test("one hard answer reserves the paid cap once even if GLM is the fallback", a
   assert.equal(answered.model, config.fallbackModel);
 });
 
-test("fallback chain uses GLM after DeepSeek fails, then Granite", async () => {
+test("fallback chain uses GPT OSS after DeepSeek fails, then Granite", async () => {
   const config = readConfig({ ASK_TIMEOUT_HARD_MS: "50", ASK_TIMEOUT_FALLBACK_MS: "50", ASK_TIMEOUT_SIMPLE_MS: "50" });
   const seen = [];
   const ai = {

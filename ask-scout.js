@@ -338,11 +338,27 @@
         });
       }
 
+      function logoFor(slug) {
+        var tool = (root.ASTools || []).find(function (row) { return row.slug === slug; }) || {};
+        if (typeof root.asListingLogo === "function") return root.asListingLogo(tool.logo);
+        var logo = String(tool.logo || "");
+        return /\.png$/i.test(logo) ? logo.replace(/\.png$/i, ".webp") : logo;
+      }
+
+      function logoMarkup(pick) {
+        var letter = String(pick.name || "?").charAt(0).toUpperCase();
+        var logo = logoFor(pick.slug);
+        var img = logo
+          ? '<img src="' + escapeHtml(logo) + '" alt="' + escapeHtml(pick.name) + ' logo" width="40" height="40" loading="lazy" decoding="async" onerror="ASimgErr(this)">'
+          : "";
+        return '<span class="ico ask-scout-logo"><span aria-hidden="true" data-l="' + escapeHtml(letter) + '"></span>' + img + "</span>";
+      }
+
       function renderPicks(question, picks) {
         var cards = picks.map(function (pick) {
           return (
             '<article class="ask-scout-card">' +
-              "<h3>" + escapeHtml(pick.name) + "</h3>" +
+              '<div class="ask-scout-title">' + logoMarkup(pick) + "<h3>" + escapeHtml(pick.name) + "</h3></div>" +
               "<p>" + escapeHtml(pick.reason) + "</p>" +
               '<a class="ask-scout-pill" href="' + escapeHtml(pick.url) + '">View listing</a>' +
             "</article>"

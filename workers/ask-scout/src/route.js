@@ -5,18 +5,16 @@ import { buildPrompt, modelText, validatePicks } from "./logic.js";
 export const DEFAULTS = {
   simpleModel: "@cf/ibm-granite/granite-4.0-h-micro",
   hardModel: "@cf/deepseek-ai/deepseek-v4.1-flash-1214",
-  // glm-5.3-flash was deprecated on Workers AI on 20 Nov 2026. glm-5.3 is the
-  // current Cloudflare replacement for frontier fallback.
-  fallbackModel: "@cf/zai-org/glm-5.3",
+  fallbackModel: "@cf/openai/gpt-oss-20b",
   dailyCap: 800,
   paidCap: 500,
   simpleMaxWords: 6,
   simpleMaxChars: 50,
   strongScore: 8,
   totalTimeoutMs: 4000,
-  hardTimeoutMs: 1800,
-  fallbackTimeoutMs: 1100,
-  simpleTimeoutMs: 1400,
+  hardTimeoutMs: 1600,
+  fallbackTimeoutMs: 1200,
+  simpleTimeoutMs: 1000,
 };
 
 const STOP = new Set([
@@ -129,7 +127,8 @@ export function resolveOverride(request, env, config) {
     hard: config.hardModel,
     deepseek: config.hardModel,
     fallback: config.fallbackModel,
-    glm: config.fallbackModel,
+    gpt: config.fallbackModel,
+    oss: config.fallbackModel,
   };
   if (aliases[asked]) return aliases[asked];
   if (asked === config.simpleModel || asked === config.hardModel || asked === config.fallbackModel) return asked;
@@ -166,7 +165,6 @@ export function modelRequest(model, question, candidates, config) {
   };
   if (model === config.hardModel) body.reasoning_effort = "none";
   if (model === config.fallbackModel) {
-    // GLM 5.3 cannot turn reasoning off. "none" is treated as max, so use low.
     body.reasoning_effort = "low";
     body.max_tokens = 400;
   }
