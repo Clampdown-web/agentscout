@@ -1,17 +1,13 @@
 {
- "date": "2026-12-31",
- "slug": "midas-civil-nx-tools-midas-it-europe",
- "name": "MIDAS CIVIL NX tools (MIDAS IT Europe)",
- "why": "A standout MCP servers tool for builders: build, check and report on MIDAS CIVIL NX bridge models through the MIDAS IT Europe plugins.",
- "category": "MCP servers",
- "description": "Build, check and report on MIDAS CIVIL NX bridge models through the MIDAS IT Europe plugins.",
- "logo": "https://agentscouthq.com/assets/logos/midas-civil-nx-tools-midas-it-europe.png",
- "page": "https://agentscouthq.com/tools/midas-civil-nx-tools-midas-it-europe.html",
+ "date": "2027-01-01",
+ "slug": "agentcenter",
+ "name": "AgentCenter",
+ "why": "A standout personal agents tool for everyday users: mission-control dashboard for assigning tasks to OpenClaw agents and reviewing what they deliver.",
+ "category": "personal agents",
+ "description": "Mission-control dashboard for assigning tasks to OpenClaw agents and reviewing what they deliver.",
+ "logo": "https://agentscouthq.com/assets/logos/agentcenter.png",
+ "page": "https://agentscouthq.com/tools/agentcenter.html",
  "history": [
-  {
-   "date": "2026-11-01",
-   "slug": "forkd"
-  },
   {
    "date": "2026-11-02",
    "slug": "moveworks"
@@ -211,6 +207,10 @@
   {
    "date": "2026-12-31",
    "slug": "midas-civil-nx-tools-midas-it-europe"
+  },
+  {
+   "date": "2027-01-01",
+   "slug": "agentcenter"
   }
  ]
 }

@@ -59820,5 +59820,1194 @@
     "facts": {
       "checked": "2026-12-31"
     }
+  },
+  "aichatvault": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://www.aichatvault.com/",
+      "https://www.aichatvault.com/pricing"
+    ],
+    "long": [
+      "The product is aimed at website support, lead capture and handoff to a human when the bot should step aside.",
+      "Integrations listed on the site include Shopify, WooCommerce, WhatsApp, Instagram, Slack and several Zoho apps."
+    ],
+    "who": "Website owners who want an AI agent to answer customer questions and pass hard cases to staff.",
+    "features": [
+      "Train on a site and documents",
+      "Lead capture and human handoff",
+      "Shop and messaging integrations",
+      "Free plan plus paid capacity"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. Discover is free and includes one agent and 50 message credits a month."
+      ],
+      [
+        "Can it connect to a store?",
+        "Yes. The site lists Shopify and other commerce connections for product questions and support."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "termore": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://uxb.app/apps/termore/"
+    ],
+    "long": [
+      "The workspace is meant for developers who supervise several coding assistants across local repos and remote Linux hosts.",
+      "Git review, commit drafts and session logs sit beside the terminals rather than in separate windows."
+    ],
+    "who": "Developers who want one desktop place for several AI coding tools.",
+    "features": [
+      "Side-by-side coding agents",
+      "File preview and Git diffs",
+      "SSH remote workspaces",
+      "Approval gates for team steps"
+    ],
+    "faq": [
+      [
+        "Which coding tools does it run?",
+        "The product page names Claude Code, Codex, Gemini CLI and Antigravity."
+      ],
+      [
+        "What does it cost?",
+        "The app is free to download, and optional AI plans start at 9.90 dollars a month."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "auryn": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://www.falkordb.com/products/codegraph-auryn",
+      "https://github.com/FalkorDB/Auryn"
+    ],
+    "long": [
+      "The product page says the graph helps coding agents give more accurate answers with fewer tokens.",
+      "Citations point back to the file and line, so a developer can check the trail."
+    ],
+    "who": "Developers and platform teams who want coding agents to search a shared code graph.",
+    "features": [
+      "Code graph across repositories",
+      "MCP queries from a coding agent",
+      "File and line citations",
+      "Local start, with optional hosted FalkorDB"
+    ],
+    "faq": [
+      [
+        "Does Auryn need a hosted server?",
+        "No. The repository says it runs locally and does not need a server to start."
+      ],
+      [
+        "Is Auryn open source?",
+        "Yes. The product page and repository describe it as MIT licensed."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "glypse": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://glypse.ai/"
+    ],
+    "long": [
+      "Research pages cover the players, stakes, upcoming catalysts and other ways to trade the same topic.",
+      "The product is built for people comparing prediction-market events rather than for placing the trade itself."
+    ],
+    "who": "Traders and researchers who follow Polymarket and Kalshi events.",
+    "features": [
+      "Market screener",
+      "Sourced research pages",
+      "Bull and bear cases",
+      "Free start with no account"
+    ],
+    "faq": [
+      [
+        "Which markets does it cover?",
+        "The site focuses on Polymarket and Kalshi."
+      ],
+      [
+        "Do I need an account?",
+        "The homepage says you can get started for free with no account required."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "certo-studio-ai-voice-receptionist": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://certo.studio/ai-voice-receptionist"
+    ],
+    "long": [
+      "The receptionist can answer common questions about hours, the work the shop takes on, and the areas it covers.",
+      "With the caller's permission, a booked visit can be confirmed by text."
+    ],
+    "who": "Trade businesses that want missed calls answered and eligible visits booked.",
+    "features": [
+      "Answers overflow and after-hours calls",
+      "Offers open appointment times",
+      "Transfers to a person on request",
+      "Greeting written with the business"
+    ],
+    "faq": [
+      [
+        "Can a caller reach a person?",
+        "Yes. Callers can ask for a person, and the owner decides who receives those calls."
+      ],
+      [
+        "Is a price listed?",
+        "No. The page asks the visitor to book a free call."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "organ": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://organ.app/",
+      "https://organ.app/en/pricing"
+    ],
+    "long": [
+      "Departments can run on a schedule, with strategy weekly and marketing, operations, product and research daily.",
+      "Owners can bring their own model key or use Organ's, and they can set spend limits."
+    ],
+    "who": "Operators who want a small AI team to carry recurring company work.",
+    "features": [
+      "AI departments and scheduled jobs",
+      "Independent check against the brief",
+      "Approval by default",
+      "Trial plus Solo, Operator and Studio plans"
+    ],
+    "faq": [
+      [
+        "Does work ship without review?",
+        "By default, finished work waits for approval unless an automatic rule is set."
+      ],
+      [
+        "What do the plans cost?",
+        "Solo is 39 dollars a month, Operator is 99 dollars, and Studio is 299 dollars."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "referral-factory-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://referral-factory.com/",
+      "https://referral-factory.com/pricing",
+      "https://developers.referral-factory.com/reference/introduction"
+    ],
+    "long": [
+      "The homepage says a connected assistant can answer questions such as who the top referrers are or add a customer and return a referral link.",
+      "Referral Factory is built for mid-market and enterprise teams running customer, affiliate or partner programs."
+    ],
+    "who": "Teams that run referral programs and want an assistant to read and update that program.",
+    "features": [
+      "Chat access to referral program data",
+      "Campaigns, referrers, leads and rewards",
+      "REST API and webhooks beside MCP",
+      "Paid plans with a free trial"
+    ],
+    "faq": [
+      [
+        "What can an assistant ask?",
+        "The site gives examples such as listing top referrers, adding a customer, and marking a lead qualified."
+      ],
+      [
+        "Is there a trial?",
+        "Yes. The pricing page offers a 15-day free trial."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "livegen": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://livegen.ai/",
+      "https://livegen.ai/pricing"
+    ],
+    "long": [
+      "Expressions, gaze and movement stay with the person on camera while the chosen face follows the photo.",
+      "The output can go to Twitch, YouTube, Zoom, Meet, Discord and other apps that accept an OBS feed."
+    ],
+    "who": "Streamers and callers who want a live transformed camera feed.",
+    "features": [
+      "Real-time face and outfit swap",
+      "Browser studio with OBS output",
+      "Free short try",
+      "One-time pass and monthly plans"
+    ],
+    "faq": [
+      [
+        "Do I need to install software?",
+        "No. The site says LiveGen runs in the browser."
+      ],
+      [
+        "Is there a free try?",
+        "Yes. New accounts get a short free live face-swap session."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "voice-first-vee-by-vertiqa": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://www.vertiqa.io/features/ai-assistant",
+      "https://www.vertiqa.io/pricing"
+    ],
+    "long": [
+      "The feature page shows a spoken update becoming a reviewed CRM note on the right contact.",
+      "Vertiqa also offers AI agents, a receptionist add-on, and access from Claude and ChatGPT."
+    ],
+    "who": "Small teams that keep client work in Vertiqa and want voice updates.",
+    "features": [
+      "Spoken client updates",
+      "Review before save",
+      "CRM, invoices and scheduling in one workspace",
+      "Free Essential plan for two users"
+    ],
+    "faq": [
+      [
+        "Does Vee save without checking?",
+        "The product page describes a talk, check, then save flow."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 6 dollars per active user per month, with a cap for the first 10 users."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "aberteos": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://www.aberteos.de/"
+    ],
+    "long": [
+      "Supported venues listed on the homepage include Bybit, Binance, OKX, Coinbase, Kraken, Bitstamp and Hyperliquid.",
+      "The beta note warns that the software can change and that live trading is at the user's own risk."
+    ],
+    "who": "People who want a trading bot they host themselves.",
+    "features": [
+      "Self-hosted bot",
+      "Formula rules and backtests",
+      "Paper trading before live orders",
+      "Chat helper with strategy tools"
+    ],
+    "faq": [
+      [
+        "Where does it run?",
+        "On the trader's own computer, server or NAS."
+      ],
+      [
+        "What does the beta cost?",
+        "The homepage says every feature is free while the open beta runs."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "ai-codeops": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://aicodeops.dev/",
+      "https://aicodeops.dev/pricing"
+    ],
+    "long": [
+      "The lifecycle on the homepage runs from plan and build through review, test, security checks and gated deploy.",
+      "Open-source projects are described as free forever, separate from the beta allowance for other workspaces."
+    ],
+    "who": "Developers and platform teams who want coding agents with release gates.",
+    "features": [
+      "Agents that plan, build, review and test",
+      "Quality gates and human approval",
+      "Git host integrations",
+      "Free open beta"
+    ],
+    "faq": [
+      [
+        "Is it free today?",
+        "Yes. The pricing page says the open beta is free to use."
+      ],
+      [
+        "What happens after the beta?",
+        "The page lists planned Individual and Team prices, and says paid plans will start with notice."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "jobicy-remote-jobs-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://jobicy.com/agents"
+    ],
+    "long": [
+      "The page lists 15 tools for jobs, companies, roles and filters.",
+      "Job posting on Jobicy is a separate paid product for employers and is not required to search."
+    ],
+    "who": "People who want an AI assistant to search Jobicy's remote job listings.",
+    "features": [
+      "Remote job search from an assistant",
+      "No account or API key",
+      "Read-only access",
+      "Works with Claude, ChatGPT and Cursor"
+    ],
+    "faq": [
+      [
+        "Does it apply to jobs?",
+        "No. The page says the server is read-only and never applies for you."
+      ],
+      [
+        "Is it free?",
+        "Yes. Access is listed as free, public and read-only."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "upet": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://www.upet.cc/"
+    ],
+    "long": [
+      "The pet lives in the browser sidebar and is meant as a light companion rather than a work agent.",
+      "An assistant mode can help read a page, compare options or draft an email when the person asks."
+    ],
+    "who": "People who want a friendly browser companion with optional AI chat.",
+    "features": [
+      "Browser pet for Chrome and Edge",
+      "Focus sessions and play",
+      "Optional AI chat",
+      "Free plan plus paid credit tiers"
+    ],
+    "faq": [
+      [
+        "Is adoption free?",
+        "Yes. The site says the pet is free to adopt."
+      ],
+      [
+        "What do paid plans add?",
+        "Paid plans add more monthly credits and access to more AI models."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "pdf-translate": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://pdf-translation.com/",
+      "https://pdf-translation.com/price/"
+    ],
+    "long": [
+      "Guests and basic users can use Google or Bing, while paid packs open more engines.",
+      "The translator runs in the browser, with no plugin required."
+    ],
+    "who": "People who need a translated PDF without rebuilding the document by hand.",
+    "features": [
+      "PDF translation with layout kept",
+      "Daily free allowance",
+      "One-time page packs",
+      "Premium engines on paid packs"
+    ],
+    "faq": [
+      [
+        "Is there a free tier?",
+        "Yes. The pricing page lists a free plan with a daily page allowance."
+      ],
+      [
+        "How large can a file be?",
+        "The homepage says PDFs up to 200 MB are supported."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "zivel-app": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://zivel.app/",
+      "https://zivel.app/plans"
+    ],
+    "long": [
+      "Zivel is pitched at people who feel they have to do every leftover task themselves.",
+      "Mobile apps are also listed for iOS and Android."
+    ],
+    "who": "Individuals who want help finishing recurring personal and work chores.",
+    "features": [
+      "Cloud or desktop agent",
+      "Free local use with your own model",
+      "Paid cloud studio plans",
+      "Mac, Windows, Linux and mobile apps"
+    ],
+    "faq": [
+      [
+        "Can I use it without paying?",
+        "Yes. The desktop app is free with a local model or your own provider key."
+      ],
+      [
+        "What does Cloud cost?",
+        "Outside India, Cloud is 12 dollars for 30 days."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "restorepix-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://restorepixai.com/",
+      "https://restorepixai.com/pricing"
+    ],
+    "long": [
+      "The homepage says a standard enhance takes about 30 seconds.",
+      "Accepted uploads include JPEG, PNG, WebP and HEIC up to 15 MB."
+    ],
+    "who": "People who want clearer photos or restored old prints.",
+    "features": [
+      "Sharpen, denoise and upscale",
+      "Keeps the original face",
+      "Free daily credits after sign-in",
+      "Credit packs and a Pro plan"
+    ],
+    "faq": [
+      [
+        "Does it change faces?",
+        "The site says it keeps the same face and does not invent people."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 15 dollars a month for 400 credits."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "image-cleanup-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://imagecleanupai.com/use-cases/remove-text-from-screenshot/",
+      "https://imagecleanupai.com/price/"
+    ],
+    "long": [
+      "The editor supports JPG, PNG and WEBP uploads and shows a before-and-after slider.",
+      "Other tools on the same site remove watermarks, logos and backgrounds."
+    ],
+    "who": "People who need text or marks removed from screenshots and product images.",
+    "features": [
+      "Remove text from screenshots",
+      "Watermark, logo and object cleanup",
+      "Daily free credits",
+      "HD downloads on paid plans"
+    ],
+    "faq": [
+      [
+        "Can I try it free?",
+        "Yes. Guests get 5 credits a day, with free exports capped at 1024 pixels."
+      ],
+      [
+        "Are paid plans open?",
+        "The pricing page lists the plans and says purchases are paused."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "selvedge": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://selvedge.sh/",
+      "https://github.com/masondelan/selvedge"
+    ],
+    "long": [
+      "The product is aimed at agents that otherwise forget the reasoning behind earlier edits.",
+      "Setup can use a supported client preset, another local MCP client, or the command-line tool."
+    ],
+    "who": "Developers using coding agents on a local project.",
+    "features": [
+      "Local decision memory",
+      "MCP and command-line access",
+      "Records rejected approaches",
+      "Open-source repository"
+    ],
+    "faq": [
+      [
+        "Where is the memory stored?",
+        "Selvedge keeps decision memory locally with the project."
+      ],
+      [
+        "Is it paid?",
+        "The public pages do not list a paid plan."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "jobs-api": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://thejobsapi.com/docs/mcp",
+      "https://thejobsapi.com/pricing"
+    ],
+    "long": [
+      "The MCP server can be connected with OAuth or an API key.",
+      "Usage counts against the same job and request allowance as the rest of the API."
+    ],
+    "who": "Builders who want an assistant to search The Jobs API.",
+    "features": [
+      "Job search from an assistant",
+      "One country per call",
+      "Shared API plan limits",
+      "Free trial and monthly plans"
+    ],
+    "faq": [
+      [
+        "How many countries are covered?",
+        "The docs say jobs can be searched across 59 countries, one country per call."
+      ],
+      [
+        "What does the entry plan cost?",
+        "Starter is 15 dollars a month for 10,000 jobs."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "vinano-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://vinano.ai/",
+      "https://vinano.ai/pricing"
+    ],
+    "long": [
+      "The homepage also lists free utilities such as crop, compress and convert that do not use credits.",
+      "Paid plans include HD downloads and access to the listed image and video models."
+    ],
+    "who": "Creators who want photo edits and short AI videos in one account.",
+    "features": [
+      "Edit a photo with a sentence",
+      "Image to short video",
+      "Multiple image and video models",
+      "Credit packs and yearly Pro"
+    ],
+    "faq": [
+      [
+        "What happens if a job fails?",
+        "The pricing page says failed generations automatically return credits."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 7.49 dollars a month when billed yearly."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "jobbit": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://jobbit.uk/",
+      "https://jobbit.uk/pricing"
+    ],
+    "long": [
+      "Jobbit also offers research, image and media generation, and a path to bring in a human expert.",
+      "Hosting on paid plans can include a custom domain while the subscription is active."
+    ],
+    "who": "Builders and small teams who want agents to make apps, documents and automations.",
+    "features": [
+      "Build web apps from a prompt",
+      "Documents, research and media",
+      "Free daily credits",
+      "Paid plans with hosting"
+    ],
+    "faq": [
+      [
+        "What does the free plan include?",
+        "Free includes 100 credits a day and temporary app previews."
+      ],
+      [
+        "Can it host a finished app?",
+        "Paid plans include hosting that stays live while the subscription is active."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "scenemixer": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://scenemixer.com/",
+      "https://scenemixer.com/pricing/"
+    ],
+    "long": [
+      "Dialogue can be produced in 15 languages, according to the homepage.",
+      "Short drama episodes are capped at 240 seconds, and series episodes at 300 seconds."
+    ],
+    "who": "Creators making short drama, series or film from a written story.",
+    "features": [
+      "Script or novel to episodes",
+      "Consistent characters across scenes",
+      "Live-action, anime or cartoon looks",
+      "Free starter credits and memberships"
+    ],
+    "faq": [
+      [
+        "What can I upload?",
+        "The homepage says you can bring a script or a novel."
+      ],
+      [
+        "What do memberships start at?",
+        "Memberships start at 7.99 dollars a month."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "uvilno": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://uvilno.com",
+      "https://uvilno.com/pricing"
+    ],
+    "long": [
+      "Uvilno can import a GitHub project and push source back after an unlock.",
+      "Custom domains and source exports have separate eligibility rules on the paid plans."
+    ],
+    "who": "People who want to build and preview a site or app by chatting.",
+    "features": [
+      "Chat-built websites and apps",
+      "Live preview",
+      "Optional accounts and database",
+      "Free start and paid hosting plans"
+    ],
+    "faq": [
+      [
+        "Can I start free?",
+        "Yes. The free plan needs no card and includes preview links."
+      ],
+      [
+        "Are new monthly plans open?",
+        "The pricing page says new monthly purchases are paused."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "agentos-by-devcore": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://tryagentos.net/",
+      "https://tryagentos.net/pricing"
+    ],
+    "long": [
+      "The product is a company brain for a team, distinct from other products that also use an Agent OS name.",
+      "Workflows and skills can draft email, update a deal or prepare a client brief from the same sources."
+    ],
+    "who": "Teams that want assistants to answer from company email, Slack, docs and calls.",
+    "features": [
+      "Company knowledge base",
+      "MCP access for ChatGPT, Claude and Cursor",
+      "Answers with sources",
+      "Free plan and paid credit tiers"
+    ],
+    "faq": [
+      [
+        "Can outside assistants use it?",
+        "Yes. The site says ChatGPT, Claude and Cursor can connect over MCP."
+      ],
+      [
+        "Is there a free plan?",
+        "Yes. Free includes 200 credits a month and needs no card to start."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "rap-video-generator": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://rapvideogenerator.io/",
+      "https://rapvideogenerator.io/pricing"
+    ],
+    "long": [
+      "The site also offers free lyric, rhyme and rap-name helpers.",
+      "Credits do not expire, and a failed generation returns the credits."
+    ],
+    "who": "People making a short personal rap video from a photo.",
+    "features": [
+      "Photo plus four lyric lines",
+      "12-second vertical MP4",
+      "Free lyric writing",
+      "Credit packs from 4.99 dollars"
+    ],
+    "faq": [
+      [
+        "Can I try it free?",
+        "Yes. Lyrics are free, and a verified new account gets one free standard video."
+      ],
+      [
+        "What does one video cost?",
+        "A single video pack is 4.99 dollars."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "mikrotik-mcp-bun": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://mikrotik-mcp.usestrict.dev",
+      "https://github.com/mikrotik-mcp/mikrotik-mcp"
+    ],
+    "long": [
+      "The assistant turns a plain question into a read-only request, then asks RouterOS for the matching sample.",
+      "Setup guides cover Codex, Claude Desktop, Cursor, VS Code and other MCP clients."
+    ],
+    "who": "People who run MikroTik networks and want an assistant to inspect them from a chat client.",
+    "features": [
+      "Inspect traffic and faults on RouterOS",
+      "SSH access with no agent on the router",
+      "Works with common MCP clients",
+      "Can cover more than one router"
+    ],
+    "faq": [
+      [
+        "Does the router need extra software?",
+        "No. The server runs on the client machine and talks to RouterOS over SSH."
+      ],
+      [
+        "Is it free?",
+        "Yes. The project is open source, and the public pages do not list a paid plan."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "agami": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://www.agami.ai/",
+      "https://github.com/AgamiAI/agami-core"
+    ],
+    "long": [
+      "Agami is aimed at the gap between a model's guess and the definitions a data team already trusts.",
+      "The homepage cites a December 2026 benchmark in which the same model answered more questions correctly with Agami."
+    ],
+    "who": "Teams that want assistants to query company data with approved definitions.",
+    "features": [
+      "Semantic layer approved by the team",
+      "SQL shown behind an answer",
+      "MCP access for common assistants",
+      "Demo available from the homepage"
+    ],
+    "faq": [
+      [
+        "Does Agami hide the query?",
+        "No. The site says each answer shows the SQL behind it."
+      ],
+      [
+        "Is a price listed?",
+        "No. The homepage asks visitors to talk to the team."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "ai-model-router": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://aimodelrouter.ai",
+      "https://aimodelrouter.ai/pricing",
+      "https://github.com/aimodelrouter/aimodelrouter-mcp"
+    ],
+    "long": [
+      "The homepage says a model is listed only when the router can beat the usual market price.",
+      "Video examples on the pricing page compare a 30-second 1080p clip with a higher market price."
+    ],
+    "who": "Developers generating images or video who want a single billed API.",
+    "features": [
+      "One API for many models",
+      "Published per-model prices",
+      "Free starter credit",
+      "Official MCP server"
+    ],
+    "faq": [
+      [
+        "Is there a free credit?",
+        "Yes. The site offers 1 dollar of free credit."
+      ],
+      [
+        "Are failed renders billed?",
+        "The pricing page says failed renders cost nothing."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "4lines": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://4lines.ai/mcp/",
+      "https://4lines.ai/pricing/"
+    ],
+    "long": [
+      "The editor keeps walls, furniture, camera, render and sheet in one model.",
+      "A sample house can be copied and edited without overwriting other projects."
+    ],
+    "who": "People making floor plans who want an assistant to edit the drawing.",
+    "features": [
+      "MCP drawing from Claude or ChatGPT",
+      "2D and 3D plan editor",
+      "PDF and DXF export",
+      "Free start and paid plans"
+    ],
+    "faq": [
+      [
+        "Can I draw without an account?",
+        "Yes. The site says you can draw with no account, install or card."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 19 euro a month."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "agentgates": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://agentgates.ai",
+      "https://agentgates.ai/pricing",
+      "https://github.com/agentgates-ai/agentgates"
+    ],
+    "long": [
+      "The pricing page lists starter confidential VMs by processor, memory, disk and hourly price.",
+      "Agentgates also offers phone, email and voice services beside the compute catalog."
+    ],
+    "who": "Developers who need machines and model access for autonomous agents.",
+    "features": [
+      "Virtual machines and sandboxes",
+      "Confidential VMs",
+      "GPU and inference",
+      "Prepaid or USDC billing"
+    ],
+    "faq": [
+      [
+        "How is compute billed?",
+        "The pricing page bills computers by the hour or the minute."
+      ],
+      [
+        "What is the smallest top-up?",
+        "Prepaid top-ups start at 0.005 dollars."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "a7s-analytics": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://a7s.ai",
+      "https://a7s.ai/pricing",
+      "https://github.com/A7s-AI/a7s"
+    ],
+    "long": [
+      "The homepage says the core script is under 3 KB and the product includes 46 MCP tools.",
+      "Raw events on the free plan are kept for 30 days, while aggregated stats are kept."
+    ],
+    "who": "Website owners who want analytics an assistant can ask about.",
+    "features": [
+      "Human and AI traffic split",
+      "MCP tools for agents",
+      "Search Console views",
+      "Free plan plus Indie and Pro"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. Free covers 5 sites and 100,000 human pageviews a month."
+      ],
+      [
+        "What does Indie add?",
+        "Indie is 9 dollars a month and adds revenue attribution."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "3d-room-design": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://3droomdesign.ai/mcp",
+      "https://3droomdesign.ai/pricing"
+    ],
+    "long": [
+      "The wider site also offers floor-plan makers for homes, restaurants, offices and shops.",
+      "CAD tools on the site convert images into DXF or DWG files."
+    ],
+    "who": "People designing rooms who want an assistant to call the design tools.",
+    "features": [
+      "Interior image and video tools",
+      "Floor plan to 3D",
+      "MCP access for agents",
+      "Free plan plus credit packs"
+    ],
+    "faq": [
+      [
+        "What can an agent ask for?",
+        "Room design, paint previews, floor plans and CAD conversion are among the listed tools."
+      ],
+      [
+        "What do monthly plans start at?",
+        "Monthly plans start at 19.90 dollars."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "agentpublish": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://agentpublish.ai/",
+      "https://agentpublish.ai/pricing/",
+      "https://github.com/tmoreton/agentpublish"
+    ],
+    "long": [
+      "The homepage shows a prompt that asks an agent to email a short Markdown report.",
+      "Self-hosting uses the operator's own email sender and cloud account."
+    ],
+    "who": "Developers who want agent results delivered by email.",
+    "features": [
+      "Email reports from coding agents",
+      "One-time email approval",
+      "Hosted free tier",
+      "Self-host option"
+    ],
+    "faq": [
+      [
+        "Does the agent get my inbox password?",
+        "The site says the inbox stays private and approval happens by email."
+      ],
+      [
+        "Is the hosted service free?",
+        "Yes, within the published workspace limits."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "watchfire": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://1alexander.ai/watchfire/mcp",
+      "https://1alexander.ai/watchfire/pricing"
+    ],
+    "long": [
+      "Free checks cover ChatGPT, Gemini and Perplexity.",
+      "The free plan includes core MCP and REST tools, a weekly digest and a competitor leaderboard."
+    ],
+    "who": "Teams tracking how AI assistants talk about a brand.",
+    "features": [
+      "AI visibility checks",
+      "MCP access for assistants",
+      "Free weekly plan",
+      "Pro daily checks"
+    ],
+    "faq": [
+      [
+        "What does the free plan track?",
+        "One brand, six prompts, and weekly checks on three engines."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 99 dollars a month."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
+  },
+  "adgence": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-01",
+    "sources": [
+      "https://adgence.ai",
+      "https://github.com/adgence/skills"
+    ],
+    "long": [
+      "The site says the agent does the thinking, so Adgence does not add a separate model markup.",
+      "YouTube comments and app store reviews do not use credits."
+    ],
+    "who": "Brand and agency teams researching ads and social proof with an assistant.",
+    "features": [
+      "Live ad and social data",
+      "Works inside Claude and ChatGPT",
+      "100 free monthly credits",
+      "Starter, Growth and Scale plans"
+    ],
+    "faq": [
+      [
+        "Do plans lock features?",
+        "No. The pricing section says every feature is on every plan."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 49 dollars a month for 1,250 credits."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-01"
+    }
   }
 }

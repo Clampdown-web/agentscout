@@ -1059,5 +1059,49 @@
  "https://www.getreadyforagents.com/news/callgeist-mcp-app-platform-launch/": {
   "title": "Callgeist launches a platform for portable MCP apps",
   "summary": "Callgeist released a platform that sits between MCP servers and several AI agents. Developers can build interactive applications that combine MCP tools and keep them available across Claude, ChatGPT, and other interfaces. The company says the platform encrypts server credentials and can hand a session from one agent to another. It also plans a marketplace for shareable MCP applications. The launch note is dated December 29, 2026."
+ },
+ "https://vllm.ai/blog/2026-12-28-vllm-router-agent-aware-scheduling": {
+  "title": "vLLM Router starts scheduling whole agent sessions",
+  "summary": "The vLLM team says its router now schedules multi-turn agent sessions as well as single requests. In a replay of coding-agent traffic, prefix cache hits were already about 95 percent, yet requests still waited in a queue because later turns returned to the same replica. The experimental build cut average time to the first token by about 5.6 seconds, while overall throughput stayed about the same. The post says the gain comes from balancing load across the cluster without giving up cache reuse between turns."
+ },
+ "https://www.theverge.com/report/1057753/ai-tech-data-center-influence-energy-electricity-grids": {
+  "title": "AI data centers are reshaping US power plans",
+  "summary": "The Verge reports that AI data centers have pushed tech companies into a larger role as power buyers and, in some cases, power producers. A Meta project in Louisiana grew from a plan for three new gas plants to ten, and developers are building on-site generation to skip long grid waits. The story says households often absorb part of the infrastructure cost, and that gas turbines used to start some AI clusters have drawn pollution complaints. It also notes rising carbon emissions at several large tech companies as they expand AI capacity."
+ },
+ "https://techcrunch.com/2026/12/31/the-ai-graveyard-a-running-list-of-projects-and-startups-that-didnt-make-it/": {
+  "title": "TechCrunch lists AI products that shut down in 2026",
+  "summary": "TechCrunch published a year-end list of AI products and startups that closed, pivoted, or missed their early promise. It includes Character.ai's bankruptcy filing, Mem's planned January shutdown, and the wind-down of Anything's app builder and its Skydive agent platform. The list also covers Google ending the Opal experiment, OpenAI retiring several standalone apps, and smaller tools such as Relay and Ollie that could not keep up with larger platforms. The piece treats the closures as a record of funding, demand, and competition problems rather than a simple scorecard."
+ },
+ "https://news.google.com/rss/articles/CBMie0FVX3lxTFB3Y28wVTJFVzV0SlNVOHlyMFdhSDFXMDdUQnNsTGJ2cjlGN01saG52YVBUVjZ1SUwwNmtpdlA1dDhWWENuemlJYVR2Tm1DeDM1UTctTDhGZm5SLUxJTHptVlRUeXRJd29ZNktFUi1NQ3JRUDhVbVFKaTY5QQ?oc=5": {
+  "title": "Amazon lets Instinct recommend products, while Walmart lets Muse check out",
+  "summary": "Fortune reports that Amazon began letting the invite-only assistant Instinct recommend products from its store by text on December 21. Shoppers get a link and finish the purchase on Amazon, and they do not have to connect an Amazon account to see recommendations. Amazon blocked Meta's Muse in September. At Walmart, Muse can find items, build a basket, and check out after the shopper signs in. The story says Amazon has not published the terms of the Instinct deal or what data it keeps from those chats."
+ },
+ "https://news.google.com/rss/articles/CBMitAFBVV95cUxQaVc4VXpOSUJIV2ZfYkxNcXVHZkNOMEdPNnlpNnlOSGdyOXIzNVQ2RTFVLXRCQURXd1cwNGEtelBIbjBuRE1XRHpleXJRYVJRUTBIU0F2OHliS0l3TmRQbm05cm5wZFg3Z2dOSXBRWHpyRG5Da2szZDNUYzlPRjJud1JYSjFqUXJ1cVpCWW1VbVpCREhEbDJCanRRWWNHTkhQOXNXaVVtbzhQMTR0QTJLemwwT1Y?oc=5": {
+  "title": "OpenClaw on Windows keeps memory local and lets users switch models",
+  "summary": "Windows Forum describes OpenClaw as a Windows agent whose Gateway runs on the user's machine and stores memory in files the person can read, edit, or delete. The Gateway passes only the needed context to whichever model is active, and a user can switch models for one session, one agent, or the whole setup. The write-up notes that a mid-conversation switch can slow replies and raise cost because the provider cache is lost. It also warns that context still leaves the machine whenever a cloud model answers."
+ },
+ "https://news.google.com/rss/articles/CBMigwFBVV95cUxPeExGLXhqcTZ3a19UaHBEZWJGc1hpS3ZPTVczNXlueVp0UG04bVdfdFhOSndZOGtBQVp1RHRfY2lSQXFfSDVyRE5RanhtMW1VQ2huc1F0UjRtZGpNdHl0LTREejU5bDE2dUdYejdmU1dER0ItaVBFNWZDR1I4TDlKRE1UQQ?oc=5": {
+  "title": "Buxinge releases local MCP engines for three Chinese chart systems",
+  "summary": "remio reports that Buxinge released three open-source charting engines on December 31 so an assistant can calculate a traditional Chinese chart instead of inventing one. The engines cover Liuyao Najia, Heluo Lishu, and Damo Yizhangjing, and they run locally for clients such as Claude Desktop and Cursor. The release is MIT licensed and does not need a hosted charting server or an API key. The article says the code can be inspected, but it does not present an independent study of chart accuracy."
+ },
+ "https://news.google.com/rss/articles/CBMilAFBVV95cUxQYmRBTTRUTXV2TFFwS0FDaE51RExzYW91cUFQUExMbnF4dFNwajdDSGh6a2ZqTmtxODBGUlg0UkVDNWs4c2l2bTVTNlJZNm5aYVZZVXktVEZoRGIybVptQ3VVTG1ENndVNHZhbTJTX2lQNzB6czJoYzRlUVJsdGdzZ1Q4TlFJeVZCOHliQnZCSlRidzQ1?oc=5": {
+  "title": "A scan of 998 MCP servers finds tool lists that fill a context window",
+  "summary": "Agent Native Registry says it probed 998 remote MCP servers and found that Google BigQuery's nine public tools can consume about 160,000 tokens before a user asks anything. Of the endpoints, 720 required a sign-in and 125 did not answer, leaving 153 that returned a public tool list. The median public list was about 2,100 tokens. The write-up blames oversized result schemas and servers that expose hundreds of raw endpoints as separate tools, and it points to smaller servers that stay well under a few thousand tokens."
+ },
+ "https://news.google.com/rss/articles/CBMiV0FVX3lxTE80SFFHbFR0TjB3bFBUcmRqNkNCalVBM0ZaOUFvU2E1aHhCMm0yTllxTnhnOEJpcko5d2pMQm1yS1I2WlFyM3NCM1NDZndHaFBLVGRTeHlEOA?oc=5": {
+  "title": "HackerNoon explains how to test whether an agent skill helps",
+  "summary": "HackerNoon's December 31 newsletter leads with a guide to checking whether an AI agent skill actually improves results. The method starts with a task contract, a small set of real failure cases, and a judge that scores the answer without knowing whether the skill was used. Runs with no skill, with the skill loaded, and with the agent choosing the skill are compared on pass rate, how often the skill turns on, and cost. The guide says a high score only covers the failures the test set includes."
+ },
+ "https://news.google.com/rss/articles/CBMinwFBVV95cUxQTG9LOW90UDJpU1U1dXRieHNiazFtTUdTdUpZdG1mb2QwX3NHMVlVTEdsVVlrVDFDYVRwR0ZUQjZwdndfM3B3cXA0RFRqUEZKLXB4bVRKcmVsalhPbUxvd1g4bVlNS0ZUb1VQc3QtRDRnX3lNdTFmZzNObGpUbUFUcGtzZzB1MGJ5Tjl3TUlkamhfVDVqMEZ5SjJaMjg1cVE?oc=5": {
+  "title": "BrainCrew raises about $1.88 million for its enterprise agent platform",
+  "summary": "Dealroom reports that Seoul-based BrainCrew raised 2.5 billion won, about 1.88 million dollars, in a Series A from Insight Equity Partners. The company helps businesses build agents that find information and draft documents, and it will use the money for its platform and research hiring. Its Deep Platform prepares internal data, deploys agents, and adds per-employee access controls and activity logs. Clients named in the report include SK Telecom, SK Hynix, and Shinhan Bank."
+ },
+ "https://news.google.com/rss/articles/CBMihAFBVV95cUxNcWxkdW1FMk5BNUNGZkdISmdJYWxfMHJrVUpKSkYxVmdVbmVPcExlY3l5THRaZHpCeG1mQnNQTF95YzcyeExILUhxMTMwc2R2d0hscTNPMGhqYWZjOU5TYmFJYmxzOTFXWlBiczVYeTdFb29Ub2gxckZsUF9LZ056Z1RMQTU?oc=5": {
+  "title": "HackerNoon ranks 308 posts on building AI agents",
+  "summary": "HackerNoon published a ranked list of 308 blog posts about AI agents, ordered by reader interest. The top of the list includes guides on running several local agents, connecting a Playwright MCP server, and building a first agent. Other highly ranked posts cover Google's agent-to-agent protocol, MetaGPT, and MCP as a shared way for AI systems to talk to tools. The list is meant as a reading path from beginner setup to production agent work."
+ },
+ "https://news.google.com/rss/articles/CBMiO0FVX3lxTE4xRTlXb0NNcTR1NzdRbUMtdkZxLWVHbWJabEJyUFBTRFlYZVFYaTJTdmc1eXVFNW9QMzNF?oc=5": {
+  "title": "Coding-Task Factory builds replayable tests for coding agents",
+  "summary": "Undercode Testing reports that Xpert Systems is promoting Coding-Task Factory, a set of generated coding tasks and training environments for AI agents. The tasks cover nine business areas, including security, finance, and healthcare, and they are meant to be replayed rather than memorized from a fixed benchmark. Grading runs outside the agent's write access so an agent cannot pass by deleting tests or faking a successful exit. The piece says a passing score should require both the fix and the older behavior to hold."
  }
 }

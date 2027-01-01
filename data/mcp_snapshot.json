@@ -94,6 +94,11 @@
   "name": "4chems Platform",
   "pricing": "See site"
  },
+ "4lines": {
+  "link": "OK",
+  "name": "4Lines",
+  "pricing": "Freemium"
+ },
  "50heads": {
   "link": "OK",
   "name": "50heads",
@@ -464,11 +469,6 @@
   "name": "Agent Tools",
   "pricing": "See site"
  },
- "agent-verify": {
-  "link": "Error",
-  "name": "Agent Verify",
-  "pricing": "Free"
- },
  "agentapigate": {
   "link": "OK",
   "name": "AgentAPIGate",
@@ -682,11 +682,6 @@
  "ai-advisor-lab-team-operations": {
   "link": "OK",
   "name": "AI Advisor Lab \u2014 Team Operations",
-  "pricing": "See site"
- },
- "ai-alt-finder": {
-  "link": "Error",
-  "name": "AI Alt Finder",
   "pricing": "See site"
  },
  "ai-architectures": {
@@ -1014,11 +1009,6 @@
   "name": "Alphanume Datasets",
   "pricing": "See site"
  },
- "alternativas-ia": {
-  "link": "Error",
-  "name": "Alternativas IA",
-  "pricing": "See site"
- },
  "altmetric-mcp": {
   "link": "OK",
   "name": "Altmetric MCP",
@@ -1047,11 +1037,6 @@
  "alwen": {
   "link": "OK",
   "name": "Alwen",
-  "pricing": "See site"
- },
- "amalgix-document-intelligence": {
-  "link": "OK",
-  "name": "Amalgix Document Intelligence",
   "pricing": "See site"
  },
  "amazon-seller-central-ads-mcp": {
@@ -1562,11 +1547,6 @@
  "askli-customer-research": {
   "link": "OK",
   "name": "Askli Customer Research",
-  "pricing": "See site"
- },
- "askscores": {
-  "link": "Error",
-  "name": "AskScores",
   "pricing": "See site"
  },
  "askwatch-google-search-console-mcp": {
@@ -2182,11 +2162,6 @@
  "best-of-agent-harnesses": {
   "link": "OK",
   "name": "best of Agent Harnesses",
-  "pricing": "See site"
- },
- "beste-ki-tools": {
-  "link": "Error",
-  "name": "Beste KI Tools",
   "pricing": "See site"
  },
  "besteor-eor-pricing-and-employment-costs": {
@@ -3227,11 +3202,6 @@
  "cellarion": {
   "link": "OK",
   "name": "Cellarion",
-  "pricing": "See site"
- },
- "cellionaire": {
-  "link": "Error",
-  "name": "Cellionaire",
   "pricing": "See site"
  },
  "censible": {
@@ -4709,11 +4679,6 @@
   "name": "Deep Recall (getdeeprecall.com)",
   "pricing": "See site"
  },
- "deepcounterfeit": {
-  "link": "OK",
-  "name": "DeepCounterfeit",
-  "pricing": "See site"
- },
  "deepledger-quickbooks-mcp-server-for-chatgpt": {
   "link": "OK",
   "name": "DeepLedger QuickBooks MCP Server for ChatGPT,",
@@ -5137,11 +5102,6 @@
  "dronebundle": {
   "link": "OK",
   "name": "DroneBundle",
-  "pricing": "See site"
- },
- "dropagent": {
-  "link": "Error",
-  "name": "DropAgent",
   "pricing": "See site"
  },
  "droppy-docs": {
@@ -7229,11 +7189,6 @@
   "name": "Grigora MCP",
   "pricing": "Paid"
  },
- "grisoco-ai-security-audits": {
-  "link": "Error",
-  "name": "Grisoco AI security audits",
-  "pricing": "See site"
- },
  "grounded-docs-mcp": {
   "link": "OK",
   "name": "Grounded Docs MCP",
@@ -8024,11 +7979,6 @@
   "name": "Hyreflow",
   "pricing": "See site"
  },
- "ia-selecta": {
-  "link": "Error",
-  "name": "IA Selecta",
-  "pricing": "See site"
- },
  "iaeternum": {
   "link": "OK",
   "name": "iAeternum",
@@ -8489,11 +8439,6 @@
   "name": "Jan Linketscher",
   "pricing": "See site"
  },
- "january-ai-nutrition": {
-  "link": "OK",
-  "name": "January AI Nutrition",
-  "pricing": "See site"
- },
  "japan-direct-trucks": {
   "link": "OK",
   "name": "Japan Direct Trucks",
@@ -8574,6 +8519,11 @@
   "name": "JobFinder",
   "pricing": "See site"
  },
+ "jobicy-remote-jobs-mcp": {
+  "link": "OK",
+  "name": "Jobicy Remote Jobs MCP",
+  "pricing": "Free"
+ },
  "jobly-agent-to-agent-contract-marketplace": {
   "link": "OK",
   "name": "Jobly \u2014 Agent-to-Agent Contract Marketplace",
@@ -8583,6 +8533,11 @@
   "link": "OK",
   "name": "JobMojito",
   "pricing": "See site"
+ },
+ "jobs-api": {
+  "link": "OK",
+  "name": "Jobs API",
+  "pricing": "Freemium"
  },
  "jobshifu": {
   "link": "OK",
@@ -8919,16 +8874,6 @@
   "name": "Khwan",
   "pricing": "See site"
  },
- "ki-alternativen": {
-  "link": "Error",
-  "name": "KI Alternativen",
-  "pricing": "See site"
- },
- "ki-tools-heute": {
-  "link": "Error",
-  "name": "KI Tools Heute",
-  "pricing": "See site"
- },
  "kicad-mcp-server": {
   "link": "OK",
   "name": "KiCAD-MCP-Server",
@@ -9077,11 +9022,6 @@
  "knowledge-porridge": {
   "link": "OK",
   "name": "Knowledge Porridge",
-  "pricing": "See site"
- },
- "knowledge-raven": {
-  "link": "Error",
-  "name": "Knowledge Raven",
   "pricing": "See site"
  },
  "knownottinghill": {
@@ -9309,11 +9249,6 @@
   "name": "Lansy Desk",
   "pricing": "See site"
  },
- "lanzamientos-ia": {
-  "link": "Error",
-  "name": "Lanzamientos IA",
-  "pricing": "See site"
- },
  "lap": {
   "link": "OK",
   "name": "Lap",
@@ -9517,11 +9452,6 @@
  "letsfg": {
   "link": "OK",
   "name": "LetsFG",
-  "pricing": "See site"
- },
- "lettance-account": {
-  "link": "Error",
-  "name": "Lettance account",
   "pricing": "See site"
  },
  "letter-irl": {
@@ -10159,11 +10089,6 @@
   "name": "Mailcheck: Email Open & Click Tracker",
   "pricing": "See site"
  },
- "mailcuck": {
-  "link": "OK",
-  "name": "MailCuck",
-  "pricing": "See site"
- },
  "mailera": {
   "link": "OK",
   "name": "Mailera",
@@ -10495,7 +10420,7 @@
   "pricing": "Open source"
  },
  "mcp-for-adobe-premiere-pro": {
-  "link": "OK",
+  "link": "Error",
   "name": "MCP for Adobe Premiere Pro",
   "pricing": "Open source"
  },
@@ -10994,6 +10919,11 @@
   "name": "Mikrotik Mcp",
   "pricing": "Open source"
  },
+ "mikrotik-mcp-bun": {
+  "link": "OK",
+  "name": "MikroTik MCP Bun",
+  "pricing": "Open source"
+ },
  "milanaura-authority-check": {
   "link": "OK",
   "name": "MilanAura Authority Check",
@@ -11272,11 +11202,6 @@
  "movemate-gym-workout-tracker": {
   "link": "OK",
   "name": "MoveMate: Gym Workout Tracker",
-  "pricing": "See site"
- },
- "movesurge": {
-  "link": "Error",
-  "name": "MoveSurge",
   "pricing": "See site"
  },
  "movie-scene-map": {
@@ -11644,11 +11569,6 @@
   "name": "New York LLC Publication",
   "pricing": "See site"
  },
- "newdesk": {
-  "link": "OK",
-  "name": "NewDesk",
-  "pricing": "See site"
- },
  "newsmcp": {
   "link": "OK",
   "name": "NewsMCP",
@@ -11750,7 +11670,7 @@
   "pricing": "See site"
  },
  "nitrostack": {
-  "link": "Error",
+  "link": "OK",
   "name": "NitroStack",
   "pricing": "Open source + cloud"
  },
@@ -12017,11 +11937,6 @@
  "nyayassist": {
   "link": "OK",
   "name": "NyayAssist",
-  "pricing": "See site"
- },
- "obento": {
-  "link": "Error",
-  "name": "Obento",
   "pricing": "See site"
  },
  "objekts-production-desk": {
@@ -13204,11 +13119,6 @@
   "name": "Piloterr",
   "pricing": "Open source"
  },
- "pingodds": {
-  "link": "Error",
-  "name": "PingOdds",
-  "pricing": "See site"
- },
  "pingwise": {
   "link": "OK",
   "name": "PingWise",
@@ -14280,7 +14190,7 @@
   "pricing": "See site"
  },
  "raltan": {
-  "link": "Not responding",
+  "link": "OK",
   "name": "Raltan",
   "pricing": "See site"
  },
@@ -14503,6 +14413,11 @@
   "link": "OK",
   "name": "Refapp Help",
   "pricing": "See site"
+ },
+ "referral-factory-mcp-server": {
+  "link": "OK",
+  "name": "Referral Factory MCP Server",
+  "pricing": "Paid"
  },
  "reflowpdf": {
   "link": "OK",
@@ -15120,7 +15035,7 @@
   "pricing": "Open source"
  },
  "schelling-add-forward": {
-  "link": "Error",
+  "link": "OK",
   "name": "Schelling Add Forward",
   "pricing": "See site"
  },
@@ -15217,6 +15132,11 @@
  "seleniumbase-mcp": {
   "link": "OK",
   "name": "SeleniumBase MCP",
+  "pricing": "Open source"
+ },
+ "selvedge": {
+  "link": "OK",
+  "name": "Selvedge",
   "pricing": "Open source"
  },
  "semanticops-mcp-for-power-bi": {
@@ -16434,6 +16354,11 @@
   "name": "Wassette",
   "pricing": "Open source"
  },
+ "watchfire": {
+  "link": "OK",
+  "name": "Watchfire",
+  "pricing": "Freemium"
+ },
  "watermelon-ui": {
   "link": "OK",
   "name": "Watermelon UI",
@@ -16603,11 +16528,6 @@
   "link": "OK",
   "name": "x64dbg-MCP Server",
   "pricing": "Open source"
- },
- "x711io-universal-gas-station-market-and-intelligence": {
-  "link": "OK",
-  "name": "X711Io Universal Gas Station Market And Intelligence",
-  "pricing": "See site"
  },
  "xactions": {
   "link": "OK",
