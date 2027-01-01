@@ -618,7 +618,7 @@ var refUrl=asExtRef();postSub(JSON.stringify(PR?{name:n,website:"",github:"",cat
     )
     body=(f'<div class="crumb"><a href="./">AgentScout</a> / Submit a tool</div><section class="calm">'
           f'<div id="edit-paid-notice" hidden role="status" style="max-width:100%;text-align:left;border:1px solid var(--accent);border-radius:12px;padding:18px;margin:16px 0;background:var(--card);box-sizing:border-box">Thanks! Your $9 edit payment went through. We\'ll make the change and email you when it\'s live.</div>'
-          f'<h1 style="text-align:left">Submit your AI agent tool</h1>'
+          f'<h1 style="text-align:left">Submit your AI <span class="hl">agent tool</span></h1>'
           f'<p class="lede" style="margin-left:0;text-align:left"><strong>List your AI agent tool or MCP server on AgentScout.</strong> Free listings stay free forever. We review every submission, check the links, and write a plain-English description. <span data-live-tools>{tools_exact}</span> tools listed so far.</p>'
           f'<ul class="quick-answer submit-pkgs" style="margin:12px 0 0;text-align:left">'
           f'<li><a href="#tier-free"><strong>Free</strong></a>: $0, live after a 30-day review</li>'
