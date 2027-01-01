@@ -22,6 +22,25 @@ class_name = "AskScoutCap"
 tag = "v1"
 new_sqlite_classes = ["AskScoutCap"]
 
+# Model routing. Change these values to switch models or thresholds without a code change.
+# ASK_OVERRIDE_TOKEN is a secret, not a var. Leave it unset to disable owner override.
+#   npx wrangler secret put ASK_OVERRIDE_TOKEN
+[vars]
+ASK_MODEL_SIMPLE = "@cf/ibm-granite/granite-4.0-h-micro"
+ASK_MODEL_HARD = "@cf/deepseek-ai/deepseek-v4.1-flash-1214"
+# @cf/zai-org/glm-5.3-flash was deprecated on Workers AI on 2026-11-20.
+# ASK_MODEL_FALLBACK uses the current replacement, @cf/zai-org/glm-5.3.
+ASK_MODEL_FALLBACK = "@cf/zai-org/glm-5.3"
+ASK_DAILY_CAP = "800"
+ASK_PAID_CAP = "500"
+ASK_SIMPLE_MAX_WORDS = "6"
+ASK_SIMPLE_MAX_CHARS = "50"
+ASK_STRONG_SCORE = "8"
+ASK_TIMEOUT_MS = "4000"
+ASK_TIMEOUT_HARD_MS = "1800"
+ASK_TIMEOUT_FALLBACK_MS = "1100"
+ASK_TIMEOUT_SIMPLE_MS = "1400"
+
 # Rate-limit namespace_id values must be unique in the account.
 # Taken already: 1001, 1002, 1003, 481015, 481060, 481201, 481202, 481308, 481330.
 # Period must be 10 or 60 seconds, so 5/min uses this binding.

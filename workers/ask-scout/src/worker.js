@@ -1,15 +1,11 @@
 import { AskScoutCap } from "./cap.js";
 import {
-  DAILY_CAP,
-  MODEL,
-  buildPrompt,
   cacheKey,
-  modelText,
   originAllowed,
   parseBody,
   utcDay,
-  validatePicks,
 } from "./logic.js";
+import { planModels, readConfig, resolveOverride, runModelChain } from "./route.js";
 
 export { AskScoutCap };
 
@@ -69,13 +65,14 @@ export default {
     const cached = await cache.match(key);
     if (cached) return cached;
 
+    const config = readConfig(env);
     const day = utcDay();
     if (env.ASK_CAP) {
       const reserved = await capCall(env, {
         action: "reserve",
         day,
         ip,
-        siteLimit: DAILY_CAP,
+        siteLimit: config.dailyCap,
         ipLimit: IP_DAY_CAP,
       });
       if (!reserved.ok) {
@@ -83,21 +80,34 @@ export default {
       }
     }
 
+    let paidCapped = false;
+    if (env.ASK_CAP) {
+      const paid = await capCall(env, { action: "paid-status", day, paidLimit: config.paidCap });
+      paidCapped = Boolean(paid && paid.capped);
+    }
+
+    const override = resolveOverride(request, env, config);
+    const plan = planModels(parsed.question, parsed.candidates, config, { paidCapped, override });
+
     try {
-      const result = await env.AI.run(MODEL, {
-        messages: [
-          { role: "system", content: "You rank directory listings and reply with JSON only." },
-          { role: "user", content: buildPrompt(parsed.question, parsed.candidates) },
-        ],
-        max_tokens: 280,
-        temperature: 0.1,
+      const answered = await runModelChain({
+        ai: env.AI,
+        question: parsed.question,
+        candidates: parsed.candidates,
+        config,
+        chain: plan.chain,
+        reservePaid: env.ASK_CAP
+          ? async () => {
+              const paid = await capCall(env, { action: "reserve-paid", day, paidLimit: config.paidCap });
+              return Boolean(paid && paid.ok);
+            }
+          : null,
       });
-      const picks = validatePicks(modelText(result), parsed.candidates);
-      if (!picks) {
+      if (!answered.picks) {
         if (env.ASK_CAP) await capCall(env, { action: "refund", day, ip });
         return json({ error: "invalid-ai" }, 502);
       }
-      const payload = { picks, source: "ai" };
+      const payload = { picks: answered.picks, source: "ai", model: answered.model };
       const response = json(payload);
       const cachedResponse = new Response(response.body, response);
       cachedResponse.headers.set("cache-control", "public, max-age=86400");

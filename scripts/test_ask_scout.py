@@ -113,6 +113,16 @@ process.stdout.write(JSON.stringify(rank.rankAskScout("zzzz qqqq xyzzy", tools, 
         )
         self.assertEqual(json.loads(proc.stdout), [])
 
+    def test_worker_routing_unit_tests(self):
+        proc = subprocess.run(
+            ["node", "--test", "workers/ask-scout/test/logic.test.mjs", "workers/ask-scout/test/route.test.mjs"],
+            cwd=ROOT,
+            check=False,
+            capture_output=True,
+            text=True,
+        )
+        self.assertEqual(proc.returncode, 0, proc.stdout + proc.stderr)
+
     def test_generator_is_idempotent(self):
         import build_ask_scout
         before = open(os.path.join(ROOT, "index.html"), encoding="utf-8").read()

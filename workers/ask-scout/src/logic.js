@@ -1,7 +1,7 @@
 /* Pure Ask Scout helpers. No Cloudflare bindings, so unit tests can mock AI. */
 
 export const MODEL = "@cf/ibm-granite/granite-4.0-h-micro";
-export const DAILY_CAP = 550;
+export const DAILY_CAP = 800;
 export const MAX_QUESTION = 200;
 export const MAX_CANDIDATES = 30;
 export const MAX_REASON = 90;
@@ -101,8 +101,25 @@ export function buildPrompt(question, candidates) {
   ].join("\n");
 }
 
+export function stripModelNoise(text) {
+  return String(text || "")
+    .replace(/<think>[\s\S]*?<\/think>/gi, " ")
+    .replace(/<\/?think>/gi, " ")
+    .replace(/<reasoning>[\s\S]*?<\/reasoning>/gi, " ")
+    .replace(/<\/?reasoning>/gi, " ");
+}
+
+export function cleanReason(reason) {
+  return stripModelNoise(reason)
+    .replace(/\b(?:MIT|Apache-2\.0|Apache 2\.0|BSD-3(?:-Clause)?|BSD-2|GPL-3\.0|AGPL-3\.0)(?:-licensed)?\b/gi, "")
+    .replace(/\bopen[- ]source(?:\s+library|\s+framework)?\b/gi, "")
+    .replace(/\s+/g, " ")
+    .replace(/^[\s,;:.-]+|[\s,;:.-]+$/g, "")
+    .trim();
+}
+
 export function extractJson(text) {
-  const raw = String(text || "");
+  const raw = stripModelNoise(text);
   const start = raw.indexOf("{");
   const end = raw.lastIndexOf("}");
   if (start < 0 || end <= start) return null;
@@ -114,7 +131,7 @@ export function extractJson(text) {
 }
 
 function reasonOk(reason, candidate) {
-  const text = String(reason || "").replace(/\s+/g, " ").trim();
+  const text = cleanReason(reason);
   if (!text || text.length > MAX_REASON) return "";
   const hay = `${candidate.description} ${candidate.use_cases.join(" ")} ${candidate.category} ${candidate.name}`.toLowerCase();
   const words = text.toLowerCase().split(/[^a-z0-9+]+/).filter((word) => word.length > 3);
@@ -147,10 +164,23 @@ export function validatePicks(modelText, candidates) {
   return picks.length === 4 ? picks : null;
 }
 
+function messageText(message) {
+  if (!message) return "";
+  if (typeof message === "string") return message;
+  if (typeof message.content === "string") return message.content;
+  if (Array.isArray(message.content)) {
+    return message.content.map((part) => (typeof part === "string" ? part : part && part.text) || "").join(" ");
+  }
+  return "";
+}
+
 export function modelText(result) {
   if (!result) return "";
-  if (typeof result === "string") return result;
-  if (typeof result.response === "string") return result.response;
-  if (result.result && typeof result.result.response === "string") return result.result.response;
+  if (typeof result === "string") return stripModelNoise(result);
+  if (typeof result.response === "string") return stripModelNoise(result.response);
+  if (result.result && typeof result.result.response === "string") return stripModelNoise(result.result.response);
+  const choice = result.choices && result.choices[0];
+  const fromChoice = messageText(choice && choice.message) || (choice && choice.text) || "";
+  if (fromChoice) return stripModelNoise(fromChoice);
   return "";
 }
