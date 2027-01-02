@@ -61015,5 +61015,1288 @@
     "facts": {
       "checked": "2027-01-01"
     }
+  },
+  "aiagentsroom-supportdesk-pro": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://aiagentsroom.com/products/supportdesk-pro"
+    ],
+    "long": [
+      "The browser edition uses exact matching rules only, with no model and no automatic sending.",
+      "The optional desktop edition still needs Python and the buyer's own model or API key."
+    ],
+    "who": "Small support teams that want approved FAQ answers prepared on their own computer.",
+    "features": [
+      "Approved FAQ matching",
+      "Human review before sending",
+      "Browser edition with no account",
+      "Optional local or API model"
+    ],
+    "faq": [
+      [
+        "Does the browser edition send replies by itself?",
+        "No. It prepares an approved answer or a human-review note, and a person sends the reply."
+      ],
+      [
+        "What does SupportDesk Pro cost?",
+        "The paid package is 39 euros one time, plus tax. A free browser demo is available. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "tideview-stock-data": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://tideview.ai/en/mcp/",
+      "https://tideview.ai/en/pricing"
+    ],
+    "long": [
+      "A request can cover up to 10 stocks, and the stock count times calendar days must stay at most 400.",
+      "Reading the same row again in the same plan month does not use another row."
+    ],
+    "who": "Investors and analysts who want daily stock history inside an AI client.",
+    "features": [
+      "Daily prices and volume",
+      "Six market regions",
+      "Sign-in and disconnect controls",
+      "Paid Plus and Max row allowances"
+    ],
+    "faq": [
+      [
+        "Is the stock-data connector free?",
+        "No. The free plan does not include it. Plus and Max plans include monthly row allowances. Checked 2 Jan 2027."
+      ],
+      [
+        "Which markets are covered?",
+        "The connector covers the United States, Hong Kong, Japan, South Korea, Taiwan, and India."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "orikite": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://edupilot.online/?lang=en"
+    ],
+    "long": [
+      "Thirteen built-in courses are listed, including beginner Spanish, calculus, and biology.",
+      "Trial answers reset when the page is reloaded unless the student signs in."
+    ],
+    "who": "Students who want notes organized into lessons, practice, and a study report.",
+    "features": [
+      "Notes turned into lessons",
+      "Built-in practice courses",
+      "Tutor chat and study report",
+      "Phone reading"
+    ],
+    "faq": [
+      [
+        "Can I try Orikite without an account?",
+        "Yes. A lesson can be tried without signing in. Saving new answers needs a sign-in."
+      ],
+      [
+        "What does Orikite cost?",
+        "The public pages offer a free try and 1,000 AI credits on first sign-in. No paid plan was listed on 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "ui-skills": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://uiskills.design/",
+      "https://uiskills.design/skills"
+    ],
+    "long": [
+      "The skills index lists hundreds of external design skills with source links and install steps.",
+      "Each inspiration entry points to the original site rather than hosting that site's work."
+    ],
+    "who": "People building interfaces with a coding agent, and designers looking for real examples.",
+    "features": [
+      "Design inspiration galleries",
+      "Website case studies",
+      "Design skills for coding agents",
+      "No account required"
+    ],
+    "faq": [
+      [
+        "Do I need an account?",
+        "No. The inspiration directory, case studies, and design skills can be browsed without an account."
+      ],
+      [
+        "What are the design skills?",
+        "They are reusable instructions that tell a coding agent how to build or review an interface."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "blazly": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://www.blazly.ai/",
+      "https://www.blazly.ai/pricing"
+    ],
+    "long": [
+      "The visibility tracker covers ChatGPT, Gemini, Claude, Grok, and Google AI answers.",
+      "A site audit includes checks for AI crawler access, schema, and a public llms file."
+    ],
+    "who": "Brands and agencies that want search and AI-answer visibility handled by agents.",
+    "features": [
+      "AI visibility tracking",
+      "Prompt research",
+      "Site audit",
+      "Blog writing and publishing"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. The trial lasts 7 days and includes 500 credits. Checked 2 Jan 2027."
+      ],
+      [
+        "What does Basic cost?",
+        "Basic is 29 dollars a month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "redcopilot": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://redcopilot.certifiedkarma.com/",
+      "https://redcopilot.certifiedkarma.com/pricing"
+    ],
+    "long": [
+      "Thread search can use a public archive and may be a few hours behind.",
+      "The product is not affiliated with Reddit."
+    ],
+    "who": "Founders and marketers who want to see what Reddit communities are asking.",
+    "features": [
+      "Subreddit discovery",
+      "Trending threads",
+      "Community rules and account checks",
+      "Chat and connector access"
+    ],
+    "faq": [
+      [
+        "Does RedCopilot post for me?",
+        "No. It only reads public Reddit data."
+      ],
+      [
+        "What do the paid plans cost?",
+        "Starter is 19 dollars a month and Pro is 49 dollars a month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "shortsmonkey-mcp": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://www.shortsmonkey.com/en/youtube-mcp",
+      "https://www.shortsmonkey.com/en/pricing"
+    ],
+    "long": [
+      "The setup guide asks the user to reload Cursor after adding the connector.",
+      "The pricing page says every plan keeps the same features and the same daily search limit."
+    ],
+    "who": "YouTube creators who want Shorts research inside Cursor.",
+    "features": [
+      "Hot Shorts rankings",
+      "Outlier video search",
+      "Single-video analysis",
+      "Account token for Cursor"
+    ],
+    "faq": [
+      [
+        "Is there a free search allowance?",
+        "Yes. A signed-in account gets 10 free searches a day. Checked 2 Jan 2027."
+      ],
+      [
+        "What does a paid pass cost?",
+        "A 7-day pass is 9.90 dollars, and Starter is 19.90 dollars a month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "spaces": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://www.spacesos.com/",
+      "https://www.spacesos.com/pricing"
+    ],
+    "long": [
+      "The inbox can hold chats from several channels in one place.",
+      "Send rules and approvals decide what the agent may send."
+    ],
+    "who": "Small businesses that answer customers on WhatsApp, Instagram, and similar apps.",
+    "features": [
+      "Shared agent inbox",
+      "Messaging-app connections",
+      "Approval before sending",
+      "Free plan for one account"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. One connected account is free. Checked 2 Jan 2027."
+      ],
+      [
+        "What does an extra account cost?",
+        "Each extra connected account is 19 dollars. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "contentstudio": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://contentstudio.io/mcp-server",
+      "https://contentstudio.io/pricing"
+    ],
+    "long": [
+      "Standard includes 5 social accounts, 1 workspace, and the connector.",
+      "The offer page said the discount expires on 4 January 2027."
+    ],
+    "who": "Creators, agencies, and marketing teams that publish to several social networks.",
+    "features": [
+      "Draft and schedule from an assistant",
+      "Content calendar",
+      "AI credits for posts and media",
+      "Plans for teams and agencies"
+    ],
+    "faq": [
+      [
+        "What does ContentStudio cost?",
+        "Standard is listed from 19 dollars a month during the current offer. Checked 2 Jan 2027."
+      ],
+      [
+        "Can an assistant publish posts?",
+        "Yes. The connector is described as generating, scheduling, and publishing social posts from a compatible client."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "picblink-background-remover": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://picblink.com/remove-background",
+      "https://picblink.com/"
+    ],
+    "long": [
+      "Portrait, object, and white-background modes are offered on the same page.",
+      "A brush can restore or erase edges after the automatic cutout."
+    ],
+    "who": "Anyone who needs a quick cutout for a portrait, product, or logo.",
+    "features": [
+      "Portrait cutout",
+      "Object selection",
+      "White background removal",
+      "On-device processing"
+    ],
+    "faq": [
+      [
+        "Are photos uploaded?",
+        "The page says the AI runs on the device and photos are not uploaded."
+      ],
+      [
+        "Does it cost anything?",
+        "The tool is free. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "uselipsync": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://uselipsync.com/",
+      "https://uselipsync.com/pricing"
+    ],
+    "long": [
+      "Starter credits are for personal and evaluation use.",
+      "A failed generation releases the reserved credits."
+    ],
+    "who": "Creators making talking photos, lip-sync clips, and short character videos.",
+    "features": [
+      "Video lip sync",
+      "Talking photo",
+      "Starter credits",
+      "Credit packs and monthly plans"
+    ],
+    "faq": [
+      [
+        "Do credits expire?",
+        "No. Credits added to an account do not expire. Checked 2 Jan 2027."
+      ],
+      [
+        "Is there a free start?",
+        "Eligible new visitors get starter credits. Free downloads have a watermark."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "sparkmeld": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://sparkmeld.com/"
+    ],
+    "long": [
+      "Exports are described as watermark-free HD and 4K.",
+      "Credit cost depends on the model, resolution, and duration."
+    ],
+    "who": "Creators and marketers making social, ad, and product videos.",
+    "features": [
+      "Text and reference generation",
+      "Multiple video and image models",
+      "Credit preview before a job",
+      "Monthly plans"
+    ],
+    "faq": [
+      [
+        "Do all plans include the listed models?",
+        "The homepage says every plan unlocks all 20 video and image models. Checked 2 Jan 2027."
+      ],
+      [
+        "What do the plans cost?",
+        "Listed monthly prices are 8.33, 25, and 75 dollars. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "altcoin-chasers-hq": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://altcoinchasershq.app/"
+    ],
+    "long": [
+      "Research is tied to a chain and contract so tokens that share a ticker are not mixed.",
+      "An agent can also reach the research surface."
+    ],
+    "who": "Altcoin traders and researchers who want sourced contract checks.",
+    "features": [
+      "Exact-contract research",
+      "Rug and holder checks",
+      "Wallet forensics",
+      "Sourced answers"
+    ],
+    "faq": [
+      [
+        "Is there a free tier?",
+        "No. New accounts get a 1-day trial, then the paid plan. Checked 2 Jan 2027."
+      ],
+      [
+        "Does it give price calls?",
+        "No. The site says it is research only and not financial advice."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "onefeedapi": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://onefeedapi.com/mcp/",
+      "https://onefeedapi.com/pricing"
+    ],
+    "long": [
+      "The connector page says clients can discover the available social-data tools.",
+      "Installing a skill does not use API credit."
+    ],
+    "who": "Developers and analysts who need social-platform data inside an AI client.",
+    "features": [
+      "Hosted social-data connector",
+      "Many Chinese and global platforms",
+      "Pay-per-call pricing",
+      "Failed calls are free"
+    ],
+    "faq": [
+      [
+        "Is there a monthly minimum?",
+        "No. The pricing page says there is no subscription and no monthly minimum. Checked 2 Jan 2027."
+      ],
+      [
+        "What happens if a call fails?",
+        "Failed calls are free. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "boringrank-agent": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://boringrank.com/",
+      "https://boringrank.com/agent",
+      "https://boringrank.com/pricing"
+    ],
+    "long": [
+      "The free plan covers up to 3 sites.",
+      "Directory approval and search ranking are not guaranteed."
+    ],
+    "who": "Indie founders who submit sites to directories and want proof that a link went live.",
+    "features": [
+      "Directory submission prep",
+      "Human-check pause",
+      "Logged-out link verification",
+      "Free starter plan"
+    ],
+    "faq": [
+      [
+        "Does the free plan need a card?",
+        "No. The free plan needs no card. Checked 2 Jan 2027."
+      ],
+      [
+        "When does a link count?",
+        "A link counts only when a logged-out check finds a real link to the site."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "mcthumb": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://mcthumb.com/",
+      "https://mcthumb.com/pricing"
+    ],
+    "long": [
+      "The default output is a wide 16:9 thumbnail.",
+      "The site says it is not an official Minecraft product."
+    ],
+    "who": "Minecraft creators who need YouTube thumbnails without a design app.",
+    "features": [
+      "Prompt-based thumbnails",
+      "Skin or screenshot reference",
+      "Follow-up edits",
+      "Free monthly credits"
+    ],
+    "faq": [
+      [
+        "Is MCThumb free to try?",
+        "Yes. A free account receives 15 credits a month. Checked 2 Jan 2027."
+      ],
+      [
+        "What does a credit pack cost?",
+        "The Basic pack is 9.90 dollars one time for 80 credits. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "ambactos": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://ambactos.ai/",
+      "https://ambactos.ai/pricing"
+    ],
+    "long": [
+      "The brand setup includes topic clusters for the website.",
+      "A monthly check-in is listed as 15 minutes."
+    ],
+    "who": "Local and service businesses that want marketing work done without running the tools themselves.",
+    "features": [
+      "Managed marketing agents",
+      "Human approval of deliverables",
+      "Website, ads, and content agents",
+      "Monthly check-in"
+    ],
+    "faq": [
+      [
+        "What does one agent cost?",
+        "Setup with the brand package is 1,490 euros, then 129 euros a month. Checked 2 Jan 2027."
+      ],
+      [
+        "Is ad spend included?",
+        "No. Google or Meta ad budget is paid separately."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "gravel-host-ai-connector": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://gravelhost.com/ai-connector"
+    ],
+    "long": [
+      "The owner chooses permissions and servers before approving the connection.",
+      "The connector can be disconnected from the panel at any time."
+    ],
+    "who": "People who host game servers with Gravel Host and want an assistant to help run them.",
+    "features": [
+      "Server status and crash checks",
+      "Plugin and mod installs",
+      "Approval for destructive actions",
+      "Included with hosting"
+    ],
+    "faq": [
+      [
+        "Is the connector a separate purchase?",
+        "No. It is included with every Gravel Host server. Checked 2 Jan 2027."
+      ],
+      [
+        "Can Perplexity change a server?",
+        "No. Perplexity access is read-only."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "namesmith": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://www.namesmith.app/docs/mcp",
+      "https://www.namesmith.app/pricing"
+    ],
+    "long": [
+      "One platform or domain check uses one credit.",
+      "The free Developer plan requires attribution."
+    ],
+    "who": "Founders and developers choosing a product name, handle, or domain.",
+    "features": [
+      "Username checks",
+      "Domain checks",
+      "Hosted and local connector",
+      "Free monthly credits"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. Developer includes 1,000 credits a month. Checked 2 Jan 2027."
+      ],
+      [
+        "Can I check a name without a key?",
+        "Yes. The free web checker works without an API key, with fair-use limits."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "wavsplit": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://wavsplit.com/",
+      "https://wavsplit.com/pricing"
+    ],
+    "long": [
+      "A four-stem split uses 10 credits.",
+      "Uploads are described as never used for training."
+    ],
+    "who": "Musicians, DJs, and producers who need practice tracks or isolated stems.",
+    "features": [
+      "Vocal and instrument stems",
+      "Live stem mixer",
+      "WAV and MP3 export",
+      "Monthly credit plans"
+    ],
+    "faq": [
+      [
+        "What does Starter cost?",
+        "Starter is 9.90 dollars a month. Checked 2 Jan 2027."
+      ],
+      [
+        "Are uploads used for training?",
+        "The pricing page says uploads are never used for training."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "simplyboost": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://simplyboost.io/",
+      "https://simplyboost.io/pricing"
+    ],
+    "long": [
+      "There is no fee per seat or per resolved conversation inside the plan's reply bundle.",
+      "Yearly billing lowers the monthly euro price."
+    ],
+    "who": "Dealers, clinics, shops, and other European teams that answer customers in chat.",
+    "features": [
+      "Website, WhatsApp, and Instagram agent",
+      "Lead capture and booking",
+      "Handover to a person",
+      "Flat monthly euro plans"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "No. The trial is 7 days with 100 AI replies. Checked 2 Jan 2027."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 39 euros a month, excluding VAT. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "nova-flex": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://novaflex.tech/",
+      "https://novaflex.tech/pricing"
+    ],
+    "long": [
+      "Go and Pro can use the engineer's own AI subscription.",
+      "Issued sets are described as ready for the engineer's review."
+    ],
+    "who": "Engineering firms that need drawings and submission documents prepared for review.",
+    "features": [
+      "Brief-to-drawing workspace",
+      "Model viewer",
+      "AI credits on paid plans",
+      "Free viewer plan"
+    ],
+    "faq": [
+      [
+        "Is there a free plan?",
+        "Yes. Free includes the workspace and viewer, without the AI. Checked 2 Jan 2027."
+      ],
+      [
+        "What does Go cost?",
+        "Go is 20 dollars a month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "katalystiq": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://katalystiq.io/",
+      "https://katalystiq.io/pricing"
+    ],
+    "long": [
+      "KatalystIQ does not sell the lead data itself.",
+      "A one-time implementation fee applies."
+    ],
+    "who": "B2B sales and revenue teams that want prospecting and outreach in one system.",
+    "features": [
+      "Lead discovery and enrichment",
+      "Buying signals",
+      "Outreach automation",
+      "Bring-your-own AI providers"
+    ],
+    "faq": [
+      [
+        "Does KatalystIQ provide leads?",
+        "No. It processes leads from the team's own sources and providers."
+      ],
+      [
+        "What does Spark cost?",
+        "Spark is 49 dollars a month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "ai-rap-videos": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://airapvideos.ai/",
+      "https://airapvideos.ai/pricing"
+    ],
+    "long": [
+      "A standard 12-second video uses 10 credits.",
+      "Videos are kept for 30 days."
+    ],
+    "who": "Adults making a short personalized rap video from photos.",
+    "features": [
+      "Photo-to-rap video",
+      "Original lyrics and beat",
+      "Scene choices",
+      "Credit packs"
+    ],
+    "faq": [
+      [
+        "Who can appear in the photos?",
+        "Everyone pictured must be 18 or older, and the user must have permission to use the photos."
+      ],
+      [
+        "What does one video cost?",
+        "A single pack is 8.80 dollars for one standard video. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "salon-ai-manager": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://salonaimanager.com/",
+      "https://salonaimanager.com/pricing"
+    ],
+    "long": [
+      "Starter includes a Claude and ChatGPT connector and 50 Ask AI questions a month.",
+      "Growth adds win-back lists, staff scorecards, and more questions."
+    ],
+    "who": "Salon and spa owners using Clover or Square.",
+    "features": [
+      "Multi-location sales reports",
+      "Client win-back lists",
+      "Plain-English questions",
+      "Clover and Square connections"
+    ],
+    "faq": [
+      [
+        "Which payment systems does it use?",
+        "It connects to Clover and Square."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 39 dollars per location per month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "memory-cloud": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://www.memcloud.app/",
+      "https://www.memcloud.app/pricing"
+    ],
+    "long": [
+      "Memory recall is listed as unlimited on every plan.",
+      "A customer can switch to their own model key."
+    ],
+    "who": "Developers who switch computers or coding agents and want the same project memory.",
+    "features": [
+      "Shared cloud memory",
+      "Sync across computers",
+      "Support for several coding agents",
+      "Free trial and paid plans"
+    ],
+    "faq": [
+      [
+        "What does Pro cost?",
+        "Pro is 15 dollars a month. Checked 2 Jan 2027."
+      ],
+      [
+        "Can I use my own model key?",
+        "Yes. The pricing page says a custom model key is supported."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "freegenart": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://freegen.art/",
+      "https://freegen.art/pricing"
+    ],
+    "long": [
+      "The free daily allowance resets at midnight UTC.",
+      "Paid plans add the paid models on top of the free daily images."
+    ],
+    "who": "Anyone who wants a quick AI image without creating an account.",
+    "features": [
+      "Text to image",
+      "Image to image",
+      "No sign-up free tier",
+      "Paid model plans"
+    ],
+    "faq": [
+      [
+        "Do I need an account for the free images?",
+        "No. The free plan needs no sign-up and no card. Checked 2 Jan 2027."
+      ],
+      [
+        "How many free images are included?",
+        "The free plan includes 5 images a day. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "rocketscribe": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://rocketscribe.ai/",
+      "https://www.rocketscribe.ai/pricing"
+    ],
+    "long": [
+      "Clicking a transcript line jumps the player to that moment.",
+      "Free exports start with a RocketScribe line."
+    ],
+    "who": "People who need meeting, interview, or video transcripts.",
+    "features": [
+      "Audio and video transcription",
+      "Timestamps",
+      "Speaker labels on paid plans",
+      "Several export formats"
+    ],
+    "faq": [
+      [
+        "Can I try RocketScribe without an account?",
+        "Yes. One file can be tried with no sign-up. Checked 2 Jan 2027."
+      ],
+      [
+        "What does Plus cost?",
+        "Plus is 6 dollars a month when billed yearly. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "prefy": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://prefy.com/",
+      "https://prefy.com/pricing"
+    ],
+    "long": [
+      "Users can bring their own model keys or local models on the desktop app.",
+      "Telegram and the EU cloud computer need an invite during beta."
+    ],
+    "who": "Individuals who want a personal agent that can use the model plans they already have.",
+    "features": [
+      "Desktop, cloud, and Telegram access",
+      "Bring-your-own model plans",
+      "Memory and spend limits",
+      "Closed beta"
+    ],
+    "faq": [
+      [
+        "Are public prices listed?",
+        "Not yet. The pricing page says paid plans open after beta. Checked 2 Jan 2027."
+      ],
+      [
+        "Can I try Prefy now?",
+        "Yes. The desktop app can be downloaded during the closed beta."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "omnibarta": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://omnibarta.digitrixlabs.io/"
+    ],
+    "long": [
+      "Courier options named on the site include Pathao, Steadfast, Carrybee, and REDX.",
+      "The trial includes 2 seats, 1 channel, and a small monthly message allowance."
+    ],
+    "who": "Online merchants in Bangladesh who sell through chat and connected stores.",
+    "features": [
+      "Unified chat inbox",
+      "AI copilot",
+      "Order confirmation and invoices",
+      "Courier dispatch"
+    ],
+    "faq": [
+      [
+        "Is there a free trial?",
+        "Yes. The trial lasts 14 days and does not require a card. Checked 2 Jan 2027."
+      ],
+      [
+        "What does Starter cost?",
+        "Starter is 2,000 taka a month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "uncensored-ai-api": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://uncensoredai-api.com/"
+    ],
+    "long": [
+      "The listed models are adjusted open-weight models hosted by the vendor.",
+      "Cache-read rates are listed separately from input and output."
+    ],
+    "who": "Developers connecting an agent or app to a hosted model API.",
+    "features": [
+      "Hosted model API",
+      "Token-based pricing",
+      "Free starter credit",
+      "Models aimed at specialized research"
+    ],
+    "faq": [
+      [
+        "Is there a free credit?",
+        "Yes. New accounts get 0.20 dollars in free credits. Checked 2 Jan 2027."
+      ],
+      [
+        "How is usage billed?",
+        "Prices are in US dollars per million tokens. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "genguardx": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://genguardx.ai/",
+      "https://genguardx.ai/pricing"
+    ],
+    "long": [
+      "Explore covers testing, Approve adds review workflows, and Scale adds production monitoring.",
+      "The vendor says customer data is not used to train models, and audit logs are kept."
+    ],
+    "who": "Healthcare, insurance, banking, and credit-union teams putting AI agents into production.",
+    "features": [
+      "Agent testing",
+      "Risk approval workflows",
+      "Live monitoring",
+      "Custom quote and demo"
+    ],
+    "faq": [
+      [
+        "Does GenGuardX publish prices?",
+        "No. Pricing is a custom quote after a demo. Checked 2 Jan 2027."
+      ],
+      [
+        "Is there a free trial?",
+        "No free trial is published. The first step is a 30-minute demo."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "yirla": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://www.yirla.com/claude/",
+      "https://www.yirla.com/pricing"
+    ],
+    "long": [
+      "The Claude and Grok connectors are included at no extra cost.",
+      "Yirla is read-only and does not change campaigns automatically."
+    ],
+    "who": "Paid-media teams that want campaign answers without exporting spreadsheets.",
+    "features": [
+      "Live ad-account answers",
+      "Claude and Grok connectors",
+      "Read-only access",
+      "14-day trial"
+    ],
+    "faq": [
+      [
+        "What does Yirla cost?",
+        "One plan is 25 dollars a month per seat. Checked 2 Jan 2027."
+      ],
+      [
+        "Can Yirla change my campaigns?",
+        "No. The pricing page says access is read-only."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "nobi-agent-guard": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://tahap0l.github.io/nobi/"
+    ],
+    "long": [
+      "The guard sits above the screen and opens when an agent asks for permission.",
+      "If Nobi is closed, the agent falls back to its own permission prompt."
+    ],
+    "who": "Developers who want to review coding-agent commands before they run.",
+    "features": [
+      "Command risk review",
+      "Allow or refuse controls",
+      "Local deleted-file hold",
+      "Windows, macOS, and Linux"
+    ],
+    "faq": [
+      [
+        "Is Nobi the same as Shop Nobi?",
+        "No. This Nobi is a desktop guard for coding-agent permissions. Shop Nobi is a store search product."
+      ],
+      [
+        "Does Nobi cost money?",
+        "No. It is free and open source. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "worldspawn": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://worldspawn.ai/"
+    ],
+    "long": [
+      "For now the product is built for Minecraft Java Edition.",
+      "A launcher for Windows, macOS, and Linux can install the mods a user creates."
+    ],
+    "who": "Minecraft players and server owners who want custom plugins without writing them by hand.",
+    "features": [
+      "Idea-to-plugin generation",
+      "Live test servers",
+      "Downloadable mods",
+      "Free and Pro plans"
+    ],
+    "faq": [
+      [
+        "Do I need coding experience?",
+        "No. The site says a person can describe the idea in their own words."
+      ],
+      [
+        "What does Pro cost?",
+        "Pro is 13.99 dollars a month. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "kelvin-ai": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://kelvinai.ai/?lang=en"
+    ],
+    "long": [
+      "Each coworker has a role, tools, and its own memory.",
+      "A task card shows what the coworker opened, read, and wrote."
+    ],
+    "who": "People and small teams who want AI coworkers to do office and coding tasks.",
+    "features": [
+      "AI coworkers in group chat",
+      "Phone assignment and review",
+      "Files returned to the group",
+      "Free client download"
+    ],
+    "faq": [
+      [
+        "Does the free download include model usage?",
+        "No. The client is free, and model calls are billed by usage. Checked 2 Jan 2027."
+      ],
+      [
+        "Must the computer stay online?",
+        "Yes. Work that runs on a computer needs Kelvin AI running there and online."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "freelancer-os-studio-mcp-server": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://freelancerosstudio.com/mcp",
+      "https://freelancerosstudio.com/"
+    ],
+    "long": [
+      "The connector is read-only and does not collect personal data.",
+      "Guides and tools can be filtered to English or Korean."
+    ],
+    "who": "Freelancers and assistants looking up freelance calculators, guides, and product prices.",
+    "features": [
+      "Read-only product catalog",
+      "Free tool list",
+      "Hourly-rate estimate",
+      "No account required"
+    ],
+    "faq": [
+      [
+        "Does the connector take payments?",
+        "No. It is read-only and does not check out or collect personal data."
+      ],
+      [
+        "Does it cost anything to query?",
+        "The connector itself is free. Checked 2 Jan 2027."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
+  },
+  "dfye-com": {
+    "kind": "lite",
+    "src_kind": "site",
+    "cite": true,
+    "updated": "2027-01-02",
+    "sources": [
+      "https://dfye.com/",
+      "https://dfye.com/pricing"
+    ],
+    "long": [
+      "The demo widget uses the same retrieval approach as the planned plugin.",
+      "A lapsed license is described as keeping the plugin working without further updates."
+    ],
+    "who": "Online shops that want support answers tied to their own pages.",
+    "features": [
+      "Answers from the shop's pages",
+      "Source page on each answer",
+      "Handoff to a person",
+      "Bring-your-own model key"
+    ],
+    "faq": [
+      [
+        "Can I buy DFYe today?",
+        "Not yet. The pricing page says the buy button turns on when a real build installs and answers a question. Checked 2 Jan 2027."
+      ],
+      [
+        "Is there a free tier?",
+        "No. The listed launch prices are paid licenses."
+      ]
+    ],
+    "facts": {
+      "checked": "2027-01-02"
+    }
   }
 }

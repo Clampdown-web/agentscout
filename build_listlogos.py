@@ -3,7 +3,7 @@ Idempotent post-processing over the built HTML, run near the end of build_site.p
 - table cells: a tool link at the start of a <th>/<td> (Quick comparison tables on category, best-of, alternatives, task,
   /s/ and /for/ pages, GitHub-repo tables, compare tables) gets the tool's logo before its name;
 - inline tool lists: 'Related: A · B' lines (compare pages) and 'pages on AgentScout: A · B' lines (free tools).
-- spaced rows: a tool link inside ul.linkpile or ul.guide-list (the middot runs those lines became).
+- spaced rows: a tool link inside ul.linkpile, ul.guide-list, or ul.link-pills (the middot runs those lines became).
 Logo markup is the site's standard small icon (build_extras.ico, 24px): same local asset, letter fallback underneath,
 explicit width/height, loading=lazy, and the retry-on-error handler. alt="" because the tool name follows as text.
 Prose mentions (sentences in ledes and paragraphs) are left as plain links on purpose."""
@@ -18,7 +18,7 @@ def _icon(x,d):
 CELL=re.compile(r'(<t[hd]\b[^>]*>\s*)<a ((?:class="[^"]*" )?)href="((?:\.\./)*)tools/([a-z0-9-]+)\.html"([^>]*)>(?!<span class="ico)')
 INL=re.compile(r'<a href="((?:\.\./)*)tools/([a-z0-9-]+)\.html">(?!<span class="ico)')
 LISTP=re.compile(r'<p\b[^>]*>(?:Related:|[^<]{0,200}pages on AgentScout:).*?</p>',re.S)
-ROWS=re.compile(r'<ul class="[^"]*\b(?:linkpile|guide-list)\b[^"]*">.*?</ul>',re.S)
+ROWS=re.compile(r'<ul class="[^"]*\b(?:linkpile|guide-list|link-pills)\b[^"]*">.*?</ul>',re.S)
 ROW_A=re.compile(r'<a\b([^>]*?)href="((?:\.\./)*)tools/([a-z0-9-]+)\.html"([^>]*)>(?!<span class="ico)')
 def _with_icol(before, after):
     if 'class="' in before:

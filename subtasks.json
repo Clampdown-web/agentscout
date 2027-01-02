@@ -25221,8 +25221,8 @@
 "local-models"
 ],
 "sleuthxbt": [
+"trading-agents",
 "agent-wallets",
-"planning-tasks",
 "ide-agents"
 ],
 "cotton-for-sales": [
@@ -25765,5 +25765,189 @@
 "adgence": [
 "planning-tasks",
 "marketing-agents"
+],
+"aiagentsroom-supportdesk-pro": [
+"browser-automation",
+"computer-use",
+"local-models",
+"video-editing"
+],
+"tideview-stock-data": [
+"planning-tasks",
+"local-models"
+],
+"orikite": [
+"text-to-sql",
+"vector-rag",
+"computer-use"
+],
+"ui-skills": [
+"images-design",
+"rules-config"
+],
+"blazly": [
+"research-agents"
+],
+"redcopilot": [
+"planning-tasks",
+"marketing-agents",
+"research-agents",
+"rules-config"
+],
+"shortsmonkey-mcp": [
+"research-agents",
+"video"
+],
+"spaces": [
+"planning-tasks",
+"chat-app-agents",
+"email-agents"
+],
+"contentstudio": [
+"planning-tasks",
+"email-agents",
+"video",
+"images-design"
+],
+"picblink-background-remover": [
+"browser-automation",
+"images-design"
+],
+"uselipsync": [
+"trading-agents",
+"voice-phone",
+"visual-dubbing",
+"dialogue-cleanup",
+"video"
+],
+"sparkmeld": [
+"planning-tasks",
+"video",
+"images-design"
+],
+"altcoin-chasers-hq": [
+"agent-wallets",
+"research-agents",
+"terminal-agents"
+],
+"onefeedapi": [
+"voice-phone",
+"rules-config"
+],
+"boringrank-agent": [
+"planning-tasks"
+],
+"mcthumb": [
+"planning-tasks",
+"video",
+"games"
+],
+"dfye-com": [
+"guardrails"
+],
+"ambactos": [
+"token-costs",
+"sales-agents",
+"marketing-agents",
+"local-models",
+"stem-separation"
+],
+"gravel-host-ai-connector": [
+"video-editing",
+"games"
+],
+"namesmith": [
+"local-models"
+],
+"wavsplit": [
+"planning-tasks",
+"browser-automation",
+"stem-separation",
+"mixing"
+],
+"simplyboost": [
+"planning-tasks",
+"chat-app-agents",
+"sales-agents"
+],
+"nova-flex": [
+"planning-tasks",
+"images-design"
+],
+"katalystiq": [
+"planning-tasks",
+"sales-agents"
+],
+"ai-rap-videos": [
+"agent-payments",
+"guardrails",
+"visual-dubbing",
+"video"
+],
+"salon-ai-manager": [
+"sales-agents"
+],
+"memory-cloud": [
+"agent-memory",
+"planning-tasks",
+"text-to-sql",
+"local-models",
+"rules-config"
+],
+"freegenart": [
+"planning-tasks",
+"agent-auth",
+"video-editing",
+"images-design"
+],
+"rocketscribe": [
+"planning-tasks",
+"vector-rag",
+"subtitles-transcripts",
+"video-editing",
+"video"
+],
+"prefy": [
+"agent-memory",
+"planning-tasks",
+"token-costs",
+"chat-app-agents",
+"computer-use",
+"local-models",
+"personal-assistants"
+],
+"omnibarta": [
+"planning-tasks",
+"chat-app-agents",
+"email-agents",
+"local-models"
+],
+"uncensored-ai-api": [
+"research-agents",
+"stem-separation"
+],
+"genguardx": [
+"guardrails"
+],
+"yirla": [
+"token-costs",
+"marketing-agents"
+],
+"nobi-agent-guard": [
+"computer-use"
+],
+"worldspawn": [
+"planning-tasks",
+"games"
+],
+"kelvin-ai": [
+"voice-phone",
+"stem-separation"
+],
+"freelancer-os-studio-mcp-server": [
+"agent-payments",
+"browser-automation",
+"mcp-servers",
+"stem-separation"
 ]
 }

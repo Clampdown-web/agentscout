@@ -33,6 +33,7 @@ def _real_page():
 def run():
     real = _real_page()
     d = tempfile.mkdtemp(); os.chdir(d); os.makedirs("data", exist_ok=True)
+    b.PERSIST_REQUIRE_FRESH = False  # fixtures use December 2026 dates
     open("submit.html", "w").write(PAGE)
     json.dump(STATE, open("sponsor_page_stats.json", "w"))
     open("sitemap.xml", "w").write("<urlset>" + "".join(f"<url><loc>https://x/tools/t{i}.html</loc></url>" for i in range(4)) + "<url><loc>https://x/</loc></url></urlset>")
@@ -43,7 +44,7 @@ def run():
     b.PAGE = "submit.html"
     # 1. no feed and no tracker: visits and followers keep their old values and dates
     assert b.refresh(tools); s = open("submit.html").read()
-    assert "About 400" in s and "average about 400, as of Dec 2, 2026" in s, s  # TASK-53 synced date = newest stat (mcp Dec 2)
+    assert "About 400" in s and "average about 400, as of Dec 1, 2026" in s, s  # traffic as_of is the visits date
     assert "@clampdown19 10 and @AgentScoutHQ 2, as of Dec 2, 2026." in s
     assert "<b>2</b><span>MCP servers tracked; 3 were live, as of Dec 2, 2026.</span>" in s
     assert "<b>4</b><span>tools in the directory (4 tool pages in the sitemap), as of Dec 2, 2026.</span>" in s
@@ -69,7 +70,7 @@ def run():
     json.dump({"visits_7d_total": "x", "as_of": "bad"}, open(b.FEED, "w"))
     try:
         b.refresh(tools); raise AssertionError("invalid feed must raise")
-    except RuntimeError:
+    except (RuntimeError, SystemExit):
         pass
     assert "average about 327" in open("submit.html").read()
     # 5. nothing outside the marked boxes changed
@@ -130,9 +131,9 @@ def run():
     assert b.refresh_submit(tools)
     s = open("submit.html").read()
     assert s.index('Intro.</p>') < s.index("<!--submit-stats-->") < s.index("<!--nl:inline-->"), s
-    assert "545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 11, 2026." in s  # TASK-53 synced to followers date
+    assert "545 visits on Dec 9, 2026; 7-day average about 337, as of Dec 9, 2026." in s  # traffic as_of stays the visits date
     assert "<b>2,182</b><span>combined X followers" in s
-    assert "Traffic figures are measured via Cloudflare Web Analytics (updated <span data-submit-stat=\"asof\">Dec 11, 2026</span>)" in s
+    assert "Traffic figures are measured via Cloudflare Web Analytics (updated <span data-submit-stat=\"asof\">Dec 9, 2026</span>)" in s
     assert '<form id="sf">free form</form>' in s and '<div id="spkg-block">packages</div>' in s
     assert b.refresh_submit(tools) is False and open("submit.html").read().count("<!--submit-stats-->") == 1
     # 9. menu drawer line under the Sponsor button, idempotent, keeps relative prefixes
@@ -242,17 +243,18 @@ def run():
     big = [{"category": "MCP servers"}] * 3285 + [{}] * (6520 - 3285)
     block = b.submit_block(big, json.load(open("sponsor_page_stats.json")))
     assert block.count('class="metric" data-submit-stat=') == 5, block
-    for want in ("About 355", "14,840 visits in the last 30 days, as of Dec 19, 2026", "<b>2,198</b>", "<b>6,520</b>",
+    for want in ("About 355", "14,840 visits in the last 30 days, as of Dec 18, 2026", "<b>2,198</b>", "<b>6,520</b>",
                  "<b>3,285</b>", "3,252 were live, as of Dec 19, 2026", "<b>7,424</b>",
-                 'data-submit-stat="asof">Dec 19, 2026<'):
+                 'data-submit-stat="asof">Dec 18, 2026<'):
         assert want in block, (want, block)
-    assert "as of Dec 18" not in block and "repeat(auto-fit,minmax(150px,1fr))" in block
+    assert "14,840 visits in the last 30 days, as of Dec 18, 2026" in block
+    assert "repeat(auto-fit,minmax(150px,1fr))" in block
     out, asof, _ = b.boxes(big, json.load(open("sponsor_page_stats.json")))
     assert asof == "Dec 19, 2026" and list(out) == ["visits", "followers", "tools", "mcp", "pages"]
-    assert all(note.endswith("as of Dec 19, 2026.") for _, note in out.values()), out
+    assert out["visits"][1].endswith("as of Dec 18, 2026."), out
+    assert all(note.endswith("as of Dec 19, 2026.") for key, (_, note) in out.items() if key != "visits"), out
     hero = b.hero_card(json.load(open("sponsor_page_stats.json")))
-    today = b._day(b.datetime.now(b.PT))
-    assert "14,840" in hero and f"Updated daily \u00b7 as of {today}" in hero, hero
+    assert "14,840" in hero and "Updated daily \u00b7 as of Dec 18, 2026" in hero, hero
     # 14. submit.html is unpublished: refresh still writes state, and the repo feed is the CI fallback
     if os.path.exists("submit.html"):
         os.remove("submit.html")
@@ -279,7 +281,7 @@ def run():
     assert b.refresh_home()
     card = open("index.html").read()
     assert "~565" in card and "11,290" in card and "2,214" in card, card
-    assert f"Updated daily \u00b7 as of {today}" in card, card
+    assert "Updated daily \u00b7 as of Dec 27, 2026" in card, card
     assert "~528" not in card and "2,217" not in card
     print("test_sponsor_stats OK")
 

@@ -317,8 +317,12 @@ def boxes(tools, state):
         yday = f'{v["daily"]:,} visits on {_day_iso(v["as_of"])}; ' if _pos(v.get("daily")) else ""
         v30 = visits_30d({"visits": v})
         total = f'; {v30:,} visits in the last 30 days' if v30 else ""
+        # Traffic dates come from the Cloudflare feed's own as_of, not the build day
+        # and not the synced date used by the other stat cards.
+        traffic_asof = _day_iso(v.get("as_of"))
+        traffic_suffix = f", as of {traffic_asof}." if traffic_asof else "."
         out["visits"] = (_headline(v["avg7"]),
-                         f'visits a day (Cloudflare). {yday}7-day average about {v["avg7"]:,}{total}{suffix}')
+                         f'visits a day (Cloudflare). {yday}7-day average about {v["avg7"]:,}{total}{traffic_suffix}')
     d = _dt(f.get("as_of"))
     if f.get("clampdown19") and f.get("agentscouthq") and d:
         c, a = f["clampdown19"], f["agentscouthq"]
@@ -385,7 +389,17 @@ def check_visits_guard(state_path=STATE, feed_path=None, today=None, require_fre
         raise RuntimeError(f"visits feed {feed_path} is present but unreadable/invalid; refusing to keep stale stats")
     state_as_of = str((_read(state_path).get("visits") or {}).get("as_of") or "")[:10]
     if require_fresh:
-        yesterday = ((today or datetime.now(PT).date()) - timedelta(days=1)).isoformat()
+        day = today or datetime.now(PT).date()
+        yesterday = (day - timedelta(days=1)).isoformat()
+        oldest = (day - timedelta(days=2)).isoformat()
+        # Owner, Jan 2 2027: fail when the traffic as_of is older than 2 days.
+        # Keep the existing yesterday check so a missed pull still fails the next morning.
+        if feed_as_of < oldest:
+            raise RuntimeError(
+                f"visits feed {feed_path} is stale: as_of {feed_as_of} is older than "
+                f"2 days before {day.isoformat()} Pacific; the Cloudflare pull likely failed "
+                "(auth error?) and never rewrote the feed - retry the pull, "
+                "refusing to publish stale stats")
         if feed_as_of < yesterday:
             raise RuntimeError(
                 f"visits feed {feed_path} is stale: as_of {feed_as_of} is older than "
@@ -415,6 +429,11 @@ def check_visits_guard(state_path=STATE, feed_path=None, today=None, require_fre
     return True
 
 
+# Production builds fail when the Cloudflare feed is stale. Tests that freeze
+# December fixtures set this False so those dated feeds still exercise the writer.
+PERSIST_REQUIRE_FRESH = True
+
+
 def persist_state(tools=None, state_path=STATE):
     """Write the current visits, followers, and MCP live counts to sponsor_page_stats.json.
 
@@ -426,7 +445,12 @@ def persist_state(tools=None, state_path=STATE):
     if new != state:
         os.makedirs(os.path.dirname(state_path) or ".", exist_ok=True)
         open(state_path, "w", encoding="utf-8").write(json.dumps(new, indent=2, sort_keys=True) + "\n")
-    check_visits_guard(state_path)  # TASK-41: never silently keep frozen visits
+    try:
+        # require_fresh runs on every normal persist/build, not only the optional
+        # morning-pipeline step. SystemExit so build_site.py cannot swallow it.
+        check_visits_guard(state_path, require_fresh=PERSIST_REQUIRE_FRESH)
+    except RuntimeError as exc:
+        raise SystemExit(f"visits guard failed: {exc}") from exc
     return new
 
 
@@ -494,7 +518,10 @@ def submit_block(tools, state):
     if not cells:
         return ""
     src = ""
-    if asof and "visits" in out:
+    visits_asof = _day_iso((state.get("visits") or {}).get("as_of"))
+    if visits_asof and "visits" in out:
+        src = ('<p class="source">' + DISCLAIMER.format(date=f'<span data-submit-stat="asof">{visits_asof}</span>') + '</p>')
+    elif asof and "visits" in out:
         src = ('<p class="source">' + DISCLAIMER.format(date=f'<span data-submit-stat="asof">{asof}</span>') + '</p>')
     return (f'{SUBMIT_START}<aside class="submit-stats" aria-label="AgentScout audience stats">{_SUBMIT_CSS}'
             f'<div class="metrics">{"".join(cells)}</div>{src}</aside>{SUBMIT_END}')
@@ -595,7 +622,7 @@ def hero_card(state):
             + cell(f"{v30:,}", "Visits<br>(last 30 days)")
             + cell(f"{c + a:,}", "Combined<br>X followers")
             + '</div><div class="hs-foot"><span>Verified via Cloudflare Analytics</span><span>Updated daily'
-            + f' \u00b7 as of {_day(datetime.now(PT))}' + '</span></div>'
+            + f' \u00b7 as of {_day_iso(v.get("as_of")) or _day(datetime.now(PT))}' + '</span></div>'
             f'</aside>{HERO_END}')
 
 

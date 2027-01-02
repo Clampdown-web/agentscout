@@ -958,5 +958,13 @@
   "reason": "HTTP 503",
   "first_failed": "2026-12-30",
   "queued_on": "2027-01-01"
+ },
+ {
+  "slug": "arrakis",
+  "name": "Arrakis",
+  "email": null,
+  "reason": "HTTP 500",
+  "first_failed": "2026-12-31",
+  "queued_on": "2027-01-02"
  }
 ]
