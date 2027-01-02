@@ -60,7 +60,16 @@ class LaunchBoardTest(unittest.TestCase):
             and start.isoformat() <= (x.get("added") or "") <= end.isoformat()
         }
         page = (ROOT / "launches" / f"{wid}.html").read_text(encoding="utf-8")
+        # A heavy week splits onto launches/<week>-page-N.html. Every added tool
+        # still has to appear on the archive, including those follow-on pages.
         found = set(re.findall(r'data-slug="([^"]+)"', page))
+        n = 2
+        while True:
+            extra_page = ROOT / "launches" / f"{wid}-page-{n}.html"
+            if not extra_page.is_file():
+                break
+            found.update(re.findall(r'data-slug="([^"]+)"', extra_page.read_text(encoding="utf-8")))
+            n += 1
         missing = sorted(expected - found)
         extra = sorted(found - expected)
         self.assertEqual(missing, [], f"{wid} is missing tools added this week: {missing[:12]}")

@@ -207,7 +207,7 @@
  "actas": {
   "link": "OK",
   "name": "ActAs",
-  "pricing": "Freemium"
+  "pricing": "Paid"
  },
  "actikidz": {
   "link": "OK",
@@ -3504,11 +3504,6 @@
   "name": "Claude Mermaid",
   "pricing": "Open source"
  },
- "claude-ops": {
-  "link": "Error",
-  "name": "Claude Ops",
-  "pricing": "Open source"
- },
  "claude-skills-mcp": {
   "link": "OK",
   "name": "Claude Skills Mcp",
@@ -3933,6 +3928,11 @@
   "link": "OK",
   "name": "ContentMaschine",
   "pricing": "See site"
+ },
+ "contentstudio": {
+  "link": "not checked",
+  "name": "ContentStudio",
+  "pricing": "Paid"
  },
  "contexere": {
   "link": "OK",
@@ -6479,6 +6479,11 @@
   "name": "Freecad Addon Robust Mcp Server",
   "pricing": "Open source"
  },
+ "freelancer-os-studio-mcp-server": {
+  "link": "not checked",
+  "name": "Freelancer OS Studio MCP Server",
+  "pricing": "Free"
+ },
  "freight-right": {
   "link": "OK",
   "name": "Freight Right",
@@ -7133,6 +7138,11 @@
   "link": "OK",
   "name": "Graphlog Career",
   "pricing": "See site"
+ },
+ "gravel-host-ai-connector": {
+  "link": "not checked",
+  "name": "Gravel Host AI Connector",
+  "pricing": "Paid"
  },
  "graviola": {
   "link": "OK",
@@ -11384,6 +11394,11 @@
   "name": "Name Brewery Domain Checker",
   "pricing": "See site"
  },
+ "namesmith": {
+  "link": "not checked",
+  "name": "NameSmith",
+  "pricing": "Freemium"
+ },
  "nannykeeper-household-payroll-taxes": {
   "link": "OK",
   "name": "NannyKeeper Household Payroll & Taxes",
@@ -11673,11 +11688,6 @@
   "link": "OK",
   "name": "NitroStack",
   "pricing": "Open source + cloud"
- },
- "nl-ledger": {
-  "link": "OK",
-  "name": "NL Ledger",
-  "pricing": "See site"
  },
  "no-human": {
   "link": "OK",
@@ -12143,6 +12153,11 @@
   "link": "OK",
   "name": "One",
   "pricing": "See site"
+ },
+ "onefeedapi": {
+  "link": "not checked",
+  "name": "OneFeedAPI",
+  "pricing": "Usage-based"
  },
  "onehub360": {
   "link": "OK",
@@ -14775,7 +14790,7 @@
   "pricing": "See site"
  },
  "ripey": {
-  "link": "Error",
+  "link": "OK",
   "name": "Ripey",
   "pricing": "See site"
  },
@@ -15269,6 +15284,11 @@
   "name": "ShopSavvy",
   "pricing": "See site"
  },
+ "shortsmonkey-mcp": {
+  "link": "not checked",
+  "name": "ShortsMonkey MCP",
+  "pricing": "Freemium"
+ },
  "showtime": {
   "link": "OK",
   "name": "Showtime",
@@ -15488,6 +15508,11 @@
   "link": "OK",
   "name": "SpacePost",
   "pricing": "Open source"
+ },
+ "spaces": {
+  "link": "not checked",
+  "name": "Spaces",
+  "pricing": "Freemium"
  },
  "spain-legal-by-legal-fournier": {
   "link": "OK",
@@ -15899,10 +15924,10 @@
   "name": "ThoughtDAG",
   "pricing": "Open source"
  },
- "tiktokapi-io-mcp-server": {
-  "link": "Error",
-  "name": "TikTokAPI.io MCP Server",
-  "pricing": "Usage-based"
+ "tideview-stock-data": {
+  "link": "not checked",
+  "name": "TideView Stock Data",
+  "pricing": "Freemium"
  },
  "time-regulator-mcp": {
   "link": "OK",
@@ -16558,6 +16583,11 @@
   "link": "OK",
   "name": "Yandex Tools MCP",
   "pricing": "Open source"
+ },
+ "yirla": {
+  "link": "not checked",
+  "name": "Yirla",
+  "pricing": "Paid"
  },
  "yoagent": {
   "link": "OK",
